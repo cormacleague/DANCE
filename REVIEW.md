@@ -31,7 +31,7 @@ Derive the weighted projection independently. Test whether a lip-only refit fail
 
 ## Try to falsify the score engine
 
-Derive the partial-gain law in [the engine notes](docs/engine.md#equations) and check its limits at zero and full gain. Compare the blending and neutral rules with Saltzman & Munhall (1989), appendices 1–3, which the author of the engine could not access. Find a valid score on which `tests/engine.py` and the engine disagree. Read the [validation plan](docs/validation.md) for choices that favor one model before data are opened.
+Derive the partial-gain law in [the engine notes](docs/engine.md#equations) and check its limits at zero and full gain. Compare the blending and neutral rules with Saltzman & Munhall (1989), appendices 1–3, which the author of the engine could not access. Find a valid score on which `tests/engine.py` and the engine disagree. Read the [validation plan and results](docs/validation.md) for choices that favor one model. Rerun the test from a fresh download and check the claim that the corpus README swaps the lip channels.
 
 ## Review the acoustic preview and GL-04
 

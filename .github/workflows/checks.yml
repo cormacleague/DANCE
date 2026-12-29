@@ -23,5 +23,6 @@ jobs:
       - run: node tests/acoustics.cjs
       - run: node tests/engine.cjs
       - run: python tests/engine.py
+      - run: python tests/validation.py
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser.py

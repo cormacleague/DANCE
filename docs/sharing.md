@@ -30,6 +30,8 @@ At synchrony T = 2L/3. The refit is exact by construction. With staggered onsets
 
 ## Toward a recording test
 
+A [first test on one speaker](validation.md#results-on-pb2007) found no demonstrated advantage for this rule. It used measured positions and sentence-level folds, as described there.
+
 Before evaluation, freeze windows, exclusions, sensor corrections, timing estimates and calibration using training recordings. Compare a frozen lip-only share with the two-task prediction and a two-input regression on held-out staggered tokens, using jaw data withheld from all predictors. Report timing uncertainty and sensor repeatability in mm. If the expected separation falls below measurement uncertainty, report the study as inconclusive. Conditioning on measured lip and tip trajectories tests reconstruction. A forward test must also predict those trajectories from independent inputs.
 
 Saved JSON files replay in the browser or with `node gl03/batch.cjs run1.json run2.json > traces.csv`. A row identifies the schedule by lag, jaw cost, and duration. Identical schedules produce identical traces. No recording or personal data is required.

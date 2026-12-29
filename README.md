@@ -8,7 +8,7 @@ Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue ca
 
 DANCE is a browser-based lab for exploring how speech gestures share articulators. Four synthetic experiments are the first steps toward a toolkit for phonetics teaching and scientific modeling. The long-term goal is to cover the full functionality of [TaDA](https://www.haskinslaboratories.org/tada) independently, without MATLAB.
 
-**Research preview.** GL-01 verifies a linear allocation model. GL-02 explores boundary timing. GL-03 adds overlapping lip and tongue tip targets with prescribed timing. GL-04 links a schematic vocal tract to sound. The numerical tests check the implementation. Predictive accuracy on individual speakers remains unknown.
+**Research preview.** GL-01 verifies a linear allocation model. GL-02 explores boundary timing. GL-03 adds overlapping lip and tongue tip targets with prescribed timing. GL-04 links a schematic vocal tract to sound. The numerical tests check the implementation. The one [test against a speaker](docs/validation.md#results-on-pb2007) so far did not support the shared-jaw rule.
 
 ## Listen to the [vocal tract](https://cormacleague.github.io/DANCE/gl04/)
 
@@ -28,7 +28,9 @@ See the [derivation and baseline choices](docs/sharing.md). Save a run as JSON a
 
     node engine/run.cjs engine/examples/overlap.json > traces.csv
 
-See the [equations, assumptions, and checks](docs/engine.md). The engine has been verified numerically and has not been tested against recorded speech. A [validation plan](docs/validation.md) sets out the first such test.
+See the [equations, assumptions, and checks](docs/engine.md). The engine has been verified numerically. Its movements have not been tested against recorded speech.
+
+A [first empirical test](docs/validation.md#results-on-pb2007) of the shared-jaw rule used articulography from one French speaker. It showed no demonstrated advantage over a constant share of lip closure. Tongue tip height alone predicted the jaw slightly better.
 
 ## One question for the classroom and the lab
 
@@ -58,9 +60,10 @@ From the repository root, use Python 3 with NumPy and SciPy, a C++17 compiler na
     node tests/acoustics.cjs
     node tests/engine.cjs
     python3 tests/engine.py
+    python3 tests/validation.py
     node gl03/batch.cjs
 
-The first six commands should print PASS. The batch command prints a three-condition table. GL-01 compares an exact C++ transition against a separate constrained ODE integration. GL-02 checks the JavaScript embedded in the demo. The cross-check compares 324 events with C++, checks ramp convergence, and tests 45 shared-jaw schedules. For interface tests install Playwright for Python and Chromium with `python -m pip install playwright` and `python -m playwright install chromium`, then run `python tests/browser.py`.
+The first seven commands should print PASS. The batch command prints a three-condition table. GL-01 compares an exact C++ transition against a separate constrained ODE integration. GL-02 checks the JavaScript embedded in the demo. The cross-check compares 324 events with C++, checks ramp convergence, and tests 45 shared-jaw schedules. For interface tests install Playwright for Python and Chromium with `python -m pip install playwright` and `python -m playwright install chromium`, then run `python tests/browser.py`.
 
 To generate GL-01 trajectories in seconds, millimeters, and millimeters per second, run
 

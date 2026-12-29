@@ -8,7 +8,7 @@ GL-01, GL-02, and GL-03 each carry their own equations. This engine replaces non
 
 The second and third commands accept JSON saved by the GL-02 and GL-03 labs. `--score` writes the equivalent score with every default filled in.
 
-**Status.** Mathematically verified on synthetic input, as described below. Not compared with TaDA output, and not compared with any measured movement.
+**Status.** Mathematically verified on synthetic input, as described below. Not compared with TaDA output. Its trajectories have not been compared with measured movement. The equal-leverage jaw rule it shares with GL-03 was [tested on one speaker](validation.md#results-on-pb2007) and showed no demonstrated advantage.
 
 ## Score format
 
@@ -79,7 +79,7 @@ GL-03 holds an idle task at zero. GL-01 releases it. In the engine both are scor
 | 0 ms | 0.159 | 0.423 |
 | +50 ms | 0.170 | 0.417 |
 
-GL-03 reports a refit error of 0.203 mm for lip-only sharing at ±50 ms. The effect of the idle rule is about as large. A comparison with recorded jaw movement therefore needs to state the idle rule in advance. See the [validation plan](validation.md).
+GL-03 reports a refit error of 0.203 mm for lip-only sharing at ±50 ms. The effect of the idle rule is about as large. A comparison with recorded jaw movement therefore needs to state the idle rule in advance. See the [validation plan and results](validation.md).
 
 ## Integration notes
 

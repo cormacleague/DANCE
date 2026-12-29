@@ -1,6 +1,10 @@
-# First empirical test · Plan
+# First empirical test
 
-Written on 29 December 2026, before any articulatory data was downloaded or opened. Record later changes with a date and a reason. **No result here is empirical yet.**
+**Outcome.** On PB2007, one French speaker, the shared-jaw model shows no demonstrated advantage over a constant share of lip closure. [Results](#results-on-pb2007) follow the plan and its amendments, which were committed first.
+
+## Plan
+
+Written on 29 December 2026, before any articulatory data was downloaded or opened. Record later changes with a date and a reason. This section and the amendments are left as written.
 
 ## Question
 
@@ -73,3 +77,53 @@ Dated 29 December 2026. At this point the archive had been downloaded (MD5 `af89
 8. **Sensitivity, secondary.** Repeat with a free intercept in each model, and with 20 other fold assignments. These cannot change the primary conclusion.
 
 Fold and resampling seed: 20261229. Resamples: 10,000.
+
+## Results on PB2007
+
+Run on 29 December 2026 with [validation/pb2007.py](../validation/pb2007.py). Full output is in [pb2007-results.json](../validation/pb2007-results.json). Data: PB2007 (Badin, Bailly, Ben Youssef, Elisei, Savariaux, Hueber), [Zenodo 6390598](https://zenodo.org/records/6390598). Its authors ask users to cite one of their studies, such as Ben Youssef et al. (2009), Interspeech, pp. 2255–2258.
+
+    python validation/pb2007.py path/to/PB2007 results.json
+    python validation/posthoc.py path/to/PB2007
+
+**Correction.** The test used 87 tokens from 45 items, not 85 from 44. Five tokens lie exactly at the 150 ms limit, and rounding had dropped two of them from the earlier count. Removing all five does not change the conclusion.
+
+### Planned result
+
+| Model | Held-out jaw RMSE (mm) | Gain over constant share (mm) | 95% interval | Tokens improved |
+| --- | ---: | ---: | --- | ---: |
+| Constant share | 1.362 | | | |
+| Shared jaw, held | 1.255 | 0.107 | 0.048 to 0.167 | 59 of 87 |
+| Shared jaw, released | 1.314 | 0.048 | 0.015 to 0.082 | 55 of 87 |
+| Two-input regression | 1.229 | 0.133 | 0.060 to 0.206 | 61 of 87 |
+
+The gains are consistently above zero and far below the 0.5 mm set in advance. The planned verdict for all three is **no demonstrated advantage**. Jaw noise was 0.13 mm, so the 0.5 mm limit applied. The held model and the regression are not separated (difference −0.026 mm, interval −0.061 to 0.011).
+
+**Shuffled control.** With tongue tip traces taken from other items, the held model still gains 0.051 mm on average (range 0.024 to 0.084). The matching real gain is 0.107 mm. About half of the small gain therefore does not depend on the token's own tongue movement.
+
+**Sensitivity.** With a free intercept the held gain is 0.185 mm (0.090 to 0.268). Across 20 other fold assignments it ranges from 0.097 to 0.118 mm. None reaches 0.5 mm.
+
+### Post hoc checks
+
+These were chosen after seeing the result and should be treated as leads only.
+
+| Prediction | Held-out RMSE (mm) |
+| --- | ---: |
+| Jaw stays at neutral | 1.373 |
+| Constant share of lip closure | 1.362 |
+| Shared jaw, held | 1.255 |
+| Two-input regression | 1.229 |
+| Constant share of tongue tip height alone | 1.215 |
+
+- Lip closure alone says almost nothing about jaw height in these tokens. The regression gives it a slightly negative weight in every fold.
+- Tongue tip height alone does better than the shared-jaw model with the same number of parameters (0.039 mm, interval 0.008 to 0.070). The lip term, which the model requires, appears to hurt.
+- With the lip labels as printed in the corpus README, the held error is 1.325 mm. The conclusion is the same.
+
+### What this does and does not show
+
+The model's particular claim, a jaw shared by lips and tongue tip with equal leverage and a single cost, is not supported here. A modest link between tongue tip and jaw height is present. Some of it is expected because the tongue rides on the jaw.
+
+It does not show that speakers lack shared-jaw coordination. All models leave errors above 1.2 mm, so most jaw variation comes from something absent from all of them. Vowels are the obvious candidate, since they move the jaw and none of the models includes them. Other limits are one speaker, sensor heights standing in for a rotating jaw, a session-wide median standing in for neutral, and mostly short isolated items. The engine's timing and trajectories were not tested.
+
+### Next
+
+Add a vowel task that uses the jaw before testing again, and make tongue tip height alone a required baseline. PB2007 has now been used, so it cannot serve as an untouched test set for a revised model. Use MOCHA-TIMIT for that.
