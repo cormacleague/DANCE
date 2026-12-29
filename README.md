@@ -1,8 +1,12 @@
 # DANCE
 
-**How can the same closure movement arise from different combinations of lip and jaw motion?** DANCE is an experimental toolkit for studying speech gestures. Its first two demonstrations let you change how motion is distributed across articulators and how a prosodic boundary changes the time available for movement.
+**Dynamic Articulatory Network and Coordination Environment**
 
-This is an early research preview for students, instructors, and model reviewers. Both examples use synthetic inputs. They make predictions about simplified mathematical systems. Agreement with human speech remains an open question.
+Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue can already be moving toward the vowel. DANCE takes its name from the way these gestures overlap and coordinate in time.
+
+DANCE is an experimental toolkit for teaching and studying articulatory phonology and task dynamics. The first two experiments ask how the lips and jaw can produce the same amount of closure in different ways, and how slowing a gesture schedule near a prosodic boundary changes the resulting movements.
+
+**Early research preview.** Both experiments use synthetic inputs. The numerical checks test the implementation. How well the models predict human speech remains an open question.
 
 ## Try the timing experiment
 
@@ -34,7 +38,18 @@ At 100 ms both conditions reach 5.450531 mm of closure. Increasing jaw cost from
 
 GL-01 assigns constant shares under the current starting conditions. A simple proportional model can reproduce them exactly. The next useful experiment needs a condition where competing models disagree, such as imposing a second task that shares the jaw. Specify the predictions before collecting or inspecting test data.
 
-The longer-term goal is to test predictions of held-out articulator trajectories from a supplied gesture schedule and independent calibration. The [research roadmap](docs/design.md) includes proposed methods for that study. A native app, linguistic planner, contact mechanics, and acoustic synthesis remain future work. DANCE is independent of TaDA. No equivalence or institutional endorsement is claimed.
+## Where DANCE is headed
+
+The goal is to let students and researchers edit a gestural score, see how the articulators move, and compare those predictions with recordings of speech. A score specifies which gestures are active and when.
+
+- **Build an interactive score editor.** Move a gesture earlier or later and inspect synchronized plots of activation, movement, and velocity. Start with a native macOS app and bring the same experiments to the browser.
+- **Model coordination across gestures.** Use networks of coupled oscillators to generate candidate timings. Explore how consonants coordinate with a vowel and how prominence and phrase boundaries affect timing.
+- **Test predictions against measured movement.** Compare simulated lip and jaw trajectories with electromagnetic articulography (EMA) recordings from utterances held out of model fitting. Test whether the model improves on simple proportional allocation.
+- **Connect gestures to sound.** Explore how phonetic input and recorded speech can suggest editable scores. Add acoustic synthesis once the vocal tract geometry and sound sources have been independently tested.
+
+The [research roadmap](docs/design.md) describes the proposed models, validation criteria, and development sequence.
+
+DANCE is independent of TaDA. No equivalence or institutional endorsement is claimed.
 
 [Review guide](REVIEW.md) · [Research roadmap and references](docs/design.md) · [Timing model](docs/timing.md)
 
