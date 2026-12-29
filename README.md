@@ -32,6 +32,16 @@ See the [equations, assumptions, and checks](docs/engine.md). The engine has bee
 
 A [first empirical test](docs/validation.md#results-on-pb2007) of the shared-jaw rule used articulography from one French speaker. It showed no demonstrated advantage over a constant share of lip closure. Tongue tip height alone predicted the jaw slightly better.
 
+## Plan the timing of *pie*
+
+Coupled oscillators can set the timing. In [the *pie* example](engine/examples/pie.json), the lips and tongue are planned to start together, so the tongue is already lowering when the lips meet. In [*spy*](engine/examples/spy.json), two consonants compete for the vowel and the /p/ starts later.
+
+    node engine/pie.cjs pie.svg
+
+![Gestures and simulated movement for pie](docs/pie.svg)
+
+The movement parameters are synthetic. See [what is specified, what follows, and how it compares with published movement](docs/planning.md).
+
 ## One question for the classroom and the lab
 
 Can you tell how much the jaw moved just by watching the lips close?
@@ -61,9 +71,11 @@ From the repository root, use Python 3 with NumPy and SciPy, a C++17 compiler na
     node tests/engine.cjs
     python3 tests/engine.py
     python3 tests/validation.py
+    node tests/planner.cjs
+    python3 tests/planner.py
     node gl03/batch.cjs
 
-The first seven commands should print PASS. The batch command prints a three-condition table. GL-01 compares an exact C++ transition against a separate constrained ODE integration. GL-02 checks the JavaScript embedded in the demo. The cross-check compares 324 events with C++, checks ramp convergence, and tests 45 shared-jaw schedules. For interface tests install Playwright for Python and Chromium with `python -m pip install playwright` and `python -m playwright install chromium`, then run `python tests/browser.py`.
+The first nine commands should print PASS. The batch command prints a three-condition table. GL-01 compares an exact C++ transition against a separate constrained ODE integration. GL-02 checks the JavaScript embedded in the demo. The cross-check compares 324 events with C++, checks ramp convergence, and tests 45 shared-jaw schedules. For interface tests install Playwright for Python and Chromium with `python -m pip install playwright` and `python -m playwright install chromium`, then run `python tests/browser.py`.
 
 To generate GL-01 trajectories in seconds, millimeters, and millimeters per second, run
 

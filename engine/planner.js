@@ -1,0 +1,109 @@
+'use strict';
+// Model PHASE/1. Coupled phase oscillators that write a DANCE-score/1.
+// A lag is how far one oscillator runs behind another. See docs/planning.md.
+const DancePlanner=(()=>{
+  const SCHEMA='DANCE-graph/1', MODEL='PHASE/1', RAD=Math.PI/180;
+  const fail=msg=>{throw new RangeError(msg)};
+  const finite=(v,lo,hi,name)=>Number.isFinite(v)&&v>=lo&&v<=hi?v:fail('Invalid '+name);
+  function keys(o,allowed,name){
+    if(!o||typeof o!=='object'||Array.isArray(o))fail('Invalid '+name);
+    for(const k of Object.keys(o))if(!allowed.includes(k))fail('Unknown field '+name+'.'+k);
+  }
+  const wrap=x=>x-2*Math.PI*Math.round(x/(2*Math.PI));
+  function check(g){
+    keys(g,['schema','model','title','lead_ms','duration_ms','articulators','tasks','clock','oscillators','couplings'],'graph');
+    if(g.schema!==SCHEMA)fail('Unsupported schema '+g.schema);
+    if(g.model!==MODEL)fail('Unsupported model '+g.model);
+    finite(g.lead_ms,0,10000,'lead_ms');
+    if(!Array.isArray(g.oscillators)||!g.oscillators.length||g.oscillators.length>50)fail('Invalid oscillators');
+    if(!Array.isArray(g.couplings)||g.couplings.length>500)fail('Invalid couplings');
+    const index=new Map();
+    g.oscillators.forEach((o,i)=>{
+      keys(o,['id','hz','start_lag_deg','gestures'],'oscillator');
+      if(typeof o.id!=='string'||!o.id||index.has(o.id))fail('Invalid or repeated oscillator id');
+      index.set(o.id,i);
+      finite(o.hz,.1,20,'hz');finite(o.start_lag_deg??0,-720,720,'start_lag_deg');
+      if(!Array.isArray(o.gestures))fail('Invalid gestures');
+      for(const x of o.gestures){
+        finite(x.on_deg,0,3600,'on_deg');finite(x.off_deg,0,3600,'off_deg');
+        if(x.off_deg<=x.on_deg)fail('Gesture '+x.id+' has no duration');
+      }
+    });
+    const edges=g.couplings.map(c=>{
+      keys(c,['from','to','lag_deg','strength'],'coupling');
+      if(!index.has(c.from)||!index.has(c.to)||c.from===c.to)fail('Invalid coupling '+c.from+' to '+c.to);
+      return {from:index.get(c.from),to:index.get(c.to),
+        target:finite(c.lag_deg,-360,360,'lag_deg')*RAD,k:finite(c.strength,1e-3,1000,'strength')};
+    });
+    return edges;
+  }
+  // Integrate lags in a frame turning at the mean frequency until they lock.
+  function settle(graph,{step=.5,limit=60}={}){
+    finite(step,.01,5,'step');finite(limit,.1,600,'limit');
+    const edges=check(graph),n=graph.oscillators.length;
+    const omega=graph.oscillators.map(o=>2*Math.PI*o.hz),mean=omega.reduce((a,b)=>a+b)/n;
+    let lag=graph.oscillators.map(o=>(o.start_lag_deg??0)*RAD);
+    const rate=x=>{
+      const v=omega.map(w=>mean-w);
+      for(const {from,to,target,k} of edges){
+        const pull=k*Math.sin(x[to]-x[from]-target);
+        v[to]-=pull;v[from]+=pull;
+      }
+      return v;
+    };
+    const add=(x,y,c)=>x.map((e,i)=>e+c*y[i]);
+    // Keep a fast coupling resolved regardless of its strength.
+    const total=edges.reduce((s,e)=>s+e.k,0),h=Math.min(step/1000,.1/Math.max(1,total));
+    let t=0;
+    for(;;){
+      const a=rate(lag);
+      if(Math.max(...a.map(Math.abs))<1e-11)break;
+      if(t>limit)fail('Oscillators did not lock within '+limit+' s');
+      const b=rate(add(lag,a,h/2)),c=rate(add(lag,b,h/2)),d=rate(add(lag,c,h));
+      lag=lag.map((x,i)=>x+h/6*(a[i]+2*b[i]+2*c[i]+d[i]));
+      t+=h;
+    }
+    const error=edges.map(e=>wrap(lag[e.to]-lag[e.from]-e.target));
+    // Unwrap along couplings, taking each target as given, so 180 stays after.
+    const order=Array(n).fill(null);
+    order[0]=0;
+    for(let pass=0;pass<n;pass++)edges.forEach((e,i)=>{
+      const d=e.target+error[i];
+      if(order[e.from]!==null&&order[e.to]===null)order[e.to]=order[e.from]+d;
+      if(order[e.to]!==null&&order[e.from]===null)order[e.from]=order[e.to]-d;
+    });
+    if(order.includes(null))fail('Coupling graph is not connected');
+    // Potential curvature with the first lag fixed. All pivots must be positive.
+    const M=Array.from({length:n},()=>Array(n).fill(0));
+    edges.forEach((e,i)=>{
+      const c=e.k*Math.cos(error[i]);
+      M[e.from][e.from]+=c;M[e.to][e.to]+=c;M[e.from][e.to]-=c;M[e.to][e.from]-=c;
+    });
+    const scale=Math.max(1e-300,...edges.map(e=>e.k));
+    for(let i=1;i<n;i++){
+      if(!(M[i][i]>1e-7*scale))fail('Oscillators rest at an unstable phase. Change start_lag_deg');
+      for(let r=i+1;r<n;r++){
+        const f=M[r][i]/M[i][i];
+        for(let c=i;c<n;c++)M[r][c]-=f*M[i][c];
+      }
+    }
+    edges.forEach((e,i)=>{
+      if(Math.abs(order[e.to]-order[e.from]-e.target-error[i])>1e-6)
+        fail('Settled order conflicts with the targets around a loop. Change start_lag_deg');
+    });
+    const first=Math.min(...order);
+    return {hz:mean/(2*Math.PI),lag_deg:order.map(x=>(x-first)/RAD),settled_s:t,
+      couplings:graph.couplings.map((c,i)=>({...c,settled_deg:(edges[i].target+error[i])/RAD,error_deg:error[i]/RAD}))};
+  }
+  function plan(graph,options){
+    const locked=settle(graph,options),ms=1000/(360*locked.hz);
+    const gestures=graph.oscillators.flatMap((o,i)=>o.gestures.map(({on_deg,off_deg,...rest})=>({
+      ...rest,on:graph.lead_ms+(locked.lag_deg[i]+on_deg)*ms,off:graph.lead_ms+(locked.lag_deg[i]+off_deg)*ms})));
+    const score={schema:'DANCE-score/1',model:'TD-linear/1',duration_ms:graph.duration_ms,
+      articulators:graph.articulators,tasks:graph.tasks,gestures,clock:graph.clock??[]};
+    if(graph.title!==undefined)score.title=graph.title;
+    return {...locked,score};
+  }
+  return {SCHEMA,MODEL,settle,plan};
+})();
+if(typeof module!=='undefined')module.exports=DancePlanner;

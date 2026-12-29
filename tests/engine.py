@@ -124,6 +124,9 @@ example = json.loads((ROOT / 'engine/examples/overlap.json').read_text())
 example['duration_ms'] = 400
 example['initial'] = {k: {a['id']: 0. for a in example['articulators']} for k in 'qv'}
 scores.append(example)
+for name in ('pie', 'spy'):  # Planned from coupling graphs.
+    text = subprocess.check_output(['node', ROOT / 'engine/run.cjs', '--score', ROOT / f'engine/examples/{name}.json'], text=True)
+    scores.append(dict(json.loads(text), duration_ms=400))
 for score in scores:
     for g in score['gestures']:
         g.setdefault('zeta', 1), g.setdefault('weight', 1), g.setdefault('ramp', 0)

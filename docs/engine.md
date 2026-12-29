@@ -61,7 +61,7 @@ Run `node tests/engine.cjs` and `python tests/engine.py`. Largest differences on
 | GL-02, 81 rectangular settings | 4.1 × 10⁻⁹ mm or ms |
 | GL-02, 3 ramped settings, against its own midpoint method | 6.7 × 10⁻⁷ mm |
 | GL-03, 45 schedules, all articulators | 6.0 × 10⁻¹⁰ mm |
-| 24 random scores and the example, against DOP853 | 1.8 × 10⁻⁷ mm, 1.2 × 10⁻⁵ mm/s |
+| 24 random scores and three examples, against DOP853 | 1.8 × 10⁻⁷ mm, 1.2 × 10⁻⁵ mm/s |
 
 The published GL-01 endpoints are reproduced to their printed precision. The Python check is separate code. It solves for accelerations and multipliers together, integrates the clock as an ODE, and finds event times by quadrature. It found a real error during development. Steps that straddled the gain cap were wrong by up to 1.6 × 10⁻⁵ mm until integration was split there.
 
@@ -85,4 +85,4 @@ GL-03 reports a refit error of 0.203 mm for lip-only sharing at ±50 ms. The eff
 
 - `engine/dynamics.js` has no dependencies and loads in Node or with a script tag. The labs are unchanged and still run their own code.
 - To move a lab over, call `DanceEngine.run(DanceEngine.convert['GL-03'](parameters))`. Keep the lab's model ID until its saved files have been compared.
-- Coupled oscillators should write `on` and `off` into this format. Geometry with a changing Jacobian needs a new model ID.
+- [Coupled oscillators](planning.md) write `on` and `off` into this format. Geometry with a changing Jacobian needs a new model ID.

@@ -24,5 +24,7 @@ jobs:
       - run: node tests/engine.cjs
       - run: python tests/engine.py
       - run: python tests/validation.py
+      - run: node tests/planner.cjs
+      - run: python tests/planner.py
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser.py
