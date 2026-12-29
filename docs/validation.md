@@ -58,3 +58,18 @@ The held shared-jaw model is a special case of the regression. Beating the const
 6. Publish the outcome either way.
 
 GL-03's synthetic trials separate the models by about 0.2 to 0.25 mm over a window that includes rest. A real effect of that size would fall below this threshold. The study may well be inconclusive, and that should be known before it starts.
+
+## Amendments before the first run
+
+Dated 29 December 2026. At this point the archive had been downloaded (MD5 `af891c214c730071348bb0851be7ead1`, matching Zenodo). File formats, channel percentiles, median heights by phone, and token counts had been inspected. No model had been fitted and no jaw prediction computed.
+
+1. **Units and direction.** Values are in cm and are converted to mm. Height increases upward: median incisor height is lowest in /a/, and median tongue tip height is highest in /t d n l/.
+2. **Lip channels are swapped in the corpus README.** It calls PAR11 the lower lip and PAR12 the upper lip. PAR11 lies about 2 cm *above* PAR12, and in /p b m/ PAR11 falls while PAR12 rises. We take PAR12 as the lower lip. Closure is L = PAR12 − PAR11.
+3. **Tokens.** 85 qualify, from 44 items. No sample is missing and no window leaves its recording. Items with the same phone string count as one sentence for folds and resampling.
+4. **Fitting.** Least squares with every token weighted equally. Cost h lies in (0, 1000].
+5. **Released model.** A task is active from 50 ms before its labeled consonant to 50 ms after it. Lips only: j = L/(1 + 2h). Tip only: j = T/(1 + h). Both: the shared solution. Neither: j = 0.
+6. **Size worth reporting.** The threshold stays at 0.5 mm, now with a source. [Savariaux et al. (2017)](https://doi.org/10.1044/2016_JSLHR-S-15-0223) report a local 95% range of about 1 mm for distances between sensors on Carstens and NDI systems, or roughly ±0.5 mm. Only the abstract, retrieved from PubMed, was read. The system used for PB2007 is not stated in its README. Results are also compared with 1 mm. Jaw noise is the median, over training items, of the standard deviation of incisor height in the first 100 ms.
+7. **Shuffled control.** Replace T with the trace from a different item containing the same ordered consonant pair, stretched to the token's length. Use only tokens that have such a partner. Refit and repeat 50 times. Compare with the unshuffled result on the same tokens.
+8. **Sensitivity, secondary.** Repeat with a free intercept in each model, and with 20 other fold assignments. These cannot change the primary conclusion.
+
+Fold and resampling seed: 20261229. Resamples: 10,000.
