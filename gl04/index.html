@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DANCE · Vocal tract geometry</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 4% 44px;max-width:1290px;background:#f5f5ef;color:#163d40;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,nav,.line,.actions,.presets{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,.line{justify-content:space-between}
+header{padding:16px 0;border-bottom:1px solid #cedbd3}strong{font-size:22px;letter-spacing:-1px}
+a{color:#006660}nav a,nav b{padding:6px 10px;font-size:14px}nav b{border-radius:7px;background:#deebe4}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.2;letter-spacing:-1.5px;margin:3px 0 8px}
+p{margin:6px 0 14px}small,.tag{font-size:12px;color:#506964}.tag{letter-spacing:1.4px;font-weight:700;margin-top:18px}
+.grid{display:grid;grid-template-columns:minmax(234px,26%) 1fr;gap:16px;margin-top:14px}
+section,aside,details{background:white;border:1px solid #d6ded9;border-radius:14px;padding:18px;min-width:0}
+h2{font-size:16px;margin:0}button{background:white;border:1px solid #bbcfc9;border-radius:7px;padding:9px 12px;color:inherit;cursor:pointer;font:600 13px system-ui}
+button:hover{background:#deefe9}button[aria-pressed=true]{background:#006861;border-color:#006861;color:white}
+label{display:block;margin-top:13px;font-weight:600;font-size:14px}output{color:#006861;float:right}input[type=range]{width:100%;margin:8px 0 2px;accent-color:#007267}
+.actions{border-top:1px solid #d6ded9;padding-top:14px;margin-top:18px}.actions button{padding:8px}
+#status,#warning{color:#934026;font-size:13px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 175px;align-items:center;gap:12px}
+svg{width:100%;display:block;font:14px system-ui;fill:#345658;cursor:crosshair;touch-action:pan-y}
+#tract{max-height:345px;background:#f8faf7;border-radius:10px}
+#sites{display:grid;gap:8px}#sites button{padding:10px;text-align:left;white-space:normal}#sites b{font-size:19px;display:block}#sites button span{font-weight:400;font-size:12px}
+#sites button.active{border-color:#b97014;background:#fff6e5;color:#72430d}
+#area{height:142px;font-size:11px}
+#inspect{padding:7px 10px;background:#fff6e5;color:#70430d;font-weight:550;font-size:13px;border-radius:7px}
+#station{margin-top:0}#stationLabel{margin:0;font-size:12px}
+details{margin-top:16px}summary{font-weight:600;cursor:pointer}
+@media(max-width:940px){.top{display:block}#sites{grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0}#sites button{padding:6px}#sites b{font-size:16px}}
+@media(max-width:760px){body{padding:0 3% 25px}header{padding:9px 0}nav{gap:3px}nav a,nav b{font-size:12px;padding:5px}.grid{display:flex;flex-direction:column;gap:10px}section{order:-1}section,aside{padding:10px}#controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}label{font-size:12px}#sites b{font-size:14px}#sites button span{font-size:11px}.presets{gap:5px}.presets button{padding:7px;font-size:12px}#tract{max-height:250px}#area{height:120px}}
+</style><link rel="stylesheet" href="../audio/panel.css">
+</head><body>
+<header><div class="dance-name"><strong>DANCE</strong><span>Dynamic Articulatory Network and Coordination Environment</span></div><nav><a href="../gl02/index.html">Boundary timing</a><a href="../gl03/index.html">Sharing the jaw</a><b>Vocal tract</b></nav></header>
+<main><div class="tag">GL-04 &nbsp; / &nbsp; SCHEMATIC MODEL</div>
+<h1>Vocal tract geometry</h1>
+<p>Where does the airway narrow? Change a posture, inspect the cross sections, and listen to the effect on a steady voiced source.</p>
+<div id="presets" class="presets"></div>
+<div class="grid">
+<aside><div class="line"><h2>Posture</h2><button id="reset">Reset</button></div>
+<div id="controls"></div><p><small>Centers are distances along the curved reference wall from the glottis. Positive jaw angles open the mouth.</small></p>
+<div class="actions"><button id="save">Save run</button><button id="open">Open run</button><input hidden type="file" id="file" accept=".json"><button id="csv">Export CSV</button></div>
+<div role="status" id="status"></div></aside>
+<section>
+<div class="top"><svg id="tract" role="img" aria-label="Schematic profile facing right with selected cross section in amber" viewBox="0 0 500 333"></svg>
+<div><h2>Regional minima</h2><small>Choose a gap to inspect</small><div id="sites"></div></div></div>
+<div id="warning" role="status"></div>
+<div id="sound"></div>
+<div class="line"><h2>Estimated area · mm²</h2><small id="length"></small></div>
+<svg id="area" role="img" aria-label="Circular area estimate by distance from glottis to lips"></svg>
+<label id="stationLabel" for="station">Inspect a section</label><input type="range" id="station" min="1" max="44" value="32">
+<div id="inspect"></div>
+</section></div>
+<details><summary>Reading the model</summary>
+<p>Teal shows the airway. The dashed line marks the neutral inner wall. The amber line marks the selected section. The tongue and jaw outlines are guides. Each regional button finds the smallest gap in a fixed range, even if the minimum lies at the edge of that range.</p>
+<p>Raised tongue regions and a rotated jaw change the local gap. Each gap acts as the diameter of an assumed circular tube. Actual vocal tracts have more complex cross sections. These are synthetic postures with sustained voicing, without measured anatomy, turbulence, or a contact solver.</p>
+<p>The comparison plays a neutral posture with the same F0. A half-millimeter minimum diameter keeps the acoustic calculation stable. The plot reports geometric area before this adjustment.</p>
+<a href="https://github.com/cormacleague/DANCE/blob/main/docs/geometry.md">Geometry equations</a> · <a href="https://github.com/cormacleague/DANCE/blob/main/docs/synthesis.md">Acoustic assumptions</a>
+</details></main>
+<script src="../audio/engine.js"></script><script src="../audio/panel.js"></script>
+<script src="geometry.js"></script><script src="app.js"></script></body></html>

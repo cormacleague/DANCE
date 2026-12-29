@@ -5,7 +5,7 @@ Research design 0.1 · 29 December 2026 · Independent implementation proposal
 
 **First claim worth testing.** Given a fully specified gestural score and independently calibrated geometry, how accurately does a shared task controller predict the division of movement between the upper lip, lower lip, and jaw on previously unseen utterances? This is narrower than synthesizing a language. It makes a scientific prediction that can fail even if the animation looks excellent.
 
-**Status.** GL-01 verifies a reduced linear system. See [GL-02](timing.md) for the boundary experiment and [GL-03](sharing.md) for the fixed two-task projection. The full controller, Mac application, empirical benchmarks, and linguistic profiles are proposed work. No TaDA software was run. No human observations were used. “Verified” below applies only to the indicated tests. This is a targeted source review, not a systematic review or a claim of novelty.
+**Status.** GL-01 verifies a reduced linear system. See [GL-02](timing.md) for the boundary experiment and [GL-03](sharing.md) for the fixed two-task projection. [GL-04](geometry.md) is a separate synthetic geometry demonstration. The full controller, Mac application, empirical benchmarks, and linguistic profiles are proposed work. No TaDA software was run. No human observations were used. “Verified” below applies only to the indicated tests. This is a targeted source review, not a systematic review or a claim of novelty.
 
 ### 1. What to preserve from the existing work
 
@@ -24,7 +24,7 @@ Research design 0.1 · 29 December 2026 · Independent implementation proposal
 | [ArtiSynth](https://www.artisynth.org/Demo/IntegratedFaceTongueJaw) and [Pink Trombone](https://github.com/IMAGINARY/pink-trombone) | Biomechanical and interactive acoustic modeling at very different levels | Keep contact mechanics and acoustic previews separately labeled. Neither follows from a sagittal drawing alone. |
 | [EMU-webApp](https://ips-lmu.github.io/The-EMU-SDMS-Manual/chap-emu-webApp.html) | Gesture landmark detection in measured signals | Provide editable landmark definitions and explicit links to the signals used to derive them. |
 
-**Rights and independence.** Haskins lists TaDA as unsupported, for noncommercial use, with permission required for redistribution. Use published descriptions to write original code and examples. Keep an inventory of software, geometric assets, dictionaries, data, and their permissions. Obtain clearance before bundling third-party material. Check the exact [VTL release and license](https://www.vocaltractlab.de/index.php?page=vocaltractlab-download) before deciding on linkage. No third-party source, speaker model or dictionary is bundled here.
+**Rights and independence.** Haskins lists TaDA as unsupported, for noncommercial use, with permission required for redistribution. Use published descriptions to write original code and examples. Keep an inventory of software, geometric assets, dictionaries, data, and their permissions. Obtain clearance before bundling third-party material. Check the exact [VTL release and license](https://www.vocaltractlab.de/index.php?page=vocaltractlab-download) before deciding on linkage. The [acoustic preview](synthesis.md) adapts Pink Trombone with its MIT notice retained. No external speaker model or dictionary is bundled.
 
 ### 2. Architecture and data model
 

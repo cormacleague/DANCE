@@ -2,15 +2,21 @@
 
 **Dynamic Articulatory Network and Coordination Environment**
 
-[**GL-03 · Sharing the jaw**](https://cormacleague.github.io/DANCE/gl03/) · [**GL-02 · Boundary timing**](https://cormacleague.github.io/DANCE/gl02/)
+[**GL-04 · Vocal tract geometry**](https://cormacleague.github.io/DANCE/gl04/) · [**GL-03 · Sharing the jaw**](https://cormacleague.github.io/DANCE/gl03/) · [**GL-02 · Boundary timing**](https://cormacleague.github.io/DANCE/gl02/)
 
 Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue can already be moving toward the vowel. DANCE takes its name from the way these gestures overlap and coordinate in time.
 
-DANCE is a browser-based lab for exploring how speech gestures share articulators. Three synthetic experiments are the first steps toward a toolkit for phonetics teaching and scientific modeling. The long-term goal is to cover the full functionality of [TaDA](https://www.haskinslaboratories.org/tada) independently, without MATLAB.
+DANCE is a browser-based lab for exploring how speech gestures share articulators. Four synthetic experiments are the first steps toward a toolkit for phonetics teaching and scientific modeling. The long-term goal is to cover the full functionality of [TaDA](https://www.haskinslaboratories.org/tada) independently, without MATLAB.
 
-**Research preview.** GL-01 verifies a linear allocation model. GL-02 explores boundary timing. GL-03 adds overlapping lip and tongue tip targets with prescribed timing. The numerical tests check the implementation. Predictive accuracy on individual speakers remains unknown.
+**Research preview.** GL-01 verifies a linear allocation model. GL-02 explores boundary timing. GL-03 adds overlapping lip and tongue tip targets with prescribed timing. GL-04 links a schematic vocal tract to sound. The numerical tests check the implementation. Predictive accuracy on individual speakers remains unknown.
 
-## Start with [Sharing the jaw](https://cormacleague.github.io/DANCE/gl03/)
+## Listen to the [vocal tract](https://cormacleague.github.io/DANCE/gl04/)
+
+Choose **High front**, play the trial, and compare with **Neutral**. Try moving the tongue tip or extending the lips at the same F0. Select a cross section to see its location, gap, and estimated area. Export the shape as CSV or the sound as WAV.
+
+The browser experiments use a [local adaptation of Pink Trombone](docs/synthesis.md) by Neil Thapen. GL-02 and GL-03 use simplified movement-to-area mappings. GL-04 uses its own [schematic geometry](docs/geometry.md). Sound illustrates the consequences of those assumptions. It has not been validated against a speaker. For offline use keep the audio directory alongside the experiment folders.
+
+## Explore [Sharing the jaw](https://cormacleague.github.io/DANCE/gl03/)
 
 Select **Together**. A constant lip share refitted to the simulated jaw now gives zero error. Select **Tip leads** or **Tip lags**. Can the same kind of refit still follow the jaw? Compare it with the fixed share from an isolated lip task.
 
@@ -41,9 +47,10 @@ From the repository root, use Python 3 with NumPy and SciPy, a C++17 compiler na
     python3 gl01/check.py
     node gl02/check.cjs
     node tests/models.cjs
+    node tests/acoustics.cjs
     node gl03/batch.cjs
 
-The first three commands should print PASS. The batch command prints a three-condition table. GL-01 compares an exact C++ transition against a separate constrained ODE integration. GL-02 checks the JavaScript embedded in the demo. The cross-check compares 324 events with C++, checks ramp convergence, and tests 45 shared-jaw schedules. For interface tests install Playwright for Python and Chromium with `python -m pip install playwright` and `python -m playwright install chromium`, then run `python tests/browser.py`.
+The first four commands should print PASS. The batch command prints a three-condition table. GL-01 compares an exact C++ transition against a separate constrained ODE integration. GL-02 checks the JavaScript embedded in the demo. The cross-check compares 324 events with C++, checks ramp convergence, and tests 45 shared-jaw schedules. For interface tests install Playwright for Python and Chromium with `python -m pip install playwright` and `python -m playwright install chromium`, then run `python tests/browser.py`.
 
 To generate GL-01 trajectories in seconds, millimeters, and millimeters per second, run
 
@@ -77,7 +84,7 @@ See the [TaDA coverage checklist](REVIEW.md#tada-coverage-checklist) for what re
 - **Build an interactive score editor.** Edit which gestures are active and when, and inspect synchronized plots of activation, movement, and velocity. Develop in the browser first. Plan desktop versions for Windows, macOS, and Linux with the same model definitions and saved runs.
 - **Model coordination across gestures.** Use networks of coupled oscillators to generate candidate timings. Explore how consonants coordinate with a vowel and how prominence and phrase boundaries affect timing.
 - **Test predictions against measured movement.** Compare simulated lip and jaw trajectories with electromagnetic articulography (EMA) recordings from utterances held out of model fitting. Test whether the model improves on simple proportional allocation.
-- **Connect gestures to sound.** Explore how phonetic input and recorded speech can suggest editable scores. Evaluate [synthesis options](docs/synthesis.md) once the vocal tract geometry and sound sources have been independently tested.
+- **Connect gestures to sound.** Explore how phonetic input and recorded speech can suggest editable scores. Test [the acoustic preview](docs/synthesis.md) against independent geometry and sound measurements before using it to make speech predictions.
 
 The [research roadmap](docs/design.md) describes the proposed models, validation criteria, and development sequence.
 
@@ -87,4 +94,4 @@ DANCE is independent of TaDA. No equivalence or institutional endorsement is cla
 
 ## License and citation
 
-[MIT](LICENSE). For research use, please cite [DANCE](CITATION.cff) and report the experiment, commit, and saved settings.
+[MIT](LICENSE). The [adapted acoustic engine](audio/engine.js) retains Neil Thapen’s 2017 MIT notice. For research use, please cite [DANCE](CITATION.cff) and report the experiment, commit, and saved settings.

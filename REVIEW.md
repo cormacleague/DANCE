@@ -21,13 +21,17 @@ Full functional coverage is a development goal. Use the [Haskins overview](https
 | Score editing and prosodic timing | Partial. GL-02 adjusts a fixed pair of gestures, ramps, and a local clock. | Load a score independently, edit timing, ramps, targets, and weights, apply a π gesture, and reopen the edited score without losing the original. |
 | Task dynamics and articulator trajectories | Partial. GL-03 shares a jaw between two linear tasks with fixed constraints. | Run overlapping constrictions with shared articulators. Compare task and articulator trajectories separately under matched assumptions. |
 | Synchronized inspection and animation | Partial. GL-02 provides plots, playback, and a time cursor. | At one cursor time, check agreement among activation, trajectories, tract shape, area function, and numerical readouts. |
-| File interchange, synthesis, and playback | GL-02 and GL-03 save settings and export CSV. GL-03 also supports batch replay. TaDA interchange and audio are planned. | Test graph and score round trips, trajectory exports, HLSyn-compatible output, and acoustic playback and export. Identify any external software required. |
+| File interchange, synthesis, and playback | GL-02 and GL-03 save settings and export CSV. GL-03 also supports batch replay. GL-02 through GL-04 support voiced previews and WAV export. TaDA interchange remains planned. | Test graph and score round trips, trajectory exports, HLSyn-compatible output, and acoustic playback and export. Identify any external software required. |
 
 Report workflow coverage, file compatibility, and numerical agreement separately. A working editor alone establishes neither file compatibility nor model equivalence. For any numerical comparison, document the reference version, inputs, units, initial conditions, and tolerances. Mark comparisons you could not run as unverified.
 
 ## Try to falsify GL-03
 
 Derive the weighted projection independently. Test whether a lip-only refit fails at staggered onsets and whether a two-input linear baseline reproduces every schedule. Explain how removing a constraint at offset would alter the predictions. Check that replaying a browser run from the command line reproduces the exported traces.
+
+## Review the acoustic preview and GL-04
+
+At fixed F0, test for identical GL-03 samples when only jaw cost changes and for differences with onset lag. Compare GL-04 exported wall coordinates with reported gaps. Check the tube length as protrusion changes. Separate the plotted area from the acoustic floor at contact. Inspect numerical stability and audible artifacts at extremes. Identify which conclusions would require independent anatomy, airflow, or acoustic data.
 
 ## Evaluate the proposed extensions
 

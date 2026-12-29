@@ -18,8 +18,8 @@ label{display:block;margin-top:20px;font-weight:600;font-size:14px}output{color:
 svg{width:100%;display:block;touch-action:pan-y;cursor:crosshair}#read{font-size:13px;background:#f5f6ef;padding:9px;border-radius:7px}
 details{margin-top:16px}summary{font-weight:600;cursor:pointer}details p{margin:10px 0}
 @media(max-width:800px){.grid{display:flex;flex-direction:column}aside,section{padding:12px}aside{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}aside>*:first-child,.span{grid-column:1/-1}aside hr{display:none}aside p{margin:5px 0}label{margin-top:10px}.stats div{padding:6px}.legend{gap:8px}nav a,nav b{padding:5px;font-size:12px}.stats small{font-size:11px}}
-</style></head>
-<body><header><strong>DANCE</strong><nav><a href="../gl02/index.html">Boundary timing</a><b>Sharing the jaw</b></nav></header>
+</style><link rel="stylesheet" href="../audio/panel.css"></head>
+<body><header><div class="dance-name"><strong>DANCE</strong><span>Dynamic Articulatory Network and Coordination Environment</span></div><nav><a href="../gl04/index.html">Vocal tract</a><a href="../gl02/index.html">Boundary timing</a><b>Sharing the jaw</b></nav></header>
 <main><div class="kicker">GL-03 &nbsp; / &nbsp; SYNTHETIC EXPERIMENT</div>
 <h1>Sharing the jaw</h1><p>Can lip closure alone predict jaw movement? Shift the tongue tip gesture and watch the three predictions separate.</p>
 <div class="grid"><aside>
@@ -32,7 +32,7 @@ details{margin-top:16px}summary{font-weight:600;cursor:pointer}details p{margin:
 <div class="buttons span"><button id="save">Save run</button><button id="open">Open run</button><input hidden type="file" id="file" accept=".json"><button class="primary" id="csv">CSV</button></div><small class="span" role="status" id="status"></small>
 </aside><section>
 <div class="stats" aria-live="polite"><div><small>Score overlap</small><b id="overlap"></b></div><div><small>Fixed RMSE</small><b id="fixed"></b></div><div><small>Refit RMSE</small><b id="fit"></b></div></div>
-<div class="legend"><span>Shared jaw</span><span class="fixed">Fixed share</span><span class="fit">Refitted share</span></div>
+<div id="sound"></div><div class="legend"><span>Shared jaw</span><span class="fixed">Fixed share</span><span class="fit">Refitted share</span></div>
 <svg id="chart" role="img" aria-label="Gesture intervals, lip and tongue tip displacement, and three predictions for jaw displacement over 600 milliseconds"></svg>
 <input type="range" min="0" max="600" value="220" id="time" aria-label="Inspect time in milliseconds">
 <div id="read"></div><small>RMSE is the root mean square difference from the simulated shared jaw across 0–600 ms. All distances in mm.</small>
@@ -41,4 +41,4 @@ details{margin-top:16px}summary{font-weight:600;cursor:pointer}details p{margin:
 <p>Two targets share one jaw. Lip closure is 6 mm and tongue tip elevation is 4 mm. Both use the same critically damped response (40 rad/s), including the return to zero. The colored bars show target intervals. Movement can persist after a bar ends.</p>
 <p>For lip closure L, tip elevation T, and jaw cost h, the shared jaw is (L + 2T)/(3 + 2h). The other articulators can compensate in either direction. Even outside a target interval, its task remains controlled toward zero. Lag is prescribed. No timing planner, contact, or anatomical geometry is included.</p>
 <p id="shares"></p><p><a href="https://github.com/cormacleague/DANCE/blob/main/docs/sharing.md">Equations, baselines, and limitations</a> · <a href="https://github.com/cormacleague/DANCE">Source</a></p></details>
-</main><script src="model.js"></script><script src="app.js"></script></body></html>
+</main><script src="../audio/engine.js"></script><script src="../audio/panel.js"></script><script src="model.js"></script><script src="app.js"></script></body></html>

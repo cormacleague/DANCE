@@ -41,6 +41,7 @@ function draw(){
   inspect();
 }
 function update(){
+  sound.stop();
   p=Object.fromEntries(fields.map(k=>[k,+el(k).value]));
   result=sharedJaw(p);
   for(const k of fields) el('o'+k).textContent=(k==='lag'&&p.lag>0?'+':'')+p[k]+(k==='cost'?'':' ms');
@@ -55,13 +56,14 @@ function update(){
 }
 for(const k of fields) el(k).oninput=update;
 for(const button of document.querySelectorAll('[data-lag]')) button.onclick=()=>{el('lag').value=button.dataset.lag;update()};
-el('time').oninput=inspect;
+el('time').oninput=()=>{sound.stop();inspect()};
 chart.onpointerdown=e=>{
+  sound.stop();
   el('time').value=Math.round(600*(e.clientX-chart.getBoundingClientRect().left-44)/(chart.clientWidth-58));
   inspect();
 };
 window.onresize=draw;
-el('reset').onclick=()=>{for(const k of [...fields,'time']) el(k).value=el(k).defaultValue;update()};
+el('reset').onclick=()=>{sound.restore();for(const k of [...fields,'time']) el(k).value=el(k).defaultValue;update()};
 function download(ext,data){
   const a=document.createElement('a');
   a.download='DANCE-GL03.'+ext;
@@ -70,20 +72,27 @@ function download(ext,data){
   setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 el('csv').onclick=()=>download('csv',jawCSV(p));
-el('save').onclick=()=>download('json',JSON.stringify({model:'GL-03/1',parameters:p,cursor_ms:+el('time').value},null,2));
+el('save').onclick=()=>download('json',JSON.stringify({model:'GL-03/1',audio:sound.settings(),parameters:p,cursor_ms:+el('time').value},null,2));
 el('open').onclick=()=>el('file').click();
 el('file').onchange=async()=>{
   const file=el('file').files[0];
   if(!file)return;
   try{
     if(file.size>20000)throw Error();
-    const {model,parameters:q,cursor_ms:t}=JSON.parse(await file.text());
+    const {model,audio,parameters:q,cursor_ms:t}=JSON.parse(await file.text());
     if(model!=='GL-03/1'||!Number.isInteger(t)||t<0||t>600||!fields.every(k=>Number.isInteger(q[k])))throw Error();
     sharedJaw(q);
+    sound.restore(audio);
     for(const k of fields)el(k).value=q[k];
     el('time').value=t;
     update();
   }catch{el('status').textContent='Invalid GL-03 run. Settings unchanged.'}
   el('file').value='';
 };
+const sound=soundPanel({
+  lab:'GL03', comparison:'Synchronous',
+  note:'Voiced preview from lip and tip motion. Jaw cost alone leaves both unchanged.',
+  frames:other=>(other?sharedJaw({...p,lag:0}):result).rows.map(r=>DanceAudio.proxy(r.lip,r.tip)),
+  seek:t=>{el('time').value=t;inspect()}
+});
 update();

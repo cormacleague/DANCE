@@ -1,0 +1,14 @@
+#sound{background:#f1f7f4;padding:12px 14px;border:1px solid #d0e2dc;border-radius:10px;margin:12px 0;font:14px/1.5 system-ui;color:#183b3c}
+.soundrow{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.soundrow b{margin-right:4px}
+.soundrow button,.soundrow select{font:600 13px system-ui;color:#184743;background:white;border:1px solid #aec9c1;border-radius:7px;padding:8px 10px;width:auto;cursor:pointer}
+.soundrow button:hover{background:#dceee9}
+.soundrow #hear{background:#006861;border-color:#006861;color:white}
+.soundrow label{font-size:13px;margin:0 0 0 5px}
+#sound small{font:12px/1.35 system-ui;color:#425f60}
+#soundStatus{display:block;color:#953b61}
+@media(max-width:520px){.soundrow b{display:none}.soundrow button,.soundrow select{font-size:12px;padding:8px}.soundrow{gap:5px}#sound{padding:10px}}
+.dance-name{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dance-name strong{line-height:1.1}
+.dance-name span{display:block;font:500 12px/1.35 system-ui;color:#486666;letter-spacing:.05px;text-wrap:balance}
+@media(max-width:600px){.dance-name{width:100%}.dance-name span{font-size:11px}header nav{max-width:100%;margin-left:0}}

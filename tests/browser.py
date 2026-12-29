@@ -31,7 +31,8 @@ def trace():
 
 def open_lab(name):
     page.goto((ROOT / name / 'index.html').as_uri())
-    page.wait_for_selector('#read:not(:empty)')
+    page.wait_for_selector('#inspect:not(:empty)' if name == 'gl04' else '#read:not(:empty)')
+    expect(page.locator(".dance-name span")).to_have_text("Dynamic Articulatory Network and Coordination Environment")
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
 
@@ -113,6 +114,52 @@ with sync_playwright() as pw:
     page.set_viewport_size({'width': 1280, 'height': 900})
     page.click('a[href="../gl02/index.html"]')
     expect(page.locator('h1')).to_have_text('Boundary timing')
+    # Check real Web Audio playback and PCM files, including a narrow viewport.
+    import wave
+
+    def check_audio(milliseconds):
+        page.click('#hear')
+        expect(page.locator('#hear')).to_have_text('■ Stop')
+        expect(page.locator('#hear')).to_have_text('▶ Play trial')
+        expect(page.locator('#soundStatus')).to_be_empty()
+        with wave.open(str(download('#wav')), 'rb') as stream:
+            assert stream.getframerate() == 44100 and stream.getnchannels() == 1
+            assert stream.getsampwidth() == 2
+            assert stream.getnframes() == round(milliseconds*44.1)
+            assert any(stream.readframes(stream.getnframes()))
+
+    check_audio(500)
+    open_lab('gl03')
+    check_audio(600)
+    page.click('a[href="../gl04/index.html"]')
+    expect(page.locator('h1')).to_have_text('Vocal tract geometry')
+    page.set_viewport_size({'width': 390, 'height': 844})
+    open_lab('gl04')
+    check_audio(900)
+    page.get_by_role('button', name='Rounded lips').click()
+    page.select_option('#pitch', '200')
+    page.locator('#station').press('End')
+    expect(page.locator('#inspect')).to_contain_text('Gap 2.00 mm')
+    saved = json.loads(download('#save').read_text())
+    assert saved['section'] == 47 and saved['audio']['hz'] == 200
+    page.click('#reset')
+    load_run(saved)
+    expect(page.locator('#pitch')).to_have_value('200')
+    expect(page.locator('#station')).to_have_value('47')
+    load_run(dict(saved, section=48))
+    expect(page.locator('#status')).to_contain_text('Invalid')
+    page.locator('#lip').press('End')
+    table = trace()
+    assert len(table) == 47
+    assert float(table[-1]['area_mm2']) == 0
+    assert math.isclose(float(table[-1]['audio_area_mm2']), math.pi/16)
+    expect(page.locator('#warning')).to_contain_text('0.5 mm')
+    page.locator('#sites button').first.click()
+    expect(page.locator('#inspect')).to_contain_text('Body')
+    page.click('#compare')
+    expect(page.locator('#compare')).to_have_text('■ Stop')
+    page.click('#reset')
+    expect(page.locator('#compare')).to_have_text('▶ Neutral')
     assert not errors, errors
     browser.close()
 print('PASS browser controls, presets, export semantics and saved runs')

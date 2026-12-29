@@ -20,5 +20,6 @@ jobs:
       - run: python gl01/check.py
       - run: node gl02/check.cjs
       - run: node tests/models.cjs
+      - run: node tests/acoustics.cjs
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser.py
