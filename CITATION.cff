@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use DANCE in research, please cite the software and identify the experiment and commit you used."
+title: "DANCE: Dynamic Articulatory Network and Coordination Environment"
+authors:
+  - family-names: "League"
+    given-names: "Cormac"
+repository-code: "https://github.com/cormacleague/DANCE"
+license: MIT
+type: software

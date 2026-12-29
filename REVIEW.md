@@ -2,7 +2,7 @@
 
 Read the README first. In one sentence, state what you think DANCE predicts. Then inspect the implementation and report where that first impression was inaccurate.
 
-1. Reproduce both checks from a clean checkout. Record the revision, OS, compiler, Python, NumPy, SciPy, and Node versions. Distinguish executed tests from code inspection.
+1. Reproduce all checks from a clean checkout. Record the revision, OS, compiler, Python, NumPy, SciPy, and Node versions. Distinguish executed tests from code inspection.
 2. Derive the allocation from the constrained problem independently. Find a counterexample to constant shares, or specify exactly which assumptions force them. Which additional sensor would discriminate candidate models?
 3. Check the timing law against the primary paper. Derive the default event times independently or integrate the clock numerically. Test zero strength, maximum slowing, asymmetric placement, and the instant of release. Check the difference between a gesture offset and peak closure.
 4. Try to falsify an empirical claim. Identify any information leaking from the predicted channel into a calibration, timing input, or baseline. Propose a comparison that could fail even if every numerical test passes.
@@ -18,12 +18,16 @@ Full functional coverage is a development goal. Use the [Haskins overview](https
 | --- | --- | --- |
 | Orthography or phonetic transcription to coupling graph | Planned | Generate a graph from both inputs for a matched pronunciation. Trace each gesture and coupling to a language-specific rule or dictionary entry. |
 | Coupling graph to gestural score | Planned | Load a graph independently, inspect oscillator phases, save the initial conditions, and reproduce the timing. Check alternative stable solutions. |
-| Score editing and prosodic timing | Partial. GL-02 adjusts a fixed pair of gestures and a local clock. | Load a score independently, edit timing, ramps, targets, and weights, apply a π gesture, and reopen the edited score without losing the original. |
-| Task dynamics and articulator trajectories | Partial. GL-01 and GL-02 use a single linear closure task. | Run overlapping constrictions with shared articulators. Compare task and articulator trajectories separately under matched assumptions. |
+| Score editing and prosodic timing | Partial. GL-02 adjusts a fixed pair of gestures, ramps, and a local clock. | Load a score independently, edit timing, ramps, targets, and weights, apply a π gesture, and reopen the edited score without losing the original. |
+| Task dynamics and articulator trajectories | Partial. GL-03 shares a jaw between two linear tasks with fixed constraints. | Run overlapping constrictions with shared articulators. Compare task and articulator trajectories separately under matched assumptions. |
 | Synchronized inspection and animation | Partial. GL-02 provides plots, playback, and a time cursor. | At one cursor time, check agreement among activation, trajectories, tract shape, area function, and numerical readouts. |
-| File interchange, synthesis, and playback | GL-02 saves settings and exports CSV. TaDA interchange and audio are planned. | Test graph and score round trips, trajectory exports, HLSyn-compatible output, and acoustic playback and export. Identify any external software required. |
+| File interchange, synthesis, and playback | GL-02 and GL-03 save settings and export CSV. GL-03 also supports batch replay. TaDA interchange and audio are planned. | Test graph and score round trips, trajectory exports, HLSyn-compatible output, and acoustic playback and export. Identify any external software required. |
 
 Report workflow coverage, file compatibility, and numerical agreement separately. A working editor alone establishes neither file compatibility nor model equivalence. For any numerical comparison, document the reference version, inputs, units, initial conditions, and tolerances. Mark comparisons you could not run as unverified.
+
+## Try to falsify GL-03
+
+Derive the weighted projection independently. Test whether a lip-only refit fails at staggered onsets and whether a two-input linear baseline reproduces every schedule. Explain how removing a constraint at offset would alter the predictions. Check that replaying a browser run from the command line reproduces the exported traces.
 
 ## Evaluate the proposed extensions
 

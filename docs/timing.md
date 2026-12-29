@@ -9,3 +9,23 @@ Section 5 of the roadmap also proposes dτ/dt = 1/(1+γP(t)). That alternative u
 The score intervals are [120−D,120) and [160,160+D) ms. Both conditions share D. The code maps endpoints to physical time before applying the exact movement transition in seconds. The inactive interval allows movement back toward neutral. Velocity persists across each event. The 1 ms CSV sampling grid can miss the precise instant of an event. JSON includes the endpoint times.
 
 For jaw cost h, jaw displacement is z/(2h+1). Upper and jaw-relative lower lip displacements each equal h times that value. This algebraic allocation assumes constant costs and a start at rest at zero. GL-02 uses its own scalar calculation, with no general solver for changing costs. The two rectangular gestures and return law are simplifications. The demonstration does not reproduce the full published simulation or measure a speaker's boundary strength.
+
+## GL-02 v0.2 · Activation and movement
+
+A zero ramp preserves the analytic rectangular model and is used for v0.1 files. With ramp width R in score milliseconds, let d be distance to the nearest edge inside a gesture. Use a = (1 − cos(π min(1, d/R)))/2 inside and zero outside. Blend acceleration commands as a[ω²(6−z) − 2ωv] + (1−a)[−24²z − 48v]. The browser uses an explicit midpoint method at 0.05 ms in physical time for nonzero ramps. These are our choices. [Byrd & Saltzman (2003), Eqs. 2 and 4 and pp. 169–170](https://sail.usc.edu/~dbyrd/byrd_saltz_jphon03.pdf) motivate gradual activation and a variable clock. They discuss how increasing displacement can offset slowing in peak speed.
+
+Measure peak positive velocity on a 0.1 ms grid from each onset through the next onset, or 160 ms after the final offset. Walk backward and forward from that peak along the monotonic closing movement to obtain displacement and closing time. A window edge can truncate movement. Report no ratio for excursions ≤ 0.000001 mm. The ratio has units of inverse seconds and does not directly estimate physical stiffness. CSV traces sample every 1 ms, so extrema can differ slightly from the table. Column activation is fractional in v0.2.
+
+With default settings the first peak stays at 88.29 mm/s. For the second movement, slowing increases peak velocity from 28.99 to 50.50 mm/s as excursion increases from 1.55 to 3.01 mm. The ratio falls from 18.75 to 16.75 per second. Ramps do not guarantee lower peak velocity.
+
+## An exploratory comparison with recorded speech
+
+[Hermes et al. (2008), Table 2, p. 459](https://www.isca-archive.org/speechprosody_2008/hermes08_speechprosody.pdf#page=3) report electromagnetic articulography of German *Biber*. Compare the second reference closure with their background-focus closing means. The speakers' aperture is the distance between lip sensors. DANCE uses a scalar closure displacement. The ratios below divide reported means and may differ from averages of token ratios.
+
+| Source | Duration (ms) | Excursion (mm) | Peak (mm/s) | Peak / excursion (1/s) |
+| --- | ---: | ---: | ---: | ---: |
+| GL-02 reference | 74.4 | 1.55 | 28.99 | 18.75 |
+| DM | 68 | 5.2 | 128 | 24.62 |
+| AH | 70 | 5.0 | 114 | 22.80 |
+
+The simulated duration is close in scale while excursion and speed are much smaller. The study manipulates focus, and the simulation supplies two arbitrary lip pulses. This comparison uses published summaries only. It tests neither the boundary effect nor jaw allocation. Raw trajectories, matched materials, and independent calibration remain necessary.

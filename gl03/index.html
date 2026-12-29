@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DANCE · Sharing the jaw</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 4% 48px;max-width:1240px;background:#f4f5ef;color:#183b3c;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,nav,.line,.legend,.buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.line{justify-content:space-between}
+header{padding:17px 0;border-bottom:1px solid #d3dcd6}strong{font-size:21px;letter-spacing:-1px}
+a{color:#006660}nav a,nav b{padding:6px 10px;font-size:14px}nav b{border-radius:7px;background:#deebe4}
+h1{font-size:clamp(29px,4vw,42px);letter-spacing:-1.5px;margin:0}p{margin:4px 0 16px}small,.kicker{font-size:12px;color:#506964}.kicker{letter-spacing:1.4px;font-weight:700;margin-top:24px}
+.grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px}
+section,aside,details{background:white;border:1px solid #d6ded9;border-radius:14px;padding:18px}
+h2{font-size:16px;margin:0 0 10px}button{background:white;border:1px solid #bbcfc9;border-radius:7px;padding:9px;color:inherit;cursor:pointer;font:600 13px system-ui}
+button:hover,button[aria-pressed=true]{background:#e2f2ed;border-color:#00766a}.primary{background:#006861;color:white}.primary:hover{background:#004d49}
+label{display:block;margin-top:20px;font-weight:600;font-size:14px}output{color:#006861;float:right}input{width:100%;margin:10px 0;accent-color:#007267}
+.buttons{gap:4px}.buttons button{flex:1;padding:9px 3px}aside p{font-size:13px;color:#4e6867}hr{border:0;border-top:1px solid #dae3df;margin:20px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.stats div{background:#f0f6f3;border-radius:8px;padding:10px}.stats b{display:block;font-size:clamp(16px,2vw,23px)}
+.legend{gap:15px;font-size:13px;margin:14px 0}.legend span:before{display:inline-block;content:'';width:22px;border-top:3px solid #006c68;vertical-align:middle;margin-right:6px}.legend .fixed:before{border-top:2px dashed #953b61}.legend .fit:before{border-top:3px dotted #875100}
+svg{width:100%;display:block;touch-action:pan-y;cursor:crosshair}#read{font-size:13px;background:#f5f6ef;padding:9px;border-radius:7px}
+details{margin-top:16px}summary{font-weight:600;cursor:pointer}details p{margin:10px 0}
+@media(max-width:800px){.grid{display:flex;flex-direction:column}aside,section{padding:12px}aside{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}aside>*:first-child,.span{grid-column:1/-1}aside hr{display:none}aside p{margin:5px 0}label{margin-top:10px}.stats div{padding:6px}.legend{gap:8px}nav a,nav b{padding:5px;font-size:12px}.stats small{font-size:11px}}
+</style></head>
+<body><header><strong>DANCE</strong><nav><a href="../gl02/">Boundary timing</a><b>Sharing the jaw</b></nav></header>
+<main><div class="kicker">GL-03 &nbsp; / &nbsp; SYNTHETIC EXPERIMENT</div>
+<h1>Sharing the jaw</h1><p>Can lip closure alone predict jaw movement? Shift the tongue tip gesture and watch the three predictions separate.</p>
+<div class="grid"><aside>
+<div class="line"><h2>Gesture timing</h2><button id="reset">Reset</button></div>
+<div class="span buttons"><button data-lag="-50">Tip leads</button><button data-lag="0">Together</button><button data-lag="50">Tip lags</button></div>
+<div class="span"><label for="lag">Tip onset relative to lips <output id="olag"></output></label><input type="range" id="lag" min="-100" max="100" value="50"></div>
+<div><label for="duration">Duration <output id="oduration"></output></label><input type="range" id="duration" min="50" max="150" value="100"></div>
+<div><label for="cost">Jaw cost <output id="ocost"></output></label><input type="range" id="cost" min="1" max="10" value="3"></div>
+<hr><div class="span"><h2>Try “Together”</h2><p id="insight"></p><p>The fixed share comes from a lip-only model. The refit uses this trial’s entire jaw trace, so it cannot test prediction on new data.</p></div>
+<div class="buttons span"><button id="save">Save run</button><button id="open">Open run</button><input hidden type="file" id="file" accept=".json"><button class="primary" id="csv">CSV</button></div><small class="span" role="status" id="status"></small>
+</aside><section>
+<div class="stats" aria-live="polite"><div><small>Score overlap</small><b id="overlap"></b></div><div><small>Fixed RMSE</small><b id="fixed"></b></div><div><small>Refit RMSE</small><b id="fit"></b></div></div>
+<div class="legend"><span>Shared jaw</span><span class="fixed">Fixed share</span><span class="fit">Refitted share</span></div>
+<svg id="chart" role="img" aria-label="Gesture intervals, lip and tongue tip displacement, and three predictions for jaw displacement over 600 milliseconds"></svg>
+<input type="range" min="0" max="600" value="220" id="time" aria-label="Inspect time in milliseconds">
+<div id="read"></div><small>RMSE is the root mean square difference from the simulated shared jaw across 0–600 ms. All distances in mm.</small>
+</section></div>
+<details><summary>How the model works</summary>
+<p>Two targets share one jaw. Lip closure is 6 mm and tongue tip elevation is 4 mm. Both use the same critically damped response (40 rad/s), including the return to zero. The colored bars show target intervals. Movement can persist after a bar ends.</p>
+<p>For lip closure L, tip elevation T, and jaw cost h, the shared jaw is (L + 2T)/(3 + 2h). The other articulators can compensate in either direction. Even outside a target interval, its task remains controlled toward zero. Lag is prescribed. No timing planner, contact, or anatomical geometry is included.</p>
+<p id="shares"></p><p><a href="https://github.com/cormacleague/DANCE/blob/main/docs/sharing.md">Equations, baselines, and limitations</a> · <a href="https://github.com/cormacleague/DANCE">Source</a></p></details>
+</main><script src="model.js"></script><script src="app.js"></script></body></html>

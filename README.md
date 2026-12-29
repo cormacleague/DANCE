@@ -2,13 +2,19 @@
 
 **Dynamic Articulatory Network and Coordination Environment**
 
-[**Open the interactive DANCE demo**](https://cormacleague.github.io/DANCE/)
+[**GL-03 · Sharing the jaw**](https://cormacleague.github.io/DANCE/gl03/) · [**GL-02 · Boundary timing**](https://cormacleague.github.io/DANCE/gl02/)
 
 Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue can already be moving toward the vowel. DANCE takes its name from the way these gestures overlap and coordinate in time.
 
-DANCE is an experimental toolkit for phonetics classes and scientific modeling, grounded in articulatory phonology and task dynamics. Its long-term goal is to support the full functionality of [TaDA](https://www.haskinslaboratories.org/tada) in an independent implementation that runs without MATLAB. The first two experiments ask how the lips and jaw can produce the same amount of closure in different ways, and how slowing a gesture schedule near a prosodic boundary changes the resulting movements.
+DANCE is a browser-based lab for exploring how speech gestures share articulators. Three synthetic experiments are the first steps toward a toolkit for phonetics teaching and scientific modeling. The long-term goal is to cover the full functionality of [TaDA](https://www.haskinslaboratories.org/tada) independently, without MATLAB.
 
-**Early research preview.** Both experiments use synthetic inputs. The numerical checks test the implementation. How well the models predict human speech remains an open question.
+**Research preview.** GL-01 verifies a linear allocation model. GL-02 explores boundary timing. GL-03 adds overlapping lip and tongue tip targets with prescribed timing. The numerical tests check the implementation. Predictive accuracy on individual speakers remains unknown.
+
+## Start with [Sharing the jaw](https://cormacleague.github.io/DANCE/gl03/)
+
+Select **Together**. A constant lip share refitted to the simulated jaw now gives zero error. Select **Tip leads** or **Tip lags**. Can the same kind of refit still follow the jaw? Compare it with the fixed share from an isolated lip task.
+
+See the [derivation and baseline choices](docs/sharing.md). Save a run as JSON and replay one or more saved runs with `node gl03/batch.cjs run.json > traces.csv`.
 
 ## One question for the classroom and the lab
 
@@ -19,11 +25,12 @@ Can you tell how much the jaw moved just by watching the lips close?
 
 ## Try the timing experiment
 
-[Launch the timing experiment](https://cormacleague.github.io/DANCE/) in your browser. No installation is required. For offline use, download and extract the repository, then open `gl02/index.html` locally.
+[Launch the timing experiment](https://cormacleague.github.io/DANCE/gl02/) in your browser. No installation is required. For offline use, download and extract the repository, then open `gl02/index.html` locally.
 
 1. Select **Centered slowing**. Two 80 ms activations in score time each last about 94.97 ms in physical time. The intervening 40 ms interval stretches to 76.33 ms. The clock slows most near the middle of that interval.
 2. Select **Lower natural frequency only**. The activations keep their original durations. The slower approach to the target changes how far the closure progresses before release.
 3. Select **Higher jaw cost only**. The closure curves coincide. Compare the jaw traces to see what a closure measurement alone would miss.
+4. Increase **Ramp per edge**. Compare closing time, excursion, and peak velocity. Does the peak change in the same direction as peak divided by excursion?
 
 Save a JSON run to reopen the settings or export both traces as CSV. See [timing assumptions](docs/timing.md) for the meaning of each clock and the limits of the comparison.
 
@@ -33,8 +40,10 @@ From the repository root, use Python 3 with NumPy and SciPy, a C++17 compiler na
 
     python3 gl01/check.py
     node gl02/check.cjs
+    node tests/models.cjs
+    node gl03/batch.cjs
 
-Both commands should print PASS. GL-01 compares an exact C++ transition against a separate constrained ODE integration. GL-02 checks the JavaScript embedded in the demo. Neither test requires network access once dependencies are installed.
+The first three commands should print PASS. The batch command prints a three-condition table. GL-01 compares an exact C++ transition against a separate constrained ODE integration. GL-02 checks the JavaScript embedded in the demo. The cross-check compares 324 events with C++, checks ramp convergence, and tests 45 shared-jaw schedules. For interface tests install Playwright for Python and Chromium with `python -m pip install playwright` and `python -m playwright install chromium`, then run `python tests/browser.py`.
 
 To generate GL-01 trajectories in seconds, millimeters, and millimeters per second, run
 
@@ -45,17 +54,19 @@ At 100 ms both conditions reach 5.450531 mm of closure. Increasing jaw cost from
 
 ## What would count as progress?
 
-GL-01 assigns constant shares under the current starting conditions. A simple proportional model can reproduce them exactly. The next useful experiment needs a condition where competing models disagree, such as imposing a second task that shares the jaw. Specify the predictions before collecting or inspecting test data.
+GL-03 separates a lip-only refit from the shared-jaw model when onsets differ. A two-input linear model can still reproduce it exactly. The next empirical test should freeze baseline coefficients on training data, include staggered and synchronous trials, and compare held-out jaw errors with measured sensor uncertainty. Our [initial scale comparison](docs/timing.md#an-exploratory-comparison-with-recorded-speech) uses published lip measurements only.
 
 ## What DANCE draws from
 
-[TaDA](https://www.haskinslaboratories.org/tada) is the main reference for functionality. Its three linked models let a user begin with text, a coupling graph describing timing relationships, or a gestural score. DANCE aims to preserve all three entry points and support the full path from text to movement and sound. The two current experiments cover only small parts of that path.
+[TaDA](https://www.haskinslaboratories.org/tada) is the main reference for functionality. Its three linked models let a user begin with text, a coupling graph describing timing relationships, or a gestural score. DANCE aims to preserve all three entry points and support the full path from text to movement and sound. The current experiments cover only small parts of that path.
 
 | Reference | What inspires DANCE | What we plan to do with it |
 | --- | --- | --- |
 | [TaDA](https://www.haskinslaboratories.org/tada) | Linking linguistic structure, gesture timing, and articulator motion | Let users change one stage, hold the others fixed, and trace the effect through a reproducible run. |
 | [VocalTractLab](https://www.vocaltractlab.de/index.php?page=vocaltractlab-features) | Connecting vocal tract geometry to synthesized speech | Show how a change in a gesture affects constriction, tract shape, and sound. Document and test how controls translate between models. |
 | [PyPhonPlan](https://arxiv.org/abs/2603.16299) | Connecting dynamic neural fields to task dynamics | Compare alternative planning models under matched movement assumptions, with explicit mappings between their outputs. |
+| [FACTS](https://doi.org/10.1371/journal.pcbi.1011244) | Reading gestural scores and modeling feedback control | Separate the supplied score from assumptions about sensed and estimated state. |
+| [DYNARTmo](https://arxiv.org/abs/2511.08372) | Generating continuous movements from a gesture inventory and score | Compare how alternative movement generators realize a shared task. |
 
 The aim is to let a student take a browser exercise into a research workflow. A saved run should preserve the same equations, parameters, units, and timing when reopened in a desktop editor or repeated in a batch analysis. Researchers should be able to change one assumption and test its effect against measured speech.
 
@@ -63,10 +74,10 @@ See the [TaDA coverage checklist](REVIEW.md#tada-coverage-checklist) for what re
 
 ## Where DANCE is headed
 
-- **Build an interactive score editor.** Edit which gestures are active and when, and inspect synchronized plots of activation, movement, and velocity. Start with a native macOS app and bring the same experiments to the browser.
+- **Build an interactive score editor.** Edit which gestures are active and when, and inspect synchronized plots of activation, movement, and velocity. Develop in the browser first. Plan desktop versions for Windows, macOS, and Linux with the same model definitions and saved runs.
 - **Model coordination across gestures.** Use networks of coupled oscillators to generate candidate timings. Explore how consonants coordinate with a vowel and how prominence and phrase boundaries affect timing.
 - **Test predictions against measured movement.** Compare simulated lip and jaw trajectories with electromagnetic articulography (EMA) recordings from utterances held out of model fitting. Test whether the model improves on simple proportional allocation.
-- **Connect gestures to sound.** Explore how phonetic input and recorded speech can suggest editable scores. Add acoustic synthesis once the vocal tract geometry and sound sources have been independently tested.
+- **Connect gestures to sound.** Explore how phonetic input and recorded speech can suggest editable scores. Evaluate [synthesis options](docs/synthesis.md) once the vocal tract geometry and sound sources have been independently tested.
 
 The [research roadmap](docs/design.md) describes the proposed models, validation criteria, and development sequence.
 
@@ -74,4 +85,6 @@ DANCE is independent of TaDA. No equivalence or institutional endorsement is cla
 
 [Review guide](REVIEW.md) · [Research roadmap and references](docs/design.md) · [Timing model](docs/timing.md)
 
-This preview has no open-source license yet.
+## License and citation
+
+[MIT](LICENSE). For research use, please cite [DANCE](CITATION.cff) and report the experiment, commit, and saved settings.

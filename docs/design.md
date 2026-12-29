@@ -5,7 +5,7 @@ Research design 0.1 · 29 December 2026 · Independent implementation proposal
 
 **First claim worth testing.** Given a fully specified gestural score and independently calibrated geometry, how accurately does a shared task controller predict the division of movement between the upper lip, lower lip, and jaw on previously unseen utterances? This is narrower than synthesizing a language. It makes a scientific prediction that can fail even if the animation looks excellent.
 
-**Status.** The accompanying reference experiment verifies one reduced linear system numerically. The full controller, Mac application, empirical benchmarks, and linguistic profiles are proposed work. No TaDA software was run. No human observations were used. “Verified” below applies only to the indicated tests. This is a targeted source review, not a systematic review or a claim of novelty.
+**Status.** GL-01 verifies a reduced linear system. See [GL-02](timing.md) for the boundary experiment and [GL-03](sharing.md) for the fixed two-task projection. The full controller, Mac application, empirical benchmarks, and linguistic profiles are proposed work. No TaDA software was run. No human observations were used. “Verified” below applies only to the indicated tests. This is a targeted source review, not a systematic review or a claim of novelty.
 
 ### 1. What to preserve from the existing work
 
@@ -28,7 +28,7 @@ Research design 0.1 · 29 December 2026 · Independent implementation proposal
 
 ### 2. Architecture and data model
 
-Use a native SwiftUI document interface with AppKit where dense timeline interaction needs it. Put the deterministic model in a portable C++17 library behind a narrow C interface. Use a command-line runner for batch runs and continuous integration. Keep Python as an independent verification and analysis route. Later compile the supported numerical subset to WebAssembly. Record compiler and floating-point options. Run the same fixtures on Apple Silicon, Linux and the browser. Reject unsupported model IDs explicitly. Desktop and web may differ in batch size, fitting and available geometry. A shared model ID must have the same semantics.
+Develop the interactive editor in the browser first. Target Windows, macOS, and Linux for desktop builds. Put the deterministic model in a portable C++17 library behind a narrow C interface. Use a command-line runner for batch runs and continuous integration. Keep Python as an independent verification and analysis route. Later compile the supported numerical subset to WebAssembly. Record compiler and floating-point options. Run the same fixtures on Windows, macOS, Linux and the browser. Reject unsupported model IDs explicitly. Desktop and web may differ in batch size, fitting and available geometry. A shared model ID must have the same semantics.
 
 **Data flow**
 
@@ -154,15 +154,15 @@ GL-02 implements the clock with rate linear in activation described in [the timi
 
 **Recording.** Import audio and optional [MFA](https://montreal-forced-aligner.readthedocs.io/en/v3.4.1/user_guide/index.html) phone alignment. Phone intervals constrain timing only indirectly. [The 2012 analysis-by-synthesis study](https://pubmed.ncbi.nlm.nih.gov/23231127/) provides a precedent for refining a prototype score. Fit a restricted set of parameters first. Retain alternative solutions, fit residuals and uncertainties. Evaluate against withheld sensor data, not only the acoustic features optimized. [Lian et al. 2022](https://www.isca-archive.org/interspeech_2022/lian22b_interspeech.html) provides a separate data-driven decomposition approach whose components need an explicit correspondence test before being called phonological gestures.
 
-**Acoustics.** A computed area function needs independent geometric support. A fixed-source resonance preview cannot establish aspiration, nasal coupling, frication or voice onset. Include separate sources and aerodynamic assumptions for those claims. Validate acoustic landmarks against measured waveforms. Distinguish oral release, glottal aperture and the onset of periodic voicing. Recordings stay local by default.
+**Acoustics.** See [synthesis options](synthesis.md). A computed area function needs independent geometric support. A fixed-source resonance preview cannot establish aspiration, nasal coupling, frication or voice onset. Include separate sources and aerodynamic assumptions for those claims. Validate acoustic landmarks against measured waveforms. Distinguish oral release, glottal aperture and the onset of periodic voicing. Recordings stay local by default.
 
 ### 8. Development order and publication package
 
-1. **Native experiment viewer.** Load GL-01. Show a score, synchronized plots, schematic geometry, numerical inspector, and overlay of both allocations. A changed weight should alter the predicted jaw trace while preserving the closure trace. Save and reopen the complete run. Export lossless JSON and tidy CSV.
+1. **Browser experiment viewer.** Load GL-01. Show a score, synchronized plots, schematic geometry, numerical inspector, and overlay of both allocations. A changed weight should alter the predicted jaw trace while preserving the closure trace. Save and reopen the complete run. Export lossless JSON and tidy CSV.
 2. **Multiple tasks.** Add a second independently measurable task sharing the jaw. Test changes of active rank, conflicting commands, same-variable overlap, ramps and release to neutral. Show a per-task residual plot. Define separate historical and experimental model IDs.
 3. **Geometry and data.** Introduce speaker calibration, virtual sensors, nonlinear tongue and palate geometry, contact tests, and measured overlays. Add Praat TextGrid import/export with distinct tiers for overlapping events. Keep continuous trajectories and full precision in the native record.
 4. **Planning.** Add editable coupling graphs, convergence plots, timing and prosody comparators. Verify published qualitative phenomena under prespecified inputs and report sensitivity.
 5. **Empirical release.** Archive versioned software, tests, small redistributable fixtures, data-access instructions, exclusion log, fitted parameters, analysis scripts, figures generated from raw outputs, and a limitations statement. Ask an independent researcher to reproduce a figure from a clean machine. Version any corrections.
-6. **Web and automatic inputs.** Port verified modules with shared tests. Preserve model IDs and run provenance. Keep fitting, supported input size, and unsupported capabilities explicit.
+6. **Desktop builds and automatic inputs.** Port verified modules with shared tests. Preserve model IDs and run provenance. Keep fitting, supported input size, and unsupported capabilities explicit.
 
 A methods article can report software verification and clearly bounded benchmarks. A claim about human speech needs evidence matched to that claim. A score can illustrate a hypothesis before it can support inference about a speaker.
