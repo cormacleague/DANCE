@@ -9,3 +9,24 @@ Read the README first. In one sentence, state what you think DANCE predicts. The
 5. Save and reopen a run, compare JSON endpoints with CSV traces, and flag any labels that imply measured anatomy or data. Check citations against primary sources and give page or equation numbers. Flag inaccessible sources as unverified.
 
 For each finding give severity, file and function or section, a reproducible example, expected and observed behavior, and the smallest useful fix or test. Separate implementation bugs, model assumptions, unsupported claims, and usability concerns. Include unresolved questions. Independent reviewers should record their conclusions before seeing other reports.
+
+## TaDA coverage checklist
+
+Full functional coverage is a development goal. Use the [Haskins overview](https://www.haskinslaboratories.org/tada) and [Nam & Goldstein manual v0.91](https://static1.squarespace.com/static/6463dc0cc0fa823cfe25e5fd/t/647f8ea67dc58526b1a6b0a5/1686081191000/TADA_manual_v091.pdf) as starting points. Haskins lists software version 0.982. Record the version behind each observation and add missing workflows to this initial inventory.
+
+| Workflow | Current DANCE coverage | Example acceptance test for future work |
+| --- | --- | --- |
+| Orthography or phonetic transcription to coupling graph | Planned | Generate a graph from both inputs for a matched pronunciation. Trace each gesture and coupling to a language-specific rule or dictionary entry. |
+| Coupling graph to gestural score | Planned | Load a graph independently, inspect oscillator phases, save the initial conditions, and reproduce the timing. Check alternative stable solutions. |
+| Score editing and prosodic timing | Partial. GL-02 adjusts a fixed pair of gestures and a local clock. | Load a score independently, edit timing, ramps, targets, and weights, apply a π gesture, and reopen the edited score without losing the original. |
+| Task dynamics and articulator trajectories | Partial. GL-01 and GL-02 use a single linear closure task. | Run overlapping constrictions with shared articulators. Compare task and articulator trajectories separately under matched assumptions. |
+| Synchronized inspection and animation | Partial. GL-02 provides plots, playback, and a time cursor. | At one cursor time, check agreement among activation, trajectories, tract shape, area function, and numerical readouts. |
+| File interchange, synthesis, and playback | GL-02 saves settings and exports CSV. TaDA interchange and audio are planned. | Test graph and score round trips, trajectory exports, HLSyn-compatible output, and acoustic playback and export. Identify any external software required. |
+
+Report workflow coverage, file compatibility, and numerical agreement separately. A working editor alone establishes neither file compatibility nor model equivalence. For any numerical comparison, document the reference version, inputs, units, initial conditions, and tolerances. Mark comparisons you could not run as unverified.
+
+## Evaluate the proposed extensions
+
+- **Teaching.** Can a first-time student explain why identical closure traces can conceal different jaw movements? Identify a misleading label or a missing observation that would make the exercise harder.
+- **Research.** What information would be needed to rerun a classroom example in a batch experiment? Check whether the same inputs and measurement definitions are available to each competing model.
+- **Related tools.** Look for existing examples of each proposed extension. Cite the relevant version and source before making a claim of novelty. Distinguish a useful combination of capabilities from a new scientific method.
