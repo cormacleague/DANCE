@@ -1,8 +1,9 @@
 'use strict';
 // Model TD-linear/1. One score format and one controller for linear tasks.
+// TD-contact/1 adds one-sided contact to the same controller. See docs/airflow.md.
 // Interface: mm, ms and rad/s. Dynamics: seconds. See docs/engine.md.
 const DanceEngine=(()=>{
-  const SCHEMA='DANCE-score/1', MODEL='TD-linear/1';
+  const SCHEMA='DANCE-score/1', MODEL='TD-linear/1', CONTACT='TD-contact/1';
   const fail=msg=>{throw new RangeError(msg)};
   const finite=(v,lo,hi,name)=>Number.isFinite(v)&&v>=lo&&v<=hi?v:fail('Invalid '+name);
   function keys(o,allowed,name){
@@ -23,9 +24,9 @@ const DanceEngine=(()=>{
   }
   // Return a complete copy with every default written out. Never mutate input.
   function normalize(score){
-    keys(score,['schema','model','title','duration_ms','articulators','tasks','gestures','clock','initial'],'score');
+    keys(score,['schema','model','title','duration_ms','articulators','tasks','gestures','clock','initial','contacts'],'score');
     if(score.schema!==SCHEMA)fail('Unsupported schema '+score.schema);
-    if(score.model!==MODEL)fail('Unsupported model '+score.model);
+    if(score.model!==MODEL&&score.model!==CONTACT)fail('Unsupported model '+score.model);
     const articulators=list(score.articulators,'articulators',50).map(a=>{
       keys(a,['id','cost','omega'],'articulator');
       return {id:a.id,cost:finite(a.cost,1e-3,1e3,'cost'),omega:finite(a.omega,1,500,'neutral omega')};
@@ -66,10 +67,21 @@ const DanceEngine=(()=>{
       keys(given,names,'initial.'+k);
       return Object.fromEntries(names.map(n=>[n,finite(given[n]??0,-1e4,1e4,'initial state')]));
     };
-    const out={schema:SCHEMA,model:MODEL};
+    if(score.model===MODEL&&score.contacts!==undefined)fail('contacts need model '+CONTACT);
+    const contacts=score.model===MODEL?undefined:list(score.contacts,'contacts',10).map(c=>{
+      keys(c,['id','task','at','omega','zeta'],'contact');
+      if(!taskNames.includes(c.task))fail('Unknown task '+c.task);
+      return {id:c.id,task:c.task,at:finite(c.at,-1000,1000,'at'),
+        omega:finite(c.omega,1,1000,'contact omega'),zeta:finite(c.zeta??1,0,5,'contact zeta')};
+    });
+    if(contacts){
+      ids(contacts,'contact');
+      if(new Set(contacts.map(c=>c.task)).size<contacts.length)fail('One contact per task');
+    }
+    const out={schema:SCHEMA,model:score.model};
     if(score.title!==undefined)out.title=String(score.title);
     return {...out,duration_ms:finite(score.duration_ms,1,60000,'duration_ms'),
-      articulators,tasks,gestures,clock,initial:{q:start('q'),v:start('v')}};
+      articulators,tasks,gestures,clock,...(contacts&&{contacts}),initial:{q:start('q'),v:start('v')}};
   }
   // Closed forms for d(score)/d(physical) = 1 - alpha*cos^2(pi*(s-c)/(2w)).
   function makeClock(windows){
@@ -194,7 +206,17 @@ const DanceEngine=(()=>{
       }
       return {a:u,pivot};
     }
-    return {score,J,tasksAt,saturations,acceleration,clock:makeClock(score.clock)};
+    // Unit task acceleration spread by cost. Contact pushes and never pulls.
+    const contacts=(score.contacts??[]).map(c=>{
+      const i=score.tasks.findIndex(t=>t.id===c.task),row=J[i];
+      const push=(q,v)=>{
+        let z=-c.at,zd=0;
+        for(let j=0;j<n;j++){z+=row[j]*q[j];zd+=row[j]*v[j]}
+        return z>0?Math.max(0,c.omega**2*z+2*c.zeta*c.omega*zd):0;
+      };
+      return {push,spread:A.map((a,j)=>row[j]/a.cost/size[i]**2)};
+    });
+    return {score,J,tasksAt,saturations,acceleration,contacts,clock:makeClock(score.clock)};
   }
   function run(input,{step=.25,sample=1}={}){
     finite(step,1e-3,1,'step');finite(sample,.01,1000,'sample');
@@ -217,7 +239,9 @@ const DanceEngine=(()=>{
       const s=clock.score(t),control=model.tasksAt(s,active(t));
       const {a}=model.acceleration(q,v,control);
       const dot=(row,x)=>row.reduce((sum,c,i)=>sum+c*x[i],0);
-      rows.push({t,s,rate:clock.rate(s),q:[...q],v:[...v],
+      const push=model.contacts.map(c=>c.push(q,v));
+      model.contacts.forEach((c,i)=>{for(let e=0;e<n;e++)a[e]-=c.spread[e]*push[i]});
+      rows.push({t,s,rate:clock.rate(s),q:[...q],v:[...v],...(push.length&&{push}),
         tasks:control.map((c,i)=>({gain:c.gain,z:dot(J[i],q),v:dot(J[i],v),
           // Requested minus realized acceleration in mm/s^2, null when released.
           residual:c.gain?c.kx-c.k*dot(J[i],q)-c.b*dot(J[i],v)-dot(J[i],a):null}))});
@@ -227,22 +251,46 @@ const DanceEngine=(()=>{
     for(let i=1;i<marks.length;i++){
       const from=marks[i-1],to=marks[i],isOn=active((from+to)/2);
       const steps=Math.max(1,Math.ceil((to-from)/step-1e-9)),h=(to-from)/steps,k=h/1000;
-      const f=(x,y,t)=>{
+      // Fixed contact mode inside a step. A push below zero belongs to the event search.
+      const f=(x,y,t,touch)=>{
         const r=model.acceleration(x,y,model.tasksAt(clock.score(t),isOn));
         minPivot=Math.min(minPivot,r.pivot);
+        model.contacts.forEach((c,i)=>{
+          if(!touch[i])return;
+          const p=c.push(x,y);
+          for(let e=0;e<n;e++)r.a[e]-=c.spread[e]*p;
+        });
         return r.a;
       };
       const add=(x,y,c)=>x.map((e,j)=>e+c*y[j]);
+      const advance=(t,h,k,touch)=>{
+        const a1=f(q,v,t,touch);
+        const v2=add(v,a1,k/2),a2=f(add(q,v,k/2),v2,t+h/2,touch);
+        const v3=add(v,a2,k/2),a3=f(add(q,v2,k/2),v3,t+h/2,touch);
+        const v4=add(v,a3,k),a4=f(add(q,v3,k),v4,t+h,touch);
+        const x=q.map((q,e)=>q+k/6*(v[e]+2*v2[e]+2*v3[e]+v4[e]));
+        const y=v.map((v,e)=>v+k/6*(a1[e]+2*a2[e]+2*a3[e]+a4[e]));
+        for(let e=0;e<n;e++)if(!Number.isFinite(x[e])||!Number.isFinite(y[e]))fail('Unstable integration. Reduce step');
+        return [x,y];
+      };
+      const mode=(x,y)=>model.contacts.map(c=>c.push(x,y)>0);
+      const same=(a,b)=>a.every((x,i)=>x===b[i]);
       for(let j=0;j<steps;j++){
         const t=from+j*h;
-        const a1=f(q,v,t);
-        const v2=add(v,a1,k/2),a2=f(add(q,v,k/2),v2,t+h/2);
-        const v3=add(v,a2,k/2),a3=f(add(q,v2,k/2),v3,t+h/2);
-        const v4=add(v,a3,k),a4=f(add(q,v3,k),v4,t+h);
-        for(let e=0;e<n;e++){
-          q[e]+=k/6*(v[e]+2*v2[e]+2*v3[e]+v4[e]);
-          v[e]+=k/6*(a1[e]+2*a2[e]+2*a3[e]+a4[e]);
-          if(!Number.isFinite(q[e])||!Number.isFinite(v[e]))fail('Unstable integration. Reduce step');
+        let touch=mode(q,v),done=0,tries=0;
+        if(!touch.length){[q,v]=advance(t,h,k,touch);continue}
+        // Land on each contact change, then continue in the new mode.
+        while(done<h){
+          const left=h-done;
+          let next=advance(t+done,left,left/1000,touch);
+          if(same(mode(...next),touch)){[q,v]=next;break}
+          if(++tries>100)fail('Contact does not settle. Reduce step');
+          let lo=0,hi=left;
+          for(let i=0;i<50&&hi-lo>1e-9;i++){
+            const mid=(lo+hi)/2,x=advance(t+done,mid,mid/1000,touch);
+            if(same(mode(...x),touch))lo=mid;else{hi=mid;next=x}
+          }
+          [q,v]=next;done+=hi;touch=mode(q,v);
         }
       }
       if(to===samples[next]){record(to);next++}
@@ -253,10 +301,10 @@ const DanceEngine=(()=>{
   function csv({score,rows}){
     const head=['model','time_ms','score_ms','clock_rate',
       ...score.tasks.flatMap(t=>[t.id+'_gain',t.id+'_mm',t.id+'_mm_s',t.id+'_residual_mm_s2']),
-      ...score.articulators.flatMap(a=>[a.id+'_mm',a.id+'_mm_s'])];
-    return [head,...rows.map(r=>[MODEL,r.t,r.s,r.rate,
+      ...score.articulators.flatMap(a=>[a.id+'_mm',a.id+'_mm_s']),...(score.contacts??[]).map(c=>c.id+'_push_mm_s2')];
+    return [head,...rows.map(r=>[score.model,r.t,r.s,r.rate,
       ...r.tasks.flatMap(t=>[t.gain,t.z,t.v,t.residual??'']),
-      ...r.q.flatMap((x,i)=>[x,r.v[i]])])].map(r=>r.join(',')).join('\n');
+      ...r.q.flatMap((x,i)=>[x,r.v[i]]),...(r.push??[])])].map(r=>r.join(',')).join('\n');
   }
   // Existing experiments written as scores. Parameters match their JSON files.
   const lips=(cost,omega=24)=>['UL','LL','JAW'].map((id,i)=>({id,cost:i===2?cost:1,omega}));
@@ -283,6 +331,6 @@ const DanceEngine=(()=>{
         gestures:[...pulse('lip','LC',6,120),...pulse('tip','TTE',4,120+lag)]};
     }
   };
-  return {SCHEMA,MODEL,normalize,run,csv,convert};
+  return {SCHEMA,MODEL,CONTACT,normalize,run,csv,convert};
 })();
 if(typeof module!=='undefined')module.exports=DanceEngine;
