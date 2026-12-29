@@ -2,6 +2,8 @@
 
 **Dynamic Articulatory Network and Coordination Environment**
 
+[**Open the interactive DANCE demo**](https://cormacleague.github.io/DANCE/)
+
 Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue can already be moving toward the vowel. DANCE takes its name from the way these gestures overlap and coordinate in time.
 
 DANCE is an experimental toolkit for phonetics classes and scientific modeling, grounded in articulatory phonology and task dynamics. Its long-term goal is to support the full functionality of [TaDA](https://www.haskinslaboratories.org/tada) in an independent implementation that runs without MATLAB. The first two experiments ask how the lips and jaw can produce the same amount of closure in different ways, and how slowing a gesture schedule near a prosodic boundary changes the resulting movements.
@@ -17,7 +19,7 @@ Can you tell how much the jaw moved just by watching the lips close?
 
 ## Try the timing experiment
 
-Download and extract the repository, then open [gl02/index.html](gl02/index.html) locally in a browser. No server or installation is required.
+[Launch the timing experiment](https://cormacleague.github.io/DANCE/) in your browser. No installation is required. For offline use, download and extract the repository, then open `gl02/index.html` locally.
 
 1. Select **Centered slowing**. Two 80 ms activations in score time each last about 94.97 ms in physical time. The intervening 40 ms interval stretches to 76.33 ms. The clock slows most near the middle of that interval.
 2. Select **Lower natural frequency only**. The activations keep their original durations. The slower approach to the target changes how far the closure progresses before release.
