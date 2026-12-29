@@ -1,7 +1,8 @@
 'use strict';
 const get=id=>document.getElementById(id);
 const {controls,presets,neutral,shape}=Geometry;
-let p={...presets['High front']}, tract=shape(p), index=tract.tightest.i;
+const initialPosture=new URLSearchParams(location.search).get('start')==='neutral' ? neutral : presets['High front'];
+let p={...initialPosture}, tract=shape(p), index=tract.tightest.i;
 const sound=soundPanel({
   lab:'GL04', comparison:'Neutral',
   note:'Sustained vowel-like preview · 0.9 s · assumed circular sections.',
@@ -104,7 +105,7 @@ get('tract').onpointerdown=e=>{
   draw();
 };
 window.onresize=areaPlot;
-get('reset').onclick=()=>{p={...presets['High front']};sound.restore();update()};
+get('reset').onclick=()=>{p={...initialPosture};sound.restore();update()};
 function save(ext,data){
   const a=document.createElement('a');
   a.download='DANCE-GL04.'+ext;
