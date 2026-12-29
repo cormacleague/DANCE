@@ -37,6 +37,10 @@ Derive the partial-gain law in [the engine notes](docs/engine.md#equations) and 
 
 Derive the settled phases for *spy* by hand and compare them with `--plan`. Find a graph where the reported order is wrong but no error appears. Check which statements about *pie* in [the planning notes](docs/planning.md) were put in by the graph. Compare the full text of Löfqvist & Gracco (1999) with the summary there, which relies on the abstract.
 
+## Try to falsify the airflow model
+
+Check in the git history that the constants and comparisons in [the airflow notes](docs/airflow.md) were committed before any result. Look up the values marked as read through a summary. Find a published limit on glottal opening for voicing that would replace the assumed one. Find a setting within the stated ranges where *spy* has a longer voice onset time than *pie*.
+
 ## Review the acoustic preview and GL-04
 
 At fixed F0, test for identical GL-03 samples when only jaw cost changes and for differences with onset lag. Compare GL-04 exported wall coordinates with reported gaps. Check the tube length as protrusion changes. Separate the plotted area from the acoustic floor at contact. Inspect numerical stability and audible artifacts at extremes. Identify which conclusions would require independent anatomy, airflow, or acoustic data.

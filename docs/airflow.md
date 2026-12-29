@@ -2,7 +2,9 @@
 
 **Question.** Given the *pie* and *spy* movements, when could the vocal folds start vibrating after the lips open?
 
-Sections 1 to 4 were committed before any airflow was simulated. Results follow in a later commit. Nothing in sections 1 to 4 may be adjusted to improve the fit.
+Sections 1 to 4 were committed before any airflow was simulated. [Results](#5-results) were added in a later commit. Sections 1 to 4 have not been changed since, apart from this paragraph.
+
+**Outcome.** *Pie* has a longer VOT than *spy* under every setting tried. The base values, 81 and 8 ms, fall within published ranges. This is weak evidence, because the uncertain constants allow anything from 4 to 170 ms for *pie*.
 
 ## 1. Lip contact, `TD-contact/1`
 
@@ -76,3 +78,69 @@ Left out: vocal fold vibration itself, viscous loss, air and wall inertia, chang
 4. **Spread.** Report the smallest and largest VOT over all combinations. If they span more than the published ranges, the constants do not determine VOT, and passing 2 or 3 means little.
 
 Movement speed is synthetic. The rate at which the glottis closes was never fitted to speech, and VOT depends on it directly. Passing would show that published constants *can* give realistic VOT with these movements. It would not validate the model.
+
+## 5. Results
+
+    node engine/vot.cjs vot.svg
+
+![Lip opening, glottal area, and mouth pressure around release](vot.svg)
+
+| Condition | Lips meet (ms) | Lips part (ms) | Glottal peak after release (ms) | Glottal area at release (cm²) | VOT, base (ms) | VOT, all 972 settings (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| *Pie* as planned | 111 | 166 | 45 | 0.24 | 126 | 4 to 219 |
+| *Pie* retimed | 111 | 166 | 0 | 0.30 | **81** | 4 to 170 |
+| *Spy* | 219 | 277 | −121 | 0.07 | **8** | 3 to 52 |
+
+Retiming moved the glottal lag from 60° to 11°.
+
+| Planned comparison | Result |
+| --- | --- |
+| 1. *Pie* longer than *spy* at every setting | Passes, 0 failures in 972, with either *pie* |
+| 2. Retimed *pie* within 30 to 83 ms | Passes at 80.8 ms, near the upper edge |
+| 3. *Spy* within 7 to 34 ms | Passes at 7.8 ms, near the lower edge |
+| 4. Spread | **Wider than the published ranges.** The constants do not determine VOT. |
+
+Changing one constant at a time from the base:
+
+| Constant | *Pie* retimed (ms) | *Spy* (ms) |
+| --- | --- | --- |
+| Area limit for voicing, 0.054 / 0.12 / 0.27 cm² | 156 / 81 / 21 | 35 / 8 / 8 |
+| Peak glottal area, 0.2 / 0.3 / 0.4 cm² | 57 / 81 / 96 | 8 / 8 / 8 |
+| Lung pressure, 5 / 8 / 12 cm H₂O | 81 / 81 / 81 | 9 / 8 / 7 |
+| Pressure threshold, 3.0 / 4.8 cm H₂O | 81 / 81 | 8 / 10 |
+| Wall compliance, 0.20 / 0.68 ml/cm H₂O | 81 / 81 | 5 / 8 |
+| Lip width, 15 / 30 / 45 mm | 81 / 81 / 81 | 11 / 8 / 7 |
+| Contact stiffness, 100 / 150 / 300 rad/s | 81 / 81 / 81 | 7 / 8 / 11 |
+
+**What the model says.**
+
+- Two different things delay voicing. In *pie* it is the open glottis. Mouth pressure has mostly fallen within about 20 ms. In *spy* the glottis is nearly closed at release, and the delay is the time mouth pressure takes to fall.
+- The order of the two words is close to guaranteed by the timing that was put in. *Spy* opens the glottis with /s/, long before release. Check 1 shows that airflow does not overturn that. It does not explain why speakers time the glottis this way.
+- Contact shortens the simulated closure from 69 to 54 ms in *pie*, because the lips no longer pass through each other and have less distance to return.
+- *Pie* as first planned gives 126 ms, longer than any of the ten talkers in Theodore et al. This is a second reason to doubt its 60° glottal lag.
+
+**Checked afterwards, not planned.** The speed of glottal closing is synthetic. Changing the natural frequency of the glottis from 24 to 60 rad/s moves the VOT of retimed *pie* from 102 to 39 ms. Any published value could be matched this way, so matching one shows little.
+
+## 6. Mathematical verification
+
+`node tests/airflow.cjs` and `python tests/airflow.py`:
+
+- Without contact, the engine's output for *pie*, *spy*, and the overlap example is byte-identical to the previous version.
+- A held closure settles at the closed form in section 1 within 10⁻⁹ mm.
+- Pressure matches closed forms for steady flow, filling, and emptying. The largest filling error is 0.0005 cm H₂O.
+- An independent solver with event location agrees within 1.1 × 10⁻⁷ mm and 0.005 cm H₂O on four cases.
+
+These show that the equations are solved correctly. They are not evidence about speakers.
+
+## 7. A test that could fail
+
+Measure, in the same speaker, the glottal opening (for example by transillumination or endoscopy), mouth pressure, and the sound of *pie* and *spy* at several rates. Estimate the area limit from /h/ in that speaker, then freeze it. The model then predicts each token's VOT with nothing left to adjust.
+
+- In *pie*, VOT should follow the time the glottis takes to close, and hardly change with lung pressure.
+- In *spy*, VOT should follow the fall of mouth pressure.
+
+If lung pressure changes the VOT of *pie* at a matched glottal movement, the fixed area limit is wrong.
+
+## 8. Not included
+
+There is no sound. Voicing is marked as possible, never simulated. Aspiration noise, the release burst, and a tongue-shaped tract are the next steps toward hearing *pie*.

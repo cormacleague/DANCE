@@ -44,4 +44,10 @@ near(A.voice({...trace,glottis:ramp},s,k).vot,exact,1e-6);
 assert.equal(A.voice({...trace,glottis:flat(6)},s,k).vot,null);
 assert(A.voice({...trace,glottis:flat(0)},s,k).vot<20);
 assert.throws(()=>A.voice({...trace,closure:flat(3),glottis:flat(0)},s,k),/never meet/);
+// The values reported in docs/airflow.md. Contact also shortens the closure.
+const V=require('../engine/vot.cjs'),{study}=V,r=study();
+near(r.lag,11.2,.1);near(r.base['pie retimed'].release,165.6,.1);
+for(const [n,x] of [['pie as planned',126],['pie retimed',80.8],['spy',7.8]])near(r.base[n].vot,x,.1);
+assert.equal(r.grid.length,972);
+for(const n of ['pie as planned','pie retimed'])assert(r.grid.every(g=>g.vot.spy!==null&&g.vot[n]>g.vot.spy));
 console.log('PASS contact balance, steady flow, filling, emptying and voicing logic. Largest filling error',worst.toFixed(4),'cm H2O');

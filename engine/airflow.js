@@ -43,18 +43,20 @@ const DanceAirflow=(()=>{
     const lips=closure.map(z=>k.width/10*Math.max(0,gap-z)/10);
     const area=glottis.map(w=>k.modal+scale*Math.max(0,w));
     const P=pressure(t,area,lips,k);
-    // Both margins must be positive. Interpolate the later crossing.
-    const margin=i=>Math.min((k.lung-P[i]-k.threshold)/k.lung,(k.limit-area[i])/k.limit);
-    let vot=null;
-    const w=(release-t[open-1])/(t[open]-t[open-1]);
-    if(margin(open-1)+(margin(open)-margin(open-1))*w>0)vot=0;
-    else for(let i=open;i<t.length;i++)if(margin(i)>0){
-      const a=margin(i-1),b=margin(i);
-      vot=Math.max(0,(a<0?t[i-1]+(t[i]-t[i-1])*a/(a-b):t[i-1])-release);break;
-    }
-    return {release,vot,P,area,lips,
+    return {release,vot:onset({t,open,release,P,area},k),open,P,area,lips,
       glottal:t.map((_,i)=>flow(area[i],k.lung-P[i],k.density)),oral:t.map((_,i)=>flow(lips[i],P[i],k.density))};
   }
-  return {MODEL,BASE,orifice,pressure,voice};
+  // Both margins must be positive. Interpolate the later crossing.
+  function onset({t,open,release,P,area},k){
+    const margin=i=>Math.min((k.lung-P[i]-k.threshold)/k.lung,(k.limit-area[i])/k.limit);
+    const w=(release-t[open-1])/(t[open]-t[open-1]);
+    if(margin(open-1)+(margin(open)-margin(open-1))*w>0)return 0;
+    for(let i=open;i<t.length;i++)if(margin(i)>0){
+      const a=margin(i-1),b=margin(i);
+      return Math.max(0,(a<0?t[i-1]+(t[i]-t[i-1])*a/(a-b):t[i-1])-release);
+    }
+    return null;
+  }
+  return {MODEL,BASE,orifice,pressure,voice,onset};
 })();
 if(typeof module!=='undefined')module.exports=DanceAirflow;

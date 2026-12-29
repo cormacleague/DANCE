@@ -27,5 +27,7 @@ jobs:
       - run: python tests/validation.py
       - run: node tests/planner.cjs
       - run: python tests/planner.py
+      - run: node tests/airflow.cjs
+      - run: python tests/airflow.py
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser.py

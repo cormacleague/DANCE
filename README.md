@@ -8,7 +8,7 @@ Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue ca
 
 DANCE is a browser-based lab for exploring how speech gestures share articulators. Four synthetic experiments are the first steps toward a toolkit for phonetics teaching and scientific modeling. The long-term goal is to cover the full functionality of [TaDA](https://www.haskinslaboratories.org/tada) independently, without MATLAB.
 
-**Research preview.** GL-01 verifies a linear allocation model. GL-02 explores boundary timing. GL-03 adds overlapping lip and tongue tip targets with prescribed timing. GL-04 links a schematic vocal tract to sound. A score engine and an oscillator planner run from the command line. The numerical tests check the implementation. The one [test against a speaker](docs/validation.md#results-on-pb2007) so far did not support the shared-jaw rule.
+**Research preview.** GL-01 verifies a linear allocation model. GL-02 explores boundary timing. GL-03 adds overlapping lip and tongue tip targets with prescribed timing. GL-04 links a schematic vocal tract to sound. A score engine, an oscillator planner, and a simple airflow model run from the command line. The numerical tests check the implementation. The one [test against a speaker](docs/validation.md#results-on-pb2007) so far did not support the shared-jaw rule.
 
 ## Listen to the [vocal tract](https://cormacleague.github.io/DANCE/gl04/)
 
@@ -42,7 +42,17 @@ Coupled oscillators can set the timing. In [the *pie* example](engine/examples/p
 
 ![Gestures and simulated movement for pie](docs/pie.svg)
 
-The movement parameters are synthetic. The glottis opens later than published studies report. See [what is specified, what follows, and how it compares with published movement](docs/planning.md).
+The movement parameters are synthetic. The glottis opens later than published studies report, which the next section corrects. See [what is specified, what follows, and how it compares with published movement](docs/planning.md).
+
+## Predict when the voice starts
+
+Say *pie*, then *spy*, with a hand in front of your mouth. The puff of air in *pie* fills the gap between the lips opening and the voice starting. That gap is the voice onset time.
+
+    node engine/vot.cjs vot.svg
+
+DANCE now stops the lips when they meet and tracks air pressure in the mouth. With the glottis widest at release, as published studies describe, the model gives 81 ms for *pie* and 8 ms for *spy*. Both are within published ranges, but this is weak evidence. Constants the literature leaves uncertain allow 4 to 170 ms for *pie*. There is no aspiration sound yet. See [the model, sources, and planned comparisons](docs/airflow.md).
+
+![Lip opening, glottal area, and mouth pressure around release](docs/vot.svg)
 
 ## One question for the classroom and the lab
 
@@ -76,6 +86,8 @@ From the repository root, use Python 3 with NumPy and SciPy, a C++17 compiler na
     python3 tests/validation.py
     node tests/planner.cjs
     python3 tests/planner.py
+    node tests/airflow.cjs
+    python3 tests/airflow.py
     node gl03/batch.cjs
 
 Every command except the last should print PASS. The batch command prints a three-condition table. GL-01 compares an exact C++ transition against a separate constrained ODE integration. GL-02 checks the JavaScript embedded in the demo. The cross-check compares 324 events with C++, checks ramp convergence, and tests 45 shared-jaw schedules. For interface tests install Playwright for Python and Chromium with `python -m pip install playwright` and `python -m playwright install chromium`, then run `python tests/browser.py`.

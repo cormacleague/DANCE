@@ -14,7 +14,7 @@ The second and third commands accept JSON saved by the GL-02 and GL-03 labs. `--
 
 | Field | Meaning |
 | --- | --- |
-| `schema`, `model` | Must be `DANCE-score/1` and `TD-linear/1`. Anything else is rejected. |
+| `schema`, `model` | Must be `DANCE-score/1`, and `TD-linear/1` or [`TD-contact/1`](airflow.md). Anything else is rejected. |
 | `duration_ms` | Physical duration of the run |
 | `articulators` | `id`, movement `cost`, and natural frequency `omega` (rad/s) of the return to neutral |
 | `tasks` | `id` and `map`, the constant contribution of each articulator to the task |
@@ -134,4 +134,5 @@ GL-03 reports a refit error of 0.203 mm for lip-only sharing at ±50 ms. The eff
 
 - `engine/dynamics.js` has no dependencies and loads in Node or with a script tag. The labs are unchanged and still run their own code.
 - To move a lab over, call `DanceEngine.run(DanceEngine.convert['GL-03'](parameters))`. Keep the lab's model ID until its saved files have been compared.
+- `TD-contact/1` accepts an extra `contacts` list and adds [one-sided contact](airflow.md). `TD-linear/1` rejects that field and is unchanged.
 - [Coupled oscillators](planning.md) write `on` and `off` into this format. Geometry with a changing Jacobian needs a new model ID.
