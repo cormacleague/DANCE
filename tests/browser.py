@@ -86,8 +86,22 @@ with sync_playwright() as pw:
     data = json.loads(run.read_text())
     assert data['parameters'] == dict(cost=3, lag=-50, duration=100)
     exported = download('#csv').read_text()
-    assert exported.strip() == subprocess.check_output(
+    replayed = subprocess.check_output(
         ['node', ROOT / 'gl03/batch.cjs', run], text=True).strip()
+    # V8 versions can round exp differently. Require exact metadata and
+    # compare physical values with a 1e-12 mm absolute tolerance.
+    actual = list(csv.reader(exported.splitlines()))
+    expected_rows = list(csv.reader(replayed.splitlines()))
+    assert len(actual) == len(expected_rows) == 602
+    assert actual[0] == expected_rows[0]
+    max_error = 0
+    for i, (a, b) in enumerate(zip(actual[1:], expected_rows[1:])):
+        assert a[:7] == b[:7] and len(a) == len(b) == 15, (i, a, b)
+        for col in range(7, 15):
+            diff = abs(float(a[col]) - float(b[col]))
+            assert diff < 1e-12, (i, col, a[col], b[col])
+            max_error = max(max_error, diff)
+    print("Maximum browser vs Node difference (mm)", max_error)
     sample = list(csv.DictReader(exported.splitlines()))[120]
     assert float(sample['lip_mm']) == 0
     assert math.isclose(float(sample['jaw_mm']), 8*(1-3*math.exp(-2))/9)
@@ -97,7 +111,7 @@ with sync_playwright() as pw:
     load_run(dict(data, parameters={**data['parameters'], 'lag': -101}))
     expect(page.locator('#status')).to_contain_text('Invalid')
     page.set_viewport_size({'width': 1280, 'height': 900})
-    page.click('a[href="../gl02/"]')
+    page.click('a[href="../gl02/index.html"]')
     expect(page.locator('h1')).to_have_text('Boundary timing')
     assert not errors, errors
     browser.close()
