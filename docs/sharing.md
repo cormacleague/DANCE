@@ -4,7 +4,7 @@ The question is whether one fixed fraction of lip closure predicts the entire ja
 
 ## Exact solution
 
-Use millimeters and seconds. Lip closure L and tip elevation T each obey a critically damped, unit-mass system with natural angular frequency 40 rad/s. Targets step from zero to 6 and 4 mm respectively, then back to zero. Both tasks remain controlled throughout, including when the target is zero. A bar marks a nonzero target. This differs from dropping an inactive constraint as in GL-01. The normalized step response is 1 − (1 + 40t) exp(−40t) for positive t and zero otherwise. Subtract a delayed step at offset to get each pulse response.
+Use millimeters and seconds. Lip closure L and tip elevation T each obey a critically damped, unit-mass system with natural angular frequency 40 rad/s. Targets step from zero to 6 and 4 mm respectively, then back to zero. Both tasks remain controlled throughout, including when the target is zero. A bar marks a nonzero target. This differs from dropping an inactive constraint as in GL-01, and from [Saltzman & Munhall (1989)](https://doi.org/10.1207/s15326969eco0104_2), pp. 353–355. For research, [release idle tasks](engine.md#an-assumption-the-engine-makes-visible). The normalized step response is 1 − (1 + 40t) exp(−40t) for positive t and zero otherwise. Subtract a delayed step at offset to get each pulse response.
 
 Let u be downward upper lip displacement, l upward jaw-relative lower lip displacement, b upward jaw-relative tip displacement, and j upward jaw displacement. We impose L = u + l + j and T = b + j. Minimize u² + l² + b² + h j² for positive jaw cost h. Symmetry gives u = l = (L − j)/2. Substitution leaves (L − j)²/2 + (T − j)² + h j². The unique minimum is
 

@@ -23,6 +23,7 @@ jobs:
       - run: node tests/acoustics.cjs
       - run: node tests/engine.cjs
       - run: python tests/engine.py
+      - run: python tests/saltzman.py
       - run: python tests/validation.py
       - run: node tests/planner.cjs
       - run: python tests/planner.py

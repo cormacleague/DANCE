@@ -8,7 +8,7 @@ Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue ca
 
 DANCE is a browser-based lab for exploring how speech gestures share articulators. Four synthetic experiments are the first steps toward a toolkit for phonetics teaching and scientific modeling. The long-term goal is to cover the full functionality of [TaDA](https://www.haskinslaboratories.org/tada) independently, without MATLAB.
 
-**Research preview.** GL-01 verifies a linear allocation model. GL-02 explores boundary timing. GL-03 adds overlapping lip and tongue tip targets with prescribed timing. GL-04 links a schematic vocal tract to sound. The numerical tests check the implementation. The one [test against a speaker](docs/validation.md#results-on-pb2007) so far did not support the shared-jaw rule.
+**Research preview.** GL-01 verifies a linear allocation model. GL-02 explores boundary timing. GL-03 adds overlapping lip and tongue tip targets with prescribed timing. GL-04 links a schematic vocal tract to sound. A score engine and an oscillator planner run from the command line. The numerical tests check the implementation. The one [test against a speaker](docs/validation.md#results-on-pb2007) so far did not support the shared-jaw rule.
 
 ## Listen to the [vocal tract](https://cormacleague.github.io/DANCE/gl04/)
 
@@ -20,6 +20,8 @@ The browser experiments use a [local adaptation of Pink Trombone](docs/synthesis
 
 Select **Together**. A constant lip share refitted to the simulated jaw now gives zero error. Select **Tip leads** or **Tip lags**. Can the same kind of refit still follow the jaw? Compare it with the fixed share from an isolated lip task.
 
+This lab keeps the idle tongue tip under control, a simplification. For research we recommend [releasing idle tasks](docs/engine.md#an-assumption-the-engine-makes-visible), following Saltzman & Munhall (1989).
+
 See the [derivation and baseline choices](docs/sharing.md). Save a run as JSON and replay one or more saved runs with `node gl03/batch.cjs run.json > traces.csv`.
 
 ## Write your own score
@@ -28,26 +30,26 @@ See the [derivation and baseline choices](docs/sharing.md). Save a run as JSON a
 
     node engine/run.cjs engine/examples/overlap.json > traces.csv
 
-See the [equations, assumptions, and checks](docs/engine.md). The engine has been verified numerically. Its movements have not been tested against recorded speech.
+See the [equations, assumptions, and checks](docs/engine.md). The engine builds on the task dynamics of [Saltzman & Munhall (1989)](https://doi.org/10.1207/s15326969eco0104_2) and [departs from it in stated ways](docs/engine.md#checked-against-saltzman--munhall-1989). It has been verified numerically. Its movements have not been tested against recorded speech.
 
 A [first empirical test](docs/validation.md#results-on-pb2007) of the shared-jaw rule used articulography from one French speaker. It showed no demonstrated advantage over a constant share of lip closure. Tongue tip height alone predicted the jaw slightly better.
 
 ## Plan the timing of *pie*
 
-Coupled oscillators can set the timing. In [the *pie* example](engine/examples/pie.json), the lips and tongue are planned to start together, so the tongue is already lowering when the lips meet. In [*spy*](engine/examples/spy.json), two consonants compete for the vowel and the /p/ starts later.
+Coupled oscillators can set the timing. In [the *pie* example](engine/examples/pie.json), the lips and tongue body are set to start together, so the tongue is already lowering when the lips meet. In [*spy*](engine/examples/spy.json), two consonants compete for the vowel and the /p/ starts later.
 
     node engine/pie.cjs pie.svg
 
 ![Gestures and simulated movement for pie](docs/pie.svg)
 
-The movement parameters are synthetic. See [what is specified, what follows, and how it compares with published movement](docs/planning.md).
+The movement parameters are synthetic. The glottis opens later than published studies report. See [what is specified, what follows, and how it compares with published movement](docs/planning.md).
 
 ## One question for the classroom and the lab
 
 Can you tell how much the jaw moved just by watching the lips close?
 
 - **In a phonetics class**, predict what will happen when the model makes jaw movement more costly. Try **Higher jaw cost only** in the timing experiment. Compare the closure curves first, then the jaw curves. Which measurement lets you distinguish the two runs?
-- **In a modeling study**, ask whether the predicted division of movement holds up when a second gesture also uses the jaw. The proposed test compares competing predictions with jaw movements recorded independently of the lip measurements.
+- **In a modeling study**, ask whether the predicted division of movement holds up when a second gesture also uses the jaw. A [first test on one speaker](docs/validation.md#results-on-pb2007) found no demonstrated advantage for the shared-jaw rule.
 
 ## Try the timing experiment
 
@@ -70,12 +72,13 @@ From the repository root, use Python 3 with NumPy and SciPy, a C++17 compiler na
     node tests/acoustics.cjs
     node tests/engine.cjs
     python3 tests/engine.py
+    python3 tests/saltzman.py
     python3 tests/validation.py
     node tests/planner.cjs
     python3 tests/planner.py
     node gl03/batch.cjs
 
-The first nine commands should print PASS. The batch command prints a three-condition table. GL-01 compares an exact C++ transition against a separate constrained ODE integration. GL-02 checks the JavaScript embedded in the demo. The cross-check compares 324 events with C++, checks ramp convergence, and tests 45 shared-jaw schedules. For interface tests install Playwright for Python and Chromium with `python -m pip install playwright` and `python -m playwright install chromium`, then run `python tests/browser.py`.
+Every command except the last should print PASS. The batch command prints a three-condition table. GL-01 compares an exact C++ transition against a separate constrained ODE integration. GL-02 checks the JavaScript embedded in the demo. The cross-check compares 324 events with C++, checks ramp convergence, and tests 45 shared-jaw schedules. For interface tests install Playwright for Python and Chromium with `python -m pip install playwright` and `python -m playwright install chromium`, then run `python tests/browser.py`.
 
 To generate GL-01 trajectories in seconds, millimeters, and millimeters per second, run
 
@@ -86,7 +89,7 @@ At 100 ms both conditions reach 5.450531 mm of closure. Increasing jaw cost from
 
 ## What would count as progress?
 
-GL-03 separates a lip-only refit from the shared-jaw model when onsets differ. A two-input linear model can still reproduce it exactly. The next empirical test should freeze baseline coefficients on training data, include staggered and synchronous trials, and compare held-out jaw errors with measured sensor uncertainty. Our [initial scale comparison](docs/timing.md#an-exploratory-comparison-with-recorded-speech) uses published lip measurements only.
+GL-03 separates a lip-only refit from the shared-jaw model when onsets differ. A two-input linear model can still reproduce it exactly. The first test on recorded speech compared both with a constant share. The next one should add a vowel task, freeze baseline coefficients on training data, include staggered and synchronous trials, and compare held-out jaw errors with measured sensor uncertainty. Our [initial scale comparison](docs/timing.md#an-exploratory-comparison-with-recorded-speech) uses published lip measurements only.
 
 ## What DANCE draws from
 
@@ -97,7 +100,7 @@ GL-03 separates a lip-only refit from the shared-jaw model when onsets differ. A
 | [TaDA](https://www.haskinslaboratories.org/tada) | Linking linguistic structure, gesture timing, and articulator motion | Let users change one stage, hold the others fixed, and trace the effect through a reproducible run. |
 | [VocalTractLab](https://www.vocaltractlab.de/index.php?page=vocaltractlab-features) | Connecting vocal tract geometry to synthesized speech | Show how a change in a gesture affects constriction, tract shape, and sound. Document and test how controls translate between models. |
 | [PyPhonPlan](https://arxiv.org/abs/2603.16299) | Connecting dynamic neural fields to task dynamics | Compare alternative planning models under matched movement assumptions, with explicit mappings between their outputs. |
-| [FACTS](https://doi.org/10.1371/journal.pcbi.1011244) | Reading gestural scores and modeling feedback control | Separate the supplied score from assumptions about sensed and estimated state. |
+| [FACTS](https://doi.org/10.1371/journal.pcbi.1007321) | Reading gestural scores and modeling feedback control | Separate the supplied score from assumptions about sensed and estimated state. |
 | [DYNARTmo](https://arxiv.org/abs/2511.08372) | Generating continuous movements from a gesture inventory and score | Compare how alternative movement generators realize a shared task. |
 
 The aim is to let a student take a browser exercise into a research workflow. A saved run should preserve the same equations, parameters, units, and timing when reopened in a desktop editor or repeated in a batch analysis. Researchers should be able to change one assumption and test its effect against measured speech.
@@ -107,8 +110,8 @@ See the [TaDA coverage checklist](REVIEW.md#tada-coverage-checklist) for what re
 ## Where DANCE is headed
 
 - **Build an interactive score editor.** Edit which gestures are active and when, and inspect synchronized plots of activation, movement, and velocity. Develop in the browser first. Plan desktop versions for Windows, macOS, and Linux with the same model definitions and saved runs.
-- **Model coordination across gestures.** Use networks of coupled oscillators to generate candidate timings. Explore how consonants coordinate with a vowel and how prominence and phrase boundaries affect timing.
-- **Test predictions against measured movement.** Compare simulated lip and jaw trajectories with electromagnetic articulography (EMA) recordings from utterances held out of model fitting. Test whether the model improves on simple proportional allocation.
+- **Model coordination across gestures.** Coupled oscillators now [generate candidate timings](docs/planning.md) for *pie* and *spy*. Next, explore how prominence and phrase boundaries affect timing.
+- **Test predictions against measured movement.** Compare simulated lip and jaw trajectories with electromagnetic articulography (EMA) recordings from utterances held out of model fitting. The first test, on one speaker, showed no demonstrated improvement on simple proportional allocation. A test with a vowel task and more speakers comes next.
 - **Connect gestures to sound.** Explore how phonetic input and recorded speech can suggest editable scores. Test [the acoustic preview](docs/synthesis.md) against independent geometry and sound measurements before using it to make speech predictions.
 
 The [research roadmap](docs/design.md) describes the proposed models, validation criteria, and development sequence.

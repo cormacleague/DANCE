@@ -155,7 +155,7 @@ with sync_playwright() as pw:
     assert math.isclose(float(table[-1]['audio_area_mm2']), math.pi/16)
     expect(page.locator('#warning')).to_contain_text('0.5 mm')
     page.locator('#sites button').first.click()
-    expect(page.locator('#inspect')).to_contain_text('Body')
+    expect(page.locator('#inspect')).to_contain_text('Tongue body')
     page.click('#compare')
     expect(page.locator('#compare')).to_have_text('■ Stop')
     page.click('#reset')
