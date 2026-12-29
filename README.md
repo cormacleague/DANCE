@@ -22,6 +22,14 @@ Select **Together**. A constant lip share refitted to the simulated jaw now give
 
 See the [derivation and baseline choices](docs/sharing.md). Save a run as JSON and replay one or more saved runs with `node gl03/batch.cjs run.json > traces.csv`.
 
+## Write your own score
+
+`DANCE-score/1` describes articulators, tasks, overlapping gestures, and local slowing in one JSON file. One controller runs it and reproduces GL-01, GL-02, and GL-03. Start from [the example](engine/examples/overlap.json).
+
+    node engine/run.cjs engine/examples/overlap.json > traces.csv
+
+See the [equations, assumptions, and checks](docs/engine.md). The engine has been verified numerically and has not been tested against recorded speech. A [validation plan](docs/validation.md) sets out the first such test.
+
 ## One question for the classroom and the lab
 
 Can you tell how much the jaw moved just by watching the lips close?
@@ -48,9 +56,11 @@ From the repository root, use Python 3 with NumPy and SciPy, a C++17 compiler na
     node gl02/check.cjs
     node tests/models.cjs
     node tests/acoustics.cjs
+    node tests/engine.cjs
+    python3 tests/engine.py
     node gl03/batch.cjs
 
-The first four commands should print PASS. The batch command prints a three-condition table. GL-01 compares an exact C++ transition against a separate constrained ODE integration. GL-02 checks the JavaScript embedded in the demo. The cross-check compares 324 events with C++, checks ramp convergence, and tests 45 shared-jaw schedules. For interface tests install Playwright for Python and Chromium with `python -m pip install playwright` and `python -m playwright install chromium`, then run `python tests/browser.py`.
+The first six commands should print PASS. The batch command prints a three-condition table. GL-01 compares an exact C++ transition against a separate constrained ODE integration. GL-02 checks the JavaScript embedded in the demo. The cross-check compares 324 events with C++, checks ramp convergence, and tests 45 shared-jaw schedules. For interface tests install Playwright for Python and Chromium with `python -m pip install playwright` and `python -m playwright install chromium`, then run `python tests/browser.py`.
 
 To generate GL-01 trajectories in seconds, millimeters, and millimeters per second, run
 

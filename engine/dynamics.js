@@ -1,0 +1,288 @@
+'use strict';
+// Model TD-linear/1. One score format and one controller for linear tasks.
+// Interface: mm, ms and rad/s. Dynamics: seconds. See docs/engine.md.
+const DanceEngine=(()=>{
+  const SCHEMA='DANCE-score/1', MODEL='TD-linear/1';
+  const fail=msg=>{throw new RangeError(msg)};
+  const finite=(v,lo,hi,name)=>Number.isFinite(v)&&v>=lo&&v<=hi?v:fail('Invalid '+name);
+  function keys(o,allowed,name){
+    if(!o||typeof o!=='object'||Array.isArray(o))fail('Invalid '+name);
+    for(const k of Object.keys(o))if(!allowed.includes(k))fail('Unknown field '+name+'.'+k);
+  }
+  function list(v,name,max){
+    if(!Array.isArray(v)||v.length>max)fail('Invalid '+name);
+    return v;
+  }
+  function ids(items,name){
+    const seen=new Set();
+    for(const {id} of items){
+      if(typeof id!=='string'||!/^[A-Za-z][A-Za-z0-9_]*$/.test(id)||seen.has(id))fail('Invalid or repeated '+name+' id');
+      seen.add(id);
+    }
+    return [...seen];
+  }
+  // Return a complete copy with every default written out. Never mutate input.
+  function normalize(score){
+    keys(score,['schema','model','title','duration_ms','articulators','tasks','gestures','clock','initial'],'score');
+    if(score.schema!==SCHEMA)fail('Unsupported schema '+score.schema);
+    if(score.model!==MODEL)fail('Unsupported model '+score.model);
+    const articulators=list(score.articulators,'articulators',50).map(a=>{
+      keys(a,['id','cost','omega'],'articulator');
+      return {id:a.id,cost:finite(a.cost,1e-3,1e3,'cost'),omega:finite(a.omega,1,500,'neutral omega')};
+    });
+    const names=ids(articulators,'articulator');
+    if(!names.length)fail('No articulators');
+    const tasks=list(score.tasks,'tasks',20).map(t=>{
+      keys(t,['id','map'],'task');
+      keys(t.map,names,'map');
+      const map=Object.fromEntries(Object.entries(t.map).map(([k,v])=>[k,finite(v,-100,100,'map')]));
+      if(!Object.values(map).some(v=>v))fail('Task '+t.id+' moves nothing');
+      return {id:t.id,map};
+    });
+    const taskNames=ids(tasks,'task');
+    const gestures=list(score.gestures,'gestures',500).map(g=>{
+      keys(g,['id','task','target','omega','zeta','weight','on','off','ramp'],'gesture');
+      if(!taskNames.includes(g.task))fail('Unknown task '+g.task);
+      const on=finite(g.on,0,60000,'on'), off=finite(g.off,0,60000,'off');
+      if(off<=on)fail('Gesture '+g.id+' has no duration');
+      return {id:g.id,task:g.task,target:finite(g.target,-1000,1000,'target'),
+        omega:finite(g.omega,1,500,'omega'),zeta:finite(g.zeta??1,.05,5,'zeta'),
+        weight:finite(g.weight??1,1e-3,1e3,'weight'),on,off,
+        ramp:finite(g.ramp??0,0,(off-on)/2,'ramp')};
+    });
+    ids(gestures,'gesture');
+    const clock=list(score.clock??[],'clock',50).map(c=>{
+      keys(c,['alpha','center','width'],'clock');
+      return {alpha:finite(c.alpha,0,.95,'alpha'),width:finite(c.width,1,60000,'width'),
+        center:finite(c.center,c.width,60000,'center')};
+    }).sort((a,b)=>a.center-b.center);
+    clock.forEach((c,i)=>{
+      if(i&&clock[i-1].center+clock[i-1].width>c.center-c.width+1e-9)fail('Overlapping clock windows');
+    });
+    const initial=score.initial??{};
+    keys(initial,['q','v'],'initial');
+    const start=k=>{
+      const given=initial[k]??{};
+      keys(given,names,'initial.'+k);
+      return Object.fromEntries(names.map(n=>[n,finite(given[n]??0,-1e4,1e4,'initial state')]));
+    };
+    const out={schema:SCHEMA,model:MODEL};
+    if(score.title!==undefined)out.title=String(score.title);
+    return {...out,duration_ms:finite(score.duration_ms,1,60000,'duration_ms'),
+      articulators,tasks,gestures,clock,initial:{q:start('q'),v:start('v')}};
+  }
+  // Closed forms for d(score)/d(physical) = 1 - alpha*cos^2(pi*(s-c)/(2w)).
+  function makeClock(windows){
+    const parts=windows.map(({alpha,center,width})=>{
+      const r=Math.sqrt(1-alpha);
+      return {alpha,center,width,r,delay:2*width*(1/r-1)};
+    });
+    function physical(s){
+      let t=s;
+      for(const {center:c,width:w,r,delay} of parts){
+        if(s>=c+w)t+=delay;
+        else if(s>c-w){
+          const a=Math.PI*(s-c)/(2*w);
+          t+=c-w+w/r*(1+2/Math.PI*Math.atan2(Math.sin(a),r*Math.cos(a)))-s;
+        }
+      }
+      return t;
+    }
+    function score(t){
+      for(const {center:c,width:w,r,delay} of parts){
+        if(t<=c-w)return t;
+        if(t<c+w+delay){
+          const b=Math.PI/2*((t-c+w)*r/w-1);
+          return c+2*w/Math.PI*Math.atan2(r*Math.sin(b),Math.cos(b));
+        }
+        t-=delay;
+      }
+      return t;
+    }
+    function rate(s){
+      let v=1;
+      for(const {alpha,center,width} of parts)
+        if(Math.abs(s-center)<width)v-=alpha*Math.cos(Math.PI*(s-center)/(2*width))**2;
+      return v;
+    }
+    return {physical,score,rate};
+  }
+  // Raised cosine edges inside [on, off). Callers decide membership so that
+  // integration stages can use the limit from inside their own segment.
+  function envelope(g,s){
+    if(!g.ramp)return 1;
+    const u=Math.max(0,Math.min(1,Math.min(s-g.on,g.off-s)/g.ramp));
+    return .5-.5*Math.cos(Math.PI*u);
+  }
+  function compile(input){
+    const score=normalize(input);
+    const A=score.articulators,n=A.length;
+    const J=score.tasks.map(t=>A.map(a=>t.map[a.id]??0));
+    // Task inertia under unit forces, J W^-1 J^T, scaled to unit diagonal.
+    const inner=(a,b)=>a.reduce((x,v,i)=>x+v*b[i]/A[i].cost,0);
+    const size=J.map(row=>Math.sqrt(inner(row,row)));
+    const corr=J.map((a,i)=>J.map((b,j)=>inner(a,b)/(size[i]*size[j])));
+    const byTask=score.tasks.map(t=>score.gestures.filter(g=>g.task===t.id));
+    // Blend active gestures. gain in [0,1] says how strongly a task binds.
+    function tasksAt(s,isOn){
+      return byTask.map(gs=>{
+        let total=0,strength=0,k=0,b=0,kx=0;
+        for(const g of gs)if(isOn(g)){
+          const a=envelope(g,s),p=a*g.weight;
+          total+=a;strength+=p;
+          k+=p*g.omega**2;b+=p*2*g.zeta*g.omega;kx+=p*g.omega**2*g.target;
+        }
+        return strength>0?{gain:Math.min(1,total),k:k/strength,b:b/strength,kx:kx/strength}:{gain:0,k:0,b:0,kx:0};
+      });
+    }
+    // Score times where overlapping ramps saturate the gain. The cap has a kink.
+    function saturations(){
+      return byTask.flatMap(gs=>{
+        const corners=[...new Set(gs.flatMap(g=>[g.on,g.on+g.ramp,g.off-g.ramp,g.off]))].sort((a,b)=>a-b);
+        return corners.slice(1).flatMap((b,i)=>{
+          const a=corners[i],live=gs.filter(g=>g.on<=(a+b)/2&&(a+b)/2<g.off);
+          if(live.length<2)return [];
+          const excess=s=>live.reduce((x,g)=>x+envelope(g,s),-1);
+          const m=Math.ceil((b-a)/.25),found=[];
+          let lo=a,flo=excess(a);
+          for(let j=1;j<=m;j++){
+            const hi=a+(b-a)*j/m,fhi=excess(hi);
+            if(Math.abs(fhi)<1e-12)continue;
+            if(flo*fhi<0&&Math.abs(flo)>1e-12){
+              let x=lo,y=hi;
+              for(let k=0;k<50;k++){const c=(x+y)/2;if(excess(c)*flo>0)x=c;else y=c}
+              found.push((x+y)/2);
+            }
+            lo=hi;flo=fhi;
+          }
+          return found;
+        });
+      });
+    }
+    // Minimize |a-u|^2_W + sum gain/(1-gain) * |task error|^2 in task units.
+    // Unit gain is an exact constraint. Zero gain removes the row.
+    function acceleration(q,v,control){
+      const u=A.map((a,i)=>-a.omega*a.omega*q[i]-2*a.omega*v[i]);
+      const on=control.map((c,i)=>i).filter(i=>control[i].gain>0);
+      const m=on.length,L=[],y=[];
+      let pivot=1;
+      for(let i=0;i<m;i++){
+        const c=control[on[i]],row=J[on[i]],s=Math.sqrt(c.gain);
+        let z=0,zd=0,free=0;
+        for(let j=0;j<n;j++){z+=row[j]*q[j];zd+=row[j]*v[j];free+=row[j]*u[j]}
+        y[i]=s*(c.kx-c.k*z-c.b*zd-free)/size[on[i]];
+        L[i]=[];
+        for(let j=0;j<=i;j++){
+          let x=i===j?1:s*Math.sqrt(control[on[j]].gain)*corr[on[i]][on[j]];
+          for(let k=0;k<j;k++)x-=L[i][k]*L[j][k];
+          if(i===j){
+            pivot=Math.min(pivot,x);
+            if(!(x>1e-9))fail('Dependent active tasks: '+on.map(k=>score.tasks[k].id).join(', '));
+            L[i][i]=Math.sqrt(x);
+          }else L[i][j]=x/L[j][j];
+        }
+        for(let k=0;k<i;k++)y[i]-=L[i][k]*y[k];
+        y[i]/=L[i][i];
+      }
+      for(let i=m-1;i>=0;i--){
+        for(let k=i+1;k<m;k++)y[i]-=L[k][i]*y[k];
+        y[i]/=L[i][i];
+      }
+      for(let i=0;i<m;i++){
+        const f=Math.sqrt(control[on[i]].gain)*y[i]/size[on[i]];
+        for(let j=0;j<n;j++)u[j]+=J[on[i]][j]/A[j].cost*f;
+      }
+      return {a:u,pivot};
+    }
+    return {score,J,tasksAt,saturations,acceleration,clock:makeClock(score.clock)};
+  }
+  function run(input,{step=.25,sample=1}={}){
+    finite(step,1e-3,1,'step');finite(sample,.01,1000,'sample');
+    const model=compile(input),{score,J,clock}=model,end=score.duration_ms;
+    const n=score.articulators.length;
+    // Split at activation edges, ramp corners, gain saturation and clock windows.
+    const edges=score.gestures.flatMap(g=>[g.on,g.on+g.ramp,g.off-g.ramp,g.off])
+      .concat(score.clock.flatMap(c=>[c.center-c.width,c.center+c.width]),model.saturations()).map(clock.physical);
+    const count=Math.floor(end/sample+1e-9);
+    const samples=Array.from({length:count+1},(_,i)=>i*sample);
+    const marks=[...new Set([...edges.filter(t=>t>0&&t<end),...samples])].sort((a,b)=>a-b);
+    let q=score.articulators.map(a=>score.initial.q[a.id]);
+    let v=score.articulators.map(a=>score.initial.v[a.id]);
+    let minPivot=1;
+    const rows=[];
+    // Half-open membership from physical event times, right-continuous rows.
+    const span=new Map(score.gestures.map(g=>[g,[clock.physical(g.on),clock.physical(g.off)]]));
+    const active=t=>g=>{const [a,b]=span.get(g);return t>=a&&t<b};
+    function record(t){
+      const s=clock.score(t),control=model.tasksAt(s,active(t));
+      const {a}=model.acceleration(q,v,control);
+      const dot=(row,x)=>row.reduce((sum,c,i)=>sum+c*x[i],0);
+      rows.push({t,s,rate:clock.rate(s),q:[...q],v:[...v],
+        tasks:control.map((c,i)=>({gain:c.gain,z:dot(J[i],q),v:dot(J[i],v),
+          // Requested minus realized acceleration in mm/s^2, null when released.
+          residual:c.gain?c.kx-c.k*dot(J[i],q)-c.b*dot(J[i],v)-dot(J[i],a):null}))});
+    }
+    let next=1;
+    record(0);
+    for(let i=1;i<marks.length;i++){
+      const from=marks[i-1],to=marks[i],isOn=active((from+to)/2);
+      const steps=Math.max(1,Math.ceil((to-from)/step-1e-9)),h=(to-from)/steps,k=h/1000;
+      const f=(x,y,t)=>{
+        const r=model.acceleration(x,y,model.tasksAt(clock.score(t),isOn));
+        minPivot=Math.min(minPivot,r.pivot);
+        return r.a;
+      };
+      const add=(x,y,c)=>x.map((e,j)=>e+c*y[j]);
+      for(let j=0;j<steps;j++){
+        const t=from+j*h;
+        const a1=f(q,v,t);
+        const v2=add(v,a1,k/2),a2=f(add(q,v,k/2),v2,t+h/2);
+        const v3=add(v,a2,k/2),a3=f(add(q,v2,k/2),v3,t+h/2);
+        const v4=add(v,a3,k),a4=f(add(q,v3,k),v4,t+h);
+        for(let e=0;e<n;e++){
+          q[e]+=k/6*(v[e]+2*v2[e]+2*v3[e]+v4[e]);
+          v[e]+=k/6*(a1[e]+2*a2[e]+2*a3[e]+a4[e]);
+          if(!Number.isFinite(q[e])||!Number.isFinite(v[e]))fail('Unstable integration. Reduce step');
+        }
+      }
+      if(to===samples[next]){record(to);next++}
+    }
+    const events=score.gestures.map(g=>({id:g.id,on_ms:span.get(g)[0],off_ms:span.get(g)[1]}));
+    return {score,rows,events,minPivot,step};
+  }
+  function csv({score,rows}){
+    const head=['model','time_ms','score_ms','clock_rate',
+      ...score.tasks.flatMap(t=>[t.id+'_gain',t.id+'_mm',t.id+'_mm_s',t.id+'_residual_mm_s2']),
+      ...score.articulators.flatMap(a=>[a.id+'_mm',a.id+'_mm_s'])];
+    return [head,...rows.map(r=>[MODEL,r.t,r.s,r.rate,
+      ...r.tasks.flatMap(t=>[t.gain,t.z,t.v,t.residual??'']),
+      ...r.q.flatMap((x,i)=>[x,r.v[i]])])].map(r=>r.join(',')).join('\n');
+  }
+  // Existing experiments written as scores. Parameters match their JSON files.
+  const lips=(cost,omega=24)=>['UL','LL','JAW'].map((id,i)=>({id,cost:i===2?cost:1,omega}));
+  const closure={id:'LC',map:{UL:1,LL:1,JAW:1}};
+  const convert={
+    'GL-01':({cost})=>({schema:SCHEMA,model:MODEL,title:'GL-01',duration_ms:300,
+      articulators:lips(cost),tasks:[closure],
+      gestures:[{id:'close',task:'LC',target:6,omega:40,on:0,off:100}]}),
+    'GL-02':({alpha,center,width,omega,cost,duration,ramp=0})=>{
+      const delay=2*width*(1/Math.sqrt(1-alpha)-1), g={task:'LC',target:6,omega,ramp};
+      return {schema:SCHEMA,model:MODEL,title:'GL-02',duration_ms:Math.ceil(320+duration+delay),
+        articulators:lips(cost),tasks:[closure],clock:[{alpha,center,width}],
+        gestures:[{id:'first',...g,on:120-duration,off:120},{id:'second',...g,on:160,off:160+duration}]};
+    },
+    // GL-03 holds both tasks at zero between pulses instead of releasing them.
+    'GL-03':({lag,cost,duration},hold=true)=>{
+      const pulse=(id,task,target,on)=>[
+        ...(hold&&on>0?[{id:id+'_before',task,target:0,omega:40,on:0,off:on}]:[]),
+        {id,task,target,omega:40,on,off:on+duration},
+        ...(hold?[{id:id+'_after',task,target:0,omega:40,on:on+duration,off:601}]:[])];
+      return {schema:SCHEMA,model:MODEL,title:'GL-03',duration_ms:600,
+        articulators:[...lips(cost),{id:'TT',cost:1,omega:24}],
+        tasks:[closure,{id:'TTE',map:{TT:1,JAW:1}}],
+        gestures:[...pulse('lip','LC',6,120),...pulse('tip','TTE',4,120+lag)]};
+    }
+  };
+  return {SCHEMA,MODEL,normalize,run,csv,convert};
+})();
+if(typeof module!=='undefined')module.exports=DanceEngine;
