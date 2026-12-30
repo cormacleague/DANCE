@@ -18,7 +18,7 @@ For GL-02 and GL-03, use zero-based section i, resting diameter d of 6 mm for i 
 
     max(0.5, (1−m)d + m(6−lipClosure) − 3.65 × tipElevation × exp(−0.5((i−33)/2.3)²)).
 
-Tip elevation is zero in GL-02. The 6 mm starting lip aperture and tongue scaling are illustrative. Circular areas and a minimum diameter of 0.5 mm apply to every lab. Do not interpret these sounds as calibrated phones, complete closures, aerodynamic release, VOT predictions, or evidence for the controller. No equivalence to Pink Trombone, TaDA, or HLSyn output has been established.
+Tip elevation is zero in GL-02. The 6 mm starting lip aperture and tongue scaling are illustrative. GL-02 and GL-03 assume circular areas. GL-04 uses [published formulas for each region](geometry.md#from-gap-to-area). The smallest acoustic area in every lab is that of a circle 0.5 mm across. Do not interpret these sounds as calibrated phones, complete closures, aerodynamic release, VOT predictions, or evidence for the controller. No equivalence to Pink Trombone, TaDA, or HLSyn output has been established.
 
 ## Research comparison
 

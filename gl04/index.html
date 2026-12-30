@@ -27,7 +27,7 @@ svg{width:100%;display:block;font:14px system-ui;fill:#345658;cursor:crosshair;t
 #inspect{padding:7px 10px;background:#fff6e5;color:#70430d;font-weight:550;font-size:13px;border-radius:7px}
 #station{margin-top:0}#stationLabel{margin:0;font-size:12px}
 details{margin-top:16px}summary{font-weight:600;cursor:pointer}
-@media(max-width:940px){.top{display:block}#sites{grid-template-columns:repeat(3,minmax(0,1fr));margin:8px 0}#sites button{padding:6px}#sites b{font-size:16px}}
+@media(max-width:940px){.top{display:block}#sites{grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0}#sites button{padding:6px}#sites b{font-size:16px}}
 @media(max-width:760px){body{padding:0 3% 25px}header{padding:9px 0}nav{gap:3px}nav a,nav b{font-size:12px;padding:5px}.grid{display:flex;flex-direction:column;gap:10px}section{order:-1}section,aside{padding:10px}#controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}label{font-size:12px}#sites b{font-size:14px}#sites button span{font-size:11px}.presets{gap:5px}.presets button{padding:7px;font-size:12px}#tract{max-height:250px}#area{height:120px}}
 </style><link rel="stylesheet" href="../audio/panel.css">
 </head><body>
@@ -38,7 +38,7 @@ details{margin-top:16px}summary{font-weight:600;cursor:pointer}
 <div id="presets" class="presets"></div>
 <div class="grid">
 <aside><div class="line"><h2>Posture</h2><button id="reset">Reset</button></div>
-<div id="controls"></div><p><small>Centers are distances along the curved reference wall from the glottis. Positive jaw angles open the mouth.</small></p>
+<div id="controls"></div><p><small>Tongue centers are distances along the curved outer wall from the glottis. Section distances follow the middle of the airway. Positive jaw angles open the mouth.</small></p>
 <div class="actions"><button id="save">Save run</button><button id="open">Open run</button><input hidden type="file" id="file" accept=".json"><button id="csv">Export CSV</button></div>
 <div role="status" id="status"></div></aside>
 <section>
@@ -47,15 +47,16 @@ details{margin-top:16px}summary{font-weight:600;cursor:pointer}
 <div id="warning" role="status"></div>
 <div id="sound"></div>
 <div class="line"><h2>Estimated area · mm²</h2><small id="length"></small></div>
-<svg id="area" role="img" aria-label="Circular area estimate by distance from glottis to lips"></svg>
-<label id="stationLabel" for="station">Inspect a section</label><input type="range" id="station" min="1" max="44" value="32">
+<small id="formants"></small>
+<svg id="area" role="img" aria-label="Estimated area by distance along the airway from glottis to lips"></svg>
+<label id="stationLabel" for="station">Inspect a section</label><input type="range" id="station" min="1" max="47" value="32">
 <div id="inspect"></div>
 </section></div>
 <details><summary>Reading the model</summary>
-<p>Teal shows the airway. The dashed line marks the neutral inner wall. The amber line marks the selected section. The tongue and jaw outlines are guides. Each regional button finds the smallest gap in a fixed range, even if the minimum lies at the edge of that range.</p>
-<p>Raised tongue regions and a rotated jaw change the local gap. Each gap acts as the diameter of an assumed circular tube. Actual vocal tracts have more complex cross sections. These are synthetic postures with sustained voicing, without measured anatomy, turbulence, or a contact solver.</p>
-<p>The comparison plays a neutral posture with the same F0. A half-millimeter minimum diameter keeps the acoustic calculation stable. The plot reports geometric area before this adjustment.</p>
+<p>Teal shows the airway. The dashed line marks the neutral inner wall. The amber line marks the selected section. The tongue and jaw outlines are guides. Each regional button finds the smallest gap in a fixed range, even if the minimum lies at the edge of that range. The jaw turns about a joint above and behind the airway. The faint part of the jaw lies beside the airway, not in it.</p>
+<p>Tongue movements and a rotated jaw change the local gap. Published formulas, different for each region, turn gaps into areas. The formulas are averages from other speakers. The tongue root has its own control, so raising the tongue body does not widen the pharynx by itself. These are synthetic postures with sustained voicing, without measured anatomy, turbulence, or a contact solver.</p>
+<p>Resonances come from the area plot with no energy loss, so treat them as approximate formants. The comparison plays a neutral posture with the same F0. A minimum area of 0.2 mm² keeps the acoustic calculation stable. The plot reports geometric area before this adjustment.</p>
 <a href="https://github.com/cormacleague/DANCE/blob/main/docs/geometry.md">Geometry equations</a> · <a href="https://github.com/cormacleague/DANCE/blob/main/docs/synthesis.md">Acoustic assumptions</a>
 </details></main>
-<script src="../audio/engine.js"></script><script src="../audio/panel.js"></script>
-<script src="geometry.js"></script><script src="app.js?v=neutral"></script></body></html>
+<script src="../audio/engine.js?v=gl04-2"></script><script src="../audio/panel.js"></script>
+<script src="geometry.js?v=gl04-2"></script><script src="app.js?v=gl04-2"></script></body></html>

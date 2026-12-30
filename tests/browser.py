@@ -148,23 +148,31 @@ with sync_playwright() as pw:
     page.get_by_role('button', name='Rounded lips').click()
     page.select_option('#pitch', '200')
     page.locator('#station').press('End')
-    expect(page.locator('#inspect')).to_contain_text('Gap 2.00 mm')
+    expect(page.locator('#inspect')).to_contain_text('Gap 5.00 mm')
     saved = json.loads(download('#save').read_text())
-    assert saved['section'] == 47 and saved['audio']['hz'] == 200
+    count = saved['section']
+    assert saved['model'] == 'GL-04/2' and count > 40 and saved['audio']['hz'] == 200
     page.click('#reset')
     load_run(saved)
     expect(page.locator('#pitch')).to_have_value('200')
-    expect(page.locator('#station')).to_have_value('47')
-    load_run(dict(saved, section=48))
+    expect(page.locator('#station')).to_have_value(str(count))
+    load_run(dict(saved, section=count + 1))
     expect(page.locator('#status')).to_contain_text('Invalid')
+    # Files from the first geometry still open, with a notice.
+    old = dict(saved, model='GL-04/1', section=47)
+    old['parameters'] = {k: v for k, v in saved['parameters'].items() if k != 'root'}
+    load_run(old)
+    expect(page.locator('#status')).to_contain_text('GL-04/1')
+    expect(page.locator('#root')).to_have_value('0')
+    expect(page.locator('#formants')).to_contain_text('Hz')
     page.locator('#lip').press('End')
     table = trace()
-    assert len(table) == 47
+    assert len(table) == int(page.locator('#station').get_attribute('max'))
     assert float(table[-1]['area_mm2']) == 0
     assert math.isclose(float(table[-1]['audio_area_mm2']), math.pi/16)
     expect(page.locator('#warning')).to_contain_text('0.5 mm')
     page.locator('#sites button').first.click()
-    expect(page.locator('#inspect')).to_contain_text('Tongue body')
+    expect(page.locator('#inspect')).to_contain_text('Pharynx')
     page.click('#compare')
     expect(page.locator('#compare')).to_have_text('■ Stop')
     page.click('#reset')
