@@ -46,10 +46,17 @@ with sync_playwright() as pw:
     changed=download('#save')
     assert len(saved()['events'])==4
     page.click('#remove')
-    page.set_input_files('#file',changed)
+    def open_score(source):
+        page.set_input_files('#file',source)
+        # The asynchronous file handler clears the input in its finally block.
+        page.wait_for_function("document.getElementById('file').files.length === 0")
+    open_score(changed)
+    assert not page.inner_text('#status')
     assert saved()==json.loads(changed.read_text())
-    page.set_input_files('#file',{'name':'bad.json','mimeType':'application/json','buffer':b'{}'})
-    assert page.inner_text('#status') and saved()==json.loads(changed.read_text())
+    for _ in range(3):
+        open_score({'name':'bad.json','mimeType':'application/json','buffer':b'{}'})
+        assert 'Expected a DANCE score' in page.inner_text('#status')
+        assert saved()==json.loads(changed.read_text())
     for n in (5,6):
         page.set_viewport_size({'width':375,'height':760})
         page.goto((Path(__file__).resolve().parents[1]/f'gl0{n}'/'index.html').as_uri())
