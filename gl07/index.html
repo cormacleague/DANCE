@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DANCE · Articulatory setting</title>
+<link rel="stylesheet" href="setting.css"></head>
+<body>
+<header><a id="home" href="../index.html">← DANCE</a><span>Dynamic Articulatory Network and Coordination Environment</span></header>
+<main>
+<div class="kicker">French &amp; English &nbsp; / &nbsp; Bilingual speech</div>
+<h1>Articulatory setting</h1>
+<p class="intro">Where do the tongue and lips settle between utterances? Compare one bilingual speaker’s two language contexts, then test how a transition might unfold.</p>
+<div id="motion"></div>
+<section>
+<div class="bar"><h2>Measured postures</h2><label>Speaker <select id="speaker"></select></label></div>
+<p>Wilson and Gick measured interspeech posture in eight bilingual speakers. Each row compares the same person in two single-language contexts.</p>
+<div id="measures"></div>
+<small>Values are means ± one standard deviation in millimetres. The difference is English minus French. The study’s significance tests refer to repeated observations within that speaker.</small>
+<details><summary>Compare all eight speakers</summary>
+<p>Choose a speaker to load both measurements. A star marks a difference reported at p &lt; .05 in Table 3. Small differences can reverse direction across speakers.</p>
+<table><thead><tr><th>Speaker</th><th>Tip Δ (mm)</th><th>Lip Δ (mm)</th></tr></thead><tbody id="all"></tbody></table></details>
+</section>
+<div class="bar heading"><h2>Simulated transition</h2><span class="tag">Hypothesis · synthetic timing</span></div>
+<div class="grid">
+<aside>
+<label>Direction<select id="direction"><option>French → English</option><option>English → French</option></select></label>
+<label>Timing model<select id="model"><option value="step">Instantaneous switch</option><option value="shared">Shared adjustment</option><option value="distributed">Independent adjustment</option></select></label>
+<div id="fields"></div>
+<p id="assume"></p>
+<div class="tools"><button id="reset">Reset</button><button id="save">Save run</button><button id="open">Open run</button><input id="file" hidden type="file" accept=".json"><button id="csv">CSV</button></div>
+<small role="status" id="status"></small>
+</aside>
+<section>
+<div class="bar"><h3>Progress toward the other setting</h3><b id="time"></b></div>
+<div class="key"><b class="tip">━ Tongue tip</b><b class="lip">┅ Lower lip</b><span>Shaded interval · pause</span></div>
+<svg id="chart" viewBox="0 0 640 215" role="img" aria-label="Predicted percentage of each change completed over time"></svg>
+<div class="tools"><button id="play" class="primary">Play</button><input id="seek" aria-label="Time relative to cue in milliseconds" type="range" min="-250" max="1600" value="250"><button id="jump">Pause end</button></div>
+<div class="pair" id="values"></div>
+<h3>How the two measurements move together</h3>
+<div class="phase"><svg viewBox="0 0 320 255" id="path" role="img" aria-label="Simulated tongue tip height against lower lip protrusion"></svg>
+<div><p id="result"></p><small>The straight dashed line shows a shared adjustment. A curved path means one measurement completes a greater fraction of its change sooner. Axis scales vary by speaker.</small></div></div>
+<h3>Predictions at pause end</h3>
+<table><thead><tr><th>Model</th><th>Tip (mm)</th><th>Lip (mm)</th></tr></thead><tbody id="predictions"></tbody></table>
+</section></div>
+<section><h2>Try speaker 21</h2>
+<p>In the bilingual context, speaker 21’s tongue tip patterned with English and the lower lip with French. The diamond on this speaker’s plot combines those two single-language means as a reference. Its coordinates are a construction. The study did not measure a switch along this path.</p>
+<button id="example">Explore speaker 21</button>
+<p>Try reversing the direction or giving both movements identical half-times and zero delay. Can a single observation distinguish a temporary mismatch from a stable mixed posture?</p>
+<details open><summary>Evidence and assumptions</summary>
+<p>Interspeech posture is one way to investigate articulatory setting. Tongue-tip height is an ultrasound distance along a measurement line. Lower-lip protrusion is a marker distance from a facial reference plane. Compare each measure within a speaker. These coordinates cannot reconstruct a complete vocal tract, jaw angle, or sound.</p>
+<p>The cue is at 0 ms. The step model jumps to the destination immediately. The other models use critically damped movement toward each destination. Half-time is the time to reach 50% after onset. Playback runs at one-third speed. A negative lip delay models anticipation. Pause duration changes the observation time only. All timing values are illustrative and independent of the study.</p>
+<p>For elapsed time t ≥ 0 after onset, progress is 1 − (1 + z) exp(−z), with z = 1.67835 t / half-time. Before onset progress is zero. Each predicted coordinate interpolates between that speaker’s two observed means. The graph normalizes each displacement separately, including very small and statistically uncertain contrasts.</p>
+<p>Source · Wilson &amp; Gick (2014), <a href="https://doi.org/10.1044/2013_JSLHR-S-12-0345">Bilinguals Use Language-Specific Articulatory Settings</a>. Values transcribed from Tables 2–3 of the <a href="https://www.researchgate.net/publication/257838461_Bilinguals_Use_Language-Specific_Articulatory_Settings">author manuscript</a>. See Table 4 and the discussion for bilingual mode.</p>
+<p>Background · Gick et al. (2004), <a href="https://pubmed.ncbi.nlm.nih.gov/15824488/">Language-specific articulatory settings</a>. The earlier X-ray study motivates the comparison. Its measurements are kept separate.</p>
+</details></section></main>
+<script src="../scope/data.js"></script><script src="../scope/view.js"></script><script src="model.js"></script><script src="app.js"></script></body></html>

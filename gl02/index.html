@@ -2,84 +2,17 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f4f1;color:#18383b;font:15px system-ui,sans-serif}header,main{max-width:1230px;margin:auto;padding:18px 3%}header,.row,nav,.key{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #cdd8d5}header strong{font-size:21px;letter-spacing:-.8px}nav{margin-left:auto;gap:7px}button,select{font:inherit;font-size:13px;background:white;color:#18383b;border:1px solid #c5d0ce;border-radius:7px;padding:8px 11px;cursor:pointer}button:hover{background:#e1eeea}.dark{background:#075f60;color:white}.dark:hover{background:#0a7374}h1{font-size:clamp(25px,3vw,36px);letter-spacing:-1.2px;margin:3px 0 4px}p{margin:6px 0 16px;line-height:1.5;color:#476265}.layout{display:grid;grid-template-columns:265px 1fr;gap:16px}section,aside,details{background:white;border:1px solid #dbe1df;border-radius:13px;padding:18px;min-width:0}h2{font-size:16px;margin:0 0 13px}label{font-size:13px;font-weight:550;display:block;margin-top:14px}output{font-variant-numeric:tabular-nums;float:right;color:#006e68}input[type=range]{width:100%;margin:10px 0 4px;accent-color:#04766f;cursor:pointer}small,.key,summary{font-size:13px;color:#547172}summary{cursor:pointer;font-weight:600}hr{border:0;border-top:1px solid #dde4e2;margin:15px 0}.key{gap:16px}.key b{font-weight:600}.key b:before{content:'';display:inline-block;width:22px;border-top:3px solid #00756f;margin-right:6px;vertical-align:middle}.key .base:before{border-top:2px dashed #94506c}.key .zone:before{border-top:8px solid #fbe3b8}.key span{margin-left:auto}canvas{display:block;width:100%;height:350px;touch-action:pan-y;cursor:crosshair}.read{font-size:13px;font-variant-numeric:tabular-nums;background:#f2f7f5;padding:9px;border-radius:6px;line-height:1.6}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:7px 3px;border-bottom:1px solid #e6ece9}th:first-child,td:first-child{text-align:left}details{margin-top:14px;font-size:14px}details p:last-child{margin-bottom:0}select{width:100%}a{color:#00695f} @media(max-width:780px){.layout{grid-template-columns:1fr}section{grid-row:1}nav{margin:0}section,aside{padding:11px}canvas{height:315px}.key{gap:7px}.key span{margin:0}td,th{font-size:12px}}
 </style><link rel="stylesheet" href="../audio/panel.css">
-<header><div class="dance-name"><strong>DANCE</strong><span>Dynamic Articulatory Network and Coordination Environment</span></div><small>GL-02 · Synthetic experiment</small><nav><a href="../index.html?v=a974fb0">Home</a><a href="../gl04/index.html">Vocal tract</a><a href="../gl03/index.html">Sharing the jaw →</a><button id="reset">Reset</button><button id="openRun">Open run</button><input hidden type="file" id="file" accept=".json"><button id="save">Save run</button><button id="csv" class="dark">Export CSV</button></nav></header>
-<main><h1>Boundary timing</h1><p>How does local clock slowing change two lip gestures around a boundary?</p>
+<header><div class="dance-name"><strong>DANCE</strong><span>Dynamic Articulatory Network and Coordination Environment</span></div><small>Synthetic experiment</small><nav><a href="../index.html">Home</a><a href="../gl04/index.html">Vocal tract shape</a><a href="../gl03/index.html">Sharing the jaw →</a><button id="reset">Reset</button><button id="openRun">Open run</button><input hidden type="file" id="file" accept=".json"><button id="save">Save run</button><button id="csv" class="dark">Export CSV</button></nav></header>
+<main><h1>Phrase boundaries</h1><p>How does local clock slowing change two lip gestures around a boundary?</p>
+<div id="motion"></div>
 <div class="layout"><aside><h2>Experiment controls</h2><select id="preset" aria-label="Choose experiment"><option>Centered slowing</option><option>Earlier slowing</option><option>Later slowing</option><option>Lower natural frequency only</option><option>Higher jaw cost only</option><option disabled>Custom settings</option></select><div id="fields"></div><hr><small>Boundary at 140 ms in score time. Both runs use a 6 mm target. The reference has no clock slowing, ω = 40 rad/s and jaw cost 1. Both share duration and ramp width. Set ramp to zero for rectangular pulses.</small></aside>
 <section><div id="sound"></div><div class="key"><b class="base">Reference</b><b>Trial</b><b class="zone">π activation</b><span>Physical time · ms</span></div>
 <canvas id="plot" aria-label="Activation, closure, velocity and jaw contribution against physical time"></canvas>
 <div class="row"><button id="play">Play ¼×</button><input style="flex:1;width:100px" type="range" aria-label="Physical time in milliseconds" id="cursor" min="0" max="450" value="140"></div>
 <div class="read" id="read"></div><table><thead><tr><th>Measure</th><th>Reference</th><th>Trial</th><th>Change</th></tr></thead><tbody id="metrics"></tbody></table></section></div>
-<details><summary>Model, assumptions and sources</summary><p>GL-02 v0.2 uses Byrd &amp; Saltzman (2003), <a href="https://doi.org/10.1016/S0095-4470(02)00085-2">§5.3, Eq. 4</a>. The score clock obeys dτ/dt = 1 − αP(τ). Our chosen P is a raised cosine with peak 1 at the selected center and zero outside the selected half-width. Shading shows P, even when its strength is zero. The vertical gold line marks the trial boundary. The half-open score intervals optionally have raised-cosine edges. Changing the center moves the slowing relative to the fixed score boundary.</p>
+<details><summary>Model, assumptions and sources</summary><p>The boundary timing model uses Byrd &amp; Saltzman (2003), <a href="https://doi.org/10.1016/S0095-4470(02)00085-2">§5.3, Eq. 4</a>. The score clock obeys dτ/dt = 1 − αP(τ). Our chosen P is a raised cosine with peak 1 at the selected center and zero outside the selected half-width. Shading shows P, even when its strength is zero. The vertical gold line marks the trial boundary. The half-open score intervals optionally have raised-cosine edges. Changing the center moves the slowing relative to the fixed score boundary.</p>
 <p>Unit-mass, critically damped closure follows z″ = ω²(T − z) − 2ωz′ in physical seconds. At full activation T = 6 mm. At rest T = 0 and ω = 24 rad/s. During ramps we blend those two acceleration commands by activation, using a 0.05 ms midpoint approximation. Position and velocity carry through exact event times. The upper lip and jaw-relative lower lip each contribute cost × jaw. All start at rest. Closure is displacement, without a contact or acoustic model. This is a reduced experiment, not a replication of the paper’s simulations. See also <a href="https://doi.org/10.1207/s15326969eco0104_2">Saltzman &amp; Munhall (1989)</a>.</p><p>For each gesture, measure the largest closing velocity and its associated excursion from minimum to maximum closure around that peak, using 0.1 ms samples from onset to the next onset or 160 ms past the last offset. A dash means no measurable closing excursion. A longer movement can have a higher peak velocity. The ratio is peak velocity divided by excursion. CSV samples at 1 ms. Saved JSON includes the exact activation edges. A Δ is trial minus reference. No human data are included.</p></details><p id="status" role="status"></p></main>
-<script src="../audio/engine.js"></script><script src="../audio/panel.js"></script><script>
-// GL-02. Units are ms for clocks, seconds for dynamics and mm for displacement.
-function simulate(p,dt=.05){
- const {alpha,center,width,omega,cost,duration}=p, r=Math.sqrt(1-alpha);
- // Integral of dt/dtau = 1/(1-alpha*cos^2(pi*(tau-center)/(2*width))).
- function physical(s){
-  const u=s-center;
-  if(alpha===0||u<=-width)return s;
-  if(u>=width)return s+2*width*(1/r-1);
-  const a=Math.PI*u/(2*width);
-  return center-width+width/r*(1+2/Math.PI*Math.atan2(Math.sin(a),r*Math.cos(a)));
- }
- function score(t){
-  if(alpha===0||t<=center-width)return t;
-  if(t>=physical(center+width))return t-2*width*(1/r-1);
-  const b=Math.PI/2*((t-center+width)*r/width-1);
-  return center+2*width/Math.PI*Math.atan2(r*Math.sin(b),Math.cos(b));
- }
- const e=[120-duration,120,160,160+duration].map(physical);
- function step(x,v,T,w,h){
-  const d=x-T,b=v+w*d,k=Math.exp(-w*h);
-  return [T+(d+b*h)*k,(v-w*b*h)*k];
- }
- // Rectangular activation retains the original closed form. For ramps,
- // freeze the blended acceleration coefficients at each step midpoint.
- const ramp=p.ramp||0;
- function activation(s){
-   const dist=Math.min(s-(120-duration),120-s);
-   const dist2=Math.min(s-160,160+duration-s);
-   const u=Math.max(0,Math.min(1,Math.max(dist,dist2)/ramp));
-   return .5-.5*Math.cos(Math.PI*u);
- }
- const grid=[[0,0]];
- function advance([x,v],t,h){
-   const a=activation(score(t+h/2));
-   const acc=(z,u)=>a*(omega*omega*(6-z)-2*omega*u)+(1-a)*(-576*z-48*u);
-   const k=h*.001, a0=acc(x,v), mid=v+k*a0/2;
-   return [x+k*mid,v+k*acc(x+k*v/2,mid)];
- }
- if(ramp)for(let n=0;n*dt<e[3]+220;n++)grid.push(advance(grid[n],n*dt,dt));
- const starts=[[0,0]];
- for(let i=0;i<4;i++) starts.push(step(...starts[i],i%2?6:0,i%2?omega:24,(e[i]-(e[i-1]||0))*.001));
- function at(t){
-  let i=0;while(i<4&&t>=e[i])i++;
-  const s=score(t),a=ramp?activation(s):i%2,n=Math.floor(t/dt);
-  // A slower trial can ask for times past the initial grid, so extend it as needed.
-  if(ramp)while(grid.length<=n)grid.push(advance(grid[grid.length-1],(grid.length-1)*dt,dt));
-  const [z,v]=ramp?advance(grid[n],n*dt,t-n*dt):step(...starts[i],a?6:0,a?omega:24,(t-(e[i-1]||0))*.001);
-  const pi=Math.abs(s-center)<width?Math.cos(Math.PI*(s-center)/(2*width))**2:0;
-  const jaw=z/(2*cost+1),lip=cost*jaw;
-  return {t,s,pi,rate:1-alpha*pi,a,z,v,jaw,lip};
- }
- return {at,e,physical,score};
-}
-function movement(m,i){
- const start=m.e[2*i], end=i?m.e[3]+160:m.e[2];
- const samples=[];
- let peak=0;
- for(let n=0;n<=Math.ceil((end-start)*10);n++){
-   const d=m.at(Math.min(end,start+n/10));
-   if(n&&d.v>samples[peak].v)peak=n;
-   samples.push(d);
- }
- let l=peak,r=peak;
- while(l>0&&samples[l-1].z<=samples[l].z)l--;
- while(r+1<samples.length&&samples[r+1].z>=samples[r].z)r++;
- const delta=samples[r].z-samples[l].z, speed=samples[peak].v;
- return delta>1e-6&&speed>0?[speed,delta,speed/delta,samples[r].t-samples[l].t]:[null,null,null,null];
-}
+<script src="../scope/data.js"></script><script src="../scope/view.js"></script><script src="../version.js"></script><script src="../gl04/geometry.js"></script><script src="../scope/bridge.js"></script><script src="../audio/engine.js"></script><script src="../audio/panel.js"></script><script src="../core/step.js"></script><script src="model.js"></script><script>
 const $=id=>document.getElementById(id), fields=[
  ['alpha','Slowing strength α',0,.8,.05,''],['center','Peak in score time',100,180,1,' ms'],['width','Half-width',25,100,1,' ms'],['duration','Each activation (score time)',40,110,1,' ms'],['ramp','Ramp per edge',0,20,1,' ms'],['omega','Natural frequency ω',20,65,1,' rad/s'],['cost','Jaw cost',1,10,1,'']];
 const defaults={alpha:.5,center:140,width:80,duration:80,ramp:0,omega:40,cost:1};
@@ -99,10 +32,13 @@ function update(){
  const measures=m=>[m.e[1]-m.e[0],m.e[2]-m.e[1],m.e[3]-m.e[2],m.at(m.e[1]).z,m.at(m.e[1]).jaw,...movement(m,0),...movement(m,1)];
  let a=measures(ref),b=measures(trial);
  $('metrics').innerHTML=['First activation (ms)','Inactive interval (ms)','Second activation (ms)','Lip closure at first offset (mm)','Jaw raising at first offset (mm)',...[1,2].flatMap(i=>['Peak (mm/s)','Excursion (mm)','Peak / excursion (s⁻¹)','Closing time (ms)'].map(s=>i+' · '+s))].map((l,i)=>'<tr><td>'+l+'</td><td>'+f(a[i])+'</td><td>'+f(b[i])+'</td><td>'+f(a[i]==null||b[i]==null?null:b[i]-a[i])+'</td></tr>').join('');
+ Motion.set({...MotionData.timing(trial,ref,end),time:+cursor.value,
+  stop:()=>{sound.stop();stop()},seek:t=>{cursor.value=t;draw()},
+  audio:()=>DanceAudio.render(Array.from({length:end+1},(_,t)=>DanceAudio.proxy(trial.at(t).z)),+$('pitch').value)});
  draw()
 }
 function draw(){
- const t=+cursor.value,d=trial.at(t);
+ const t=+cursor.value,d=trial.at(t); Motion.follow(t);
  $('read').textContent='Trial at '+t+' ms   ·   Score '+f(d.s)+' ms   ·   Clock '+f(d.rate)+'×   ·   Lip closure '+f(d.z)+' mm   ·   Closing velocity '+f(d.v)+' mm/s   ·   Jaw raising '+f(d.jaw)+' mm';
  const W=plot.clientWidth,H=plot.clientHeight,R=devicePixelRatio||1,L=46,B=W-10,h=(H-24)/4,X=i=>L+i/end*(B-L);
  plot.width=W*R;plot.height=H*R;const c=plot.getContext('2d');c.scale(R,R);c.font='11px system-ui';
@@ -123,7 +59,7 @@ function draw(){
  c.beginPath();c.arc(X(t),Y(d[key]),3.5,0,2*Math.PI);c.fillStyle='#00756f';c.fill()
  });line(X(t),0,X(t),H-24,'#26494b')
 }
-function pick(e){sound.stop();stop();cursor.value=Math.round((e.clientX-plot.getBoundingClientRect().left-46)*end/(plot.clientWidth-56));draw()}
+function pick(e){sound.stop();stop();cursor.value=Math.min(end,Math.max(0,Math.round((e.clientX-plot.getBoundingClientRect().left-46)*end/(plot.clientWidth-56))));draw()}
 plot.onpointerdown=e=>{plot.setPointerCapture(e.pointerId);pick(e)};plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId))pick(e)};
 cursor.oninput=()=>{sound.stop();stop();draw()};window.onresize=draw;
 $('play').onclick=()=>{sound.stop();if(frame)return stop();if(+cursor.value>=end)cursor.value=0;let start=performance.now()-4*cursor.value;function run(now){cursor.value=Math.round((now-start)/4);draw();if(+cursor.value>=end)stop();else frame=requestAnimationFrame(run)}frame=requestAnimationFrame(run)};
@@ -131,7 +67,7 @@ $('preset').onchange=()=>{p={...defaults,...[{}, {center:100},{center:180},{alph
 $('reset').onclick=()=>{sound.restore();$('preset').selectedIndex=0;cursor.value=140;$('preset').onchange()};
 function save(name,s,type){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 const model='GL-02/0.2';
-$('save').onclick=()=>save('DANCE-run.json',JSON.stringify({model,audio:sound.settings(),parameters:p,cursor_ms:+cursor.value,reference_ms:ref.e,trial_ms:trial.e},null,2),'application/json');
+$('save').onclick=()=>save('DANCE-run.json',JSON.stringify({version:DANCE_VERSION,model,audio:sound.settings(),parameters:p,cursor_ms:+cursor.value,reference_ms:ref.e,trial_ms:trial.e},null,2),'application/json');
 $('openRun').onclick=()=>$('file').click();
 $('file').onchange=async()=>{let file=$('file').files[0];if(!file)return;try{
  if(file.size>20000)throw Error();let a=JSON.parse(await file.text()),q=a.parameters;
@@ -139,7 +75,7 @@ $('file').onchange=async()=>{let file=$('file').files[0];if(!file)return;try{
  if(a.model!==model||!Number.isInteger(a.cursor_ms)||a.cursor_ms<0||!fields.every(([k,l,x,y,h])=>Number.isFinite(q[k])&&q[k]>=x&&q[k]<=y&&Math.abs(q[k]/h-Math.round(q[k]/h))<1e-7))throw Error();
  if(a.cursor_ms>Math.ceil((simulate(q).e[3]+160)/50)*50)throw Error();
  sound.restore(a.audio);p=Object.fromEntries(fields.map(([k])=>[k,q[k]]));$('preset').selectedIndex=5;update();cursor.value=a.cursor_ms;draw()
- }catch{$('status').textContent='Could not open this file. Choose a GL-02 run with valid settings.'}$('file').value=''};
+ }catch{$('status').textContent='Could not open this file. Choose a boundary timing run with valid settings.'}$('file').value=''};
 $('csv').onclick=()=>{let a=['model,condition,physical_ms,score_ms,pi_activation,clock_rate,activation,closure_mm,velocity_mm_s,jaw_mm,upper_mm,lower_relative_mm,ramp_ms'];for(let m of [ref,trial])for(let i=0;i<=end;i++){let d=m.at(i);a.push([model,m===ref?'reference':'trial',i,d.s,d.pi,d.rate,d.a,d.z,d.v,d.jaw,d.lip,d.lip,p.ramp].join(','))}save('DANCE-traces.csv',a.join('\n'),'text/csv')};
 const sound=soundPanel({
  lab:'GL02', comparison:'Reference',prepare:stop,

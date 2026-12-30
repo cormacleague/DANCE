@@ -35,12 +35,13 @@ details{margin-top:16px}summary{font-weight:600;cursor:pointer}
 @media(max-width:760px){body{padding:0 3% 25px}header{padding:9px 0}nav{gap:3px}nav a,nav b{font-size:12px;padding:5px}.grid{display:flex;flex-direction:column;gap:10px}section{order:-1}section,aside{padding:10px}#controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}label{font-size:12px}#sites b{font-size:14px}#sites button span{font-size:11px}.presets{gap:5px}.presets button{padding:7px;font-size:12px}.choose{display:block}.choose>b{display:block;margin-bottom:4px}dl{grid-template-columns:1fr auto 1fr auto}#tract{max-height:250px}#area{height:120px}}
 </style><link rel="stylesheet" href="../audio/panel.css">
 </head><body>
-<header><div class="dance-name"><strong>DANCE</strong><span>Dynamic Articulatory Network and Coordination Environment</span></div><nav><a href="../index.html?v=a974fb0">Home</a><a href="../gl02/index.html">Boundary timing</a><a href="../gl03/index.html">Sharing the jaw</a><b>Vocal tract</b></nav></header>
-<main><div class="tag">GL-04 &nbsp; / &nbsp; SCHEMATIC MODEL</div>
-<h1>Vocal tract geometry</h1>
+<header><div class="dance-name"><strong>DANCE</strong><span>Dynamic Articulatory Network and Coordination Environment</span></div><nav><a href="../index.html">Home</a><a href="../gl02/index.html">Phrase boundaries</a><a href="../gl03/index.html">Sharing the jaw</a><b>Vocal tract shape</b></nav></header>
+<main><div class="tag">SCHEMATIC MODEL</div>
+<h1>Vocal tract shape</h1>
 <p>Where does the airway narrow? Hold a posture, or run a word from the score engine and watch its gestures move the tract.</p>
 <div class="choose"><b id="heldLabel">Hold a posture</b><div id="presets" class="presets" role="group" aria-labelledby="heldLabel"></div></div>
 <div class="choose"><b id="wordLabel">Run a word</b><div id="words" class="presets" role="group" aria-labelledby="wordLabel"></div></div>
+<div id="motion"></div>
 <div class="grid">
 <aside><div id="held"><div class="line"><h2>Posture</h2><button id="reset">Reset</button></div>
 <div id="controls"></div><p><small>Tongue centers are distances along the curved outer wall from the glottis. Section distances follow the middle of the airway. Positive jaw angles open the mouth.</small></p></div>
@@ -70,5 +71,6 @@ details{margin-top:16px}summary{font-weight:600;cursor:pointer}
 </details></main>
 <script src="../audio/engine.js?v=link-2"></script><script src="../audio/panel.js"></script>
 <script src="../engine/planner.js?v=link-2"></script><script src="../engine/dynamics.js?v=link-2"></script>
-<script src="geometry.js?v=link-2"></script><script src="link.js?v=link-2"></script><script src="words.js?v=link-2"></script>
-<script src="app.js?v=link-2"></script></body></html>
+<script src="geometry.js?v=link-2"></script><script src="link.js?v=link-3"></script><script src="words.js?v=link-2"></script>
+<script src="../scope/data.js"></script><script src="../scope/view.js"></script><script src="../scope/posture.js"></script>
+<script src="app.js?v=link-3"></script></body></html>

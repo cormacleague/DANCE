@@ -1,8 +1,7 @@
 const fs=require('node:fs'), assert=require('node:assert/strict');
 const {execFileSync:run}=require('node:child_process');
 const {sharedJaw,jawCSV}=require('../gl03/model.js');
-const code=fs.readFileSync(__dirname+'/../gl02/index.html','utf8').split('<script>')[1].split('const $=')[0];
-const {simulate,movement}=require('node:vm').runInNewContext(code+';({simulate,movement})');
+const {simulate,movement}=require('../gl02/model.js');
 function near(x,y,e=1e-9){assert(Math.abs(x-y)<e,x+' vs '+y)}
 const base={alpha:.5,center:140,width:80,omega:40,cost:1,duration:80,ramp:0};
 const input=[],expected=[];

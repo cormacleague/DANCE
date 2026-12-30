@@ -6,15 +6,15 @@
 
 Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue can already be moving toward the vowel. DANCE takes its name from the way these gestures overlap and coordinate in time.
 
-DANCE is a browser-based lab for exploring how speech gestures share articulators. Four synthetic experiments are the first steps toward a toolkit for phonetics teaching and scientific modeling. The long-term goal is to cover the full functionality of [TaDA](https://www.haskinslaboratories.org/tada) independently, without MATLAB.
+DANCE is a browser-based lab for exploring how speech gestures share articulators. Six browser experiments and a recording viewer support phonetics teaching and model exploration. The long-term goal is to cover the full functionality of [TaDA](https://www.haskinslaboratories.org/tada) independently, without MATLAB.
 
-**Research preview.** GL-01 verifies a linear allocation model. GL-02 explores boundary timing. GL-03 adds overlapping lip and tongue tip targets with prescribed timing. GL-04 links a schematic vocal tract to sound, and can [run *pie* and *spy*](docs/tract-link.md) from planned gestures to a moving tract. The score engine and oscillator planner behind them also run from the command line, as does a simple airflow model. The numerical tests check the implementation. The one [test against a speaker](docs/validation.md#results-on-pb2007) so far could not settle the shared-jaw rule.
+**Research preview.** GL-01 verifies a linear allocation model. GL-02 explores boundary timing. GL-03 adds overlapping lip and tongue tip targets with prescribed timing. GL-04 can [run *pie* and *spy*](docs/tract-link.md) from planned gestures through a moving tract to sound. GL-05 and GL-06 connect a [coupled-clock experiment and score editor](gl05/README.md). GL-07 explores published interspeech postures with simulated transitions. See the [movement viewer](docs/movement.md) for data conventions and EMA import. A score engine, an oscillator planner, and a simple airflow model run from the command line. The numerical tests check the implementation. The one [test against a speaker](docs/validation.md#results-on-pb2007) so far could not settle the shared-jaw rule.
 
 ## Listen to the [vocal tract](https://cormacleague.github.io/DANCE/gl04/)
 
 Choose **High front**, play the trial, and compare with **Neutral**. Then choose **Low back** to narrow the pharynx instead of the mouth. Try moving the tongue tip or extending the lips at the same F0. Select a cross section to see its location, gap, and estimated area. Export the shape as CSV or the sound as WAV.
 
-The browser experiments use a [local adaptation of Pink Trombone](docs/synthesis.md) by Neil Thapen. GL-02 and GL-03 use simplified movement-to-area mappings. GL-04 uses its own [schematic geometry](docs/geometry.md). Sound illustrates the consequences of those assumptions. It has not been validated against a speaker. For offline use keep the audio directory alongside the experiment folders.
+The browser experiments use a [local adaptation of Pink Trombone](docs/synthesis.md) by Neil Thapen. GL-02 and GL-03 use simplified movement-to-area mappings. GL-04 uses its own [schematic geometry](docs/geometry.md). Sound illustrates the consequences of those assumptions. It has not been validated against a speaker. For offline use keep the full directory tree together and open index.html.
 
 ## Explore [Sharing the jaw](https://cormacleague.github.io/DANCE/gl03/)
 
@@ -80,6 +80,10 @@ From the repository root, use Python 3 with NumPy and SciPy, a C++17 compiler na
     node gl02/check.cjs
     node tests/models.cjs
     node tests/acoustics.cjs
+    node tests/physics.cjs
+    node gl05/check.cjs
+    node gl07/check.cjs
+    node scope/check.cjs
     node tests/link.cjs
     node tests/engine.cjs
     python3 tests/engine.py
@@ -91,7 +95,7 @@ From the repository root, use Python 3 with NumPy and SciPy, a C++17 compiler na
     python3 tests/airflow.py
     node gl03/batch.cjs
 
-Every command except the last should print PASS. The batch command prints a three-condition table. GL-01 compares an exact C++ transition against a separate constrained ODE integration. GL-02 checks the JavaScript embedded in the demo. The cross-check compares 324 events with C++, checks ramp convergence, and tests 45 shared-jaw schedules. For interface tests install Playwright for Python and Chromium with `python -m pip install playwright` and `python -m playwright install chromium`, then run `python tests/browser.py`.
+Every command except the last should print PASS. The batch command prints a three-condition table. GL-01 compares an exact C++ transition against a separate constrained ODE integration. GL-02 checks the JavaScript module used by the demo. The cross-check compares 324 events with C++, checks ramp convergence, and tests 45 shared-jaw schedules. For interface tests install Playwright for Python and Chromium with `python -m pip install playwright` and `python -m playwright install chromium`, then run `python tests/browser.py`, `python gl05/browser.py`, and `python scope/browser.py`.
 
 To generate GL-01 trajectories in seconds, millimeters, and millimeters per second, run
 
@@ -122,7 +126,7 @@ See the [TaDA coverage checklist](REVIEW.md#tada-coverage-checklist) for what re
 
 ## Where DANCE is headed
 
-- **Build an interactive score editor.** Edit which gestures are active and when, and inspect synchronized plots of activation, movement, and velocity. Develop in the browser first. Plan desktop versions for Windows, macOS, and Linux with the same model definitions and saved runs.
+- **Connect the browser editor to the general score engine.** The current editor uses independent tracks and a separate JSON schema. Develop in the browser first. Plan desktop versions for Windows, macOS, and Linux with the same model definitions and saved runs.
 - **Model coordination across gestures.** Coupled oscillators now [generate candidate timings](docs/planning.md) for *pie* and *spy*. Next, explore how prominence and phrase boundaries affect timing.
 - **Test predictions against measured movement.** Compare simulated lip and jaw trajectories with electromagnetic articulography (EMA) recordings from utterances held out of model fitting. The first test, on one speaker, showed no demonstrated improvement on simple proportional allocation. A test with a vowel task and more speakers comes next.
 - **Connect gestures to sound.** Explore how phonetic input and recorded speech can suggest editable scores. Test [the acoustic preview](docs/synthesis.md) against independent geometry and sound measurements before using it to make speech predictions.

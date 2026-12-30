@@ -2,7 +2,7 @@
 
 The question is whether one fixed fraction of lip closure predicts the entire jaw trajectory when tongue tip elevation also recruits the jaw. This experiment supplies timing. It does not infer timing from a coupling graph.
 
-## Exact solution
+## Always-controlled solution
 
 Use millimeters and seconds. Lip closure L and tip elevation T each obey a critically damped, unit-mass system with natural angular frequency 40 rad/s. Targets step from zero to 6 and 4 mm respectively, then back to zero. Both tasks remain controlled throughout, including when the target is zero. A bar marks a nonzero target. This differs from dropping an inactive constraint as in GL-01, and from [Saltzman & Munhall (1989)](https://doi.org/10.1207/s15326969eco0104_2), pp. 353–355. For research, [release idle tasks](engine.md#an-assumption-the-engine-makes-visible). The normalized step response is 1 − (1 + 40t) exp(−40t) for positive t and zero otherwise. Subtract a delayed step at offset to get each pulse response.
 
@@ -27,6 +27,20 @@ Score all 601 samples from 0 through 600 ms inclusive, including rest, without t
 | +50 ms | 50 ms | 0.250 | 0.203 |
 
 At synchrony T = 2L/3. The refit is exact by construction. With staggered onsets, the two shifted versions of the same pulse have nearly symmetric cross-correlations in this window. A richer two-input linear regression could reproduce this entire model exactly. These comparisons only challenge a lip-only account.
+
+## Compare control assumptions
+
+The released alternative removes inactive rows. At each onset or offset preserve position and velocity. With active task matrix J and weighted right inverse P, propagate Jq toward the active targets at 40 rad/s and (I − PJ)q toward rest at the selected neutral rate. With no active row, all coordinates relax. Each segment is exact under these linear, constant-weight assumptions. This comparator does not reproduce every historical gating, blending, or neutral law.
+
+For cost 3, 100 ms targets, and the same 601 samples, the RMS difference in jaw position between controllers is:
+
+| Tip lag | Matched return (40 rad/s) | Slower return (24 rad/s) |
+| ---: | ---: | ---: |
+| −50 ms | 0.0435 mm | 0.1794 mm |
+| 0 ms | 0.0000 mm | 0.1586 mm |
+| +50 ms | 0.0435 mm | 0.1701 mm |
+
+Compare the first column to isolate release. The second changes both release and the return rate. Neither difference is a speaker error. Even without score overlap, a lip-only interval starting at rest yields j = L/7 when released and L/9 when the tip remains held at zero. Later intervals can carry residual state. Do not attribute all fixed-share error to overlap.
 
 ## Toward a recording test
 

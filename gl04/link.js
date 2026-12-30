@@ -13,7 +13,7 @@ const TractLink=(()=>{
   const angle=raise=>-Math.asin(raise/lever)*180/Math.PI;
   // GL-04 rests with a 9 mm lip gap. Scores assume 10 mm. GL-02 and GL-03
   // start 6 mm apart and aim for 6 mm of closure.
-  const labs={'GL-02/0.1':'GL-02','GL-02/0.2':'GL-02','GL-03/1':'GL-03'};
+  const labs={'GL-02/0.1':'GL-02','GL-02/0.2':'GL-02','GL-03/1':'GL-03','GL-03/2':'GL-03'};
   function posture(q,gap=GAP){
     return {...G.neutral,jaw:angle(q.JAW??0),lip:9-gap+(q.UL??0)+(q.LL??0),
       upper:q.UL??0,tip:q.TT??0,up:q.TB??0,forward:q.TBX??0};

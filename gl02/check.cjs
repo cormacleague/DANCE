@@ -1,9 +1,5 @@
-// Read the actual standalone demo, avoiding a second copy of its equations.
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const source = fs.readFileSync(__dirname + '/index.html', 'utf8');
-const code = source.split('<script>')[1].split('const $=')[0];
-const simulate = require('node:vm').runInNewContext(code + '\nsimulate');
+const assert=require('node:assert/strict');
+const {simulate}=require('./model.js');
 function close(x, y, tol=1e-9) {
   assert(Math.abs(x-y)<tol, x+' vs '+y);
 }
@@ -55,3 +51,13 @@ for(const width of [25,80,100]) for(const duration of [40,80,110]) for(const ram
 assert(extended>0);
 console.log('PASS GL-02 ramps with slowing to the end of the plot (243 settings, '+extended+' past the initial grid)');
 console.log('PASS GL-02 clock, event continuity, allocation and step response (81 settings)');
+
+for(const ramp of [1,10,20]){
+  const m=simulate({...base,ramp,alpha:.5});
+  for(const t of [0,m.e[3],m.e[3]+220,700,10000])assert(Number.isFinite(m.at(t).z));
+  const {z,v}=m.at(m.e[3]);
+  close(m.at(m.e[3]+500).z,(z+.5*(v+24*z))*Math.exp(-12));
+  for(const t of [-1,NaN,Infinity])assert.throws(()=>m.at(t),RangeError);
+}
+assert.throws(()=>simulate({...base,ramp:51}),RangeError);
+console.log('PASS ramp bounds and exact neutral tail');

@@ -2,8 +2,7 @@
 const fs=require('node:fs'), assert=require('node:assert/strict');
 const E=require('../engine/dynamics.js');
 const {sharedJaw}=require('../gl03/model.js');
-const code=fs.readFileSync(__dirname+'/../gl02/index.html','utf8').split('<script>')[1].split('const $=')[0];
-const simulate=require('node:vm').runInNewContext(code+';simulate');
+const {simulate}=require('../gl02/model');
 let worst=0;
 function near(x,y,e,msg=''){
   const d=Math.abs(x-y);

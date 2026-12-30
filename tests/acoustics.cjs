@@ -117,6 +117,8 @@ within(gapAt({root:-8},120),gapAt({root:8},120),.2,'mouth with root movement');
 // 8. Presets land in the expected regions of the vowel space.
 const [f,b,l,r]=['High front','High back','Low back','Rounded lips'].map(k=>G.resonances(G.shape(G.presets[k]).areas));
 assert(f[0]<350&&f[1]>2150&&b[0]<400&&b[1]<1000&&l[0]>620&&l[1]<1350&&r[0]>250&&r[0]<450,[f,b,l,r]);
-within(A.proxy(0,1)[33],Math.PI/4*11.35**2,1e-9,'tongue tip mapping');
+const bridge=require('../scope/bridge'), i=33,s=bridge.moving(0).rows[i].s;
+const tipGain=Math.exp(-.5*((s-145)/6)**2);
+within(A.proxy(0,1)[i],G.areaAt(s,bridge.moving(0).rows[i].gap-tipGain),1e-9,'tongue tip mapping');
 console.log('PASS resonances, synthesized spectra, F0, area formulas, jaw, tongue root and midline');
 console.log('PASS 96 geometry settings, held postures, WAV, lag effects and jaw-cost invariance');

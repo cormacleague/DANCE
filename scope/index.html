@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DANCE · EMA recordings</title><style>
+body{margin:24px auto;padding:0 4%;max-width:1120px;font:16px/1.55 system-ui;color:#173c40;background:#f5f5ef}
+a{color:#00695f;font-weight:650}h1{margin:24px 0 0;font-size:clamp(32px,5vw,48px);letter-spacing:-1.5px}
+p{max-width:76ch}button,label{display:inline-block;padding:10px 14px;background:#00695f;color:white;border:0;border-radius:8px;cursor:pointer;font:600 14px system-ui;margin:3px}
+input{max-width:100%}code{overflow-wrap:anywhere}#status{font-size:14px}summary{font-weight:650;cursor:pointer}
+</style><link rel="stylesheet" href="measure.css"></head>
+<body><a href="../index.html">← DANCE</a>
+<h1>EMA recordings</h1>
+<p>Inspect movement from electromagnetic articulography (EMA). Files stay on this device. The example below uses synthetic coordinates so you can try the controls before opening a recording.</p>
+<input type="file" aria-label="Open recording" accept=".csv,.tsv,.txt" id="file">
+<button id="sample">Restore example</button><button id="download">Download example CSV</button>
+<p id="status" role="status"></p>
+<div id="motion"></div>
+<section id="analysis">
+<div class="row"><h2>Compare two windows</h2><button id="restoreWindows">Reset windows</button></div>
+<p>In the example, tongue-tip raising peaks 400 ms after lip closing peaks. See how closely the onset lag matches the peak lag. To study posture, choose the same channel in two pauses and compare their means and variability.</p>
+<div class="row">
+<label>Threshold <b id="thresholdLabel"></b><input type="range" min="5" max="80" step="1" value="20" id="threshold"></label>
+<button id="same">Use A’s channel for B</button><button id="both">Both full length</button>
+</div>
+<p><small>Use the viewer playhead to set a boundary, or type times in ms. Click either plot to move the playhead. Gold marks show threshold crossings. A positive lag means B occurs later.</small></p>
+<div class="columns" id="windows"></div>
+<div role="status" id="analysisStatus"></div>
+<div class="diff" id="delta"></div>
+<details open><summary>Does the onset lag depend on the threshold?</summary>
+<p>Compare the same two windows at several fractions of their directional peaks. Times are in ms. A star flags a clipped, ambiguous, or absent movement in either window. Select that threshold above to inspect the warning.</p>
+<table><thead><tr><th>Threshold</th><th>A onset</th><th>B onset</th><th>B − A</th></tr></thead><tbody id="sweep"></tbody></table>
+</details>
+<div class="row export"><button id="sweepCSV">Thresholds CSV</button><button id="summaryCSV">Measurements CSV</button><button id="sampleCSV">Samples CSV</button><button id="annotation">Praat TextGrid</button></div>
+<details><summary>How to interpret the measurements</summary>
+<p>Window boundaries snap to the nearest sample. Both endpoints count. The mean and sample standard deviation describe positions throughout the chosen interval. Use comparable, quiet windows for postures. A moving articulator can give a misleading average. Subtracting jaw Y removes a vertical translation only. It cannot correct rotation.</p>
+<p>Each plot follows one coordinate. Increasing uses its signed velocity. Decreasing reverses the sign, so lip closing appears positive for the distance between lip markers. Velocity uses centered differences inside each window and one-sided differences at its ends. No smoothing is applied.</p>
+<p>We select the first highest positive peak and trace its contiguous interval above the chosen fraction of peak speed. Linear interpolation estimates the threshold crossings. Missing crossings stay blank. Noise can create spurious peaks, and a threshold crossing is a descriptive landmark, not a detected gesture command. Check the window, velocity trace, and threshold sensitivity before interpreting a lag.</p>
+<p>The <a href="https://praat.org/manual/TextGrid_file_formats.html">TextGrid</a> uses the recording’s original time axis in seconds. Each window has an interval tier and a point tier. Match the time origin to your audio before using the annotations. CSV times are in milliseconds. Files omit the original filename and participant identity. Keep a separate key to link exports with recordings.</p>
+</details></section>
+<details open><summary>Prepare a recording</summary>
+<p>Export a uniformly sampled time series with a header row. Use commas or tabs. The first column can be <code>time_ms</code>, followed by coordinate pairs such as <code>UL_x,UL_y,LL_x,LL_y,TT_x,TT_y</code>. Use millimetres, positive X toward the lips and positive Y upward. Supply head-corrected, aligned positions.</p>
+<p>Include any complete pairs from UL, LL, JAW, TT, TB, TD, TR. Remove other columns and handle missing values before export. This reader accepts up to 30,000 samples and 5 MB. Speed and acceleration magnitude come from unsmoothed differences. They can amplify measurement noise. Tasks shows the two-dimensional distance between the lip sensors when both are present.</p>
+</details>
+<script src="data.js"></script><script src="view.js"></script><script src="analysis.js"></script><script src="measure.js"></script><script src="recording.js"></script></body></html>

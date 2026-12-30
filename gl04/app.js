@@ -42,6 +42,7 @@ function update(track=true){
   get('warning').textContent=tract.rows.some(r=>r.raw<.5)?
     'Narrowing below 0.5 mm. The acoustic tube never closes completely. See model notes.':'';
   get('station').max=tract.rows.length;
+  postureView.held(tract,p,()=>sound.stop());
   draw();
 }
 // Words from the score engine.
@@ -79,7 +80,9 @@ function start(name,source,at){
   word={...run,name,source,rest,ticks,last,peak:Math.max(...run.frames.flatMap(f=>f.rows.map(r=>r.area)))};
   get('held').hidden=true;get('moving').hidden=get('timeline').hidden=false;
   get('wordTitle').textContent=name;
-  get('wordNote').textContent=wordNotes[known]??'Opened from a file. The sound is voiced throughout, with no noise.';
+  get('wordNote').textContent=source.model==='GL-03/2'
+    ?'Opened the always-controlled trial. The released comparison is available in Sharing the jaw.'
+    :wordNotes[known]??'Opened from a file. The sound is voiced throughout, with no noise.';
   get('soundNote').textContent='Voiced preview of the moving tract · '+(last/1000).toFixed(1)+' s · areas estimated from gaps.';
   get('status').textContent=get('warning').textContent='';
   for(const b of get('presets').children)b.setAttribute('aria-pressed',false);
@@ -88,11 +91,13 @@ function start(name,source,at){
   // Open at the tightest moment, so the first picture shows a constriction.
   const tight=run.frames.reduce((b,f,i)=>f.tightest.raw<run.frames[b].tightest.raw?i:b,0);
   index=run.frames[tight].tightest.i;
+  postureView.moving(word,show,()=>sound.stop());
   tracks();show(at??tight);
 }
 function show(t){
   time=Math.max(0,Math.min(word.last,t));
   tract=word.frames[time];p=word.postures[time];
+  Motion.follow(time);
   get('time').value=time;get('now').textContent=time;
   get('parts').innerHTML=word.score.articulators.map((a,i)=>
     '<dt>'+partNames[a.id]+'</dt><dd>'+(word.rows[time].q[i]+0).toFixed(1).replace('-0.0','0.0').replace('-','−')+' mm</dd>').join('');
@@ -249,7 +254,7 @@ get('file').onchange=async()=>{
     p=Object.fromEntries(controls.map(([k])=>[k,q[k]]));
     index=Math.min(section,size)-1;hold();sound.restore(audio);update(old);
     if(old)get('status').textContent='Opened a GL-04/1 posture in the corrected geometry. Its gaps, areas and sound now differ.';
-  }catch{get('status').textContent='Invalid GL-04 file. Nothing changed.'}
+  }catch{get('status').textContent='Invalid vocal tract file. Nothing changed.'}
   finally{get('file').value=''}
 };
 // A saved word, or a coupling graph, score, GL-02 or GL-03 run.
