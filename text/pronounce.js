@@ -1,26 +1,37 @@
 'use strict';
 // From spelling to IPA with syllables, for one word. Rules, sources and limits: docs/text.md
-// General American English comes from the CMU dictionary. Latin American Spanish comes from spelling rules.
+// General American English comes from the CMU dictionary, and French from Lexique. Spanish and Greek come from spelling rules.
 const Pronounce=(()=>{
   const fail=m=>{throw new RangeError(m)};
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
-  const consonants=['β̞','ð̞','ɣ̞','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','pʰ','tʰ','kʰ',...'pbmtdnkɡŋɲɾrlɹjwɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦ'];
+  const consonants=['β̞','ð̞','ɣ̞','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','pʰ','tʰ','kʰ',...'pbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟ'];
   // Written without a mark, these count as one vowel that glides. Any vowel can also carry the mark ̯ on its second part.
-  const pairs=['aɪ','aʊ','ɔɪ','eɪ','oʊ'], GLIDE='\u032f';
-  const isVowel=s=>vowels.includes(s), soft={b:'β̞',d:'ð̞','ɡ':'ɣ̞'},
+  const pairs=['aɪ','aʊ','ɔɪ','eɪ','oʊ'], GLIDE='\u032f', NASAL='\u0303';
+  const isVowel=s=>vowels.includes(s.replace(NASAL,'')), soft={b:'β̞',d:'ð̞','ɡ':'ɣ̞'},
     bare=s=>Object.keys(soft).find(k=>soft[k]===s)??s.replace('ʰ','');
   // Consonants that may begin a syllable. A longer legal beginning wins.
   const set=text=>new Set(text.split(' '));
   const onsets={
     en:set('pl bl kl ɡl fl sl pɹ bɹ tɹ dɹ kɹ ɡɹ fɹ θɹ ʃɹ tw dw kw ɡw sw θw hw sp st sk sm sn sf pj bj kj fj vj mj hj spl spɹ stɹ skɹ skw spj skj'),
-    es:set('pl bl kl ɡl fl pɾ bɾ tɾ dɾ kɾ ɡɾ fɾ')
+    es:set('pl bl kl ɡl fl pɾ bɾ tɾ dɾ kɾ ɡɾ fɾ'),
+    // /s/ and a stop after a vowel are split, as in *rester*. At the start of a word anything goes.
+    fr:set('pl bl kl ɡl fl vl pʁ bʁ tʁ dʁ kʁ ɡʁ fʁ vʁ'),
+    // Pairs that begin Greek words, after palatals are read as velars.
+    el:set('pl pɾ tɾ kl kɾ bl bɾ dɾ ɡl ɡɾ fl fɾ vl vɾ θl θɾ ðɾ ɣl ɣɾ xl xɾ pt kt ft xt fθ xθ sp st sk sf sx sθ sv sɣ sm sn sl sb sd sɡ ks ps pn kn mn ɣn vɣ vð ɣð θn xn tm spl spɾ stɾ skɾ skl sfɾ')
   };
+  const velar={c:'k','ɟ':'ɡ','ç':'x','ʝ':'ɣ','ʎ':'l','ɲ':'n',z:'s'};
   const legal=(list,lang)=>{
-    const s=list.map(bare);
+    let s=list.map(bare);
+    if(lang==='fr')s=s.map(c=>c==='χ'?'ʁ':c);
+    if(lang==='el'&&s.length>1){
+      // A palatal that comes from i, as in [matça], can follow any beginning.
+      if(/^[çʝ]$/.test(s.at(-1))&&!/[ŋɲ]/.test(s.at(-2))||s.at(-1)==='ɲ'&&s.at(-2)==='m')return legal(s.slice(0,-1),lang);
+      s=s.map(c=>velar[c]??c);
+    }
     if(!s.length)return true;
     if(s.length===1)return s[0]!=='ŋ'&&!(lang==='en'&&s[0]==='ʒ');
-    // In Spanish a glide can follow any beginning.
-    if(lang==='es'&&/^[jw]$/.test(s.at(-1)))return legal(s.slice(0,-1),lang)&&!/^[jw]$/.test(s.at(-2));
+    // In Spanish and French a glide can follow any beginning.
+    if((lang==='es'||lang==='fr')&&/^[jwɥ]$/.test(s.at(-1)))return legal(s.slice(0,-1),lang)&&!/^[jwɥ]$/.test(s.at(-2));
     return onsets[lang].has(s.join(''));
   };
   // Tokens: {s} for a consonant, {s, glide, stress} for a vowel. Fills syllables around each vowel.
@@ -41,7 +52,7 @@ const Pronounce=(()=>{
     y.nucleus.join('')+(y.nucleus[1]&&!pairs.includes(y.nucleus.join(''))?GLIDE:'')+y.coda.join('')).join('');
   // Read IPA. Dots and stress marks set the syllables. Without them the rules above do.
   function read(text,lang='en'){
-    let s=text.normalize('NFD').replace(/c\u0327/g,'ç').trim().replace(/^[[/]|[\]/]$/g,'').replace(/g/g,'ɡ').replace(/['’]/g,'ˈ')
+    let s=text.normalize('NFD').trim().replace(/^[[/]|[\]/]$/g,'').replace(/g/g,'ɡ').replace(/['’]/g,'ˈ')
       .replace(/ʧ/g,'t͡ʃ').replace(/ʤ/g,'d͡ʒ').replace(/tʃ/g,'t͡ʃ').replace(/dʒ/g,'d͡ʒ');
     if(!s)fail('Type a word or its IPA');
     if(/\s/.test(s))fail('One word at a time');
@@ -52,7 +63,8 @@ const Pronounce=(()=>{
       const c=consonants.find(c=>s.startsWith(c.normalize('NFD')))??vowels.find(v=>s.startsWith(v));
       if(!c)fail('No gestures yet for “'+s.match(/^.\p{M}*/u)[0]+'”');
       s=s.slice(c.normalize('NFD').length);
-      const t={s:c},next=s[0];
+      const t={s:c};if(isVowel(c)&&s[0]===NASAL){t.s+=NASAL;s=s.slice(1)}
+      const next=s[0];
       if(isVowel(c)&&next&&isVowel(next)&&(s[1]===GLIDE||pairs.includes(c+next))){t.glide=next;s=s.slice(s[1]===GLIDE?2:1)}
       pieces.at(-1).push(t);
     }
@@ -128,6 +140,82 @@ const Pronounce=(()=>{
     });
     return [write(list)];
   }
-  return {vowels,consonants,isVowel,read,write,english,spanish,fromArpa};
+  // --- French --------------------------------------------------------------------------------------------------
+  // The dictionary is stored like the English one. A plural that sounds like its singular is left out.
+  function french(word,dictionary){
+    const w=word.toLowerCase().normalize('NFC').replace(/’/g,"'").replace(/œ/g,'oe').replace(/æ/g,'ae');
+    const look=w=>{const at=dictionary.text.indexOf('\n'+w+' ');return at<0?null:dictionary.text.slice(at+w.length+2,dictionary.text.indexOf('\n',at+1)).split(' ')};
+    const codes=look(w)??(w.endsWith('s')?look(w.slice(0,-1)):null)??[];
+    return [...new Set(codes.map(c=>{
+      const list=[...c].map(x=>dictionary.sounds[x.charCodeAt(0)-dictionary.first]).join(' ').replace(/t ʃ/g,'t͡ʃ').replace(/d ʒ/g,'d͡ʒ').split(' ');
+      // /ʁ/ loses its voice next to a voiceless consonant.
+      return write(syllables(list.map((s,i)=>({s:s==='ʁ'&&[list[i-1],list[i+1]].some(x=>'ptkfsʃ'.includes(x??'-'))?'χ':s})),'fr'));
+    }))];
+  }
+  // --- Greek ---------------------------------------------------------------------------------------------------
+  function greek(word){
+    const w=word.toLowerCase().normalize('NFC').replace(/ς/g,'σ');
+    if(!/^[α-ωάέήίόύώϊϋΐΰ]+$/.test(w))fail('Use Greek letters only');
+    const plain=c=>c?.normalize('NFD').replace(/\u0301/,'').normalize('NFC')??'',stressed=c=>c.normalize('NFD').includes('\u0301');
+    const twoVowels={'αι':'e','ει':'i','οι':'i','υι':'i','ου':'u'},one={'α':'a','ε':'e','η':'i','ι':'i','ο':'o','υ':'i','ω':'o','ϊ':'i','ϋ':'i'};
+    const single={'β':'v','γ':'ɣ','δ':'ð','ζ':'z','θ':'θ','κ':'k','λ':'l','μ':'m','ν':'n','π':'p','ρ':'ɾ','σ':'s','τ':'t','φ':'f','χ':'x','ξ':'ks','ψ':'ps'};
+    // Longer spellings first. The last four can keep a nasal between vowels: see `nasal` below.
+    const groups=[['μπτ',['m','p','t']],['ντζ',['n','d͡z']],['γξ',['ŋ','k','s']],['γχ',['ŋ','x']],['τσ',['t͡s']],['τζ',['d͡z']],['γγ',['ɡ'],'ŋ'],['γκ',['ɡ'],'ŋ'],['μπ',['b'],'m'],['ντ',['d'],'n']];
+    let choice=false;
+    function tokens(nasal){
+      const out=[];
+      for(let i=0;i<w.length;){
+        const a=w[i],b=w[i+1]??'',p=plain(a),q=plain(b),pair=p+q;
+        if(p in one){
+          // An accent on the first letter keeps the two apart, as in *τσάι*.
+          if(!stressed(a)&&pair in twoVowels){out.push({s:twoVowels[pair],stress:+stressed(b),weak:!stressed(b)&&twoVowels[pair]==='i'});i+=2;continue}
+          if(!stressed(a)&&'αεη'.includes(p)&&q==='υ'){
+            const next=w[i+2];out.push({s:one[p],stress:+stressed(b)});i+=2;
+            if(!'βφ'.includes(next??'-'))out.push({s:!next||'θκξπστφχψ'.includes(next)?'f':'v'});
+            continue;
+          }
+          out.push({s:one[p],stress:+stressed(a),weak:!stressed(a)&&p==='ι'});i++;continue;
+        }
+        const g=groups.find(([k])=>w.startsWith(k,i));
+        if(g){
+          if(g[2]&&out.length&&isVowel(out.at(-1).s)&&w[i+g[0].length]){choice=true;if(nasal)out.push({s:g[2]})}
+          out.push(...g[1].map(s=>({s})));i+=g[0].length;continue;
+        }
+        out.push(...[...single[a]].map(s=>({s})));i+=a===b?2:1;
+      }
+      return out;
+    }
+    // An unstressed i between a consonant and a vowel can become a palatal, as in *μάτια*. Some words keep the vowel.
+    function join(list){
+      const out=[];
+      list.forEach((t,i)=>{
+        const last=out.at(-1)?.s,next=list[i+1];
+        if(t.weak&&next&&isVowel(next.s)&&last&&!isVowel(last)&&!(/[lɾ]/.test(last)&&out.length>1&&!isVowel(out.at(-2).s))){
+          const s={k:'c','ɡ':'ɟ',x:'ç','ɣ':'ʝ',n:'ɲ',l:'ʎ'}[last];
+          if(s)out[out.length-1]={s};else out.push({s:last==='m'?'ɲ':/^(p|t|f|θ|s|t͡s)$/.test(last)?'ç':'ʝ'});
+        }else out.push(t);
+      });
+      return out;
+    }
+    function finish(list){
+      list=list.map(t=>({...t}));
+      for(let i=list.length-2;i>=0;i--){
+        const s=list[i].s,next=list[i+1].s;
+        if(/^[ie]$/.test(next))list[i].s={k:'c','ɡ':'ɟ',x:'ç','ɣ':'ʝ'}[s]??s;
+        if(s==='ŋ'&&/^[cɟç]$/.test(next))list[i].s='ɲ';
+        if(s==='s'&&/^([vðɣʝmnɲɾbdɡɟ]|d͡z)$/.test(next))list[i].s='z';
+      }
+      return write(syllables(list,'el'));
+    }
+    const ways=nasal=>{
+      const full=tokens(nasal),short=join(full),a=finish(full),b=finish(short);
+      // Our guess at the likelier one. After the stress, -ιος and -ιο usually keep the vowel, but not after λ, ν or γ. Both are offered.
+      const at=full.findIndex(t=>t.stress),keeps=full.findIndex(t=>t.weak)>at&&/[^λνγ]ι(οσ?|ου|ε|οι)$/.test(w);
+      return keeps?[a,b]:[b,a];
+    };
+    const plainWays=ways(false);
+    return [...new Set([...plainWays,...(choice?ways(true):[])])];
+  }
+  return {vowels,consonants,isVowel,read,write,english,spanish,french,greek,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

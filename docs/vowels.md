@@ -103,6 +103,23 @@ The remaining difference is partly in the target. The reference /ɑ/ has F2 at 9
 
 Tract length also sets a limit. In a lossless tube made of two uniform sections, with an area ratio of at most 20 and F1 of at least 730 Hz, the lowest possible F2 is about 1140 Hz at 175 mm and 973 Hz at 205 mm. The posture for /ɑ/ is about 171 mm long. It does better than the simple tube because its shape is more complex. The model also omits the lip end correction, which would lower both resonances. A longer pharynx, a lowered larynx, or that correction could be studied next. We did not adjust them just to match these two vowels.
 
+## Nasal vowels
+
+Four French nasal vowels have postures for [typed words](text.md) and the score editor. They are not on the chart.
+
+[Delvaux (2007)](https://hdl.handle.net/20.500.12907/11641) compared oral and nasal vowels in two women and two men who spoke Belgian French. We took the ratio of nasal to oral F1 and F2 (Table 4, mean of the two groups in log frequency) and applied it to our oral vowels. We did the same with the lip opening and the width of the throat (Table 2). A search like the one above then looked for a posture that meets all four.
+
+| Vowel | From | Target F1, F2 | Model, nose shut | Lips (mm): oral, wanted, model | Throat (mm): oral, wanted, model |
+| --- | --- | --- | --- | --- | --- |
+| ɑ̃ | a | 866, 1172 | 791, 1205 | 18.7, 13.1, 18.8 | 5.3, 2.7, 2.7 |
+| ɛ̃ | ɛ | 767, 1494 | 769, 1496 | 12.4, 17.4, 17.6 | 10.5, 5.6, 6.6 |
+| ɔ̃ | ɔ | 448, 749 | 447, 751 | 11.7, 6.9, 7.6 | 2.5, 1.1, 1.5 |
+| œ̃ | œ | 710, 1492 | 708, 1492 | 14.4, 18.3, 18.8 | 11.5, 7.3, 7.2 |
+
+- **[ɑ̃] misses.** Its lips do not close as much as in the MRI. We made them protrude, because [Carignan (2011)](https://discovery.ucl.ac.uk/10152459/1/Carignan_ICPhS_2011.pdf) reports more protrusion in all three of his French speakers. The best fit without that rule came closer in F1 but had no rounding.
+- **The nose is left out of the fit.** The measured values come from vowels with the nose open, which also changes the peaks. Delvaux explains the shifts in F1 and F2 mainly by the tongue and lips, and we follow that.
+- **This is a fit, not a test.** The four speakers set the targets, so the match says nothing about other speakers.
+
 ## Verification and validation
 
 [gl08/check.cjs](../gl08/check.cjs) checks that the postures are valid, that the listed formants and synthesized peaks agree with the geometry, that known misses stay the same size, that movements settle, stay open, and keep to the limits above, and that the presets are unchanged. This is **verification**.
@@ -119,7 +136,7 @@ There is **no validation** yet. The formant match is built in by the search. It 
 - Only F1 and F2 were fitted. F3, bandwidths, and voice quality were not.
 - In the synthesized /ʉ/, losses lower the first peak to about 237 Hz, 10% below the tube resonance in the table.
 - /ø/, /œ/, /ɶ/, and /ɒ/ are rounded mostly by protrusion. Their lips stay more than 13 mm apart.
-- Nasal vowels are missing.
+- The chart has no nasal vowels. Four French ones are used in [typed words](text.md).
 - The tract is one schematic size, without measured anatomy.
 
 The symbols and arrangement follow the [IPA chart](https://www.internationalphoneticassociation.org/content/ipa-chart). The drawing is our own simplification and includes no IPA artwork.

@@ -21,12 +21,14 @@ const ScoreEditor=(()=>{
   const groupOf=g=>/^(pose\d+|fri\d+_\d+)_\w+$/.exec(g.id)?.[1], isFric=g=>/^fri\d+_\d+_/.test(g.id);
   const isPose=g=>!!L.poseOf(g.id), laneOf=g=>isPose(g)?'POSE':isFric(g)?'FRIC':g.task;
   const glottal={h:8,'ɦ':2}, blends=(L?.affricates??[]).map(c=>c.symbol), sounds=L?.sounds??[];
-  const others={l:110,'ɹ':120,j:120,w:120,'ɾ':50,r:130,'ɲ':111,'β̞':90,'ð̞':90,'ɣ̞':80}, hissing=sounds.filter(c=>!blends.includes(c)&&!L.extras.includes(c));
-  const kinds={l:'Approximant','ɹ':'Approximant',j:'Approximant',w:'Approximant','ɾ':'Tap',r:'Trill','ɲ':'Nasal','β̞':'Approximant','ð̞':'Approximant','ɣ̞':'Approximant'};
+  const others={l:110,'ɹ':120,j:120,w:120,'ɾ':50,r:130,'ɲ':111,'β̞':90,'ð̞':90,'ɣ̞':80,c:111,'ɟ':111,'ʎ':110,'ɥ':120}, hissing=sounds.filter(c=>!blends.includes(c)&&!L.extras.includes(c));
+  const kinds={l:'Approximant','ɹ':'Approximant',j:'Approximant',w:'Approximant','ɾ':'Tap',r:'Trill','ɲ':'Nasal','β̞':'Approximant','ð̞':'Approximant','ɣ̞':'Approximant','ʎ':'Approximant','ɥ':'Approximant'};
   const kindOf=s=>blends.includes(s)?'Affricate':kinds[s]??(L.extras.includes(s)?'ŋnm'.includes(s)?'Nasal':'Stop':hissing.includes(s)?'Fricative':'Consonant');
   // The vowel whose posture this is, if any.
-  const vowelOf=p=>Vowels.list.find(v=>L&&Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
-  const vowelNear=p=>vowelOf(p)??Vowels.list.find(v=>{const r=L.reduce(v.posture,Vowels.find('ə').posture);return Object.keys(L.parts).every(k=>r[k]===p[k])});
+  const vowels=typeof Vowels==='undefined'?[]:[...Vowels.list,...Vowels.nasals];
+  const vowelOf=p=>vowels.find(v=>L&&Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
+  const vowelNear=p=>vowelOf(p)??vowels.find(v=>[L.REDUCE,.12].some(by=>{const r=L.reduce(v.posture,Vowels.find('ə').posture,by);return Object.keys(L.parts).every(k=>r[k]===p[k])}))??
+    [Vowels.frenchSchwa].find(v=>Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
   const $=id=>document.getElementById(id);
   const copy=x=>structuredClone(x);
   // apply(score, preview) runs a score and shows it, or throws and leaves the page unchanged.
@@ -188,13 +190,13 @@ const ScoreEditor=(()=>{
     // One menu adds everything: a vowel, a consonant, or a single gesture, all at the time cursor.
     const group=(name,items)=>{const o=document.createElement('optgroup');o.label=name;o.append(...items.map(([v,t])=>new Option(t,v)));return o};
     $('gWhat').replaceChildren(
-      group('Vowel',Vowels.list.map(v=>['v:'+v.symbol,v.symbol+' '+v.name])),
+      group('Vowel',vowels.map(v=>['v:'+v.symbol,v.symbol+' '+v.name])),
       group('Consonant',Object.keys(consonants).map(c=>['c:'+c,c])),
       group('Fricative',hissing.map(c=>['f:'+c,c])),
       group('Affricate',blends.map(c=>['a:'+c,c])),
       group('Other consonant',Object.keys(others).map(c=>['o:'+c,c])),
       group('Single gesture',Object.keys(names).filter(k=>k!=='POSE'&&k!=='FRIC'&&k!=='BREATH').map(k=>['g:'+k,names[k]])));
-    $('gVowel').replaceChildren(new Option('Custom',''),...Vowels.list.map(v=>new Option(v.symbol+' '+v.name,v.symbol)));
+    $('gVowel').replaceChildren(new Option('Custom',''),...vowels.map(v=>new Option(v.symbol+' '+v.name,v.symbol)));
     const push=(task,target,on,long,id=fresh())=>{const g={id,task,target,omega:50,zeta:1,weight:1,on:0,off:100,ramp:10};place(g,on,long);score.gestures.push(g);return g};
     const freshPose=()=>{let n=1;while(score.gestures.some(g=>L.poseOf(g.id)?.[1]==='pose'+n))n++;return n};
     $('gAdd').onclick=()=>{
@@ -210,6 +212,7 @@ const ScoreEditor=(()=>{
           const n=freshPose(),all=L.pose(n,Vowels.find(what).posture,0,300);
           for(const m of all)place(m,t,300);
           score.gestures.push(...all);g=all[0];
+          if(Vowels.find(what).nasal){let k=1;while(score.gestures.some(g=>g.id==='nose'+k+'v'))k++;push('NAS',10,t,300,'nose'+k+'v')}
         }else if(kind==='c:'){
           const [task,region,extra]=consonants[what];
           let n=1;while(score.gestures.some(g=>g.id.startsWith('con'+n+'_')))n++;

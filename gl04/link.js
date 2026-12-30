@@ -131,14 +131,18 @@ const TractLink=(()=>{
   // Spanish /b d ɡ/ aim 0.5 mm past contact (Parrell 2011). Held long, they close. Between vowels they are too short to.
   const SOFT=.5, SOFT_PARTS={S2_dental:'dental',S2_velar:'velar'}, soft={'β̞':'b','ð̞':'d','ɣ̞':'ɡ'}, FIRM=Object.fromEntries(['alveolar','velar'].map(k=>{
     const open=gapFor(places[k].at,VOICED,0);return [k,1+(open+SOFT)/(open-LIGHT)]})); // The same target for the parts of a full stop.
-  const stops={t:'alveolar',d:'alveolar',n:'alveolar',k:'velar','ɡ':'velar','ŋ':'velar','ɲ':'palatal'};
+  const stops={t:'alveolar',d:'alveolar',n:'alveolar',k:'velar','ɡ':'velar','ŋ':'velar','ɲ':'palatal',c:'palatal','ɟ':'palatal'};
   const glides={
     'ɹ':{jaw:0,root:-10,body:10,place:72,front:0,tip:14,blade:136,lip:4,extension:3},
     'j':{jaw:0,root:1,body:15,place:126,front:0,tip:0,blade:137,lip:0,extension:0},
-    'l':{jaw:0,root:7,body:16,place:97,front:5,extension:0},
-    'w':{jaw:0,root:-10,body:16,place:92,front:0,tip:0,blade:136,lip:7,extension:2}
+    // As with other tongue tip sounds, the jaw of /l ʎ/ stays with the vowel, because it carries the lips.
+    'l':{root:7,body:16,place:97,front:5,extension:0},
+    'w':{jaw:0,root:-10,body:16,place:92,front:0,tip:0,blade:136,lip:7,extension:2},
+    // The tongue of /j/ with the lips of a close rounded vowel, and the tongue of /j/ in contact behind the teeth ridge.
+    'ɥ':{jaw:0,root:1,body:15,place:126,front:0,tip:0,blade:137,lip:5,extension:3},
+    'ʎ':{root:1,body:14,place:122,front:0,extension:0}
   };
-  const extras=['p','b','m',...Object.keys(stops),'l','ɹ','j','w','ɾ','r',...Object.keys(soft)];
+  const extras=['p','b','m','t','d','n','k','ɡ','ŋ','ɲ','l','ɹ','j','w','ɾ','r',...Object.keys(soft),'c','ɟ','ʎ','ɥ'];
   // The gestures that make one sound's constriction, from `on` for `long` ms. The nose and glottis are separate.
   // `gentle` gives b d ɡ the soft target. `joined` is for one that goes on from a closure, as after a nasal.
   function segment(id,symbol,on,long,{gentle=symbol in soft,joined=false,beat=BEAT}={}){
@@ -146,7 +150,7 @@ const TractLink=(()=>{
     const off=on+long,f=fricatives.find(f=>f.symbol===symbol),c=affricates.find(c=>c.symbol===symbol);
     if('pbm'.includes(symbol))return [part(id,'close','LC',gentle?GAP+SOFT:13,on,off)];
     if(symbol in stops){
-      const place=stops[symbol],voiced=!'tk'.includes(symbol);
+      const place=stops[symbol],voiced=!'tkc'.includes(symbol);
       // After l, the tip stays where it is and the sides close.
       if(gentle&&joined==='l')return [part(id,'close','S1_lateral',FIRM.alveolar,on,off),part(id,'side',BESIDE,0,on,off,1,100),...pulls(id,{place},on,off)];
       if(gentle&&joined)return [part(id,'close','S1_'+place,FIRM[place],on,off),...pulls(id,{place},on,off)];
@@ -154,7 +158,7 @@ const TractLink=(()=>{
       return [part(id,'close','S'+(+voiced)+'_'+place,2,on,off),...pulls(id,{place},on,off)];
     }
     if(symbol in glides)return [...Object.entries(glides[symbol]).map(([k,x])=>part(id,k,taskOf(k),toPart(k,x),on,off,HOLD,40)),
-      ...(symbol==='l'?[part(id,'close','S1_lateral',2,on,off),part(id,'side',BESIDE,1,on,off)]:[])];
+      ...(symbol==='l'||symbol==='ʎ'?[part(id,'close',symbol==='l'?'S1_lateral':'S1_postalveolar',2,on,off),part(id,'side',BESIDE,1,on,off,1,100)]:[])];
     if(symbol==='ɾ')return [part(id,'close','S1_lateral',2.4,on,off,1,SWIFT)];
     // A trill is a run of light contacts. As in the chart, the beat is imposed and not caused by air.
     if(symbol==='r'){
@@ -258,6 +262,6 @@ const TractLink=(()=>{
     g.target=Math.round(10*lo)/10;
   }
   const isLab=data=>!!labs[data?.model];
-  return {MODEL,OLD,GAP,isLab,lever,angle,posture,toScore,run,parts,toPart,taskOf,poseOf,extend,extendFor,pose,fricative,fricatives,affricate,affricates,extras,soft,stops,glides,sounds,segment,extendWith,reduce,readPose,breathe,reach};
+  return {MODEL,OLD,GAP,isLab,lever,angle,posture,toScore,run,parts,toPart,taskOf,poseOf,extend,extendFor,pose,fricative,fricatives,affricate,affricates,extras,soft,stops,glides,sounds,segment,extendWith,reduce,REDUCE,readPose,breathe,reach};
 })();
 if(typeof module!=='undefined')module.exports=TractLink;

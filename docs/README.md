@@ -10,7 +10,7 @@ Each page gives the equations or method, the assumptions, the sources, and the l
 - [Consonants](consonants.md). 91 consonants, and how far to trust each group (GL-09)
 - [Geometry](geometry.md). From posture to gaps, areas, and resonances (GL-04)
 - [From score to vocal tract](tract-link.md). Moving the tract with gestures, and editing the score (LINK/5)
-- [From spelling to movement](text.md). Typed English and Spanish words, and every timing rule (WORD/2)
+- [From spelling to movement](text.md). Typed English, Spanish, French, and Greek words, and every timing rule (WORD/3)
 - [Sound](synthesis.md). The adapted Pink Trombone engine, noise, and voicing
 - [Airflow](airflow.md). Lip contact, air pressure, and voice onset time
 

@@ -62,7 +62,7 @@ These times are the chart's, and they are our choices. The glottis opens 55 ms a
 - **Voicing pauses in voiced affricates** for about 30 ms as the closure opens. The chart does the same next to /i/, but not next to /a/ for most of them.
 - **Ejective affricates and stops are not included.** They need the larynx movement of the chart.
 
-**Whole words.** [Typed words](text.md) also use /l ɹ j w ɾ r ɲ/ and a breath gesture. **Add** places the consonants too. They take the postures of the consonant chart, and the slit makes their contacts.
+**Whole words.** [Typed words](text.md) also use /l ɹ j w ɾ r ɲ c ɟ ʎ ɥ/, French nasal vowels, and a breath gesture. **Add** places the consonants too. They take the postures of the consonant chart, and the slit makes their contacts.
 
 ## Dragging the tract
 

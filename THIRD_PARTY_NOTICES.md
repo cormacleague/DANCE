@@ -64,3 +64,18 @@ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
 THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+# Lexique 4
+
+`text/lexique.js` is made from http://www.lexique.org/databases/Lexique400/Lexique400.tsv, dated 10
+February 2026, by `text/build-fr.cjs`. DANCE changes: only spellings and sounds are kept, phrases and
+entries with other symbols are left out, plurals in -s that sound like their singular are left out, nine
+entries have their last vowel corrected, and each sound is stored as one character.
+
+Lexique 4.00 by Boris New, Christophe Pallier, Gauvain Schalchli, Jessica Bourgin, Manuel Gimenes, and
+others. New, B., Pallier, C., Schalchli, G., Bourgin, J., & Gimenes, M. (2026). Lexique 4: a major upgrade
+of the "Lexique" French lexical database. Behavior Research Methods.
+
+License: Creative Commons Attribution-ShareAlike 4.0 International,
+https://creativecommons.org/licenses/by-sa/4.0/. `text/lexique.js` keeps this license. It is provided as is,
+without warranties. The authors of Lexique do not endorse DANCE.

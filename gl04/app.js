@@ -117,12 +117,23 @@ function refresh(){
   scale();show(time);
 }
 // A typed word: spelling, then IPA, then a coupling graph, then the same path as *pie*.
-const languages={en:['English','spot'],es:['Spanish','pato']};
-function loadDictionary(){
-  if(typeof CMUDict!=='undefined')return Promise.resolve();
-  return loadDictionary.wait??=new Promise((done,fail)=>{
-    const s=document.createElement('script');s.src='../text/cmudict.js?v=1';
-    s.onload=done;s.onerror=()=>{loadDictionary.wait=null;s.remove();fail(Error('The English dictionary did not load'))};
+// Each language opens with a word that shows something the others here lack.
+const languages={
+  en:{name:'English',demo:'computer',shows:'Puffs of breath after [kʰ pʰ], a tap for t, the English r, and a weak [ə].',from:'from the CMU dictionary, in General American.',
+    file:'../text/cmudict.js?v=1',words:()=>typeof CMUDict==='undefined'?null:CMUDict,look:(w,d)=>Pronounce.english(w,d)},
+  es:{name:'Spanish',demo:'barriga',shows:'A trilled rr, and a g that softens between vowels.',from:'from Spanish spelling, in a general Latin American accent.',look:w=>Pronounce.spanish(w)},
+  fr:{name:'French',demo:'aventure',shows:'A nasal vowel [ɑ̃], the rounded front vowel [y], and an r made at the back. The last syllable is the longest.',from:'from the Lexique dictionary.',
+    file:'../text/lexique.js?v=1',words:()=>typeof Lexique==='undefined'?null:Lexique,look:(w,d)=>Pronounce.french(w,d)},
+  el:{name:'Greek',demo:'ψυχολογία',shows:'It starts with [ps], both sounds spoken, and γ becomes [ʝ] before i.',from:'from Greek spelling.',look:w=>Pronounce.greek(w)}
+};
+const typedWords={}; // The last word typed in each language.
+const waits={};
+function loadDictionary(lang){
+  const {file,words,name}=languages[lang];
+  if(!file||words())return Promise.resolve();
+  return waits[lang]??=new Promise((done,fail)=>{
+    const s=document.createElement('script');s.src=file;
+    s.onload=done;s.onerror=()=>{delete waits[lang];s.remove();fail(Error('The '+name+' dictionary did not load'))};
     document.head.append(s);
   });
 }
@@ -135,15 +146,18 @@ function speak(ipa,name,from,play){
   if(play)get('hear').click();
 }
 async function say(play=true){
-  const lang=get('language').value,w=get('spelling').value.trim();
+  const lang=get('language').value,w=get('spelling').value.trim(),language=languages[lang];
   const status=s=>{get('status').textContent=s};
   try{
     if(!w)throw RangeError('Type a word first');
     if(/\s/.test(w))throw RangeError('One word at a time for now');
-    if(lang==='en'&&typeof CMUDict==='undefined'){status('Loading the English dictionary…');await loadDictionary()}
-    const found=lang==='en'?Pronounce.english(w,CMUDict):Pronounce.spanish(w);
-    if(!found.length)throw RangeError('“'+w+'” is not in the English dictionary. Type its IPA instead');
-    const from=lang==='en'?'from the CMU dictionary, in General American.':'from Spanish spelling, in a general Latin American accent.';
+    if(language.file&&!language.words()){
+      status('Loading the '+language.name+' dictionary…');await loadDictionary(lang);status('');
+      if(get('language').value!==lang||get('spelling').value.trim()!==w)return; // The choice changed while it loaded.
+    }
+    const found=language.look(w,language.words?.());
+    if(!found.length)throw RangeError('“'+w+'” is not in the '+language.name+' dictionary. Type its IPA instead');
+    const from=language.from+(w===language.demo?' '+language.shows:lang==='el'&&/\./.test(found[0])&&!found[0].includes('ˈ')?' It has no accent mark, so no syllable is stressed.':'');
     get('variants').replaceChildren(...(found.length>1?found:[]).map(ipa=>{
       const b=document.createElement('button');b.type='button';b.textContent=ipa;
       b.onclick=()=>{try{speak(ipa,w,from,true)}catch(e){status(e.message+'.')}mark()};return b;
@@ -159,8 +173,14 @@ function sayIpa(){
 get('typed').onsubmit=e=>{e.preventDefault();say()};
 get('sayIpa').onclick=sayIpa;
 get('ipa').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sayIpa()}};
-get('language').onchange=()=>{get('spelling').placeholder=languages[get('language').value][1];get('spelling').value=get('ipa').value='';get('variants').replaceChildren()};
-get('spelling').placeholder=languages.en[1];
+get('spelling').oninput=()=>{typedWords[get('language').value]=get('spelling').value};
+// Choosing a language brings up its demo word, or the last word typed in it, without playing it.
+get('language').onchange=()=>{
+  const lang=get('language').value;
+  get('spelling').value=typedWords[lang]?.trim()||languages[lang].demo;get('spelling').lang=lang;
+  get('ipa').value='';get('variants').replaceChildren();say(false);
+};
+get('spelling').lang=get('language').value;get('spelling').value=languages[get('language').value].demo;
 function showRules(){
   const box=get('rulesPanel');box.hidden=!spoken;if(!spoken)return;
   const {nodes,rules}=spoken,find=id=>nodes.find(n=>n.id===id),name=n=>(n.role==='nose'?'Nose for ':'')+'/'+n.sound+'/',cells=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
@@ -463,7 +483,7 @@ function openWord(data,file){
 }
 update();
 const query=new URLSearchParams(location.search),asked=query.get('word');
-if(query.get('say')){if(query.get('lang')==='es'){get('language').value='es';get('language').onchange()}get('spelling').value=query.get('say').slice(0,40);say(false)}
+if(query.get('say')){const lang=query.get('lang');if(Object.hasOwn(languages,lang??''))get('language').value=lang;get('spelling').lang=get('language').value;get('spelling').value=query.get('say').slice(0,40);say(false)}
 if(Object.hasOwn(TractWords,asked??''))start(asked,TractWords[asked]);
 const vowel=Vowels.find(new URLSearchParams(location.search).get('vowel'));
 if(vowel&&!word){p={...vowel.posture};update();get('status').textContent='Posture for /'+vowel.symbol+'/ from the vowel chart.'}

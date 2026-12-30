@@ -41,7 +41,18 @@ const Vowels=(()=>{
     source:sources.find(([s])=>s.includes(symbol))?.[1]??'Catford 2001',
     name:height+' '+back+(rounded===null?'':rounded?' rounded':' unrounded')+' vowel',
     posture:{jaw,root,body,place,front,tip:0,blade:145,lip,extension}}));
-  const find=symbol=>list.find(v=>v.symbol===symbol);
+  // French nasal vowels, fitted to measured differences from the oral vowels: see docs/vowels.md. They are not on the chart.
+  // Symbol, oral vowel, reference F1 and F2 with the nose shut, then jaw, root, body, place, front, lip and extension.
+  const nasals=[
+    ['ɑ\u0303','a',866,1172, 7,-8,9,76,1,5,2],
+    ['ɛ\u0303','ɛ',767,1494, 6,-5,16,101,9,4,0],
+    ['ɔ\u0303','ɔ',448,749, 4,1,14,70,11,10,2],
+    ['œ\u0303','œ',710,1492, 7,-4,4,96,0,5,3]
+  ].map(([symbol,oral,f1,f2,jaw,root,body,place,front,lip,extension])=>({symbol,oral,nasal:true,rounded:extension>0,reference:[f1,f2],
+    source:'Delvaux 2007',name:'nasal vowel',posture:{jaw,root,body,place,front,tip:0,blade:145,lip,extension}}));
+  const find=symbol=>list.find(v=>v.symbol===symbol)??nasals.find(v=>v.symbol===symbol);
+  // French schwa is rounded: halfway between /ø/ and /œ/, as in docs/setting.md.
+  const frenchSchwa={symbol:'ə',name:'French schwa',posture:Object.fromEntries(Object.entries(find('ø').posture).map(([k,x])=>[k,Math.round((x+find('œ').posture[k])/2)]))};
   function measure(geometry,v){
     const tract=geometry.shape(v.posture), formants=geometry.resonances(tract.areas,2);
     // The lips are listed separately, so describe the narrowest point behind them.
@@ -66,6 +77,6 @@ const Vowels=(()=>{
     const sections=Math.round((lengths[0]+lengths[1])/2/geometry.dx);
     return {from,to,reach,last,sections,postures,frames:postures.map(p=>geometry.measure(p,sections))};
   }
-  return {MODEL,HOLD,list,find,measure,merged,move};
+  return {MODEL,HOLD,list,nasals,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;
