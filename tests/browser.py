@@ -121,7 +121,8 @@ with sync_playwright() as pw:
     load_run(dict(data, parameters={**data['parameters'], 'lag': -101}))
     expect(page.locator('#status')).to_contain_text('Invalid')
     page.set_viewport_size({'width': 1280, 'height': 900})
-    page.click('a[href="../gl02/index.html"]')
+    page.click('.lab-switch summary')
+    page.click('.lab-switch a[href="../gl02/index.html"]')
     expect(page.locator('h1')).to_have_text('Phrase boundaries')
     # Check real Web Audio playback and PCM files, including a narrow viewport.
     import wave
@@ -147,7 +148,8 @@ with sync_playwright() as pw:
     expect(page.locator('#difference')).to_contain_text('0.043 mm')
     page.select_option('#neutral','24')
     expect(page.locator('#difference')).to_contain_text('0.170 mm')
-    page.click('a[href="../gl04/index.html"]')
+    page.click('.lab-switch summary')
+    page.click('.lab-switch a[href="../gl04/index.html"]')
     expect(page.locator('h1')).to_have_text('Vocal tract shape')
     page.set_viewport_size({'width': 390, 'height': 844})
     page.goto((ROOT / 'index.html').as_uri())

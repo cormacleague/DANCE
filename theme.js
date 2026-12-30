@@ -50,3 +50,40 @@
     apply(root.dataset.theme);
   });
 })();
+
+document.addEventListener('DOMContentLoaded', () => {
+  const menu = document.querySelector('.lab-switch');
+  if (!menu) return;
+  const trigger = menu.querySelector('summary');
+  const links = menu.querySelector('nav');
+  const labs = {
+    gl02: 'Phrase boundaries',
+    gl03: 'Sharing the jaw',
+    gl04: 'Vocal tract shape',
+    gl05: 'Gestural coordination',
+    gl06: 'Gestural score editor',
+    gl07: 'Articulatory setting',
+    scope: 'EMA recording viewer'
+  };
+  for (const [id, name] of Object.entries(labs)) {
+    const link = document.createElement('a');
+    link.href = '../' + id + '/index.html';
+    link.textContent = name;
+    if (id === menu.dataset.lab) link.setAttribute('aria-current', 'page');
+    links.append(link);
+  }
+  const close = () => { menu.open = false };
+  document.addEventListener('click', e => {
+    if (!menu.contains(e.target)) close();
+  });
+  document.addEventListener('focusin', e => {
+    if (!menu.contains(e.target)) close();
+  });
+  document.addEventListener('keydown', e => {
+    if (menu.open && e.key === 'Escape') {
+      close();
+      trigger.focus();
+    }
+  });
+  window.addEventListener('pagehide', close);
+});

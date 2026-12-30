@@ -22,6 +22,15 @@ with sync_playwright() as pw:
         expect(page.locator('#motion #theme')).to_have_count(0)
         for width in [390,1200]:
             page.set_viewport_size({'width':width,'height':850})
+            trigger=page.locator('.lab-switch summary')
+            trigger.click()
+            expect(page.locator('.lab-switch nav a')).to_have_count(7)
+            expect(page.locator('.lab-switch a[aria-current]')).to_have_attribute('href',f'../{lab}/index.html')
+            box=page.locator('.lab-switch nav').bounding_box()
+            assert box and box['x']>=0 and box['x']+box['width']<=width,lab
+            page.keyboard.press('Escape')
+            expect(trigger).to_be_focused()
+            expect(page.locator('.lab-switch nav')).to_be_hidden()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),lab
         before=page.input_value('#scrub')
         print('Checking',lab,'at sample',before,flush=True)
@@ -58,5 +67,7 @@ with sync_playwright() as pw:
     page.select_option('#metric','speed')
     expect(page.locator('#motionRead')).to_have_text('1000.00 mm/s')
     assert not errors,errors
+    page.get_by_role('link',name='DANCE home').click()
+    expect(page.locator('h1')).to_have_text('DANCE')
     browser.close()
 print('PASS viewer controls, layout and recording import')
