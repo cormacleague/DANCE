@@ -4,13 +4,13 @@ function soundPanel({lab,comparison,frames,seek,prepare,note}){
   const panel=document.getElementById('sound');
   panel.innerHTML=`<div class="soundrow"><b>Listen</b>
     <button type="button" id="hear">▶ Play trial</button>
-    <button type="button" id="compare">▶ ${comparison}</button>
+    <button type="button" id="compare"></button>
     <label for="pitch">F0</label><select id="pitch" aria-label="Source frequency">
     <option value="100">100 Hz</option><option selected value="135">135 Hz</option><option value="200">200 Hz</option></select>
     <button type="button" id="wav">↓ Trial WAV</button></div>
     <small>${note} <a href="https://github.com/cormacleague/DANCE/blob/main/docs/synthesis.md">Pink Trombone adaptation</a> · © 2017 Neil Thapen</small>
     <span id="soundStatus" role="status"></span>`;
-  const get=id=>panel.querySelector('#'+id);
+  const get=id=>panel.querySelector('#'+id),other=()=>typeof comparison==='function'?comparison():comparison;
   const play=get('hear'),compare=get('compare'),pitch=get('pitch'),status=get('soundStatus');
   let context,source,raf,token=0;
   function stop(){
@@ -18,7 +18,7 @@ function soundPanel({lab,comparison,frames,seek,prepare,note}){
     if(source){source.onended=null;source.stop();source.disconnect();source=null}
     cancelAnimationFrame(raf);
     play.textContent='▶ Play trial';
-    compare.textContent='▶ '+comparison;
+    compare.textContent='▶ '+other();
     status.textContent='';
   }
   function samples(other){return DanceAudio.render(frames(other),+pitch.value)}
@@ -60,6 +60,7 @@ function soundPanel({lab,comparison,frames,seek,prepare,note}){
       status.textContent='Playback unavailable. Try downloading the trial WAV.';
     }
   }
+  compare.textContent='▶ '+other();
   play.onclick=()=>listen(false);
   compare.onclick=()=>listen(true);
   pitch.onchange=stop;

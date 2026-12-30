@@ -166,3 +166,17 @@ GL-02 implements the clock with rate linear in activation described in [the timi
 6. **Desktop builds and automatic inputs.** Port verified modules with shared tests. Preserve model IDs and run provenance. Keep fitting, supported input size, and unsupported capabilities explicit.
 
 A methods article can report software verification and clearly bounded benchmarks. A claim about human speech needs evidence matched to that claim. A score can illustrate a hypothesis before it can support inference about a speaker.
+
+## Logo and pictures
+
+| Design | Role | Where |
+| --- | --- | --- |
+| Tract D, `brand/logo.svg` and `brand/icon.svg` | Identity | Page headers, tab icon, README |
+| Tongue in motion, `brand/tongue.svg` | Articulation | Top of the home page |
+| Falling into step, `brand/settling.svg` | Dynamics | Bottom of the home page |
+
+`node brand/make.cjs` draws all of them. On the site their colors follow the theme.
+
+- **Tract D** is a drawing, not model output.
+- **Tongue in motion** joins two GL-04 postures, Low back and High front. The lines between them are blends, not simulated movement.
+- **Falling into step** solves dψ/dθ = −K sin ψ with K = 0.27, starting at ψ = 168°. In phase is the only stable state of this equation. With other coupling, anti-phase can also be stable, so do not describe the picture as what coupled oscillators always do.

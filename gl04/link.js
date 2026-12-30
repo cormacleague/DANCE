@@ -30,13 +30,14 @@ const TractLink=(()=>{
     }
     return E.normalize(score);
   }
-  function run(data){
+  // `every` thins the tract to one frame per so many ms, for a quick look while editing.
+  function run(data,{every=1}={}){
     const score=toScore(data), gap=labs[data.model]?LAB_GAP:GAP, names=score.articulators.map(a=>a.id);
     const odd=names.filter(n=>!known.includes(n));
     if(odd.length)throw RangeError('No place in the tract for '+odd.join(', '));
     if(score.duration_ms>MAX_MS)throw RangeError('Scores can last up to '+MAX_MS/1000+' s');
     const out=E.run(score);
-    const postures=out.rows.map(r=>{
+    const postures=out.rows.filter((r,i)=>i%every===0).map(r=>{
       if(r.q.some(x=>Math.abs(x)>LIMIT))throw RangeError('Movement beyond '+LIMIT+' mm');
       return posture(Object.fromEntries(names.map((n,i)=>[n,r.q[i]])),gap);
     });
@@ -44,9 +45,10 @@ const TractLink=(()=>{
     const lengths=postures.map(p=>G.measure(p).length);
     const sections=Math.round(lengths.reduce((a,b)=>a+b)/lengths.length/G.dx);
     const frames=postures.map(p=>G.measure(p,sections));
-    return {...out,postures,frames,sections,gap,rest:posture({},gap),
+    return {...out,every,postures,frames,sections,gap,rest:posture({},gap),
       stretch:Math.max(...lengths.map(l=>Math.abs(l-sections*G.dx)))};
   }
-  return {MODEL,GAP,lever,angle,posture,toScore,run};
+  const isLab=data=>!!labs[data?.model];
+  return {MODEL,GAP,isLab,lever,angle,posture,toScore,run};
 })();
 if(typeof module!=='undefined')module.exports=TractLink;

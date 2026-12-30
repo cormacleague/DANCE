@@ -1,3 +1,5 @@
+<img src="brand/logo.svg" alt="" width="84">
+
 # DANCE
 
 **Dynamic Articulatory Network and Coordination Environment**
@@ -8,11 +10,13 @@ Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue ca
 
 DANCE is a browser-based lab for exploring how speech gestures share articulators. Seven browser experiments and a recording viewer support phonetics teaching and model exploration. The long-term goal is to cover the full functionality of [TaDA](https://www.haskinslaboratories.org/tada) independently, without MATLAB.
 
-**Research preview.** GL-01 verifies a linear allocation model. GL-02 explores boundary timing. GL-03 adds overlapping lip and tongue tip targets with prescribed timing. GL-04 can [run *pie* and *spy*](docs/tract-link.md) from planned gestures through a moving tract to sound. GL-05 and GL-06 connect a [coupled-clock experiment and score editor](gl05/README.md). GL-07 explores published interspeech postures with simulated transitions. GL-08 gives [16 vowel symbols](docs/vowels.md) a posture and a synthesized sound. See the [movement viewer](docs/movement.md) for data conventions and EMA import. A score engine, an oscillator planner, and a simple airflow model run from the command line. The numerical tests check the implementation. The one [test against a speaker](docs/validation.md#results-on-pb2007) so far could not settle the shared-jaw rule.
+**Research preview.** GL-01 verifies a linear allocation model. GL-02 explores boundary timing. GL-03 adds overlapping lip and tongue tip targets with prescribed timing. GL-04 can [run *pie* and *spy*](docs/tract-link.md) from planned gestures through a moving tract to sound, and you can [edit their gestures](docs/tract-link.md#editing-the-score). GL-05 and GL-06 connect a [coupled-clock experiment and score editor](gl05/README.md). GL-07 explores published interspeech postures with simulated transitions. GL-08 gives [16 vowel symbols](docs/vowels.md) a posture and a synthesized sound. See the [movement viewer](docs/movement.md) for data conventions and EMA import. A score engine, an oscillator planner, and a simple airflow model run from the command line. The numerical tests check the implementation. The one [test against a speaker](docs/validation.md#results-on-pb2007) so far could not settle the shared-jaw rule.
 
 ## Listen to the [vocal tract](https://cormacleague.github.io/DANCE/gl04/)
 
 Choose **High front**, play the trial, and compare with **Neutral**. Then choose **Low back** to narrow the pharynx instead of the mouth. Try moving the tongue tip or extending the lips at the same F0. Select a cross section to see its location, gap, and estimated area. Export the shape as CSV or the sound as WAV.
+
+To work with gestures, choose **pie**. Drag the right edge of the lip **close** gesture to make the closure longer, then compare **Play trial** with **Original**. **Blank score** starts without gestures.
 
 The browser experiments use a [local adaptation of Pink Trombone](docs/synthesis.md) by Neil Thapen. GL-02 and GL-03 use simplified movement-to-area mappings. GL-04 uses its own [schematic geometry](docs/geometry.md). Sound illustrates the consequences of those assumptions. It has not been validated against a speaker. For offline use keep the full directory tree together and open index.html.
 
