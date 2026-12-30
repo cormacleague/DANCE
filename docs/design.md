@@ -5,7 +5,7 @@ Research design 0.1 · 29 December 2026 · Independent implementation proposal
 
 **First claim worth testing.** Given a fully specified gestural score and independently calibrated geometry, how accurately does a shared task controller predict the division of movement between the upper lip, lower lip, and jaw on previously unseen utterances? This is narrower than synthesizing a language. It makes a scientific prediction that can fail even if the animation looks excellent.
 
-**Status.** GL-01 verifies a reduced linear system. See [GL-02](timing.md) for the boundary experiment and [GL-03](sharing.md) for the fixed two-task projection. [GL-04](geometry.md) is a synthetic geometry demonstration, which [scores can now move](tract-link.md). [TD-linear/1](engine.md) runs the first three from one score format. [PHASE/1](planning.md) plans timing from a coupling graph, with *pie* as its example. The [first empirical test](validation.md) found no demonstrated advantage for the shared-jaw rule on one speaker. The full controller, Mac application, empirical benchmarks, and linguistic profiles are proposed work. No TaDA software was run. No human observations were used in GL-01 through GL-04. “Verified” below applies only to the indicated tests. This is a targeted source review, not a systematic review or a claim of novelty.
+**Status on 30 December 2026.** Working in the browser: boundary timing ([GL-02](timing.md)), a shared jaw ([GL-03](sharing.md)), a schematic tract that [scores can move](tract-link.md) ([GL-04](geometry.md)), [coupled clocks and a score editor](clocks.md) (GL-05, GL-06), published postures (GL-07), and [vowel](vowels.md) and [consonant](consonants.md) charts (GL-08, GL-09). Working from the command line: [one score engine](engine.md), a [timing planner](planning.md), and an [airflow model](airflow.md). The [first empirical test](validation.md) found no demonstrated advantage for the shared-jaw rule on one speaker. Desktop applications, text input, control of constriction degree through the tract geometry, and linguistic profiles are still proposed work. No TaDA software was run. “Verified” below applies only to the indicated tests. This is a targeted source review, not a systematic review or a claim of novelty.
 
 ### 1. What to preserve from the existing work
 
@@ -18,6 +18,7 @@ Research design 0.1 · 29 December 2026 · Independent implementation proposal
 | [Byrd & Saltzman 2003](https://doi.org/10.1016/S0095-4470(02)00085-2) and [Katsika 2016](https://doi.org/10.1016/j.wocn.2015.12.003) | Boundary lengthening and its interaction with prominence | Keep time modulation, activation duration, target, and stiffness independently controllable. Report the scope of effects. |
 | [Parrell 2011](https://doi.org/10.1515/shll-2011-1112) | Spanish gestural dictionary precedent | Put linguistic hypotheses in versioned profiles. Document variety, context and evidence for each rule. |
 | [Kirkham 2026, PyPhonPlan](https://www.isca-archive.org/interspeech_2026/kirkham26_interspeech.pdf) and [tadaR](https://samkirkham.com/resources.html) | Neural-field planning with tract dynamics, and an R interface to MATLAB TaDA | Support alternate planners and transparent R/Python export. Compare models only when input and output meanings match. |
+| [DYNARTmo](https://arxiv.org/abs/2511.08372) | Continuous movement from a gesture inventory and score | Compare how alternative movement generators realize a shared task. |
 | [Simko & Cummins 2010](https://doi.org/10.1037/a0020490) | Effector-based tasks and cost optimization | A competing explanation of timing. Explicitly mark when timing is supplied, optimized, or independently predicted. |
 | [FACTS](https://pmc.ncbi.nlm.nih.gov/articles/PMC6743785/) and [DIVA](https://sites.bu.edu/guentherlab/research-projects/the-diva-model-of-speech-motor-control/) | State estimation, sensory feedback, and learned sensorimotor mappings | Separate true simulated state, estimated state and observations. An ideal-state controller cannot establish how people use sensory feedback. |
 | [Haskins ASY](https://www.haskinslaboratories.org/asy-details), [VocalTractLab](https://www.vocaltractlab.de/index.php?page=vocaltractlab-features), [VTL backend](https://github.com/TUD-STKS/VocalTractLabBackend-dev) | Geometry, area functions, gestural synthesis and acoustics | Prototype offline comparison with explicitly translated controls. VTL scores and TaDA scores have different semantics. Validate each conversion. |
@@ -109,6 +110,14 @@ The target step from rest reaches 1−(1+ωt)exp(−ωt) of its excursion. Peak 
 
 The C++ transition and a Python DOP853 integration of the constrained system agree to within 9 × 10⁻¹³ mm and 4 × 10⁻¹¹ mm/s at the sampled points on the tested Linux build. The independent formulation solves for acceleration and a Lagrange multiplier directly. The two implementations still share the same assumptions. The observed maximum difference in closure between conditions was 4.45 × 10⁻¹⁵ mm or less. The code also tests time subdivision from a nonzero state and rejects invalid weights.
 
+To write the trajectories in seconds, millimeters, and millimeters per second:
+
+    c++ -std=c++17 -O2 gl01/demo.cpp -o demo
+
+    ./demo > reproduced.csv
+
+The lower lip column is relative to the jaw. Adding the jaw twice would inflate closure.
+
 **Interpretation.** Even an exact trace of z leaves the relative costs unidentifiable here. With fixed weights and zero initial state the allocation is exactly proportional, so a matched constant-share baseline gives identical predictions. A jaw trace alone cannot separate the two lip costs. Additional measurements such as jaw displacement can distinguish the two runs. This result holds by construction under this mapping. It does not establish human compensation, physiological gain values, or agreement with TaDA. An informative next test changes jaw availability during movement and compares predicted recovery with an independent measurement. State how external constraints enter the controller.
 
 ### 5. Planning and prosody
@@ -157,6 +166,8 @@ GL-02 implements the clock with rate linear in activation described in [the timi
 **Acoustics.** See [synthesis options](synthesis.md). A computed area function needs independent geometric support. A fixed-source resonance preview cannot establish aspiration, nasal coupling, frication or voice onset. Include separate sources and aerodynamic assumptions for those claims. Validate acoustic landmarks against measured waveforms. Distinguish oral release, glottal aperture and the onset of periodic voicing. Recordings stay local by default.
 
 ### 8. Development order and publication package
+
+This is the original order. Parts of steps 1 to 4 exist. The [coverage checklist](tada.md) tracks them against TaDA.
 
 1. **Browser experiment viewer.** Load GL-01. Show a score, synchronized plots, schematic geometry, numerical inspector, and overlay of both allocations. A changed weight should alter the predicted jaw trace while preserving the closure trace. Save and reopen the complete run. Export lossless JSON and tidy CSV.
 2. **Multiple tasks.** Add a second independently measurable task sharing the jaw. Test changes of active rank, conflicting commands, same-variable overlap, ramps and release to neutral. Show a per-task residual plot. Define separate historical and experimental model IDs.
