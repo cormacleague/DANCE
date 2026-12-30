@@ -40,7 +40,9 @@ For cost 3, 100 ms targets, and the same 601 samples, the RMS difference in jaw 
 | 0 ms | 0.0000 mm | 0.1586 mm |
 | +50 ms | 0.0435 mm | 0.1701 mm |
 
-Compare the first column to isolate release. The second changes both release and the return rate. Neither difference is a speaker error. Even without score overlap, a lip-only interval starting at rest yields j = L/7 when released and L/9 when the tip remains held at zero. Later intervals can carry residual state. Do not attribute all fixed-share error to overlap.
+Compare the first column to isolate release. At synchrony both tasks switch off together, so with matched rates release gives the same return as driving both targets to zero. The second changes both release and the return rate. Neither difference is a speaker error. Even without score overlap, a lip-only interval starting at rest yields j = L/7 when released and L/9 when the tip remains held at zero. Later intervals can carry residual state. Do not attribute all fixed-share error to overlap.
+
+`node tests/physics.cjs` checks these values.
 
 ## Toward a recording test
 

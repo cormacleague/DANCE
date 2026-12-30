@@ -1,6 +1,6 @@
 # GL-05 and GL-06 · From clocks to movement
 
-Open [GL-05](index.html) in a browser with the repository intact. Choose **Edit in GL-06** to pass the planning parameters to [the editor](../gl06/index.html) through the URL fragment. Everything runs locally. Use **Save score** to keep edits before leaving the editor. Loading another file replaces the current undo history. No score is uploaded.
+Open [GL-05](../gl05/index.html) in a browser with the repository intact. Choose **Edit in GL-06** to pass the planning parameters to [the editor](../gl06/index.html) through the URL fragment. Everything runs locally. Use **Save score** to keep edits before leaving the editor. Loading another file replaces the current undo history. No score is uploaded.
 
 ## Teaching sequence
 
@@ -40,6 +40,6 @@ The layout changes no equations, score fields, or exported values. GL-05 still u
 
 ## Integration and checks
 
-Keep the full repository together. See [movement and geometry assumptions](../docs/movement.md). The browser editor uses its own preview schema, `dance.score/1`. The score engine uses `DANCE-score/1`. Only the letter case of the names differs, but the contents do too. Each reader refuses the other's files and says where to open them.
+Keep the full repository together. See [movement and geometry assumptions](movement.md). The browser editor uses its own preview schema, `dance.score/1`. The score engine uses `DANCE-score/1`. Only the letter case of the names differs, but the contents do too. Each reader refuses the other's files and says where to open them.
 
-From the repository root run `node gl05/check.cjs`. With Python Playwright and Chromium installed, run `python gl05/browser.py` and `python gl06/browser.py`. The first browser suite exercises the offline handoff, playback, downloads, drag, resize, undo, file validation and narrow layouts. The second checks that lanes, plot, and cursor agree within 1 px, and that the main editing task fits on the first screen. Run both again after merging the geometry changes.
+From the repository root run `node gl05/check.cjs`. With Python Playwright and Chromium installed, run `python gl05/browser.py` and `python gl06/browser.py`. `node tests/all.cjs --browser` runs these with everything else. The first browser suite exercises the offline handoff, playback, downloads, drag, resize, undo, file validation and narrow layouts. The second checks that lanes, plot, and cursor agree within 1 px, and that the main editing task fits on the first screen.

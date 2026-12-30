@@ -1,0 +1,35 @@
+# Documentation
+
+Each page gives the equations or method, the assumptions, the sources, and the limits.
+
+**Two words with fixed meanings.** *Verified* means the code solves its equations correctly. *Validated* would mean the model matches speakers or listeners. DANCE has much of the first and almost none of the second.
+
+## Sounds and the vocal tract
+
+- [Vowels](vowels.md). 28 vowels, their reference formants, and how the postures were found (GL-08)
+- [Consonants](consonants.md). 91 consonants, and how far to trust each group (GL-09)
+- [Geometry](geometry.md). From posture to gaps, areas, and resonances (GL-04)
+- [From score to vocal tract](tract-link.md). Moving the tract with gestures, and editing the score (LINK/3)
+- [Sound](synthesis.md). The adapted Pink Trombone engine, noise, and voicing
+- [Airflow](airflow.md). Lip contact, air pressure, and voice onset time
+
+## Timing and movement
+
+- [Score engine](engine.md). One score format and one controller, checked against Saltzman & Munhall (1989)
+- [Planner](planning.md). Coupled oscillators and the timing of *pie* and *spy*
+- [Clocks and scores](clocks.md). Classroom steps, equations, and file format (GL-05, GL-06)
+- [Phrase boundaries](timing.md). Slowing the speech clock (GL-02)
+- [Jaw sharing](sharing.md). Two gestures that use one jaw (GL-03)
+
+## Recordings
+
+- [Movement viewer](movement.md). What each marker means, and how speed is computed
+- [Measuring two windows](measuring.md). Definitions and exports in the EMA recording viewer
+- [Test on a speaker](validation.md). Plan, results, and what the test could detect
+
+## Project
+
+- [Research roadmap](design.md). Plan, sources, and the evidence each claim would need
+- [TaDA coverage](tada.md). What exists and what is missing
+- [Themes](themes.md). Names, high-contrast options, and color checks
+- [Review guide](../REVIEW.md). How to look for mistakes

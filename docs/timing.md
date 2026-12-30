@@ -10,6 +10,17 @@ The score intervals are [120−D,120) and [160,160+D) ms. Both conditions share 
 
 For jaw cost h, jaw displacement is z/(2h+1). Upper and jaw-relative lower lip displacements each equal h times that value. This algebraic allocation assumes constant costs and a start at rest at zero. GL-02 uses its own scalar calculation, with no general solver for changing costs. The two rectangular gestures and return law are simplifications. The demonstration does not reproduce the full published simulation or measure a speaker's boundary strength.
 
+## Try it
+
+[Open the experiment](https://cormacleague.github.io/DANCE/gl02/).
+
+1. Select **Centered slowing**. Two 80 ms activations in score time each last about 94.97 ms in physical time. The 40 ms between them stretches to 76.33 ms. The clock slows most near the middle of that interval.
+2. Select **Lower natural frequency only**. The activations keep their durations. The slower approach to the target changes how far the closure gets before release.
+3. Select **Higher jaw cost only**. The closure curves coincide. Compare the jaw traces to see what a closure measurement alone would miss.
+4. Increase **Ramp per edge**. Compare closing time, excursion, and peak velocity. Does the peak change in the same direction as peak divided by excursion?
+
+Save a JSON run to reopen the settings, or export both traces as CSV.
+
 ## GL-02 v0.2 · Activation and movement
 
 A zero ramp preserves the analytic rectangular model and is used for v0.1 files. With ramp width R in score milliseconds, let d be distance to the nearest edge inside a gesture. Use a = (1 − cos(π min(1, d/R)))/2 inside and zero outside. Blend acceleration commands as a[ω²(6−z) − 2ωv] + (1−a)[−24²z − 48v]. The browser uses an explicit midpoint method at 0.05 ms in physical time for nonzero ramps. These are our choices. [Byrd & Saltzman (2003), Eqs. 2 and 4 and pp. 169–170](https://sail.usc.edu/~dbyrd/byrd_saltz_jphon03.pdf) motivate gradual activation and a variable clock. They discuss how increasing displacement can offset slowing in peak speed.

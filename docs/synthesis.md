@@ -1,6 +1,6 @@
 # Sound in DANCE · PT-oral/1
 
-The three browser labs synthesize a voiced preview locally. No recording, trained voice, or external service is required. Press **Play trial**, compare with the second button, and select **Trial WAV** to save the current trial. F0 is adjustable and saved with the JSON settings. Earlier run files default to 135 Hz.
+The browser experiments synthesize their sound locally. Most play a voiced preview. The consonant chart and the vocal tract page add noise. No recording, trained voice, or external service is required. Press **Play trial**, compare with the second button, and select **Trial WAV** to save the current trial. F0 is adjustable and saved with the JSON settings. Earlier run files default to 135 Hz.
 
 ## Origin and modifications
 
@@ -22,11 +22,11 @@ Nasal consonants also pass the area of the opening to the nose. The nose joins t
 
 GL-02 and GL-03 use the same GL-04 area conversion and a fixed carrier posture with 3 mm of lip narrowing and 9 mm of tip raising relative to neutral. Each additional mm of lip displacement reduces the final gap by 1 mm. Absolute tip displacement modulates a 6 mm standard deviation Gaussian centered at 145 mm, with unit peak gain instead of the earlier factor 3.65. GL-02 adds no tip motion. A reference frame is shared across controllers. There is no calibrated inverse mapping from observed jaw position to joint angle. The two task coordinates drive the geometry, without adding jaw displacement a second time.
 
-There is no lip radiation differentiator. The minimum acoustic area (a 0.5 mm diameter circle) prevents seals. Losses are frequency independent. A uniform 44-section tube gives approximately 177 Hz half-power bandwidth for its first three modes. Do not generalize this figure to nonuniform shapes. These previews cannot establish VOT, nasal coupling, frication, or acoustic equivalence to TaDA.
+There is no lip radiation differentiator. The minimum acoustic area (a 0.5 mm diameter circle) prevents seals. Losses are frequency independent. A uniform 44-section tube gives approximately 177 Hz half-power bandwidth for its first three modes. Do not generalize this figure to nonuniform shapes. These sounds are not evidence about voice onset, nasality, or frication in speakers, or of acoustic equivalence to TaDA.
 
 ## Research comparison
 
-[VocalTractLab's C++ backend](https://github.com/TUD-STKS/VocalTractLabBackend-dev) is GPL-3.0. Evaluate it first as a separate, user-installed application with a documented file export. Review the specific release and any speaker and example files before redistribution. A distributed combined program incorporating GPL code would need to satisfy applicable GPL terms. The MIT notice on DANCE alone would not suffice.
+[VocalTractLab's C++ backend](https://github.com/TUD-STKS/VocalTractLabBackend-dev) is GPL-3.0. Evaluate it first as a separate, user-installed application with a documented file export. Review the specific release and any speaker and example files before redistribution. DANCE is also under GPL-3.0, but speaker and example files can carry their own terms.
 
 ## Before research use
 
