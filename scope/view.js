@@ -1,7 +1,7 @@
 'use strict';
 // Shadow DOM keeps lab-specific styles, IDs and controls isolated.
 const Motion=(()=>{
-  const root=document.getElementById('motion').attachShadow({mode:'open'});
+  const host=document.getElementById('motion'),root=host.attachShadow({mode:'open'});
   root.innerHTML=`<style>
   :host{display:block;margin:18px 0;min-width:0;font:14px/1.45 system-ui,sans-serif;letter-spacing:normal;font-variant-numeric:tabular-nums}
   *{box-sizing:border-box} [hidden]{display:none!important}
@@ -41,12 +41,14 @@ const Motion=(()=>{
   <div class="row"><small id="begin"></small><small class="end" id="finish"></small></div>
   <small id="key"></small></div></div>
   <div class="row" id="scopeLegend"></div>
-  <div class="row"><button id="go">▶ Play</button><select id="rate" aria-label="Playback rate"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select>
+  <div class="row" id="transport"><button id="go">▶ Play</button><select id="rate" aria-label="Playback rate"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select>
     <label id="audioToggle"><input type="checkbox" id="withSound" checked> Sound</label>
   <button id="back" aria-label="Previous sample">‹</button><input type="range" min="0" id="scrub" aria-label="Movement sample"><button id="next" aria-label="Next sample">›</button>
   <span id="stamp"></span></div>
   <small id="note"></small><small id="scopeStatus" role="status"></small></details>`;
   const $=id=>root.getElementById(id),panel=root.querySelector('details');
+  // An embedded viewer starts closed and follows the page's own playback controls.
+  if(host.hasAttribute('data-embedded')){panel.open=false;$('transport').hidden=true}
   const {sensors,colors,trace,spectrum}=MotionData;
   let d,idx=0,limits,values,unit,raf,player,ctx,pcm,active=[],sync=false;
   const options=(id,pairs)=>{
@@ -305,5 +307,5 @@ const Motion=(()=>{
     }
     manual(i);
   }
-  return {set,follow,stop,sample:()=>idx,jump};
+  return {set,follow,stop,open:()=>{panel.open=true},sample:()=>idx,jump};
 })();

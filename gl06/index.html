@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DANCE · Gestural score editor</title>
-<link rel="stylesheet" href="../theme.css?v=turquoise-1"><script src="../theme.js?v=bar-3"></script>
-<link rel="stylesheet" href="../gl06/lab.css"></head>
-<body><header class="lab-bar">
+<link rel="stylesheet" href="../theme.css?v=aqua-2"><script src="../theme.js?v=aqua-2"></script>
+<link rel="stylesheet" href="editor.css?v=1"></head>
+<body data-view="score"><header class="lab-bar">
 <a class="lab-home" href="../index.html" aria-label="DANCE home">DANCE</a>
 <details class="lab-switch" data-lab="gl06">
 <summary>Experiments</summary>
@@ -11,39 +11,60 @@
 </details>
 <label id="labTheme"><select aria-label="Theme"></select></label>
 </header>
-<main><div class="kicker">Synthetic experiment</div><h1>Gestural score editor</h1><p>Move gestures in time and compare the requested targets with the movements they produce.</p>
-<div id="motion"></div>
-<div class="grid"><aside><div class="spread"><h2>Selected gesture</h2><span id="which"></span></div>
-<label>Track<select id="track"><option value="lip">Lip narrowing</option><option value="tip">Tip raising</option><option value="body">Body raising</option></select></label>
+<main>
+<div class="title"><h1>Gestural score editor</h1><span id="origin"></span>
+<span id="state"></span><button id="restore">Restore opened score</button>
+<button id="fileMenu" class="phone" aria-expanded="false" aria-controls="files">File</button>
+<div id="files"><button id="load">Open</button><button id="save">Save score</button>
+<button id="exportMenu" aria-expanded="false" aria-controls="exports">Export</button>
+<div id="exports"><button id="csv">Movement CSV</button><button id="wav">Sound WAV</button></div>
+<input hidden id="file" type="file" accept=".json"></div></div>
+<div id="status" role="status"></div>
+<nav id="views" aria-label="Editor views"><button data-show="score" aria-pressed="true">Score</button><button data-show="tract" aria-pressed="false">Tract</button><button data-show="details" aria-pressed="false">Details</button></nav>
+<div class="work">
+<div class="left">
+<div class="bar">
+<div class="transport" role="group" aria-label="Playback"><button id="play" class="primary">▶ Play</button>
+<button id="first" aria-label="Go to start" title="Go to start">|‹</button><button id="back" aria-label="Previous sample" title="Back 1 ms">‹</button><output id="now" class="phone"></output><button id="next" aria-label="Next sample" title="Forward 1 ms">›</button>
+<select id="speed" aria-label="Playback speed" title="Slower playback lowers the pitch"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
+<label class="check"><input type="checkbox" id="sound" checked><span id="soundText">Sound on</span></label></div>
+<div class="history" data-in="score"><label>Snap <select id="snap"><option value="5">5 ms</option><option value="1">1 ms</option><option value="10">10 ms</option><option value="25">25 ms</option></select></label>
+<button id="undo">Undo</button><button id="redo">Redo</button></div></div>
+<div id="plot" data-in="score"><div id="axis">
+<div id="band"></div>
+<div id="timeline"></div>
+<div id="ruler"><span class="gutter">Time (ms)</span><div id="ticks" aria-hidden="true"></div><input type="range" min="0" value="0" aria-label="Movement time in milliseconds" id="seek"></div>
+<div id="traceBox"><span class="gutter">Displacement<br>(mm)</span><svg id="trace" role="img" aria-label="Requested and realized displacement by track"></svg></div>
+<div id="needle"></div></div></div>
+<div class="key" data-in="score details"><span><svg width="22" height="8" aria-hidden="true"><path d="M0 4H22"/></svg>This version</span><span><svg width="22" height="8" aria-hidden="true"><path d="M0 4H22" stroke-dasharray="6 4"/></svg>As opened, if different</span><span><i></i>Target</span>
+<label class="check"><input type="checkbox" id="compare" checked>Opened score</label></div>
+<div id="results" data-in="details"><div id="stats"></div><div class="rms"><small>Change from opened score</small><span id="difference"></span></div></div>
+</div>
+<div class="side">
+<section id="inspector" data-in="score" aria-labelledby="selected"><div class="spread"><h2 id="selected">Selected gesture</h2><span id="which"></span></div>
 <div class="fields">
-<label>Onset (ms)<input id="start" type="number" min="0" max="1790"></label>
-<label>Duration (ms)<input id="duration" type="number" min="10" max="1800"></label>
-<label>Target (mm)<input id="target" type="number" min="0"></label>
-<label>Drag snap (ms)<select id="snap"><option>5</option><option>1</option><option>10</option><option>25</option></select></label></div>
-<div class="tools"><button id="add">+ Add</button><button id="copy">Duplicate</button><button id="remove">Delete</button></div>
-<hr><div class="row"><button id="undo">Undo</button><button id="redo">Redo</button><button id="restore">Restore</button></div>
-<p class="note" id="origin"></p>
-<p class="note">Drag a block to move it or pull its right edge to resize. Use arrow keys to shift, or Shift + arrows to resize. Add inserts a gesture at the playhead on the selected track. Track changes clamp targets to the new maximum.</p>
-<hr><div class="row"><button id="save">Save score</button><button id="load">Open score</button>
-<input hidden id="file" type="file" accept=".json"></div><div id="status" role="status"></div></aside>
-<div><section><div class="spread"><h2>Gesture timeline</h2><b id="clock"></b></div>
-<div id="timeline"></div><div id="ticks" class="spread note"></div>
-<div class="tools"><button id="play" class="primary">▶ Play</button><button id="slow">½× visual</button><input type="range" min="0" value="0" aria-label="Movement time" id="seek"></div>
-<div class="stats" id="stats"></div>
-<div class="spread"><h2>Movement · mm</h2>
-<label style="margin:0"><input type="checkbox" id="compare" style="width:auto" checked> Overlay original</label></div>
-<p class="note" id="difference"></p><div id="legend"></div>
-<svg id="trace" viewBox="0 0 700 175" role="img" aria-label="Requested and realized displacement by track"></svg>
-<div class="note">Dashed targets · solid movements · time aligned to score above</div>
-<hr><div class="spread"><h2>Tract gap · mm</h2><span id="gap" class="note"></span></div>
-<svg id="tube" viewBox="0 0 700 110" role="img" aria-label="Schematic gap from glottis to lips"></svg>
-<div class="spread note"><span>Glottis</span><span>Pharynx</span><span>Body</span><span>Tip</span><span>Lips</span></div>
-<div class="tools"><button id="csv">Movement CSV</button><button id="wav">Export WAV</button></div></section>
-<details><summary>Assumptions and classroom exercise</summary><p>Move the tip gesture across the lip gesture. Compare overlap with the time of peak movement. Duplicate a gesture on the same track and change its target to see averaging.</p>
-<p>Each active track drives an independent critically damped response at 40 rad/s. Simultaneous targets on one track are averaged. Inactive tracks return toward zero. This model has no shared jaw controller.</p>
+<label class="track"><span>Track</span><select id="track"><option value="lip">Lip narrowing</option><option value="tip">Tip raising</option><option value="body">Body raising</option></select></label>
+<div class="field"><label for="start">Onset (ms)</label><button data-step="start" value="-1" aria-label="Earlier onset">−</button><input id="start" type="number" min="0" max="1790"><button data-step="start" value="1" aria-label="Later onset">+</button></div>
+<div class="field"><label for="duration">Duration (ms)</label><button data-step="duration" value="-1" aria-label="Shorter duration">−</button><input id="duration" type="number" min="10" max="1800"><button data-step="duration" value="1" aria-label="Longer duration">+</button></div>
+<div class="field"><label for="target">Target (mm)</label><button data-step="target" value="-1" aria-label="Smaller target">−</button><input id="target" type="number" min="0"><button data-step="target" value="1" aria-label="Larger target">+</button></div></div>
+<div class="actions"><button id="add">Add</button><button id="copy">Duplicate</button><button id="remove">Delete</button></div>
+<p class="hint">Drag a block to move it, or its right edge to resize. Keys: ← → move, Shift + ← → resize. Add places a gesture at the cursor.</p></section>
+<section id="tract" data-in="tract" aria-labelledby="tractTitle"><div class="spread"><h2 id="tractTitle">Tract at <span id="clock"></span></h2>
+<div class="seg" role="group" aria-label="Tract display"><button id="asShape" aria-pressed="true">Shape</button><button id="asGap" aria-pressed="false">Gap</button></div></div>
+<div id="shapeBox"><svg id="shape" viewBox="-14 -100 138 106" role="img" aria-label="Schematic vocal tract at the cursor"></svg></div>
+<div id="gapView" hidden><svg id="tube" viewBox="0 0 700 260" role="img" aria-label="Schematic gap from glottis to lips"></svg>
+<div class="places"><span>Glottis</span><span>Pharynx</span><span>Body</span><span>Tip</span><span>Lips</span></div></div>
+<div id="legend"></div><div class="spread"><span id="gap"></span><button id="expand">Expand</button></div></section>
+</div></div>
+<details class="foot" data-in="details"><summary><span><b>Simulated.</b> Tracks move independently. There is no shared jaw.</span><span class="try">Try: move the tip gesture across the lip gesture.</span><b class="more">Methods and sources</b></summary>
+<div class="methods"><p><b>Exercise.</b> Move the tip gesture across the lip gesture. Compare overlap with the time of peak movement. Duplicate a gesture on the same track and change its target to see averaging.</p>
+<p>Each active track drives an independent critically damped response at 40 rad/s. Simultaneous targets on one track are averaged. Inactive tracks return toward zero. This model has no shared jaw controller. A track change limits the target to the new track's maximum.</p>
 <p>Sound uses the schematic vocal tract with continuous voicing at 135 Hz and a minimum acoustic area of 0.20 mm². It omits aspiration, frication, and complete acoustic closure. The patterns illustrate timing and do not synthesize specific words.</p>
-<a href="../gl05/README.md">Equations, sources, and file format</a></details></div></div></main>
+<p>Overlap across tracks counts the time with at least two active tracks. Overlap within a track counts the time with at least two gestures on one track. The two can coincide. The change from the opened score is a root mean square difference.</p>
+<a href="../gl05/README.md">Equations, sources, and file format</a></div></details>
+<div id="motion" data-embedded data-in="tract"></div>
+</main>
 <footer>DANCE · Research preview · Synthetic teaching model</footer>
-<script src="../scope/data.js"></script><script src="../scope/view.js?v=audio-2"></script><script src="../gl05/planner.js"></script><script src="../gl06/score.js"></script>
+<script src="../scope/data.js"></script><script src="../scope/view.js?v=embed-1"></script><script src="../gl05/planner.js"></script><script src="../gl06/score.js"></script>
 <script src="../gl04/geometry.js"></script><script src="../scope/bridge.js"></script><script src="../audio/engine.js"></script>
-<script src="../gl06/view.js"></script><script src="app.js"></script></body></html>
+<script src="editor.js?v=2"></script><script src="app.js?v=layout-1"></script></body></html>

@@ -1,5 +1,5 @@
 'use strict';
-let score,original,index=0,undo=[],redo=[];
+let score,original,source='',index=0,undo=[],redo=[];
 const snapshot=()=>({score:structuredClone(score),index});
 function record(before){
   undo.push(before); if(undo.length>100)undo.shift();
@@ -7,17 +7,22 @@ function record(before){
 }
 function render(span=0){
   const e=score.events[index];
-  $('which').textContent=(index+1)+' / '+score.events.length;
-  for(const k of ['track','start','duration','target'])$(k).value=e[k];
+  $('which').textContent=(index+1)+' of '+score.events.length;
+  const was=original.events[index];
+  for(const k of ['track','start','duration','target']){
+    $(k).value=e[k];
+    $(k).parentElement.classList.toggle('edited',$('compare').checked&&!!was&&was.track===e.track&&was[k]!==e[k]);
+  }
   $('target').max=Score.tracks[e.track][1];
   $('duration').max=1800-e.start;
   $('start').max=1800-e.duration;
   $('undo').disabled=!undo.length; $('redo').disabled=!redo.length;
   $('remove').disabled=score.events.length===1;
   $('copy').disabled=$('add').disabled=score.events.length===48;
-  $('origin').textContent=(score.origin?'Coordination · '+score.origin.mode+' · '+score.origin.hz+' Hz':'Manual score')+
-    (JSON.stringify(score.events)===JSON.stringify(original.events)?' · original':' · edited')+
-    '. Restore returns to the opened score.';
+  const edited=JSON.stringify(score.events)!==JSON.stringify(original.events);
+  $('origin').textContent=(source?source+' · ':'')+(score.origin?'Coordination '+score.origin.mode+', '+score.origin.hz+' Hz':'Manual score');
+  $('state').textContent=edited?'Edited':'As opened';
+  $('restore').hidden=!edited;
   View.draw(score,index,bind,span,$('compare').checked?original:null);
 }
 $('compare').onchange=()=>render();
@@ -65,6 +70,11 @@ for(const key of ['track','duration','start','target'])$(key).onchange=()=>edit(
   e[key]=key==='track'?$(key).value:$(key).valueAsNumber;
   if(key==='track')e.target=Math.min(e.target,Score.tracks[e.track][1]);
 });
+for(const b of document.querySelectorAll('[data-step]'))b.onclick=()=>{
+  const k=b.dataset.step,v=score.events[index][k]+b.value*(k==='target'?1:+$('snap').value);
+  const next=Math.max(+$(k).min,Math.min(+$(k).max,v));
+  if(next!==score.events[index][k])edit(g=>g[k]=next);
+};
 for(const name of ['undo','redo'])$(name).onclick=()=>{
   const back=name==='undo'; (back?redo:undo).push(snapshot());
   ({score,index}=(back?undo:redo).pop()); render();
@@ -78,8 +88,8 @@ $('add').onclick=()=>edit(g=>{
   score.events.push({track:g.track,start:Math.min(1700,+$('seek').value),duration:100,target:6});
   index=score.events.length-1;
 });
-View.load=data=>{
-  score=data; original=structuredClone(data); index=0; undo=[]; redo=[]; render();View.seek(score.events[0].start);
+View.load=(data,name='')=>{
+  source=name; score=data; original=structuredClone(data); index=0; undo=[]; redo=[]; render();View.seek(score.events[0].start);
 };
 function openPlan(){
   try{

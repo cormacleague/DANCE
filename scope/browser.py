@@ -26,6 +26,10 @@ with sync_playwright() as pw:
     expect(picker).to_have_value('warm')
     for lab in ['gl02','gl03','gl04','gl05','gl06','gl07','scope']:
         page.goto((root/lab/'index.html').as_uri())
+        # The score editor keeps the viewer closed and has its own playback controls.
+        editor=lab=='gl06'
+        if editor:
+            page.click('#expand')
         expect(page.locator('#scene')).to_be_visible()
         expect(picker).to_have_count(1)
         expect(page.locator('#motion #theme')).to_have_count(0)
@@ -46,7 +50,8 @@ with sync_playwright() as pw:
         for theme,background,surface in [
             ('dark','rgb(9, 27, 30)','rgb(16, 37, 41)'),
             ('warm','rgb(255, 253, 247)','rgb(255, 254, 250)'),
-            ('default','rgb(218, 245, 242)','rgb(248, 255, 254)')]:
+            ('aqua','rgb(133, 206, 209)','rgb(251, 255, 255)'),
+            ('default','rgb(226, 230, 233)','rgb(255, 255, 255)')]:
             picker.select_option(theme)
             expect(page.locator('html')).to_have_attribute('data-theme',theme)
             expect(page.locator('body')).to_have_css('background-color',background)
@@ -69,16 +74,17 @@ with sync_playwright() as pw:
         if lab not in ['gl07','scope']:
             page.select_option('#mode','audio')
             expect(page.locator('#heat')).to_be_visible()
-            expect(page.locator('#rate')).to_have_value('1')
-            expect(page.locator('#withSound')).to_be_checked()
+            rates,sound,go=('#speed','#sound','#play') if editor else ('#rate','#withSound','#go')
+            expect(page.locator(rates)).to_have_value('1')
+            expect(page.locator(sound)).to_be_checked()
             for rate in ['1','.5','.25']:
-                page.select_option('#rate',rate)
-                page.click('#go')
+                page.select_option(rates,rate)
+                page.click(go)
                 assert page.evaluate('window.starts.at(-1)')==[float(rate),True],(lab,rate)
-                page.locator('#withSound').uncheck()
-                page.click('#go')
+                page.locator(sound).uncheck()
+                page.click(go)
                 assert page.evaluate('window.starts.at(-1)[0]')==float(rate)
-                page.locator('#withSound').check()
+                page.locator(sound).check()
             assert page.evaluate('window.starts.length')==3
         else:
             expect(page.locator('#audioToggle')).to_be_hidden()

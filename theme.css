@@ -2,10 +2,20 @@
   color-scheme: light;
 }
 :root[data-theme="default"] {
-  --paper:#daf5f2; --surface:#f8fffe; --soft:#e6f9f7; --grid:#abd5d2;
-  --ink:#103b40; --mute:#385f63; --accent:#006d70; --hover:#c3eeeb;
-  --action:#006d70; --pressed:#005458; --on-action:#fff;
-  --air:#9edfdc; --tissue:#edd0cb; --bone:#dbecea;
+  /* Cool Slate: cool gray surrounds, white plots, and track colors that stay apart in color blindness. */
+  --paper:#e2e6e9; --surface:#fff; --soft:#f3f5f6; --grid:#c5ccd2;
+  --ink:#1b232a; --mute:#4a5661; --accent:#174f8a; --hover:#d8dfe5;
+  --action:#174f8a; --pressed:#103a68; --on-action:#fff;
+  --rose:#c2452d; --violet:#965ab1; --blue:#0b7a75; --gold:#8a5a00;
+  --highlight:#fdf3cf; --air:#c9def2; --tissue:#ead7d3; --bone:#d7dce0;
+}
+:root[data-theme="aqua"] {
+  /* Aqua Splash: #85ced1 is the page and the airway. Panels stay near white so plots read clearly. */
+  --paper:#85ced1; --surface:#fbffff; --soft:#e8f6f6; --grid:#a3d2d5;
+  --ink:#0c2c33; --mute:#1c434a; --accent:#004a52; --hover:#bfe6e8;
+  --action:#004a52; --pressed:#00363c; --on-action:#fff;
+  --rose:#c04232; --violet:#8a56b5; --blue:#2c62a8; --gold:#8a5a00;
+  --highlight:#fdf1cf; --air:#85ced1; --tissue:#f0d5cb; --bone:#cfe3e5;
 }
 :root[data-theme="warm"] {
   --paper:#fffdf7; --surface:#fffefa; --soft:#faf7ef; --grid:#ded9cc;
