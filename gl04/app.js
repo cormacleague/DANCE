@@ -135,18 +135,24 @@ function show(t){
   get('length').textContent=time+' ms · '+word.sections+' sections';
   get('formants').textContent=tract.rows.some(r=>r.raw<.5)?'Not shown while the airway is closed':hertz(tract.areas)+' Hz';
   // The same scale as tx, but in CSS, so the line stays inside the page while it resizes.
-  get('needle').style.left='calc(84px + (100% - 94px)*'+time/word.last+')';
+  for(const n of document.querySelectorAll('.needle'))n.style.left='calc(84px + (100% - 94px)*'+time/word.last+')';
   draw();
 }
-const tx=t=>84+t*(get('tracks').clientWidth-94)/word.last;
+const tx=t=>84+t*(get('ticks').clientWidth-94)/word.last;
 function tracks(){
-  const {ticks,last}=word, w=get('tracks').clientWidth;
+  const {ticks,last}=word, w=get('ticks').clientWidth;
   const top=6, peak=Math.max(...ticks.flatMap(k=>k.gaps)), gapY=v=>top+96-90*v/Math.max(20,peak);
   const base=top+214, hzY=v=>base-90*v/2500;
-  let html='';
   const step=[100,200,500,1000].find(s=>(w-94)*s/last>=(w<450?60:44))??1000;
-  for(let t=0;t<=last;t+=step)html+='<path d="M'+tx(t)+' 0V'+base+'" stroke="var(--grid,#dde6e2)"/>'+label(Math.min(tx(t)-8,w-28),base+16,t);
-  html+=label(0,base+16,'ms');
+  // Time marks to a given depth. The score has its own, so it can be read with the plot closed.
+  const marks=y=>{
+    let s=label(0,y+16,'ms');
+    for(let t=0;t<=last;t+=step)s+='<path d="M'+tx(t)+' 0V'+y+'" stroke="var(--grid,#dde6e2)"/>'+label(Math.min(tx(t)-8,w-28),y+16,t);
+    return s;
+  };
+  get('ticks').innerHTML=marks(4);
+  if(!get('plotPanel').open)return;
+  let html=marks(base);
   html+=label(0,top+10,'Gap (mm)')+label(0,base-88,'F1, F2 (Hz)');
   for(const v of [0,10,20])html+=label(62,gapY(v)+4,v)+'<path d="M84 '+gapY(v)+'H'+(w-10)+'" stroke="var(--grid,#d7e2de)"/>';
   for(const v of [0,1000,2000])html+=label(54,hzY(v)+4,v)+'<path d="M84 '+hzY(v)+'H'+(w-10)+'" stroke="var(--grid,#d7e2de)"/>';
@@ -202,6 +208,7 @@ function profile(){
 // Exported files keep the short region names.
 const named=r=>({Body:'Tongue body',Tip:'Tongue tip'}[r]??r);
 function areaPlot(){
+  if(!get('areaPanel').open)return;
   const svg=get('area'),w=svg.clientWidth,h=svg.clientHeight;
   const rows=tract.rows,dx=(w-45)/rows.length;
   const max=Math.max(400,Math.ceil((word?word.peak:Math.max(...rows.map(r=>r.area)))/100)*100);
@@ -290,6 +297,20 @@ function openWord(data,file){
     start(title||file.replace(/\.json$/i,''),saved?data.source:data,saved?data.time_ms:undefined,saved&&data.original?data.original:undefined);
     if(saved){index=Math.min(section,word.sections)-1;sound.restore(data.audio);draw()}
   }catch(err){get('status').textContent='Cannot run this file. '+err.message+'.'}
+}
+// Panels open as needed, and this browser remembers which.
+{
+  const key='dance-gl04-panels',panels=[...document.querySelectorAll('.panel')].map(e=>[e.id,e]).concat([['motion',Motion.panel]]);
+  let kept={};
+  try{kept=JSON.parse(localStorage.getItem(key))??{}}catch{}
+  for(const [id,e] of panels){
+    if(typeof kept[id]==='boolean')e.open=kept[id];
+    e.addEventListener('toggle',()=>{
+      if(e.open&&id==='plotPanel'&&word)tracks();
+      if(e.open&&id==='areaPanel')areaPlot();
+      try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(panels.map(([k,p])=>[k,p.open]))))}catch{}
+    });
+  }
 }
 update();
 const asked=new URLSearchParams(location.search).get('word');

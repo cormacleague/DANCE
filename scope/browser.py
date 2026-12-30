@@ -30,6 +30,8 @@ with sync_playwright() as pw:
         editor=lab=='gl06'
         if editor:
             page.click('#expand')
+        if lab=='gl04': # The viewer is a closed panel here.
+            page.locator('#motion summary').click()
         expect(page.locator('#scene')).to_be_visible()
         expect(picker).to_have_count(1)
         expect(page.locator('#motion #theme')).to_have_count(0)

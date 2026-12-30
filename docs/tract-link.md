@@ -36,6 +36,10 @@ The page turns the word's coupling graph into a score, and edits change that sco
 
 An edited score shows what this model predicts. It is not evidence about speech.
 
+## Panels
+
+The tract, the score, the controls and the sound always show. Four readings and the movement viewer are panels: **Narrowest points**, **Area along the airway**, **Gaps and resonances over time**, and **Articulators**. Only Narrowest points starts open. The browser remembers which panels are open, and saved runs do not include them. Closing a panel hides a reading and changes nothing in the model or the exported files.
+
 ## What it shows
 
 **Lip timing carries over, as it should.** The tract uses the same engine, 10 mm gap, and contact settings as the airflow notes. Agreement checks the connection and is not new evidence. In the tract, the lips meet and part within 1 ms of the times in the [airflow notes](airflow.md#5-results): 111 and 166 ms in *pie*, 219 and 277 ms in *spy*.

@@ -179,6 +179,12 @@ with sync_playwright() as pw:
     check_audio(900)
     page.get_by_role('button', name='Rounded lips').click()
     page.select_option('#pitch', '200')
+    # Panels start closed, except the narrowest points, and stay as they were left.
+    expect(page.locator('#sites')).to_be_visible()
+    expect(page.locator('#area')).to_be_hidden()
+    expect(page.locator('#scene')).to_be_hidden()
+    page.locator('#areaPanel > summary').press('Enter')
+    expect(page.locator('#area rect').first).to_be_visible()
     page.locator('#station').press('End')
     expect(page.locator('#inspect')).to_contain_text('Gap 5.00 mm')
     saved = json.loads(download('#save').read_text())
@@ -230,6 +236,13 @@ with sync_playwright() as pw:
     assert len(table) == 701 and list(table[0])[0] == 'time_ms'
     closed = [int(r['time_ms']) for r in table if float(r['lips_gap_mm']) <= 0]
     assert abs(closed[0] - 111) <= 1 and abs(closed[-1] - 165) <= 1
+    # The score has its own time marks. Its plot is drawn when opened.
+    expect(page.locator('#ticks text').first).to_be_visible()
+    expect(page.locator('#tracks')).to_be_hidden()
+    page.click('#plotPanel > summary')
+    expect(page.locator('#tracks polyline')).to_have_count(4)
+    left = [n.bounding_box()['x'] for n in page.locator('.needle').all()]
+    assert len(left) == 2 and abs(left[0]-left[1]) < .5, left
     page.locator('#time').fill('300')
     word = json.loads(download('#save').read_text())
     assert word['link'] == 'LINK/1' and word['time_ms'] == 300
@@ -318,6 +331,9 @@ with sync_playwright() as pw:
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
     page.goto((ROOT / 'gl04/index.html').as_uri() + '?word=spy')
     expect(page.locator('#wordTitle')).to_have_text('spy')
+    expect(page.locator('#tracks polyline')).to_have_count(4)
+    expect(page.locator('#area')).to_be_visible()
+    expect(page.locator('#parts')).to_be_hidden()
     assert not errors, errors
     browser.close()
 print('PASS browser controls, presets, export semantics and saved runs')

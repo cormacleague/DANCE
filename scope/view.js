@@ -48,6 +48,7 @@ const Motion=(()=>{
   <small id="note"></small><small id="scopeStatus" role="status"></small></details>`;
   const $=id=>root.getElementById(id),panel=root.querySelector('details');
   // An embedded viewer starts closed and follows the page's own playback controls.
+  if(host.hasAttribute('data-closed'))panel.open=false;
   if(host.hasAttribute('data-embedded')){panel.open=false;$('transport').hidden=true}
   const {sensors,colors,trace,spectrum}=MotionData;
   let d,idx=0,limits,values,unit,raf,player,ctx,pcm,active=[],sync=false;
@@ -307,5 +308,5 @@ const Motion=(()=>{
     }
     manual(i);
   }
-  return {set,follow,stop,open:()=>{panel.open=true},sample:()=>idx,jump};
+  return {set,follow,stop,open:()=>{panel.open=true},panel,sample:()=>idx,jump};
 })();
