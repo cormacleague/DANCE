@@ -142,7 +142,7 @@ const gray=Math.round(255*(dark?v:1-v));
   function graph(){
     const mode=$('metric').value,key=$('sensor').value;
     const acoustic=mode==='audio';
-    $('heat').hidden=!acoustic;$('motionTrace').hidden=acoustic;
+    $('heat').hidden=!acoustic;$('motionTrace').toggleAttribute('hidden',acoustic); // SVG elements have no hidden property.
     $('needle').style.borderColor=acoustic?'var(--target,#ffac60)':'';
     if(acoustic){
       values=null;heatmap();

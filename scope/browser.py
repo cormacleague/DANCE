@@ -89,6 +89,7 @@ with sync_playwright() as pw:
         if lab not in ['gl07','scope']:
             page.select_option('#mode','audio')
             expect(page.locator('#heat')).to_be_visible()
+            expect(page.locator('#motionTrace')).to_be_hidden()
             rates,sound,go=('#speed','#sound','#play') if editor else ('#rate','#withSound','#go')
             expect(page.locator(rates)).to_have_value('1')
             expect(page.locator(sound)).to_be_checked()
