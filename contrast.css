@@ -67,7 +67,9 @@
 :root[data-theme^="contrast"] .block.selected {outline:4px solid var(--ink); outline-offset:2px}
 :root[data-theme^="contrast"] .block i {border-left:3px solid currentColor}
 :root[data-theme^="contrast"] .was {border-width:2.5px}
-:is(:root[data-theme^="contrast"],.contrast) :is(.needle,#needle) {border-left-width:4px; margin-left:-2px}
+/* Each cursor thickens around the center it has in the standard themes, so it still marks the same time. */
+:root[data-theme^="contrast"] .needle {border-left-width:4px; margin-left:-2px}
+:is(:root[data-theme^="contrast"],.contrast) #needle {border-left-width:3px; margin-left:-.5px}
 :root[data-theme^="contrast"] #analysis .diff {background:var(--surface); color:var(--ink); outline:2px solid var(--ink); outline-offset:-2px}
 :root[data-theme^="contrast"] #analysis .diff small {color:var(--ink)}
 
