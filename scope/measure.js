@@ -40,9 +40,7 @@ const MeasurePanel=(()=>{
     svg+='<polyline points="'+points.join(' ')+'" stroke="var(--tone)" stroke-width="2.3" fill="none"/>';
     for(const [label,t,v] of [['onset',s.onset_ms,s.threshold_mm_s],['peak',s.peak_ms,s.peak_speed_mm_s],['offset',s.offset_ms,s.threshold_mm_s]]){
       if(t==null)continue;
-      svg+='<circle cx="'+X(t)+'" cy="'+Y(v)+'" r="4" fill="'+(label==='peak'?'var(--tone)':'var(--gold,#ad691f)')+'"><title>'+label+' '+fmt(t,'ms')+'</title>
-<link rel="stylesheet" href="../theme.css"><script src="../theme.js"></script>
-</circle>';
+      svg+='<circle cx="'+X(t)+'" cy="'+Y(v)+'" r="4" fill="'+(label==='peak'?'var(--tone)':'var(--gold,#ad691f)')+'"><title>'+label+' '+fmt(t,'ms')+'</title></circle>';
     }
     svg+=text(12,16,'Directional velocity (mm/s)')+text(428,16,'Peak '+fmt(s.peak_speed_mm_s),'end')+
       text(12,162,fmt(s.start_ms,'ms'))+text(428,162,fmt(s.end_ms,'ms'),'end');
