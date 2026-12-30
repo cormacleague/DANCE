@@ -1,13 +1,13 @@
 // Repeats phrases at three rates, measures them with both error rules, and prints a table.
 // node gl10/batch.cjs [trials]              movement measured with both rules, as CSV
-// node gl10/batch.cjs --clocks [trials]      clock slips alone, for the default and three changed models
+// node gl10/batch.cjs --clocks [trials]      clock slips alone, for the default and four changed models
 // node gl10/batch.cjs --phases top_cop 120 1 noise-free clock phases and events, as JSON for check.py
 // node gl10/batch.cjs --trial top_cop 120 1  one trial's movement, as CSV for the EMA viewer
 const M=require('./model.js'),D=require('./detect.js'),E=require('../engine/dynamics.js');
 const RATES=[80,104,120], mean=x=>x.reduce((a,b)=>a+b,0)/x.length;
 const median=x=>{const s=[...x].sort((a,b)=>a-b),i=s.length>>1;return s.length%2?s[i]:(s[i-1]+s[i])/2};
 function norms(phrase,settings,trials=4){
-  const coda=M.phrases[phrase][2],pair=coda?['top top','cop cop']:['taa taa','kaa kaa'];
+  const [,,common,final]=M.phrases[phrase],pair=final?['top top (final)','tock tock']:common?['top top','cop cop']:['taa taa','kaa kaa'];
   return D.norms(pair.flatMap((c,j)=>Array.from({length:trials},(_,i)=>M.simulate({...settings,phrase:c,seed:9000+100*j+i},E,{step:1}).trial)));
 }
 function condition(phrase,rate,trials,settings={},first=1){
@@ -25,7 +25,7 @@ function condition(phrase,rate,trials,settings={},first=1){
       const times=runs.flatMap((r,i)=>found[i].rows.filter(x=>x.error==='intrusion').map(x=>D.timing(r.trial,x))).filter(Boolean);
       out.timing={n:times.length,...(times.length&&Object.fromEntries(Object.keys(times[0]).map(k=>[k,median(times.map(t=>t[k]))])))};
       const rows=found.flatMap(f=>f.rows),avg=x=>x.length?mean(x):null;
-      out.heights=Object.fromEntries(['TT','TD'].map(k=>[k,{control:norm[k].target.mean,
+      out.heights=Object.fromEntries(Object.keys(norm).map(k=>[k,{control:norm[k].target.mean,
         wanted:avg(rows.filter(x=>x.target===k&&!x.reduction).map(x=>x.targetHeight)),added:avg(rows.filter(x=>x.other===k&&x.intrusion).map(x=>x.otherHeight))}]));
     }
   }
@@ -33,20 +33,25 @@ function condition(phrase,rate,trials,settings={},first=1){
   out.clock={intrusion:mean(clock.map(c=>+(c.added&&!c.missing))),reduction:mean(clock.map(c=>+(c.missing&&!c.added))),substitution:mean(clock.map(c=>+(c.added&&c.missing)))};
   return out;
 }
+// Goldstein et al. (2007) count errors per measured articulator, two per word, so `course` halves the word counts.
+function course(settings,trials){
+  const t=Array.from({length:trials},(_,i)=>M.tally(M.clocks({...settings,repetitions:12,seed:i+1},4)));
+  return Array.from({length:12},(_,k)=>mean(t.flatMap(x=>x.slice(2*k,2*k+2)).map(w=>(w.added+w.missing)/2)));
+}
 // Clock slips alone. Early and late are the shares of words with any slip in repetitions 1 to 4 and 9 to 12.
 function slips(settings,trials){
   const t=Array.from({length:trials},(_,i)=>M.tally(M.clocks({...settings,repetitions:12,seed:i+1},4))),all=t.flat(),share=(x,f)=>mean(x.map(w=>+f(w))),any=w=>w.added||w.missing;
   return {intrusion:share(all,w=>w.added&&!w.missing),reduction:share(all,w=>w.missing&&!w.added),substitution:share(all,w=>w.added&&w.missing),
     early:share(all.filter(w=>w.word<8),any),late:share(all.filter(w=>w.word>=16),any)};
 }
-const VARIANTS={default:{},'constant pull':{growth:0},'no build-up':{build:0},'no final consonant':{phrase:'taa kaa'}};
-module.exports={condition,norms,slips,RATES,VARIANTS};
+const VARIANTS={default:{},'constant pull':{growth:0},'no build-up':{build:0},'steady pull':{vary:0},'no shared consonant':{phrase:'taa kaa'}};
+module.exports={condition,norms,slips,course,RATES,VARIANTS};
 if(require.main===module){
   const a=process.argv.slice(2),mode=a[0]?.startsWith('--')?a.shift():'',f=v=>v==null||Number.isNaN(v)?'':typeof v==='number'?+v.toFixed(3):v;
   const print=row=>console.log(row.map(f).join(','));
   if(mode==='--trial'||mode==='--phases'){
     const s={phrase:(a[0]??'top_cop').replace('_',' '),rate:+(a[1]??120),seed:+(a[2]??1)};
-    if(mode==='--phases'){const s0={...s,noise:0,apart:1.5,build:1},r=M.clocks(s0,1);console.log(JSON.stringify({settings:r.p,phases:r.phases,events:r.events}))}
+    if(mode==='--phases'){const s0={...s,noise:0,apart:1.5,vary:0,scatter:0},r=M.clocks(s0,1);console.log(JSON.stringify({settings:r.p,phases:r.phases,events:r.events}))}
     else{
       const r=M.simulate(s,E),{dt,channels:c}=r.trial;
       print(['time_ms','TT_mm','TD_mm','LC_mm']);c.TT.forEach((v,i)=>print([i*dt,v,c.TD[i],r.rows[i].tasks[0].z]));

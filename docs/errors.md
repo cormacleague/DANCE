@@ -73,6 +73,17 @@ Two misses stand out: too many reductions at 80, and too many substitutions at 1
 
 *Main lesson.* At these settings the clocks switch once and stay switched. Speakers seem to slip and recover. A better model must let errors come and go from the first repetition, or let speakers differ.
 
+## Test on *top tock*
+
+**Pass marks, written before the first run.** The settings were chosen on *top cop* and are frozen. *top tock* shares its first consonant, and its final consonants alternate. An intrusion there is an added lip or tongue gesture at the end of the word. The test uses 40 new trials at each rate and leaves out trials by each rule's own limit. A mark is passed when the whole 95% interval, from resampling trials, is above zero.
+
+1. Intrusions outnumber reductions at each rate, with both rules.
+2. Intrusions are more common at 120 than at 80, with both rules.
+3. At 120, errors are more common in repetitions 9 to 12 than in 1 to 4, with both rules.
+4. *top tock* has more intrusions than *top cop*, averaged over the three rates, with the split rule. [Mooshammer et al. (2018)](https://doi.org/10.1159/000494140) report more intrusions at the end of the word than at the start for most word pairs.
+
+The model passes only if it passes all four. We expect it to fail mark 4. Its clocks treat first and final consonants alike, and nothing in it makes the end of a word weaker. Only the direction is tested, because we could not check the paper's exact numbers.
+
 ## Checks
 
 - `gl10/check-detect.cjs` uses movements with known errors on both sides of every threshold, and closed forms for starts and holds.

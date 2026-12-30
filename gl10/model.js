@@ -4,11 +4,14 @@
 const LockModel=(()=>{
   const MODEL='LOCK/1', TAU=2*Math.PI, REFERENCE=80, LEAD=200;
   const fail=msg=>{throw new RangeError(msg)};
+  // [first alternating consonant, second, do the words share a consonant, do the final consonants alternate].
   const phrases={'top cop':['t','k',1],'cop top':['k','t',1],'top top':['t','t',1],'cop cop':['k','k',1],
-    'taa kaa':['t','k',0],'kaa taa':['k','t',0],'taa taa':['t','t',0],'kaa kaa':['k','k',0]};
-  // [default, lowest, highest]. Pulls in 1/s, noise in rad/sqrt(s), times in s, rate in phrases per minute.
-  const ranges={rate:[120,40,160],repetitions:[12,3,40],learned:[12,0,40],coda:[11,0,40],vowel:[3,0,40],apart:[0,0,40],
-    growth:[1,0,4],build:[2,0,20],noise:[.7,0,10],shorten:[.5,.1,1],spread:[1,0,5],seed:[1,0,4294967295]};
+    'taa kaa':['t','k',0],'kaa taa':['k','t',0],'taa taa':['t','t',0],'kaa kaa':['k','k',0],
+    'top tock':['p','k',1,1],'tock top':['k','p',1,1],'top top (final)':['p','p',1,1],'tock tock':['k','k',1,1]};
+  // [default, lowest, highest]. Pulls in 1/s, noise in rad/sqrt(s), build and wander in s, rate in phrases per minute,
+  // scatter in rad, added in ms, lower and spread in mm.
+  const ranges={rate:[120,40,160],repetitions:[12,3,40],learned:[4,0,40],shared:[2.6,0,40],vowel:[0.65,0,40],apart:[0,0,40],
+    growth:[3,0,4],build:[4.4,0,20],start:[0.25,0,1],vary:[0.65,0,2],wander:[1.8,.05,100],scatter:[0.45,0,2],noise:[0.55,0,10],added:[104,20,200],lower:[4,0,12],spread:[1,0,5],seed:[1,0,4294967295]};
   const defaults={phrase:'top cop',...Object.fromEntries(Object.entries(ranges).map(([k,[d]])=>[k,d]))};
   function validate(input={}){
     for(const k of Object.keys(input))if(!(k in defaults))fail('Unknown setting '+k);
@@ -26,18 +29,24 @@ const LockModel=(()=>{
   }
   // The word clock runs exactly once per word. Each consonant clock x feels
   //   x' = own rate + learned sin(m(L) - n x) + B sin(L - x) + apart sin(x - other)
-  // B = (coda + vowel) (rate/80)^growth (1 - exp(-t/build)). Without a final consonant, coda = 0.
+  // B = (shared + vowel) (rate/80)^growth F (start + (1-start)(1 - exp(-t/build))).
+  // F = exp(vary z) wanders. z is a stationary Gaussian process with mean 0, SD 1 and correlation exp(-lag/wander).
+  // When the words share no consonant, shared = 0.
   function clocks(input,step=1){
-    const p=validate(input),[first,second,coda]=phrases[p.phrase],alternating=first!==second;
+    const p=validate(input),[first,second,common,final]=phrases[p.phrase],alternating=first!==second;
     const words=2*p.repetitions,f=2*p.rate/60,w=TAU*f,period=1000/f;
     const names=alternating?[first,second]:[first],share=alternating?2:1;
-    const strength=(p.coda*coda+p.vowel)*(p.rate/REFERENCE)**p.growth;
-    const n=Math.ceil(period/step),h=period/n/1000,random=normal(p.seed),kick=p.noise*Math.sqrt(h);
-    const pull=t=>p.build?strength*(1-Math.exp(-t/p.build)):strength;
+    const drift=normal(p.seed^0x5BD1E995);
+    let z=p.vary?drift():0;
+    const strength=(p.shared*common+p.vowel)*(p.rate/REFERENCE)**p.growth;
+    const n=Math.ceil(period/step),h=period/n/1000,random=normal(p.seed),keep=Math.exp(-h/p.wander),fresh=Math.sqrt(1-keep*keep),kick=p.noise*Math.sqrt(h);
+    const pull=t=>Math.exp(p.vary*z)*(p.build?strength*(1-(1-p.start)*Math.exp(-t/p.build)):strength);
     const speed=(x,t)=>x.map((v,i)=>w/share+p.learned*Math.sin(w*t-share*v)+pull(t)*Math.sin(w*t-v)
       +(alternating?p.apart*Math.sin(v-x[1-i]):0));
-    let x=alternating?[0,-Math.PI]:[0];
-    const top=x.map(v=>Math.floor(v/TAU)),events=[{clock:names[0],time:0}],phases=[[0,...x]];
+    // Trials start near the learned pattern, `scatter` away from it. A clock already past zero has just started its gesture.
+    const begin=normal(p.seed^0x3C6EF372);
+    let x=(alternating?[0,-Math.PI]:[0]).map(v=>p.scatter?v+p.scatter*begin():v);
+    const top=x.map(v=>Math.floor(v/TAU)),events=x.flatMap((v,i)=>v>=0?[{clock:names[i],time:-1000*v/(w/share)}]:[]),phases=[[0,...x]],factors=[Math.exp(p.vary*z)];
     for(let j=0;j<words*n;j++){
       const t=j*h,add=(v,c)=>x.map((e,i)=>e+c*v[i]);
       const a=speed(x,t),b=speed(add(a,h/2),t+h/2),c=speed(add(b,h/2),t+h/2),d=speed(add(c,h),t+h);
@@ -48,12 +57,13 @@ const LockModel=(()=>{
         top[i]=Math.floor(v/TAU);
         events.push({clock:names[i],time:1000*(t+h*(top[i]*TAU-x[i])/(v-x[i]))});
       });
-      x=y;phases.push([1000*(t+h),...x]);
+      if(p.vary)z=keep*z+fresh*drift();
+      x=y;factors.push(Math.exp(p.vary*z));phases.push([1000*(t+h),...x]);
     }
     const plan=Array.from({length:words},(_,i)=>i%2?second:first);
-    const placed=events.map(e=>({...e,word:Math.round(e.time/period)})).filter(e=>e.word<words)
+    const placed=events.map(e=>({...e,word:Math.round(e.time/period)})).filter(e=>e.word>=0&&e.word<words)
       .map(e=>({...e,intended:plan[e.word]===e.clock})).sort((a,b)=>a.time-b.time);
-    return {p,names,plan,period,coda:!!coda,events:placed,phases};
+    return {p,factors,names,plan,period,common:!!common,final:!!final,events:placed,phases};
   }
   // Counts from the clocks alone, before any movement.
   function tally({plan,events}){
@@ -62,28 +72,31 @@ const LockModel=(()=>{
   }
   const articulators=[['UL',1,24],['LL',1,24],['JAW',3,18],['TB',1,18],['TBX',1,18],['TT',1,24]].map(([id,cost,omega])=>({id,cost,omega}));
   const tasks=[{id:'LC',map:{UL:1,LL:1,JAW:1}},{id:'TBH',map:{TB:1,JAW:1}},{id:'TBF',map:{TBX:1}},{id:'TTE',map:{TT:1,JAW:1}}];
-  const onset={t:['TTE',12],k:['TBH',12]};
-  // Synthetic movement settings. An unwanted gesture stops early: `shorten` is its share of the normal duration.
+  const vowelRate=60;
+  const move={t:['TTE',12],k:['TBH',12],p:['LC',12]};
+  // Synthetic movement settings. Lengths are set from published holds: a hold lasts about 68 ms less than its gesture.
+  // An unwanted gesture lasts `added` ms and aims `lower` mm lower.
   function score(run){
-    const {p,plan,period,coda,events}=run,random=normal(p.seed^0x9E3779B9),gestures=[];
+    const {p,plan,period,common,final,events}=run,normalLength=68+.3*period,shift=final?.5*period:0,random=normal(p.seed^0x9E3779B9),gestures=[];
     const put=(id,task,target,omega,on,length,ramp,weight=1)=>gestures.push({id,task,target:target+(p.spread?p.spread*random():0),omega,
       on:LEAD+on,off:LEAD+on+length,ramp:Math.min(ramp,length/2),weight});
     // Start from the vowel posture. A trial that starts from rest would make the first word look like an error.
-    [['TBH',-8,30],['TBF',-5,25],['TTE',-4,30]].forEach(([task,target,omega])=>put('ready_'+task,task,target,omega,-LEAD,LEAD,15));
+    [['TBH',-8,vowelRate],['TBF',-5,vowelRate],['TTE',-4,vowelRate]].forEach(([task,target,omega])=>put('ready_'+task,task,target,omega,-LEAD,LEAD,15));
     plan.forEach((_,i)=>{
-      put('a_low'+i,'TBH',-8,30,i*period,.9*period,15);put('a_back'+i,'TBF',-5,25,i*period,.9*period,15);put('a_tip'+i,'TTE',-4,30,i*period,.9*period,15);
-      if(coda)put('p'+i,'LC',13,50,(i+.5)*period,.35*period,10);
+      put('a_low'+i,'TBH',-8,vowelRate,i*period,.9*period,15);put('a_back'+i,'TBF',-5,vowelRate,i*period,.9*period,15);put('a_tip'+i,'TTE',-4,vowelRate,i*period,.9*period,15);
+      if(final)put('t'+i,'TTE',12,60,i*period,normalLength,8,20);
+      else if(common)put('p'+i,'LC',13,50,(i+.5)*period,.35*period,10);
     });
-    events.forEach((e,i)=>{const [task,target]=onset[e.clock];put(e.clock+i,task,target,60,e.time,.4*period*(e.intended?1:p.shorten),8,20)});
+    events.forEach((e,i)=>{const [task,target]=move[e.clock];put(e.clock+'_clock'+i,task,target-(e.intended?0:p.lower),60,shift+e.time,e.intended?normalLength:p.added,8,20)});
     // Half a word of room before the first and after the last word.
-    return {schema:'DANCE-score/1',model:'TD-linear/1',title:p.phrase+', simulated repetition',duration_ms:Math.ceil(LEAD+(plan.length+.6)*period),
+    return {schema:'DANCE-score/1',model:'TD-linear/1',title:p.phrase+', simulated repetition',duration_ms:Math.ceil(LEAD+(plan.length+(final?1.2:.8))*period),
       articulators,tasks,gestures:gestures.filter(g=>g.on>=0)};
   }
-  // A trial the detector can read. TT is tongue tip height and TD is tongue height, both in mm from neutral.
+  // A trial the detector can read. TT is tongue tip height, TD is tongue height, and LC is lip closing, in mm from neutral.
   function trial(run,rows,dt=2){
-    const at={t:'TT',k:'TD'},index={TT:3,TD:1};
+    const at={t:'TT',k:'TD',p:'LC'},index=run.final?{LC:0,TD:1}:{TT:3,TD:1},shift=run.final?.5:0;
     return {start:0,dt,channels:Object.fromEntries(Object.entries(index).map(([k,i])=>[k,rows.map(r=>r.tasks[i].z)])),
-      tokens:run.plan.map((c,i)=>({target:at[c],from:LEAD+(i-.25)*run.period,to:LEAD+(i+.6)*run.period}))};
+      tokens:run.plan.map((c,i)=>({target:at[c],from:LEAD+(i+shift-.25)*run.period,to:LEAD+(i+shift+.65)*run.period}))};
   }
   function simulate(input,engine,{dt=2,step=.5}={}){
     const run=clocks(input),s=score(run),out=engine.run(s,{step,sample:dt});
