@@ -1,11 +1,11 @@
 :root {
   color-scheme: light;
 }
-:root[data-theme="default"] #motion,
-:root[data-theme="default"] #labTheme {
-  --paper:#f5f5ef; --surface:#fffefa; --soft:#f1f6f3; --grid:#d1ded7;
-  --ink:#173c40; --mute:#4b6566; --accent:#006e63;
-  --air:#acdcd7; --tissue:#edd0cb;
+:root[data-theme="default"] {
+  --paper:#daf5f2; --surface:#f8fffe; --soft:#e6f9f7; --grid:#abd5d2;
+  --ink:#103b40; --mute:#385f63; --accent:#006d70; --hover:#c3eeeb;
+  --action:#006d70; --pressed:#005458; --on-action:#fff;
+  --air:#9edfdc; --tissue:#edd0cb; --bone:#dbecea;
 }
 :root[data-theme="warm"] {
   --paper:#fffdf7; --surface:#fffefa; --soft:#faf7ef; --grid:#ded9cc;

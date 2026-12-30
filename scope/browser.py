@@ -37,11 +37,10 @@ with sync_playwright() as pw:
         for theme,background,surface in [
             ('dark','rgb(9, 27, 30)','rgb(16, 37, 41)'),
             ('warm','rgb(255, 253, 247)','rgb(255, 254, 250)'),
-            ('default',None,'rgb(255, 254, 250)')]:
+            ('default','rgb(218, 245, 242)','rgb(248, 255, 254)')]:
             picker.select_option(theme)
             expect(page.locator('html')).to_have_attribute('data-theme',theme)
-            if background:
-                expect(page.locator('body')).to_have_css('background-color',background)
+            expect(page.locator('body')).to_have_css('background-color',background)
             expect(page.locator('#motion details')).to_have_css('background-color',surface)
             if lab=='gl02' and theme=='dark':
                 assert page.locator('#plot').evaluate('''canvas => {
