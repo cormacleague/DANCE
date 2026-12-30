@@ -4,38 +4,7 @@
 <title>DANCE · Vocal tract shape</title>
 <link rel="stylesheet" href="../theme.css?v=home-1"><script src="../theme.js?v=home-1"></script>
 
-<style>
-*{box-sizing:border-box}
-body{margin:auto;padding:0 4% 44px;max-width:1290px;background:var(--paper,#f5f5ef);color:var(--ink,#163d40);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
-header,nav,.line,.actions,.presets{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-header,.line{justify-content:space-between}
-header{padding:16px 0;border-bottom:1px solid var(--grid,#cedbd3)}strong{font-size:22px;letter-spacing:-1px}
-a{color:var(--accent,#006660)}nav a,nav b{padding:6px 10px;font-size:14px}nav b{border-radius:7px;background:var(--hover,#deebe4)}
-h1{font-size:clamp(28px,4vw,40px);line-height:1.2;letter-spacing:-1.5px;margin:3px 0 8px}
-p{margin:6px 0 14px}small,.tag{font-size:12px;color:var(--mute,#506964)}.tag{letter-spacing:1.4px;font-weight:700;margin-top:18px}
-.grid{display:grid;grid-template-columns:minmax(234px,26%) 1fr;gap:16px;margin-top:14px}
-section,aside,details{background:var(--surface,white);border:1px solid var(--grid,#d6ded9);border-radius:14px;padding:18px;min-width:0}
-h2{font-size:16px;margin:0}button{background:var(--surface,white);border:1px solid var(--grid,#bbcfc9);border-radius:7px;padding:9px 12px;color:inherit;cursor:pointer;font:600 13px system-ui}
-button:hover{background:var(--hover,#deefe9)}button[aria-pressed=true]{background:var(--action,#006861);border-color:var(--accent,#006861);color:var(--on-action,white)}
-label{display:block;margin-top:13px;font-weight:600;font-size:14px}output{color:var(--accent,#006861);float:right}input[type=range]{width:100%;margin:8px 0 2px;accent-color:var(--accent,#007267)}
-.actions{border-top:1px solid var(--grid,#d6ded9);padding-top:14px;margin-top:18px}.actions button{padding:8px}
-#status,#warning{color:var(--gold,#934026);font-size:13px}
-.top{display:grid;grid-template-columns:minmax(0,1fr) 175px;align-items:center;gap:12px}
-svg{width:100%;display:block;font:14px system-ui;fill:var(--mute,#345658);cursor:crosshair;touch-action:pan-y}
-#tract{max-height:345px;background:var(--soft,#f8faf7);border-radius:10px}
-#sites{display:grid;gap:8px}#sites button{padding:10px;text-align:left;white-space:normal}#sites b{font-size:19px;display:block}#sites button span{font-weight:400;font-size:12px}
-#sites button.active{border-color:var(--gold,#b97014);background:var(--highlight,#fff6e5);color:var(--gold,#72430d)}
-#area{height:142px;font-size:11px}
-#inspect{padding:7px 10px;background:var(--highlight,#fff6e5);color:var(--gold,#70430d);font-weight:550;font-size:13px;border-radius:7px}
-#station{margin-top:0}#stationLabel{margin:0;font-size:12px}
-details{margin-top:16px}summary{font-weight:600;cursor:pointer}
-.choose{display:flex;align-items:baseline;gap:8px;margin-top:8px}.choose>b{flex:none;width:112px;font-size:13px;color:var(--mute,#506964)}
-#moving h2{margin-top:14px}#moving h2:first-child{margin-top:0}#moving p{font-size:13px}dl{display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin:10px 0;font-size:14px}dd{margin:0;color:var(--accent,#006861);font-weight:600;text-align:right}
-#timeline{margin-bottom:12px}#timeline #time{margin:2px 0 2px 76px;width:calc(100% - 78px)}.legend{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:12px}.legend span:before{content:'';display:inline-block;width:18px;border-top:3px solid var(--accent,#006c68);vertical-align:middle;margin-right:5px}.legend span:nth-child(2):before{border-color:var(--rose,#953b61);border-top-style:dashed}.legend span:nth-child(3):before{border-color:var(--gold,#a86400)}.legend span:nth-child(4):before{border-color:var(--blue,#4c5f9e);border-top-style:dotted}
-#tracks{font-size:11px}[hidden]{display:none!important}
-@media(max-width:940px){.top{display:block}#sites{grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0}#sites button{padding:6px}#sites b{font-size:16px}}
-@media(max-width:760px){body{padding:0 3% 25px}header{padding:9px 0}nav{gap:3px}nav a,nav b{font-size:12px;padding:5px}.grid{display:flex;flex-direction:column;gap:10px}section{order:-1}section,aside{padding:10px}#controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}label{font-size:12px}#sites b{font-size:14px}#sites button span{font-size:11px}.presets{gap:5px}.presets button{padding:7px;font-size:12px}.choose{display:block}.choose>b{display:block;margin-bottom:4px}dl{grid-template-columns:1fr auto 1fr auto}#tract{max-height:250px}#area{height:120px}}
-</style><link rel="stylesheet" href="../audio/panel.css">
+<link rel="stylesheet" href="tract.css"><link rel="stylesheet" href="../audio/panel.css">
 </head><body>
 <header class="lab-bar">
 <a class="lab-home" href="../index.html" aria-label="DANCE home">DANCE</a>
@@ -45,34 +14,35 @@ details{margin-top:16px}summary{font-weight:600;cursor:pointer}
 </details>
 <label id="labTheme"><select aria-label="Theme"></select></label>
 </header>
-<main><div class="tag">SCHEMATIC MODEL</div>
-<h1>Vocal tract shape</h1>
-<p>Where does the airway narrow? Hold a posture, or run a word from the score engine and watch its gestures move the tract.</p>
-<div class="choose"><b id="heldLabel">Hold a posture</b><div id="presets" class="presets" role="group" aria-labelledby="heldLabel"></div></div>
-<div class="choose"><b id="wordLabel">Run a word</b><div id="words" class="presets" role="group" aria-labelledby="wordLabel"></div></div>
-<div id="motion"></div>
-<div class="grid">
-<aside><div id="held"><div class="line"><h2>Posture</h2><button id="reset">Reset</button></div>
-<div id="controls"></div><p><small>Tongue centers are distances along the curved outer wall from the glottis. Section distances follow the middle of the airway. Positive jaw angles open the mouth.</small></p></div>
+<main>
+<div class="title"><h1>Vocal tract shape</h1><span>Where does the airway narrow? Hold a posture, or run a word and watch its gestures move the tract.</span></div>
+<div class="choices"><div class="choose"><b id="heldLabel">Hold a posture</b><div id="presets" class="presets" role="group" aria-labelledby="heldLabel"></div></div>
+<div class="choose"><b id="wordLabel">Run a word</b><div id="words" class="presets" role="group" aria-labelledby="wordLabel"></div></div></div>
+<div role="status" id="status"></div>
+<div class="work">
+<section class="set"><div id="held"><div class="line"><h2>Posture</h2><button id="reset">Reset</button></div>
+<div id="controls"></div></div>
 <div id="moving" hidden><h2 id="wordTitle"></h2><p id="wordNote"></p><h2>Articulators at <span id="now"></span> ms</h2><small>Movement from rest, computed by the score engine</small><dl id="parts"></dl></div>
-<div class="actions"><button id="save">Save run</button><button id="open">Open run</button><input hidden type="file" id="file" accept=".json"><button id="csv">Export CSV</button></div>
-<div role="status" id="status"></div></aside>
-<section>
-<div class="top"><svg id="tract" role="img" aria-label="Schematic profile facing right with selected cross section in amber" viewBox="0 0 500 333"></svg>
-<div><h2>Regional minima</h2><small>Choose a gap to inspect</small><div id="sites"></div></div></div>
-<div id="warning" role="status"></div>
-<div id="sound"></div>
-<div id="timeline" hidden><div class="line"><h2>Gestures and gaps over time</h2><div class="legend"><span>Lips</span><span>Tongue tip</span><span>Tongue body</span><span>Pharynx</span></div></div>
-<svg id="tracks" role="img" aria-label="Gesture intervals, smallest gap in four regions, and the first two resonances over time"></svg>
-<input type="range" id="time" min="0" value="0" aria-label="Inspect time in milliseconds"></div>
+<div class="actions"><button id="save">Save run</button><button id="open">Open run</button><input hidden type="file" id="file" accept=".json"><button id="csv">Export CSV</button></div></section>
+<section class="view">
+<svg id="tract" role="img" aria-label="Schematic profile facing right with selected cross section in amber" viewBox="0 0 500 333"></svg>
+<div id="timeline" hidden><input type="range" id="time" min="0" value="0" aria-label="Inspect time in milliseconds">
+<div class="line"><h2>Gestures and gaps over time</h2><div class="legend"><span>Lips</span><span>Tongue tip</span><span>Tongue body</span><span>Pharynx</span></div></div>
+<svg id="tracks" role="img" aria-label="Gesture intervals, smallest gap in four regions, and the first two resonances over time"></svg></div>
 <div class="line"><h2>Estimated area · mm²</h2><small id="length"></small></div>
-<small id="formants"></small>
 <svg id="area" role="img" aria-label="Estimated area by distance along the airway from glottis to lips"></svg>
-<label id="stationLabel" for="station">Inspect a section</label><input type="range" id="station" min="1" max="47" value="32">
-<div id="inspect"></div>
-</section></div>
+<input type="range" id="station" min="1" max="47" value="32" aria-label="Inspect a section">
+</section>
+<section class="read"><h2>Selected section</h2><div id="inspect"></div>
+<h2>Narrowest points</h2><div id="sites"></div>
+<div id="warning" role="status"></div>
+<h2>Resonances</h2><p id="formants"></p>
+<div id="sound"></div></section>
+</div>
+<div id="motion"></div>
 <details><summary>Reading the model</summary>
-<p>Teal shows the airway. The dashed line marks the neutral inner wall. The amber line marks the selected section. The tongue and jaw outlines are guides. Each regional button finds the smallest gap in a fixed range, even if the minimum lies at the edge of that range. The jaw turns about a joint above and behind the airway. The faint part of the jaw lies beside the airway, not in it.</p>
+<p>The filled tube is the airway. The dashed line marks the neutral inner wall. The thick line across the airway marks the selected section. The tongue and jaw outlines are guides. Each regional button finds the smallest gap in a fixed range, even if the minimum lies at the edge of that range. The jaw turns about a joint above and behind the airway. The faint part of the jaw lies beside the airway, not in it.</p>
+<p>Tongue centers are distances along the curved outer wall from the glottis. Section distances follow the middle of the airway. Positive jaw angles open the mouth.</p>
 <p>Tongue movements and a rotated jaw change the local gap. Published formulas, different for each region, turn gaps into areas. The formulas are averages from other speakers. The tongue root has its own control, so raising the tongue body does not widen the pharynx by itself. These are synthetic postures with sustained voicing, without measured anatomy, turbulence, or a contact solver.</p>
 <p>A word begins as gestures with planned times. The score engine turns them into movements of the lips, jaw, and tongue, and those movements shape the tract. The tongue body shifts as a whole. The engine lets the jaw move the tongue as far as the lips. Here the jaw turns about its joint, so it moves the tongue less. The glottis moves in the score but does not change the picture or the sound. The movements are synthetic.</p>
 <p>Resonances come from the area plot with no energy loss, so treat them as approximate formants. The comparison plays a neutral posture with the same F0. A minimum area of 0.2 mm² keeps the acoustic calculation stable. The plot reports geometric area before this adjustment.</p>
@@ -83,4 +53,4 @@ details{margin-top:16px}summary{font-weight:600;cursor:pointer}
 <script src="geometry.js?v=vowels-2"></script><script src="link.js?v=link-3"></script><script src="words.js?v=link-2"></script>
 <script src="../scope/data.js"></script><script src="../scope/view.js?v=audio-2"></script><script src="../scope/posture.js"></script>
 <script src="../gl08/model.js"></script>
-<script src="app.js?v=vowels-1"></script></body></html>
+<script src="app.js?v=layout-1"></script></body></html>

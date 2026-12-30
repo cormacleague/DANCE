@@ -197,6 +197,16 @@ with sync_playwright() as pw:
     expect(page.locator('#compare')).to_have_text('■ Stop')
     page.click('#reset')
     expect(page.locator('#compare')).to_have_text('▶ Neutral')
+    # At laptop size, a slider, the tract, the area plot and Play share the first screen.
+    page.set_viewport_size({'width': 1280, 'height': 720})
+    page.evaluate('scrollTo(0,0)')
+    for part in ['#jaw', '#extension', '#tract', '#area', '#sites', '#hear']:
+        box = page.locator(part).bounding_box()
+        assert box['y'] >= 0 and box['y']+box['height'] <= 720, part
+    for width in [320, 390, 800, 1280]:
+        page.set_viewport_size({'width': width, 'height': 844})
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
+    page.set_viewport_size({'width': 390, 'height': 844})
     # Words from the score engine move the same tract.
     page.locator('#words button', has_text='pie').click()
     expect(page.locator('#held')).to_be_hidden()
