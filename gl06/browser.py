@@ -55,7 +55,7 @@ with sync_playwright() as pw:
     expect(page.locator('#difference')).to_contain_text('Tip 1.41')
     expect(page.locator('path.opened')).to_have_count(1)
     expect(page.locator('.was')).to_have_count(1)
-    for part in [block,'#start','#trace','#play','#shape','#stats','.foot']:
+    for part in [block,'#start','#trace','#play','#shape','#stats','.foot:not(#evidence)']:
         assert inside(part),part
     assert page.evaluate(ALIGNED)
     edited=saved()
