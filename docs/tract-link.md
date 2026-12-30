@@ -12,20 +12,20 @@ Engine coordinates are displacements from rest in mm. Wall distance s, normals n
 | --- | --- |
 | `UL` | Lowers the upper lip and narrows the lip gap |
 | `LL` | Raises the lower lip and narrows the lip gap |
-| `JAW` | Turns the jaw about its joint, so that the lower lip at s = 165 rises by the same amount |
+| `JAW` | Turns the jaw about its joint, so that the lower lip rises by the same amount, within 3% at s = 165 |
 | `TB`, `TBX` | Shift the tongue body as a whole, up and forward. The gap changes by the shift projected on n, weighted by B((s−10)/30) × B((140−s)/25). |
 | `TT` | Raises the tongue tip around s = 145, like the GL-04 slider |
 | `GLO` | No effect on the picture or the sound |
 
 The projection has a useful consequence. Raising the tongue body narrows the palate and leaves the lower pharynx alone. Moving it forward widens the pharynx and leaves the palate alone. This is a rigid shift. A real tongue also changes shape and keeps its volume.
 
-The lip gap at rest is 10 mm, as assumed for [lip contact](airflow.md), instead of the 9 mm of the held postures. Planned graphs run with that contact model.
+The lip gap at rest is 10 mm, as assumed for [lip contact](airflow.md), instead of the 9 mm of the held postures. Planned graphs run with that contact model. Saved GL-02 and GL-03 runs start with a 6 mm gap, as in those labs, because their closure target is 6 mm.
 
 **One section count.** The sound engine cannot add or remove sections during a run. The count is fixed from the average midline length. The midline differs from the tube by at most 2.3 mm in *pie* and 2.6 mm in *spy*, about 1.5%.
 
 ## What it shows
 
-**Lip timing carries over.** In the tract, the lips meet and part within 1 ms of the times in the [airflow notes](airflow.md#5-results): 111 and 166 ms in *pie*, 219 and 277 ms in *spy*.
+**Lip timing carries over, as it should.** The tract uses the same engine, 10 mm gap, and contact settings as the airflow notes. Agreement checks the connection and is not new evidence. In the tract, the lips meet and part within 1 ms of the times in the [airflow notes](airflow.md#5-results): 111 and 166 ms in *pie*, 219 and 277 ms in *spy*.
 
 **The vowel moves the right way, but not far enough.** First two resonances in Hz:
 
@@ -42,7 +42,7 @@ Tried afterwards, not adopted: making all tongue body targets in *pie* 2.5 times
 
 | Lips, s = 165 | Tongue tip, 145 | Front of tongue body, 120 | Middle of tongue body, 105 |
 | ---: | ---: | ---: | ---: |
-| 0.97 | 0.81 | 0.62 | 0.43 |
+| 0.97 | 0.81 | 0.61 | 0.45 |
 
 So the tongue body target that the controller believes it has reached is missed in the tract. The jaw moves no more than about 2.5 mm in these words, so the miss is under 1.5 mm. The numbers depend on GL-04's synthetic jaw weight as well as its joint. They still give a reason to test unequal leverage against the [equal-leverage rule](validation.md#results-on-pb2007).
 

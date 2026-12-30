@@ -5,8 +5,8 @@ const A=require('../audio/engine.js');
 const read=w=>JSON.parse(fs.readFileSync(__dirname+'/../engine/examples/'+w+'.json','utf8'));
 const within=(a,b,e,m)=>assert(Math.abs(a-b)<=e,m+': '+a+' vs '+b);
 // Sections shift slightly with posture, so interpolate to one place on the wall.
-const near=(p,s)=>{
-  const r=G.measure(p,41).rows, i=r.findIndex(b=>b.wall>=s), a=r[i-1], b=r[i], u=(s-a.wall)/(b.wall-a.wall);
+const near=(p,s,n=41)=>{
+  const r=G.measure(p,n).rows, i=r.findIndex(b=>b.wall>=s), a=r[i-1], b=r[i], u=(s-a.wall)/(b.wall-a.wall);
   return Object.fromEntries(['raw','y','ly'].map(k=>[k,a[k]+u*(b[k]-a[k])]));
 };
 // 1. The page runs the published examples, unchanged.
@@ -30,8 +30,8 @@ within(near(L.posture({TT:4}),145).raw,near(rest,145).raw-4,.2,'tongue tip');
   assert.deepEqual(L.posture({GLO:8}),rest);
 }
 // Jaw leverage in docs/tract-link.md. The engine assumes 1 everywhere.
-for(const [s,share] of [[165,.97],[145,.81],[120,.62],[105,.43]])
-  within(near(rest,s).raw-near(L.posture({JAW:1}),s).raw,share,.03,'jaw share at '+s);
+for(const [s,share] of [[165,.97],[145,.81],[120,.61],[105,.45]])
+  within(near(rest,s,800).raw-near(L.posture({JAW:1}),s,800).raw,share,.006,'jaw share at '+s);
 // 3. The tract closes when the engine's lips meet, at the times in docs/airflow.md.
 for(const [w,meet,part] of [['pie',111,166],['spy',219,277]]){
   const r=L.run(read(w)), lips=r.score.tasks.findIndex(t=>t.id==='LC'), gap=f=>f.minima[3].raw;
@@ -49,6 +49,13 @@ for(const [w,meet,part] of [['pie',111,166],['spy',219,277]]){
   assert(rms(shut+15,open-5)<.2*rms(open+60,open+160),w+' closure level');
 }
 // 6. Saved lab runs work. Anything the tract cannot show is refused.
+// These labs start 6 mm apart and aim for 6 mm, so a long gesture closes the lips.
+{
+  const r=L.run({model:'GL-03/1',parameters:{lag:0,cost:3,duration:250}}), lips=r.score.tasks.findIndex(t=>t.id==='LC');
+  r.frames.forEach((f,i)=>within(f.rows.at(-1).raw,6-r.rows[i].tasks[lips].z,.1,'GL-03 lip gap'));
+  within(Math.min(...r.frames.map(f=>f.minima[3].raw)),0,.1,'GL-03 lips close');
+  within(near(r.rest,170).raw,6,1e-9,'GL-03 lip gap at rest');
+}
 L.run({model:'GL-03/1',parameters:{lag:50,cost:3,duration:100}});
 L.run({model:'GL-02/0.2',parameters:{alpha:.5,center:140,width:80,omega:40,cost:1,duration:80,ramp:0}});
 const change=f=>{const s=L.toScore(read('pie'));f(s);return ()=>L.run(s)};

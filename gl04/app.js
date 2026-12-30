@@ -8,7 +8,7 @@ const heldNote='Sustained vowel-like preview · 0.9 s · areas estimated from ga
 const sound=soundPanel({
   lab:'GL04', comparison:'Neutral',
   note:'<span id="soundNote">'+heldNote+'</span>',
-  frames:other=>word?word.frames.map(f=>other?word.rest:f.areas):
+  frames:other=>word?word.frames.map(f=>other?word.rest.areas:f.areas):
     Array(901).fill((other?shape(neutral):tract).areas),
   seek:t=>{if(word)show(t)},
   prepare:()=>{if(word)show(0)}
@@ -67,7 +67,10 @@ function start(name,source,at){
   const run=TractLink.run(source), last=run.frames.length-1; // Throws before anything changes.
   if(at!==undefined&&(!Number.isInteger(at)||at<0||at>last))throw RangeError('Invalid time');
   sound.stop();
-  const rest=Geometry.measure(neutral,run.sections).areas, ticks=[];
+  const rest=Geometry.measure(run.rest,run.sections), ticks=[];
+  // Describe a word only if its source is the bundled one.
+  const known=Object.keys(TractWords).find(w=>JSON.stringify(TractWords[w])===JSON.stringify(source));
+  if(known)name=known;else if(Object.hasOwn(TractWords,name))name+=' (edited)';
   if(run.frames.some(f=>f.areas.some(a=>a>2000)))throw RangeError('The tract opens too wide');
   for(let t=0;t<=last;t+=5){
     const f=run.frames[t];
@@ -76,11 +79,11 @@ function start(name,source,at){
   word={...run,name,source,rest,ticks,last,peak:Math.max(...run.frames.flatMap(f=>f.rows.map(r=>r.area)))};
   get('held').hidden=true;get('moving').hidden=get('timeline').hidden=false;
   get('wordTitle').textContent=name;
-  get('wordNote').textContent=wordNotes[name]??'Opened from a file. The sound is voiced throughout, with no noise.';
+  get('wordNote').textContent=wordNotes[known]??'Opened from a file. The sound is voiced throughout, with no noise.';
   get('soundNote').textContent='Voiced preview of the moving tract · '+(last/1000).toFixed(1)+' s · areas estimated from gaps.';
   get('status').textContent=get('warning').textContent='';
   for(const b of get('presets').children)b.setAttribute('aria-pressed',false);
-  for(const b of get('words').children)b.setAttribute('aria-pressed',b.textContent===name);
+  for(const b of get('words').children)b.setAttribute('aria-pressed',b.textContent===known);
   get('time').max=last;get('station').max=run.sections;
   // Open at the tightest moment, so the first picture shows a constriction.
   const tight=run.frames.reduce((b,f,i)=>f.tightest.raw<run.frames[b].tightest.raw?i:b,0);
@@ -106,7 +109,7 @@ function tracks(){
   const base=top+214, hzY=v=>base-90*v/2500;
   let html='';
   const step=w<450?200:100;
-  for(let t=0;t<=last;t+=step)html+='<path d="M'+tx(t)+' 0V'+base+'" stroke="#dde6e2"/>'+label(tx(t)-8,base+16,t);
+  for(let t=0;t<=last;t+=step)html+='<path d="M'+tx(t)+' 0V'+base+'" stroke="#dde6e2"/>'+label(Math.min(tx(t)-8,w-28),base+16,t);
   html+=label(0,base+16,'ms');
   lanes.forEach((task,i)=>{
     html+=label(0,i*21+14,taskNames[task.id]??task.id);
@@ -152,7 +155,7 @@ function profile(){
   const line=(a,b,color,width)=>'<path d="M'+a+' L'+b+'" fill="none" stroke="'+color+'" stroke-width="'+width+'"/>';
   const path=(a,attrs)=>'<path d="M'+a.join(' L')+'" '+attrs+'/>';
   const start=inner(r),end=outer(r);
-  const ref=shape({...neutral,extension:p.extension}).rows.map(inner);
+  const ref=(word?word.rest:shape({...neutral,extension:p.extension})).rows.map(inner);
   get('tract').innerHTML=
     '<path d="M118 66 Q190 12 283 22 L'+top[0]+' 22 L'+top+' L'+hi.slice(0,-1).reverse().join(' L')+' L76 300 L76 134 Q77 99 118 66" fill="#e2e7df"/>'+
     '<path d="M'+hinge+' L'+angle+' L'+chin+'" fill="none" stroke="#9a8665" stroke-width="6" stroke-linejoin="round" opacity=".3"/>'+
@@ -256,7 +259,8 @@ function openWord(data,file){
     if(saved&&(data.link!==TractLink.MODEL||data.model!==MODEL))throw RangeError('Unsupported model');
     const {section}=data;
     if(saved&&(!Number.isInteger(section)||section<1||section>60))throw RangeError('Invalid section');
-    start(saved?String(data.name):file.replace(/\.json$/i,''),saved?data.source:data,saved?data.time_ms:undefined);
+    const title=saved&&typeof data.name==='string'&&data.name.trim();
+    start(title||file.replace(/\.json$/i,''),saved?data.source:data,saved?data.time_ms:undefined);
     if(saved){index=Math.min(section,word.sections)-1;sound.restore(data.audio);draw()}
   }catch(err){get('status').textContent='Cannot run this file. '+err.message+'.'}
 }
