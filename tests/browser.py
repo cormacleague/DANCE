@@ -34,6 +34,9 @@ def open_lab(name):
     page.wait_for_selector('#inspect:not(:empty)' if name == 'gl04' else '#read:not(:empty)')
     expect(page.get_by_role('link', name='DANCE home')).to_have_attribute('href','../index.html')
     expect(page.locator('.lab-switch summary')).to_have_text('Experiments')
+    # One logo, beside the name and the same size on every page.
+    logo = page.locator('header .logo').bounding_box()
+    assert 20 < logo['height'] < 34 and logo['width'] > 18, (name, logo)
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
 

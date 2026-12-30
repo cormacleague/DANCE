@@ -19,6 +19,7 @@ jobs:
       - run: python -m pip install numpy scipy playwright
       - run: python gl01/check.py
       - run: node gl02/check.cjs
+      - run: node brand/make.cjs --check
       - run: node tests/models.cjs
       - run: node tests/acoustics.cjs
       - run: node tests/physics.cjs

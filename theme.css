@@ -1,5 +1,7 @@
 :root {
   color-scheme: light;
+  --logo-wall:var(--accent); --logo-tongue:var(--rose,#b5502f); --logo-dot:#c07729;
+  --logo-air:var(--air); --logo-paper:var(--surface);
 }
 :root[data-theme="default"] {
   /* Cool Slate: cool gray surrounds, white plots, and track colors that stay apart in color blindness. */
@@ -30,9 +32,16 @@
   --rose:#ff98bc; --violet:#c2b0ff; --blue:#a9c6ff; --gold:#ffca74;
   --highlight:#473823; --bone:#304648; --air:#36676a; --tissue:#623f4a;
   --action:#69e6cc; --pressed:#98f2dc; --on-action:#102529;
+  --logo-dot:#ffca74;
 }
 html {background:var(--paper,transparent); color:var(--ink,#173c40); accent-color:var(--accent,#006e63)}
 body header {flex-wrap:wrap}
+/* Pages style their own plots with bare svg rules, so the logo restates what it needs. */
+header svg.logo {
+  display:inline-block; font:inherit; width:1.22em; height:1.4em; margin:0 .35em 0 0; padding:0;
+  vertical-align:-.32em; background:none; border:0; cursor:inherit; overflow:visible;
+  --logo-paper:var(--paper);
+}
 #labTheme {
   display:inline-flex; align-items:center; gap:8px; margin:0 0 0 auto;
   background:transparent; color:var(--mute); padding:0; font:600 13px system-ui;
