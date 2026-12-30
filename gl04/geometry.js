@@ -8,8 +8,8 @@ const Geometry=(()=>{
     ['jaw','Jaw opening',-3,9,1,'°'],
     ['root','Tongue root advancing',-10,8,1,' mm'],
     ['body','Tongue body raising',-5,16,1,' mm'],
-    ['place','Tongue body center',85,126,1,' mm'],
-    ['tip','Tongue tip raising',0,14,1,' mm'],
+    ['place','Tongue body center',60,126,1,' mm'],
+    ['tip','Tongue tip raising',-8,14,1,' mm'],
     ['blade','Tongue tip center',135,151,1,' mm'],
     ['lip','Lip narrowing',0,10,1,' mm'],
     ['extension','Protrusion',0,3,1,' sections']

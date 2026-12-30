@@ -24,6 +24,8 @@ Let B(u) clamp a scalar to [0,1] and G(c,w) = exp(−0.5((s−c)/w)²). All dist
 
 **Joint position.** Mermelstein's jaw turns about a fixed point behind the pharynx wall and above the palate (Fig. 1). For his one speaker the distance from that point to the top of the lower incisors was 11.3 cm (p. 1072). De Boer ([2007](https://ai.vub.ac.be/~bart/papers/deBoerACLCWP2007.pdf)) reimplements the model and lists its region boundaries relative to the joint. The lips begin 11.2 cm in front of it, and the hard palate begins 1.8 cm below it. Placing the joint at (−27, −100) puts those boundaries at s = 157 and 87.6 mm here. The neutral distance to the lower front of the mouth, at s = 153, is then 11.1 cm. The exact coordinates remain our choice.
 
+**Lower tongue positions.** The tongue body center ranges from 60 to 126 mm, and the tongue tip from −8 to 14 mm, where negative values lower it. Until December 2026 they started at 85 and 0 mm, which kept open back vowels out of reach. The equations did not change. See the [vowel chart](vowels.md#change-to-the-vocal-tract).
+
 **Tongue root.** This is a separate control. Mermelstein instead derives the front of the pharynx from the tongue body and hyoid bone, so raising the body changes the pharynx (p. 1072, Fig. 2). Here the two are independent, and the presets set both.
 
 ## From gap to area
