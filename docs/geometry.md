@@ -18,11 +18,13 @@ Let B(u) clamp a scalar to [0,1] and G(c,w) = exp(−0.5((s−c)/w)²). All dist
 
 **Jaw.** Place a neutral point at the wall plus d times the normal. Rotate it by the selected opening around the joint at (−27, −100). Project that displacement onto the normal and multiply by B((s−10)/96) to get j. Movement along the airway is dropped. Opening the jaw lowers the front of the mouth and narrows the pharynx.
 
-    tongue = body × G(bodyCenter,16) + tip × G(tipCenter,6) − root × G(42,14)
+    tongue = body × G(bodyCenter,16) + tip × G(tipCenter,6) − root × G(42,14) − front × G(120,16)
     signedGap = d + j − (1−m) × tongue − m × lipNarrowing
     gap = max(0, signedGap)
 
 **Joint position.** Mermelstein's jaw turns about a fixed point behind the pharynx wall and above the palate (Fig. 1). For his one speaker the distance from that point to the top of the lower incisors was 11.3 cm (p. 1072). De Boer ([2007](https://ai.vub.ac.be/~bart/papers/deBoerACLCWP2007.pdf)) reimplements the model and lists its region boundaries relative to the joint. The lips begin 11.2 cm in front of it, and the hard palate begins 1.8 cm below it. Placing the joint at (−27, −100) puts those boundaries at s = 157 and 87.6 mm here. The neutral distance to the lower front of the mouth, at s = 153, is then 11.1 cm. The exact coordinates remain our choice.
+
+**Lower tongue positions.** The tongue body center ranges from 60 to 126 mm. Until December 2026 it started at 85 mm, which kept open back vowels out of reach. **Tongue front lowering**, from 0 to 12 mm, was added at the same time. It lowers a broad part of the tongue centered at 120 mm. With the control at zero the equations are the earlier ones. See the [vowel chart](vowels.md#change-to-the-vocal-tract).
 
 **Tongue root.** This is a separate control. Mermelstein instead derives the front of the pharynx from the tongue body and hyoid bone, so raising the body changes the pharynx (p. 1072, Fig. 2). Here the two are independent, and the presets set both.
 

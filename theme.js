@@ -57,6 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const trigger = menu.querySelector('summary');
   const links = menu.querySelector('nav');
   const labs = {
+    gl08: 'Vowel chart',
     gl02: 'Phrase boundaries',
     gl03: 'Sharing the jaw',
     gl04: 'Vocal tract shape',
