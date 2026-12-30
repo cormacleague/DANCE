@@ -41,7 +41,8 @@ const Motion=(()=>{
   <div class="row"><small id="begin"></small><small class="end" id="finish"></small></div>
   <small id="key"></small></div></div>
   <div class="row" id="scopeLegend"></div>
-  <div class="row"><button id="go">▶ Play</button><select id="rate" aria-label="Playback rate"><option value=".25">¼×</option><option value=".5" selected>½×</option><option value="1">1×</option></select>
+  <div class="row"><button id="go">▶ Play</button><select id="rate" aria-label="Playback rate"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option></select>
+    <label id="audioToggle"><input type="checkbox" id="withSound" checked> Sound</label>
   <button id="back" aria-label="Previous sample">‹</button><input type="range" min="0" id="scrub" aria-label="Movement sample"><button id="next" aria-label="Next sample">›</button>
   <span id="stamp"></span></div>
   <small id="note"></small><small id="scopeStatus" role="status"></small></details>`;
@@ -204,14 +205,22 @@ const Motion=(()=>{
     d.stop?.();if(idx===d.frames.length-1)seek(0);
     const speed=+$('rate').value,base=idx,t0=performance.now();
     let audioStart;
-    if(d.audio&&speed===1){
+    $('scopeStatus').textContent='';
+    if(d.audio&&$('withSound').checked){
       try{
-        ctx??=new AudioContext();ctx.resume();
+        ctx??=new AudioContext();
         const a=sound(),buffer=ctx.createBuffer(1,a.length,44100);
         buffer.copyToChannel(a,0);
-        player=ctx.createBufferSource();player.buffer=buffer;player.connect(ctx.destination);
-        audioStart=ctx.currentTime;player.start(audioStart,idx/1000);
-      }catch{stop();$('scopeStatus').textContent='Audio unavailable. Try visual playback at half speed.';return}
+        const source=ctx.createBufferSource();
+        source.buffer=buffer;
+        source.playbackRate.value=speed;
+        source.connect(ctx.destination);
+        player=source;
+        ctx.resume().catch(()=>{
+          if(player===source){stop();$('scopeStatus').textContent='Audio unavailable. Uncheck Sound for visual playback.'}
+        });
+        audioStart=ctx.currentTime;player.start(audioStart,idx*d.dt/1000);
+      }catch{stop();$('scopeStatus').textContent='Audio unavailable. Uncheck Sound for visual playback.';return}
     }
     $('go').textContent='Pause';
     function tick(){
@@ -222,6 +231,8 @@ const Motion=(()=>{
     raf=requestAnimationFrame(tick);
   }
   function set(data){
+    if(!d)$('rate').value=data.audio?'1':'.5';
+    $('audioToggle').hidden=!data.audio;
     stop();pcm=null;d={start:0,dt:1,...data};
     idx=Math.max(0,Math.min(d.frames.length-1,Math.round(((d.time??d.start)-d.start)/d.dt)));
     const keys=Object.keys(d.frames[0].points||d.frames[0].values);
@@ -243,7 +254,7 @@ const Motion=(()=>{
     if(d.audio)modes.push(['audio','Acoustics']);
     options('mode',modes);
     $('source').textContent=d.name+' · '+(d.scalar?'Measured means + simulated transitions':d.example?'Simulated XY':d.imported?'Imported XY':'Simulated · reconstructed landmarks');
-    $('note').textContent=d.note+(d.audio?' Sound plays at 1×. Slow playback is visual only.':'');
+    $('note').textContent=d.note+(d.audio?' Slower playback lowers the pitch.':' Visual playback only.');
     $('scopeStatus').textContent='';
     $('vector').parentNode.hidden=d.scalar;
     $('refbox').hidden=!d.reference;$('against').textContent=d.compare||'';
@@ -268,7 +279,7 @@ const Motion=(()=>{
   }
   window.addEventListener('pagehide',stop);
   $('go').onclick=play;
-  $('rate').onchange=stop;
+  $('rate').onchange=$('withSound').onchange=stop;
   $('back').onclick=()=>manual(idx-1);$('next').onclick=()=>manual(idx+1);
   $('scrub').oninput=()=>manual(+$('scrub').value);
   for(const id of ['mode','sensor','metric','ref','vector','trail'])$(id).onchange=refresh;
