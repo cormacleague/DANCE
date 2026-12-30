@@ -1,8 +1,8 @@
 'use strict';
 // Vowel postures for the GL-04/2 tract. Sources and fitting: docs/vowels.md
 const Vowels=(()=>{
-  const MODEL='GL-08/1';
-  // Symbol, height, backness, rounded, reference F1 and F2 (Hz), then the fitted
+  const MODEL='GL-08/2'; // Version 2 adds nine vowels. The first 16 are unchanged.
+  // Symbol, height, backness, rounded (null where the IPA does not specify it), reference F1 and F2 (Hz), then the fitted
   // jaw, root, body, place, front, lip and extension settings.
   const rows=[
     ['i','close','front',0,240,2400, 0,8,16,118,0,0,0],
@@ -20,11 +20,23 @@ const Vowels=(()=>{
     ['a','open','front',0,850,1610, 7,-6,2,106,0,5,0],
     ['ɶ','open','front',1,820,1530, 9,-5,1,104,0,5,2],
     ['ɑ','open','back',0,750,940, 6,-9,11,74,12,10,0],
-    ['ɒ','open','back',1,700,760, 9,-8,13,77,12,9,3]
+    ['ɒ','open','back',1,700,760, 9,-8,13,77,12,9,3],
+    ['ɪ','near-close','near-front',0,390,1990, 0,-6,15,114,0,0,0],
+    ['ʏ','near-close','near-front',1,344,1770, -1,-4,12,122,0,0,2],
+    ['ʊ','near-close','near-back',1,440,1020, 1,-3,12,65,0,4,3],
+    ['æ','near-open','front',0,660,1720, 5,5,3,119,0,8,0],
+    ['ɨ','close','central',0,252,1521, 0,8,16,102,0,1,0],
+    ['ʉ','close','central',1,262,1257, -1,-1,8,101,0,3,3],
+    ['ə','mid','central',null,414,1516, 2,5,16,96,0,2,0],
+    ['ɜ','open-mid','central',0,565,1462, 5,3,15,98,0,8,0],
+    ['ɐ','near-open','central',null,648,1405, 6,-1,14,96,0,10,0]
   ];
+  // Where each reference comes from. They are different kinds of value: see docs/vowels.md
+  const sources=[['ɪʊæ','Peterson & Barney 1952'],['ɨʉ','Arnaud et al. 2018'],['ʏəɜɐ','Schwartz et al. 1997']];
   const list=rows.map(([symbol,height,back,rounded,f1,f2,jaw,root,body,place,front,lip,extension])=>({
-    symbol,height,back,rounded:!!rounded,reference:[f1,f2],
-    name:height+' '+back+' '+(rounded?'rounded':'unrounded')+' vowel',
+    symbol,height,back,rounded:!!rounded,paired:rounded!==null,reference:[f1,f2],
+    source:sources.find(([s])=>s.includes(symbol))?.[1]??'Catford 2001',
+    name:height+' '+back+(rounded===null?'':rounded?' rounded':' unrounded')+' vowel',
     posture:{jaw,root,body,place,front,tip:0,blade:145,lip,extension}}));
   const find=symbol=>list.find(v=>v.symbol===symbol);
   function measure(geometry,v){
