@@ -31,6 +31,7 @@ span{float:right;font-size:22px;color:#086763}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
 .refs{margin:0 0 18px;padding-left:20px;color:#415d5c}.refs li{margin-bottom:9px}.refs b,#about p b{color:#163d40}
 .links{display:flex;gap:18px}
+.reference{margin-top:16px;font-size:14px}
 footer{margin-top:40px;border-top:1px solid #cad6ce;border-bottom:0;flex-wrap:wrap}
 @media(max-width:760px){nav,.about{grid-template-columns:1fr}svg{display:none}header{font-size:13px}header a{white-space:nowrap}h3{margin-top:8px}footer{gap:10px}}
 </style>
@@ -41,7 +42,7 @@ footer{margin-top:40px;border-top:1px solid #cad6ce;border-bottom:0;flex-wrap:wr
 <div class="intro"><div>
 <h1>DANCE</h1>
 <p>Explore how the lips, tongue, and jaw move together during speech. Begin with a neutral vocal tract and shape your own sound.</p>
-<a class="start" href="./gl04/?start=neutral">Start from scratch &nbsp; →</a>
+<a class="start" href="./gl04/?start=neutral">Open the vocal tract &nbsp; →</a>
 </div>
 <svg viewBox="0 0 420 240" fill="none" aria-hidden="true">
 <defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#c8d7ce"/></pattern></defs>
@@ -60,6 +61,7 @@ footer{margin-top:40px;border-top:1px solid #cad6ce;border-bottom:0;flex-wrap:wr
 <a href="./gl03/"><span aria-hidden="true">→</span><small>GL-03</small><h3>Sharing the jaw</h3><p>Move the tongue tip before or after the lips and see how the jaw contributes to both gestures.</p></a>
 <a href="./gl04/"><span aria-hidden="true">→</span><small>GL-04</small><h3>Vocal tract geometry</h3><p>Compare a high front tongue position with a neutral posture. Listen for the difference as the airway changes.</p></a>
 </nav>
+<p class="reference">Numerical reference: <a href="https://github.com/cormacleague/DANCE/blob/main/README.md#reproduce-the-results">GL-01</a>, a C++ check of how one lip closure is divided among the lips and jaw.</p>
 <section id="about" aria-labelledby="about-title">
 <h2 id="about-title">About</h2>
 <div class="about"><div>

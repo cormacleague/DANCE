@@ -99,6 +99,9 @@ within(G.areaAt(165,5,10),100*Math.PI/4*.5*1.25,1e-9,'rounded lips');
 // 5. Opening the jaw lowers the front, moves the lower lip back and narrows the pharynx.
 const chin=G.rotate(98,-81,9);
 within(chin.x-98,-4.51,.01,'lip backward');within(chin.y+81,19.32,.01,'lip downward');
+// Mermelstein (1973, p. 1072): 11.3 cm from the joint to the lower incisors.
+const front=G.shape(G.neutral).rows.find(r=>r.wall>=153);
+within(Math.hypot(front.lx-G.hinge.x,front.ly-G.hinge.y),113,4,'joint to lower incisors');
 const gapAt=(p,s)=>G.shape({...G.neutral,...p}).rows.find(r=>r.wall>=s).gap;
 assert(gapAt({jaw:9},40)<gapAt({},40)-2&&gapAt({jaw:9},165)>gapAt({},165)+15);
 // 6. The tongue root shapes the pharynx and leaves the mouth alone.

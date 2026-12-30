@@ -6,7 +6,7 @@
 
 This synthetic tube faces right. The origin is at the glottal end of the outer wall. Positive x points toward the lips, and positive y points down. The outer wall runs vertically for 48 mm, turns through a quarter circle of radius 42 mm, and continues horizontally. Distance s along this wall sets the position of the controls. The inward unit normal is (cos θ, sin θ), with θ = clamp((s − 48)/42, 0, π/2). The default wall is 174.6 mm long. Protrusion adds up to three units of 3.97 mm.
 
-**Tube length follows the midline.** At each grid line the midpoint lies halfway across the gap. Joined midpoints form the midline, whose length depends on posture. In the neutral posture it is 162.0 mm. Rubin, Baer & Mermelstein ([1981](https://sail.usc.edu/~lgoldste/ArtPhon/Papers/Week%204/Rubin_Baer_Mermel81.pdf)) also use a midline.
+**Tube length follows the midline.** At each grid line the midpoint lies halfway across the gap. Joined midpoints form the midline, whose length depends on posture. In the neutral posture it is 162.0 mm. Mermelstein ([1973](https://doi.org/10.1121/1.1913427), p. 1074) builds the center line the same way, from midpoints of grid lines fixed to the upper jaw.
 
 The sound engine needs whole sections of 350000 / 88200 mm, for an assumed speed of sound of 350 m/s. The section count is the midline length divided by that size, rounded. The tube is therefore within 2 mm of the midline length, an error of about 1% in the resonances. Sections are spread evenly along the midline and numbered from 1 in the UI and files.
 
@@ -22,9 +22,9 @@ Let B(u) clamp a scalar to [0,1] and G(c,w) = exp(−0.5((s−c)/w)²). All dist
     signedGap = d + j − (1−m) × tongue − m × lipNarrowing
     gap = max(0, signedGap)
 
-**Joint position.** De Boer ([2007](https://ai.vub.ac.be/~bart/papers/deBoerACLCWP2007.pdf)) reimplements the model of Mermelstein (1973) and lists its region boundaries relative to the jaw joint. The lips begin 11.2 cm in front of the joint, and the hard palate begins 1.8 cm below it. Placing the joint at (−27, −100) puts those boundaries at s = 157 and 87.6 mm here. The 10 mm height above the palate is our choice.
+**Joint position.** Mermelstein's jaw turns about a fixed point behind the pharynx wall and above the palate (Fig. 1). For his one speaker the distance from that point to the top of the lower incisors was 11.3 cm (p. 1072). De Boer ([2007](https://ai.vub.ac.be/~bart/papers/deBoerACLCWP2007.pdf)) reimplements the model and lists its region boundaries relative to the joint. The lips begin 11.2 cm in front of it, and the hard palate begins 1.8 cm below it. Placing the joint at (−27, −100) puts those boundaries at s = 157 and 87.6 mm here. The neutral distance to the lower front of the mouth, at s = 153, is then 11.1 cm. The exact coordinates remain our choice.
 
-**Tongue root.** This is a separate control. In a real tongue, raising or fronting the body also widens the pharynx. Here the presets set both.
+**Tongue root.** This is a separate control. Mermelstein instead derives the front of the pharynx from the tongue body and hyoid bone, so raising the body changes the pharynx (p. 1072, Fig. 2). Here the two are independent, and the presets set both.
 
 ## From gap to area
 
@@ -38,7 +38,9 @@ With gap g in cm, areas in cm² are
 | Behind the teeth | 142 to 157 | 1.5g below 0.5; 0.75 + 3(g − 0.5) below 2; then 5.25 + 5(g − 2) |
 | Lips | above 157 | ellipse, π/4 × g × (2 + 1.5(g − protrusion)), width at least 0.5 |
 
-The formulas are Mermelstein's as reported by de Boer (2007). Rubin et al. (1981) give the same ones, although two exponents were hard to read in our copy. Mermelstein's paper was not read. Neighboring formulas blend linearly over 8 mm, which is our choice. The numbers describe other speakers, not anyone measured here.
+The formulas are Mermelstein's (1973, p. 1074), checked against the paper. He based them on measurements by Heinz & Stevens (1964) and Ladefoged et al. (1971). Neighboring formulas blend linearly over 8 mm, and the lip width has a minimum. Both are our choices. The numbers describe other speakers, not anyone measured here.
+
+Two of his steps are left out. He multiplies each area by the cosine of the angle between the center line and the grid line's normal, which would move the resonances of our presets by about 2% or less. He also extends the lips with a short horn to represent sound radiating outward.
 
 The view shows the airway between the wall and the point at distance gap along the normal. Decorative outlines do not enter the calculation. The minimum signed gap at s from 20 to 71, to 131, to 155, and beyond identifies the pharynx, tongue body, tongue tip, and lip constrictions. Ties use the first section. Negative signed gaps flag geometric overlap. Clipping the gap does not simulate tissue compression.
 
