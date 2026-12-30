@@ -131,7 +131,7 @@ $('rounded').tBodies[0].innerHTML=['Vowels like /u o y/, and /w/','Also /ʃ ʒ/ 
 function assume(){
   const french=+$('french').value/100,r=+$('rlips').value/100,carry=$('carry').value==='all',now=lips(Inventory,{french,r,carry});
   $('ofrench').textContent=$('french').value+'%';$('orlips').textContent=$('rlips').value+'%';
-  const X=v=>320+130*Math.max(-2,Math.min(2,v)),d=now.shift,tie=Math.abs(d)<.05;
+  const X=v=>320+130*Math.max(-2,Math.min(2,v)),d=now.shift,tie=Math.abs(d)<.1;
   $('balance').innerHTML='<rect x="'+X(0)+'" y="26" width="260" height="30" fill="var(--highlight,#f6e8d6)"/>'+line(60,56,580,56,'var(--ink,#163d40)')+line(X(0),20,X(0),62,'var(--ink,#163d40)')+
     '<rect x="'+Math.min(X(0),X(d))+'" y="32" width="'+Math.abs(X(d)-X(0))+'" height="18" fill="'+colors[+(d<0)]+'"/><circle cx="'+X(d)+'" cy="41" r="7" fill="'+colors[+(d<0)]+'"/>'+
     [-2,-1,0,1,2].map(v=>text(X(v),76,signed(v).replace('.00',''))).join('')+text(580,16,'English further forward (3 of 4 measurements)','end')+text(60,16,'French further forward','start')+text(320,96,'mm, English − French');

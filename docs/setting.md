@@ -70,40 +70,43 @@ Shamei et al. (2023) credit Gick et al. (2004) with the idea that sound frequenc
 3. Average by how often each sound occurs in running speech.
 4. Compare the direction of English minus French with the measured direction.
 
-Frequencies: English from [Gonzales Iturri et al. (2025)](https://doi.org/10.30564/fls.v7i12.10858), Table 14, General American text frequency. French from Wioland (1985) as listed in [slides by C. Meunier](https://www.formadys.org/IMG/pdf/Meunier_Production_0708.pdf). The original was not seen. Some symbols were lost when we extracted the slides, so a few assignments were inferred: which of /ɔ/ and /ɛ̃/ has 1.5% and which 1%, and the shares of /ʃ ɡ ɲ ɥ/, which split 1.5% evenly.
+Frequencies: English from [Gonzales Iturri et al. (2025)](https://doi.org/10.30564/fls.v7i12.10858), Table 14, General American text frequency. French from F. Wioland (1985), *Les structures syllabiques du français*, as reproduced in [S. Narainen's thesis (2022)](https://theses.fr/2022ORLE1071), Figure 58, p. 205. We have not seen the book. The figure adds up to exactly 56.55% consonants and 43.45% vowels. The thesis's own typed table on the next page gives slightly different values for /ɔ/ and /ɔ̃/, so we use the figure. Wioland gives one share for /ə ø œ/, with 3.26% spelled *e* and 1.05% spelled *eu*. We take the first as /ə/ and split the second evenly. Giving all of it to /ø/ or all to /œ/ moves the lips by 0.04 mm.
+
+*Changed 30 December 2026.* The first version used rounded values from course slides, with a few guesses. No direction changed. The lips moved from −0.57 to −0.63 mm.
 
 | Measure | English − French | One sound left out | All shares ±25% | Measured |
 | --- | ---: | --- | --- | --- |
-| Tongue tip height (mm) | 2.05 | 0.84 to 3.07 | 0.70 to 3.31 | English in both studies |
-| Tongue body height (mm) | 2.32 | 1.50 to 3.06 | 1.46 to 3.29 | English in one of two |
-| Tongue root pulled back (mm) | 0.73 | 0.27 to 1.46 | 0.00 to 1.52 | English in one of two |
-| Lips forward (mm), see below | −0.57 | −0.86 to −0.34 | −0.90 to −0.19 | English in three of four comparisons |
-| Jaw opening (°) | −0.82 | −0.97 to −0.42 | −1.07 to −0.58 | No difference |
+| Tongue tip height (mm) | 2.24 | 1.03 to 3.21 | 0.67 to 3.35 | English in both studies |
+| Tongue body height (mm) | 2.51 | 1.64 to 3.23 | 1.64 to 3.36 | English in one of two |
+| Tongue root pulled back (mm) | 0.53 | 0.09 to 1.30 | −0.20 to 1.20 | English in one of two |
+| Lips forward (mm), see below | −0.63 | −0.92 to −0.40 | −1.03 to −0.28 | English in three of four comparisons |
+| Jaw opening (°) | −0.87 | −1.02 to −0.44 | −1.12 to −0.65 | No difference |
 
-**The lips are undecided.** The first estimate puts them further forward in French. The sign is the same with vowels only (−0.82), with consonants only (−0.39), and with every sound counted once (−0.55). We expected this before computing it, because French has more rounded vowels. An earlier version of this page called the idea a failure. That was too strong. Changing the frequencies does not alter the sign, but changing how the lips are modeled does:
+**The lips are undecided.** The first estimate puts them further forward in French. The sign is the same with vowels only (−0.84), with consonants only (−0.48), and with every sound counted once (−0.60). We expected this before computing it, because French has more rounded vowels. An earlier version of this page called the idea a failure. That was too strong. Changing the frequencies by up to 25% does not alter the sign. How the lips are modeled can remove the difference or enlarge it:
 
 | Assumption | Lips, English − French (mm) |
 | --- | ---: |
-| First estimate | −0.57 |
-| French rounding moves the lips 80% as far as English rounding | 0.00 |
-| Consonants without a lip posture count as neutral, instead of taking on nearby rounding | +0.02 |
-| English /r/ has neutral lips | −1.16 |
+| First estimate | −0.63 |
+| French rounding moves the lips 78% as far as English rounding | 0.00 |
+| Consonants without a lip posture count as neutral, instead of taking on nearby rounding | −0.06 |
+| English /r/ has neutral lips | −1.22 |
+| French schwa is rounded like /ø/ | −1.41 |
 
 The share of rounded sounds also depends on what is counted:
 
 | Counted as rounded | English | French |
 | --- | ---: | ---: |
-| Rounded vowels and /w ɥ/ | 7.6% | 12.8% |
-| Also /ʃ ʒ tʃ dʒ/ | 9.7% | 14.7% |
-| Also English /r/ and r-colored vowels | 15.6% | 14.7% |
+| Rounded vowels and /w ɥ/ | 7.6% | 13.4% |
+| Also /ʃ ʒ tʃ dʒ/ | 9.7% | 15.6% |
+| Also English /r/ and r-colored vowels | 15.6% | 15.6% |
 
-So Wilson's suggestion that rounded sounds may be no more common in French holds under the widest count and not under the others. These checks were made after seeing the first estimate. Reaching the measured direction by choosing assumptions would not support the idea.
+So Wilson's suggestion that rounded sounds may be no more common in French holds under the widest count and not under the others. It would not hold there either if French schwa is rounded, which would raise each French share by 3.3 points. Wioland counts schwa with /ø œ/ as one sound. We gave it neutral lips, and we have not found a measurement of its lip position. These checks were made after seeing the first estimate. Reaching the measured direction by choosing assumptions would not support the idea.
 
 What is known about the lips: Wilson (2013) suggests that Québec French may round by narrowing the opening more than by pushing forward. In American English and Canadian French, [Noiray et al. (2011)](https://doi.org/10.1121/1.3518452)ᵃ found forward movement inconsistent between speakers, more so in English, and the area between the lips more reliable. [King & Ferragne (2019)](https://doi.org/10.21437/Interspeech.2019-2851)ᵃ found that the lips in Anglo-English /r/ move by an amount that varies with tongue shape. [Zerling (1992)](https://doi.org/10.1016/S0095-4470(19)30249-9) compared French and English lip shapes from the front. We have not read it, and it does not cover forward movement.
 
 **What would settle it.** Forward lip position for rounded sounds and for pauses, from the same bilingual speakers.
 
-**The tongue results are weak support.** Each is a match between two possible signs. The measures are related, so they are not five separate tests. The predicted tongue tip difference is also less than half of the 5.5 mm that Wilson measured.
+**The tongue results are weak support.** The sign for the tongue root can change when the frequencies move by 25%. Each is a match between two possible signs. The measures are related, so they are not five separate tests. The predicted tongue tip difference is also less than half of the 5.5 mm that Wilson measured.
 
 Both results test the idea together with DANCE's own postures. Those postures give no difference in lip rounding between, for example, French and English /u/, and place French /t d n l/ as in English. A better test would use measured positions from the same speakers whose pauses were measured. [Wilson et al. (2025)](https://doi.org/10.1177/00238309251353727) did something close to that for Japanese, and also report a mismatch.
 

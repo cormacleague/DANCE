@@ -72,8 +72,11 @@ near(fisher(4,4,4,4),.0286,1e-4);near(fisher(3,3,5,4),.1429,1e-4);
 const {lean,...older}=p;assert.equal(lean,0);assert.deepEqual(S.run(older),S.run(p));
 {const r=S.run({...p,lean:50,pause:1500,lead:0});near(r.rows[1500+S.BEFORE].setting_tip_mm-r.rest[0],3,1e-6);near(r.rows[1500+S.BEFORE].setting_lip_mm-r.rest[1],1.5,1e-6)}
 // What the lip estimate depends on.
-const base=S.lips(I);near(base.shift,mean.protrusion.en-mean.protrusion.fr);near(base.even,.80,.005);
-near(S.lips(I,{french:base.even}).shift,0);assert(Math.abs(S.lips(I,{carry:false}).shift)<.05);
+const base=S.lips(I);near(base.shift,mean.protrusion.en-mean.protrusion.fr);near(base.even,.782,.001);
+near(S.lips(I,{french:base.even}).shift,0);assert(Math.abs(S.lips(I,{carry:false}).shift)<.06);
 assert(S.lips(I,{r:0}).shift<base.shift);near(S.lips(I,{r:1,french:.5}).fr,base.fr/2);
-const count=S.rounded(I);[[7.6,9.7,15.6],[12.8,14.7,14.7]].forEach((v,j)=>v.forEach((x,i)=>near(count[['en','fr'][j]][i],x,.06)));
+const count=S.rounded(I);[[7.6,9.7,15.6],[13.4,15.6,15.6]].forEach((v,j)=>v.forEach((x,i)=>near(count[['en','fr'][j]][i],x,.06)));
+// Wioland's totals, and what rounding French schwa would do.
+{const total=v=>I.fr.filter(s=>+(s[2]&&s[0]!=='ɥ')===v).reduce((a,s)=>a+s[1],0);near(total(1),43.45,1e-9);near(total(0),56.55,1e-9)}
+{const Q=require('./inventory.cjs'),d=Q.roundedSchwa();near(d.fr.reduce((a,s)=>a+s.share,0),100,1e-9);near(Q.mix(d.en).protrusion-Q.mix(d.fr).protrusion,-1.41,.005)}
 console.log('PASS published values, one-pause guess, pause movement, CSV, limits, the average of sounds, twelve measures, and lip assumptions');

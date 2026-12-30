@@ -38,7 +38,7 @@ It was done by the same AI assistant that helped write DANCE. It is not peer rev
 8. **GL-04 leaves out the end correction at the lips.** Its resonances are somewhat too high. *Open.* Adding it would change the airway length that all 28 vowels were fitted with, so they would have to be fitted again.
 9. **The timing planner assumes that lags shrink in proportion to speaking rate.** We have no source for this. *Open, now stated on the page.*
 10. **Two papers behind the engine were not fully checked.** Equation numbers for Parrell et al. (2019) and Byrd & Saltzman (2003) in the [engine notes](engine.md#assumptions-and-where-they-come-from) come from an automated extraction and from earlier work. *Open.*
-11. **Some values come through a second source.** Catford's vowel resonances were read on Wikipedia, French sound frequencies in course slides, and one set of air pressure values in a patent. *Open.* Each is marked where it is used.
+11. **Some values come through a second source.** Catford's vowel resonances were read on Wikipedia, French sound frequencies in a thesis that reproduces the original table, and one set of air pressure values in a patent. *Open.* Each is marked where it is used.
 
 ## GL-02 in detail
 

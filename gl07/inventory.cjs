@@ -3,11 +3,13 @@
 // Run `node gl07/inventory.cjs` for the table, or with --write to rebuild gl07/inventory.js.
 const G=require('../gl04/geometry.js'),V=require('../gl08/model.js'),C=require('../gl09/model.js');
 // Percent of running speech. English: Gonzales Iturri et al. (2025), Table 14, General American, text frequency.
-// French: Wioland (1985), as listed in course slides by C. Meunier. The original was not checked.
+// French: F. Wioland (1985), Les structures syllabiques du français, as reproduced in S. Narainen (2022), doctoral thesis,
+// Université d'Orléans, Figure 58, p. 205. We have not seen the book. Wioland gives one share, 4.31, for /ə ø œ/: 3.26 spelled e
+// and 1.05 spelled eu. We take the first as /ə/ and split the second evenly.
 const english='n 7.39 t 7.65 s 4.42 l 3.92 k 3.30 r 2.88 p 2.16 d 3.65 m 2.88 f 1.90 b 2.72 v 2.44 ʃ .90 j 1.19 w 1.98 z 1.10 ɡ .88 dʒ .54 ŋ .60 tʃ .56 h 1.72 θ .45 ð 3.86 ʒ .05 '+
   'ə 7.30 ɪ 6.08 iː 4.23 ɛ 2.32 eɪ 1.79 æ 3.62 aɪ 1.86 ɑː 2.98 ʌ 1.60 oʊ 1.28 uː 2.53 oɚ 1.03 ɑɚ .26 ɚ 2.10 aʊ .63 ɛɚ .45 ʊ .40 ɪɚ .25 oɪ .09 ʊɚ .06';
-const french='a 8 i 5.5 e 5.5 ɛ 5 ɑ̃ 3.5 ə 3.5 u 2.5 o 2 ɔ̃ 2 y 2 ɔ 1.5 ɛ̃ 1 ø .5 œ .5 œ̃ .5 '+
-  'ʁ 7.5 s 6.5 l 6 t 5.5 d 4.5 k 4.5 p 4 m 3 n 3 v 2.5 j 2 z 1.5 ʒ 1.5 f 1.5 w 1 b 1 ʃ .375 ɡ .375 ɲ .375 ɥ .375';
+const french='a 8.55 i 5.115 e 5.02 ɛ 5.58 ɑ̃ 3.09 ə 3.26 u 2.425 o 1.965 ɔ̃ 2.255 y 1.90 ɔ 1.395 ɛ̃ 1.395 ø .525 œ .525 œ̃ .45 '+
+  'ʁ 7.25 s 6.00 l 5.63 t 5.335 d 4.035 k 4.06 p 3.715 m 3.845 n 3.095 v 2.755 j 2.00 z 1.535 ʒ 1.66 f 1.40 w 1.40 b 1.31 ʃ .535 ɡ .475 ɥ .515';
 const read=text=>text.split(' ').reduce((list,x,i,all)=>i%2?list:[...list,[x,+all[i+1]]],[]);
 // The chart symbols that stand for each sound. A diphthong or r-coloured vowel is half of each end.
 const as={en:{r:'ɹ','dʒ':'d͡ʒ','tʃ':'t͡ʃ','iː':'i','eɪ':'eɪ','aɪ':'aɪ','ɑː':'ɑ','oʊ':'oʊ','uː':'u','oɚ':'ɔɹ','ɑɚ':'ɑɹ','ɚ':'əɹ','aʊ':'aʊ','ɛɚ':'ɛɹ','ɪɚ':'ɪɹ','oɪ':'ɔɪ','ʊɚ':'ʊɹ'},
@@ -35,7 +37,9 @@ function language(text,map){
   return sounds.map(s=>({symbol:s.symbol,share:s.share,vowel:isVowel(s),values:s.values}));
 }
 const mix=(sounds,keep=()=>true)=>average(sounds.filter(keep).map(s=>[s.values,s.share]));
-const build=()=>({en:language(english,as.en),fr:language(french,as.fr)});
+const build=(text=french)=>({en:language(english,as.en),fr:language(text,as.fr)});
+// The same, with French schwa rounded like /ø/. Wioland counts the two as one sound.
+const roundedSchwa=()=>build(french.replace('ə 3.26 ','').replace('ø .525','ø 3.785'));
 // How far the English minus French difference moves when the inputs do.
 function strain(data,runs=2000,spread=.25){
   let seed=20261230;const random=()=>{seed=seed*16807%2147483647;return seed/2147483647};
@@ -49,7 +53,7 @@ function strain(data,runs=2000,spread=.25){
   for(let i=0;i<runs;i++)add('shift',jolt(data.en),jolt(data.fr));
   return range;
 }
-module.exports={build,mix,keys,strain};
+module.exports={build,roundedSchwa,mix,keys,strain};
 if(require.main===module){
   const data=build(),round=x=>+x.toFixed(3);
   for(const [name,keep] of [['all sounds',()=>true],['vowels only',s=>s.vowel],['consonants only',s=>!s.vowel]]){
