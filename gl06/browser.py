@@ -128,7 +128,15 @@ with sync_playwright() as pw:
         if width<=820:
             page.click('[data-show=score]')
         page.wait_for_function(ALIGNED)
+    # Expand keeps Play in view, including in short windows.
+    for width,height in [(1280,720),(1440,900),(1024,768),(900,600)]:
+        page.set_viewport_size({'width':width,'height':height})
+        page.goto(url)
+        page.click('#expand')
+        expect(page.locator('#scene')).to_be_visible()
+        assert inside('#play'),(width,height)
     page.set_viewport_size({'width':390,'height':844})
+    page.goto(url)
     page.locator(block).click()
     for part in [block,'#start','#trace','#play']:
         assert inside(part),part
