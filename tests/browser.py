@@ -174,7 +174,8 @@ with sync_playwright() as pw:
     assert page.locator('#sources .refs li').count() == 24
     for link in page.locator('header a[href^="#"]').all():
         expect(page.locator(link.get_attribute('href'))).to_have_count(1)
-    expect(page.locator('#evidence .row')).to_have_count(5)
+    expect(page.locator('#about .caveats li')).to_have_count(4)
+    expect(page.locator('#evidence')).to_have_count(0)
     # The pictures have no box behind them, and every theme gives them and the buttons a color.
     for theme in ['default', 'aqua', 'warm', 'sage', 'earth', 'dark', 'contrast', 'contrast-dark']:
         page.evaluate('t => document.documentElement.dataset.theme = t', theme)

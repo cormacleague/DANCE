@@ -112,6 +112,10 @@ with sync_playwright() as pw:
         page.goto((root/lab/'index.html').as_uri())
         expect(page.locator('#evidence tbody tr')).to_have_count(5)
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),lab
+    for lab in ['gl02','gl03','gl04','gl05','gl07','gl08','gl09','scope']:
+        page.goto((root/lab/'index.html').as_uri())
+        expect(page.locator('#evidence h2')).to_have_text('How far can you trust this?')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),lab
     page.goto((root/'gl02'/'index.html').as_uri())
     expect(page.locator('#reach rect')).to_have_count(9)
     page.goto((root/'gl03'/'index.html').as_uri())

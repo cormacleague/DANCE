@@ -38,6 +38,7 @@ input{max-width:100%}code{overflow-wrap:anywhere}#status{font-size:14px}summary{
 <table><thead><tr><th>Threshold</th><th>A onset</th><th>B onset</th><th>B − A</th></tr></thead><tbody id="sweep"></tbody></table>
 </details>
 <div class="row export"><button id="sweepCSV">Thresholds CSV</button><button id="summaryCSV">Measurements CSV</button><button id="sampleCSV">Samples CSV</button><button id="annotation">Praat TextGrid</button></div>
+<section id="evidence" data-lab="scope"></section>
 <details><summary>How to interpret the measurements</summary>
 <p>Window boundaries snap to the nearest sample. Both endpoints count. The mean and sample standard deviation describe positions throughout the chosen interval. Use comparable, quiet windows for postures. A moving articulator can give a misleading average. Subtracting jaw Y removes a vertical translation only. It cannot correct rotation.</p>
 <p>Each plot follows one coordinate. Increasing uses its signed velocity. Decreasing reverses the sign, so lip closing appears positive for the distance between lip markers. Velocity uses centered differences inside each window and one-sided differences at its ends. No smoothing is applied.</p>
@@ -48,4 +49,4 @@ input{max-width:100%}code{overflow-wrap:anywhere}#status{font-size:14px}summary{
 <p>Export a uniformly sampled time series with a header row. Use commas or tabs. The first column can be <code>time_ms</code>, followed by coordinate pairs such as <code>UL_x,UL_y,LL_x,LL_y,TT_x,TT_y</code>. Use millimetres, positive X toward the lips and positive Y upward. Supply head-corrected, aligned positions. Times rounded to 0.1 ms or finer are fine. The sample step is averaged over the whole file.</p>
 <p>Include any complete pairs from UL, LL, JAW, TT, TB, TD, TR. Remove other columns and handle missing values before export. This reader accepts up to 30,000 samples and 5 MB. Speed and acceleration magnitude come from unsmoothed differences. They can amplify measurement noise. Tasks shows the two-dimensional distance between the lip sensors when both are present.</p>
 </details>
-<script src="data.js?v=contrast-1"></script><script src="view.js?v=contrast-2"></script><script src="analysis.js"></script><script src="measure.js?v=contrast-1"></script><script src="recording.js"></script></body></html>
+<script src="data.js?v=contrast-1"></script><script src="view.js?v=contrast-2"></script><script src="analysis.js"></script><script src="measure.js?v=contrast-1"></script><script src="recording.js"></script><script src="../evidence.js?v=2"></script></body></html>
