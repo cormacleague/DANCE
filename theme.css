@@ -2,6 +2,14 @@
   color-scheme: light;
 }
 :root[data-theme="default"] {
+  /* Cool Slate: cool gray surrounds, white plots, and track colors that stay apart in color blindness. */
+  --paper:#e2e6e9; --surface:#fff; --soft:#f3f5f6; --grid:#c5ccd2;
+  --ink:#1b232a; --mute:#4a5661; --accent:#174f8a; --hover:#d8dfe5;
+  --action:#174f8a; --pressed:#103a68; --on-action:#fff;
+  --rose:#c2452d; --violet:#965ab1; --blue:#0b7a75; --gold:#8a5a00;
+  --highlight:#fdf3cf; --air:#c9def2; --tissue:#ead7d3; --bone:#d7dce0;
+}
+:root[data-theme="turquoise"] {
   --paper:#daf5f2; --surface:#f8fffe; --soft:#e6f9f7; --grid:#abd5d2;
   --ink:#103b40; --mute:#385f63; --accent:#006d70; --hover:#c3eeeb;
   --action:#006d70; --pressed:#005458; --on-action:#fff;
