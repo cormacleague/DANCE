@@ -28,8 +28,18 @@ The JSON schema is `dance.score/1` with build `05-06.preview.1`. The optional or
 
 Each command is the arithmetic mean of active targets on its track over half-open intervals, or zero if inactive. At each integer millisecond record the continuous state and right-hand command. Advance x″ + 2ωx′ + ω²(x − u) = 0 exactly for constant command u with ω = 40 rad/s, initially at rest. Include 200 ms of return after the last offset. The two overlap counts measure time with at least two active tracks and time with any within-track overlap. They may coincide. RMS differences use all common time samples from zero through the earlier run end. Playback and CSV use the current score only.
 
+## Score editor layout
+
+The [editor](../gl06/index.html) places the gesture lanes and the movement plot on one time axis with one cursor. The selected gesture and a small tract drawing sit beside them. At 1280 × 720 these all fit on the first screen. Below 820 px wide, the page splits into Score, Tract, and Details views with the playback controls fixed at the bottom.
+
+There is one playback area. Choose 1×, ½×, or ¼× speed, and turn Sound on or off. For the earlier silent half-speed playback, choose ½× and turn Sound off. Slower playback lowers the pitch, as in the movement viewer. **Expand** opens the full movement viewer, which follows the page's playback.
+
+Solid lines show the current version. Dashed lines show the opened score where it differs. Filled steps show targets. The shaded strip at the right marks times after the last sample. Movement CSV and Sound WAV are in the **Export** menu.
+
+The layout changes no equations, score fields, or exported values. GL-05 still uses `gl06/view.js` and `gl06/lab.css`. The editor uses `gl06/editor.js` and `gl06/editor.css`.
+
 ## Integration and checks
 
 Keep the full repository together. See [movement and geometry assumptions](../docs/movement.md). The browser editor uses its own preview schema, `dance.score/1`. The score engine uses `DANCE-score/1`. Only the letter case of the names differs, but the contents do too. Each reader refuses the other's files and says where to open them.
 
-From the repository root run `node gl05/check.cjs`. With Python Playwright and Chromium installed, run `python gl05/browser.py`. The browser suite exercises the offline handoff, playback, downloads, drag, resize, undo, file validation and narrow layouts. Run both again after merging the geometry changes.
+From the repository root run `node gl05/check.cjs`. With Python Playwright and Chromium installed, run `python gl05/browser.py` and `python gl06/browser.py`. The first browser suite exercises the offline handoff, playback, downloads, drag, resize, undo, file validation and narrow layouts. The second checks that lanes, plot, and cursor agree within 1 px, and that the main editing task fits on the first screen. Run both again after merging the geometry changes.

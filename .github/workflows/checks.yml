@@ -39,5 +39,6 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser.py
       - run: python gl05/browser.py
+      - run: python gl06/browser.py
       - run: python gl08/browser.py
       - run: python scope/browser.py

@@ -25,15 +25,19 @@ with sync_playwright() as pw:
         assert len(saved()['events'])==(3 if i==0 else 2)
     page.click('#animate')
     page.click('#edit')
+    # The editor keeps CSV and WAV in an Export menu.
+    def export(selector):
+        page.click('#exportMenu')
+        return download(selector)
 
     original=saved()
     assert original==expected
     page.click('#play')
     page.wait_for_function("document.getElementById('seek').valueAsNumber > 142")
     assert int(page.input_value('#seek'))>original['events'][0]['start']
-    with wave.open(str(download('#wav'))) as w:
+    with wave.open(str(export('#wav'))) as w:
         assert w.getframerate()==44100 and w.getnframes()>20000
-    assert download('#csv').read_text().startswith('time_ms,active,conflicts,lip_mm')
+    assert export('#csv').read_text().startswith('time_ms,active,conflicts,lip_mm')
     for selector,key in [('[data-event="0"]','start'),('[data-event="0"] i','duration')]:
         page.locator(selector).scroll_into_view_if_needed()
         b=page.locator(selector).bounding_box()
