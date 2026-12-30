@@ -48,6 +48,12 @@ for(const [w,meet,part] of [['pie',111,166],['spy',219,277]]){
   const rms=(x,y)=>Math.sqrt(pcm.slice(x*44.1,y*44.1).reduce((s,v)=>s+v*v,0)/((y-x)*44.1));
   assert(rms(shut+15,open-5)<.2*rms(open+60,open+160),w+' closure level');
 }
+// The quick preview used while dragging shows the same tract, only less often.
+{
+  const a=L.run(read('pie')), b=L.run(read('pie'),{every:5});
+  assert.equal(b.frames.length,141);
+  b.frames.forEach((f,i)=>assert.deepEqual(f,a.frames[5*i]));
+}
 // 6. Saved lab runs work. Anything the tract cannot show is refused.
 // These labs start 6 mm apart and aim for 6 mm, so a long gesture closes the lips.
 {

@@ -246,6 +246,62 @@ with sync_playwright() as pw:
     load_run(saved)
     expect(page.locator('#timeline')).to_be_hidden()
     expect(page.locator('#presets button[aria-pressed=true]')).to_have_text('Rounded lips')
+    # Edit the score. The movement, sound comparison and saved file follow the edit.
+    page.set_viewport_size({'width': 1280, 'height': 800})
+    page.locator('#words button', has_text='pie').click()
+    closed = lambda: sum(float(r['lips_gap_mm']) <= 0 for r in trace())
+    before = closed()
+    expect(page.locator('#undo')).to_be_disabled()
+    expect(page.locator('#state')).to_be_hidden()
+    handle = page.locator('.gesture.picked i').bounding_box()
+    lane = page.locator('.lane > div').first.bounding_box()
+    x, y = handle['x']+handle['width']/2, handle['y']+handle['height']/2
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x+70, y, steps=5)
+    page.mouse.up()
+    long = float(page.locator('#gLong').input_value())
+    assert abs(long-(111+70*700/lane['width'])) <= 4, long
+    assert closed() > before
+    expect(page.locator('#state')).to_be_visible()
+    expect(page.locator('#compare')).to_have_text('▶ Original')
+    edited = json.loads(download('#save').read_text())
+    assert edited['source']['schema'] == 'DANCE-score/1' and edited['original'] == word['source']
+    page.click('#undo')
+    assert closed() == before
+    expect(page.locator('#compare')).to_have_text('▶ Neutral')
+    page.click('#redo')
+    assert closed() > before
+    page.click('#restore')
+    expect(page.locator('#state')).to_be_hidden()
+    load_run(edited)
+    expect(page.locator('#gLong')).to_have_value(f'{long:g}')
+    expect(page.locator('#state')).to_be_visible()
+    load_run(dict(edited, original=dict(edited['original'], duration_ms=-1)))
+    expect(page.locator('#status')).to_contain_text('Cannot run')
+    expect(page.locator('#gLong')).to_have_value(f'{long:g}')
+    # Keyboard: move, resize and delete the selected gesture.
+    page.locator('.gesture.picked').press('ArrowRight')
+    expect(page.locator('#gOn')).to_have_value('55')
+    page.locator('.gesture.picked').press('Shift+ArrowLeft')
+    expect(page.locator('#gLong')).to_have_value(f'{long-5:g}')
+    count = page.locator('.gesture').count()
+    page.locator('.gesture.picked').press('Delete')
+    expect(page.locator('.gesture')).to_have_count(count-1)
+    page.click('#blank')
+    expect(page.locator('.gesture')).to_have_count(0)
+    expect(page.locator('.lane')).to_have_count(5)
+    page.locator('#time').fill('200')
+    page.click('#gAdd')
+    expect(page.locator('#gOn')).to_have_value('200')
+    assert closed() > 0
+    # Runs from other experiments can be watched but not edited here.
+    load_run({'model': 'GL-03/1', 'parameters': {'lag': 0, 'cost': 3, 'duration': 250}})
+    expect(page.locator('#locked')).to_contain_text('another experiment')
+    expect(page.locator('#gAdd')).to_be_disabled()
+    for width in [320, 390, 800]:
+        page.set_viewport_size({'width': width, 'height': 844})
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
     page.goto((ROOT / 'gl04/index.html').as_uri() + '?word=spy')
     expect(page.locator('#wordTitle')).to_have_text('spy')
     assert not errors, errors

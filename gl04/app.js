@@ -4,11 +4,12 @@ const {MODEL,controls,presets,neutral,shape,resonances}=Geometry;
 const initialPosture=new URLSearchParams(location.search).get('start')==='neutral' ? neutral : presets['High front'];
 let p={...initialPosture}, tract=shape(p), index=tract.tightest.i;
 let word=null, time=0; // A running score, or null while a posture is held.
+const editor=ScoreEditor.attach({apply,message:s=>{get('status').textContent=s}});
 const heldNote='Sustained vowel-like preview · 0.9 s · areas estimated from gaps.';
 const sound=soundPanel({
-  lab:'GL04', comparison:'Neutral',
+  lab:'GL04', comparison:()=>word&&editor.edited()?'Original':'Neutral',
   note:'<span id="soundNote">'+heldNote+'</span>',
-  frames:other=>word?word.frames.map(f=>other?word.rest.areas:f.areas):
+  frames:other=>word?(other&&editor.edited()?original():word.frames).map(f=>other&&!editor.edited()?word.rest.areas:f.areas):
     Array(901).fill((other?shape(neutral):tract).areas),
   seek:t=>{if(word)show(t)},
   prepare:()=>{if(word)show(0)}
@@ -51,11 +52,16 @@ const wordNotes={
   spy:'The tongue tip narrows the airway first, then the lips close. There is no hiss, because the sound engine makes no noise. The narrowing is also too wide for a real /s/.'
 };
 const partNames={UL:'Upper lip down',LL:'Lower lip up',JAW:'Jaw up',TB:'Tongue body up',TBX:'Tongue body forward',TT:'Tongue tip up',GLO:'Glottis wider'};
-const taskNames={LC:'Lips',TBH:'Tongue height',TBF:'Tongue front',TTE:'Tongue tip',GLW:'Glottis'};
 for(const name of Object.keys(TractWords)){
   const b=document.createElement('button');
   b.textContent=name;
   b.onclick=()=>start(name,TractWords[name]);
+  get('words').append(b);
+}
+{
+  const b=document.createElement('button');
+  b.textContent='Blank score';b.id='blank';
+  b.onclick=()=>start('Blank score',ScoreEditor.blank(TractLink.toScore(TractWords.pie)),0);
   get('words').append(b);
 }
 function hold(){
@@ -64,68 +70,82 @@ function hold(){
   get('soundNote').textContent=heldNote;
   for(const b of get('words').children)b.setAttribute('aria-pressed',false);
 }
-function start(name,source,at){
-  const run=TractLink.run(source), last=run.frames.length-1; // Throws before anything changes.
+// Run a source and check it. Throws before anything changes.
+function build(source,every=1){
+  const run=TractLink.run(source,{every});
+  if(run.frames.some(f=>f.areas.some(a=>a>2000)))throw RangeError('The tract opens too wide');
+  const thin=run.frames.filter((f,i)=>i*every%5===0);
+  return {...run,source,rest:Geometry.measure(run.rest,run.sections),last:run.rows.length-1,
+    ticks:thin.map((f,i)=>({t:5*i,gaps:f.minima.map(m=>m.gap),f:f.rows.some(r=>r.raw<.5)?null:resonances(f.areas,2)})),
+    peak:Math.max(...run.frames.flatMap(f=>f.rows.map(r=>r.area)))};
+}
+const frameAt=(list,t)=>list[Math.min(list.length-1,Math.round(t/word.every))];
+function start(name,source,at,from=source){
+  const run=build(source), {last}=run, base=TractLink.toScore(from);
+  if(from!==source)build(from,5);
   if(at!==undefined&&(!Number.isInteger(at)||at<0||at>last))throw RangeError('Invalid time');
   sound.stop();
-  const rest=Geometry.measure(run.rest,run.sections), ticks=[];
   // Describe a word only if its source is the bundled one.
-  const known=Object.keys(TractWords).find(w=>JSON.stringify(TractWords[w])===JSON.stringify(source));
+  const known=Object.keys(TractWords).find(w=>JSON.stringify(TractWords[w])===JSON.stringify(from));
   if(known)name=known;else if(Object.hasOwn(TractWords,name))name+=' (edited)';
-  if(run.frames.some(f=>f.areas.some(a=>a>2000)))throw RangeError('The tract opens too wide');
-  for(let t=0;t<=last;t+=5){
-    const f=run.frames[t];
-    ticks.push({t,gaps:f.minima.map(m=>m.gap),f:f.rows.some(r=>r.raw<.5)?null:resonances(f.areas,2)});
-  }
-  word={...run,name,source,rest,ticks,last,peak:Math.max(...run.frames.flatMap(f=>f.rows.map(r=>r.area)))};
+  word={...run,name,from,known};first=null;
   get('held').hidden=true;get('moving').hidden=get('timeline').hidden=false;
   get('wordTitle').textContent=name;
-  get('wordNote').textContent=source.model==='GL-03/2'
-    ?'Opened the always-controlled trial. The released comparison is available in Sharing the jaw.'
-    :wordNotes[known]??'Opened from a file. The sound is voiced throughout, with no noise.';
-  get('soundNote').textContent='Voiced preview of the moving tract · '+(last/1000).toFixed(1)+' s · areas estimated from gaps.';
   get('status').textContent=get('warning').textContent='';
   for(const b of get('presets').children)b.setAttribute('aria-pressed',false);
-  for(const b of get('words').children)b.setAttribute('aria-pressed',b.textContent===known);
-  get('time').max=last;get('station').max=run.sections;
   // Open at the tightest moment, so the first picture shows a constriction.
   const tight=run.frames.reduce((b,f,i)=>f.tightest.raw<run.frames[b].tightest.raw?i:b,0);
-  index=run.frames[tight].tightest.i;
+  index=run.frames[tight].tightest.i;time=at??tight;
+  editor.open(run.score,base,TractLink.isLab(source)?'This run belongs to another experiment. Edit it there.':
+    run.score.clock.length?'This score slows its clock, so its gestures cannot be edited here.':'');
+  refresh();
+}
+// Show the current run, after opening it or after an edit.
+function refresh(){
+  const changed=editor.edited(), {last,known}=word;
+  get('wordNote').textContent=changed?'Edited. The sound is voiced throughout, with no noise.':
+    word.source.model==='GL-03/2'?'Opened the always-controlled trial. The released comparison is available in Sharing the jaw.':
+    wordNotes[known]??(word.name==='Blank score'?'Add a gesture at the time cursor. Each one moves the tract from rest toward a target.':
+      'Opened from a file. The sound is voiced throughout, with no noise.');
+  get('soundNote').textContent='Voiced preview of the moving tract · '+(last/1000).toFixed(1)+' s · areas estimated from gaps.';
+  for(const b of get('words').children)b.setAttribute('aria-pressed',b.id==='blank'?word.name==='Blank score':b.textContent===known);
+  sound.stop();
   postureView.moving(word,show,()=>sound.stop());
-  tracks();show(at??tight);
+  scale();show(time);
+}
+let first=null; // The unedited run, for listening. Made only when asked for.
+function original(){return first??=build(word.from).frames}
+// From the editor. A preview has fewer frames and leaves the movement viewer alone.
+function apply(score,preview){
+  const run=build(score,preview?5:1);
+  sound.stop();word={...word,...run};
+  if(preview){scale();show(time)}else refresh();
+}
+function scale(){
+  get('time').max=word.last;get('station').max=word.sections;
+  index=Math.min(index,word.sections-1);time=Math.min(time,word.last);tracks();
 }
 function show(t){
   time=Math.max(0,Math.min(word.last,t));
-  tract=word.frames[time];p=word.postures[time];
-  Motion.follow(time);
+  tract=frameAt(word.frames,time);p=frameAt(word.postures,time);
+  if(word.every===1)Motion.follow(time);
   get('time').value=time;get('now').textContent=time;
   get('parts').innerHTML=word.score.articulators.map((a,i)=>
     '<dt>'+partNames[a.id]+'</dt><dd>'+(word.rows[time].q[i]+0).toFixed(1).replace('-0.0','0.0').replace('-','−')+' mm</dd>').join('');
   get('length').textContent=time+' ms · '+word.sections+' sections';
   get('formants').textContent=tract.rows.some(r=>r.raw<.5)?'Not shown while the airway is closed':hertz(tract.areas)+' Hz';
-  get('cursor').setAttribute('transform','translate('+tx(time)+' 0)');
+  get('needle').style.left=tx(time)+'px';
   draw();
 }
 const tx=t=>84+t*(get('tracks').clientWidth-94)/word.last;
 function tracks(){
-  const {score,events,ticks,last}=word, w=get('tracks').clientWidth;
-  const lanes=score.tasks.filter(t=>score.gestures.some(g=>g.task===t.id));
-  const top=lanes.length*21+16, gapY=v=>top+96-90*v/Math.max(20,peak), peak=Math.max(...ticks.flatMap(k=>k.gaps));
+  const {ticks,last}=word, w=get('tracks').clientWidth;
+  const top=6, peak=Math.max(...ticks.flatMap(k=>k.gaps)), gapY=v=>top+96-90*v/Math.max(20,peak);
   const base=top+214, hzY=v=>base-90*v/2500;
   let html='';
-  const step=w<450?200:100;
+  const step=[100,200,500,1000].find(s=>(w-94)*s/last>=(w<450?60:44))??1000;
   for(let t=0;t<=last;t+=step)html+='<path d="M'+tx(t)+' 0V'+base+'" stroke="var(--grid,#dde6e2)"/>'+label(Math.min(tx(t)-8,w-28),base+16,t);
   html+=label(0,base+16,'ms');
-  lanes.forEach((task,i)=>{
-    html+=label(0,i*21+14,taskNames[task.id]??task.id);
-    score.gestures.forEach((g,j)=>{
-      if(g.task!==task.id)return;
-      const a=tx(events[j].on_ms), b=tx(Math.min(last,events[j].off_ms));
-      const name=g.id.replace(/^[a-z]+_/i,'').replace(/_/g,' ');
-      html+='<rect x="'+a+'" y="'+(i*21+1)+'" width="'+Math.max(0,b-a)+'" height="17" rx="3" fill="var(--accent,#006c68)" fill-opacity=".22" stroke="var(--accent,#006c68)"/>'+
-        (b-a>name.length*6+6?label(a+5,i*21+14,name):'');
-    });
-  });
   html+=label(0,top+10,'Gap (mm)')+label(0,base-88,'F1, F2 (Hz)');
   for(const v of [0,10,20])html+=label(62,gapY(v)+4,v)+'<path d="M84 '+gapY(v)+'H'+(w-10)+'" stroke="var(--grid,#d7e2de)"/>';
   for(const v of [0,1000,2000])html+=label(54,hzY(v)+4,v)+'<path d="M84 '+hzY(v)+'H'+(w-10)+'" stroke="var(--grid,#d7e2de)"/>';
@@ -138,7 +158,7 @@ function tracks(){
     html+='<path d="'+d+'" fill="none" stroke="var(--mute,#345658)" stroke-width="2"/>';
   }
   get('tracks').setAttribute('height',base+22);
-  get('tracks').innerHTML=html+'<path id="cursor" d="M0 0V'+base+'" stroke="var(--gold,#ba6702)" stroke-width="2"/>';
+  get('tracks').innerHTML=html;
 }
 get('time').oninput=()=>{sound.stop();show(+get('time').value)};
 get('tracks').onpointerdown=e=>{
@@ -219,7 +239,7 @@ get('tract').onpointerdown=e=>{
   }
   draw();
 };
-window.onresize=()=>{if(word){tracks();show(time)}else areaPlot()};
+window.onresize=()=>{if(word){editor.redraw();tracks();show(time)}else areaPlot()};
 get('reset').onclick=()=>{hold();p={...initialPosture};sound.restore();update()};
 function save(ext,data){
   const a=document.createElement('a');
@@ -236,7 +256,7 @@ function moving(){
 }
 get('csv').onclick=()=>save('csv',word?moving():['section,region,distance_mm,wall_mm,outer_x_mm,outer_y_mm,inner_x_mm,inner_y_mm,signed_gap_mm,gap_mm,area_mm2,audio_area_mm2',
   ...tract.rows.map(r=>[r.i+1,r.region,r.s,r.wall,r.x,r.y,r.lx,r.ly,r.raw,r.gap,r.area,tract.areas[r.i]].join(','))].join('\n'));
-get('save').onclick=()=>save('json',JSON.stringify(word?{model:MODEL,link:TractLink.MODEL,name:word.name,source:word.source,time_ms:time,section:index+1,audio:sound.settings()}:{model:MODEL,parameters:p,section:index+1,audio:sound.settings()},null,2));
+get('save').onclick=()=>save('json',JSON.stringify(word?{model:MODEL,link:TractLink.MODEL,name:word.name,source:word.source,...(editor.edited()&&{original:word.from}),time_ms:time,section:index+1,audio:sound.settings()}:{model:MODEL,parameters:p,section:index+1,audio:sound.settings()},null,2));
 get('open').onclick=()=>get('file').click();
 get('file').onchange=async()=>{
   const file=get('file').files[0];
@@ -266,7 +286,7 @@ function openWord(data,file){
     const {section}=data;
     if(saved&&(!Number.isInteger(section)||section<1||section>60))throw RangeError('Invalid section');
     const title=saved&&typeof data.name==='string'&&data.name.trim();
-    start(title||file.replace(/\.json$/i,''),saved?data.source:data,saved?data.time_ms:undefined);
+    start(title||file.replace(/\.json$/i,''),saved?data.source:data,saved?data.time_ms:undefined,saved&&data.original?data.original:undefined);
     if(saved){index=Math.min(section,word.sections)-1;sound.restore(data.audio);draw()}
   }catch(err){get('status').textContent='Cannot run this file. '+err.message+'.'}
 }

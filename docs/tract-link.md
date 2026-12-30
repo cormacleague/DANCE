@@ -23,6 +23,19 @@ The lip gap at rest is 10 mm, as assumed for [lip contact](airflow.md), instead 
 
 **One section count.** The sound engine cannot add or remove sections during a run. The count is fixed from the average midline length. The midline differs from the tube by at most 2.3 mm in *pie* and 2.6 mm in *spy*, about 1.5%.
 
+## Editing the score
+
+The page turns the word's coupling graph into a score, and edits change that score. Drag a gesture to move it, or drag its right edge to resize it. Both snap to 5 ms. The arrow keys move the selected gesture by 5 ms, and Shift with an arrow key resizes it. Target and stiffness are typed in. Every edit runs the full engine again, so blending and jaw sharing apply as they do in the original word.
+
+- **Coordination is not recalculated.** Moving one gesture does not move the others, because the edited score no longer uses the oscillators that planned it.
+- **Dragging shows every fifth frame** of the same simulation. Letting go recomputes the tract for every millisecond.
+- **Limits** on typed targets keep the schematic tract usable. They are not anatomical limits. Lips −6 to 14 mm, tongue height and front ±12 mm, tongue tip −5 to 14 mm, glottis 0 to 12 mm.
+- **Rejected edits.** If an edit would open a section beyond 2000 mm², or the engine refuses it, the page goes back to the last valid score.
+- **Compare** plays the unedited word. **Save run** keeps both the edited score and its original.
+- **Not editable here:** GL-02 and GL-03 runs, and scores with a slowed clock.
+
+An edited score shows what this model predicts. It is not evidence about speech.
+
 ## What it shows
 
 **Lip timing carries over, as it should.** The tract uses the same engine, 10 mm gap, and contact settings as the airflow notes. Agreement checks the connection and is not new evidence. In the tract, the lips meet and part within 1 ms of the times in the [airflow notes](airflow.md#5-results): 111 and 166 ms in *pie*, 219 and 277 ms in *spy*.
