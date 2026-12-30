@@ -43,7 +43,7 @@ Check in the git history that the constants and comparisons in [the airflow note
 
 ## Review the acoustic preview and GL-04
 
-At fixed F0, test for identical GL-03 samples when only jaw cost changes and for differences with onset lag. Compare GL-04 exported wall coordinates with reported gaps. Check the tube length as protrusion changes. Separate the plotted area from the acoustic floor at contact. Inspect numerical stability and audible artifacts at extremes. Identify which conclusions would require independent anatomy, airflow, or acoustic data.
+At fixed F0, test for identical GL-03 samples when only jaw cost changes and for differences with onset lag. Compare GL-04 exported wall coordinates with reported gaps. Check that the tube follows the midline as posture and protrusion change. Compare the area formulas and jaw joint position with Mermelstein (1973), pp. 1072–1074. Separate the plotted area from the acoustic floor at contact. Inspect numerical stability and audible artifacts at extremes. Identify which conclusions would require independent anatomy, airflow, or acoustic data.
 
 ## Evaluate the proposed extensions
 

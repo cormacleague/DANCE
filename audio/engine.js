@@ -55,7 +55,7 @@ const DanceAudio=(()=>{
     if(!Number.isFinite(hz)||hz<70||hz>350||frames.length<2||frames.length>3001)
       throw RangeError('Invalid source or duration');
     const n=frames[0].length;
-    if(n<44||n>47)throw RangeError("Invalid tract length");
+    if(n<36||n>52)throw RangeError("Invalid tract length");
     for(const a of frames)if(a.length!==n||!Array.from(a).every(v=>Number.isFinite(v)&&v>0&&v<=2000))
       throw RangeError('Expected consistent finite positive areas in square mm');
     const pulse=source();

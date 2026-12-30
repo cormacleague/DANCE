@@ -12,7 +12,7 @@ DANCE is a browser-based lab for exploring how speech gestures share articulator
 
 ## Listen to the [vocal tract](https://cormacleague.github.io/DANCE/gl04/)
 
-Choose **High front**, play the trial, and compare with **Neutral**. Try moving the tongue tip or extending the lips at the same F0. Select a cross section to see its location, gap, and estimated area. Export the shape as CSV or the sound as WAV.
+Choose **High front**, play the trial, and compare with **Neutral**. Then choose **Low back** to narrow the pharynx instead of the mouth. Try moving the tongue tip or extending the lips at the same F0. Select a cross section to see its location, gap, and estimated area. Export the shape as CSV or the sound as WAV.
 
 The browser experiments use a [local adaptation of Pink Trombone](docs/synthesis.md) by Neil Thapen. GL-02 and GL-03 use simplified movement-to-area mappings. GL-04 uses its own [schematic geometry](docs/geometry.md). Sound illustrates the consequences of those assumptions. It has not been validated against a speaker. For offline use keep the audio directory alongside the experiment folders.
 
