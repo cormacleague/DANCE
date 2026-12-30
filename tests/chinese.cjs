@@ -11,6 +11,14 @@ assert.deepEqual(P.chinese('zhǎnlǎnguǎn').map(i=>i.replace(/[^˩˨˧˦˥.]/gu
 for(const bad of ['中文','nihao','huār','abc1','hǎo3','bōng','n','ma9'])assert.throws(()=>P.chinese(bad),RangeError,bad);
 for(const [ipa,lang] of [['ma˥','es'],['ˈma','zh'],['˥ma','zh'],['mana˥','zh'],['ɚ','en'],['ma˥˥˥˥','zh'],['p͈a','zh']])assert.throws(()=>P.read(ipa,lang),RangeError,ipa);
 assert.throws(()=>W.graph(P.read('mas˥','zh'),'x','zh'),RangeError);
+// Zhuyin gives the same result as pinyin. No mark is the first tone. A dot, before or after, is a weak one.
+for(const [z,p] of [['ㄒㄧㄏㄨㄥˊㄕˋ','xīhóngshì'],['ㄇㄚ ˙ㄇㄚ','māma'],['ㄇㄚㄇㄚ˙','māma'],['ㄋㄧˇ ㄏㄠˇ','nǐhǎo'],['ㄦˊㄗ˙','érzi'],['ㄒㄧ ㄢ',"Xī'ān"],['ㄒㄧㄢ','xiān'],['ㄌㄩˋㄙㄜˋ','lǜsè'],['ㄩㄢˊㄧˋ','yuányì'],['ㄒㄩㄥˊㄇㄠ','xióngmāo']])assert.deepEqual(P.chinese(z),P.chinese(p),z);
+{
+  const heads=['',...'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ'],rimes=' ㄚ ㄛ ㄜ ㄞ ㄟ ㄠ ㄡ ㄢ ㄣ ㄤ ㄥ ㄦ ㄧ ㄧㄚ ㄧㄛ ㄧㄝ ㄧㄠ ㄧㄡ ㄧㄢ ㄧㄣ ㄧㄤ ㄧㄥ ㄨ ㄨㄚ ㄨㄛ ㄨㄞ ㄨㄟ ㄨㄢ ㄨㄣ ㄨㄤ ㄨㄥ ㄩ ㄩㄝ ㄩㄢ ㄩㄣ ㄩㄥ'.split(' '),seen=new Set();
+  for(const h of heads)for(const r of rimes)if(h+r)try{seen.add(P.zhuyin(h+r))}catch(e){assert(e instanceof RangeError)}
+  assert.equal(seen.size,408);for(const s of seen)assert(P.chinese(s)[0].endsWith('˥'),s);
+}
+for(const bad of ['ㄏㄨㄚㄦ','ㄅㄩ','ㄇ','ˊㄇㄚ','ㄇㄚˊˋ','ㄇㄚx'])assert.throws(()=>P.chinese(bad),RangeError,bad);
 // 2. Vowels against Zee & Lee (2001). Fitted. Two sounds have a third resonance too.
 for(const v of V.mandarin)G.resonances(G.shape(v.posture).areas,3).slice(0,v.reference.length).forEach((x,i)=>assert(Math.abs(x/v.reference[i]-1)<.06,v.symbol+' '+x));
 // 3. Whole words.

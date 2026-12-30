@@ -67,12 +67,16 @@ const WordPlan=(()=>{
     }
     if(symbol==='ə'&&lang==='fr')return {posture:V.frenchSchwa.posture,nasal:false};
     if(lang==='zh'||lang==='ko'){const own=V[lang==='zh'?'mandarin':'korean'].find(v=>v.symbol===symbol);if(own)return {posture:own.posture,nasal:false}}
+    if(lang==='pt'){const own=V.brazilian.find(v=>v.symbol===symbol)??V.brazilian.find(v=>v.symbol===symbol+'\u0303');if(own)return {posture:own.posture,nasal:symbol.endsWith('\u0303')}}
     if(lang==='ja'){const own=V.japanese.find(v=>v.symbol===symbol.replace('\u0325',''));if(own)return {posture:own.posture,nasal:false,quiet:symbol.endsWith('\u0325')}}
     const nasal=symbol.endsWith('\u0303'),v=V.find(symbol)??V.find(symbol.replace('\u0303',''));
     if(!v)throw RangeError('No vowel '+symbol);
     return {posture:v.posture,nasal};
   }
   // syllables: [{onset, nucleus, coda, stress}] from Pronounce.read.
+  // Portuguese: a nasal vowel under stress lasts 1.54 times as long as an oral one, 136 and 88 ms, and the stop after it is shorter
+  // by about as much (Seara 2000). Not before a nasal consonant, where the vowel only takes on its nasality (Moraes & Wetzels 1992, in Seara).
+  const WIDE=135, BRIEF=.8; // Affricates keep their length, or they would not close (ours).
   // `lang` sets the target of b d ɡ: Spanish ones aim just past contact.
   function graph(syllables,title='word',lang='en'){
     const marked=syllables.some(y=>y.stress),fast=rateOf(lang),quick=lang==='fr'?y=>y!==syllables.at(-1):y=>marked&&!y.stress;
@@ -131,11 +135,13 @@ const WordPlan=(()=>{
         // A glide follows half a cycle after the vowel, or near the end of a long one, as in *Pferd* (ours).
         v.slide=(y.long?(GAP.long-60)*DEG:GLIDE)+late;v.after=y.long?80:120;
       }
+      const wide=y=>lang==='pt'&&!!y&&y.nucleus.length===1&&y.nucleus[0].endsWith('\u0303'),nosy=NOSES.includes(y.onset[0]??'-');
+      if(wide(y)&&!NOSES.includes(syllables[k+1]?.onset[0]??'-'))v.gap=SYLLABLE+WIDE*DEG;
       if(before){
         if(lastC)couple(lastC,v,at-lastC.at,STRONG,'Next syllable follows the last consonant');
         else couple(before,v,at-before.at,STRONG,'Next syllable '+Math.round((at-before.at)/DEG)+' ms after the vowel before');
       }
-      const cs=y.onset.slice(0,count).map((s,i)=>{const c=make(s,'onset',at+places[i],{hurry:quick(y)});c.syllable=k;couple(v,c,0,STRONG,'Starts with its vowel');return c});
+      const cs=y.onset.slice(0,count).map((s,i)=>{const c=make(s,'onset',at+places[i],{hurry:quick(y),pace:!i&&!nosy&&wide(syllables[k-1])&&/^[ptkbdɡ]$/.test(s)?BRIEF:1});c.syllable=k;couple(v,c,0,STRONG,'Starts with its vowel');return c});
       for(let i=1;i<count;i++)couple(cs[i-1],cs[i],count===3?150:HALF,count===3?STRONG:push,count===3?'Kept apart from its neighbor (our value)':'Half a cycle from its neighbor');
       if(tail){const c=cs.at(-1),by=c.long*DEG,g=make(y.onset.at(-1),'onset',c.at+by,{hurry:quick(y)});g.syllable=k;couple(c,g,by,STRONG,'Follows the '+(c.sound==='ɾ'?'tap':'consonant before it')+' (our value)')}
       lastSound='';
@@ -280,7 +286,7 @@ const WordPlan=(()=>{
         const own=held.filter(c=>c.syllable===n.syllable&&c.role==='onset'),m=own.at(-1),after=held.filter(c=>when.get(c)>from+60&&!own.includes(c)).sort((a,b)=>when.get(a)-when.get(b))[0];
         const isNose=c=>!!c&&NOSES.includes(c.sound),open=m&&!isNose(m)?Math.max(0,when.get(m)+m.long-from):0;
         const shut=isNose(after)?when.get(after)+50:after?Math.min(to,when.get(after)-SHUT*(hurry?fast:1)):to;
-        n.gestures.push({...single('nose'+(n.syllable+1)+'v','NAS',10,open,Math.max(open+40,shut-from))});
+        n.gestures.push({...single('nose'+(n.syllable+1)+(n.role==='glide'?'g':'v'),'NAS',10,open,Math.max(open+40,shut-from))});
       }
     });
     const tones=nodes.filter(n=>n.role==='tone').sort((a,b)=>when.get(a)-when.get(b));

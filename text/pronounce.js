@@ -1,6 +1,6 @@
 'use strict';
 // From spelling to IPA with syllables, for one word. Rules, sources and limits: docs/text.md
-// General American English comes from the CMU dictionary, French from Lexique, and German from Wiktionary. Spanish, Greek, Japanese kana, Chinese pinyin and Korean Hangul come from spelling rules.
+// General American English comes from the CMU dictionary, French from Lexique, and German from Wiktionary. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul and Brazilian Portuguese come from spelling rules.
 const Pronounce=(()=>{
   const fail=m=>{throw new RangeError(m)};
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
@@ -18,6 +18,7 @@ const Pronounce=(()=>{
     en:set('pl bl kl ɡl fl sl pɹ bɹ tɹ dɹ kɹ ɡɹ fɹ θɹ ʃɹ tw dw kw ɡw sw θw hw sp st sk sm sn sf pj bj kj fj vj mj hj spl spɹ stɹ skɹ skw spj skj'),
     es:set('pl bl kl ɡl fl pɾ bɾ tɾ dɾ kɾ ɡɾ fɾ'),
     // /s/ and a stop after a vowel are split, as in *rester*. At the start of a word anything goes.
+    pt:set('pl bl kl ɡl fl pɾ bɾ tɾ dɾ kɾ ɡɾ fɾ vɾ'),
     fr:set('pl bl kl ɡl fl vl pʁ bʁ tʁ dʁ kʁ ɡʁ fʁ vʁ'),
     // Pairs that begin Greek words, after palatals are read as velars.
     el:set('pl pɾ tɾ kl kɾ bl bɾ dɾ ɡl ɡɾ fl fɾ vl vɾ θl θɾ ðɾ ɣl ɣɾ xl xɾ pt kt ft xt fθ xθ sp st sk sf sx sθ sv sɣ sm sn sl sb sd sɡ ks ps pn kn mn ɣn vɣ vð ɣð θn xn tm spl spɾ stɾ skɾ skl sfɾ'),
@@ -39,7 +40,7 @@ const Pronounce=(()=>{
     if(!s.length)return true;
     if(s.length===1)return s[0]!=='ŋ'&&!(lang==='de'&&s[0]==='x')&&!(lang==='en'&&s[0]==='ʒ');
     // In Spanish, French and German a glide can follow any beginning.
-    if((lang==='es'||lang==='fr'||lang==='de')&&/^[jwɥ]$/.test(s.at(-1)))return legal(s.slice(0,-1),lang)&&!/^[jwɥ]$/.test(s.at(-2));
+    if((lang==='es'||lang==='pt'||lang==='fr'||lang==='de')&&/^[jwɥ]$/.test(s.at(-1)))return legal(s.slice(0,-1),lang)&&!/^[jwɥ]$/.test(s.at(-2));
     return onsets[lang].has(s.join(''));
   };
   // Tokens: {s} for a consonant, {s, glide, stress} for a vowel. Fills syllables around each vowel.
@@ -57,7 +58,7 @@ const Pronounce=(()=>{
   }
   const mark=['','ˈ','ˌ'];
   const write=list=>list.map((y,i)=>(list.length>1&&mark[y.stress]||(i?'.':''))+y.onset.join('')+
-    y.nucleus[0]+(y.drop?DROP:'')+(y.long?LONG:'')+(y.nucleus[1]?y.nucleus[1]+(!y.long&&pairs.includes(y.nucleus.join(''))?'':GLIDE):'')+y.coda.join('')+(y.tone??[]).map(l=>LETTERS[l-1]).join('')).join('');
+    y.nucleus[0]+(y.drop?DROP:'')+(y.long?LONG:'')+(y.nucleus[1]?(y.nucleus[1].endsWith(NASAL)?y.nucleus[1][0]+GLIDE+NASAL:y.nucleus[1]+(!y.long&&pairs.includes(y.nucleus.join(''))?'':GLIDE)):'')+y.coda.join('')+(y.tone??[]).map(l=>LETTERS[l-1]).join('')).join('');
   // Read IPA. Dots and stress marks set the syllables. Without them the rules above do.
   function read(text,lang='en'){
     let s=text.normalize('NFD').trim().replace(/^[[/]|[\]/]$/g,'').replace(/g/g,'ɡ').replace(/['’]/g,'ˈ').replace(/↓/g,DROP)
@@ -88,8 +89,9 @@ const Pronounce=(()=>{
         for(;s[0]===LONG||s[0]===DROP;s=s.slice(1))t[s[0]===LONG?'long':'drop']=true;
       }
       if(lang==='de'&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1)}
-      const next=s[0];
-      if(isVowel(c)&&next&&isVowel(next)&&(!hums.includes(s.slice(0,2)))&&(s[1]===GLIDE||!t.long&&pairs.includes(c+next))){t.glide=next;s=s.slice(s[1]===GLIDE?2:1)}
+      const next=s[0],wavy=isVowel(next??'')&&s[1]===GLIDE&&s[2]===NASAL; // A nasal glide, as in *ão*.
+      if(wavy&&isVowel(c)){t.glide=next+NASAL;s=s.slice(3)}
+      else if(isVowel(c)&&next&&isVowel(next)&&(!hums.includes(s.slice(0,2)))&&(s[1]===GLIDE||!t.long&&pairs.includes(c+next))){t.glide=next;s=s.slice(s[1]===GLIDE?2:1)}
       pieces.at(-1).push(t);
     }
     const out=pieces.filter(p=>p.length).flatMap((p,i)=>{const y=syllables(p,lang);y[0].stress=stress[i];if(tones[i]){if(y.length>1)fail('Put a dot between syllables. Each has its own tone');y[0].tone=tones[i]}return y});
@@ -164,6 +166,84 @@ const Pronounce=(()=>{
       last=s;
     });
     return [write(list)];
+  }
+  // --- Brazilian Portuguese ------------------------------------------------------------------------------------
+  // São Paulo: a tap at the end of a syllable, [h] for rr. Letters whose sound the spelling hides are listed by hand.
+  const xks=/^(t[áa]xis?|fixar?|fix[oa]s?|sexo|sexual|sexy|an[ée]xo|anexar|nexo|reflexo|complexo|conex[ãa]o|conexões|t[óo]xic[oa]s?|oxig[êe]nio|flex[íi]vel|t[óo]rax|l[áa]tex|boxe|ox[íi]toc?n?a?|sax|sex)$/,xs=/^(pr[óo]xim[oa]s?|aproximar|m[áa]xim[oa]s?|trouxe|trouxeram|aux[íi]lio|auxiliar|sintaxe)$/,
+    // Here u is heard after q or g. The spelling showed it with ü until 2009.
+    heard=/^(cinquenta|frequen\S*|sequ[eê]n\S*|sequest\S*|tranquil\S*|consequ\S*|delinqu\S*|eloqu\S*|lingui[çs]\S*|pinguim|pinguins|aguent\S*|bilíngue|equestre)$/;
+  function portuguese(word){
+    let w=word.toLowerCase().normalize('NFC');
+    if(!/^[a-zàáâãçéêíóôõúü]+$/.test(w))fail('Use Portuguese letters only');
+    if(heard.test(w))w=w.replace(/([qg])u(?=[eiéêí])/,'$1ü');
+    const soft=w;
+    const V='aeiouáâãéêíóôõú',before=c=>new RegExp(c+'(?=[eiéêí])','g');
+    if(!new RegExp('['+V+'y]').test(w))fail('A word needs a vowel');
+    // Capitals stand for sounds that a single letter does not show: S ʃ, J ʒ, N ɲ, L ʎ, H [h], Z z, K ks.
+    w=w.replace(/à/g,'a').replace(/^x/,'S').replace(/x/g,xks.test(w)?'K':xs.test(w)?'s!':'x');
+    w=w.replace(new RegExp('^((?:in)?[eê])x(?=['+V+'])'),'$1Z').replace(/^([eê])xc(?=[eiéêí])/,'$1s!').replace(/ex(?=[pctq])/g,'es').replace(/x/g,'S')
+      .replace(/ch/g,'S').replace(/nh/g,'N').replace(/lh/g,'L').replace(/ph/g,'f').replace(/th/g,'t').replace(/h/g,'').replace(/y/g,'i')
+      .replace(/rr/g,'H').replace(/^r|(?<=[nls])r/g,'H').replace(/ss/g,'s!').replace(/s?ç/g,'s!').replace(before('sc'),'s!').replace(before('c'),'s!')
+      .replace(before('qu'),'k').replace(/q(?=u)/g,'k').replace(/[cq]/g,'k').replace(before('gu'),'g').replace(/ü/g,'w');
+    // g before e and i, but not the one that came from gu.
+    {let i=0;const hard=[];for(const m of soft.matchAll(/g(u?)(?=[eiéêí])/g))hard.push(!!m[1]);w=w.replace(before('g'),()=>hard[i++]?'g':'J')}
+    w=w.replace(/j/g,'J').replace(/(?<=[kg])u(?=[aoáâãóôõ])/g,'w').replace(new RegExp('(?<=['+V+'])s(?=['+V+'])','g'),'Z').replace(/s!/g,'s').replace(/z$/,'s').replace(/z/g,'Z')
+      .replace(/([bdfgklmnpt])\1/g,'$1');
+    // A short i breaks up stops that cannot begin a syllable, as in *advogado* and *pneu*.
+    w=w.replace(/([ptkbdg])(?=[ptkbdgmnfvsZSJ])/g,(m,c,i)=>c==='k'&&w[i+1]==='s'?c:c+'I').replace(/([ptkbdg])$/,'$1I');
+    const plain={'á':'a','â':'a','ã':'a','é':'ɛ','ê':'e','í':'i','ó':'ɔ','ô':'o','õ':'o','ú':'u',I:'i'},isV=c=>!!c&&(V+'I').includes(c);
+    const chars=[...w],units=[]; // Vowels with what the letters say about them, and consonants between.
+    const accent=chars.findIndex(c=>'áâéêíóôú'.includes(c)),wave=chars.findIndex(c=>'ãõ'.includes(c));
+    for(let i=0;i<chars.length;i++){
+      const c=chars[i],next=chars[i+1];
+      if(!isV(c)){units.push({c});continue}
+      const u={v:c,at:i,s:plain[c]??c};units.push(u);
+      if('ãõ'.includes(c)){u.nasal=true;if(next&&/[eoiu]/.test(next)){u.glide=/[ei]/.test(next)?'i':'u';i++}continue}
+      // i or u after another vowel glides, unless it carries the syllable: before nh, or before l m n r z that close it.
+      if(next&&/[iu]/.test(next)&&next!==c&&!'íúI'.includes(c)){
+        const a=chars[i+2],b=chars[i+3];
+        if(!(a==='N'||a&&/[lmnr]/.test(a)&&!isV(b)||a==='s'&&!b&&/z$/.test(soft))){u.glide=next;i++;continue}
+      }
+      // m or n before a consonant or at the end makes the vowel nasal and is not a sound of its own.
+      if((next==='m'||next==='n')&&!isV(chars[i+2])&&chars[i+2]!=='w'){
+        u.nasal=true;const end=/^s?$/.test(chars.slice(i+2).join(''));
+        if(end&&next==='m'||end&&/s$/.test(w)&&/[eé]/.test(c))if(/[eéê]/.test(c)){u.glide='i';u.s='e'}else if(c==='a')u.glide='u';
+        i++;
+      }else if(next==='l'&&!isV(chars[i+2])){u.glide='u';u.dark=true;i++}
+    }
+    if(/^muit[oa]s?$/.test(soft))units.find(u=>u.v).nasal=true; // Nasal although nothing shows it.
+    // Where the stress falls: a written accent, else a tilde, else by the ending.
+    const vs=units.filter(u=>u.v),given=accent>=0?accent:wave;
+    let main=vs.findIndex(u=>u.at===given);
+    if(main<0){const n=vs.length;main=n>1&&/([aeo]|am|em|en)s?$/.test(soft)&&!vs[n-1].glide||n>1&&/(am|em|ens)$/.test(soft)?n-2:n-1}
+    // i or u before another vowel glides after the stress, as in *história*.
+    vs.forEach((u,k)=>{const j=units.indexOf(u),n=units[j+1];if(k>main&&/[iu]/.test(u.v)&&n?.v&&!u.glide&&!u.nasal){units[j]={c:u.v==='i'?'j':'w'}}});
+    const stressed=vs[main],finals=vs.at(-1),single={S:'ʃ',J:'ʒ',N:'ɲ',L:'ʎ',H:'h',Z:'z',r:'ɾ',g:'ɡ'};
+    const build=open=>{
+      const tokens=[];
+      units.forEach((u,j)=>{
+        const next=units[j+1];
+        if(u.c==='K'){tokens.push({s:'k'},{s:'s'});return}
+        if(u.c){
+          const front=next?.v?/[iíI]/.test(next.v)||next===finals&&next!==stressed&&next.v==='e'&&!next.glide&&!next.nasal:next?.c==='j';
+          const voiced=u.c==='s'&&next?.c&&/[bdgvZJmnNlLH]/.test(next.c)&&j&&units[j-1].v;
+          tokens.push({s:front&&u.c==='t'?'t͡ʃ':front&&u.c==='d'?'d͡ʒ':voiced?'z':single[u.c]??u.c});return;
+        }
+        let s=u.s;const t={};
+        const nose=u.nasal||u===stressed&&/[mnN]/.test(next?.c??'')&&!u.glide;
+        if(u===stressed){t.stress=1;if(open&&/[eo]/.test(u.v)&&!nose)s=u.v==='e'?'ɛ':'ɔ'}
+        else if(u===finals&&!u.nasal&&!u.glide&&/[eoa]/.test(u.v))s={e:'i',o:'u',a:'ɐ'}[u.v];
+        if(nose)s=({a:'ɐ','ɛ':'e','ɔ':'o'}[s]??s)+NASAL;
+        t.s=s;if(u.glide)t.glide=u.glide+(u.nasal?NASAL:'');
+        tokens.push(t);
+      });
+      return write(syllables(tokens,'pt'));
+    };
+    // Without an accent mark the spelling does not show whether a stressed e or o is open. Common endings do.
+    const next=units[units.indexOf(stressed)+1],doubt=/[eo]/.test(stressed.v)&&!stressed.nasal&&!/[mnN]/.test(next?.c??'')&&(!stressed.glide||stressed.dark);
+    if(!doubt)return [build(false)];
+    const open=/(el|éis|ol|osa|osas|osos|ela|elas|ola|olas|ora|oras|ete|ote|ede|ove|obre|orte|erto|erta|esta|estas|ogos|ovos)$/.test(soft);
+    return [...new Set([build(open),build(!open)])];
   }
   // --- French --------------------------------------------------------------------------------------------------
   // The dictionary is stored like the English one. A plural that sounds like its singular is left out.
@@ -359,8 +439,30 @@ const Pronounce=(()=>{
     return out;
   })();
   const TONES={1:[5],2:[3,5],3:[2,1,4],4:[5,1]}, half=[2,1], accents={'\u0304':1,'\u0301':2,'\u030c':3,'\u0306':3,'\u0300':4};
+  // Zhuyin (Bopomofo) spells the same syllables, so it is turned into pinyin with tone numbers. Here no mark means the first tone,
+  // and a dot, before or after, means a weak one.
+  const heads2=Object.fromEntries('ㄅb ㄆp ㄇm ㄈf ㄉd ㄊt ㄋn ㄌl ㄍg ㄎk ㄏh ㄐj ㄑq ㄒx ㄓzh ㄔch ㄕsh ㄖr ㄗz ㄘc ㄙs'.split(' ').map(x=>[x[0],x.slice(1)]));
+  const rimes=Object.fromEntries('ㄚa ㄛo ㄜe ㄞai ㄟei ㄠao ㄡou ㄢan ㄣen ㄤang ㄥeng ㄦer ㄧi ㄧㄚia ㄧㄛio ㄧㄝie ㄧㄠiao ㄧㄡiu ㄧㄢian ㄧㄣin ㄧㄤiang ㄧㄥing ㄨu ㄨㄚua ㄨㄛuo ㄨㄞuai ㄨㄟui ㄨㄢuan ㄨㄣun ㄨㄤuang ㄨㄥong ㄩü ㄩㄝüe ㄩㄢüan ㄩㄣün ㄩㄥiong'.split(' ').map(x=>{const [,z,p]=/^([ㄅ-ㄯ]+)(.+)$/.exec(x);return [z,p]}));
+  const alone={i:'yi',in:'yin',ing:'ying',iu:'you',iong:'yong',u:'wu',ui:'wei',un:'wen',ong:'weng'}, marks={'ˉ':1,'ˊ':2,'ˇ':3,'ˋ':4,'˙':5};
+  function zhuyin(word){
+    const w=word.replace(/[’']/g,' ').replace(/[‧·•]/g,'˙').replace(/ˎ|`/g,'ˋ').replace(/ˆ/g,'ˇ').replace(/一/g,'ㄧ').trim(),out=[];
+    let rest=w;
+    while(rest=rest.trimStart()){
+      const [all,dot,head='',rime='',mark]=/^(˙)?([ㄅ-ㄙ])?(ㄦ|[ㄧㄨㄩ]?[ㄚ-ㄤㄥ]?)([ˉˊˇˋ]|˙(?![ㄅ-ㄩ]))?/.exec(rest);
+      const r=rime===''&&/[ㄓ-ㄙ]/.test(head)?'i':rimes[rime]; // A dot between two syllables belongs to the second, as in print.
+      if(!all||r==null||dot&&mark)fail(marks[rest[0]]?'A tone mark goes after its Zhuyin syllable':'“'+rest+'” is not in Zhuyin spelling');
+      let s=heads2[head]??'';
+      if(s)s+=/^[jqx]$/.test(s)?r.replace('ü','u'):r;
+      else s=alone[r]??(r[0]==='i'?'y'+r.slice(1):r[0]==='u'?'w'+r.slice(1):r[0]==='ü'?'yu'+r.slice(1):r);
+      if(s==='er'&&out.length&&!mark&&!dot&&!/\s$/.test(w.slice(0,w.length-rest.length)))fail('Words that end in -r, such as ㄏㄨㄚㄦ, do not work yet');
+      if(!pinyin[s])fail('“'+all+'” is not a Chinese syllable');
+      out.push(s+(dot?5:marks[mark]??1));rest=rest.slice(all.length);
+    }
+    return out.join('');
+  }
   function chinese(word){
-    if(/\p{Script=Han}/u.test(word))fail('Type Chinese in pinyin, such as nǐ hǎo or ni3 hao3. Characters need a dictionary');
+    if(/[\u3105-\u312f]/.test(word))word=zhuyin(word);
+    if(/\p{Script=Han}/u.test(word))fail('Type Chinese in pinyin, such as nǐ hǎo or ni3 hao3, or in Zhuyin, such as ㄋㄧˇ ㄏㄠˇ. Characters need a dictionary');
     const w=word.toLowerCase().replace(/u:|v/g,'ü').normalize('NFD').replace(/[’'´\u2019\s·-]+/g,"'"),letters=[];
     // Letters, each with the tone mark on it, a tone number after it, or a break before it.
     let brk=false;
@@ -465,6 +567,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {vowels,consonants,hums,isVowel,read,write,english,chinese,korean,spanish,french,german,germanForms,greek,japanese,fromArpa};
+  return {vowels,consonants,hums,isVowel,read,write,english,chinese,zhuyin,korean,spanish,portuguese,french,german,germanForms,greek,japanese,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;
