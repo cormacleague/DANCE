@@ -272,3 +272,5 @@ function openWord(data,file){
 update();
 const asked=new URLSearchParams(location.search).get('word');
 if(Object.hasOwn(TractWords,asked??''))start(asked,TractWords[asked]);
+const vowel=Vowels.find(new URLSearchParams(location.search).get('vowel'));
+if(vowel&&!word){p={...vowel.posture};update();get('status').textContent='Posture for /'+vowel.symbol+'/ from the vowel chart.'}

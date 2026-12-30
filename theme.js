@@ -63,6 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
     gl05: 'Gestural coordination',
     gl06: 'Gestural score editor',
     gl07: 'Articulatory setting',
+    gl08: 'Vowel chart',
     scope: 'EMA recording viewer'
   };
   for (const [id, name] of Object.entries(labs)) {

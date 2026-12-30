@@ -24,6 +24,7 @@ jobs:
       - run: node tests/physics.cjs
       - run: node gl05/check.cjs
       - run: node gl07/check.cjs
+      - run: node gl08/check.cjs
       - run: node scope/check.cjs
       - run: node scope/analysis-check.cjs
       - run: node tests/link.cjs
@@ -38,4 +39,5 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser.py
       - run: python gl05/browser.py
+      - run: python gl08/browser.py
       - run: python scope/browser.py

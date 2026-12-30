@@ -33,7 +33,7 @@ with sync_playwright() as pw:
             page.set_viewport_size({'width':width,'height':850})
             trigger=page.locator('.lab-switch summary')
             trigger.click()
-            expect(page.locator('.lab-switch nav a')).to_have_count(7)
+            expect(page.locator('.lab-switch nav a')).to_have_count(8)
             expect(page.locator('.lab-switch a[aria-current]')).to_have_attribute('href',f'../{lab}/index.html')
             box=page.locator('.lab-switch nav').bounding_box()
             assert box and box['x']>=0 and box['x']+box['width']<=width,lab
