@@ -24,7 +24,24 @@ near(flat.mean_mm,-3);near(flat.sd_mm,0);
 assert.equal(flat.flags,'no_directional_motion');
 for(const key of ['peak_ms','onset_ms','offset_ms','duration_ms'])assert.equal(flat[key],null);
 const clipped=M.measure(d,{...a,start:2,end:4},20).summary;
-assert.equal(clipped.duration_ms,null);assert(clipped.flags.includes('left_clipped')&&clipped.flags.includes('right_clipped'));
+assert.equal(clipped.duration_ms,null);assert(clipped.flags.includes('peak_at_edge'));assert(clipped.flags.includes('left_clipped')&&clipped.flags.includes('right_clipped'));
+// A window that stops before the true peak (180 ms) must not report landmarks.
+const smooth=create(Array.from({length:81},(_,i)=>{
+  const u=Math.min(160,Math.max(0,i*5-100));return .15*(u/2-80/Math.PI/2*Math.sin(Math.PI*u/80));
+}),5);
+const whole=M.measure(smooth,{...a,end:80},20).summary;
+assert.equal(whole.flags,'ok');near(whole.peak_ms,160);
+// Exact 20% crossing of a sine-squared speed profile. The recording starts at -20 ms.
+assert(Math.abs(whole.onset_ms-(80+160/Math.PI*Math.asin(Math.sqrt(.2))))<.3);
+for(const end of [26,28,32,35]){
+  const s=M.measure(smooth,{...a,end},20).summary;
+  assert(s.flags.includes('peak_at_edge')&&s.flags.includes('right_clipped'));
+  for(const key of ['peak_ms','peak_speed_mm_s','threshold_mm_s','onset_ms','offset_ms','duration_ms'])assert.equal(s[key],null);
+  assert.equal(M.compare(smooth,[{...a,end},{...a,end:80}],20).onsetLag,null);
+}
+// Past the peak, the onset is safe even though the offset is missing.
+const past=M.measure(smooth,{...a,end:40},20).summary;
+near(past.onset_ms,whole.onset_ms);assert.equal(past.offset_ms,null);assert(!past.flags.includes('peak_at_edge'));
 const double=M.measure(create([...pulse,...pulse.map(v=>v+6)]),{...a,end:13},50).summary;
 assert(double.flags.includes('multiple_bouts')&&double.flags.includes('tied_peak'));near(double.peak_ms,10);
 for(const key of ['mean_mm','onset_ms','offset_ms','peak_speed_mm_s'])

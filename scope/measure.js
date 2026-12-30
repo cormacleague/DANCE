@@ -4,6 +4,7 @@ const MeasurePanel=(()=>{
   let sweep=[];
   let data,windows,result;
   const warnings={
+    peak_at_edge:'The highest speed is at the edge of the window, so the true peak may lie outside. No landmarks are reported.',
     no_directional_motion:'No motion in this direction.',
     left_clipped:'Onset missing. Extend the window earlier.',
     right_clipped:'Offset missing. Extend the window later.',

@@ -35,6 +35,19 @@ for(const text of [csv,csv.replaceAll(',','\t')]){
 }
 for(const bad of ['TT_x','time_ms',',4,',',8,8'])assert.throws(()=>M.readCSV(csv.replace(bad,',')));
 assert.throws(()=>M.readCSV(csv.replace('5,8,8','6,8,8')));
+// Rounded stamps from common and awkward rates, over a long recording.
+const table=times=>'time_ms,TT_x,TT_y\n'+times.map(t=>t+',0,1').join('\n');
+for(const hz of [60,100,120,145.65,200,240,300,400,500,1250])for(const places of [1,2,3,4,6]){
+  const d=M.readCSV(table(Array.from({length:5000},(_,i)=>(-300+i*1000/hz).toFixed(places))));
+  assert(Math.abs(d.dt*hz/1000-1)<1e-4,hz+' Hz, '+places+' places: '+d.dt);
+}
+// Gaps, repeats and drift are still refused, and the message names the line.
+const even=Array.from({length:1000},(_,i)=>(i*1000/240).toFixed(3));
+for(const [times,line] of [[even.filter((_,i)=>i!==500),502],[even.filter((_,i)=>i!==1),3],[even.toSpliced(700,0,even[700]),703]])
+  assert.throws(()=>M.readCSV(table(times)),RegExp('Check line '+line+'$'));
+assert.throws(()=>M.readCSV(table(even.map((t,i)=>(+t+(i/100)**2*.02).toFixed(3)))),/uniformly/);
+assert.throws(()=>M.readCSV(table(['0','4','8','13'])),/uniformly/);
+assert.throws(()=>M.readCSV(table(['0','.005','.01'])),/time is in ms/);
 const signal=Float32Array.from({length:1024},(_,i)=>Math.cos(2*Math.PI*i*20/1024));
 const spectrum=M.spectrum(signal,512);
 assert.equal(spectrum.indexOf(Math.max(...spectrum)),20);near(spectrum[20],0,1e-5);

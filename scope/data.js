@@ -29,7 +29,7 @@ const MotionData=(()=>{
       const r=m.at(t);
       return {points:lips(r.z,r.jaw),tasks:{closure:r.z,jaw:r.jaw,aperture:6-r.z},command:{closure:6*r.a}};
     });
-    return {frames:series(trial),reference:series(ref),compare:'Reference',name:'Boundary timing',
+    return {frames:series(trial),reference:series(ref),compare:'Reference',name:'Phrase boundaries',
       note:'The lips start 6 mm apart. Motion is vertical. Horizontal positions and jaw origin are schematic.'};
   }
   function sharing(rows){
@@ -81,6 +81,27 @@ const MotionData=(()=>{
       name:'Speaker '+p.speaker+' · '+(p.reverse?'EN → FR':'FR → EN'),scalar:true,means:people[p.speaker],
       note:'Wilson & Gick (2014), Table 2. Measured means anchor the simulated paths. These distances use different origins. The step model has no finite velocity at the jump.',step:p.model==='step'};
   }
+  // Time stamps are often rounded on export. Take the step from the whole
+  // recording, since a rounded first step would drift. Allow for the rounding.
+  function timeAxis(cells){
+    const times=cells.map(Number),n=times.length;
+    const bad=times.findIndex((t,i)=>!cells[i]||!Number.isFinite(t)||Math.abs(t)>1e9);
+    if(bad>=0)throw Error('Missing or invalid sample on line '+(bad+2));
+    const dt=(times[n-1]-times[0])/(n-1);
+    const steps=times.slice(1).map((t,i)=>t-times[i]);
+    const typical=[...steps].sort((a,b)=>a-b)[steps.length>>1];
+    const places=Math.max(...cells.map(c=>{
+      const [,digits='',power='0']=/^[^.e]*(?:\.(\d*))?(?:e(.+))?$/i.exec(c)??[];
+      return digits.length-power;
+    }));
+    // Cap the allowance, so whole-ms stamps cannot hide an uneven recording.
+    const slack=1.01*Math.max(.001,typical*.001,Math.min(10**-places,.1,typical/4));
+    let wrong=steps.findIndex(s=>Math.abs(s-typical)>2*slack)+1;
+    if(!wrong)wrong=Math.max(0,times.findIndex((t,i)=>Math.abs(t-times[0]-i*dt)>slack));
+    if(wrong)throw Error('Expected uniformly spaced time in ms with no gaps. Check line '+(wrong+2));
+    if(dt<.1||dt>1000)throw Error('Expected 0.1 to 1000 ms between samples. Check that time is in ms.');
+    return {start:times[0],dt};
+  }
   function readCSV(text){
     if(text.length>5000000)throw Error('Use a recording under 5 MB.');
     const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/);
@@ -90,17 +111,12 @@ const MotionData=(()=>{
     const keys=Object.keys(sensors).filter(k=>fields.includes(k+'_x')&&fields.includes(k+'_y'));
     if(!fields.includes('time_ms')||!keys.length||fields.length!==1+2*keys.length||new Set(fields).size!==fields.length)
       throw Error('Use time_ms and complete sensor pairs such as TT_x,TT_y. Remove unrelated columns.');
-    let start,dt;
+    const {start,dt}=timeAxis(lines.map(line=>(line.split(sep)[fields.indexOf('time_ms')]??'').trim()));
     const frames=lines.map((line,i)=>{
       const cells=line.split(sep);
       if(cells.length!==fields.length||cells.some(v=>!/^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i.test(v.trim())||!Number.isFinite(+v)))
         throw Error('Missing or invalid sample on line '+(i+2));
       const val=k=>+cells[fields.indexOf(k)];
-      const t=val('time_ms');
-      if(i===0)start=t;
-      if(i===1)dt=t-start;
-      if(Math.abs(t)>1e9||i&&(dt<.1||dt>1000||Math.abs(t-start-i*dt)>Math.max(.001,dt*.001)))
-        throw Error('Expected uniformly spaced time in ms with no gaps. Check line '+(i+2));
       const points={};
       for(const k of keys){
         points[k]=[val(k+'_x'),val(k+'_y')];

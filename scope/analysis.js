@@ -35,8 +35,8 @@ const EMAAnalysis=(()=>{
     const sign=direction==='rise'?1:-1;
     const speeds=vel.map(v=>sign*v);
     const maximum=Math.max(...speeds);
-    const peak=maximum>0?speeds.indexOf(maximum):null;
-    const threshold=peak==null?null:maximum*percent/100;
+    let peak=maximum>0?speeds.indexOf(maximum):null;
+    let threshold=peak==null?null:maximum*percent/100;
     const warnings=[];
     let onset=null,offset=null;
     if(peak==null)warnings.push('no_directional_motion');
@@ -49,6 +49,12 @@ const EMAAnalysis=(()=>{
       if(h<n-1)offset=cross(h);else warnings.push('right_clipped');
       if(speeds.some((v,i)=>(i<l||i>h)&&v>=threshold))warnings.push('multiple_bouts');
       if(speeds.lastIndexOf(maximum)!==peak)warnings.push('tied_peak');
+      // Speed may still be rising where the window stops, so the true peak is
+      // unknown. Every landmark depends on it. Report none.
+      if(speeds[0]===maximum||speeds[n-1]===maximum){
+        warnings.push('peak_at_edge');
+        peak=threshold=onset=offset=null;
+      }
     }
     const mean=pos.reduce((a,b)=>a+b)/n;
     const sd=Math.sqrt(pos.reduce((ss,v)=>ss+(v-mean)**2,0)/(n-1));
