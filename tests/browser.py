@@ -159,6 +159,7 @@ with sync_playwright() as pw:
     page.goto((ROOT / 'index.html').as_uri())
     expect(page.locator('main')).to_contain_text('Dynamic Articulatory Network and Coordination Environment')
     expect(page.locator('#ipa a[href="./gl08/index.html"]')).to_have_count(1)
+    expect(page.locator('header').get_by_role('link', name='IPA chart')).to_have_attribute('href', './gl08/index.html')
     expect(page.locator('#experiments a[href="./gl08/index.html"]')).to_have_count(0)
     expect(page.locator('#experiments .list a')).to_have_count(7)
     expect(page.locator('footer #labTheme select')).to_have_count(1)

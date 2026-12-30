@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
   ipa.className = 'lab-ipa';
   ipa.href = '../gl08/index.html';
   ipa.textContent = 'IPA chart';
-  if (menu.dataset.lab === 'gl08') ipa.setAttribute('aria-current', 'page');
+  if (['gl08', 'gl09'].includes(menu.dataset.lab)) ipa.setAttribute('aria-current', 'page');
   menu.before(ipa);
   const close = () => { menu.open = false };
   document.addEventListener('click', e => {

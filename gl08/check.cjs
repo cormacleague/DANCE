@@ -4,8 +4,8 @@
 const assert=require('node:assert/strict');
 const G=require('../gl04/geometry.js'),A=require('../audio/engine.js'),V=require('./model.js');
 const close=(a,b,tol,what)=>assert(Math.abs(a-b)<=tol,what+': '+a+' vs '+b);
-assert.equal(V.list.length,25);
-assert.equal(new Set(V.list.map(v=>v.symbol)).size,25);
+assert.equal(V.list.length,28);
+assert.equal(new Set(V.list.map(v=>v.symbol)).size,28);
 const waves=new Set(), got={};
 for(const v of V.list){
   const r=V.measure(G,v), p=v.posture; // measure() rejects settings outside the sliders.
@@ -29,7 +29,7 @@ for(const v of V.list){
   assert(rms>.01&&rms<.5&&sound.every(x=>Math.abs(x)<.81),'/'+v.symbol+'/ level '+rms);
   waves.add(Buffer.from(A.wav(sound)).toString('base64'));
 }
-assert.equal(waves.size,25);
+assert.equal(waves.size,28);
 // F1 rises from close to open. F2 is higher in front than in back.
 for(const s of ['ieɛa','yøœɶ','ɯɤʌɑ','uoɔɒ'])
   for(let i=1;i<4;i++)assert(got[s[i]].formants[0]>got[s[i-1]].formants[0]+50,s);
@@ -37,6 +37,8 @@ for(const s of ['ɨəɜɐ','iɪɛæ'])for(let i=1;i<4;i++)assert(got[s[i]].forma
 for(const s of ['iɨɯ','yʉu','ɪʏʊ'])for(let i=1;i<3;i++)assert(got[s[i]].formants[1]<got[s[i-1]].formants[1]-200,s);
 // The first 16 vowels keep their sources. Every other vowel names one.
 assert(V.list.every((v,i)=>(v.source==='Catford 2001')===(i<16)));
+// Three targets are estimates: halfway, in log frequency, between the front and back vowels beside them.
+for(const [a,s,b] of ['eɘɤ','øɵo','œɞɔ'])V.find(s).reference.forEach((f,i)=>assert.equal(f,Math.round(Math.sqrt(V.find(a).reference[i]*V.find(b).reference[i])),s));
 for(const [f,b] of ['iɯ','yu','eɤ','øo','ɛʌ','œɔ','aɑ','ɶɒ'])assert(got[f].formants[1]>got[b].formants[1]+400,f+b);
 // Wider slider ranges leave the published presets where docs/geometry.md lists them.
 const listed={Neutral:[586,1776],'High front':[320,2275],'High back':[361,936],'Low back':[687,1313],'Tip constriction':[387,1737],'Rounded lips':[296,1501]};
@@ -71,4 +73,4 @@ assert.throws(()=>G.shape({...G.neutral,place:59}));for(const front of [-1,13])a
   assert.deepEqual(Buffer.from(A.wav(sound)),Buffer.from(A.wav(A.render(m.frames.map(f=>f.areas)))));
   assert.throws(()=>V.move(G,V.find('a'),V.find('i'),10));
 }
-console.log('PASS 25 vowel postures, formants, sound, movements, slider limits and unchanged presets');
+console.log('PASS 28 vowel postures, formants, sound, movements, slider limits and unchanged presets');

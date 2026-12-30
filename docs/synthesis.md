@@ -6,7 +6,13 @@ The three browser labs synthesize a voiced preview locally. No recording, traine
 
 [PT-oral/1](../audio/engine.js) adapts the normalized Liljencrants–Fant source and oral waveguide of [Pink Trombone 1.1 by Neil Thapen](https://github.com/IMAGINARY/pink-trombone/blob/dd2e9447e1e101139aa37a949dd1e6f2ba0842b6/index.html). The original copyright and MIT permission notice appear in the engine file. No vendor scripts, noise library, or upstream interface are included.
 
-DANCE fixes Rd at 1.2, uses constant F0, and removes the nasal branch, random modulation, turbulence, and release transients. The waveguide runs twice per 44.1 kHz sample. Adjacent areas A and B give reflection (A−B)/(A+B), with glottal reflection 0.75, lip reflection −0.85, and propagation factor 0.999. Areas interpolate linearly between 1 ms frames. We average the two lip outputs, block DC, apply a fixed soft limiter, and taper the first and last 10 ms. WAV export uses the same signal as playback, quantized to 16-bit mono. The screen cursor follows the audio clock on dynamic trials. Device output latency may shift perceived synchrony.
+DANCE fixes Rd at 1.2, uses constant F0, and removes random modulation and release transients. The nasal branch is used only by the consonant chart. Turbulence is off except in the [consonant chart](consonants.md), described below. The waveguide runs twice per 44.1 kHz sample. Adjacent areas A and B give reflection (A−B)/(A+B), with glottal reflection 0.75, lip reflection −0.85, and propagation factor 0.999. Areas interpolate linearly between 1 ms frames. We average the two lip outputs, block DC, apply a fixed soft limiter, and taper the first and last 10 ms. WAV export uses the same signal as playback, quantized to 16-bit mono. The screen cursor follows the audio clock on dynamic trials. Device output latency may shift perceived synchrony.
+
+## Noise and voicing
+
+The [consonant chart](consonants.md) also passes three levels per millisecond: voicing, breath, and hiss. Voicing scales the glottal source. Breath enters at the glottis and hiss just in front of the narrowest section. Both are white noise from a fixed seed, through a band-pass filter with Q 0.5 at 500 Hz (breath) or 1000 Hz (hiss), so repeated runs are identical. All other pages pass no levels, and their sound is unchanged. Levels come from estimated air pressure, not from this engine.
+
+Nasal consonants also pass the area of the opening to the nose. The nose joins the mouth at section 17 and has 28 sections, with Pink Trombone's diameters read as centimeters. At the junction, pressure is shared and flow is conserved. If the opening stays shut, the output is identical to the engine without a nose. The mouth and nose outputs are added.
 
 ## Area inputs
 

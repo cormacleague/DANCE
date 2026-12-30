@@ -1,7 +1,7 @@
 'use strict';
 // Vowel postures for the GL-04/2 tract. Sources and fitting: docs/vowels.md
 const Vowels=(()=>{
-  const MODEL='GL-08/2'; // Version 2 adds nine vowels. The first 16 are unchanged.
+  const MODEL='GL-08/3'; // Version 3 adds three vowels with estimated targets. The first 25 are unchanged.
   // Symbol, height, backness, rounded (null where the IPA does not specify it), reference F1 and F2 (Hz), then the fitted
   // jaw, root, body, place, front, lip and extension settings.
   const rows=[
@@ -29,10 +29,13 @@ const Vowels=(()=>{
     ['ʉ','close','central',1,262,1257, -1,-1,8,101,0,3,3],
     ['ə','mid','central',null,414,1516, 2,5,16,96,0,2,0],
     ['ɜ','open-mid','central',0,565,1462, 5,3,15,98,0,8,0],
-    ['ɐ','near-open','central',null,648,1405, 6,-1,14,96,0,10,0]
+    ['ɐ','near-open','central',null,648,1405, 6,-1,14,96,0,10,0],
+    ['ɘ','close-mid','central',0,424,1736, 1,3,15,107,0,3,0],
+    ['ɵ','close-mid','central',1,365,1103, 0,-5,13,103,0,5,2],
+    ['ɞ','open-mid','central',1,541,1094, 5,-4,15,96,0,8,3]
   ];
   // Where each reference comes from. They are different kinds of value: see docs/vowels.md
-  const sources=[['ɪʊæ','Peterson & Barney 1952'],['ɨʉ','Arnaud et al. 2018'],['ʏəɜɐ','Schwartz et al. 1997']];
+  const sources=[['ɪʊæ','Peterson & Barney 1952'],['ɨʉ','Arnaud et al. 2018'],['ʏəɜɐ','Boë et al. 2002'],['ɘɵɞ','Our estimate']];
   const list=rows.map(([symbol,height,back,rounded,f1,f2,jaw,root,body,place,front,lip,extension])=>({
     symbol,height,back,rounded:!!rounded,paired:rounded!==null,reference:[f1,f2],
     source:sources.find(([s])=>s.includes(symbol))?.[1]??'Catford 2001',

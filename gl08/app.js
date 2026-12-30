@@ -22,9 +22,7 @@ function chart(){
   for(const i of [0,1,2])html+='<path vector-effect="non-scaling-stroke" d="M'+xs(9)[i]+' 9L'+xs(90)[i]+' 90"/>';
   html+='</g></svg>';
   for(const [h,t] of [['close','Close'],['close-mid','Close-mid'],['open-mid','Open-mid'],['open','Open']])html+='<i style="left:0;top:'+heights[h]+'%">'+t+'</i>';
-  const faint=[['ɘ','close-mid','-'],['ɵ','close-mid','+'],['ɞ','open-mid','+']];
   const at=(y,u,side)=>'calc('+across(y,u)+'% '+(side||'+')+' '+(side?'var(--pair)':'0px')+')';
-  for(const [s,h,side] of faint)html+='<span aria-hidden="true" style="left:'+at(heights[h],.5,side)+';top:'+heights[h]+'%">'+s+'</span>';
   get('chart').innerHTML=html;
   for(const v of Vowels.list){
     const b=document.createElement('button'), y=heights[v.height];
@@ -36,24 +34,6 @@ function chart(){
 }
 const signed=x=>(Math.round(x)>0?'+':Math.round(x)<0?'−':'')+Math.abs(Math.round(x))+'%';
 const hz=x=>Math.round(x)+' Hz';
-const place=s=>s<66?'pharynx':s<72?'top of the pharynx':s<85?'soft palate':s<92?'back of the hard palate':'hard palate';
-function tractView(tract,posture){
-  const xy=(x,y)=>[(118+2.86*x).toFixed(1),(303+2.86*y).toFixed(1)];
-  const rows=tract.rows, hi=rows.map(r=>xy(r.x,r.y)), lo=rows.map(r=>xy(r.lx,r.ly));
-  const rest=Geometry.shape({...Geometry.neutral,extension:Math.round(posture.extension)}).rows.map(r=>xy(r.lx,r.ly));
-  const front=rows.findIndex(r=>r.wall>=151), lip=rows.findIndex(r=>r.wall>=157), top=hi.at(-1), mid=lo[front];
-  const path=(a,attrs)=>'<path d="M'+a.join(' L')+'" '+attrs+'/>', label=(x,y,s)=>'<text x="'+x+'" y="'+y+'">'+s+'</text>';
-  // Keep the label inside the tongue in every posture.
-  const deep=rows.find(r=>r.wall>=66), len=Math.hypot(deep.lx-deep.x,deep.ly-deep.y);
-  const within=xy(deep.lx+20*(deep.lx-deep.x)/len,deep.ly+20*(deep.ly-deep.y)/len);
-  get('tract').innerHTML=
-    '<path d="M118 66 Q190 12 283 22 L'+top[0]+' 22 L'+top+' L'+hi.slice(0,-1).reverse().join(' L')+' L76 300 L76 134 Q77 99 118 66" fill="var(--bone)"/>'+
-    '<path d="M'+lo.slice(0,front+1).join(' L')+' Q'+(mid[0]-10)+' '+(+mid[1]+45)+' 274 '+(178+4*posture.jaw)+' Q184 208 '+(+lo[0][0]+36)+' 301 Z" fill="var(--tissue)" opacity=".85"/>'+
-    path([...hi,...lo.slice().reverse()],'fill="var(--air)"')+path(hi,'fill="none" stroke="var(--ink)" stroke-width="3"')+
-    path(lo,'fill="none" stroke="var(--rose,#973f56)" stroke-width="3"')+path(rest,'fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="4 4"')+
-    path([hi[lip],top],'stroke="var(--rose,#a54253)" stroke-width="6"')+path(lo.slice(lip),'fill="none" stroke="var(--rose,#a54253)" stroke-width="6" stroke-linejoin="round"')+
-    label(250,36,'Palate')+'<text text-anchor="middle" x="'+within[0]+'" y="'+within[1]+'">Tongue</text>'+label(100,320,'Glottis')+label(290,300,'Dashed: neutral posture');
-}
 const PATH=5; // ms between formant points along a movement
 let spot;
 function plot(){
@@ -96,7 +76,7 @@ function choose(v){
   get('shape').textContent='The tongue comes closest at the '+place(r.narrow.wall)+', with a gap of '+r.narrow.gap.toFixed(1)+' mm. The lips are '+r.lips.gap.toFixed(1)+' mm apart'+(v.rounded?' and protruded.':'.');
   get('fit').textContent=r.error.some(e=>Math.abs(e)>5)?'The model does not reach this vowel closely. Expect the sound to be off.'+(Vowels.merged(DanceAudio.resonances(r.tract.areas),r.formants)?' In the sound, F1 and F2 blur into one broad peak.':''):'';
   get('open').href='../gl04/index.html?vowel='+encodeURIComponent(v.symbol);
-  tractView(r.tract,v.posture);plot();
+  tractView(get('tract'),r.tract,v.posture);plot();
 }
 function start(from,to){
   sound.stop();chosen=from;
@@ -119,7 +99,7 @@ function show(t){
   get('facts').tBodies[0].innerHTML=['F1','F2'].map((n,i)=>row(n,[path[0],path[k],path.at(-1)].map(p=>hz(p[i])))).join('');
   const narrow=f.minima.slice(0,3).reduce((a,b)=>a.raw<=b.raw?a:b);
   get('shape').textContent='The tongue comes closest at the '+place(narrow.wall)+', with a gap of '+narrow.gap.toFixed(1)+' mm. The lips are '+f.minima[3].gap.toFixed(1)+' mm apart.';
-  tractView(f,glide.postures[time]);spot?.(path[k]);
+  tractView(get('tract'),f,glide.postures[time]);spot?.(path[k]);
 }
 for(const v of Vowels.list)get('to').add(new Option(v.symbol+'  '+v.name,v.symbol));
 get('to').onchange=()=>{const moving=!!Vowels.find(get('to').value)&&get('to').value!==chosen.symbol;choose(chosen);if(moving)get('hear').click()};
