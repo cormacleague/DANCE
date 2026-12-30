@@ -1,0 +1,77 @@
+/* What the two high-contrast themes share: thicker traces, larger markers, stronger labels, borders, and focus.
+   theme.css imports this file. The movement viewer has its own shadow root, so it loads the file again and sets .contrast.
+   These are styles only. Switching themes never redraws or resets a simulation. See docs/themes.md. */
+:is(:root[data-theme^="contrast"],.contrast) {--edge:var(--ink)}
+
+/* Traces, outlines, and gesture boundaries. Grid lines and the logo keep their width. */
+:is(:root[data-theme^="contrast"],.contrast) svg:not(.logo,.mark,.art *) :is(path,polyline,line,circle):not([stroke="var(--grid)"],[stroke="var(--air)"]) {
+  &[stroke-width="1.2"] {stroke-width:2.2}
+  &[stroke-width="1.4"] {stroke-width:2.4}
+  &[stroke-width="1.5"] {stroke-width:2.6}
+  &[stroke-width="1.8"] {stroke-width:3}
+  &[stroke-width="2"] {stroke-width:3.4}
+  &:is([stroke-width="2.3"],[stroke-width="2.4"]) {stroke-width:3.8}
+  &:is([stroke-width="2.5"],[stroke-width="2.6"]) {stroke-width:4}
+  &[stroke-width="3"] {stroke-width:4.6}
+  &[stroke-width="4"] {stroke-width:6}
+  &[stroke-width="6"] {stroke-width:8}
+  &[opacity=".3"] {opacity:.65}
+  &[stroke-opacity] {stroke-opacity:1}
+  &[fill-opacity=".09"] {fill-opacity:.2}
+}
+:root[data-theme^="contrast"] svg g[opacity=".23"] {opacity:.6}
+/* Articulator and measurement markers. */
+:is(:root[data-theme^="contrast"],.contrast) svg:not(.logo,.mark,.art *) circle {
+  &[r="3"] {r:4.5px}
+  &[r="4"] {r:6px}
+  &[r="5"] {r:7px}
+  &[r="6"] {r:8px}
+  &[r="7"] {r:9.5px}
+  &[r="8"] {r:10.5px}
+}
+:root[data-theme^="contrast"] #handles circle {stroke-width:5}
+
+/* Axis labels and readouts. */
+:is(:root[data-theme^="contrast"],.contrast) svg:not(.ipa *) text {font-weight:700}
+:is(:root[data-theme^="contrast"],.contrast) svg:not(.ipa *) text:not([fill]) {fill:var(--ink)}
+.contrast svg text[font-size="11"] {font-size:12px}
+.contrast svg text[font-size="13"] {font-size:14.5px}
+:is(:root[data-theme^="contrast"],.contrast) :is(output,dd,.stats b,#results b,#difference,#formants,#read,#stamp,#inspect,#ticks,.gutter,.lane>span,.places,.key,.legend,#chart i) {font-weight:700; color:var(--ink)}
+:root[data-theme^="contrast"] :is(#sites b,td) {font-weight:700}
+
+/* Control boundaries. The second pixel is an inset shadow, so nothing moves. */
+:is(:root[data-theme^="contrast"],.contrast) :is(button,select,input:not([type=range],[type=checkbox],[type=file]),.btn,.kinds a,.start a):not(.block,.gesture) {
+  border-color:var(--edge)!important; box-shadow:inset 0 0 0 1px var(--edge);
+}
+:is(:root[data-theme^="contrast"],.contrast) :is(button,input,select):disabled {opacity:1!important; color:var(--off)!important; border-color:var(--off)!important; border-style:dashed; box-shadow:none}
+:root[data-theme^="contrast"] #chart span[aria-hidden] {color:var(--off); opacity:1}
+
+/* Selection. */
+:is(:root[data-theme^="contrast"],.contrast) :is(button[aria-pressed=true],.kinds a[aria-current]):not(.block,.gesture) {
+  background:var(--action)!important; color:var(--on-action)!important; border-color:var(--action)!important; font-weight:700;
+  box-shadow:inset 0 0 0 2px var(--action),inset 0 0 0 4px var(--on-action);
+}
+:root[data-theme^="contrast"] #sites button.active {box-shadow:inset 0 0 0 3px var(--gold)}
+:root[data-theme^="contrast"] tr.selected {outline:3px solid var(--accent); outline-offset:-3px}
+:root[data-theme^="contrast"] .lab-bar .lab-ipa[aria-current] {box-shadow:inset 0 -4px var(--accent)}
+
+/* Sensor buttons carry a color key, so a selected one keeps the page color behind it. */
+.contrast #scopeLegend button {border-style:dashed; box-shadow:none}
+.contrast #scopeLegend button[aria-pressed=true] {background:var(--surface)!important; color:var(--ink)!important; border-color:var(--ink)!important; border-style:solid; box-shadow:inset 0 0 0 2px var(--ink)}
+.contrast #scopeLegend i {width:12px; height:12px; margin-block:-2px}
+
+/* Gesture blocks, their ghosts, and the time cursor. */
+:root[data-theme^="contrast"] .gesture {box-shadow:inset 0 0 0 2.5px var(--c); font-weight:700}
+:root[data-theme^="contrast"] .gesture.picked {box-shadow:inset 0 0 0 4px var(--c); outline:3px solid var(--ink); outline-offset:0}
+:root[data-theme^="contrast"] .block {box-shadow:inset 0 0 0 2px var(--ink); font-weight:700}
+:root[data-theme^="contrast"] .block.selected {outline:4px solid var(--ink); outline-offset:2px}
+:root[data-theme^="contrast"] .block i {border-left:3px solid currentColor}
+:root[data-theme^="contrast"] .was {border-width:2.5px}
+/* Each cursor thickens around the center it has in the standard themes, so it still marks the same time. */
+:root[data-theme^="contrast"] .needle {border-left-width:4px; margin-left:-2px}
+:is(:root[data-theme^="contrast"],.contrast) #needle {border-left-width:3px; margin-left:-.5px}
+:root[data-theme^="contrast"] #analysis .diff {background:var(--surface); color:var(--ink); outline:2px solid var(--ink); outline-offset:-2px}
+:root[data-theme^="contrast"] #analysis .diff small {color:var(--ink)}
+
+/* Keyboard focus, in a color used for nothing else. */
+:is(:root[data-theme^="contrast"],.contrast) :focus-visible {outline:4px solid var(--focus)!important; outline-offset:3px!important}

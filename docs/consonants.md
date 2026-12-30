@@ -1,4 +1,4 @@
-# Consonants: GL-09/4
+# Consonants: GL-09/5
 
 [The consonant chart](https://cormacleague.github.io/DANCE/gl09/) models all 59 symbols in the main table of the IPA's consonant chart, plus /w/, eight affricates, ten aspirated sounds, eight ejectives, and five implosives, 91 in all. Each plays between two like vowels (for example /aba/). It uses the [vocal tract](geometry.md) (GL-04/2), the [vowels](vowels.md), the [airflow model](airflow.md) (AIR/1), and the [sound engine](synthesis.md). **No listener has tested whether these sound like the intended consonants.** A symbol on the chart means the model makes the described movement, not that the result is right.
 
@@ -169,6 +169,9 @@ With the vowel's tongue body, F2 *rises* from /d/ into /ɑ/. With a fronted body
 - **Before.** The tongue tip reached only 151 mm along the wall, which left about 24 mm in front. The noise peaked at 4900 Hz in /a/ and 3000 Hz in /u/.
 - **Now.** The tip rises at 155 mm, leaving about 20 mm. According to PubMed, Yoshinaga et al. ([2019](https://doi.org/10.1121/1.5122793)) found that the size of this space is a key factor in sibilants.
 - **Noise at the teeth.** We tried 160 to 169 mm. Below 165 mm, /ʃ/ peaked near 7 kHz, far above speech. At 169 mm, both /s/ and /ʃ/ came near the measured values.
+- **Exact place for /ʃ ʒ/ (GL-09/5).** The 169 mm used to be rounded up to a whole tube section, up to 4 mm too far forward. /ʃ ʒ/ and /t͡ʃ d͡ʒ t͡ʃʰ t͡ʃʼ/ now use the exact place, shared between the two nearest sections. In /ʃ/, energy above 16 kHz fell from about −8 to −22 dB of the total next to /u/, and by 9 to 15 dB in 27 of 28 vowels. /ɔ/ barely changed. The strongest frequency did not move in any vowel. The four affricates fell by a similar amount. All other sounds are unchanged.
+- **Other sibilants keep the rounding.** The exact place made /ʂ/ brighter than /ʃ/ next to /i/, the wrong order. This is a choice by sound, not a general rule.
+- **Order in affricates.** By average frequency from 1 to 12 kHz, /t͡s/ is above /t͡ʃ/ and /t͡ʃ/ above /ʈ͡ʂ/ in 22 of 28 vowels, against 14 before. It fails in /a ɒ ɔ y ʏ ø/.
 
 ## Limits
 

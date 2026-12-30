@@ -5,7 +5,7 @@ const Consonants=(()=>{
   const G=node?require('../gl04/geometry.js'):Geometry;
   const V=node?require('../gl08/model.js'):Vowels;
   const S=node?require('../audio/flow.js'):DanceFlow;
-  const MODEL='GL-09/4';
+  const MODEL='GL-09/5';
   // Timing follows engine/examples/pie.json: 50 rad/s, and 120 degrees of a 3 Hz cycle for a stop.
   // The glottis starts opening 60 degrees after a stop begins, and together with a fricative.
   const CYCLE=1000/3, FAST=50, SLOW=25, STOP=CYCLE/3, LEAD=200, TAIL=330;
@@ -163,7 +163,6 @@ const Consonants=(()=>{
     return {off,last,k,tight,nose,stop,base,sections,postures,frames,top,spans,peak:Math.round(c.affricate?off-20:k.at)};
   }
   // Mouth pressure from AIR/1, then what it allows at the glottis and the constriction.
-  const TEETH=169; // Where the jet strikes the teeth, in mm along the wall. Chosen for the measured pitch of s and ʃ.
   const BREATHY=.25; // Glottal opening of ɦ.
   // Larynx and throat. A voiced stop and an implosive enlarge the space behind the closure by the same volume,
   // but an implosive does so later (Oh et al., Hausa) and with the folds pressed. An ejective shrinks it with the glottis shut.
@@ -180,7 +179,7 @@ const Consonants=(()=>{
     const span=moves==='voiced'?[from-40,to]:moves==='implosive'?[from,to]:moves==='ejective'?[from+10,to]:null;
     const squeeze=span&&tight.map((_,t)=>(moves==='ejective'?1:-1)*VOLUME*1000*(ease(t+.5,...span)-ease(t-.5,...span)));
     const out=S.run(tight,glottis,nose,squeeze),{flow}=out;
-    if(c.jet)flow.teeth=frames.map(f=>f.rows.findIndex(r=>r.wall>=TEETH));
+    if(c.jet)flow.teeth=frames.map(f=>S.teeth(f.rows,c.place==='postalveolar'));
     // With the mouth shut, voicing is heard faintly through the cheeks and neck.
     if(moves&&c.voiced)flow.walls=tight.map((_,t)=>BAR*(ease(t,from-10,from)-ease(t,to-5,to)));
     return out;

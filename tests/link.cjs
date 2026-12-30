@@ -101,4 +101,58 @@ assert.throws(change(s=>{s.gestures[2].target=-300}),/beyond/);
   assert(Math.max(...m.mouth.slice(from,to))<1&&Math.max(...m.flow.port)>80);
   assert(Math.max(...p.flow.hiss.slice(to,to+20))>3*Math.max(...m.flow.hiss.slice(to,to+20)),'burst');
 }
-console.log('PASS score to tract: posture gestures, closures, airflow, articulator directions, lip contact times, vowel movement, sound and refusals');
+// 9. Fricatives hold their slit, whatever the vowel does, and voicing follows the glottis.
+{
+  const V=require('../gl08/model.js'), C=require('../gl09/model.js'), empty=L.extend({...L.toScore(read('pie')),gestures:[]});
+  const spread=(on,off)=>({id:'spread',task:'GLW',target:8,omega:50,zeta:1,weight:1,on,off,ramp:10});
+  const make=(symbol,from,to=from)=>{
+    const s=L.extendFor({...empty,duration_ms:700},symbol),f=L.fricatives.find(f=>f.symbol===symbol);
+    s.gestures=[...(from===to?L.pose(1,V.find(from).posture,20,690):[...L.pose(1,V.find(from).posture,20,370),...L.pose(2,V.find(to).posture,350,690)]),
+      ...L.fricative('fri1_0',symbol,250,450),...(f.voiced?[]:[spread(250,450)])];
+    return s;
+  };
+  assert.equal(L.fricatives.length,20);
+  for(const f of L.fricatives)for(const vowels of ['aa','ii','uu','ai','iu']){
+    const s=make(f.symbol,...vowels), r=L.run(s,{every:5}), what=vowels[0]+f.symbol+vowels[1], want=f.voiced?5:10;
+    for(let t=400;t<=440;t+=5){
+      const p=r.postures[t/5], c=p.slits[0], area=G.line(p,c.where).area;
+      // Exact unless the vowel itself is narrower there, and never closed.
+      assert(area>.9*want&&area<1.5*want||c.by===0,what+' slit '+area+' at '+t);
+      assert(r.frames[t/5].tightest.raw>0,what+' stays open');
+    }
+    assert(!r.postures.at(-1).slits&&!r.postures[40].slits,what+' ends');
+  }
+  // With sound: voicing, the place of the noise, and hiss close to the consonant chart's.
+  const level=(x,a,b)=>{let e=0;for(let i=a*44.1|0;i<b*44.1;i++)e+=x[i]**2;return 10*Math.log10(e/((b-a)*44.1))};
+  for(const symbol of ['s','z','ʃ','f','x'])for(const v of ['a','i']){
+    const r=L.run(make(symbol,v)), b=L.breathe(r), x=A.render(r.frames.map(f=>f.areas),135,b.flow), q=C.run(C.find(symbol),V.find(v));
+    const y=A.render(q.frames.map(f=>f.areas),135,q.flow), f=L.fricatives.find(f=>f.symbol===symbol), what=v+symbol+v;
+    assert.equal(b.can.slice(370,440).every(Boolean),f.voiced,what+' voicing');
+    assert.equal(b.flow.teeth?.[400]>0,/[szʃ]/.test(symbol),what+' teeth');
+    if(b.flow.teeth)assert(b.flow.teeth[100]===0&&b.flow.teeth.at(-1)===0,what+' teeth only in the hiss');
+    within(level(x,370,440)-level(x,130,230),level(y,320,390)-level(y,80,180),5,what+' level against the chart');
+  }
+  // For ʃ the noise forms exactly 169 mm along the wall. Rounded up to a section, ʃ next to u had much of its hiss above 16 kHz.
+  const share=(x,a,b)=>{ // energy above 16 kHz and the strongest frequency from 500 Hz
+    const n=1024,p=new Float64Array(n/2);
+    for(let s=a*44.1|0;s+n<b*44.1;s+=n/2)for(let k=5;k<n/2;k++){
+      let c=0,d=0;for(let i=0;i<n;i++){const w=2*Math.PI*k*i/n,y=x[s+i]*(1-Math.cos(2*Math.PI*i/n));c+=y*Math.cos(w);d+=y*Math.sin(w)}
+      p[k]+=c*c+d*d;
+    }
+    const z=p.map((_,k)=>k<12?0:p.slice(k-3,k+4).reduce((a,b)=>a+b,0)),hz=44100/n;
+    return [10*Math.log10(p.slice(Math.ceil(16000/hz)).reduce((a,b)=>a+b,0)/p.reduce((a,b)=>a+b,0)),z.indexOf(Math.max(...z))*hz];
+  };
+  for(const v of ['a','i','u']){
+    const top={};
+    for(const symbol of ['s','ʃ','ʂ']){
+      const r=L.run(make(symbol,v)),b=L.breathe(r),z=b.flow.teeth[400],i=Math.floor(z),rows=r.frames[400].rows;
+      if(symbol==='ʃ')within(rows[i].wall+(z-i)*(rows[i+1].wall-rows[i].wall),169,1e-6,v+symbol+v+' noise place');
+      else assert(z===i&&rows[i].wall>=169&&rows[i-1].wall<169,v+symbol+v+' noise place');
+      const [high,peak]=share(A.render(r.frames.map(f=>f.areas),135,b.flow),360,445);top[symbol]=peak;
+      if(symbol==='ʃ')assert(high<-15,v+symbol+v+' above 16 kHz: '+high);
+    }
+    assert(top.s>top['ʃ']+500&&top['ʃ']>=top['ʂ'],v+' order of s, ʃ, ʂ: '+Object.values(top));
+  }
+  assert.throws(()=>L.run({...empty,articulators:[...empty.articulators,{id:'S0_nowhere',cost:1,omega:50}]}),/No place/);
+}
+console.log('PASS score to tract: posture gestures, closures, fricatives, airflow, articulator directions, lip contact times, vowel movement, sound and refusals');

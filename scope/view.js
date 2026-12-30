@@ -47,6 +47,10 @@ const Motion=(()=>{
   <span id="stamp"></span></div>
   <small id="note"></small><small id="scopeStatus" role="status"></small></details>`;
   const $=id=>root.getElementById(id),panel=root.querySelector('details');
+  // Page styles stop at the shadow root, so the high-contrast rules are loaded again here.
+  const strong=()=>panel.classList.toggle('contrast',!!document.documentElement.dataset.theme?.startsWith('contrast'));
+  root.prepend(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'../contrast.css?v=1'}));strong();
+  window.addEventListener('dance-theme',()=>{strong();if(d&&panel.open&&!$('heat').hidden)heatmap()});
   // An embedded viewer starts closed and follows the page's own playback controls.
   if(host.hasAttribute('data-closed'))panel.open=false;
   if(host.hasAttribute('data-embedded')){panel.open=false;$('transport').hidden=true}
@@ -94,9 +98,9 @@ const Motion=(()=>{
       const u=roof.map(xy),l=floor.map(xy);
       s+='<path fill="var(--air)" d="M'+u.join(' L')+' L'+[...l].reverse().join(' L')+'Z"/>';
       s+='<path fill="var(--tissue)" d="M'+l.slice(0,-3).join(' L')+' Q'+xy([88,40])+' '+xy([22,32])+' L'+xy([16,0])+'Z"/>';
-      s+=poly(u,'var(--mute)',3)+poly(l,'#bb5c70',3);
-      if(!outline)s+=line(xy([91,90]),xy(f.points.UL),'#bb5c70',4);
-      if(f.points.JAW)s+=poly([xy([12,80]),xy([25,40]),xy([71,37]),xy(f.points.JAW)],'#be9149',2,'6 4');
+      s+=poly(u,'var(--mute)',3)+poly(l,'var(--lips,#bb5c70)',3);
+      if(!outline)s+=line(xy([91,90]),xy(f.points.UL),'var(--lips,#bb5c70)',4);
+      if(f.points.JAW)s+=poly([xy([12,80]),xy([25,40]),xy([71,37]),xy(f.points.JAW)],'var(--jaw,#be9149)',2,'6 4');
       s+=label(182,32,'Palate',13)+label(148,157,'Tongue',13)+label(36,263,'Glottis',12);
     }
     for(const k of active){
@@ -115,25 +119,31 @@ const Motion=(()=>{
   function sound(){return pcm??=d.audio()}
   function heatmap(){
     const a=sound(),c=$('heat').getContext('2d');
-    c.fillStyle='#102529';c.fillRect(0,0,540,166);
+    // The high-contrast themes use gray alone: black on white, or white on black.
+    const theme=document.documentElement.dataset.theme,plain=theme?.startsWith('contrast'),dark=theme==='contrast-dark';
+    const paper=plain?(dark?'#000':'#fff'):'#102529',ink=plain?(dark?'#fff':'#000'):'white';
+    c.fillStyle=paper;c.fillRect(0,0,540,166);
     for(let x=0;x<540;x+=2){
       const i=Math.round(x*a.length/540),bins=spectrum(a,i);
       for(let k=0;k<=116;k++){
         const v=Math.max(0,Math.min(1,(bins[k]+75)/75));
-        c.fillStyle='rgb('+Math.floor(12+242*v*v)+','+Math.floor(29+215*v)+','+Math.floor(41+152*Math.sin(v*2.6))+')';
+const gray=Math.round(255*(dark?v:1-v));
+        c.fillStyle=plain?'rgb('+gray+','+gray+','+gray+')':'rgb('+Math.floor(12+242*v*v)+','+Math.floor(29+215*v)+','+Math.floor(41+152*Math.sin(v*2.6))+')';
         c.fillRect(x,165-k,2,1);
       }
       let hi=0,lo=0;
       for(let j=i;j<Math.min(a.length,Math.round((x+2)*a.length/540));j++){hi=Math.max(hi,a[j]);lo=Math.min(lo,a[j])}
-      c.fillStyle='#7ce4cf';c.fillRect(x,23-23*hi,2,Math.max(1,(hi-lo)*23));
+      c.fillStyle=plain?ink:'#7ce4cf';c.fillRect(x,23-23*hi,2,Math.max(1,(hi-lo)*23));
     }
-    c.fillStyle='white';c.font='13px system-ui';c.fillText('5 kHz',5,63);c.fillText('0',5,162);
+    c.font=plain?'700 15px system-ui':'13px system-ui';
+    if(plain){c.fillStyle=paper;c.fillRect(1,48,52,20);c.fillRect(1,148,18,18)}
+    c.fillStyle=ink;c.fillText('5 kHz',5,63);c.fillText('0',5,162);
   }
   function graph(){
     const mode=$('metric').value,key=$('sensor').value;
     const acoustic=mode==='audio';
-    $('heat').hidden=!acoustic;$('motionTrace').hidden=acoustic;
-    $('needle').style.borderColor=acoustic?'#ffac60':'';
+    $('heat').hidden=!acoustic;$('motionTrace').toggleAttribute('hidden',acoustic); // SVG elements have no hidden property.
+    $('needle').style.borderColor=acoustic?'var(--target,#ffac60)':'';
     if(acoustic){
       values=null;heatmap();
       $('key').textContent='Trial waveform and spectrum · 0–5 kHz · −75 to 0 dBFS · 23 ms Hann window';
@@ -162,7 +172,7 @@ const Motion=(()=>{
       return poly(points,c,2.6,dash);
     }
     if(ref)lines+=series(ref,'var(--mute)','7 5');
-    if(target)lines+=series(target,'#c98523','3 4');
+    if(target)lines+=series(target,'var(--target,#c98523)','3 4');
     $('motionTrace').innerHTML=lines+series(values,colors[key]||'var(--accent)','');
     $('key').textContent='Solid · trial'+(ref?'    Dashed · '+d.compare:'')+(target?'    Gold · target':'')+
       (mode==='acc'||mode==='speed'?'    Finite differences, unsmoothed':'');

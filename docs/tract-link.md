@@ -1,4 +1,4 @@
-# LINK/2 · From score to vocal tract
+# LINK/3 · From score to vocal tract
 
 [Open *pie*](https://cormacleague.github.io/DANCE/gl04/?word=pie). A coupling graph becomes a [score](planning.md), the score becomes [movement](engine.md), and the movement shapes the [GL-04 tract](geometry.md) every millisecond. The moving tract can be [heard](synthesis.md).
 
@@ -34,6 +34,21 @@ A held posture can enter a score. It becomes nine gestures, one for each slider,
 - **New and blank scores** return the lips and tongue to rest at 50 rad/s and give the upper lip a cost of 4, so that it moves less than the lower lip. These are our choices.
 
 **Consonants.** Add places /p b m t d n k ɡ ŋ/ as a 111 ms closing gesture, the length used in *pie*. /p t k/ also spread the glottis 55 ms later. /m n ŋ/ open the nose 50 ms before the closure and 50 ms after. The tongue target depends on the vowel, so the page searches for one about 3 mm past contact (within 5 mm in the vowels checked). Moving the vowel later does not repeat the search. This is simpler than the [consonant chart](consonants.md), which also shapes the tongue body and the size of a fricative's slit. Use the chart for the best version of a single sound.
+
+**Fricatives.** Add also places ten pairs, /ɸ β f v θ ð s z ʃ ʒ ʂ ʐ ç ʝ x ɣ χ ʁ ħ ʕ/, and /h ɦ/. Hiss needs an opening near 10 mm² (5 mm² if voiced), too fine for a fixed target while the tongue and lips move. So the gesture sets only *how far* the slit has formed, from 0 to 1. At every millisecond, the page works out how much narrowing the current tract needs:
+
+    needed = smallest over s of (gap(s) − gap for the wanted area) / bump(s)
+    applied = strength · needed
+
+The bump is a Gaussian at the place of articulation, with the places and widths of the [consonant chart](consonants.md). The rest of the tongue is pulled toward the chart's targets by blending weights: a pull of 0.8 is a weight of 4 against the vowel's 1. Each lasts 200 ms. Voiceless ones spread the glottis for the same time.
+
+- **The slit follows the vowels.** In /a i u/, and in /ai/ and /iu/ with the vowel changing during the hiss, the opening stays between 0.9 and 1.5 times the wanted area once formed. If a vowel is already narrower there, the slit adds nothing.
+- **Close to the chart, not equal.** Hiss level for /s z ʃ f x/ in /a/ and /i/ is within 5 dB of the chart. The jaw stays with the vowel here, because raising it nearly closed the lips in /u/. The chart moves the lips to compensate.
+- **Place of the noise in /ʃ ʒ/.** Sibilant noise forms at the teeth, 169 mm along the wall. Rounding that up to a whole tube section can move it 4 mm. In /ʃ/ next to /u/ this put 18 dB more of the energy above 16 kHz (−5 against −23 dB). As in the chart, /ʃ ʒ/ use the exact place, shared between the two nearest sections. The strongest frequency is near 1.3 kHz both ways.
+- **The other sibilants keep the rounding.** We tried the exact place for all of them. /ʂ/ then peaked at 8.8 kHz next to /i/, above /ʃ/, when it should be lower. So this is a choice by sound, not a general rule. It shows how much the hiss depends on millimeters in a one-dimensional tube, which is unreliable at these frequencies.
+- **Not included:** the lateral fricatives /ɬ ɮ/ and affricates.
+- **/h/ and /ɦ/** are glottal gestures of 8 and 2 mm.
+- **This is a geometric rule, not control.** The engine does not know the size of the slit, so this is not yet task dynamics on constriction degree. No listener has judged these sounds.
 
 ## Dragging the tract
 
@@ -93,12 +108,12 @@ So the tongue body target that the controller believes it has reached is missed 
 ## Limits
 
 - **Sound.** F0 is fixed. No listener has judged whether *pie* or an added consonant sounds as intended.
-- **/s/.** The tongue tip gap stays above 5 mm in *spy*, far too wide for a fricative. Its hiss is weak.
+- **/s/ in *spy*.** Its published score uses a plain tongue tip gesture. The gap stays above 5 mm, far too wide for a fricative, so the hiss is weak. Added fricatives do not have this problem.
 - **Closure.** The acoustic area has a floor of 0.2 mm², so a little sound leaks through closed lips.
 - **One direction.** The tract does not affect the controller. Computing tasks from the geometry would need a changing Jacobian and a new engine model.
 
 ## Files
 
-**Open run** accepts a saved word, a coupling graph, a score, or a saved GL-02 or GL-03 run of up to 3 s. Scores may use only the articulators above. **Save run** keeps the full source, the time, and the section. Files saved by LINK/1 still open, and now play with airflow. **Export CSV** gives articulator positions, mouth pressure, voicing, regional gaps, and two resonances for every millisecond. Gaps below 0.5 mm leave the resonances blank.
+**Open run** accepts a saved word, a coupling graph, a score, or a saved GL-02 or GL-03 run of up to 3 s. Scores may use only the articulators above. **Save run** keeps the full source, the time, and the section. Files saved by LINK/1 and LINK/2 still open. **Export CSV** gives articulator positions, mouth pressure, voicing, regional gaps, and two resonances for every millisecond. Gaps below 0.5 mm leave the resonances blank.
 
-`node tests/link.cjs` checks each articulator by hand calculation, the lip times above, the direction of the vowel, the sound level during closure, postures as gestures in 28 vowels, closures in six vowels, and voicing with the glottis or nose open.
+`node tests/link.cjs` checks each articulator by hand calculation, the lip times above, the direction of the vowel, the sound level during closure, postures as gestures in 28 vowels, closures in six vowels, 20 fricatives in five vowel settings, and voicing with the glottis or nose open.

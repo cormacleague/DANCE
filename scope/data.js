@@ -3,7 +3,7 @@
 // Frames are uniform in time. Scalar channels are deliberately separate from XY.
 const MotionData=(()=>{
   const sensors={UL:'Upper lip',LL:'Lower lip',JAW:'Jaw',TT:'Tongue tip',TB:'Tongue body',TD:'Tongue dorsum',TR:'Tongue root'};
-  const colors={UL:'#ee7855',LL:'#dd5187',JAW:'#de9b24',TT:'#00b8a7',TB:'#268fc0',TD:'#8078ea',TR:'#b965cb'};
+  const colors={UL:'var(--s-ul,#ee7855)',LL:'var(--s-ll,#dd5187)',JAW:'var(--s-jaw,#de9b24)',TT:'var(--s-tt,#00b8a7)',TB:'var(--s-tb,#268fc0)',TD:'var(--s-td,#8078ea)',TR:'var(--s-tr,#b965cb)'};
   function lips(z,jaw,tip){
     const upper=(z-jaw)/2;
     const points={UL:[102,90-upper],LL:[102,84+upper+jaw],JAW:[86,68+jaw]};

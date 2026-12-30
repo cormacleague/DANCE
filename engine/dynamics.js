@@ -34,7 +34,7 @@ const DanceEngine=(()=>{
     });
     const names=ids(articulators,'articulator');
     if(!names.length)fail('No articulators');
-    const tasks=list(score.tasks,'tasks',20).map(t=>{
+    const tasks=list(score.tasks,'tasks',50).map(t=>{
       keys(t,['id','map'],'task');
       keys(t.map,names,'map');
       const map=Object.fromEntries(Object.entries(t.map).map(([k,v])=>[k,finite(v,-100,100,'map')]));
