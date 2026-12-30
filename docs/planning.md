@@ -83,6 +83,7 @@ This is a rough check. Their sequences start from another vowel, and *pie* start
 - **Contact and sound.** In the tables above the lips pass through each other. [Lip contact and airflow](airflow.md) are a separate step on the same movements. This page has no sound. *Pie* on the [vocal tract page](tract-link.md#airflow-and-sound) has breath and burst noise.
 - **Tongue.** Two straight-line displacements stand in for tongue shape. They now [move the GL-04 tract](tract-link.md), where the vowel turns out to be too small.
 - **Jaw.** The equal leverage of lips and tongue on the jaw had [no demonstrated advantage](validation.md#results-on-pb2007) in the first empirical test. The vowel's use of the jaw is untested.
+- **Speaking rate.** A fixed angle between clocks means that every gap shrinks in proportion as speech gets faster. The evidence is mixed. [Masapollo et al. (2025)](https://doi.org/10.1044/2025_JSLHR-24-00535) describe studies in which closings kept a stable place between two vowels at different rates, which fits. An abstract and poster by [Tilsen & Hermes (2020)](https://issp2020.yale.edu/S01/tilsen_01_04_054_abstract.pdf) do not. Three speakers of Tashlhiyt, Japanese, and Italian said /ima/ and /imma/ at many rates. The gap between /m/ and the next vowel stayed about the same in two of them.
 - **Prosody.** Clock slowing still acts on the finished score. The oscillators themselves are not slowed.
 
 ## A test that could fail

@@ -62,7 +62,7 @@ This is where help is needed most. No listener has judged any sound in DANCE.
 ## Airflow
 
 - Check in the git history that the constants and comparisons in [the airflow notes](docs/airflow.md) were committed before any result.
-- Look up the values marked as read through a summary. Find a published limit on glottal opening for voicing that would replace the assumed one.
+- Find a published limit on glottal opening for voicing that would replace the assumed one.
 - Find a setting within the stated ranges where *spy* has a longer voice onset time than *pie*.
 
 ## Teaching and access

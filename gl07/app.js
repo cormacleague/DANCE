@@ -127,14 +127,14 @@ $('measure').onchange=bars;bars();
 
 // What the lip prediction depends on
 const share=rounded(Inventory);
-$('rounded').tBodies[0].innerHTML=['Vowels like /u o y/, and /w/','Also /ʃ ʒ/ and the affricates /tʃ dʒ/','Also English /r/ and r-colored vowels'].map((name,i)=>'<tr><td>'+name+'</td>'+['en','fr'].map(l=>'<td>'+share[l][i].toFixed(1)+'%</td>').join('')+'</tr>').join('');
+$('rounded').tBodies[0].innerHTML=['Vowels like /u o y/, French schwa, and /w/','Also /ʃ ʒ/ and the affricates /tʃ dʒ/','Also English /r/ and r-colored vowels'].map((name,i)=>'<tr><td>'+name+'</td>'+['en','fr'].map(l=>'<td>'+share[l][i].toFixed(1)+'%</td>').join('')+'</tr>').join('');
 function assume(){
   const french=+$('french').value/100,r=+$('rlips').value/100,carry=$('carry').value==='all',now=lips(Inventory,{french,r,carry});
   $('ofrench').textContent=$('french').value+'%';$('orlips').textContent=$('rlips').value+'%';
-  const X=v=>320+130*Math.max(-2,Math.min(2,v)),d=now.shift,tie=Math.abs(d)<.1;
+  const X=v=>320+260/3*Math.max(-3,Math.min(3,v)),d=now.shift,tie=Math.abs(d)<.1;
   $('balance').innerHTML='<rect x="'+X(0)+'" y="26" width="260" height="30" fill="var(--highlight,#f6e8d6)"/>'+line(60,56,580,56,'var(--ink,#163d40)')+line(X(0),20,X(0),62,'var(--ink,#163d40)')+
     '<rect x="'+Math.min(X(0),X(d))+'" y="32" width="'+Math.abs(X(d)-X(0))+'" height="18" fill="'+colors[+(d<0)]+'"/><circle cx="'+X(d)+'" cy="41" r="7" fill="'+colors[+(d<0)]+'"/>'+
-    [-2,-1,0,1,2].map(v=>text(X(v),76,signed(v).replace('.00',''))).join('')+text(580,16,'English further forward (3 of 4 measurements)','end')+text(60,16,'French further forward','start')+text(320,96,'mm, English − French');
+    [-3,-2,-1,0,1,2,3].map(v=>text(X(v),76,signed(v).replace('.00',''))).join('')+text(580,16,'English further forward (3 of 4 measurements)','end')+text(60,16,'French further forward','start')+text(320,96,'mm, English − French');
   $('verdict').textContent=(tie?'With these assumptions the two languages come out about even.':'With these assumptions the sounds predict lips '+Math.abs(d).toFixed(2)+' mm further forward in '+(d>0?'English, as in most of the measurements.':'French.'))+
     ' The two languages are even when French lips move '+Math.round(100*now.even)+'% as far as English ones.';
 }
