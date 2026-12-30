@@ -5,6 +5,15 @@ root=Path(__file__).resolve().parents[1]
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
     page=browser.new_page()
+    page.add_init_script("""{
+        window.starts=[];
+        const start=AudioBufferSourceNode.prototype.start;
+        AudioBufferSourceNode.prototype.start=function(...args){
+            const result=start.apply(this,args);
+            window.starts.push([this.playbackRate.value,this.buffer.getChannelData(0).some(v=>Math.abs(v)>0.00001)]);
+            return result;
+        };
+    }""")
     errors=[]
     page.on('pageerror',lambda error: errors.append(str(error)))
     picker=page.locator('#labTheme select')
@@ -37,11 +46,10 @@ with sync_playwright() as pw:
         for theme,background,surface in [
             ('dark','rgb(9, 27, 30)','rgb(16, 37, 41)'),
             ('warm','rgb(255, 253, 247)','rgb(255, 254, 250)'),
-            ('default',None,'rgb(255, 254, 250)')]:
+            ('default','rgb(218, 245, 242)','rgb(248, 255, 254)')]:
             picker.select_option(theme)
             expect(page.locator('html')).to_have_attribute('data-theme',theme)
-            if background:
-                expect(page.locator('body')).to_have_css('background-color',background)
+            expect(page.locator('body')).to_have_css('background-color',background)
             expect(page.locator('#motion details')).to_have_css('background-color',surface)
             if lab=='gl02' and theme=='dark':
                 assert page.locator('#plot').evaluate('''canvas => {
@@ -61,6 +69,19 @@ with sync_playwright() as pw:
         if lab not in ['gl07','scope']:
             page.select_option('#mode','audio')
             expect(page.locator('#heat')).to_be_visible()
+            expect(page.locator('#rate')).to_have_value('1')
+            expect(page.locator('#withSound')).to_be_checked()
+            for rate in ['1','.5','.25']:
+                page.select_option('#rate',rate)
+                page.click('#go')
+                assert page.evaluate('window.starts.at(-1)')==[float(rate),True],(lab,rate)
+                page.locator('#withSound').uncheck()
+                page.click('#go')
+                assert page.evaluate('window.starts.at(-1)[0]')==float(rate)
+                page.locator('#withSound').check()
+            assert page.evaluate('window.starts.length')==3
+        else:
+            expect(page.locator('#audioToggle')).to_be_hidden()
         assert not errors,(lab,errors)
     page.set_input_files('#file',{'name':'test.csv','mimeType':'text/csv','buffer':b'time_ms,TT_x,TT_y\n0,0,0\n5,3,4\n10,6,8'})
     expect(page.locator('#status')).to_contain_text('3 samples')

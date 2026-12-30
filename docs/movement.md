@@ -1,6 +1,6 @@
 # Reading the movement viewer
 
-Each browser experiment uses the same viewer. Select a channel and scrub either the movement plot or the original lab controls. The arrows step one sample. Slow playback is silent. At 1× the audio clock drives the viewer in experiments with a synthesized trial. The waveform and spectrum are generated locally from that trial. The comparison ring and dashed trace use the alternate model or posture at the same sample, where available. Comparison audio on the original controls plays separately.
+Each browser experiment uses the same viewer. Select a channel and scrub either the movement plot or the original lab controls. The arrows step one sample. Experiments with a synthesized trial start at 1×. The audio clock drives the viewer when Sound is checked. At ½× and ¼× the sound slows with the movement, lowering pitch by one and two octaves respectively. Uncheck Sound for silent playback. The waveform and spectrum are generated locally from that trial. The comparison ring and dashed trace use the alternate model or posture at the same sample, where available. Comparison audio on the original controls plays separately.
 
 ## What a marker means
 
