@@ -1,1 +1,1 @@
-const DANCE_VERSION='0.2.0-rc.1';
+const DANCE_VERSION='0.3.0-rc.1';

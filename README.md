@@ -140,4 +140,4 @@ DANCE is independent of TaDA. No equivalence or institutional endorsement is cla
 
 ## License and citation
 
-[MIT](LICENSE). The [adapted acoustic engine](audio/engine.js) retains Neil Thapen’s 2017 MIT notice. For research use, please cite [DANCE](CITATION.cff) and report the experiment, commit, and saved settings.
+DANCE is free software under the [GNU General Public License, version 3](LICENSE). Copyright © 2026 Cormac League. If you share a modified version, share its source under the same license. Versions through 0.2.0-rc.1 stay available under the MIT License. The [adapted acoustic engine](audio/engine.js) retains Neil Thapen’s 2017 MIT notice. For research use, please cite [DANCE](CITATION.cff) and report the experiment, commit, and saved settings.
