@@ -71,10 +71,10 @@ const Geometry=(()=>{
   function measure(p,sections){
     // Length runs along the midline of the airway, so it depends on posture.
     const count=Math.round((44+p.extension)*dx/STEP), h=(44+p.extension)*dx/count;
-    const along=[0];let last=line(p,0);
+    const along=[0];let last=line(p,0);const fine=[last];
     for(let i=1;i<=count;i++){
       const next=line(p,i*h);
-      along.push(along[i-1]+Math.hypot(next.mx-last.mx,next.my-last.my));last=next;
+      along.push(along[i-1]+Math.hypot(next.mx-last.mx,next.my-last.my));last=next;fine.push(next);
     }
     const length=along[count], n=sections??Math.round(length/dx);
     // The tube has whole sections. Its ends match the midline within half a section.
@@ -85,6 +85,17 @@ const Geometry=(()=>{
       const r=line(p,h*(j+(s-along[j])/(along[j+1]-along[j])));
       return {i,s,...r,region:regionOf(r.wall)};
     });
+    // A narrow contact can fall between two section centers. If no section
+    // center lies in a contact, close the section holding its tightest point.
+    for(let k=0;k<=count;k++){
+      if(fine[k].raw>0)continue;
+      const from=fine[Math.max(0,k-1)].wall;let best=k;
+      while(k<count&&fine[k+1].raw<=0)if(fine[++k].raw<fine[best].raw)best=k;
+      const to=fine[Math.min(count,k+1)].wall,r=fine[best];
+      if(rows.some(q=>q.raw<=0&&q.wall>=from&&q.wall<=to))continue;
+      const i=Math.min(n-1,Math.floor(along[best]*n/length));
+      rows[i]={i,s:rows[i].s,...r,region:regionOf(r.wall)};
+    }
     // If multiple sections touch, select the most negative unconstrained gap.
     const min=list=>list.reduce((a,b)=>a.raw<=b.raw?a:b);
     const minima=['Pharynx','Body','Tip','Lips'].map(name=>min(rows.filter(r=>r.region===name)));

@@ -26,7 +26,7 @@ IN THE SOFTWARE.
 */
 'use strict';
 const DanceAudio=(()=>{
-  const rate=44100, sections=44;
+  const rate=44100;
   // Pink Trombone's normalized LF source with fixed tenseness 0.6.
   function source(){
     const rd=1.2, ra=-.01+.048*rd, rk=.224+.118*rd;
@@ -40,18 +40,12 @@ const DanceAudio=(()=>{
     return t=>t>te ? (shift-Math.exp(-epsilon*(t-te)))/delta :
       e0*Math.exp(alpha*t)*Math.sin(omega*t);
   }
-  // GL-02 and GL-03 only. Effective diameters in mm, not measured anatomy.
   function proxy(lip,tip=0){
-    return Array.from({length:sections},(_,i)=>{
-      const rest=i<7?6:i<12?11:15;
-      const front=Math.exp(-.5*((i-33)/2.3)**2);
-      const mouth=Math.max(0,Math.min(1,(i-38)/3));
-      const diameter=rest*(1-mouth)+(6-lip)*mouth-3.65*tip*front;
-      return Math.PI/4*Math.max(.5,diameter)**2;
-    });
+    const geometry=typeof module==='undefined'?MotionBridge:require('../scope/bridge');
+    return geometry.moving(lip,tip).areas;
   }
   // Control frames every millisecond. Interpolate areas at each half sample.
-  function render(frames,hz=135){
+  function synth(frames,hz,impulse){
     if(!Number.isFinite(hz)||hz<70||hz>350||frames.length<2||frames.length>3001)
       throw RangeError('Invalid source or duration');
     const n=frames[0].length;
@@ -70,7 +64,7 @@ const DanceAudio=(()=>{
         const j=Math.min(frames.length-2,Math.floor(ms)), u=Math.min(1,ms-j);
         const a=frames[j], b=frames[j+1];
         let area=a[0]+u*(b[0]-a[0]);
-        nextR[0]=.75*left[0]+.14*pulse((t*hz)%1);
+        nextR[0]=.75*left[0]+(impulse ? +(k===0&&sub===0) : .14*pulse((t*hz)%1));
         nextL[n-1]=-.85*right[n-1];
         for(let i=1;i<n;i++){
           const next=a[i]+u*(b[i]-a[i]);
@@ -85,6 +79,7 @@ const DanceAudio=(()=>{
         }
         out+=.5*right[n-1];
       }
+      if(impulse){pcm[k]=out;continue}
       // DC blocker, fixed gain and short click-free edges. No per-run normalization.
       dc=.995*dc+out-prev;
       prev=out;
@@ -93,6 +88,25 @@ const DanceAudio=(()=>{
       if(!Number.isFinite(pcm[k]))throw Error('Nonfinite acoustic output');
     }
     return pcm;
+  }
+  function render(frames,hz=135){return synth(frames,hz,false)}
+  // Excite the same waveguide with a single impulse, bypassing source and limiter.
+  function resonances(areas){
+    const h=synth(Array(41).fill(areas),135,true);
+    function power(f){
+      const w=2*Math.PI*f/rate, c=2*Math.cos(w);
+      let x=0,y=0;
+      for(const a of h){const z=a+c*x-y;y=x;x=z}
+      return x*x+y*y-c*x*y;
+    }
+    const peaks=[];
+    let prev=power(0),p=power(10);
+    for(let f=10;f<5000&&peaks.length<4;f+=10){
+      const next=power(f+10);
+      if(p>prev&&p>=next)peaks.push(f+5*(prev-next)/(prev-2*p+next));
+      prev=p;p=next;
+    }
+    return peaks;
   }
   function wav(pcm){
     const bytes=new ArrayBuffer(44+2*pcm.length), view=new DataView(bytes);
@@ -104,6 +118,6 @@ const DanceAudio=(()=>{
     pcm.forEach((v,i)=>view.setInt16(44+2*i,Math.round(v*32767),true));
     return bytes;
   }
-  return {render,proxy,wav,rate};
+  return {render,proxy,wav,rate,resonances};
 })();
 if(typeof module!=='undefined')module.exports=DanceAudio;

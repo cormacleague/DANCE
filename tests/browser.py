@@ -94,7 +94,7 @@ with sync_playwright() as pw:
     page.get_by_text('Tip leads', exact=True).click()
     run = download('#save')
     data = json.loads(run.read_text())
-    assert data['parameters'] == dict(cost=3, lag=-50, duration=100)
+    assert data['parameters'] == dict(cost=3, lag=-50, duration=100, neutralOmega=40)
     exported = download('#csv').read_text()
     replayed = subprocess.check_output(
         ['node', ROOT / 'gl03/batch.cjs', run], text=True).strip()
@@ -106,8 +106,8 @@ with sync_playwright() as pw:
     assert actual[0] == expected_rows[0]
     max_error = 0
     for i, (a, b) in enumerate(zip(actual[1:], expected_rows[1:])):
-        assert a[:7] == b[:7] and len(a) == len(b) == 15, (i, a, b)
-        for col in range(7, 15):
+        assert a[:7] == b[:7] and len(a) == len(b) == 19, (i, a, b)
+        for col in range(7, 19):
             diff = abs(float(a[col]) - float(b[col]))
             assert diff < 1e-12, (i, col, a[col], b[col])
             max_error = max(max_error, diff)
@@ -122,7 +122,7 @@ with sync_playwright() as pw:
     expect(page.locator('#status')).to_contain_text('Invalid')
     page.set_viewport_size({'width': 1280, 'height': 900})
     page.click('a[href="../gl02/index.html"]')
-    expect(page.locator('h1')).to_have_text('Boundary timing')
+    expect(page.locator('h1')).to_have_text('Phrase boundaries')
     # Check real Web Audio playback and PCM files, including a narrow viewport.
     import wave
 
@@ -138,15 +138,22 @@ with sync_playwright() as pw:
             assert any(stream.readframes(stream.getnframes()))
 
     check_audio(500)
+    centered = download('#wav').read_bytes()
+    page.select_option('#preset',index=1)
+    assert download('#wav').read_bytes() != centered
+    assert json.loads(download('#save').read_text())['version']
     open_lab('gl03')
     check_audio(600)
+    expect(page.locator('#difference')).to_contain_text('0.043 mm')
+    page.select_option('#neutral','24')
+    expect(page.locator('#difference')).to_contain_text('0.170 mm')
     page.click('a[href="../gl04/index.html"]')
-    expect(page.locator('h1')).to_have_text('Vocal tract geometry')
+    expect(page.locator('h1')).to_have_text('Vocal tract shape')
     page.set_viewport_size({'width': 390, 'height': 844})
     page.goto((ROOT / 'index.html').as_uri())
     page.click('a[href="#about"]')
     expect(page.locator('#about')).to_be_in_viewport()
-    assert page.locator('#about .refs li').count() == 8
+    assert page.locator('#about .refs li').count() == 9
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     open_lab('gl04')
     check_audio(900)

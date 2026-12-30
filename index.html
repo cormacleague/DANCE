@@ -15,7 +15,7 @@ a:focus-visible{outline:3px solid #ad5913;outline-offset:5px}
 h1,h2,h3,p{margin:0}
 h1{font-size:clamp(60px,9vw,112px);line-height:1;letter-spacing:-.055em}
 h2{font-size:24px;margin-bottom:16px}
-h3{font-size:21px;margin:16px 0 7px;line-height:1.25}
+h3{font-size:21px;margin:0 24px 7px 0;line-height:1.25}
 p{color:#415d5c}
 .intro p{max-width:460px;margin:18px 0 24px;font-size:18px}
 .start{display:inline-block;color:white;background:#086763;padding:13px 22px;border-radius:9px;text-decoration:none;font-weight:650}
@@ -26,7 +26,7 @@ nav a{display:block;text-decoration:none;color:inherit;background:#fffefa;border
 nav a:hover{border-color:#086763;background:#eef8f3}
 small{font:600 13px ui-monospace,monospace;color:#096c68;letter-spacing:.08em}
 span{float:right;font-size:22px;color:#086763}
-#about{margin-top:52px;padding-top:34px;border-top:1px solid #cad6ce;scroll-margin-top:12px}
+.recording{padding:18px 0;font-size:15px}.recording a{font-weight:700}#about{margin-top:14px;padding-top:34px;border-top:1px solid #cad6ce;scroll-margin-top:12px}
 #about p{margin-bottom:12px}#about h3{font-size:18px;margin:22px 0 8px}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
 .refs{margin:0 0 18px;padding-left:20px;color:#415d5c}.refs li{margin-bottom:9px}.refs b,#about p b{color:#163d40}
@@ -41,7 +41,7 @@ footer{margin-top:40px;border-top:1px solid #cad6ce;border-bottom:0;flex-wrap:wr
 <div class="intro"><div>
 <h1>DANCE</h1>
 <p>Explore how the lips, tongue, and jaw move together during speech. Begin with a neutral vocal tract and shape your own sound.</p>
-<a class="start" href="./gl04/?start=neutral">Open the vocal tract &nbsp; →</a>
+<a class="start" href="./gl04/index.html?start=neutral">Open the vocal tract &nbsp; →</a>
 </div>
 <svg viewBox="0 0 420 240" fill="none" aria-hidden="true">
 <defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#c8d7ce"/></pattern></defs>
@@ -56,18 +56,28 @@ footer{margin-top:40px;border-top:1px solid #cad6ce;border-bottom:0;flex-wrap:wr
 </svg></div>
 <h2>Demonstrations</h2>
 <nav aria-label="Demonstrations">
-<a href="./gl02/"><span aria-hidden="true">→</span><small>GL-02</small><h3>Boundary timing</h3><p>Slow down speech near a phrase boundary and watch how two lip gestures shift in time.</p></a>
-<a href="./gl03/"><span aria-hidden="true">→</span><small>GL-03</small><h3>Sharing the jaw</h3><p>Move the tongue tip before or after the lips and see how the jaw contributes to both gestures.</p></a>
-<a href="./gl04/"><span aria-hidden="true">→</span><small>GL-04</small><h3>Vocal tract geometry</h3><p>Compare a high front tongue position with a neutral posture. Listen for the difference as the airway changes.</p></a>
+<a href="./gl02/index.html"><span aria-hidden="true">→</span><h3>Phrase boundaries</h3><p>Slow the speech clock near a phrase boundary and see how the timing of two lip gestures changes.</p></a>
+<a href="./gl03/index.html"><span aria-hidden="true">→</span><h3>Sharing the jaw</h3><p>Move the tongue tip before or after the lips and see how the jaw contributes to both gestures.</p></a>
+<a href="./gl04/index.html"><span aria-hidden="true">→</span><h3>Vocal tract shape</h3><p>Change the position of the tongue, lips, and jaw and listen to how the shape of the airway affects the sound.</p></a>
+<a href="./gl05/index.html"><span aria-hidden="true">→</span><h3>Gestural coordination</h3><p>Adjust the coupling between rhythmic clocks and see when each speech gesture begins.</p></a>
+<a href="./gl06/index.html"><span aria-hidden="true">→</span><h3>Gestural score editor</h3><p>Drag gestures along a timeline, change their duration, and compare the resulting movements with the original score.</p></a>
+<a href="./gl07/index.html"><span aria-hidden="true">→</span><h3>Articulatory setting</h3><p>Compare French and English postures between utterances and test how the tongue and lips might adjust at different rates.</p></a>
 </nav>
+<div class="recording"><a href="./scope/index.html">Open an EMA recording →</a> &nbsp; Explore your own movement data locally with a CSV or TSV file.</div>
 <section id="about" aria-labelledby="about-title">
-<h2 id="about-title">About</h2>
+<h2 id="about-title">About DANCE</h2>
 <div class="about"><div>
-<p>DANCE is a free, open-source environment for learning about and modeling articulatory phonology. In this view of speech, words are built from gestures: coordinated movements of the lips, tongue, jaw, and larynx that overlap in time.</p>
-<p>It is meant for students meeting these ideas for the first time and for researchers who want models they can inspect, rerun, and challenge. The long-term aim is to cover the full workflow of TaDA, the task dynamics program from Haskins Laboratories, in a tool that runs without MATLAB.</p>
+<h3>Why a dance?</h3>
+<p>Say <i>pie</i> slowly. While your lips are still closed for the <i>p</i>, your tongue can already be moving toward the vowel. That overlap gives DANCE its name. In articulatory phonology, the timing of speech gestures is part of how words are organized.</p>
+<p>DANCE is a free, open-source lab for phonetics classes and speech research. In <a href="./gl03/index.html">Sharing the jaw</a>, start with both gestures together, then move the tongue gesture earlier. Watch what happens to the jaw when the lips follow exactly the same path.</p>
+<h3>What the dots represent</h3>
+<p>Electromagnetic articulography (EMA) tracks sensors attached to articulators. In the simulations, dots represent model positions or points reconstructed from a schematic surface. The recording viewer plots the coordinates you supply.</p>
 </div><div>
-<p>The demonstrations run in your browser. In <a href="./gl04/?word=pie">GL-04</a>, planned gestures move the vocal tract through a word. The <a href="https://github.com/cormacleague/DANCE/blob/main/docs/engine.md">score engine</a>, <a href="https://github.com/cormacleague/DANCE/blob/main/docs/planning.md">timing planner</a>, and <a href="https://github.com/cormacleague/DANCE/blob/main/docs/airflow.md">airflow model</a> also run from the command line.</p>
-<p><b>What it cannot do yet.</b> The movements and vocal tract shapes are invented, not measured. DANCE has not been compared with TaDA. Its one <a href="https://github.com/cormacleague/DANCE/blob/main/docs/validation.md">test against a recorded speaker</a> did not settle the question it asked.</p>
+<h3>Evidence and predictions</h3>
+<p><a href="./gl07/index.html">Articulatory setting</a> starts with published measurements from eight French–English bilingual speakers. The curves between those postures are predictions you can change. A separate <a href="https://github.com/cormacleague/DANCE/blob/main/docs/validation.md">comparison with one recorded speaker</a> left the jaw-sharing question open.</p>
+<h3>Under the hood</h3>
+<p>Try <a href="./gl04/index.html?word=pie"><i>pie</i></a> and <a href="./gl04/index.html?word=spy"><i>spy</i></a> to see planned gestures drive a moving vocal tract. The browser editor lets you move gestures and compare their effects. It uses independent movement equations. The command-line <a href="https://github.com/cormacleague/DANCE/blob/main/docs/engine.md">score engine</a> can allocate tasks across shared articulators. You can also inspect the <a href="https://github.com/cormacleague/DANCE/blob/main/docs/planning.md">timing planner</a> and <a href="https://github.com/cormacleague/DANCE/blob/main/docs/airflow.md">airflow model</a>.</p>
+<p>Our long-term goal is to support the full TaDA workflow without MATLAB. We have yet to compare the two systems numerically.</p>
 </div></div>
 <h3>Research behind DANCE</h3>
 <ul class="refs">
@@ -76,6 +86,7 @@ footer{margin-top:40px;border-top:1px solid #cad6ce;border-bottom:0;flex-wrap:wr
 <li><b>Slowing at phrase boundaries.</b> Byrd, D., &amp; Saltzman, E. (2003). <a href="https://doi.org/10.1016/S0095-4470(02)00085-2">The elastic phrase: Modeling the dynamics of boundary-adjacent lengthening</a>. <i>Journal of Phonetics, 31</i>(2), 149–180.</li>
 <li><b>Planning the timing of gestures.</b> Nam, H., &amp; Saltzman, E. (2003). <a href="https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2003/papers/p15_2253.pdf">A competitive, coupled oscillator model of syllable structure</a>. <i>Proceedings of the 15th International Congress of Phonetic Sciences</i>, 2253–2256.</li>
 <li><b>Vocal tract shape and area.</b> Rubin, P., Baer, T., &amp; Mermelstein, P. (1981). <a href="https://doi.org/10.1121/1.386780">An articulatory synthesizer for perceptual research</a>. <i>Journal of the Acoustical Society of America, 70</i>(2), 321–328. Based on Mermelstein, P. (1973). <a href="https://doi.org/10.1121/1.1913427">Articulatory model for the study of speech production</a>. <i>Journal of the Acoustical Society of America, 53</i>(4), 1070–1082.</li>
+<li><b>Interspeech posture.</b> Wilson, I., &amp; Gick, B. (2014). <a href="https://doi.org/10.1044/2013_JSLHR-S-12-0345">Bilinguals use language-specific articulatory settings</a>. <i>Journal of Speech, Language, and Hearing Research, 57</i>, 361–373.</li>
 </ul>
 <h3>Software and data</h3>
 <ul class="refs">
@@ -85,5 +96,5 @@ footer{margin-top:40px;border-top:1px solid #cad6ce;border-bottom:0;flex-wrap:wr
 </ul>
 <p>Each experiment lists its own sources and assumptions in the <a href="https://github.com/cormacleague/DANCE/tree/main/docs">documentation</a>. To cite DANCE, use the <a href="https://github.com/cormacleague/DANCE/blob/main/CITATION.cff">citation file</a>. The code is available under the <a href="https://github.com/cormacleague/DANCE/blob/main/LICENSE">MIT License</a>.</p>
 </section></main>
-<footer><p>Research preview · These simulations use synthetic speech gestures.</p><a href="https://www.cormacleague.com/">Cormac League ↗</a></footer>
+<footer><p>Research preview · Timing is simulated. Articulatory setting includes published measurements.</p><a href="https://www.cormacleague.com/">Cormac League ↗</a></footer>
 </body></html>

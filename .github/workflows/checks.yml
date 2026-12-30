@@ -21,6 +21,11 @@ jobs:
       - run: node gl02/check.cjs
       - run: node tests/models.cjs
       - run: node tests/acoustics.cjs
+      - run: node tests/physics.cjs
+      - run: node gl05/check.cjs
+      - run: node gl07/check.cjs
+      - run: node scope/check.cjs
+      - run: node scope/analysis-check.cjs
       - run: node tests/link.cjs
       - run: node tests/engine.cjs
       - run: python tests/engine.py
@@ -32,3 +37,5 @@ jobs:
       - run: python tests/airflow.py
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser.py
+      - run: python gl05/browser.py
+      - run: python scope/browser.py

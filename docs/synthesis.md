@@ -10,15 +10,13 @@ DANCE fixes Rd at 1.2, uses constant F0, and removes the nasal branch, random mo
 
 ## Area inputs
 
-- **GL-02.** Trial and reference use the same duration on the displayed time axis. Lip closure drives a narrowing at the end of a 44-section tube. The quarter-speed animation remains silent.
-- **GL-03.** The comparison sets onset lag to zero and preserves duration and cost. Absolute tip elevation and total lip closure drive sound. Changing jaw cost changes the allocation while leaving the waveform invariant.
+- **GL-02.** Trial and reference use the same duration on the displayed time axis. Lip closure drives a narrowing at the end of a tube sampled at the neutral midline stations. The quarter-speed animation remains silent.
+- **GL-03.** Play trial uses the always-controlled trace. Released uses the same score with inactive rows removed. Jaw cost alone leaves the always-controlled task trajectories unchanged. This invariance need not hold for the released controller.
 - **GL-04.** The [geometry calculation](geometry.md) supplies a held posture and its assumed areas directly. The comparison uses a neutral posture with no protrusion. A [word from the score engine](tract-link.md) supplies one set of areas per millisecond instead.
 
-For GL-02 and GL-03, use zero-based section i, resting diameter d of 6 mm for i < 7, 11 mm for i < 12 after that, and 15 mm elsewhere. Define m = clamp((i−38)/3,0,1). Effective diameter in mm is
+GL-02 and GL-03 use the same GL-04 area conversion and a fixed carrier posture with 3 mm of lip narrowing and 9 mm of tip raising relative to neutral. Each additional mm of lip displacement reduces the final gap by 1 mm. Absolute tip displacement modulates a 6 mm standard deviation Gaussian centered at 145 mm, with unit peak gain instead of the earlier factor 3.65. GL-02 adds no tip motion. A reference frame is shared across controllers. There is no calibrated inverse mapping from observed jaw position to joint angle. The two task coordinates drive the geometry, without adding jaw displacement a second time.
 
-    max(0.5, (1−m)d + m(6−lipClosure) − 3.65 × tipElevation × exp(−0.5((i−33)/2.3)²)).
-
-Tip elevation is zero in GL-02. The 6 mm starting lip aperture and tongue scaling are illustrative. GL-02 and GL-03 assume circular areas. GL-04 uses [published formulas for each region](geometry.md#from-gap-to-area). The smallest acoustic area in every lab is that of a circle 0.5 mm across. Do not interpret these sounds as calibrated phones, complete closures, aerodynamic release, VOT predictions, or evidence for the controller. No equivalence to Pink Trombone, TaDA, or HLSyn output has been established.
+There is no lip radiation differentiator. The minimum acoustic area (a 0.5 mm diameter circle) prevents seals. Losses are frequency independent. A uniform 44-section tube gives approximately 177 Hz half-power bandwidth for its first three modes. Do not generalize this figure to nonuniform shapes. These previews cannot establish VOT, nasal coupling, frication, or acoustic equivalence to TaDA.
 
 ## Research comparison
 

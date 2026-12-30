@@ -24,6 +24,7 @@ const DanceEngine=(()=>{
   }
   // Return a complete copy with every default written out. Never mutate input.
   function normalize(score){
+    if(score?.schema==='dance.score/1')fail('This score came from the browser score editor, which uses a different format. Open it in the score editor');
     keys(score,['schema','model','title','duration_ms','articulators','tasks','gestures','clock','initial','contacts'],'score');
     if(score.schema!==SCHEMA)fail('Unsupported schema '+score.schema);
     if(score.model!==MODEL&&score.model!==CONTACT)fail('Unsupported model '+score.model);

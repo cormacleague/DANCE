@@ -42,7 +42,7 @@ The formulas are Mermelstein's (1973, p. 1074), checked against the paper. He ba
 
 Two of his steps are left out. He multiplies each area by the cosine of the angle between the center line and the grid line's normal, which would move the resonances of our presets by about 2% or less. He also extends the lips with a short horn to represent sound radiating outward.
 
-The view shows the airway between the wall and the point at distance gap along the normal. Decorative outlines do not enter the calculation. The minimum signed gap at s from 20 to 71, to 131, to 155, and beyond identifies the pharynx, tongue body, tongue tip, and lip constrictions. Ties use the first section. Negative signed gaps flag geometric overlap. Clipping the gap does not simulate tissue compression.
+The view shows the airway between the wall and the point at distance gap along the normal. Decorative outlines do not enter the calculation. The minimum signed gap at s from 20 to 71, to 131, to 155, and beyond identifies the pharynx, tongue body, tongue tip, and lip constrictions. Ties use the first section. Sections are about 4 mm long, so a narrow tongue tip contact can fall between two section centers. The surface is therefore also checked every 0.5 mm along the wall. If a contact contains no section center, the section holding its tightest point takes the gap, area, and wall position of that point. All other sections are unchanged. Before this rule, a tip raised 13 mm with the tongue body raised 8 mm showed a 0.29 mm opening where the surfaces overlap by 0.06 mm. Without contact, a minimum can still read up to about 0.6 mm too wide. Negative signed gaps flag geometric overlap. Clipping the gap does not simulate tissue compression.
 
 ## Resonances
 

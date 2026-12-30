@@ -3,7 +3,7 @@ const files=process.argv.slice(2);
 if(files.length){
   for(const [i,file] of files.entries()){
     const {model,parameters:p}=JSON.parse(require('node:fs').readFileSync(file,'utf8'));
-    if(model!=='GL-03/1'||!['lag','duration','cost'].every(k=>Number.isInteger(p[k])))throw Error('Invalid GL-03 run');
+    if(!['GL-03/1','GL-03/2'].includes(model)||!['lag','duration','cost'].every(k=>Number.isInteger(p[k])))throw Error('Invalid GL-03 run');
     console.log(jawCSV(p).split('\n').slice(i?1:0).join('\n'));
   }
 }else{
