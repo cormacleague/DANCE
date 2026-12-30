@@ -29,7 +29,7 @@ The run stops with an error if the oscillators drift, rest at an unstable phase,
 | One oscillator per consonant or vowel, coupled in pairs through a sine force | [Nam & Saltzman (2003)](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2003/papers/p15_2253.pdf), Eq. 1 and Experiment 1. [Saltzman et al. (2008)](https://www.isca-archive.org/speechprosody_2008/saltzman08_speechprosody.pdf), Eqs. 3–5 |
 | Onset consonants in phase (0°) with the vowel, and half a cycle (180°) from each other | Saltzman et al. (2008), p. 177 |
 | Phase only, with no amplitude | DANCE simplification. Both papers use second-order limit-cycle oscillators. |
-| Glottal opening 60° after lip closure in *pie*, and with /s/ in *spy* | DANCE choice. Saltzman et al. (2008), Fig. 1, show one glottal gesture for the onset of *spot*. |
+| Glottal opening 60° after lip closure in *pie*, and with /s/ in *spy* | DANCE choice. Saltzman et al. (2008), Fig. 1, show one glottal gesture for the onset of *spot*. **The *pie* value peaks too late.** See below. |
 | Glide half a cycle after the first vowel target | DANCE choice |
 | 3 Hz, all durations, targets, costs, and natural frequencies | Synthetic. Set once, before the comparison below, and not adjusted after it. |
 
@@ -75,9 +75,11 @@ Löfqvist & Gracco ([1999](https://doi.org/10.1121/1.426723), abstract, retrieve
 
 This is a rough check. Their sequences start from another vowel, and *pie* starts from rest. The second result is also fragile. Changing the vowel's natural frequency from 15 to 40 rad/s moves the share from 53% to 35%. Starting the lips 10° earlier raises it to 59%. Such changes could make the model fit, so agreement here would be weak evidence. Neither was adopted.
 
+**Glottal timing.** Saltzman & Munhall ([1989](https://doi.org/10.1207/s15326969eco0104_2), p. 369) summarize transillumination studies of English, Swedish, and Icelandic. In word-initial /p/ the glottis is widest at or slightly before release. In /s/ + stop it is widest in the middle of the /s/. *Pie* here peaks 30 ms **after** release, so it disagrees. A [retimed version](airflow.md#5-results) needs a lag of 11°. *Spy* peaks 137 ms before release, during the first consonant, in line with that pattern.
+
 ## Limits
 
-- **Contact and sound.** Lips pass through each other. There is no airflow, aspiration noise, or voicing, so voice onset time is not predicted. The [sound preview](synthesis.md) is voiced only and is not connected to this model.
+- **Contact and sound.** In the tables above the lips pass through each other. [Lip contact and airflow](airflow.md) are a separate step on the same movements. There is no aspiration noise. The [sound preview](synthesis.md) is voiced only and is not connected to this model.
 - **Tongue.** Two straight-line displacements stand in for tongue shape. They do not feed the GL-04 tract.
 - **Jaw.** The equal leverage of lips and tongue on the jaw had [no demonstrated advantage](validation.md#results-on-pb2007) in the first empirical test. The vowel's use of the jaw is untested.
 - **Prosody.** Clock slowing still acts on the finished score. The oscillators themselves are not slowed.

@@ -43,6 +43,15 @@ with sync_playwright() as pw:
     errors = []
     page.on('pageerror', lambda exc: errors.append(str(exc)))
     open_lab('gl02')
+    for preset in range(5):  # Ramps must work with slowing, not only without it.
+        page.select_option('#preset', index=preset)
+        page.locator('#ramp').press('ArrowRight')
+        assert page.locator('#ramp').input_value() != '0'
+        rows = trace()
+        assert {r['condition'] for r in rows} == {'reference', 'trial'}
+        assert not errors, (preset, errors)
+    page.reload()
+    page.wait_for_selector('#read:not(:empty)')
     expect(page.locator('#metrics')).to_contain_text('94.97')
     for i, (alpha, center, omega, cost) in enumerate([
         (.5, 140, 40, 1), (.5, 100, 40, 1), (.5, 180, 40, 1),
@@ -155,7 +164,7 @@ with sync_playwright() as pw:
     assert math.isclose(float(table[-1]['audio_area_mm2']), math.pi/16)
     expect(page.locator('#warning')).to_contain_text('0.5 mm')
     page.locator('#sites button').first.click()
-    expect(page.locator('#inspect')).to_contain_text('Body')
+    expect(page.locator('#inspect')).to_contain_text('Tongue body')
     page.click('#compare')
     expect(page.locator('#compare')).to_have_text('■ Stop')
     page.click('#reset')

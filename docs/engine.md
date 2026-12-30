@@ -14,7 +14,7 @@ The second and third commands accept JSON saved by the GL-02 and GL-03 labs. `--
 
 | Field | Meaning |
 | --- | --- |
-| `schema`, `model` | Must be `DANCE-score/1` and `TD-linear/1`. Anything else is rejected. |
+| `schema`, `model` | Must be `DANCE-score/1`, and `TD-linear/1` or [`TD-contact/1`](airflow.md). Anything else is rejected. |
 | `duration_ms` | Physical duration of the run |
 | `articulators` | `id`, movement `cost`, and natural frequency `omega` (rad/s) of the return to neutral |
 | `tasks` | `id` and `map`, the constant contribution of each articulator to the task |
@@ -50,7 +50,49 @@ For one task, step 4 reduces to z̈ = g c + (1 − g)Ju. This is the GL-02 ramp 
 | Neutral return in the task null space | DANCE choice, from GL-01 | Unconstrained motion decays toward neutral during a gesture. |
 | Constant J | Simplification | No jaw rotation, tongue curvature, contact, or constriction location. |
 
-**Not verified.** The full text of Saltzman & Munhall's appendices was not accessible while writing this engine. Their competitive blending and neutral gating rules differ from the choices above in ways that have not been checked. Parrell et al. was read through an automated extraction, and Byrd & Saltzman was not reread. Check equation numbers against the papers before publication. Do not call `TD-linear/1` an implementation of any published model.
+Parrell et al. was read through an automated extraction, and Byrd & Saltzman was not reread. Check equation numbers against those two papers before publication.
+
+## Sign conventions
+
+| Coordinate | Positive direction |
+| --- | --- |
+| `UL` | Upper lip moves down |
+| `LL` | Lower lip moves up, relative to the jaw |
+| `JAW` | Jaw rises |
+| `TB`, `TT` | Tongue body or tip rises, relative to the jaw |
+| `TBX` | Tongue body moves forward |
+| `LC` = UL + LL + JAW | Lips close |
+| `GLO` | Glottis widens |
+
+The lower lip in space moves by LL + JAW. A sensor on the lower lip records that sum.
+
+## Checked against Saltzman & Munhall (1989)
+
+The [paper](https://doi.org/10.1207/s15326969eco0104_2) was read from a scan after the engine was built: pp. 346–355 and Appendices 1–3 (pp. 377–382). `python tests/saltzman.py` runs its printed rules beside the engine at activation 0 or 1.
+
+| Rule | In the paper | In `TD-linear/1` |
+| --- | --- | --- |
+| Task dynamics, weighted pseudoinverse | Eqs. A1–A3 | Same, with constant J |
+| Idle tasks | Removed from the transformation (Eq. 3, p. 349) | Same. A task without an active gesture is removed. |
+| Blending of one task | Stiffness, damping, and target are averaged separately (Eqs. 1a–c). Weights are normalized through Eq. 2. | Commands are averaged. The two agree when the blended gestures share ω and ζ, as in *pie*. Otherwise the DANCE target leans toward the stiffer gesture. |
+| Articulators in use | Damping only. No pull toward neutral (Eqs. 4, A4, pp. 350–351) | **Differs.** They are also pulled toward neutral wherever the task leaves them free. |
+| Articulators not in use | Return to neutral (Eq. 4) | Same |
+| Partial activation | Gated pseudoinverse, Eq. 3a | **Differs.** The two agree at gain 0 and 1. |
+| Articulator weights | May change with the gesture (Eq. 1d) | Constant |
+
+As printed, Eq. A4 gives the damping term a positive sign, which would amplify movement. The comparison uses the negative sign of Eq. 4.
+
+Tasks that start from rest move identically under both rules, within 4 × 10⁻⁹ mm. The jaw does not:
+
+| Case, ramps removed | Jaw RMS difference (mm) | Largest (mm) |
+| --- | ---: | ---: |
+| One closure from rest | 0.000 | 0.000 |
+| GL-03, idle task held, +50 ms | 0.000 | 0.000 |
+| GL-03, idle task released, +50 ms | 0.083 | 0.227 |
+| *pie* | 0.163 | 0.389 |
+| *spy* | 1.116 | 2.060 |
+
+The neutral rule is therefore a real modeling choice in *spy*, and jaw data could test it. Do not call `TD-linear/1` an implementation of the 1989 model.
 
 ## Mathematical verification
 
@@ -79,10 +121,18 @@ GL-03 holds an idle task at zero. GL-01 releases it. In the engine both are scor
 | 0 ms | 0.159 | 0.423 |
 | +50 ms | 0.170 | 0.417 |
 
-GL-03 reports a refit error of 0.203 mm for lip-only sharing at ±50 ms. The effect of the idle rule is about as large. A comparison with recorded jaw movement therefore needs to state the idle rule in advance. See the [validation plan and results](validation.md).
+GL-03 reports a refit error of 0.203 mm for lip-only sharing at ±50 ms. The effect of the idle rule is about as large. A comparison with recorded jaw movement therefore needs to state the idle rule in advance.
+
+**Recommendation: release idle tasks.** Saltzman & Munhall ([1989](https://doi.org/10.1207/s15326969eco0104_2), pp. 353–355) describe an early version of their model that kept every task in the transformation, active or not. For /əbæbæ/ it held the jaw completely flat, which they judged unacceptable. The cause was an idle task for lower tooth height, which maps directly onto the jaw. They concluded that the transformation must be gated by the active gestures. Their case was not about the tongue tip. Applying the same rule to an idle tongue tip is our extension.
+
+- New scores already follow this rule, because a task without an active gesture is removed.
+- GL-03 keeps its held rule. It gives the short formula used in class and keeps saved runs valid. Read it as a teaching simplification.
+- The data do not settle the question. On PB2007 the held rule had the lower error, by 0.059 mm, far below the 0.5 mm set as worth reporting. That test had no vowel task, so the comparison is weak in both directions.
+ See the [validation plan and results](validation.md).
 
 ## Integration notes
 
 - `engine/dynamics.js` has no dependencies and loads in Node or with a script tag. The labs are unchanged and still run their own code.
 - To move a lab over, call `DanceEngine.run(DanceEngine.convert['GL-03'](parameters))`. Keep the lab's model ID until its saved files have been compared.
+- `TD-contact/1` accepts an extra `contacts` list and adds [one-sided contact](airflow.md). `TD-linear/1` rejects that field and is unchanged.
 - [Coupled oscillators](planning.md) write `on` and `off` into this format. Geometry with a changing Jacobian needs a new model ID.

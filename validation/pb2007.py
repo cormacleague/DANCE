@@ -119,16 +119,16 @@ def folds(items, toks, seed):
     return {texts[k]: i % FOLDS for i, k in enumerate(order)}
 
 
-def crossval(items, toks, seed=SEED, intercept=False, train=None):
-    """Held-out RMSE per token and model. train may hold altered copies."""
+def crossval(items, toks, seed=SEED, intercept=False, models=MODELS):
+    """Held-out RMSE per token and model."""
     where = folds(items, toks, seed)
     fold = np.array([where[items[t['item']]['text']] for t in toks])
-    error, signed, params, noise = np.empty((len(toks), 4)), np.empty((len(toks), 4)), [], []
+    error, signed, params, noise = np.empty((len(toks), len(models))), np.empty((len(toks), len(models))), [], []
     for f in range(FOLDS):
         rest = [x for x in items if where.get(x['text']) != f]
         neutral = np.median(np.vstack([x['data'] for x in rest]), axis=0)
         noise.append(np.median([x['data'][:10, 2].std(ddof=1) for x in rest]))
-        for m, kind in enumerate(MODELS):
+        for m, kind in enumerate(models):
             predict, p = fit(kind, [t for t, k in zip(toks, fold) if k != f], neutral, intercept)
             params.append(dict(fold=f, model=kind, **p))
             for i in np.flatnonzero(fold == f):

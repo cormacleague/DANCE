@@ -1,6 +1,6 @@
 # First empirical test
 
-**Outcome.** On PB2007, one French speaker, the shared-jaw model shows no demonstrated advantage over a constant share of lip closure. [Results](#results-on-pb2007) follow the plan and its amendments, which were committed first.
+**Outcome.** On PB2007, one French speaker, the shared-jaw model shows no demonstrated advantage over a constant share of lip closure. [Results](#results-on-pb2007) follow the plan and its amendments, which were committed first. The commit times are the author's own record, not an outside registration. A later check found that the test [could rarely have reached its threshold](#what-the-test-could-detect), so it does not settle the question.
 
 ## Plan
 
@@ -118,9 +118,24 @@ These were chosen after seeing the result and should be treated as leads only.
 - Tongue tip height alone does better than the shared-jaw model with the same number of parameters (0.039 mm, interval 0.008 to 0.070). The lip term, which the model requires, appears to hurt.
 - With the lip labels as printed in the corpus README, the held error is 1.325 mm. The conclusion is the same.
 
+### What the test could detect
+
+Also post hoc. [validation/detect.py](../validation/detect.py) invents jaws that follow the held model exactly at a known cost, adds leftover error resampled from the real tokens, and repeats the planned comparison 100 times per cost.
+
+    python validation/detect.py path/to/PB2007
+
+| True jaw cost h | Mean gain over constant share (mm) | 95% of runs (mm) | Runs reaching 0.5 mm |
+| ---: | ---: | --- | ---: |
+| 0.5 | 0.655 | 0.501 to 0.806 | 97% |
+| 1 | 0.443 | 0.325 to 0.597 | 20% |
+| 3, the GL-03 default | 0.146 | 0.076 to 0.257 | 0% |
+| 9.61, fitted to this speaker | 0.024 | 0.001 to 0.071 | 0% |
+
+A correct model would pass only if the jaw were cheap to move. At the costs of interest, missing the 0.5 mm threshold says little about whether the rule is right. The simulation assumes that leftover error is unrelated to the model's inputs. A new test should set its threshold from a simulation like this one before the data are opened.
+
 ### What this does and does not show
 
-The model's particular claim, a jaw shared by lips and tongue tip with equal leverage and a single cost, is not supported here. A modest link between tongue tip and jaw height is present. Some of it is expected because the tongue rides on the jaw.
+The test does not settle the model's particular claim, a jaw shared by lips and tongue tip with equal leverage and a single cost. The better result for tongue tip height alone counts against it, but was found post hoc. A modest link between tongue tip and jaw height is present. Some of it is expected because the tongue rides on the jaw.
 
 It does not show that speakers lack shared-jaw coordination. All models leave errors above 1.2 mm, so most jaw variation comes from something absent from all of them. Vowels are the obvious candidate, since they move the jaw and none of the models includes them. Other limits are one speaker, sensor heights standing in for a rotating jaw, a session-wide median standing in for neutral, and mostly short isolated items. The engine's timing and trajectories were not tested.
 

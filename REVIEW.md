@@ -31,11 +31,15 @@ Derive the weighted projection independently. Test whether a lip-only refit fail
 
 ## Try to falsify the score engine
 
-Derive the partial-gain law in [the engine notes](docs/engine.md#equations) and check its limits at zero and full gain. Compare the blending and neutral rules with Saltzman & Munhall (1989), appendices 1–3, which the author of the engine could not access. Find a valid score on which `tests/engine.py` and the engine disagree. Read the [validation plan and results](docs/validation.md) for choices that favor one model. Rerun the test from a fresh download and check the claim that the corpus README swaps the lip channels.
+Derive the partial-gain law in [the engine notes](docs/engine.md#equations) and check its limits at zero and full gain. Check the [comparison with Saltzman & Munhall (1989)](docs/engine.md#checked-against-saltzman--munhall-1989) against the paper, especially Eqs. 1–5 and the sign in Eq. A4. Find a valid score on which `tests/engine.py` and the engine disagree. Read the [validation plan and results](docs/validation.md) for choices that favor one model. Rerun the test from a fresh download and check the claim that the corpus README swaps the lip channels.
 
 ## Try to falsify the planner
 
 Derive the settled phases for *spy* by hand and compare them with `--plan`. Find a graph where the reported order is wrong but no error appears. Check which statements about *pie* in [the planning notes](docs/planning.md) were put in by the graph. Compare the full text of Löfqvist & Gracco (1999) with the summary there, which relies on the abstract.
+
+## Try to falsify the airflow model
+
+Check in the git history that the constants and comparisons in [the airflow notes](docs/airflow.md) were committed before any result. Look up the values marked as read through a summary. Find a published limit on glottal opening for voicing that would replace the assumed one. Find a setting within the stated ranges where *spy* has a longer voice onset time than *pie*.
 
 ## Review the acoustic preview and GL-04
 

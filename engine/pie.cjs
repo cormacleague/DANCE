@@ -31,11 +31,11 @@ function measure(graph){
 }
 // Static figure. One color for movement, gray for the lip contact interval.
 function figure({plan,out:{score,rows},m}){
-  const W=760,L=150,R=20,end=500,X=t=>+(L+(W-L-R)*t/end).toFixed(1),ink='#191919',soft='#666666',out=[];
+  const W=760,L=165,R=20,end=500,X=t=>+(L+(W-L-R)*t/end).toFixed(1),ink='#191919',soft='#666666',out=[];
   const text=(x,y,s,extra='')=>out.push(`<text x="${x}" y="${y}" ${extra}>${s}</text>`);
   const lanes=[['Lips',['p_close','p_open'],['close','open']],['Glottis',['spread'],['open']],
-    ['Tongue height',['a_low','i_high'],['low /a/','high /ɪ/']],['Tongue front',['a_back','i_front'],['back','front']]];
-  const panels=[['Lip closure','LC',-1,14],['Tongue height','TBH',-9,6],['Jaw height','JAW',-4,3],['Glottal width','GLW',-1,9]];
+    ['Tongue body height',['a_low','i_high'],['low /a/','high /ɪ/']],['Tongue body fronting',['a_back','i_front'],['back','front']]];
+  const panels=[['Lip closure','LC',-1,14],['Tongue body height','TBH',-9,6],['Jaw height','JAW',-4,3],['Glottal width','GLW',-1,9]];
   const top=66,lane=26,first=top+lanes.length*lane+34,h=84,H=first+panels.length*h+34,bottom=first+panels.length*h-12;
   out.push(`<rect x="${X(m.contact)}" y="${top-6}" width="${(X(m.release)-X(m.contact)).toFixed(1)}" height="${bottom-top+6}" fill="#ececec"/>`);
   text(16,24,'Simulated “pie”: gestures planned by coupled oscillators','font-size="16" font-weight="600"');
@@ -56,7 +56,7 @@ function figure({plan,out:{score,rows},m}){
     const task=score.tasks.findIndex(t=>t.id===id),art=score.articulators.findIndex(a=>a.id===id);
     text(L-12,y+30,name,'text-anchor="end"');text(L-12,y+45,'mm',`text-anchor="end" fill="${soft}"`);
     const top_=id==='LC'?CONTACT:Math.ceil(hi*.6);
-    for(const v of [0,top_]){
+    for(const v of [...(lo<-3?[-Math.ceil(-lo*.6)]:[]),0,top_]){
       out.push(`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#d9d9d9"/>`);
       text(L+3,Y(v)-3,v+(id==='LC'&&v?' contact':''),`font-size="10" fill="${soft}"`);
     }
