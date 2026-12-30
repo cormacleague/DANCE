@@ -12,6 +12,7 @@ const sound=soundPanel({
 });
 // Chart positions in percent. The left edge slopes and the right edge is upright.
 const heights={'close':9,'near-close':22.5,'close-mid':36,'mid':49.5,'open-mid':63,'near-open':76.5,'open':90};
+const places={front:0,'near-front':.22,central:.5,'near-back':.8,back:1};
 const leftEdge=y=>27+25*(y-9)/81, RIGHT=88;
 const across=(y,u)=>leftEdge(y)+u*(RIGHT-leftEdge(y));
 function chart(){
@@ -21,13 +22,14 @@ function chart(){
   for(const i of [0,1,2])html+='<path vector-effect="non-scaling-stroke" d="M'+xs(9)[i]+' 9L'+xs(90)[i]+' 90"/>';
   html+='</g></svg>';
   for(const [h,t] of [['close','Close'],['close-mid','Close-mid'],['open-mid','Open-mid'],['open','Open']])html+='<i style="left:0;top:'+heights[h]+'%">'+t+'</i>';
-  const faint=[['ɨ ʉ','close',.5],['ɪ ʏ','near-close',.22],['ʊ','near-close',.8],['ɘ ɵ','close-mid',.5],['ə','mid',.5],['ɜ ɞ','open-mid',.5],['æ','near-open',0],['ɐ','near-open',.5]];
-  for(const [s,h,u] of faint)html+='<span aria-hidden="true" style="left:'+across(heights[h],u)+'%;top:'+heights[h]+'%">'+s+'</span>';
+  const faint=[['ɘ','close-mid','-'],['ɵ','close-mid','+'],['ɞ','open-mid','+']];
+  const at=(y,u,side)=>'calc('+across(y,u)+'% '+(side||'+')+' '+(side?'var(--pair)':'0px')+')';
+  for(const [s,h,side] of faint)html+='<span aria-hidden="true" style="left:'+at(heights[h],.5,side)+';top:'+heights[h]+'%">'+s+'</span>';
   get('chart').innerHTML=html;
   for(const v of Vowels.list){
     const b=document.createElement('button'), y=heights[v.height];
     b.textContent=v.symbol;b.title=v.name;b.setAttribute('aria-label',v.symbol+', '+v.name);
-    b.style.left='calc('+across(y,v.back==='front'?0:1)+'% '+(v.rounded?'+':'-')+' 20px)';b.style.top=y+'%';
+    b.style.left=at(y,places[v.back],v.symbol==='ʊ'||v.symbol==='æ'||!v.paired?'':v.rounded?'+':'-');b.style.top=y+'%';
     b.onclick=()=>{choose(v);get('hear').click()};
     get('chart').append(b);
   }
@@ -124,11 +126,11 @@ get('to').onchange=()=>{const moving=!!Vowels.find(get('to').value)&&get('to').v
 get('reach').onchange=()=>choose(chosen);
 get('time').oninput=()=>{const t=+get('time').value;sound.stop();show(t)};
 get('all').tBodies[0].innerHTML=Vowels.list.map(v=>{const r=results.get(v);
-  return '<tr><td>'+v.symbol+'</td><td>'+r.formants.map(Math.round).join(', ')+'</td><td>'+v.reference.join(', ')+'</td><td>'+r.error.map(signed).join(', ')+'</td></tr>'}).join('');
+  return '<tr><td>'+v.symbol+'</td><td>'+r.formants.map(Math.round).join(', ')+'</td><td>'+v.reference.join(', ')+'</td><td>'+r.error.map(signed).join(', ')+'</td><td>'+v.source+'</td></tr>'}).join('');
 get('csv').onclick=()=>{
   const keys=Geometry.controls.map(([k])=>k);
-  const rows=[['vowel','name','model_f1_hz','model_f2_hz','reference_f1_hz','reference_f2_hz',...keys,'narrowest_wall_mm','narrowest_gap_mm','lip_gap_mm'],
-    ...Vowels.list.map(v=>{const r=results.get(v);return [v.symbol,v.name,...r.formants,...v.reference,...keys.map(k=>v.posture[k]),r.narrow.wall,r.narrow.gap,r.lips.gap]})];
+  const rows=[['vowel','name','model_f1_hz','model_f2_hz','reference_f1_hz','reference_f2_hz','reference_source',...keys,'narrowest_wall_mm','narrowest_gap_mm','lip_gap_mm'],
+    ...Vowels.list.map(v=>{const r=results.get(v);return [v.symbol,v.name,...r.formants,...v.reference,v.source,...keys.map(k=>v.posture[k]),r.narrow.wall,r.narrow.gap,r.lips.gap]})];
   const a=document.createElement('a');
   a.download='DANCE-GL08.csv';
   a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));

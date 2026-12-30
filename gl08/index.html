@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DANCE · Vowel chart</title>
 <link rel="icon" type="image/svg+xml" href="../brand/icon.svg"><link rel="stylesheet" href="../theme.css?v=sage-2"><script src="../theme.js?v=sage-2"></script>
-<link rel="stylesheet" href="../audio/panel.css"><link rel="stylesheet" href="chart.css?v=move-2">
+<link rel="stylesheet" href="../audio/panel.css"><link rel="stylesheet" href="chart.css?v=nine-3">
 </head><body>
 <header class="lab-bar">
 <a class="lab-home" href="../index.html" aria-label="DANCE home">DANCE</a>
@@ -40,17 +40,17 @@
 <div class="line"><h2>Model and reference formants</h2><button id="csv">Export CSV</button></div>
 <div class="legend"><span class="model">Model</span><span class="ref">Reference</span><span class="path" id="pathKey" hidden>Movement</span></div>
 <svg id="plot" role="img" aria-label="First and second formants of each vowel, model against reference. The table below lists the values."></svg>
-<details><summary>All 16 vowels</summary><div class="scroll"><table id="all"><thead><tr><th>Vowel</th><th>Model F1, F2</th><th>Reference F1, F2</th><th>Difference</th></tr></thead><tbody></tbody></table></div></details>
+<details><summary>All 25 vowels</summary><div class="scroll"><table id="all"><thead><tr><th>Vowel</th><th>Model F1, F2</th><th>Reference F1, F2</th><th>Difference</th><th>Reference source</th></tr></thead><tbody></tbody></table></div></details>
 </section>
 <details class="about"><summary>Reading the model</summary>
 <p>The postures were found by searching the settings of <a href="../gl04/index.html">Vocal tract shape</a> for a match to published formants. The match is therefore built in and is not evidence for the model. Different tongue shapes can give the same two formants, so each picture is one possible posture, not a measurement of how the vowel is made.</p>
-<p>The reference values are for a male voice, as listed in <a href="https://en.wikipedia.org/wiki/Formant">Wikipedia’s formant table</a>, which cites Catford (2001, p. 154). We have not checked them against the book. Real values vary with the speaker and the language.</p>
-<p>The search kept jaw height, tongue position, and lip rounding in line with each vowel’s label. Even so, the model does not reach /ɒ/ closely. Its two reference formants lie nearly on top of each other, which is hard for a tract of this length. No one has yet tested whether listeners recognize these vowels.</p>
+<p>The reference values are for a male voice, as listed in <a href="https://en.wikipedia.org/wiki/Formant">Wikipedia’s formant table</a>, which cites Catford (2001, p. 154). We have not checked them against the book. That table lists 16 vowels. The other nine come from three more sources: averages for American men for /ɪ/, /ʊ/, and /æ/, and prototype values, not recordings, for the rest. Values from different sources are not directly comparable. Real values vary with the speaker and the language.</p>
+<p>The search kept jaw height, tongue position, and lip rounding in line with each vowel’s label. Even so, the model does not reach /ɒ/ or /ɨ/ closely. The two reference formants of /ɒ/ lie nearly on top of each other, which is hard for a tract of this length. For /ɨ/, the first formant stays too high with unrounded lips. /ɘ/, /ɵ/, and /ɞ/ are missing because we found no reference values we could check. No one has yet tested whether listeners recognize these vowels.</p>
 <p>To move between vowels, every setting of the tract follows the same smooth response, <a href="https://github.com/cormacleague/DANCE/blob/main/docs/engine.md">critically damped</a> as in the score engine, with a short hold at each end. Real speakers move the jaw, tongue, and lips on different schedules, so treat this as a demonstration, not a model of diphthongs. The sound engine keeps one tube length during a movement. That shifts the formants at the two ends, by up to 8% for /u/.</p>
 <p>Symbols and their arrangement follow the <a href="https://www.internationalphoneticassociation.org/content/ipa-chart">International Phonetic Association’s chart</a>. This is a simplified drawing, not the official chart.</p>
 <a href="https://github.com/cormacleague/DANCE/blob/main/docs/vowels.md">Method, sources, and limits</a> · <a href="https://github.com/cormacleague/DANCE/blob/main/docs/geometry.md">Geometry equations</a>
 </details>
 </main>
 <script src="../audio/engine.js?v=link-2"></script><script src="../audio/panel.js?v=move-1"></script>
-<script src="../gl04/geometry.js?v=vowels-2"></script><script src="model.js?v=move-1"></script><script src="app.js?v=move-1"></script>
+<script src="../gl04/geometry.js?v=vowels-2"></script><script src="model.js?v=nine-1"></script><script src="app.js?v=nine-1"></script>
 </body></html>

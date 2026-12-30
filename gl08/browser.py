@@ -12,7 +12,7 @@ with sync_playwright() as pw:
     page.goto((root/'gl08/index.html').as_uri())
     expect(page.locator('.lab-ipa')).to_have_attribute('aria-current', 'page')
     vowels = page.locator('#chart button')
-    expect(vowels).to_have_count(16)
+    expect(vowels).to_have_count(25)
     expect(page.locator('#name')).to_have_text('Close front unrounded vowel')
     expect(page.locator('#fit')).to_be_hidden()
     page.get_by_role('button', name='ɒ, open back rounded vowel').click()
@@ -24,10 +24,15 @@ with sync_playwright() as pw:
     with page.expect_download() as dl:
         page.click('#csv')
     rows = list(csv.DictReader(dl.value.path().read_text(encoding='utf-8-sig').splitlines()))
-    assert len(rows) == 16 and rows[0]['vowel'] == 'i' and rows[0]['place'] == '118'
+    assert len(rows) == 25 and rows[16]['reference_source'] == 'Peterson & Barney 1952' and rows[0]['vowel'] == 'i' and rows[0]['place'] == '118'
     with page.expect_download() as dl:
         page.click('#wav')
     assert dl.value.path().read_bytes()[:4] == b'RIFF'
+    # A central vowel that misses its reference says so. Schwa has no rounding label.
+    page.get_by_role('button', name='ɨ, close central unrounded vowel').click()
+    expect(page.locator('#fit')).to_contain_text('does not reach')
+    page.get_by_role('button', name='ə, mid central vowel').click()
+    expect(page.locator('#fit')).to_be_hidden()
     # Move from one vowel to another. The tract, table and formant path follow the sound.
     page.get_by_role('button', name='a, open front unrounded vowel').click()
     page.select_option('#to', 'i')
@@ -54,13 +59,19 @@ with sync_playwright() as pw:
     expect(page.locator('#symbol')).to_have_text('u')
     expect(page.locator('#path')).to_have_count(0)
     expect(page.locator('#timer')).to_be_hidden()
-    for width in [320, 390, 1200]:
+    for width in [320, 390, 765, 800, 1200]:
         page.set_viewport_size({'width': width, 'height': 850})
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
         box = page.locator('#chart').bounding_box()
         for b in vowels.all():
             q = b.bounding_box()
             assert q['x'] >= box['x'] and q['x']+q['width'] <= box['x']+box['width']+8, width
+        # No button covers another.
+        boxes = [b.bounding_box() for b in vowels.all()]
+        for i, a in enumerate(boxes):
+            for b in boxes[:i]:
+                assert (a['x']+a['width'] <= b['x']+.5 or b['x']+b['width'] <= a['x']+.5 or
+                        a['y']+a['height'] <= b['y']+.5 or b['y']+b['height'] <= a['y']+.5), (width, a, b)
     # The posture opens in GL-04, including the tongue front.
     page.get_by_role('button', name='ɑ, open back unrounded vowel').click()
     expect(page.locator('#fit')).to_be_hidden()
