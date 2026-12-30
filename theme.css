@@ -86,12 +86,21 @@ header.lab-bar {
 .lab-bar nav a[aria-current] {color:var(--accent,#006e63);font-weight:700}
 .lab-bar nav a[aria-current]::after {content:"✓"}
 .lab-bar nav a:last-child {border-top:1px solid var(--grid,#d4ded8)}
-.lab-bar #labTheme select {margin:0; min-height:38px}
+.lab-bar .lab-ipa {
+  color:inherit; text-decoration:none; font:600 14px/40px system-ui; white-space:nowrap;
+}
+.lab-bar .lab-ipa:is(:hover,:focus-visible) {text-decoration:underline; text-underline-offset:4px}
+.lab-bar .lab-ipa[aria-current] {box-shadow:inset 0 -2px var(--accent)}
+body .site-foot {
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px;
+  font:13px/1.5 system-ui; color:var(--mute); margin-top:20px;
+}
+.site-foot #labTheme select {margin:0}
 .run-actions small {margin-right:auto}
 @media(max-width:560px) {
   .lab-bar .lab-switch {position:static}
   .lab-bar .lab-switch nav {left:50%; transform:translateX(-50%); top:calc(100% - 6px)}
   .lab-bar .lab-home {font-size:19px}
+  .lab-bar .lab-ipa {font-size:13px}
   .lab-bar summary {padding:0 4px;font-size:13px;gap:6px}
-  .lab-bar #labTheme select {padding:6px 4px;font-size:13px}
 }

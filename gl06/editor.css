@@ -112,7 +112,7 @@ input[type=checkbox]{width:16px;height:16px;margin:0}
 .try{margin-left:auto}
 .more{text-decoration:underline;text-underline-offset:3px}
 .methods{max-width:80ch;padding:8px 20px 18px}
-#motion{margin:0;padding:12px 20px;background:var(--paper);scroll-margin-top:52px}
+#motion{margin:0;padding:12px 20px;background:var(--paper);scroll-margin-top:132px}
 footer{padding:14px 20px 30px}
 
 @media(min-width:821px) and (max-width:1080px){.try{display:none}.more{margin-left:auto}}
