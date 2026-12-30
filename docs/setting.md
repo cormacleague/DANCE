@@ -1,14 +1,15 @@
 # GL-07 · Articulatory setting
 
-An articulatory setting is the posture that a language's speakers tend to hold between stretches of speech. [Open the experiment](https://cormacleague.github.io/DANCE/gl07/). It has three parts: published measurements, a simulated pause, and a test of one explanation.
+An articulatory setting is the posture that a language's speakers tend to hold between stretches of speech. [Open the experiment](https://cormacleague.github.io/DANCE/gl07/). It has four parts: published measurements, a simulated pause, a comparison of explanations, and a test of one of them.
 
-**Status.** The measurements are published. The pause is a simulation with assumed timing. The explanation we tested predicts the lips in the wrong direction.
+**Status.** The measurements are published. The pause is a simulation with assumed timing. The explanation we tested gets the direction of the tongue right. For the lips it is undecided, because the answer depends on lip movements we have not found measured.
 
 ## Measurements
 
 | Data | Source | How we read it |
 | --- | --- | --- |
 | Tongue tip height and lower lip protrusion of eight bilinguals, with listener judgments | [Wilson & Gick (2014)](https://doi.org/10.1044/2013_JSLHR-S-12-0345), author manuscript, Tables 1–3 | In full |
+| All twelve measures for the same eight bilinguals | [Wilson & Gick (2006)](https://www.u-aizu.ac.jp/~wilson/publications/Wilson&Gick2006ASA.pdf), poster 4pSC29 | In full |
 | Seven English and eight French speakers | [Wilson (2013)](https://www.u-aizu.ac.jp/~wilson/publications/Wilson2013SUWPP_final.pdf), Table 5 | In full |
 | Five English and five French speakers, X-ray film | [Gick, Wilson, Koch & Cook (2004)](https://doi.org/10.1159/000084159) | Abstract, and Wilson's (2013) summary |
 
@@ -17,18 +18,20 @@ An articulatory setting is the posture that a language's speakers tend to hold b
 - The two group studies disagree on the lower lip. Gick et al. found it further forward in French. Wilson found it further forward in English.
 - Wilson ran 12 tests without correcting for their number. With 12 tests at p < .05, there is about a 46% chance of at least one false positive if nothing differs and the tests are independent. His smallest p value, .016, would not survive a Bonferroni limit of .0042.
 - Gick et al. treated each pause as an independent observation. Pauses from one speaker resemble each other, so their p values are likely too small.
-- The page shows two of the 12 measures that Wilson and Gick recorded. It cannot show whether a person has two complete settings.
-- All four speakers who sound native in both languages have at least one significant difference. So do two of the other four. Fisher's exact test gives p = .43 for that split.
+- **Forward lips in English go with sounding native in both languages.** All four such speakers show it for both lips. None of the other four does. Fisher's exact test gives p = .029, two-sided. We chose the lips after seeing twelve measures, so this is a description and not a test.
+- The 2006 poster lists speaker 23 as sounding native in French only. The 2014 paper lists the same speaker as native in both. We follow the paper. With the poster's grouping, p = .14. The two sources agree on every measure they share.
+- A [reanalysis](https://doi.org/10.1121/1.4970165) of these speakers' whole tongue shapes found the difference in the back half of the tongue. It also warns that tongue tip height may be inaccurate, because it was located from the ridge behind the teeth, which is hard to see in ultrasound.
 
 **The language of one pause.** With means m₁, m₂ and standard deviations s₁, s₂, the cut-off that mistakes both languages equally often identifies the language correctly with probability Φ(|m₁ − m₂|/(s₁ + s₂)). This assumes normal distributions and known means, so it is optimistic. Results range from 53% to 83% for the tongue tip and from 55% to 92% for the lower lip. A language difference can be real on average and still be hard to see in one pause.
 
 ## A simulated pause
 
-Offsets are in mm from the measured resting posture. The mouth starts at rest at the last sound's position x₀. There are three accounts:
+Offsets are in mm from the measured resting posture. The mouth starts at rest at the last sound's position x₀. There are three accounts, and an optional lean:
 
 - **Return to a resting posture.** x″ + 2ωx′ + ω²x = 0 from the moment the voice stops, then the same law toward the next sound. The share of the last sound left after t is (1 + ωt)e^(−ωt).
 - **Hold the last sound.** No movement until the next sound.
 - **Glide to the next sound.** A straight line, with no resting posture.
+- **Lean.** With a lean of L percent, the mouth settles at L/100 of the way from the resting posture to the next sound. The default is 0.
 
 [Schaeffler, Scobbie & Mennen (2008)](https://issp2008.loria.fr/Proceedings/PDF/issp2008-24.pdf) found a settled posture in 61% of 140 prompted pauses, and plain interpolation when pauses were short. [Krivokapić, Styler & Parrell (2020)](https://doi.org/10.1016/j.wocn.2019.100953) found a distinct lip posture in 668 of 2174 sentences, and more variable ones when they were short.
 
@@ -39,11 +42,28 @@ Offsets are in mm from the measured resting posture. The mouth starts at rest at
 | Positions of the last and next sounds | Round numbers. DANCE choice |
 | The setting is a neutral position that belongs to a language | One reading of the neutral position in [Saltzman & Munhall (1989)](https://doi.org/10.1207/s15326969eco0104_2). Krivokapić et al. (2020) discuss this and the alternative, a planned gesture, and leave the question open |
 
+[Shamei, Liu & Gick (2023)](https://doi.org/10.31234/osf.io/r86kj), a preprint, is the reason for the lean. In sensor data from eight English speakers, the tongue was closer to the coming vowel than to the center of the vowel space 100 to 200 ms before the voice. In ultrasound of one more speaker, a neutral posture also differed slightly by coming vowel. The study gives no share we could use as a default.
+
+The same speaker took 132 to 333 ms to reach the neutral posture (their Table 2, seven pauses). Our default leaves 10% of the last sound after 162 ms. That is within the range, but "10%" is our definition of settled, and one speaker is not a test.
+
+**Why it matters.** Suppose speakers lean 20% and the next sounds in two languages differ by 5 mm. The resting postures would then seem to differ by 1 mm with no difference in setting. Wilson and Gick balanced the sounds around each pause for this reason.
+
 **Result.** After 100 ms, 31% of the last sound remains at 24 per second and 9% at 40. After 333 ms, less than 1% remains at either. Gick et al. accepted postures that were still for about 100 ms. Wilson asked for 333 ms. This agrees with his suggestion that short pauses blurred the earlier study. It is not proof. Stillness starts some time after the voice stops, so the real remainder is smaller than these figures.
+
+## Where could a setting come from?
+
+| Idea | Evidence | In DANCE |
+| --- | --- | --- |
+| A target of its own | Rest positions vary about as little as the vowel /i/ ([Gick et al. 2004](https://doi.org/10.1159/000084159)ᵃ). Brain recordings fit active holding ([Easthope et al. 2023](https://doi.org/10.3389/fnhum.2023.1139569)ᵃ) | Assumed by the first account |
+| Preparation for the next sound | Shamei et al. (2023) | The lean |
+| A good place to start | [Ramanarayanan et al. (2014)](https://doi.org/10.1371/journal.pone.0104168), Table 1. Three of five speakers differed significantly between pauses and rest. Medians differed by about 1% | Not tested. It needs whole postures, and the French and English studies report single distances |
+| An average of the sounds used | [Wilson et al. (2025)](https://doi.org/10.1177/00238309251353727)ᵃ found a lower tongue tip predicted than measured for three of four Japanese speakers | Tested below |
+
+ᵃ Read as an abstract. The ideas do not exclude each other. [Huang et al. (2024)](https://doi.org/10.21437/Interspeech.2024-2175) also note that cause may run the other way, from the setting to the sounds.
 
 ## Do the sounds of a language explain its posture?
 
-Wilson (2013) asked whether token frequency would predict the setting. The rule was fixed before computing:
+Shamei et al. (2023) credit Gick et al. (2004) with the idea that sound frequency shapes the setting. Wilson (2013) asked whether rounded sounds are really more common in running French than in running English. The rule for the first estimate was fixed before computing:
 
 1. Take the posture of every vowel from the [vowel chart](vowels.md), and of every consonant at its tightest point from the [consonant chart](consonants.md). Average each consonant over the language's own vowels.
 2. Treat a diphthong as the mean of its two ends, an r-colored vowel as the mean of the vowel and /ɹ/, and a nasal vowel as its oral partner. French /ɥ/ takes the posture of /y/.
@@ -57,24 +77,47 @@ Frequencies: English from [Gonzales Iturri et al. (2025)](https://doi.org/10.305
 | Tongue tip height (mm) | 2.05 | 0.84 to 3.07 | 0.70 to 3.31 | English in both studies |
 | Tongue body height (mm) | 2.32 | 1.50 to 3.06 | 1.46 to 3.29 | English in one of two |
 | Tongue root pulled back (mm) | 0.73 | 0.27 to 1.46 | 0.00 to 1.52 | English in one of two |
-| Lips forward (mm) | −0.57 | −0.86 to −0.34 | −0.90 to −0.19 | English in three of four comparisons |
+| Lips forward (mm), see below | −0.57 | −0.86 to −0.34 | −0.90 to −0.19 | English in three of four comparisons |
 | Jaw opening (°) | −0.82 | −0.97 to −0.42 | −1.07 to −0.58 | No difference |
 
-**The lips fail.** The sign is the same with vowels only (−0.82) and with consonants only (−0.39). Before computing it we expected this, because French has more rounded vowels.
+**The lips are undecided.** The first estimate puts them further forward in French. The sign is the same with vowels only (−0.82), with consonants only (−0.39), and with every sound counted once (−0.55). We expected this before computing it, because French has more rounded vowels. An earlier version of this page called the idea a failure. That was too strong. Changing the frequencies does not alter the sign, but changing how the lips are modeled does:
+
+| Assumption | Lips, English − French (mm) |
+| --- | ---: |
+| First estimate | −0.57 |
+| French rounding moves the lips 80% as far as English rounding | 0.00 |
+| Consonants without a lip posture count as neutral, instead of taking on nearby rounding | +0.02 |
+| English /r/ has neutral lips | −1.16 |
+
+The share of rounded sounds also depends on what is counted:
+
+| Counted as rounded | English | French |
+| --- | ---: | ---: |
+| Rounded vowels and /w ɥ/ | 7.6% | 12.8% |
+| Also /ʃ ʒ tʃ dʒ/ | 9.7% | 14.7% |
+| Also English /r/ and r-colored vowels | 15.6% | 14.7% |
+
+So Wilson's suggestion that rounded sounds may be no more common in French holds under the widest count and not under the others. These checks were made after seeing the first estimate. Reaching the measured direction by choosing assumptions would not support the idea.
+
+What is known about the lips: Wilson (2013) suggests that Québec French may round by narrowing the opening more than by pushing forward. In American English and Canadian French, [Noiray et al. (2011)](https://doi.org/10.1121/1.3518452)ᵃ found forward movement inconsistent between speakers, more so in English, and the area between the lips more reliable. [King & Ferragne (2019)](https://doi.org/10.21437/Interspeech.2019-2851)ᵃ found that the lips in Anglo-English /r/ move by an amount that varies with tongue shape. [Zerling (1992)](https://doi.org/10.1016/S0095-4470(19)30249-9) compared French and English lip shapes from the front. We have not read it, and it does not cover forward movement.
+
+**What would settle it.** Forward lip position for rounded sounds and for pauses, from the same bilingual speakers.
 
 **The tongue results are weak support.** Each is a match between two possible signs. The measures are related, so they are not five separate tests. The predicted tongue tip difference is also less than half of the 5.5 mm that Wilson measured.
 
-This tests the idea together with DANCE's own postures. Those postures give no difference in lip rounding between, for example, French and English /u/, and place French /t d n l/ as in English. A better test would use measured positions from the same speakers whose pauses were measured. [Wilson et al. (2025)](https://doi.org/10.1177/00238309251353727) did something close to that for Japanese, and also report a mismatch.
+Both results test the idea together with DANCE's own postures. Those postures give no difference in lip rounding between, for example, French and English /u/, and place French /t d n l/ as in English. A better test would use measured positions from the same speakers whose pauses were measured. [Wilson et al. (2025)](https://doi.org/10.1177/00238309251353727) did something close to that for Japanese, and also report a mismatch.
 
     node gl07/inventory.cjs           # the table above
     node gl07/inventory.cjs --write   # rebuild gl07/inventory.js
 
 ## Other studies
 
-The page lists nine more. Some find no systematic difference between languages. Most have fewer than ten speakers. We read Benítez et al. (2014), Schaeffler et al. (2008) and Krivokapić et al. (2020) in full and the others as abstracts.
+The page lists sixteen more. Some find no systematic difference between languages. Most have fewer than ten speakers. We read Huang et al. (2024), Benítez et al. (2014), Schaeffler et al. (2008), Krivokapić et al. (2020) and Ramanarayanan et al. (2014) in full, and the others as abstracts. Święciński (2012) is known to us only through Huang et al. (2024).
+
+Two results on teaching point different ways. Settings are often recommended for teaching pronunciation. In [one case study](https://doi.org/10.3109/02699206.2012.734366)ᵃ of a lisp, work on the setting alone brought no improvement, though it may have helped the later training.
 
 ## Files and checks
 
 A saved run uses the schema `dance.setting/2`. Runs from `dance.setting/1`, which simulated a switch between languages, are refused with an explanation. The older simulation was removed because no study describes how such a switch unfolds, so its curves could not be compared with anything.
 
-`node gl07/check.cjs` compares the stored values with the published ones, counts the one-pause probability directly, checks the movement against its equation, and rebuilds the average of the sounds.
+`node gl07/check.cjs` compares the stored values with the published ones, counts the one-pause probability directly, checks the movement against its equation, compares the poster with the paper, recomputes the exact tests, rebuilds the average of the sounds, and checks the point where the lip estimate changes sign.

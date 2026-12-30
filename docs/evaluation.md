@@ -21,7 +21,7 @@ It was done by the same AI assistant that helped write DANCE. It is not peer rev
 | [GL-04](tract-link.md) Vocal tract shape | Checked | Voicing delays plausible. The vowel of *pie* is too close | No sound radiation at the lips, one invented anatomy |
 | [GL-05](clocks.md) Gestural coordination | Checked | Direction of the cluster effect agrees | All consonants behave alike |
 | [GL-06](clocks.md) Score editor | Checked | No | A drawing tool. Articulators are independent |
-| [GL-07](setting.md) Articulatory setting | Checked | Built on measurements. The tested explanation fails for the lips | Very few speakers in the literature |
+| [GL-07](setting.md) Articulatory setting | Checked | Built on measurements. The tested explanation fits the tongue direction and is undecided for the lips | Very few speakers in the literature |
 | [GL-08](vowels.md) Vowels | Checked | Fitted to published resonances | Fit is not evidence. No listeners |
 | [GL-09](consonants.md) Consonants | Checked | Partly fitted to published values | Trills are imposed. No listeners |
 | [Recording viewer](measuring.md) | Checked on synthetic signals | Does not apply | No smoothing, so noisy data give false peaks |
@@ -31,13 +31,14 @@ It was done by the same AI assistant that helped write DANCE. It is not peer rev
 1. **No listener has heard any of the sounds.** This limits GL-04, GL-08, and GL-09 more than anything else. *Open.* It needs a listening test with people.
 2. **GL-07 simulated something no study describes.** The earlier page showed how a speaker might switch between two resting postures. There was nothing to compare it with. *Fixed.* It now simulates a pause, which has been measured, and tests an explanation.
 3. **GL-07 showed one study as if it settled the matter.** Two group studies disagree on the lower lip, and a recent one found no systematic difference in bilinguals. *Fixed.* The page now shows them.
-4. **GL-03 gave no reason to prefer either controller.** They differ in what happens to a part that is not needed. Shaiman (1989)† pushed the jaw during /ædæ/ and saw no lip reaction in five of six speakers. The always-controlled rule predicts a full reaction. *Fixed.* The page now has this test. Our result on [one speaker](validation.md#results-on-pb2007) leans slightly the other way, and the page says so.
-5. **GL-02 compared itself with data on focus, not on boundaries.** *Partly fixed.* The page now shows how far the slowing reaches and lists boundary studies. A numerical comparison still needs trajectories.
-6. **The vowel in *pie* is too close.** Its first resonance is near 570 Hz, where /ɑ/ in men is near 730. *Open.* Larger targets alone do not fix it. See [what it shows](tract-link.md#what-it-shows).
-7. **GL-04 leaves out the end correction at the lips.** Its resonances are somewhat too high. *Open.* Adding it would change the airway length that all 28 vowels were fitted with, so they would have to be fitted again.
-8. **The timing planner assumes that lags shrink in proportion to speaking rate.** We have no source for this. *Open, now stated on the page.*
-9. **Two papers behind the engine were not fully checked.** Equation numbers for Parrell et al. (2019) and Byrd & Saltzman (2003) in the [engine notes](engine.md#assumptions-and-where-they-come-from) come from an automated extraction and from earlier work. *Open.*
-10. **Some values come through a second source.** Catford's vowel resonances were read on Wikipedia, French sound frequencies in course slides, and one set of air pressure values in a patent. *Open.* Each is marked where it is used.
+4. **GL-07 called an explanation a failure too soon.** The lip estimate changes sign with small changes to how rounding is modeled. The page had tested only changes in frequency. It also understated the evidence for two settings in bilinguals, because it used two of twelve measures. *Fixed.* See [the lip estimate](setting.md#do-the-sounds-of-a-language-explain-its-posture).
+5. **GL-03 gave no reason to prefer either controller.** They differ in what happens to a part that is not needed. Shaiman (1989)† pushed the jaw during /ædæ/ and saw no lip reaction in five of six speakers. The always-controlled rule predicts a full reaction. *Fixed.* The page now has this test. Our result on [one speaker](validation.md#results-on-pb2007) leans slightly the other way, and the page says so.
+6. **GL-02 compared itself with data on focus, not on boundaries.** *Partly fixed.* The page now shows how far the slowing reaches and lists boundary studies. A numerical comparison still needs trajectories.
+7. **The vowel in *pie* is too close.** Its first resonance is near 570 Hz, where /ɑ/ in men is near 730. *Open.* Larger targets alone do not fix it. See [what it shows](tract-link.md#what-it-shows).
+8. **GL-04 leaves out the end correction at the lips.** Its resonances are somewhat too high. *Open.* Adding it would change the airway length that all 28 vowels were fitted with, so they would have to be fitted again.
+9. **The timing planner assumes that lags shrink in proportion to speaking rate.** We have no source for this. *Open, now stated on the page.*
+10. **Two papers behind the engine were not fully checked.** Equation numbers for Parrell et al. (2019) and Byrd & Saltzman (2003) in the [engine notes](engine.md#assumptions-and-where-they-come-from) come from an automated extraction and from earlier work. *Open.*
+11. **Some values come through a second source.** Catford's vowel resonances were read on Wikipedia, French sound frequencies in course slides, and one set of air pressure values in a patent. *Open.* Each is marked where it is used.
 
 ## GL-02 in detail
 
@@ -80,4 +81,5 @@ Two other findings count against both controllers. With a fixed cost, the jaw al
 1. A listening test for the vowels, then the consonants.
 2. Recordings with several speakers for jaw sharing, with vowels in the model and tongue tip height alone as a baseline.
 3. A lip end correction, followed by fitting the vowels again.
-4. Measured trajectories across phrase boundaries, to set the reach and strength of slowing.
+4. Forward lip position in rounded sounds and in pauses, from the same French and English bilinguals.
+5. Measured trajectories across phrase boundaries, to set the reach and strength of slowing.

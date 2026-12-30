@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const {people,native,groups,accounts,defaults,bounds,run,check,csv,version,doi,BEFORE,AFTER,left,settle,scatter,tell,predict,pulls}=Setting;
+const {people,native,groups,accounts,defaults,bounds,run,check,csv,version,doi,BEFORE,AFTER,left,settle,scatter,tell,predict,pulls,speakers,measures,lips,rounded}=Setting;
 let p={...defaults},trial;
 const fixed=n=>(Math.abs(n)<.005?0:n).toFixed(2).replace('-','−'),signed=n=>(n>=.005?'+':'')+fixed(n);
 const line=(x,y,u,v,stroke='var(--grid,#cedbd5)',dash='',width=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+stroke+'" stroke-dasharray="'+dash+'" stroke-width="'+width+'"/>';
@@ -19,6 +19,10 @@ for(const id of order){
   $('speaker').add(new Option('#'+id,id));
   $('all').insertAdjacentHTML('beforeend','<tr><td>#'+id+'</td>'+people[id].map(a=>'<td>'+signed(a[0]-a[2])+(a[4]?' *':'')+'</td>').join('')+'<td>'+native[id]+'</td></tr>');
 }
+// All twelve measures
+const sign={'+':['EN','en'],'-':['FR','fr'],0:['·',''],'?':['n/a','']};
+$('twelve').innerHTML='<thead><tr><th>Greater in</th>'+speakers.map(id=>'<th>#'+id+'</th>').join('')+'</tr></thead><tbody>'+
+  measures.map(([name,row])=>'<tr'+(/forward/.test(name)?' class="selected"':'')+'><td>'+name+'</td>'+[...row].map(c=>'<td class="'+sign[c][1]+'">'+sign[c][0]+'</td>').join('')+'</tr>').join('')+'</tbody>';
 function dots(i){
   const X=d=>240+26*d,Y=n=>58+n*28;
   let s=text(8,16,i?'Lower lip protrusion':'Tongue tip height','start','class="title"')+line(X(0),36,X(0),288,'var(--ink,#163d40)');
@@ -49,12 +53,12 @@ for(const name in pairs)$('sounds').add(new Option(name));
 $('sounds').add(new Option('Custom'));
 for(const [k,name] of Object.entries(accounts))$('account').add(new Option(name,k));
 const about={setting:'The tongue and lips leave the last sound at once and settle. Shortly before speech they move on.',hold:'Nothing moves until it is time to prepare the next sound. No resting posture ever appears.',glide:'The mouth drifts evenly from one sound to the next. It can pass the resting posture without aiming for it.'};
-const labels={pause:['Pause',' ms'],lead:['Movement starts before the voice',' ms'],rate:['Movement rate ω',' per second'],tip0:['Last sound, tongue tip',' mm'],lip0:['Last sound, lower lip',' mm'],tip1:['Next sound, tongue tip',' mm'],lip1:['Next sound, lower lip',' mm']};
+const labels={pause:['Pause',' ms'],lead:['Movement starts before the voice',' ms'],rate:['Movement rate ω',' per second'],lean:['Lean toward the next sound','%'],tip0:['Last sound, tongue tip',' mm'],lip0:['Last sound, lower lip',' mm'],tip1:['Next sound, tongue tip',' mm'],lip1:['Next sound, lower lip',' mm']};
 let host=$('fields');
 for(const k in labels){
   if(k==='tip0'){host.insertAdjacentHTML('beforeend','<details><summary>Positions of the two sounds</summary></details>');host=host.lastElementChild}
   const [a,b]=bounds[k];
-  host.insertAdjacentHTML('beforeend','<label for="'+k+'"><output id="o'+k+'"></output>'+labels[k][0]+'<input type="range" min="'+a+'" max="'+b+'" step="'+(k==='pause'||k==='lead'?10:1)+'" id="'+k+'"></label>');
+  host.insertAdjacentHTML('beforeend','<label for="'+k+'"><output id="o'+k+'"></output>'+labels[k][0]+'<input type="range" min="'+a+'" max="'+b+'" step="'+(k==='pause'||k==='lead'?10:k==='lean'?5:1)+'" id="'+k+'"></label>');
   $(k).oninput=()=>{p[k]=+$(k).value;render()};
 }
 let X;
@@ -77,7 +81,7 @@ function render(t){
   for(const [i,k] of ['tip','lip'].entries())s+=curve(trial.rows.filter(r=>r.time_ms%5===0).map(r=>X(r.time_ms).toFixed(1)+','+Y(r[p.account+'_'+k+'_mm']-trial.rest[i]).toFixed(1)),colors[i],i?'6 6':'');
   $('chart').innerHTML=s+'<path id="cursor" stroke="var(--ink,#163d40)" stroke-width="2" d="M0 22V204"/>';
   const share=Math.round(100*trial.left);
-  $('result').textContent=p.account==='setting'?(trial.go?'After '+trial.go+' ms, when the next sound begins to pull, '+(share<1?'less than 1%':share+'%')+' of the last sound’s position is left. '+(trial.left<.1?'A camera would see the resting posture.':'A camera would see a mixture of the last sound and the resting posture.')
+  $('result').textContent=p.account==='setting'?(trial.go?'After '+trial.go+' ms, when the next sound begins to pull, '+(share<1?'less than 1%':share+'%')+' of the last sound’s position is left. '+(trial.left<.1?(p.lean?'A camera would see the resting posture plus a lean of '+signed(p.lean/100*p.tip1)+' mm in the tongue tip and '+signed(p.lean/100*p.lip1)+' mm in the lower lip. If the next sounds differ between two languages, so will the lean. That is why studies balance them.':'A camera would see the resting posture.'):'A camera would see a mixture of the last sound and the resting posture.')
     :'The next sound pulls from the very start, so the resting posture never gets a chance.'):p.account==='hold'?'A still frame here shows the last sound, not a resting posture. A study that looks for stillness could mistake one for the other.':
     'There is never a still moment. Studies that look for one would leave this pause out.';
   // Fading of the last sound
@@ -90,7 +94,7 @@ function render(t){
   $('fade').innerHTML=f;
   const SOUNDS=5,own=trial.spread[1];
   $('fadeText').textContent='The curve is what a return to rest leaves of the last sound. It falls below 10% after '+Math.round(settle(.1,p.rate))+' ms. The two studies asked for at least 100 and 333 ms without movement. If a frame were taken that soon after the last sound, '+percent(left(100,p.rate))+' and '+percent(left(333,p.rate))+
-    ' of its position would remain. If last sounds differ by about '+SOUNDS+' mm, the lower lip would scatter by '+scatter(100,p.rate,own,SOUNDS).toFixed(1)+' and '+scatter(333,p.rate,own,SOUNDS).toFixed(1)+' mm. This fits Wilson’s suggestion that short pauses blur the resting posture. It does not prove it, because stillness usually begins some time after the voice stops.';
+    ' of its position would remain. If last sounds differ by about '+SOUNDS+' mm, the lower lip would scatter by '+scatter(100,p.rate,own,SOUNDS).toFixed(1)+' and '+scatter(333,p.rate,own,SOUNDS).toFixed(1)+' mm. This fits Wilson’s suggestion that short pauses blur the resting posture. It does not prove it, because stillness usually begins some time after the voice stops. For comparison, one speaker filmed with ultrasound took 132 to 333 ms to settle (Shamei and others, 2023).';
   const start=Math.max(-BEFORE,Math.min(last,t??(p.account==='setting'?trial.go:Math.round(p.pause/2))));
   Motion.set({...MotionData.setting(trial,people),time:start,seek,stop(){}});
   seek(start);
@@ -107,7 +111,7 @@ $('predicted').tBodies[0].innerHTML=Object.entries(measured).map(([k,[name,g]])=
   const d=mean[k].en-mean[k].fr,[lo,hi]=Inventory.range[k].shift,unit=k==='jaw'?'°':' mm',found=g==='lips'?[groups.upper.xray,groups.upper.ultrasound,groups.lower.xray,groups.lower.ultrasound]:[groups[g].xray,groups[g].ultrasound];
   const agree=found.filter(x=>x===Math.sign(d)).length,against=found.filter(x=>x===-Math.sign(d)).length;
   const said=g==='lips'?'English in 3 of 4 comparisons':found.every(x=>x===found[0])?(found[0]?greater[found[0]]+' in both studies':'No difference in either study'):greater[found.find(x=>x)]+' in one study of two';
-  return '<tr><td>'+name+'</td><td>'+signed(d)+unit+' <small>greater in '+(d>0?'English':'French')+'</small></td><td>'+signed(lo)+' to '+signed(hi)+unit+'</td><td>'+said+'</td><td>'+(against>agree?'<b>No</b>':agree===found.length?'Yes':agree?'Partly':'No difference to match')+'</td></tr>';
+  return '<tr><td>'+name+'</td><td>'+signed(d)+unit+' <small>greater in '+(d>0?'English':'French')+'</small></td><td>'+signed(lo)+' to '+signed(hi)+unit+'</td><td>'+said+'</td><td>'+(k==='protrusion'?'<b>Undecided</b>, see below':against>agree?'Not yet':agree===found.length?'Yes':agree?'Partly':'No difference to match')+'</td></tr>';
 }).join('');
 for(const [k,[name]] of Object.entries(measured))$('measure').add(new Option(name,k));
 $('measure').value='protrusion';
@@ -120,6 +124,22 @@ function bars(){
   }).join('')+text(540,248,k==='jaw'?'degrees':'mm','end');
 }
 $('measure').onchange=bars;bars();
+
+// What the lip prediction depends on
+const share=rounded(Inventory);
+$('rounded').tBodies[0].innerHTML=['Vowels like /u o y/, and /w/','Also /ʃ ʒ/ and the affricates /tʃ dʒ/','Also English /r/ and r-colored vowels'].map((name,i)=>'<tr><td>'+name+'</td>'+['en','fr'].map(l=>'<td>'+share[l][i].toFixed(1)+'%</td>').join('')+'</tr>').join('');
+function assume(){
+  const french=+$('french').value/100,r=+$('rlips').value/100,carry=$('carry').value==='all',now=lips(Inventory,{french,r,carry});
+  $('ofrench').textContent=$('french').value+'%';$('orlips').textContent=$('rlips').value+'%';
+  const X=v=>320+130*Math.max(-2,Math.min(2,v)),d=now.shift,tie=Math.abs(d)<.05;
+  $('balance').innerHTML='<rect x="'+X(0)+'" y="26" width="260" height="30" fill="var(--highlight,#f6e8d6)"/>'+line(60,56,580,56,'var(--ink,#163d40)')+line(X(0),20,X(0),62,'var(--ink,#163d40)')+
+    '<rect x="'+Math.min(X(0),X(d))+'" y="32" width="'+Math.abs(X(d)-X(0))+'" height="18" fill="'+colors[+(d<0)]+'"/><circle cx="'+X(d)+'" cy="41" r="7" fill="'+colors[+(d<0)]+'"/>'+
+    [-2,-1,0,1,2].map(v=>text(X(v),76,signed(v).replace('.00',''))).join('')+text(580,16,'English further forward (3 of 4 measurements)','end')+text(60,16,'French further forward','start')+text(320,96,'mm, English − French');
+  $('verdict').textContent=(tie?'With these assumptions the two languages come out about even.':'With these assumptions the sounds predict lips '+Math.abs(d).toFixed(2)+' mm further forward in '+(d>0?'English, as in most of the measurements.':'French.'))+
+    ' The two languages are even when French lips move '+Math.round(100*now.even)+'% as far as English ones.';
+}
+for(const id of ['french','rlips'])$(id).oninput=assume;
+$('carry').onchange=assume;assume();
 // On a phone each table row is a block, so every cell carries its heading.
 for(const table of document.querySelectorAll('table.wide:not(.studies)'))for(const row of table.tBodies[0].rows)[...row.cells].forEach((c,i)=>{if(i)c.dataset.h=table.tHead.rows[0].cells[i].firstChild.textContent});
 
