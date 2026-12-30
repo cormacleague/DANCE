@@ -101,6 +101,14 @@ const Vowels=(()=>{
     ['uː',309,961,2,7,12,86,2,8,3],['ʊ',382,1058,1,5,12,66,6,4,3],['ɐ',503,1372,4,2,16,92,1,5,0],['ə',370,1521,1,5,16,101,0,3,0]]
     .map(([symbol,f1,f2,jaw,root,body,place,front,lip,extension])=>({symbol,reference:[f1,f2],source:'Pätzold & Simpson 1997',
       posture:{jaw,root,body,place,front,tip:0,blade:145,lip,extension}}));
-  return {MODEL,HOLD,german,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  // Beijing vowels, fitted to ten men (Zee & Lee 2001, Table 1), and Seoul ones, fitted to eighteen (Han & Kang 2013, read by eye
+  // from a plot in Han & Kim 2014). The same search. ɹ̩ and ɻ̩ are the vowels of *si* and *shi*. For ɻ̩ and ɚ the third resonance was fitted too.
+  const from=(source,rows)=>rows.map(([symbol,reference,jaw,root,body,place,front,lip,extension,tip=0,blade=145])=>({symbol,reference,source,posture:{jaw,root,body,place,front,tip,blade,lip,extension}}));
+  const mandarin=from('Zee & Lee 2001',[['i',[300,2443],-1,8,13,122,0,0,0],['y',[310,2031],1,7,16,126,1,1,2],['ɤ',[441,1059],0,2,15,86,5,3,0],['u',[345,661],4,8,15,78,9,10,3],
+    ['a',[957,1328],9,-7,5,72,11,0,0],['ɐ',[654,1220],4,-4,10,74,0,10,0],['ɚ',[428,1435,1811],1,-10,15,106,0,4,2,10,137],
+    ['ɹ\u0329',[397,1296],-1,4,11,87,0,2,0,9,151],['ɻ\u0329',[411,1632,1962],0,-10,16,118,4,3,1,5,136]]);
+  const korean=from('Han & Kang 2013',[['i',[245,2303],-1,8,13,126,0,1,0],['e',[471,1995],2,8,13,116,0,3,0],['ɯ',[292,1250],-1,8,15,100,0,3,0],['u',[290,762],1,8,15,88,5,6,3],
+    ['o',[325,655],3,5,15,79,10,9,3],['ʌ',[487,875],1,1,14,76,12,6,0],['a',[788,1293],7,-6,10,81,2,10,0]]);
+  return {MODEL,HOLD,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

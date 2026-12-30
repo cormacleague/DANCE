@@ -10,8 +10,8 @@ Each page gives the equations or method, the assumptions, the sources, and the l
 - [Consonants](consonants.md). 131 consonants, clicks included, and how far to trust each group (GL-09)
 - [Geometry](geometry.md). From posture to gaps, areas, and resonances (GL-04)
 - [From score to vocal tract](tract-link.md). Moving the tract with gestures, and editing the score (LINK/5)
-- [From spelling to movement](text.md). Typed English, German, Spanish, French, Greek, and Japanese words, and every timing rule (WORD/4)
-- [Pitch](pitch.md). Pitch as a gesture, and Japanese accent
+- [From spelling to movement](text.md). Typed English, German, Spanish, French, Greek, Japanese, Korean, and Chinese words, and every timing rule (WORD/5)
+- [Pitch](pitch.md). Pitch as a gesture, Japanese accent, Chinese tones, and Korean phrases
 - [Sound](synthesis.md). The adapted Pink Trombone engine, noise, and voicing
 - [Airflow](airflow.md). Lip contact, air pressure, and voice onset time
 
