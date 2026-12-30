@@ -2,12 +2,13 @@
 
 When people repeat *top cop* quickly, they often raise the tongue tip for /t/ and the tongue body for /k/ at the same time. This experiment simulates that and measures it as the articulography studies did. It runs from the command line and has no page yet.
 
-**Status.** The equations and the measurements are checked. The model is not validated, and it **failed its first test** on a new phrase. Errors now build up gradually, but too few occur at the start of a trial and too few of them are intrusions. The hold and size of an added gesture are taken from published data, so the model does not explain them.
+**Status.** The equations and the measurements are checked. Neither model is validated. Two explanations are compared: clocks that slip (LOCK/1), and two consonants partly active at once (GRAD/1). **Both failed the tests set in advance.** The rival fits *top cop* much better and with fewer assumptions. Neither explains the results for *taa kaa taa*.
 
     node gl10/batch.cjs 20                    # measured errors by phrase and rate, about a minute
     node gl10/batch.cjs --clocks 200          # clock slips alone, with parts of the model removed
     node gl10/batch.cjs --trial top_cop 120 1 # movement of one trial, as CSV
-    node gl10/test.cjs                        # the test on top tock
+    node gl10/batch.cjs --rival 20            # measured errors for the rival model
+    node gl10/test.cjs lock                   # the tests, for either model: lock or grad
 
 ## Clocks (LOCK/1)
 
@@ -37,6 +38,32 @@ One clock L turns once per word. Each alternating consonant has a clock x, which
 **The search.** A random search and local refinement, with the clocks alone, compared *top cop* with the error rates at three rates and with the build-up at the fast rate in Goldstein et al. It left out trials with 75% errors, as they did, and penalized settings that lose more than 15% of fast trials. With ten free settings and about a dozen published numbers, a good fit would mean little.
 
 L is not affected by the consonants. The shared consonant is therefore never early, late, or missing.
+
+## Partial activation (GRAD/1)
+
+[Goldrick & Chu (2013)](https://doi.org/10.1080/01690965.2013.807347) propose that both consonants are partly active in the plan, and that a weaker plan gives a smaller, shorter gesture. They do not model rate, build-up, or the shared consonant. The memory below is our addition. We could not open the paper again to compare equations, so GRAD/1 is a model of that idea and not a copy of theirs.
+
+Each consonant k leaves a trace R of its recent activations. In a word that needs consonant w, the other consonant o becomes active by A_o:
+
+> A_o = σ((b_s + b_v)·R_o − θ + noise)
+>
+> A_w = σ(h − q·A_o + noise)
+>
+> R_k → (R_k + A_k)·e^(−T/m)
+
+σ(x) = 1/(1 + e^(−x)), and T is the length of a word. There are no clocks. **Nothing in the equations mentions rate or build-up.** Faster speech leaves less time to forget, so traces are stronger. They also add up over the first words.
+
+Activation scales both the rise of a gesture from the vowel posture and its length. Both consonants start on the beat, so equal starts are built in. A gesture below 10% activation is left out.
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| m | 0.32 s | How long a trace lasts |
+| b_s, b_v | 8.8, 2.2 | Effect of a trace with and without a shared consonant. The ratio is fixed at four, as in LOCK/1 |
+| θ, h, q | 8.1, 7.2, 3.2 | Threshold, strength of the intended consonant, and competition |
+| Noise | 3 | Standard deviation, new for every word and consonant |
+| First trace | 0.1 | Trace of both consonants before the trial |
+
+These seven settings come from the same search and the same published *top cop* numbers as LOCK/1, which has ten.
 
 ## Movement
 
@@ -81,12 +108,12 @@ The detector needs only positions and word times, so it can also be used on reco
 | Intrusions rise with rate | Yes, but only because the pull is made to grow with rate. With a constant pull they fall, from .07 to .02 of words |
 | Errors build up | Gradually, but see above |
 | Without the shared consonant, few intrusions | Yes, mostly by construction. *taa kaa* has 2 to 4% with the control rule, near its false alarm rate, and almost none with the split rule |
-| Both gestures start together | Yes. The median lag is under 5 ms |
+| Both gestures start together | Nearly. The added gesture starts a median of 1 to 15 ms later. An earlier version of this page said under 5 ms, because the detector skipped gestures that began before its window |
 | The added gesture is smaller and shorter | Set from the data |
 
 **What the build-up costs.** The first version of this model kept the averages closer to the published ones, but every fast trial was perfect for about four repetitions and then wrong in nearly every word. During the search we could match the whole published curve only with settings where more than half of the fast trials reached 75% errors and had to be left out. We do not know how many trials Goldstein et al. left out. If it was few, this kind of clock model has a real problem.
 
-## Test on *top tock*
+## First test of LOCK/1, on *top tock*
 
 **Pass marks, written before the first run.** The settings were chosen on *top cop* and are frozen. *top tock* shares its first consonant, and its final consonants alternate. An intrusion there is an added lip or tongue gesture at the end of the word. The test uses 40 new trials at each rate and leaves out trials by each rule's own limit. A mark is passed when the whole 95% interval, from resampling trials, is above zero.
 
@@ -124,15 +151,46 @@ The model passes only if it passes all four. We expect it to fail mark 4. Its cl
 
 Intervals and trials are as before. We expect both models to fail mark 4, for the same reason as before. We expect the first model to fail mark 5, because its clocks almost never slip without a shared consonant. For the rival we have no firm expectation about mark 5.
 
+**Result on *top cop*, used for the settings.** 40 trials, control rule, trials below 75% errors.
+
+| Phrases per minute | Published intrusions | LOCK/1 | GRAD/1 |
+| --- | --- | --- | --- |
+| 80 | .13 | .07 | .22 |
+| 104 | .28 | .13 | .32 |
+| 120 | .37 | .21 | .43 |
+| Fast trials left out | Not reported | 10 of 40 | 1 of 40 |
+
+GRAD/1's build-up at 120, in errors per articulator, is .11, .23, .28, .30, .32, .32, .33, and then level. The study gives .09 at repetition 1, .32 at repetition 7, and no significant change after repetitions 5–8.
+
+**Results of the tests. Both models fail.** *C* is the control rule and *S* the split rule.
+
+| Mark | LOCK/1 | GRAD/1 |
+| --- | --- | --- |
+| 1. *top tock*: intrusions above reductions, three rates | C pass, S **fail** at all three | Pass, all six |
+| 2. *top tock*: intrusions rise with rate | Pass, both | Pass, both |
+| 3. *top tock*: errors build up | Pass, both | C pass, S **fail**, .06 [−.02, .13] |
+| 4. *top tock* above *top cop* | **Fail**, .01 [−.00, .02] | Pass, .02 [.01, .04] |
+| 5. *taa kaa taa* above *taa kaa* | Pass, both, C .04 [.01, .07], S .02 [.01, .04] | **Fail**, both, C −.01 [−.02, .00], S .00 [−.00, .01] |
+| 6. *taa kaa taa*: errors rise with rate | **Fail**, both | **Fail**, both |
+| 7. Hold and height of the added gesture | Fitted, so not a test | Pass at 120, 35 ms and 4.3 mm lower. **Fail** at 80, 24 ms and 8.4 mm lower |
+
+Three of these need care:
+
+- **GRAD/1's pass on mark 4 is not an explanation.** It gives exactly the same activations for *top tock* and *top cop*. The difference comes from how our synthetic lips and tongue tip move, and from thresholds that differ between them. We expected a fail, and the mark should have been written to exclude this.
+- **LOCK/1's pass on mark 5 comes from its starts.** All slips are in 3 or 4 of 40 trials, where random starting phases put the three clocks in the wrong order. Without that spread there are none.
+- **Neither model does anything useful without a shared consonant.** Its effect was set to one quarter, and at that strength almost nothing happens. The settings came from *top cop* alone, which says nothing about that share.
+
+**What this suggests.** For *top cop*, partial activation gives the rate effect, the build-up, and at the fast rate the short hold and lower height from one idea. LOCK/1 needs a separate assumption for each. This favors the rival but does not settle it: seven settings were chosen on about a dozen numbers, most errors in the model are small, and it fails on the new phrase.
+
 ## Checks
 
 - `gl10/check-detect.cjs` uses movements with known errors on both sides of every threshold, and closed forms for starts and holds.
 - `gl10/check.cjs` tests the clocks with no pull and with a strong pull against theory, the spread that noise causes, the wandering pull, and repeatability. It also compares measured errors with clock slips, using full-length added gestures and fixed control values. They agree on all 192 words, 41 of which contain a slip.
-- `gl10/check.py` solves the clocks again with SciPy, without noise or a wandering pull.
+- `gl10/check-rival.cjs` compares traces with geometric series, and measured movement with activations. All 172 clear cases are named correctly.
+- `gl10/check.py` solves the clocks again with SciPy, and recomputes the rival's activations as explicit sums over earlier words, both without noise.
 
 ## Limits
 
-- **Next step.** Give the rival below the same detector and the same marks. *top tock* has now been seen, so a changed model needs another new phrase for a fair test.
-- **No rival yet.** [Goldrick & Chu (2013)](https://doi.org/10.1080/01690965.2013.807347) explain small, short added gestures by partial activation, without frequency locking. That account should face the same detector.
+- **Next step.** Real recordings would now tell us more than another model. If the work stays in simulation, the effect of a shared consonant should be set from *top cop* and *taa kaa* together, and both models then need another new phrase.
 - **Sources.** Pouplier & Goldstein (2010) was read directly. The other papers were read through automatic summaries of their full text. Check a number against the paper before reusing it.
 - The model has no speakers, no words, no monitoring or repair, and no sound.
