@@ -22,7 +22,7 @@ const TractLink=(()=>{
     labiodental:{at:163,width:4,pull:{}},
     dental:{at:158,width:4,pull:crown},
     alveolar:{at:155,width:4,pull:crown,teeth:true},
-    postalveolar:{at:139,width:6,pull:{...crown,body:[12,.8],extension:[2,1]},teeth:true},
+    postalveolar:{at:139,width:6,pull:{...crown,body:[12,.8],extension:[2,1]},teeth:true,exact:true},
     retroflex:{at:129,width:6,pull:{...crown,body:[4,.8],place:[95,.8],extension:[3,1]},teeth:true},
     palatal:{at:122,width:16,pull:{place:[122,1],front:[0,1],root:[0,.5]}},
     velar:{at:98,width:16,pull:{place:[98,.6],root:[0,.5]}},
@@ -60,7 +60,7 @@ const TractLink=(()=>{
       place:n.place+(q.PLACE??0),front:q.FRONT??0,blade:n.blade+(q.BLADE??0),extension:q.EXT??0};
     for(const f of fricatives){
       const on=Math.min(1,q[f.part]??0);
-      if(on>.001)p.slits=[...(p.slits??[]),{...slit(p,places[f.place],f.voiced?VOICED:SLIT,on),teeth:!!places[f.place].teeth}];
+      if(on>.001)p.slits=[...(p.slits??[]),{...slit(p,places[f.place],f.voiced?VOICED:SLIT,on),teeth:!!places[f.place].teeth,exact:!!places[f.place].exact}];
     }
     return p;
   }
@@ -108,8 +108,10 @@ const TractLink=(()=>{
     const squeeze=run.rows.map((_,t)=>voiced.reduce((x,[a,b])=>x-VOLUME*1000*(S.ease(t+.5,a-40,b)-S.ease(t-.5,a-40,b)),0));
     const out=S.run(tight,glottis,nose,voiced.length?squeeze:undefined);
     if(voiced.length)out.flow.walls=run.rows.map((_,t)=>BAR*voiced.reduce((x,[a,b])=>x+S.ease(t,a-10,a)-S.ease(t,b-5,b),0));
-    // The jet of a sibilant strikes the teeth.
-    const jets=run.postures.map((p,t)=>p.slits?.some(c=>c.teeth&&c.on>.5)?run.frames[t].rows.findIndex(r=>r.wall>=TEETH):0);
+    // The jet of a sibilant strikes the teeth. As in the chart, that is rounded up to a whole section, except for ʃ and ʒ,
+    // where rounding moved the hiss above 16 kHz next to u. The exact place made ʂ brighter than ʃ. See docs/tract-link.md.
+    const teethAt=(rows,exact)=>{const i=rows.findIndex(r=>r.wall>=TEETH),a=rows[i-1].wall;return exact?i-1+(TEETH-a)/(rows[i].wall-a):i};
+    const jets=run.postures.map((p,t)=>{const c=p.slits?.filter(c=>c.teeth&&c.on>.5).sort((a,b)=>b.on-a.on)[0];return c?teethAt(run.frames[t].rows,c.exact):0});
     if(jets.some(i=>i>0))out.flow.teeth=jets.map(i=>Math.max(0,i));
     return {...out,spans};
   }
