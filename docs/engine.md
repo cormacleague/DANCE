@@ -50,7 +50,7 @@ For one task, step 4 reduces to z̈ = g c + (1 − g)Ju. This is the GL-02 ramp 
 | Neutral return in the task null space | DANCE choice, from GL-01 | Unconstrained motion decays toward neutral during a gesture. |
 | Constant J | Simplification | No jaw rotation, tongue curvature, contact, or constriction location. |
 
-Parrell et al. was read through an automated extraction, and Byrd & Saltzman was not reread. Check equation numbers against those two papers before publication.
+The equation numbers for both papers were checked against the papers on 30 December 2026.
 
 ## Sign conventions
 

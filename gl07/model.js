@@ -122,7 +122,7 @@ const Setting=(()=>{
   // Percent of running speech with rounded lips, under three ways of counting.
   function rounded(inventory){
     const sets={en:[{'uː':1,'oʊ':1,'ʊ':1,'oɚ':1,'ʊɚ':1,w:1,'aʊ':.5,'oɪ':.5},{'ʃ':1,'ʒ':1,'tʃ':1,'dʒ':1},{r:1,'ɚ':1,'ɑɚ':1,'ɛɚ':1,'ɪɚ':1}],
-      fr:[{u:1,o:1,'ɔ̃':1,y:1,'ɔ':1,'ø':1,'œ':1,'œ̃':1,w:1,'ɥ':1},{'ʃ':1,'ʒ':1},{}]};
+      fr:[{u:1,o:1,'ɔ̃':1,y:1,'ɔ':1,'ə':1,'ø':1,'œ':1,'œ̃':1,w:1,'ɥ':1},{'ʃ':1,'ʒ':1},{}]};
     return Object.fromEntries(['en','fr'].map(lang=>{
       const all=inventory[lang].reduce((s,x)=>s+x[1],0);let sum=0;
       return [lang,sets[lang].map(set=>sum+=100*inventory[lang].reduce((s,x)=>s+x[1]*(set[x[0]]??0),0)/all)];

@@ -62,6 +62,24 @@ for(const ramp of [1,10,20]){
 assert.throws(()=>simulate({...base,ramp:51}),RangeError);
 console.log('PASS ramp bounds and exact neutral tail');
 
+{ // Slowing at the boundary makes the opening between the two closures longer and larger, and usually faster, as in Kim et al. (2017).
+  // Long closures with gentle ramps are the exception: their opening is already near its top speed.
+  const opening=p=>{
+    const m=simulate(p),z=[];for(let t=0;t<=m.e[3];t+=.2)z.push(m.at(t));
+    let i=0,j;while(z[i+1].z>=z[i].z)i++;for(j=i;z[j+1].z<=z[j].z;)j++;
+    return [j-i,z[i].z-z[j].z,Math.max(...z.slice(i,j+1).map(d=>-d.v))];
+  };
+  let n=0,slower=0;
+  for(const ramp of [0,20])for(const omega of [20,40,65])for(const duration of [40,80,110]){
+    const p={...base,ramp,omega,duration},plain=opening({...p,alpha:0});
+    for(const alpha of [.1,.5,.8])for(const width of [25,80]){
+      const x=opening({...p,alpha,width});
+      assert(x[0]>plain[0]&&x[1]>plain[1]+1e-6,JSON.stringify({ramp,omega,duration,alpha,width}));
+      if(x[2]<=plain[2]+1e-6){slower++;assert(duration===110&&ramp)}
+      n++}
+  }
+  console.log('PASS opening before a boundary: longer and larger ('+n+' settings), faster in all but '+slower);
+}
 { // Lengthening fades with distance, never turns negative, and adds up to the closed-form delay.
   const {reach}=require('./model');
   for(const alpha of [0,.3,.8])for(const width of [25,80,100]){
@@ -71,3 +89,6 @@ console.log('PASS ramp bounds and exact neutral tail');
   }
   console.log('PASS reach of the slowing: symmetric, fading, never shortening, total delay');
 }
+// A syntax error in the shared evidence file would leave every page's comparison empty.
+new (require('node:vm').Script)(require('node:fs').readFileSync(require('node:path').join(__dirname,'../evidence.js'),'utf8'));
+console.log('PASS evidence file parses');
