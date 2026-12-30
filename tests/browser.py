@@ -166,7 +166,7 @@ with sync_playwright() as pw:
     expect(page.locator('#about')).to_be_in_viewport()
     assert page.locator('#about .refs li').count() == 9
     # The pictures have no box behind them, and every theme gives them and the buttons a color.
-    for theme in ['default', 'aqua', 'warm', 'dark']:
+    for theme in ['default', 'aqua', 'warm', 'earth', 'dark']:
         page.evaluate('t => document.documentElement.dataset.theme = t', theme)
         for part in ['.intro .art path', '#coordination .art path']:
             assert page.locator(part).last.evaluate('e => getComputedStyle(e).stroke') != 'none', (theme, part)

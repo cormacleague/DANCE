@@ -1,6 +1,6 @@
 (() => {
   const key = 'dance.theme';
-  const names = {default:'Cool Slate', aqua:'Aqua Splash', warm:'Warm Light', dark:'Dark Lab'};
+  const names = {default:'Cool Slate', aqua:'Aqua Splash', warm:'Warm Light', earth:'Red Earth', dark:'Dark Lab'};
   const root = document.documentElement;
   const offline = location.protocol === 'file:';
   const read = () => {

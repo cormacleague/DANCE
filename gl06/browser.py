@@ -92,7 +92,7 @@ with sync_playwright() as pw:
     box=page.locator('#trace').bounding_box()
     page.mouse.click(box['x']+box['width']/2,box['y']+40)
     expect(page.locator('#seek')).to_have_value('300')
-    for theme in ['aqua','warm','dark','default']:
+    for theme in ['aqua','warm','earth','dark','default']:
         page.locator('#labTheme select').select_option(theme)
         expect(page.locator('#seek')).to_have_value('300')
         assert page.evaluate(ALIGNED),theme

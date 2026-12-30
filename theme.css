@@ -26,6 +26,15 @@
   --air:#b6dcd1; --tissue:#ecc2ad;
   --action:#00665e; --pressed:#004c46; --on-action:#fff;
 }
+:root[data-theme="earth"] {
+  /* Red Earth: Monument Valley sandstone around cream panels, with a desert sky for accents and the airway. */
+  --paper:#e09d7b; --surface:#fffaf4; --soft:#f9ebdf; --grid:#dcbba6;
+  --ink:#2e1610; --mute:#54301f; --accent:#143f5c; --hover:#f0cfb9;
+  --action:#143f5c; --pressed:#0c2c42; --on-action:#fff;
+  --rose:#c93f1c; --violet:#8f59b8; --blue:#0b6f6a; --gold:#735a00;
+  --highlight:#fdeec4; --air:#a9d2e4; --tissue:#edc0ab; --bone:#ead6c6;
+  --logo-tongue:#9c2a10; --logo-dot:#6e4a00;
+}
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper:#091b1e; --surface:#102529; --soft:#163337; --grid:#355257;
