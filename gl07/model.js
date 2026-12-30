@@ -13,9 +13,9 @@ const Setting=(()=>{
     23:[[64.16,1.04,62.63,.99,true],[39.44,1.52,34.86,1.68,true]],
     24:[[65.86,1.44,65.23,1.44,false],[26.95,1.70,28.01,6.23,false]]
   };
-  // Languages in which listeners took each speaker for a native, from the
-  // authors' 2006 poster, which uses the same speaker numbers.
-  const native={16:'Neither',18:'French only',19:'Both',20:'French only',21:'Both',22:'Both',23:'French only',24:'English only'};
+  // Listener judgments from Wilson & Gick (2014), Table 1.
+  // Speaker 23 is in the bilingual native-perception group in Tables 1–3.
+  const native={16:'Neither',18:'French only',19:'Both',20:'French only',21:'Both',22:'Both',23:'Both',24:'English only'};
   const defaults={speaker:21,reverse:false,model:'distributed',common:200,tip:100,lip:300,delay:60,pause:250};
   const bounds={common:[20,500],tip:[20,500],lip:[20,500],delay:[-200,200],pause:[0,800]};
   function check(p){

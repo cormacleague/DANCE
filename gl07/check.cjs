@@ -23,7 +23,9 @@ for(const [speaker,tip,lip] of contrasts){
   }
 }
 assert.deepEqual(Object.keys(S.native),Object.keys(S.people));
-assert.deepEqual(Object.keys(S.native).filter(k=>S.native[k]==='Both'),['19','21','22']);
+assert.deepEqual(Object.keys(S.native).filter(k=>S.native[k]==='Both'),['19','21','22','23']);
+assert.deepEqual(S.people[18][0],[63.19,1.72,64.65,1.23,false]);
+assert.deepEqual(S.people[23],[[64.16,1.04,62.63,.99,true],[39.44,1.52,34.86,1.68,true]]);
 const p={...S.defaults,tip:200,lip:200,delay:0};
 const a=S.run(p),b=S.run({...p,pause:800});
 assert.deepEqual(a.rows,b.rows);
