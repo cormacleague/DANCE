@@ -54,6 +54,8 @@ with sync_playwright() as pw:
             ('warm','rgb(255, 253, 247)','rgb(255, 254, 250)'),
             ('aqua','rgb(133, 206, 209)','rgb(251, 255, 255)'),
             ('earth','rgb(224, 157, 123)','rgb(255, 250, 244)'),
+            ('sage','rgb(183, 195, 162)','rgb(253, 252, 245)'),
+            ('contrast','rgb(255, 255, 255)','rgb(255, 255, 255)'),
             ('default','rgb(226, 230, 233)','rgb(255, 255, 255)')]:
             picker.select_option(theme)
             expect(page.locator('html')).to_have_attribute('data-theme',theme)

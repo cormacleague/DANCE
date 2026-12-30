@@ -35,6 +35,24 @@
   --highlight:#fdeec4; --air:#a9d2e4; --tissue:#edc0ab; --bone:#ead6c6;
   --logo-tongue:#9c2a10; --logo-dot:#6e4a00;
 }
+:root[data-theme="sage"] {
+  /* Desert Sage: sage pages, cream panels, plum accents and earth tones. */
+  --paper:#b7c3a2; --surface:#fdfcf5; --soft:#f0f1e3; --grid:#c6ccb2;
+  --ink:#22291b; --mute:#434b36; --accent:#5b2a68; --hover:#d9dfc9;
+  --action:#5b2a68; --pressed:#421c4c; --on-action:#fff;
+  --rose:#bf4420; --violet:#2f6c9a; --blue:#1d7258; --gold:#6e5200;
+  --highlight:#f8ecc6; --air:#d3d2ec; --tissue:#e8c3ac; --bone:#dcdccb;
+  --logo-tongue:#a83c1c; --logo-dot:#7d5200;
+}
+:root[data-theme="contrast"] {
+  /* High Contrast: for projectors and low vision. Text and track colors reach 7:1 on white, and borders 3:1. */
+  --paper:#fff; --surface:#fff; --soft:#fff; --grid:#808080;
+  --ink:#000; --mute:#1f1f1f; --accent:#002f9c; --hover:#dcdcdc;
+  --action:#002f9c; --pressed:#001d63; --on-action:#fff;
+  --rose:#9c0022; --violet:#8a1fb5; --blue:#006052; --gold:#4f3b00;
+  --highlight:#fff2a0; --air:#a6d0ff; --tissue:#ffcdbd; --bone:#c8c8c8;
+  --logo-dot:#4f3b00;
+}
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper:#091b1e; --surface:#102529; --soft:#163337; --grid:#355257;
@@ -123,3 +141,6 @@ body .site-foot {
   .lab-bar .lab-ipa {font-size:13px}
   .lab-bar summary {padding:0 4px;font-size:13px;gap:6px}
 }
+/* High Contrast marks disabled controls and symbols without a model by style, not by fading them. */
+:root[data-theme="contrast"] :is(button,input,select):disabled {opacity:1!important; color:#595959; border-style:dashed}
+:root[data-theme="contrast"] #chart span[aria-hidden] {color:#595959; opacity:1}
