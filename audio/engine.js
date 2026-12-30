@@ -2,7 +2,8 @@
 Adapted from Pink Trombone 1.1 by Neil Thapen, Glottis and Tract
 https://github.com/IMAGINARY/pink-trombone/blob/dd2e9447e1e101139aa37a949dd1e6f2ba0842b6/index.html
 DANCE changes: deterministic excitation, oral-only propagation, area control,
-fixed-rate offline synthesis, output filtering and WAV encoding.
+fixed-rate offline synthesis, output filtering, WAV encoding, and noise levels
+set by air pressure instead of touch.
 
 Copyright 2017 Neil Thapen
 
@@ -44,27 +45,44 @@ const DanceAudio=(()=>{
     const geometry=typeof module==='undefined'?MotionBridge:require('../scope/bridge');
     return geometry.moving(lip,tip).areas;
   }
+  // White noise from a fixed seed, through a band-pass filter centered on `center` Hz (Q 0.5,
+  // as in Pink Trombone). The same call always gives the same samples.
+  function noise(center,seed){
+    let s=seed>>>0,x1=0,x2=0,y1=0,y2=0;
+    const w=2*Math.PI*center/rate,alpha=Math.sin(w),a0=1+alpha,c=-2*Math.cos(w)/a0,d=(1-alpha)/a0,b=alpha/a0;
+    return ()=>{
+      s=s+0x6D2B79F5|0;
+      let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;
+      const x=((t^t>>>14)>>>0)/2147483648-1,y=b*(x-x2)-c*y1-d*y2;
+      x2=x1;x1=x;y2=y1;y1=y;return y;
+    };
+  }
   // Control frames every millisecond. Interpolate areas at each half sample.
-  function synth(frames,hz,impulse){
+  function synth(frames,hz,impulse,flow){
     if(!Number.isFinite(hz)||hz<70||hz>350||frames.length<2||frames.length>3001)
       throw RangeError('Invalid source or duration');
     const n=frames[0].length;
     if(n<36||n>52)throw RangeError("Invalid tract length");
     for(const a of frames)if(a.length!==n||!Array.from(a).every(v=>Number.isFinite(v)&&v>0&&v<=2000))
       throw RangeError('Expected consistent finite positive areas in square mm');
+    // Optional levels per frame: voicing, breath at the glottis, and hiss just past section `at`.
+    if(flow)for(const k of ['voice','breath','hiss','at'])
+      if(flow[k]?.length!==frames.length||!Array.from(flow[k]).every(v=>Number.isFinite(v)&&v>=0))throw RangeError('Invalid '+k);
+    const breath=flow&&noise(500,1),hiss=flow&&noise(1000,2);
     const pulse=source();
     const right=new Float64Array(n),left=new Float64Array(n);
     const nextR=new Float64Array(n),nextL=new Float64Array(n);
     const pcm=new Float32Array(Math.round((frames.length-1)*rate/1000));
+    const mix=(k,j,u)=>flow[k][j]+u*(flow[k][j+1]-flow[k][j]);
     let prev=0,dc=0;
     for(let k=0;k<pcm.length;k++){
-      let out=0;
+      let out=0;const puff=flow?breath():0,rush=flow?hiss():0;
       for(let sub=0;sub<2;sub++){
         const t=(k+.5*sub)/rate, ms=t*1000;
         const j=Math.min(frames.length-2,Math.floor(ms)), u=Math.min(1,ms-j);
         const a=frames[j], b=frames[j+1];
         let area=a[0]+u*(b[0]-a[0]);
-        nextR[0]=.75*left[0]+(impulse ? +(k===0&&sub===0) : .14*pulse((t*hz)%1));
+        nextR[0]=.75*left[0]+(impulse ? +(k===0&&sub===0) : .14*pulse((t*hz)%1)*(flow?mix('voice',j,u):1)+(flow?puff*mix('breath',j,u):0));
         nextL[n-1]=-.85*right[n-1];
         for(let i=1;i<n;i++){
           const next=a[i]+u*(b[i]-a[i]);
@@ -72,6 +90,10 @@ const DanceAudio=(()=>{
           nextR[i]=right[i-1]-scatter;
           nextL[i-1]=left[i]+scatter;
           area=next;
+        }
+        if(flow){
+          const i=Math.min(n-1,flow.at[j]+1),x=rush*mix('hiss',j,u)/2;
+          nextR[i]+=x;nextL[i]+=x;
         }
         for(let i=0;i<n;i++){
           right[i]=nextR[i]*.999;
@@ -89,7 +111,7 @@ const DanceAudio=(()=>{
     }
     return pcm;
   }
-  function render(frames,hz=135){return synth(frames,hz,false)}
+  function render(frames,hz=135,flow){return synth(frames,hz,false,flow)}
   // Excite the same waveguide with a single impulse, bypassing source and limiter.
   function resonances(areas){
     const h=synth(Array(41).fill(areas),135,true);

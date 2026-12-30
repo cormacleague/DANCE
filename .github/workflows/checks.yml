@@ -26,6 +26,7 @@ jobs:
       - run: node gl05/check.cjs
       - run: node gl07/check.cjs
       - run: node gl08/check.cjs
+      - run: node gl09/check.cjs
       - run: node scope/check.cjs
       - run: node scope/analysis-check.cjs
       - run: node tests/link.cjs
@@ -42,4 +43,5 @@ jobs:
       - run: python gl05/browser.py
       - run: python gl06/browser.py
       - run: python gl08/browser.py
+      - run: python gl09/browser.py
       - run: python scope/browser.py

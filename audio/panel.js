@@ -1,6 +1,6 @@
 'use strict';
 // The labs use the same offline samples for playback and export.
-function soundPanel({lab,comparison,frames,seek,prepare,note}){
+function soundPanel({lab,comparison,frames,flow,seek,prepare,note}){
   const panel=document.getElementById('sound');
   panel.innerHTML=`<div class="soundrow"><b>Listen</b>
     <button type="button" id="hear">▶ Play trial</button>
@@ -21,7 +21,7 @@ function soundPanel({lab,comparison,frames,seek,prepare,note}){
     compare.textContent='▶ '+other();
     status.textContent='';
   }
-  function samples(other){return DanceAudio.render(frames(other),+pitch.value)}
+  function samples(other){return DanceAudio.render(frames(other),+pitch.value,flow?.(other))}
   async function listen(other){
     const button=other?compare:play;
     const stopping=button.textContent==='■ Stop';

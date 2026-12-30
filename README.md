@@ -88,6 +88,7 @@ From the repository root, use Python 3 with NumPy and SciPy, a C++17 compiler na
     node gl05/check.cjs
     node gl07/check.cjs
     node gl08/check.cjs
+    node gl09/check.cjs
     node scope/check.cjs
     node tests/link.cjs
     node tests/engine.cjs
@@ -100,7 +101,7 @@ From the repository root, use Python 3 with NumPy and SciPy, a C++17 compiler na
     python3 tests/airflow.py
     node gl03/batch.cjs
 
-Every command except the last should print PASS. The batch command prints a three-condition table. GL-01 compares an exact C++ transition against a separate constrained ODE integration. GL-02 checks the JavaScript module used by the demo. The cross-check compares 324 events with C++, checks ramp convergence, and tests 45 shared-jaw schedules. For interface tests install Playwright for Python and Chromium with `python -m pip install playwright` and `python -m playwright install chromium`, then run `python tests/browser.py`, `python gl05/browser.py`, `python gl08/browser.py`, and `python scope/browser.py`.
+Every command except the last should print PASS. The batch command prints a three-condition table. GL-01 compares an exact C++ transition against a separate constrained ODE integration. GL-02 checks the JavaScript module used by the demo. The cross-check compares 324 events with C++, checks ramp convergence, and tests 45 shared-jaw schedules. For interface tests install Playwright for Python and Chromium with `python -m pip install playwright` and `python -m playwright install chromium`, then run `python tests/browser.py`, `python gl05/browser.py`, `python gl08/browser.py`, `python gl09/browser.py`, and `python scope/browser.py`.
 
 To generate GL-01 trajectories in seconds, millimeters, and millimeters per second, run
 
@@ -136,7 +137,7 @@ See the [TaDA coverage checklist](REVIEW.md#tada-coverage-checklist) for what re
 - **Test predictions against measured movement.** Compare simulated lip and jaw trajectories with electromagnetic articulography (EMA) recordings from utterances held out of model fitting. The first test, on one speaker, showed no demonstrated improvement on simple proportional allocation. A test with a vowel task and more speakers comes next.
 - **Connect gestures to sound.** Explore how phonetic input and recorded speech can suggest editable scores. Test [the acoustic preview](docs/synthesis.md) against independent geometry and sound measurements before using it to make speech predictions.
 
-The [research roadmap](docs/design.md) describes the proposed models, validation criteria, and development sequence. A separate [consonant plan](docs/consonants.md) lists which consonants the vocal tract can make now and what the others need.
+The [research roadmap](docs/design.md) describes the proposed models, validation criteria, and development sequence. [Consonants](docs/consonants.md) describes the 15 consonants modeled so far and what the others need.
 
 DANCE is independent of TaDA. No equivalence or institutional endorsement is claimed.
 
