@@ -26,6 +26,12 @@ const Setting=(()=>{
     lower:{name:'Lower lip forward',xray:-1,ultrasound:1,mm:[36.00,27.01],p:.0163},
     jaw:{name:'Jaw opening',xray:0,ultrasound:0,mm:[6.36,6.53],p:.9254}
   };
+  // Wilson & Gick (2006), poster 4pSC29, bilingual table. All twelve measures for the same eight people.
+  // + is reported as significantly greater in English, - greater in French, 0 no significant difference, ? not available.
+  const speakers=[19,21,22,23,24,18,20,16];
+  const measures=[['Tongue tip height','0+0+00-0'],['Tongue body height','+00+0+00'],['Tongue dorsum height','+0000+0-'],['Tongue root pulled back','0-00-00-'],
+    ['Jaw lowered','-+00+-0+'],['Upper lip lowered','00-00-0-'],['Lower lip lowered','-++00-0+'],['Upper lip forward','++++0-00'],['Lower lip forward','++++0-00'],
+    ['Lip opening, height','-++0000+'],['Lip opening, width','+000-00+'],['Lips narrowed','-0?0+00-']];
   const erf=x=>{ // Abramowitz & Stegun 7.1.26, error below 1.5e-7
     const t=1/(1+.3275911*x);
     return 1-t*(.254829592+t*(-.284496736+t*(1.421413741+t*(-1.453152027+t*1.061405429))))*Math.exp(-x*x);
@@ -35,10 +41,11 @@ const Setting=(()=>{
   const tell=([en,sen,fr,sfr])=>.5+.5*erf(Math.abs(en-fr)/(sen+sfr)/Math.SQRT2);
 
   const accounts={setting:'Return to a resting posture',hold:'Hold the last sound',glide:'Glide to the next sound'};
-  const defaults={speaker:23,language:'en',account:'setting',tip0:-8,lip0:-4,tip1:6,lip1:3,pause:600,lead:200,rate:24};
-  const bounds={tip0:[-12,12],lip0:[-12,12],tip1:[-12,12],lip1:[-12,12],pause:[50,1500],lead:[0,400],rate:[10,60]};
+  const defaults={speaker:23,language:'en',account:'setting',tip0:-8,lip0:-4,tip1:6,lip1:3,pause:600,lead:200,rate:24,lean:0};
+  const bounds={tip0:[-12,12],lip0:[-12,12],tip1:[-12,12],lip1:[-12,12],pause:[50,1500],lead:[0,700],rate:[10,60],lean:[0,60]};
   const BEFORE=200, AFTER=300;
-  function check(p){
+  function check(input){
+    const p={lean:0,...input}; // runs saved before the lean existed had none
     if(!Number.isInteger(p?.speaker)||!Object.hasOwn(people,p.speaker)||!['en','fr'].includes(p.language)||!Object.hasOwn(accounts,p.account))
       throw Error('Invalid speaker, language or account');
     for(const [key,[a,b]] of Object.entries(bounds))
@@ -53,10 +60,11 @@ const Setting=(()=>{
     return [to+(d+b*t)*e,(v-rate*b*t)*e];
   }
   // One pause. Offsets are mm from the resting posture. The pause runs from 0 to p.pause.
+  // With a lean, the mouth settles part of the way toward the next sound.
   function path(p,account,from,to){
     const go=Math.max(0,p.pause-p.lead);
     if(account==='glide')return t=>from+(to-from)*Math.max(0,Math.min(1,t/p.pause));
-    const waiting=t=>account==='hold'?[from,0]:step(from,0,0,p.rate,Math.max(0,t)),[x,v]=waiting(go);
+    const waiting=t=>account==='hold'?[from,0]:step(from,0,p.lean/100*to,p.rate,Math.max(0,t)),[x,v]=waiting(go);
     return t=>t<go?waiting(t)[0]:step(x,v,to,p.rate,t-go)[0];
   }
   function run(input){
@@ -100,6 +108,26 @@ const Setting=(()=>{
       return inventory[lang].map(x=>({lang,symbol:x[0],share:x[1],value:x[i],pull:sign*x[1]/total*(x[i]-middle)}));
     }).sort((a,b)=>Math.abs(b.pull)-Math.abs(a.pull));
   }
-  return {doi,version,people,native,groups,accounts,defaults,bounds,BEFORE,AFTER,tell,check,run,left,settle,scatter,csv,predict,pulls};
+  // How the lip prediction depends on what we assume about rounding. `french` scales every French lip position.
+  // `r` scales English /r/. With `carry` false, a consonant with no lip posture of its own counts as neutral lips.
+  const ownLips=new Set(['ʃ','ʒ','tʃ','dʒ','r','w','j']), fromR={r:1,'ɚ':1,'ɑɚ':1,'ɛɚ':1,'ɪɚ':1,'oɚ':.5,'ʊɚ':.5};
+  function lips(inventory,{french=1,r=1,carry=true}={}){
+    const i=3+inventory.keys.indexOf('protrusion');
+    const mean=lang=>{let a=0,b=0;for(const s of inventory[lang]){
+      const x=carry||s[2]||ownLips.has(s[0])?s[i]:0;
+      a+=s[1]*x*(lang==='en'?1-(1-r)*(fromR[s[0]]??0):1);b+=s[1]}return a/b};
+    const en=mean('en'),fr=mean('fr');
+    return {en,fr:french*fr,shift:en-french*fr,even:en/fr};
+  }
+  // Percent of running speech with rounded lips, under three ways of counting.
+  function rounded(inventory){
+    const sets={en:[{'uː':1,'oʊ':1,'ʊ':1,'oɚ':1,'ʊɚ':1,w:1,'aʊ':.5,'oɪ':.5},{'ʃ':1,'ʒ':1,'tʃ':1,'dʒ':1},{r:1,'ɚ':1,'ɑɚ':1,'ɛɚ':1,'ɪɚ':1}],
+      fr:[{u:1,o:1,'ɔ̃':1,y:1,'ɔ':1,'ø':1,'œ':1,'œ̃':1,w:1,'ɥ':1},{'ʃ':1,'ʒ':1},{}]};
+    return Object.fromEntries(['en','fr'].map(lang=>{
+      const all=inventory[lang].reduce((s,x)=>s+x[1],0);let sum=0;
+      return [lang,sets[lang].map(set=>sum+=100*inventory[lang].reduce((s,x)=>s+x[1]*(set[x[0]]??0),0)/all)];
+    }));
+  }
+  return {speakers,measures,lips,rounded,doi,version,people,native,groups,accounts,defaults,bounds,BEFORE,AFTER,tell,check,run,left,settle,scatter,csv,predict,pulls};
 })();
 if(typeof module!=='undefined')module.exports=Setting;

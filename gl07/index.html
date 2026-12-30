@@ -3,7 +3,7 @@
 <title>DANCE · Articulatory setting</title>
 <link rel="icon" type="image/svg+xml" href="../brand/icon.svg"><link rel="stylesheet" href="../theme.css?v=contrast-1"><script src="../theme.js?v=contrast-1"></script>
 
-<link rel="stylesheet" href="setting.css?v=2"></head>
+<link rel="stylesheet" href="setting.css?v=3"></head>
 <body>
 <header class="lab-bar">
 <a class="lab-home" href="../index.html" aria-label="DANCE home">DANCE</a>
@@ -16,7 +16,7 @@
 <main>
 <div class="kicker">Measurements and a simulated pause</div>
 <h1>Articulatory setting</h1>
-<p class="intro">Between sentences the tongue and lips do not simply go limp. They tend to settle into a posture that can differ between languages. See what has been measured, test how long a pause has to be for the posture to show, and ask whether a language’s own sounds explain it.</p>
+<p class="intro">Between sentences the tongue and lips do not simply go limp. They tend to settle into a posture that can differ between languages. See what has been measured, test how long a pause has to be for the posture to show, and explore where it might come from.</p>
 <section>
 <h2>What has been measured</h2>
 <p>Phoneticians call the underlying posture of a language its <b>articulatory setting</b>. It is hard to see while someone is talking, because every sound pulls the mouth somewhere. So researchers look at pauses, and measure where the tongue and lips stay still.</p>
@@ -33,7 +33,12 @@
 <p id="native"></p><div id="measures"></div>
 <small>Means ± one standard deviation in millimetres. “From one pause” is our calculation, not a result of the study. It assumes that a person’s postures follow a bell curve. A coin toss would score 50%.</small>
 <details><summary>All eight speakers as a table</summary><div class="scroll"><table><thead><tr><th>Speaker</th><th>Tip, EN − FR (mm)</th><th>Lip, EN − FR (mm)</th><th>Sounds native in</th></tr></thead><tbody id="all"></tbody></table></div><small>A star marks p &lt; .05.</small></details>
-<p>The authors conclude that people who sound native in both languages use two settings. All four of those speakers have at least one significant difference here, but so do two of the other four. With eight people and two measures, that split could easily arise by chance (Fisher’s exact test, p = .43, our calculation). The study measured more than these two values.</p>
+<h3>All twelve measures</h3>
+<p>Wilson and Gick measured much more than these two values. This table marks each measure that differed significantly between a person’s two languages.</p>
+<div class="scroll"><table id="twelve"></table></div>
+<small>EN: greater in English. FR: greater in French. A dot means no significant difference was found.</small>
+<p><b>The lips stand out.</b> All four people who sound native in both languages push both lips further forward in English. None of the other four does. The tongue and jaw vary more from person to person. This supports the authors’ conclusion that people who sound native in both languages use two settings.</p>
+<p>It is still a small group. A split this clean would arise by chance about 3% of the time (Fisher’s exact test, p = .029, our calculation), and we picked out the lips after seeing all twelve measures. An earlier report on the same people grouped speaker 23 with those who sound native in French only. Counted that way, p = .14.</p>
 </section>
 <div class="bar heading"><h2>What happens in a pause?</h2><span class="tag">Simulation · timing is assumed</span></div>
 <div id="motion"></div>
@@ -57,28 +62,57 @@
 <p id="fadeText"></p>
 </section></div>
 <section>
+<h2>Where could a setting come from?</h2>
+<p>Researchers have proposed several answers. They do not exclude each other, and none has been settled.</p>
+<div class="scroll"><table class="wide studies"><thead><tr><th>Idea</th><th>What studies found</th><th>What DANCE can add</th></tr></thead><tbody>
+<tr><td><b>A target of its own.</b> Speakers aim for the posture, as they aim for a vowel.</td><td>Speakers return to it about as precisely as to the vowel /i/ (<a href="https://doi.org/10.1159/000084159">Gick and others, 2004</a>). Brain recordings suggest that it is actively held (<a href="https://doi.org/10.3389/fnhum.2023.1139569">Easthope and others, 2023</a>).</td><td>The pause above assumes this. Try the other choices under “During the pause”.</td></tr>
+<tr><td><b>Preparation.</b> The mouth is already getting ready for the next sound.</td><td>In 8 English speakers the tongue leaned toward the coming vowel 100 to 200 ms before the voice. In one more speaker it leaned earlier, on top of a neutral posture (<a href="https://doi.org/10.31234/osf.io/r86kj">Shamei and others, 2023</a>, not peer reviewed).</td><td>Raise “Lean toward the next sound” above.</td></tr>
+<tr><td><b>A good place to start.</b> Small movements go a long way from there.</td><td>True for pause postures compared with silent rest in most of 5 speakers. The difference was about 1% (<a href="https://doi.org/10.1371/journal.pone.0104168">Ramanarayanan and others, 2014</a>).</td><td>Not tested. It needs the shape of the whole mouth at rest, and the French and English studies report single distances.</td></tr>
+<tr><td><b>An average.</b> The posture sits in the middle of the sounds a language uses most.</td><td>For three of four Japanese speakers, the predicted tongue tip was lower than the measured one (<a href="https://doi.org/10.1177/00238309251353727">Wilson and others, 2025</a>).</td><td>Tested below. The tongue leans the right way. The lips are undecided.</td></tr>
+</tbody></table></div>
+</section>
+<section>
 <h2>Do the sounds of a language explain its posture?</h2>
-<p>One idea is that the resting posture is simply the average of the positions a speaker uses most. Wilson (2013) noted that French has many rounded vowels, yet his French speakers held their lips further back, and asked whether counting how often each sound occurs would explain it. DANCE can try: we took the position of every sound from the <a href="../gl08/index.html">IPA chart</a> and averaged them by how often they occur in each language.</p>
+<p>One idea is that the resting posture is simply the average of the positions a speaker uses most. Gick and others raised this in 2004. Wilson (2013) noted that French has many rounded vowels, yet the French speakers in that study held their lips further back, and asked how often rounded sounds occur in each language. DANCE can try both: we took the position of every sound from the <a href="../gl08/index.html">IPA chart</a> and averaged them by how often they occur in each language.</p>
 <div class="scroll"><table class="wide" id="predicted"><thead><tr><th>Measure</th><th>Average of the sounds, English − French</th><th>If the frequencies are off by up to 25%</th><th>Measured in groups</th><th>Match?</th></tr></thead><tbody></tbody></table></div>
-<p><b>The idea fails for the lips.</b> The sounds predict lips further forward in French. Both studies found the upper lip further forward in English, and one found the same for the lower lip. The tongue does better, but matching a direction is weak evidence when there are only two to choose from. So in this model the frequency of sounds cannot be the whole explanation.</p>
+<p><b>The tongue leans the right way.</b> A higher tongue tip in English matches both studies. A matching direction is only weak evidence, because there are just two to choose from.</p>
+<p><b>The lips are undecided.</b> The first estimate puts them further forward in French, unlike most of the measurements. But it depends on something we have not found measured: how far French and English speakers push their lips forward when they round them. You can test that next.</p>
+<h3>What does the lip estimate depend on?</h3>
+<p>Wilson suggested that rounded sounds might be no more common in French than in English once you count running speech. In our tables that depends on which sounds count as rounded.</p>
+<table id="rounded"><thead><tr><th>Counted as rounded</th><th>English</th><th>French</th></tr></thead><tbody></tbody></table>
+<p>The estimate also assumes that both languages round their lips equally far. Change that here.</p>
+<div class="assume">
+<label for="french"><output id="ofrench"></output>French lip movement, compared with English<input id="french" type="range" min="50" max="130" step="5" value="100"></label>
+<label for="rlips"><output id="orlips"></output>Lips in English /r/<input id="rlips" type="range" min="0" max="100" step="10" value="100"></label>
+<label>Consonants like /t k/<select id="carry"><option value="all">Take on the rounding of nearby vowels</option><option value="own">Count as neutral lips</option></select></label>
+</div>
+<svg id="balance" viewBox="40 0 560 104" role="img" aria-label="Predicted lip position, English minus French, under the chosen assumptions"></svg>
+<p id="verdict" aria-live="polite"></p>
+<small>We added these controls after seeing the first estimate, so agreement found by moving them is not a test. They show what would have to be measured. Wilson also suggested that Québec French may round by narrowing the opening more than by pushing the lips forward. In a study of American English and Canadian French, forward movement varied so much between people that the opening between the lips was the better measure (<a href="https://doi.org/10.1121/1.3518452">Noiray and others, 2011</a>). English /r/ often has rounded lips too, by an amount that varies with tongue shape (<a href="https://doi.org/10.21437/Interspeech.2019-2851">King and Ferragne, 2019</a>, on British speakers).</small>
 <div class="bar"><h3>Which sounds pull hardest?</h3><label>Measure <select id="measure"></select></label></div>
 <svg id="pulls" viewBox="90 0 460 250" role="img" aria-label="The ten sounds with the largest effect on the predicted difference"></svg>
 <small>Bars to the right push the prediction toward English, and bars to the left toward French. EN and FR say whose sound it is.</small>
-<p>A recent study tried the same idea on Japanese and also found a mismatch: for three of its speakers, the predicted tongue tip was lower than the measured one (<a href="https://doi.org/10.1177/00238309251353727">Wilson and others, 2025</a>).</p>
 </section>
 <section>
 <h2>Other studies</h2>
 <p>Most of this work rests on very few speakers. The findings do not all point the same way.</p>
 <div class="scroll"><table class="wide studies"><thead><tr><th>Study</th><th>Who and how</th><th>Finding</th></tr></thead><tbody>
+<tr><td><a href="https://www.isca-archive.org/interspeech_2024/huang24i_interspeech.html">Huang and others (2024)</a></td><td>64 speakers of English from the USA, India, Korea, and China, MRI video</td><td>Average postures differed between the groups, mostly in the tongue and least in the lips</td></tr>
+<tr><td><a href="https://doi.org/10.1121/1.4970165">Iguro and others (2016)</a></td><td>Wilson and Gick’s bilinguals, whole tongue shape</td><td>For those native in both languages, the back half of the tongue differed</td></tr>
+<tr><td><a href="https://doi.org/10.1007/978-3-642-24019-5_6">Święciński (2012)</a></td><td>4 Polish speakers of English, sensors</td><td>Posture went with how strong the accent was</td></tr>
+<tr><td><a href="https://doi.org/10.1121/1.4899734">Kanada and Wilson (2014)</a></td><td>Native and second-language speakers of English, width of the tongue</td><td>Native speakers’ posture before speech was closer to their speech positions, 0.95 against 1.62 mm</td></tr>
+<tr><td><a href="https://doi.org/10.1075/ttwia.79.02bul">Bultena (2008)</a></td><td>5 Dutch speakers of English, vowel sounds</td><td>Overall differences between the vowels of the two languages, which could reflect two settings</td></tr>
+<tr><td><a href="https://doi.org/10.1111/josl.12369">Pratt (2019)</a></td><td>High school students in California, sound recordings</td><td>Two sounds varied together with social style, perhaps through a shared setting</td></tr>
 <tr><td><a href="https://doi.org/10.1121/1.4990951">Wieling and Tiede (2017)</a></td><td>34 speakers of two Dutch dialects, sensors on the tongue</td><td>Tongue further forward in pauses in one dialect</td></tr>
 <tr><td><a href="https://www.isca-archive.org/interspeech_2014/benitez14_interspeech.html">Benítez and others (2014)</a></td><td>3 German speakers of English, MRI video</td><td>Tongue further back and tip lower in English, for all three</td></tr>
 <tr><td><a href="https://doi.org/10.1177/00238309251353727">Wilson and others (2025)</a></td><td>4 speakers of Japanese and English, ultrasound</td><td>No systematic difference between the languages</td></tr>
 <tr><td><a href="https://doi.org/10.1515/phon-2021-2007">Colantoni and others (2021)</a></td><td>4 French speakers of English, tongue contact with the palate</td><td>Consonants did not all shift together, as a single setting would suggest</td></tr>
 <tr><td><a href="https://doi.org/10.1121/1.4807639">Ramanarayanan and others (2013)</a></td><td>5 American English speakers, MRI video</td><td>Pauses during speech differ from true rest, which varies more</td></tr>
-<tr><td><a href="https://doi.org/10.1371/journal.pone.0104168">Ramanarayanan and others (2014)</a></td><td>The same kind of data, 5 speakers</td><td>Small movements have more effect from a pause posture than from rest, so it may be a good place to start talking</td></tr>
+<tr><td><a href="https://doi.org/10.1371/journal.pone.0104168">Ramanarayanan and others (2014)</a></td><td>The same kind of data, 5 speakers</td><td>Small movements have slightly more effect from a pause posture than from rest, so it may be a good place to start talking</td></tr>
 <tr><td><a href="https://issp2008.loria.fr/Proceedings/PDF/issp2008-24.pdf">Schaeffler and others (2008)</a></td><td>3 speakers, tongue contact with the palate</td><td>A settled posture appeared in 61% of prompted pauses and began about 450 ms before the voice</td></tr>
 <tr><td><a href="https://doi.org/10.1016/j.wocn.2014.03.003">Katsika and others (2014)</a></td><td>8 speakers of Greek, sensors</td><td>A distinct posture within pauses, timed with the melody of the phrase</td></tr>
 <tr><td><a href="https://doi.org/10.1016/j.wocn.2019.100953">Krivokapić and others (2020)</a></td><td>7 American English speakers, sensors</td><td>A distinct lip posture in 31% of sentences. Short ones varied more</td></tr>
+<tr><td><a href="https://doi.org/10.1121/10.0009279">Krivokapić and others (2022)</a></td><td>American English speakers, sensors</td><td>Pause postures go with planning time before longer sentences</td></tr>
 </tbody></table></div>
 </section>
 <details class="about"><summary>About this experiment: methods and sources</summary>
@@ -86,15 +120,16 @@
 <p>The postures in the first section are published measurements. The pause and the average of sounds are our simulations. No recording was used to set their timing, and nobody has checked the simulated paths against a speaker.</p>
 <p>Tongue tip height is a distance from the ultrasound probe, and lip protrusion is a distance from a plane near the face. They cannot be combined into one picture of the mouth, and they cannot be compared from one person to the next.</p>
 <h3>The simulated pause</h3>
-<p>The mouth starts at rest in the position of the last sound. A return to the resting posture follows a smooth pull with no overshoot, the same movement used in the rest of DANCE. After t seconds the share of the last sound that remains is (1 + ωt) e<sup>−ωt</sup>. The default ω of 24 per second is the rate at which DANCE lets idle parts of the mouth return. It was not measured. In this view an articulatory setting is a neutral position that belongs to a language. It appears by itself when no sound is pulling on the mouth. The posture could also be a movement that speakers plan. <a href="https://doi.org/10.1016/j.wocn.2019.100953">Krivokapić and others (2020)</a> discuss both and leave the question open. The other two choices, holding still and gliding on, follow what <a href="https://issp2008.loria.fr/Proceedings/PDF/issp2008-24.pdf">Schaeffler and others</a> saw in some pauses. The positions of the last and next sounds are round numbers that we chose.</p>
+<p>The mouth starts at rest in the position of the last sound. A return to the resting posture follows a smooth pull with no overshoot, the same movement used in the rest of DANCE. After t seconds the share of the last sound that remains is (1 + ωt) e<sup>−ωt</sup>. The default ω of 24 per second is the rate at which DANCE lets idle parts of the mouth return. It was not measured. In this view an articulatory setting is a neutral position that belongs to a language. It appears by itself when no sound is pulling on the mouth. The posture could also be a movement that speakers plan. <a href="https://doi.org/10.1016/j.wocn.2019.100953">Krivokapić and others (2020)</a> discuss both and leave the question open. The other two choices, holding still and gliding on, follow what <a href="https://issp2008.loria.fr/Proceedings/PDF/issp2008-24.pdf">Schaeffler and others</a> saw in some pauses. The positions of the last and next sounds are round numbers that we chose. The lean moves the resting posture part of the way toward the next sound. It starts at zero, because no study gives a size we could use.</p>
 <h3>The average of sounds</h3>
 <p>Positions come from DANCE’s own <a href="../gl08/index.html">vowels</a> and <a href="../gl09/index.html">consonants</a>, which were built for other purposes and are not French or English recordings. English frequencies are for General American, from <a href="https://doi.org/10.30564/fls.v7i12.10858">Gonzales Iturri and others (2025)</a>, Table 14. French frequencies are from Wioland (1985), read from <a href="https://www.formadys.org/IMG/pdf/Meunier_Production_0708.pdf">course slides by Christine Meunier</a>. We have not seen the original. French /t d n l/ use the same tongue position as English, although French ones are usually made at the teeth. A long sound counts no more than a short one.</p>
+<p>In the first estimate, a consonant such as /t/ takes on part of the rounding of the vowels around it. That borrowed rounding is the whole French lead for the lips. Without it the two languages come out even.</p>
 <h3>Sources</h3>
 <ul>
 <li>The idea: B. Honikman (1964), “Articulatory settings”, in <i>In Honour of Daniel Jones</i>, pp. 73–84, known to us through later work. Its history: <a href="https://doi.org/10.1075/hl.5.1-2.02lav">Laver (1978)</a> and <a href="https://doi.org/10.1075/hl.28.1.09jen">Jenner (2001)</a>.</li>
-<li>Bilingual speakers: <a href="https://doi.org/10.1044/2013_JSLHR-S-12-0345">Wilson and Gick (2014)</a>, Tables 1–3 of the author manuscript.</li>
+<li>Bilingual speakers: <a href="https://doi.org/10.1044/2013_JSLHR-S-12-0345">Wilson and Gick (2014)</a>, Tables 1–3 of the author manuscript. All twelve measures: <a href="https://www.u-aizu.ac.jp/~wilson/publications/Wilson&amp;Gick2006ASA.pdf">Wilson and Gick (2006)</a>, a conference poster. The two agree wherever they overlap, except on how speaker 23 sounds.</li>
 <li>Groups: <a href="https://doi.org/10.1159/000084159">Gick and others (2004)</a>, read through its abstract and Wilson’s summary, and <a href="https://www.u-aizu.ac.jp/~wilson/publications/Wilson2013SUWPP_final.pdf">Wilson (2013)</a>, Table 5.</li>
 </ul>
-<p>Studies in the table were read in full, except for Gick and others (2004), Wieling and Tiede, Colantoni and others, Katsika and others, Wilson and others (2025), and both papers by Ramanarayanan and others. For those we read the abstract. <a href="https://github.com/cormacleague/DANCE/blob/main/docs/setting.md">Full method and results</a>.</p>
+<p>We read these in full: Wilson and Gick, Wilson (2013), Huang and others, Benítez and others, Schaeffler and others, Krivokapić and others (2020), Shamei and others, and Ramanarayanan and others (2014). For the rest we read the abstract. We know Święciński’s results only as Huang and others describe them. <a href="https://github.com/cormacleague/DANCE/blob/main/docs/setting.md">Full method and results</a>.</p>
 </details></main>
-<script src="../scope/data.js?v=setting-2"></script><script src="../scope/view.js?v=setting-2"></script><script src="inventory.js?v=2"></script><script src="model.js?v=2"></script><script src="app.js?v=2"></script></body></html>
+<script src="../scope/data.js?v=setting-2"></script><script src="../scope/view.js?v=setting-2"></script><script src="inventory.js?v=2"></script><script src="model.js?v=3"></script><script src="app.js?v=3"></script></body></html>
