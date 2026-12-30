@@ -66,12 +66,13 @@ Negative percentages mean the rising jaw first lifted the tongue. Percentages ar
 
 ## Comparison with published movement
 
-Löfqvist & Gracco ([1999](https://doi.org/10.1121/1.426723), abstract, retrieved from PubMed) recorded four speakers saying vowel–/p, b/–vowel sequences.
+Löfqvist & Gracco ([1999](https://doi.org/10.1121/1.426723), read in full) recorded four speakers saying vowel–/p, b/–vowel sequences. Two of the speakers were the authors.
 
 | Their finding | *pie* |
 | --- | --- |
-| Tongue movement almost always began before oral closure | Agrees, by 47 ms. The 180° variant does not. |
-| Most of the tongue movement took place during closure | Narrowly fails, at 49% |
+| Tongue movement began before oral closure, always in three speakers and 93% of the time in the fourth. Averages ran from 15 to 95 ms, depending on the speaker and the first vowel | Agrees, by 47 ms. The 180° variant does not. |
+| The tongue and lips usually started within 50 ms of each other. Which one led depended on the speaker and the vowels | Together, by design |
+| During closure the tongue covered 55%, 57%, and 60% of its path in three speakers, and 35% in the fourth | 49%, inside this range but below three of the four |
 
 This is a rough check. Their sequences start from another vowel, and *pie* starts from rest. The second result is also fragile. Changing the vowel's natural frequency from 15 to 40 rad/s moves the share from 53% to 35%. Starting the lips 10° earlier raises it to 59%. Such changes could make the model fit, so agreement here would be weak evidence. Neither was adopted.
 

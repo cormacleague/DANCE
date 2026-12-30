@@ -164,7 +164,7 @@ Speakers order them b, ɡ, d. The model puts /ɡ/ first at every time, and /b/ f
 
 ### /ɹ/ and the space under the tongue
 
-A bunched /ɹ/ kept F3 too high (309, 1088, 1619 Hz), so the model uses the tongue tip. According to PubMed, Zhou et al. ([2008](https://doi.org/10.1121/1.2902168)) report that the two types have similar F1 to F3 in speakers, so the gap is a shortcoming of our tract. Espy-Wilson et al. ([2000](https://doi.org/10.1121/1.429469)) needed the space under the tongue to reach the lower F3 values. GL-04 has no such space.
+A bunched /ɹ/ kept F3 too high (309, 1088, 1619 Hz), so the model uses the tongue tip. Zhou et al. ([2008](https://doi.org/10.1121/1.2902168)) compared a speaker with a bunched /r/ and one with a raised tongue tip. Both had similar F1 to F3, and the bunched one reached an F3 of 1203 to 1469 Hz, so the gap is a shortcoming of our tract. The two types differed in the spacing of F4 and F5, also in four more speakers. DANCE does not model that. Espy-Wilson et al. ([2000](https://doi.org/10.1121/1.429469)) needed the space under the tongue to reach the lower F3 values. GL-04 has no such space.
 
 **Matching formants does not make the right consonant.** An early search matched Klatt's /l/ (310, 1050, 2880 Hz) with no tongue tip contact at all. The /l/ here was searched again with the tip in contact and air at the sides. It needs a high tongue back, as in a dark /l/. That is one solution among many.
 

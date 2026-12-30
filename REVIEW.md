@@ -57,7 +57,7 @@ This is where help is needed most. No listener has judged any sound in DANCE.
 - Check the [clock equation](docs/timing.md) against Byrd & Saltzman (2003). Work out the default event times yourself. Try zero strength, maximum slowing, and the instant of release.
 - Derive the settled phases for *spy* by hand and compare them with `node engine/run.cjs --plan engine/examples/spy.json`.
 - Find a graph where the reported order is wrong but no error appears.
-- Check which statements about *pie* in [the planning notes](docs/planning.md) were put in by the graph. The summary of Löfqvist & Gracco (1999) relies on the abstract. Compare it with the full text.
+- Check which statements about *pie* in [the planning notes](docs/planning.md) were put in by the graph.
 
 ## Airflow
 

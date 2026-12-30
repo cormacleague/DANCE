@@ -2,7 +2,7 @@
 
 An articulatory setting is the posture that a language's speakers tend to hold between stretches of speech. [Open the experiment](https://cormacleague.github.io/DANCE/gl07/). It has four parts: published measurements, a simulated pause, a comparison of explanations, and a test of one of them.
 
-**Status.** The measurements are published. The pause is a simulation with assumed timing. The explanation we tested gets the direction of the tongue right. For the lips it is undecided, because the answer depends on lip movements we have not found measured.
+**Status.** The measurements are published. The pause is a simulation with assumed timing. The explanation we tested gets the direction of the tongue right. For the lips it is undecided, because the answer depends on how far speakers push their lips forward. The one small study we know that measured this in both languages does not favor our explanation.
 
 ## Measurements
 
@@ -54,7 +54,7 @@ The same speaker took 132 to 333 ms to reach the neutral posture (their Table 2,
 
 | Idea | Evidence | In DANCE |
 | --- | --- | --- |
-| A target of its own | Rest positions vary about as little as the vowel /i/ ([Gick et al. 2004](https://doi.org/10.1159/000084159)ᵃ). Brain recordings fit active holding ([Easthope et al. 2023](https://doi.org/10.3389/fnhum.2023.1139569)ᵃ) | Assumed by the first account |
+| A target of its own | Rest positions vary about as little as the vowel /i/ ([Gick et al. 2004](https://doi.org/10.1159/000084159)ᵃ). Recordings from the brains of 4 people fit active holding. The posture itself was assumed, not measured ([Easthope et al. 2023](https://doi.org/10.3389/fnhum.2023.1139569)) | Assumed by the first account |
 | Preparation for the next sound | Shamei et al. (2023) | The lean |
 | A good place to start | [Ramanarayanan et al. (2014)](https://doi.org/10.1371/journal.pone.0104168), Table 1. Three of five speakers differed significantly between pauses and rest. Medians differed by about 1% | Not tested. It needs whole postures, and the French and English studies report single distances |
 | An average of the sounds used | [Wilson et al. (2025)](https://doi.org/10.1177/00238309251353727), read in full, averaged each speaker's Japanese vowels by frequency. The predicted tongue tip was lower than the measured one for three of four speakers and higher for the fourth. The comparison was by eye | Tested below |
@@ -102,7 +102,13 @@ The share of rounded sounds also depends on what is counted:
 
 So Wilson's suggestion that rounded sounds may be no more common in French holds under the widest count and not under the others. It would not hold there either if French schwa is rounded, which would raise each French share by 3.3 points. Wioland counts schwa with /ø œ/ as one sound. We gave it neutral lips, and we have not found a measurement of its lip position. These checks were made after seeing the first estimate. Reaching the measured direction by choosing assumptions would not support the idea.
 
-What is known about the lips: Wilson (2013) suggests that Québec French may round by narrowing the opening more than by pushing forward. In American English and Canadian French, [Noiray et al. (2011)](https://doi.org/10.1121/1.3518452)ᵃ found forward movement inconsistent between speakers, more so in English, and the area between the lips more reliable. [King & Ferragne (2019)](https://doi.org/10.21437/Interspeech.2019-2851)ᵃ found that the lips in Anglo-English /r/ move by an amount that varies with tongue shape. [Zerling (1992)](https://doi.org/10.1016/S0095-4470(19)30249-9) compared French and English lip shapes from the front. We have not read it, and it does not cover forward movement.
+What is known about the lips: Wilson (2013) suggests that Québec French may round by narrowing the opening more than by pushing forward. [Noiray et al. (2011)](https://doi.org/10.1121/1.3518452) measured the upper lip moving from /i/ to /u/. All four Canadian French speakers moved it forward, by 3.7 to 6.7 mm. Three of four American English speakers moved it less than 2 mm, and the fourth up to 6.9 mm. All eight narrowed the opening between the lips.
+
+[Zerling (1992)](https://doi.org/10.1016/S0095-4470(19)30249-9) compared lips from the front, using 105 French speakers and two published American English groups. French rounded vowels fell into two clear steps, with /y ø u o/ more closed than /ɔ/. One American group shaped rounded vowels much like the French. The other kept the lips flat, and Zerling classes those vowels as not pushed forward. The study gives no forward distances and does not cover schwa.
+
+[King & Ferragne (2019)](https://doi.org/10.21437/Interspeech.2019-2851) studied /r/ in 24 speakers of Anglo-English. The lips came further forward when the tongue was bunched than when its tip was curled up.
+
+If French lips usually move further than English ones, the average of the sounds puts French lips even further forward. That is the opposite of most pause measurements. So the present evidence leans against this explanation for the lips. It comes from eight speakers, one vowel, and invented phrases, so we still call the result undecided.
 
 **What would settle it.** Forward lip position for rounded sounds and for pauses, from the same bilingual speakers.
 
