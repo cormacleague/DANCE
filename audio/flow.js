@@ -31,6 +31,14 @@ const DanceFlow=(()=>{
     if(nose.some(a=>a>0))flow.port=nose;
     return {mouth,glottis,can,flow};
   }
-  return {BASE:B,ease,narrow,closures,run};
+  // Where the jet of a sibilant strikes the teeth: 169 mm along the wall, chosen for the measured pitch of s and ʃ.
+  // It is rounded up to a whole section, except for ʃ and ʒ, where rounding put much of the hiss above 16 kHz next to u.
+  // The exact place made ʂ brighter than ʃ. See docs/consonants.md.
+  const TEETH=169;
+  function teeth(rows,exact){
+    const i=rows.findIndex(r=>r.wall>=TEETH),a=rows[i-1].wall;
+    return exact?i-1+(TEETH-a)/(rows[i].wall-a):i;
+  }
+  return {teeth,BASE:B,ease,narrow,closures,run};
 })();
 if(typeof module!=='undefined')module.exports=DanceFlow;

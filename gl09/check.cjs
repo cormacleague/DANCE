@@ -115,6 +115,20 @@ function vowel(v){
   }
   // Pitch of the sibilants. Reilly (2020) gives 6376 Hz for s and 2772 Hz for ʃ in men. The teeth and tongue were placed for these.
   assert(top.s>top['ʃ']+500&&top['ʃ']>=top['ʂ'],v.symbol+' s, ʃ, ʂ: '+[top.s,top['ʃ'],top['ʂ']]);
+  // The jet of ʃ strikes exactly 169 mm along the wall. Rounded up to a section, much of the hiss was above 16 kHz next to u.
+  for(const c of C.list.filter(c=>c.jet)){
+    const r=runs[c.symbol],z=r.flow.teeth[r.peak],i=Math.floor(z),rows=r.frames[r.peak].rows,exact=c.place==='postalveolar';
+    if(exact)assert(Math.abs(rows[i].wall+(z-i)*(rows[i+1].wall-rows[i].wall)-169)<1e-6,c.symbol+' noise place');
+    else assert(z===i&&rows[i].wall>=169&&rows[i-1].wall<169,c.symbol+' noise place');
+  }
+  {
+    const r=runs['ʃ'],x=A.render(r.frames.map(f=>f.areas),135,r.flow),n=1024,a=(r.peak-12)*44.1|0;let high=0,all=0;
+    for(let k=5;k<n/2;k++){
+      let c=0,d=0;for(let i=0;i<n;i++){const w=2*Math.PI*k*i/n,y=x[a+i]*(1-Math.cos(2*Math.PI*i/n));c+=y*Math.cos(w);d+=y*Math.sin(w)}
+      all+=c*c+d*d;if(k*44100/n>=16000)high+=c*c+d*d;
+    }
+    assert(10*Math.log10(high/all)<-15,'ʃ above 16 kHz in '+v.symbol+': '+10*Math.log10(high/all));
+  }
   if(v.symbol!=='u')assert(Math.abs(top.s/6376-1)<.1,'s '+top.s);
   if(v.symbol==='a')assert(Math.abs(top['ʃ']/2772-1)<.1,'ʃ '+top['ʃ']);
   return {...out,top,high,level};
