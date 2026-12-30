@@ -8,9 +8,9 @@
   --air:#acdcd7; --tissue:#edd0cb;
 }
 :root[data-theme="warm"] {
-  --paper:#f6e8c5; --surface:#fff9e9; --soft:#f9edce; --grid:#d9c79e;
-  --ink:#342f23; --mute:#65533b; --accent:#00665e; --hover:#f4dfad;
-  --gold:#824906; --highlight:#f6dfab; --bone:#ebdbb9;
+  --paper:#fffdf7; --surface:#fffefa; --soft:#faf7ef; --grid:#ded9cc;
+  --ink:#342f23; --mute:#65533b; --accent:#00665e; --hover:#f5efdf;
+  --gold:#824906; --highlight:#f8efd9; --bone:#eee9dc;
   --air:#b6dcd1; --tissue:#ecc2ad;
 }
 :root[data-theme="dark"] {
