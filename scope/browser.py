@@ -157,7 +157,10 @@ with sync_playwright() as pw:
     expect(page.locator('#twelve tbody tr')).to_have_count(12)
     expect(page.locator('#rounded tbody tr')).to_have_count(3)
     expect(page.locator('#verdict')).to_contain_text('further forward in French')
+    # With French schwa rounded, the tie moved from 100% to 80% of the English lip movement.
     page.select_option('#carry','own')
+    expect(page.locator('#verdict')).to_contain_text('further forward in French')
+    page.locator('#french').fill('80')
     expect(page.locator('#verdict')).to_contain_text('about even')
     page.locator('#french').fill('60')
     expect(page.locator('#verdict')).to_contain_text('further forward in English')
