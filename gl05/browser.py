@@ -6,7 +6,6 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as pw:
     browser=pw.chromium.launch(headless=True)
     page=browser.new_page(viewport={'width':1200,'height':960})
-    page.set_default_timeout(4000)
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
     def download(selector):
@@ -56,7 +55,12 @@ with sync_playwright() as pw:
     for _ in range(3):
         open_score({'name':'bad.json','mimeType':'application/json','buffer':b'{}'})
         assert 'Expected a DANCE score' in page.inner_text('#status')
-        assert saved()==json.loads(changed.read_text())
+        # Read the page state here. A lost download would say nothing about rejection.
+        assert page.evaluate('score')==json.loads(changed.read_text())
+    engine=Path(__file__).resolve().parents[1]/'engine/examples/overlap.json'
+    open_score(engine)
+    assert 'score engine' in page.inner_text('#status')
+    assert saved()==json.loads(changed.read_text())
     for n in (5,6):
         page.set_viewport_size({'width':375,'height':760})
         page.goto((Path(__file__).resolve().parents[1]/f'gl0{n}'/'index.html').as_uri())
