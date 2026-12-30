@@ -57,13 +57,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const trigger = menu.querySelector('summary');
   const links = menu.querySelector('nav');
   const labs = {
+    gl08: 'Vowel chart',
     gl02: 'Phrase boundaries',
     gl03: 'Sharing the jaw',
     gl04: 'Vocal tract shape',
     gl05: 'Gestural coordination',
     gl06: 'Gestural score editor',
     gl07: 'Articulatory setting',
-    gl08: 'Vowel chart',
     scope: 'EMA recording viewer'
   };
   for (const [id, name] of Object.entries(labs)) {
