@@ -32,7 +32,8 @@ def trace():
 def open_lab(name):
     page.goto((ROOT / name / 'index.html').as_uri())
     page.wait_for_selector('#inspect:not(:empty)' if name == 'gl04' else '#read:not(:empty)')
-    expect(page.locator(".dance-name span")).to_have_text("Dynamic Articulatory Network and Coordination Environment")
+    expect(page.get_by_role('link', name='DANCE home')).to_have_attribute('href','../index.html')
+    expect(page.locator('.lab-switch summary')).to_have_text('Experiments')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
 
@@ -121,7 +122,8 @@ with sync_playwright() as pw:
     load_run(dict(data, parameters={**data['parameters'], 'lag': -101}))
     expect(page.locator('#status')).to_contain_text('Invalid')
     page.set_viewport_size({'width': 1280, 'height': 900})
-    page.click('a[href="../gl02/index.html"]')
+    page.click('.lab-switch summary')
+    page.click('.lab-switch a[href="../gl02/index.html"]')
     expect(page.locator('h1')).to_have_text('Phrase boundaries')
     # Check real Web Audio playback and PCM files, including a narrow viewport.
     import wave
@@ -147,10 +149,12 @@ with sync_playwright() as pw:
     expect(page.locator('#difference')).to_contain_text('0.043 mm')
     page.select_option('#neutral','24')
     expect(page.locator('#difference')).to_contain_text('0.170 mm')
-    page.click('a[href="../gl04/index.html"]')
+    page.click('.lab-switch summary')
+    page.click('.lab-switch a[href="../gl04/index.html"]')
     expect(page.locator('h1')).to_have_text('Vocal tract shape')
     page.set_viewport_size({'width': 390, 'height': 844})
     page.goto((ROOT / 'index.html').as_uri())
+    expect(page.locator('header')).to_contain_text('Dynamic Articulatory Network and Coordination Environment')
     page.click('a[href="#about"]')
     expect(page.locator('#about')).to_be_in_viewport()
     assert page.locator('#about .refs li').count() == 9
