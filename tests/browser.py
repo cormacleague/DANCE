@@ -265,6 +265,8 @@ with sync_playwright() as pw:
     before = closed()
     expect(page.locator('#undo')).to_be_disabled()
     expect(page.locator('#state')).to_be_hidden()
+    # Exporting scrolled the page, and the mouse only reaches what is on screen.
+    page.locator('.gesture.picked').scroll_into_view_if_needed()
     handle = page.locator('.gesture.picked i').bounding_box()
     lane = page.locator('.lane > div').first.bounding_box()
     x, y = handle['x']+handle['width']/2, handle['y']+handle['height']/2
