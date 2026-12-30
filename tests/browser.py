@@ -34,9 +34,9 @@ def open_lab(name):
     page.wait_for_selector('#inspect:not(:empty)' if name == 'gl04' else '#read:not(:empty)')
     expect(page.get_by_role('link', name='DANCE home')).to_have_attribute('href','../index.html')
     expect(page.locator('.lab-switch summary')).to_have_text('Experiments')
-    # One logo, beside the name and the same size on every page.
-    logo = page.locator('header .logo').bounding_box()
-    assert 20 < logo['height'] < 34 and logo['width'] > 18, (name, logo)
+    # The logo and name together link home, at the same size on every page.
+    logo = page.locator('header a.lab-home .logo').bounding_box()
+    assert 30 <= logo['height'] <= 32 and logo['width'] > 25, (name, logo)
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
 
@@ -164,6 +164,11 @@ with sync_playwright() as pw:
     expect(page.locator('footer #labTheme select')).to_have_count(1)
     page.click('a[href="#about"]')
     expect(page.locator('#about')).to_be_in_viewport()
+    # The home page has the logo beside the title, not in the header.
+    expect(page.locator('header .logo')).to_have_count(0)
+    mark, title = (page.locator(q).bounding_box() for q in ['.brand .mark', 'h1'])
+    assert 64 <= mark['height'] <= 72 and mark['x']+mark['width'] < title['x']
+    assert abs(mark['y']+mark['height']/2 - title['y']-title['height']/2) < 3
     assert page.locator('#about .refs li').count() == 9
     # The pictures have no box behind them, and every theme gives them and the buttons a color.
     for theme in ['default', 'aqua', 'warm', 'earth', 'sage', 'dark', 'contrast']:

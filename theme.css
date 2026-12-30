@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
   --logo-wall:var(--accent); --logo-tongue:var(--rose,#b5502f); --logo-dot:#c07729;
-  --logo-air:var(--air); --logo-paper:var(--surface);
+  --logo-paper:var(--surface);
 }
 :root[data-theme="default"] {
   /* Cool Slate: cool gray surrounds, white plots, and track colors that stay apart in color blindness. */
@@ -66,9 +66,8 @@ html {background:var(--paper,transparent); color:var(--ink,#173c40); accent-colo
 body header {flex-wrap:wrap}
 /* Pages style their own plots with bare svg rules, so the logo restates what it needs. */
 header svg.logo {
-  display:inline-block; font:inherit; width:1.22em; height:1.4em; margin:0 .35em 0 0; padding:0;
-  vertical-align:-.32em; background:none; border:0; cursor:inherit; overflow:visible;
-  --logo-paper:var(--paper);
+  display:inline-block; font:inherit; width:27px; height:31px; margin:0 8px 0 0; padding:0;
+  vertical-align:middle; background:none; border:0; cursor:inherit; overflow:visible;
 }
 #labTheme {
   display:inline-flex; align-items:center; gap:8px; margin:0 0 0 auto;

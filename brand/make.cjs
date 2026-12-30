@@ -1,6 +1,7 @@
 'use strict';
 // Draws the DANCE logo, tab icon and the two home pictures. Run: node brand/make.cjs
 // It rewrites brand/*.svg and the marked copies in theme.js and index.html.
+// The spaces in the logo are transparent. Small copies have heavier lines and a larger dot.
 // With --check it changes nothing and fails if a copy is out of date.
 const fs=require('node:fs'), path=require('node:path'), root=path.join(__dirname,'..');
 const F=n=>+n.toFixed(2);
@@ -11,7 +12,7 @@ const curve=p=>'M'+p[0].map(F)+p.slice(1).map((b,i)=>{
 }).join('');
 // Letter D whose bowl is an airway. The tongue rises to a narrowing at angle A. A drawing, not model output.
 const A=-.72, cx=44, cy=50;
-function tract({line=7,stem=13,dot=7.5,ring=3,gap=19,air=true}={}){
+function tract({line=7,stem=13,dot=7.5,ring=3,gap=19,id='tract-d'}={}){
   const inner=[],n=18;
   for(let i=0;i<=n;i++){
     const a=-Math.PI/2+Math.PI*i/n, r=50-gap+(gap-6)*Math.exp(-(((a-A)/.42)**2));
@@ -19,10 +20,11 @@ function tract({line=7,stem=13,dot=7.5,ring=3,gap=19,air=true}={}){
   }
   const wall='M8 0H44A50 50 0 0 1 44 100H8', tongue=curve([[14,gap],[28,gap],...inner,[28,100-gap],[14,100-gap]]);
   const s=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="var(--logo-${c})" stroke-width="${w}"${x}/>`;
-  // Even-odd fill leaves only the space between the wall and the tongue.
-  return (air?`<path d="${wall}Z${tongue}L14 ${gap}Z" fill="var(--logo-air)" fill-rule="evenodd"/>`:'')+
-    s(tongue,'tongue',line)+s(wall,'wall',line)+s('M8 0V100','wall',stem,' stroke-linecap="round"')+
-    `<circle cx="${F(cx+47*Math.cos(A))}" cy="${F(cy+47*Math.sin(A))}" r="${dot}" fill="var(--logo-dot)" stroke="var(--logo-paper)" stroke-width="${ring}"/>`;
+  const at=`cx="${F(cx+47*Math.cos(A))}" cy="${F(cy+47*Math.sin(A))}"`;
+  // The mask cuts a clear ring around the dot, so any background shows through.
+  return `<mask id="${id}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="150" height="140"><path d="M-20 -20H130V120H-20Z" fill="#fff"/><circle ${at} r="${F(dot+ring)}" fill="#000"/></mask>`+
+    `<g mask="url(#${id})">`+s(tongue,'tongue',line)+s(wall,'wall',line)+s('M8 0V100','wall',stem,' stroke-linecap="round"')+'</g>'+
+    `<circle ${at} r="${dot}" fill="var(--logo-dot)"/>`;
 }
 // The tongue moving from DANCE's Low back posture to its High front one, under the palate.
 // The two ends come from the GL-04 geometry. The lines between are blends, not simulated movement.
@@ -56,12 +58,13 @@ function settling(){
   return `<g fill="none" stroke-linecap="round">${lines}</g><circle cx="${F(x)}" cy="${F(y)}" r="6.5" fill="var(--logo-dot)" stroke="var(--logo-paper)" stroke-width="2.5"/>`;
 }
 const DBOX='-3 -11 106 122', SBOX='-4 -4 108 108', TBOX='-7 -95 113 100';
-const colors='--logo-wall:#174f8a;--logo-tongue:#c2452d;--logo-dot:#c07729;--logo-air:#c9def2;--logo-paper:#fff';
-const night='--logo-wall:#8fb4e6;--logo-tongue:#f08a6c;--logo-dot:#ffca74;--logo-air:#2c4562;--logo-paper:#17212b';
+const colors='--logo-wall:#174f8a;--logo-tongue:#c2452d;--logo-dot:#c07729;--logo-paper:#fff';
+const night='--logo-wall:#8fb4e6;--logo-tongue:#f08a6c;--logo-dot:#ffca74;--logo-paper:#17212b';
 const dusk=`@media(prefers-color-scheme:dark){svg{${night}}}`;
 const file=(box,body,extra=dusk)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}"><style>svg{${colors}}${extra}</style>${body}</svg>\n`;
-const icon=tract({line:12,stem:18,dot:13,ring:5,gap:27,air:false});
-const mark=`<svg class="logo" viewBox="${DBOX}" aria-hidden="true">${tract()}</svg>`;
+const icon=tract({line:12,stem:18,dot:13,ring:4,gap:27});
+const mark=`<svg class="logo" viewBox="${DBOX}" aria-hidden="true">${tract({line:8.5,stem:14,dot:11,ring:3.5,gap:20})}</svg>`; // About 31 px tall.
+const large=`<svg class="mark" viewBox="${DBOX}" aria-hidden="true">${tract()}</svg>`;
 const picture=`<svg viewBox="${SBOX}" aria-hidden="true">${settling()}</svg>`;
 module.exports={tract,tongue,settling,TBOX,phase,K,START,DBOX,SBOX};
 if(require.main===module){
@@ -80,6 +83,7 @@ if(require.main===module){
   put('brand/tongue.svg',file(TBOX,tongue()));
   put('brand/settling.svg',file(SBOX,settling()));
   between('theme.js','/*logo*/','/*end*/',"'"+mark+"'");
+  between('index.html','<!--logo-->','<!--end-->',large);
   between('index.html','<!--tongue-->','<!--end-->',`<svg viewBox="${TBOX}" aria-hidden="true">${tongue()}</svg>`);
   between('index.html','<!--settling-->','<!--end-->',picture);
   // The closed form must solve the coupling equation.
