@@ -132,7 +132,9 @@ const languages={
   el:{name:'Greek',demo:'ψυχολογία',shows:'It starts with [ps], both sounds spoken, and γ becomes [ʝ] before i.',from:'from Greek spelling.',look:w=>Pronounce.greek(w)},
   // Kana do not show the pitch. For the demo word it is known, so that version comes first.
   ja:{name:'Japanese',demo:'いらっしゃい',shows:'Every beat lasts equally long, and [ɕɕ] fills a beat of its own. The pitch rises, then falls after [ɕa].',from:'from kana.',
-    look:w=>[...new Set([...(w==='いらっしゃい'?Pronounce.japanese('いらっしゃ＼い'):[]),...Pronounce.japanese(w)])]}
+    look:w=>[...new Set([...(w==='いらっしゃい'?Pronounce.japanese('いらっしゃ＼い'):[]),...Pronounce.japanese(w)])]},
+  zh:{name:'Chinese',demo:'xīhóngshì',shows:'Its three tones are high, rising, and falling. The vowel of shì is made with the tongue tip.',from:'from pinyin.',look:w=>Pronounce.chinese(w)},
+  ko:{name:'Korean',demo:'떡볶이',shows:'All three syllables begin with a tense consonant, marked ͈ , with almost no breath. The k in the middle is held shut and never released.',from:'from Hangul, in a Seoul accent.',look:w=>Pronounce.korean(w)}
 };
 const typedWords={}; // The last word typed in each language.
 const waits={};
@@ -158,14 +160,14 @@ async function say(play=true){
   const status=s=>{get('status').textContent=s};
   try{
     if(!w)throw RangeError('Type a word first');
-    if(/\s/.test(w))throw RangeError('One word at a time for now');
+    if(/\s/.test(w)&&lang!=='zh')throw RangeError('One word at a time for now'); // Pinyin is often written with spaces.
     if(language.file&&!language.words()){
       status('Loading the '+language.name+' dictionary…');await loadDictionary(lang);status('');
       if(get('language').value!==lang||get('spelling').value.trim()!==w)return; // The choice changed while it loaded.
     }
     const found=language.look(w,language.words?.());
     if(!found.length)throw RangeError('“'+w+'” is not in the '+language.name+' dictionary. Type its IPA instead');
-    const from=language.from+(w===language.demo?' '+language.shows:lang==='el'&&/\./.test(found[0])&&!found[0].includes('ˈ')?' It has no accent mark, so no syllable is stressed.':lang==='ja'&&found.length>1?' Kana do not show where the pitch falls. Choose below, where ꜜ marks the fall.':'');
+    const from=language.from+(w===language.demo?' '+language.shows:lang==='el'&&/\./.test(found[0])&&!found[0].includes('ˈ')?' It has no accent mark, so no syllable is stressed.':lang==='ja'&&found.length>1?' Kana do not show where the pitch falls. Choose below, where ꜜ marks the fall.':found.length>1&&lang==='ko'?' In some words a consonant after n, m, ng, or l turns tense, and Hangul does not show it. Choose below.':found.length>1&&lang==='zh'?' Three low tones in a row change in a way that depends on how the words group. Choose below.':'');
     get('variants').replaceChildren(...(found.length>1?found:[]).map(ipa=>{
       const b=document.createElement('button');b.type='button';b.textContent=ipa;
       b.onclick=()=>{try{speak(ipa,w,from,true)}catch(e){status(e.message+'.')}mark()};return b;
@@ -191,7 +193,7 @@ get('language').onchange=()=>{
 get('spelling').lang=get('language').value;get('spelling').value=languages[get('language').value].demo;
 function showRules(){
   const box=get('rulesPanel');box.hidden=!spoken;if(!spoken)return;
-  const {nodes,rules}=spoken,find=id=>nodes.find(n=>n.id===id),name=n=>n.role==='tone'?'Pitch '+(n.sound==='H'?'up':'down'):(n.role==='nose'?'Nose for ':'')+'/'+n.sound+'/',cells=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+  const {nodes,rules}=spoken,find=id=>nodes.find(n=>n.id===id),name=n=>n.role==='tone'?/[HL]/.test(n.sound)?'Pitch '+(n.sound==='H'?'up':'down'):n.sound==='0'?'Weak tone':'Tone '+[...n.sound].map(l=>'˩˨˧˦˥'[l-1]).join(''):(n.role==='nose'?'Nose for ':'')+'/'+n.sound+'/',cells=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
   const cycle=d=>Math.round(d/.72)+' ms';
   get('rules').tBodies[0].innerHTML=rules.map(r=>cells([name(find(r.to)),name(find(r.from)),cycle(r.lag_deg),cycle(r.settled_deg),r.rule])).join('');
 }

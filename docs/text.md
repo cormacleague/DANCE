@@ -1,6 +1,6 @@
-# WORD/4 · From spelling to movement
+# WORD/5 · From spelling to movement
 
-Type one English, German, Spanish, French, Greek, or Japanese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *ψυχολογία*.
+Type one English, German, Spanish, French, Greek, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -69,6 +69,32 @@ Spelling does not say when *ι* keeps its own syllable, as in *κύριος* [ˈ
 | [i ɯ] lose their voice between voiceless consonants, but not twice in a row or where pitch falls | *すし* [sɯ̥.ɕi] |
 
 Kana do not show where pitch falls, so the page offers every place, with no fall first. For the demo word *いらっしゃい* it is known, so that version comes first. You can type ＼ after a kana to give it. The last-but-one rule simplifies Maekawa ([2023](https://doi.org/10.1017/S0025100321000050)), who found in 11 speakers that the vowel before predicts where the final nasal closes. We read the abstract and a summary, not the article. The other rules come from general descriptions. No Japanese speaker has checked them. Particles are not handled, so *は* is always [ha].
+
+**Korean** comes from Hangul. We follow the Korean [Standard Pronunciation](https://ko.wikisource.org/wiki/표준어_규정) (Ministry of Education notice 88-2, 1988), articles 5, 8 to 14, 17 to 20, and 23 to 25, with a Seoul accent.
+
+| Rule | Example |
+| --- | --- |
+| Stops come in three kinds: plain, aspirated, and tense. The tense mark is ͈ | *불* [pul], *풀* [pʰul], *뿔* [p͈ul] |
+| Plain stops are voiced between voiced sounds | *한국어* [han.ɡu.ɡʌ] |
+| A stop at the end of a syllable is held, [p̚ t̚ k̚], and makes a plain consonant after it tense | *학교* [hak̚.k͈jo] |
+| Stops before a nasal become nasals, and ㄴ next to ㄹ becomes [l] | *국물* [kuŋ.mul], *설날* [sʌl.lal] |
+| ㅎ joins a plain stop to make an aspirated one, and is [ɦ] between voiced sounds | *좋다* [t͡ɕo.tʰa] |
+| ㅐ and ㅔ are both [e] | *노래* [no.ɾe] |
+
+Hangul does not show every tense consonant. When a plain one follows a nasal or ㄹ, the page offers a second version with all of these tensed at once. A word that tenses only some of them needs its IPA typed. Many Seoul speakers keep ㅎ weaker than this, or drop it. We leave out the long vowels of the standard, because most Seoul speakers no longer make them.
+
+**Chinese** is Standard Chinese typed in pinyin, with tone marks or numbers after each syllable. Characters are not accepted yet. An apostrophe separates syllables, as in *Xī'ān*. The transcription follows the [table of finals](https://en.wikipedia.org/wiki/Help:IPA/Mandarin) on Wikipedia, with small changes.
+
+| Rule | Example |
+| --- | --- |
+| Tones are ˥, ˧˥, ˨˩˦, and ˥˩. A syllable without a tone mark has a weak tone and no letters | *māma* [ma˥.ma] |
+| The third tone rises before another third tone | *nǐhǎo* [ni˧˥.xɑʊ̯˨˩˦] |
+| It stays low before any other tone | *Běijīng* [peɪ˨˩.t͡ɕiŋ˥] |
+| *Zhi chi shi ri* and *zi ci si* have vowels made with the tongue tip | *shì* [ʂɻ̩˥˩], *sì* [sɹ̩˥˩] |
+
+Three third tones in a row change in a way that depends on how the words group, so the page offers two versions. Tone changes of *yī* and *bù* are not applied: type the tone you hear. The added *-r* of Beijing speech, as in *huār*, is not supported.
+
+No Korean or Chinese speaker has checked these rules or listened to a word.
 
 **Syllables.** Consonants between vowels join the later vowel if they can begin a syllable in that language. In typed IPA, dots and stress marks decide instead. A mark under a vowel, as in [oi̯], makes it glide. For French, our syllable breaks match Lexique's own in 98.3% of 14,441 sampled words. Most of the rest are words where Lexique is not consistent, as with *ex-*.
 
@@ -184,7 +210,32 @@ The first two and the last are from Hirata & Amano ([2010](https://www.isca-arch
 
 The last vowel lasts at least 250 ms after the consonant before it (*ours*). Shepherd ([2008](https://dornsife.usc.edu/ling/wp-content/uploads/sites/50/2023/09/2008_1_Shepherd.pdf)) found vowels 1.3 to 2.1 times as long before a pause in four speakers. Vowels use [Japanese postures](vowels.md#japanese-vowels). Pitch has [its own page](pitch.md).
 
-## 7. Gestures
+## 7. Chinese and Korean syllables
+
+Both languages build a word from blocks: a consonant, a glide, a vowel, and an ending, each optional but the vowel. The next vowel starts when the block before it is over, so this section replaces the last three links of the table in section 2.
+
+**Chinese tones are timed like a second consonant.** Tone and consonant both start with the vowel, but push each other apart. The vowel then starts halfway between them, about 55 ms after the consonant and 55 ms before the tone. Gao (2008) found this order in Mandarin, reviewed by Yi ([2014](https://zenodo.org/records/3726818)), who reports vowels starting 45 to 57% of the way. We have not read Gao. The halfway point follows from the coupling. The size of the gap follows from our strengths. A Korean consonant and vowel start together.
+
+| Value | Basis |
+| --- | --- |
+| Vowel and ending inside a word: 118 ms, plus 70 for a nasal or stop | Near the 111 to 137 ms vowels in [Xu (1997)](https://discovery.ucl.ac.uk/id/eprint/1561943/). The 70 is *ours* |
+| A Chinese vowel at the end: 218, 244, 320, or 185 ms for the four tones | Vowels said alone, Xu |
+| A Chinese syllable with no tone: .6 as long | Reviewed in Dong and others ([2025](https://doi.org/10.21437/Interspeech.2025-2070)) |
+| A Korean vowel at the end: 236 ms, twice as long as inside | Reviewed in Jun ([2014](https://linguistics.ucla.edu/people/jun/papers%20in%20pdf/JUN-JKL14-FINAL.pdf)) |
+| A glide after a consonant overlaps its last 55 ms | *Ours* |
+| Tense consonants between vowels last 55 ms longer | *Ours* |
+| A held stop opens only after the next closure has formed, or after the voice ends | *Ours* |
+
+| Release to voice at the start of a word | Measured | Model | |
+| --- | --- | --- | --- |
+| Korean plain | 63 ms | 62 | Set |
+| Korean aspirated | 78 | 78 | Set |
+| Korean tense | 17 | 16 | Set |
+| Chinese aspirated | About 99 to 110 | Set near 100 | Values of Liao (2005), which we have not read |
+
+The Korean values are from men born in the 1990s (Byun [2016](https://doi.org/10.13064/KSSS.2016.8.1.025), Table 2). Older speakers keep the plain and aspirated stops further apart. In younger speech pitch separates them instead, as on the [pitch page](pitch.md#korean).
+
+## 8. Gestures
 
 - **Vowels** use the postures of the [vowel chart](vowels.md).
 - **Stops and nasals of the tongue** close with the same slit as an affricate, 1.5 mm past contact, so contact does not depend on the vowels around it. This differs from **Add** in the score editor, which searches for a tongue target.
@@ -195,7 +246,7 @@ The last vowel lasts at least 250 ms after the consonant before it (*ours*). She
 - **Glottis.** Aspirated stops open it 55 ms after the closure begins. Plain ones open it 3.7 mm for the first 70 ms, so voicing can start soon after release (*ours*).
 - **Breath.** Lung pressure rises as the first sound forms and falls after the last. Without this the model voices the resting tract, which sounds like an extra vowel. Older scores have no breath gesture and keep constant pressure, so *pie* and *spy* are unchanged.
 
-## 8. What we checked
+## 9. What we checked
 
 `node tests/text.cjs` checks:
 
@@ -213,11 +264,14 @@ The last vowel lasts at least 250 ms after the consonant before it (*ours*). She
 
 `node tests/japanese.cjs` checks kana spellings, beats, the comparisons above, and pitch.
 
+`node tests/korean.cjs` checks 171 examples from the Standard Pronunciation, 19 with hidden tense consonants, the vowels, closures, and voicing of 8 words, and the values above. `node tests/chinese.cjs` checks 20 pinyin spellings, the vowels, 10 words from start to sound, the order of consonant, vowel, and tone, and the shape of each tone.
+
 ## Limits
 
-- **Pitch is flat,** except in Japanese.
+- **Pitch is flat,** except in Japanese, Korean, and Chinese.
+- **Tense consonants** differ here in breath, length, and pitch. Speakers also change their voice quality, which the model does not.
 - **The same stress rule for English and Spanish.** Reviews describe a larger stress difference in English. Here it differs only through its [ə].
-- **No lengthening at the end of a word,** except in French and Japanese, although speakers do this. In German, Samlowski et al. measured 229 ms for prefixes at the end of a phrase, against 140.
+- **No lengthening at the end of a word,** except in French, Japanese, Korean, and Chinese, although speakers do this. In German, Samlowski et al. measured 229 ms for prefixes at the end of a phrase, against 140.
 - **Shared sounds are the same in every language.** Greek and Spanish /e o/ use the close-mid postures. Greek /s/ and French /t d/ are not adjusted.
 - **Greek /i u/ keep their voice** without stress, although speakers often lose it.
 - **Slow and careful.** Two cycles per second is slower than conversation. It leaves room for vowels in closed syllables.

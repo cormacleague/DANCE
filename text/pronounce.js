@@ -1,13 +1,16 @@
 'use strict';
 // From spelling to IPA with syllables, for one word. Rules, sources and limits: docs/text.md
-// General American English comes from the CMU dictionary, French from Lexique, and German from Wiktionary. Spanish, Greek and Japanese kana come from spelling rules.
+// General American English comes from the CMU dictionary, French from Lexique, and German from Wiktionary. Spanish, Greek, Japanese kana, Chinese pinyin and Korean Hangul come from spelling rules.
 const Pronounce=(()=>{
   const fail=m=>{throw new RangeError(m)};
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
   const consonants=['p͡f','β̞','ð̞','ɣ̞','ɰ̃','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡ɕʰ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','t͡ɕ','d͡ʑ','pʰ','tʰ','kʰ',...'pbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟɕʑɴʔ'];
   // Written without a mark, these count as one vowel that glides. Any vowel can also carry the mark ̯ on its second part.
   const pairs=['aɪ','aʊ','ɔɪ','eɪ','oʊ'], GLIDE='\u032f', NASAL='\u0303', QUIET='\u0325', LONG='ː', DROP='ꜜ';
-  const isVowel=s=>vowels.includes(s.replace(/[\u0303\u0325]/,'')), soft={b:'β̞',d:'ð̞','ɡ':'ɣ̞'},
+  // Tense and unreleased consonants, and consonants that serve as a vowel. Tone letters run from 1, low, to 5, high.
+  const TENSE='\u0348', HELD='\u031a', hums=['ɹ\u0329','ɻ\u0329'], LETTERS='˩˨˧˦˥';
+  const seoul=[...['t͡ɕ','p','t','k','s','ɕ'].map(s=>s+TENSE),...['p','t','k'].map(s=>s+HELD)];
+  const isVowel=s=>s==='ɚ'||hums.includes(s)||vowels.includes(s.replace(/[\u0303\u0325]/,'')), soft={b:'β̞',d:'ð̞','ɡ':'ɣ̞'},
     bare=s=>Object.keys(soft).find(k=>soft[k]===s)??s.replace('ʰ','');
   // Consonants that may begin a syllable. A longer legal beginning wins.
   const set=text=>new Set(text.split(' '));
@@ -25,6 +28,7 @@ const Pronounce=(()=>{
   const legal=(list,lang)=>{
     // A Japanese beat starts with one consonant, or a consonant and j. What is left over closes the syllable before.
     if(lang==='ja')return !list.length||!/^(ŋ|ɴ|ɰ̃)$/.test(list[0].normalize('NFC'))&&(list.length===1||list.length===2&&list[1]==='j');
+    if(lang==='zh'||lang==='ko')return !list.length||!/^ŋ|\u031a/.test(list[0].normalize('NFD'))&&(list.length===1||list.length===2&&/^[jwɥ]$/.test(list[1])&&!/^[jwɥ]$/.test(list[0]));
     let s=list.map(bare);
     if(lang==='fr')s=s.map(c=>c==='χ'?'ʁ':c);
     if(lang==='el'&&s.length>1){
@@ -53,22 +57,30 @@ const Pronounce=(()=>{
   }
   const mark=['','ˈ','ˌ'];
   const write=list=>list.map((y,i)=>(list.length>1&&mark[y.stress]||(i?'.':''))+y.onset.join('')+
-    y.nucleus[0]+(y.drop?DROP:'')+(y.long?LONG:'')+(y.nucleus[1]?y.nucleus[1]+(!y.long&&pairs.includes(y.nucleus.join(''))?'':GLIDE):'')+y.coda.join('')).join('');
+    y.nucleus[0]+(y.drop?DROP:'')+(y.long?LONG:'')+(y.nucleus[1]?y.nucleus[1]+(!y.long&&pairs.includes(y.nucleus.join(''))?'':GLIDE):'')+y.coda.join('')+(y.tone??[]).map(l=>LETTERS[l-1]).join('')).join('');
   // Read IPA. Dots and stress marks set the syllables. Without them the rules above do.
   function read(text,lang='en'){
     let s=text.normalize('NFD').trim().replace(/^[[/]|[\]/]$/g,'').replace(/g/g,'ɡ').replace(/['’]/g,'ˈ').replace(/↓/g,DROP)
       .replace(/ʧ/g,'t͡ʃ').replace(/ʤ/g,'d͡ʒ').replace(/tʃ/g,'t͡ʃ').replace(/dʒ/g,'d͡ʒ');
     if(!s)fail('Type a word or its IPA');
     if(/\s/.test(s))fail('One word at a time');
-    const pieces=[[]],stress=[0];
+    const pieces=[[]],stress=[0],tones=[],asian=lang==='zh'||lang==='ko';
     while(s){
       const m='ˈˌ'.indexOf(s[0]);
       if(m>=0||s[0]==='.'){if(pieces.at(-1).length){pieces.push([]);stress.push(0)}if(m>=0)stress[stress.length-1]=m+1;s=s.slice(1);continue}
-      const c=consonants.find(c=>s.startsWith(c.normalize('NFD')))??vowels.find(v=>s.startsWith(v));
+      if(LETTERS.includes(s[0])){
+        if(lang!=='zh')fail('Tone letters work only in Chinese for now');
+        const [run]=/^[˩˨˧˦˥]+/.exec(s);if(!pieces.at(-1).length)fail('Tone letters go after a syllable');
+        if(run.length>3)fail('A tone has at most three letters');
+        tones[pieces.length-1]=[...run].map(l=>LETTERS.indexOf(l)+1);s=s.slice(run.length);if(s&&s[0]!=='.'){pieces.push([]);stress.push(0)}continue;
+      }
+      const own=(lang==='zh'?[...hums,'ɚ']:lang==='ko'?seoul:[]).find(c=>s.startsWith(c.normalize('NFD')));
+      const c=own??consonants.find(c=>s.startsWith(c.normalize('NFD')))??vowels.find(v=>s.startsWith(v));
       if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&lang==='de'?'The mark ː goes after a vowel':'Length marks work only in German and Japanese for now, and pitch marks only in Japanese');
       if(c==='ɰ̃'.normalize('NFC')&&lang!=='ja')fail('No gestures yet for “ɰ̃” outside Japanese');
       if(!c)fail('No gestures yet for “'+s.match(/^.\p{M}*/u)[0]+'”');
       s=s.slice(c.normalize('NFD').length);
+      if(s[0]===TENSE||s[0]===HELD)fail(lang==='ko'?'“'+c+s[0]+'” is not a Korean sound':'Tense and unreleased consonants work only in Korean for now');
       const t={s:c};if(isVowel(c)&&s[0]===NASAL){t.s+=NASAL;s=s.slice(1)}
       // In Japanese a vowel can be voiceless or long, and pitch can fall after its first beat.
       if(lang==='ja'&&isVowel(c)){
@@ -77,10 +89,11 @@ const Pronounce=(()=>{
       }
       if(lang==='de'&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1)}
       const next=s[0];
-      if(isVowel(c)&&next&&isVowel(next)&&(s[1]===GLIDE||!t.long&&pairs.includes(c+next))){t.glide=next;s=s.slice(s[1]===GLIDE?2:1)}
+      if(isVowel(c)&&next&&isVowel(next)&&(!hums.includes(s.slice(0,2)))&&(s[1]===GLIDE||!t.long&&pairs.includes(c+next))){t.glide=next;s=s.slice(s[1]===GLIDE?2:1)}
       pieces.at(-1).push(t);
     }
-    const out=pieces.filter(p=>p.length).flatMap((p,i)=>{const y=syllables(p,lang);y[0].stress=stress[i];return y});
+    const out=pieces.filter(p=>p.length).flatMap((p,i)=>{const y=syllables(p,lang);y[0].stress=stress[i];if(tones[i]){if(y.length>1)fail('Put a dot between syllables. Each has its own tone');y[0].tone=tones[i]}return y});
+    if(asian&&out.some(y=>y.stress))fail(lang==='zh'?'Chinese words here have tones, not stress marks':'Korean has no stress marks');
     return out;
   }
   // --- English -------------------------------------------------------------------------------------------------
@@ -330,6 +343,128 @@ const Pronounce=(()=>{
     if(marked)return [say(home(given))];
     return [...new Set([-1,...beats.flatMap((b,i)=>b.kind?[]:[i])].map(say))];
   }
-  return {vowels,consonants,isVowel,read,write,english,spanish,french,german,germanForms,greek,japanese,fromArpa};
+  // --- Chinese -------------------------------------------------------------------------------------------------
+  // Pinyin with tone marks or numbers. Each ending in IPA, then the beginnings that it takes. `-` is none.
+  const starts={b:'p',p:'pʰ',m:'m',f:'f',d:'t',t:'tʰ',n:'n',l:'l',g:'k',k:'kʰ',h:'x',j:'t͡ɕ',q:'t͡ɕʰ',x:'ɕ',zh:'ʈ͡ʂ',ch:'ʈ͡ʂʰ',sh:'ʂ',r:'ʐ',z:'t͡s',c:'t͡sʰ',s:'s','-':''};
+  const pinyin=(()=>{
+    const S='zh ch sh r z c s',out={};
+    const rows=`a a - b p m f d t n l g k h zh ch sh z c s|o wo b p m f|o o -|e ɤ - m d t n l g k h ${S}|ai aɪ - b p m d t n l g k h zh ch sh z c s|ei eɪ - b p m f d n l g h zh sh z|ao ɑʊ - b p m d t n l g k h ${S}|
+      ou oʊ - p m f d t n l g k h ${S}|an an - b p m f d t n l g k h ${S}|en ən - b p m f d n g k h ${S}|ang ɑŋ - b p m f d t n l g k h ${S}|eng əŋ - b p m f d t n l g k h ${S}|ong ʊŋ d t n l g k h zh ch r z c s|er əɚ -|
+      i ɻ̩ zh ch sh r|i ɹ̩ z c s|i i b p m d t n l j q x|ia ja l j q x|ie jɛ b p m d t n l j q x|iao jɑʊ b p m d t n l j q x|iu joʊ m d n l j q x|ian jɛn b p m d t n l j q x|in in b p m n l j q x|iang jɑŋ n l j q x|ing iŋ b p m d t n l j q x|iong jʊŋ j q x|
+      u u b p m f d t n l g k h ${S}|ua wa g k h zh ch sh r|uo wo d t n l g k h ${S}|uai waɪ g k h zh ch sh|ui weɪ d t g k h ${S}|uan wan d t n l g k h ${S}|un wən d t n l g k h ${S}|uang wɑŋ g k h zh ch sh|
+      ü y n l|üe ɥɛ n l|u y j q x|ue ɥɛ j q x|uan ɥɛn j q x|un yn j q x`;
+    for(const row of rows.split('|')){const [end,ipa,...list]=row.trim().split(/\s+/);for(const c of list)out[(c==='-'?'':c)+end]=[starts[c],ipa.normalize('NFD')]}
+    // Written with y or w when nothing comes before.
+    for(const pair of 'yi:i ya:ja ye:jɛ yao:jɑʊ you:joʊ yan:jɛn yin:in yang:jɑŋ ying:iŋ yong:jʊŋ yo:jo wu:u wa:wa wo:wo wai:waɪ wei:weɪ wan:wan wen:wən wang:wɑŋ weng:wəŋ yu:y yue:ɥɛ yuan:ɥɛn yun:yn'.split(' ')){const [p,ipa]=pair.split(':');out[p]=['',ipa]}
+    return out;
+  })();
+  const TONES={1:[5],2:[3,5],3:[2,1,4],4:[5,1]}, half=[2,1], accents={'\u0304':1,'\u0301':2,'\u030c':3,'\u0306':3,'\u0300':4};
+  function chinese(word){
+    if(/\p{Script=Han}/u.test(word))fail('Type Chinese in pinyin, such as nǐ hǎo or ni3 hao3. Characters need a dictionary');
+    const w=word.toLowerCase().replace(/u:|v/g,'ü').normalize('NFD').replace(/[’'´\u2019\s·-]+/g,"'"),letters=[];
+    // Letters, each with the tone mark on it, a tone number after it, or a break before it.
+    let brk=false;
+    for(const c of w){
+      const last=letters.at(-1);
+      if(c==="'"){brk=true;continue}
+      if(c==='\u0308'){if(last?.c!=='u')fail('Two dots go on u only');last.c='ü'}
+      else if(accents[c]){if(!last||last.tone)fail('A syllable has one tone mark');last.tone=accents[c]}
+      else if(/[0-5]/.test(c)){if(!last||last.number!=null||brk)fail('A tone number goes after its syllable');last.number=+c%5;brk=true}
+      else if(/[a-z]/.test(c)){letters.push({c,brk});brk=false}
+      else fail('Use pinyin letters only');
+    }
+    const n=letters.length,text=letters.map(l=>l.c).join('');if(!n)fail('Type a word or its IPA');
+    // The longest syllables that fit. One that begins with a, e or o needs a break before it, as in *Xī'ān*.
+    const split=at=>{
+      if(at===n)return [];
+      if(at&&!letters[at].brk&&/[aeo]/.test(text[at]))return null;
+      for(let to=Math.min(n,at+6);to>at;to--){
+        const part=letters.slice(at,to);
+        if(!pinyin[text.slice(at,to)]||part.slice(1).some(l=>l.brk)||part.slice(0,-1).some(l=>l.number!=null)||part.filter(l=>l.tone).length>1)continue;
+        const rest=split(to);if(rest)return [[at,to],...rest];
+      }
+      return null;
+    };
+    const cut=split(0);
+    if(!cut)fail(/r$/.test(text)&&!/er$/.test(text)?'Words that end in -r, such as huār, do not work yet':'“'+word+'” is not in pinyin spelling');
+    const list=cut.map(([a,b])=>{const p=letters.slice(a,b),mark=p.find(l=>l.tone)?.tone,num=p.at(-1).number;if(mark&&num!=null)fail('Use tone marks or numbers, not both');return {spelling:text.slice(a,b),tone:mark??num??0}});
+    // A low tone before another low tone turns into a rising one. In a longer run it depends on how the words group, so both ways are offered.
+    const say=late=>write(list.map(({spelling,tone},i)=>{
+      const [o,ipa]=pinyin[spelling],y=read(o+ipa.replace(/^(.)([ɪʊɚ])$/u,'$1$2'+GLIDE).replace(/([aeɑo])([ɪʊ])$/,'$1$2'+GLIDE),'zh')[0];
+      const next=list[i+1]?.tone===3,run=next&&list[i+2]?.tone===3;
+      const t=tone!==3?TONES[tone]:next?(late&&run&&list[i-1]?.tone!==3?half:TONES[2]):i===list.length-1?TONES[3]:half;
+      return {...y,...(t&&{tone:t})};
+    }));
+    const out=[...new Set([say(false),say(true)])];
+    if(list.every(l=>!l.tone))fail('Add the tones, as marks or numbers: '+(list.length>1?'nǐ hǎo or ni3 hao3':'mǎ or ma3'));
+    return out;
+  }
+  // --- Korean --------------------------------------------------------------------------------------------------
+  // Hangul, by the rules of the Standard Pronunciation (1988). Numbers in brackets are its articles.
+  const heads=[...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'], mids=[...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'], tails=['',...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+  // ㅐ and ㅔ have merged in Seoul, so both are [e], and with them ㅙ ㅚ ㅞ.
+  const hangulVowels={'ㅏ':'a','ㅐ':'e','ㅑ':'ja','ㅒ':'je','ㅓ':'ʌ','ㅔ':'e','ㅕ':'jʌ','ㅖ':'je','ㅗ':'o','ㅘ':'wa','ㅙ':'we','ㅚ':'we','ㅛ':'jo','ㅜ':'u','ㅝ':'wʌ','ㅞ':'we','ㅟ':'wi','ㅠ':'ju','ㅡ':'ɯ','ㅢ':'ɯi'+GLIDE,'ㅣ':'i'};
+  const plain={'ㄱ':'k','ㄷ':'t','ㅂ':'p','ㅈ':'t͡ɕ'}, voicedOf={'ㄱ':'ɡ','ㄷ':'d','ㅂ':'b','ㅈ':'d͡ʑ'}, tenseOf={'ㄱ':'ㄲ','ㄷ':'ㄸ','ㅂ':'ㅃ','ㅅ':'ㅆ','ㅈ':'ㅉ'}, puffOf={'ㄱ':'ㅋ','ㄷ':'ㅌ','ㅂ':'ㅍ','ㅈ':'ㅊ'};
+  const others={'ㄲ':'k'+TENSE,'ㄸ':'t'+TENSE,'ㅃ':'p'+TENSE,'ㅉ':'t͡ɕ'+TENSE,'ㅋ':'kʰ','ㅌ':'tʰ','ㅍ':'pʰ','ㅊ':'t͡ɕʰ','ㄴ':'n','ㅁ':'m','ㄹ':'ɾ','ㅇ':''};
+  const pairsOf={'ㄳ':'ㄱㅅ','ㄵ':'ㄴㅈ','ㄶ':'ㄴㅎ','ㄺ':'ㄹㄱ','ㄻ':'ㄹㅁ','ㄼ':'ㄹㅂ','ㄽ':'ㄹㅅ','ㄾ':'ㄹㅌ','ㄿ':'ㄹㅍ','ㅀ':'ㄹㅎ','ㅄ':'ㅂㅅ'};
+  // What is left of a final before a consonant or a pause [9, 10, 11].
+  const finalOf=t=>'ㄱㄲㅋㄳㄺ'.includes(t)?'ㄱ':'ㄷㅅㅆㅈㅊㅌㅎ'.includes(t)?'ㄷ':'ㅂㅍㄿㅄ'.includes(t)?'ㅂ':'ㄴㄵㄶ'.includes(t)?'ㄴ':'ㄹㄼㄽㄾㅀ'.includes(t)?'ㄹ':'ㅁㄻ'.includes(t)?'ㅁ':t;
+  function korean(word){
+    const w=word.normalize('NFC').replace(/[\s-]+/g,'');
+    if(/\p{Script=Han}/u.test(w))fail('Type Korean in Hangul');
+    const read1=()=>[...w].map(c=>{const i=c.charCodeAt(0)-0xac00;if(!(i>=0&&i<11172))fail('Use whole Hangul syllables, such as 한글');return {head:heads[Math.floor(i/588)],mid:mids[Math.floor(i%588/28)],tail:tails[i%28],as:c}});
+    if(!w)fail('Type a word or its IPA');
+    // Tensing after a nasal or ㄹ depends on the word, not the spelling [24, 26, 28]. `hard` gives that version.
+    const say=hard=>{
+      const list=read1();
+      list.forEach((y,i)=>{
+        const c=y.head!=='ㅇ';
+        if(y.mid==='ㅢ'&&(c||i))y.mid='ㅣ'; // [5]
+        if(y.mid==='ㅖ'&&c&&y.head!=='ㄹ')y.mid='ㅔ';
+        if(/[ㅈㅉㅊ]/.test(y.head)&&/[ㅑㅕㅛㅠㅒ]/.test(y.mid))y.mid={'ㅑ':'ㅏ','ㅕ':'ㅓ','ㅛ':'ㅗ','ㅠ':'ㅜ','ㅒ':'ㅐ'}[y.mid]; // The consonant is already palatal.
+      });
+      for(let i=0;i<list.length;i++){
+        const y=list[i],z=list[i+1];let t=y.tail;if(!t)continue;
+        if(!z){y.tail=finalOf(t);continue}
+        if(z.head==='ㅇ'){
+          if(t==='ㅇ')continue;
+          const [stay,move]=pairsOf[t]??['',t];
+          if(move==='ㅎ'){y.tail='';if(stay)z.head=stay;continue} // [12.4]
+          y.tail=stay;
+          z.head=/[ㄷㅌ]/.test(move)&&z.mid==='ㅣ'?move==='ㄷ'?'ㅈ':'ㅊ':stay&&move==='ㅅ'?'ㅆ':move; // [13, 14, 17]
+          continue;
+        }
+        const h=z.head;
+        if('ㅎㄶㅀ'.includes(t)){ // [12]
+          y.tail={'ㅎ':'','ㄶ':'ㄴ','ㅀ':'ㄹ'}[t];
+          if(puffOf[h]){z.head=puffOf[h];continue}
+          if(h==='ㅅ'){z.head='ㅆ';continue}
+          if(t==='ㅎ')y.tail=h==='ㄴ'||h==='ㅁ'?'ㄴ':'ㄷ';
+          t=y.tail;
+        }else if(h==='ㅎ'){
+          const [stay,move]=pairsOf[t]??['',t],m=/[ㅅㅆㅌㅊ]/.test(move)?'ㄷ':move==='ㅍ'?'ㅂ':/[ㄲㅋ]/.test(move)?'ㄱ':move;
+          if(puffOf[m]){y.tail=stay;z.head=m==='ㄷ'&&z.mid==='ㅣ'&&move==='ㄷ'?'ㅊ':puffOf[m];continue}
+        }
+        // Verbs in ㄺ keep ㄹ before ㄱ [11]. 밟- and two compounds of 넓- keep ㅂ [10].
+        let f=t==='ㄺ'&&h==='ㄱ'&&/^[게고거기]/.test(z.as)?'ㄹ':/^[밟]$/.test(y.as)||y.as==='넓'&&/^[죽둥]/.test(z.as)?'ㅂ':finalOf(t);
+        if(/[ㄱㄷㅂ]/.test(f)&&tenseOf[h])z.head=tenseOf[h]; // [23]
+        else if(('ㄵㄾㄺ'.includes(t)||t==='ㄼ'&&y.as!=='덟'||t==='ㄻ'&&y.as!=='삶')&&/[ㄱㄷㅅㅈ]/.test(h))z.head=tenseOf[h]; // [24, 25]
+        else if(hard&&/[ㄴㄹㅁㅇ]/.test(f)&&tenseOf[h])z.head=tenseOf[h];
+        if(h==='ㄹ'&&/[ㅁㅇㄱㅂㄷ]/.test(f))z.head='ㄴ'; // [19]
+        if(/[ㄴㅁ]/.test(z.head)&&/[ㄱㄷㅂ]/.test(f))f={'ㄱ':'ㅇ','ㄷ':'ㄴ','ㅂ':'ㅁ'}[f]; // [18]
+        if(f==='ㄴ'&&z.head==='ㄹ')f='ㄹ';else if(f==='ㄹ'&&z.head==='ㄴ')z.head='ㄹ'; // [20]
+        y.tail=f;
+      }
+      return write(list.map((y,i)=>{
+        const before=list[i-1],after=i&&(!before.tail||/[ㄴㄹㅁㅇ]/.test(before.tail)),front=/^[ij]|^wi/.test(hangulVowels[y.mid]);
+        const o=voicedOf[y.head]?(after?voicedOf:plain)[y.head]:y.head==='ㅅ'?front?'ɕ':'s':y.head==='ㅆ'?(front?'ɕ':'s')+TENSE:y.head==='ㅎ'?after?'ɦ':front&&y.mid!=='ㅟ'?'ç':'h':y.head==='ㄹ'&&before?.tail==='ㄹ'?'l':others[y.head];
+        // After ɕ the glide j is already there.
+        const v=/^ɕ/.test(o)?hangulVowels[y.mid].replace(/^j/,''):hangulVowels[y.mid];
+        return read(o+v+(y.tail?{'ㄱ':'k'+HELD,'ㄷ':'t'+HELD,'ㅂ':'p'+HELD,'ㄴ':'n','ㅁ':'m','ㅇ':'ŋ','ㄹ':'l'}[y.tail]:''),'ko')[0];
+      }));
+    };
+    return [...new Set([say(false),say(true)])];
+  }
+  return {vowels,consonants,hums,isVowel,read,write,english,chinese,korean,spanish,french,german,germanForms,greek,japanese,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

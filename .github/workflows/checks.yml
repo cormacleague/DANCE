@@ -34,6 +34,8 @@ jobs:
       - run: node tests/text.cjs
       - run: node tests/japanese.cjs
       - run: node tests/german.cjs
+      - run: node tests/chinese.cjs
+      - run: node tests/korean.cjs
       - run: node tests/engine.cjs
       - run: python tests/engine.py
       - run: python tests/saltzman.py

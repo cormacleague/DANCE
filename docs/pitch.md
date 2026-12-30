@@ -1,6 +1,6 @@
 # Pitch
 
-A gesture can move pitch, as it can move the lips. Japanese words on the [vocal tract page](http://dance.cormacleague.com/gl04/) use this, and you can add a pitch gesture to any score. Words in the other languages have a flat pitch.
+A gesture can move pitch, as it can move the lips. Japanese, Korean, and Chinese words on the [vocal tract page](http://dance.cormacleague.com/gl04/) use this, and you can add a pitch gesture to any score. Words in the other languages have a flat pitch.
 
 **What this is evidence for.** The tests verify that pitch follows the equations and that the sound has the pitch asked for. The timing and size of the movements were set from published measurements, so agreement with those is a fit. No listener has judged a word.
 
@@ -38,12 +38,43 @@ Results for four beats, *na na me mo*, with beats counted from the first closure
 
 The peak comes in the beat *after* the accent, as in Lee's speakers. The delay was set with beat 2, so the other two rows are not set. For beat 1 the model is about a quarter of a beat early.
 
+## Chinese
+
+Each syllable has its own tone. A tone is one or two pitch gestures that share one clock, and it starts after the vowel does, as described under [timing](text.md#7-chinese-and-korean-syllables). Before the first tone, pitch moves to where that tone begins (*ours*).
+
+| Tone | Starts from | Targets, in semitones |
+| --- | --- | --- |
+| ˥ | +2.5 | +2.8 |
+| ˧˥ | −0.6 | −0.5 for the first 32%, then +4.8 |
+| ˨˩˦ | −1.7 | −5.5 for the first 43%, then +1 |
+| ˨˩, before another tone | −1.7 | −5.5 |
+| ˥˩ | +4.2 | +4.1 for the first 32%, then −7.6 |
+
+We fitted these to the four curves in Figure 2 of [Xu (1997)](https://discovery.ucl.ac.uk/id/eprint/1561943/), read by eye: the syllable *ma* said alone by eight men. Zero is 111 Hz, the middle of their range. On *ma* the model's pitch stays within 0.3 semitones of the curves on average. **This is a fit, not a prediction.** A target can lie beyond the pitch that is reached, because the syllable ends first.
+
+A syllable without a tone drifts slowly toward −1. Chen & Xu ([2006](https://doi.org/10.1159/000091406), abstract read) argue that it has a weak target in the middle of the range. How weak is *ours*.
+
+## Korean
+
+Korean has no tones, but a phrase has a melody, and its start depends on the first consonant. Here a word is one phrase with a falling end.
+
+| Part | Value | Basis |
+| --- | --- | --- |
+| Start after a tense or aspirated consonant, /s/, or /h/ | +2 semitones | Order from Jun ([2014](https://linguistics.ucla.edu/people/jun/papers%20in%20pdf/JUN-JKL14-FINAL.pdf)). The 4 semitones between the two are from Choi and others ([2020](https://doi.org/10.1371/journal.pone.0240682), according to PubMed) |
+| Start after any other sound | −2 | The same |
+| Second syllable | +3.5 | High in Jun. The size is *ours* |
+| Last syllable | Falls toward −5 | Falls in Jun. The size is *ours* |
+
+So *불*, *풀*, and *뿔* differ in pitch as well as breath.
+
 ## Limits
 
 - **An accent on the last beat is not heard,** because nothing follows it. Real speakers show it on a following particle, such as *ga*.
 - **No downward drift** through a word, and no effect of consonants or vowels on pitch.
 - **Voice quality does not change** with pitch.
-- **One accent pattern, Tokyo.** Other regions differ.
+- **Neighboring tones affect each other** only because pitch takes time to move. Speakers also raise a high tone before a low one.
+- **No creaky voice** in the low Chinese tone, although many speakers have it.
+- **One accent pattern for Japanese, Tokyo.** Other regions differ.
 - **No pitch for stress** in English, Spanish, or Greek, although speakers use it.
 
-`node tests/japanese.cjs` runs the checks.
+`node tests/japanese.cjs`, `node tests/chinese.cjs`, and `node tests/korean.cjs` run the checks.

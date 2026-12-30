@@ -143,6 +143,40 @@ Sixteen postures serve German [typed words](text.md). They are not on the chart.
 
 This is a fit, not a prediction, and only the resonances were matched. Some postures are unlikely in detail: for /œ/ the search kept the tongue low and narrowed the lips instead. Vowels in running speech lie nearer the middle than vowels said alone, so these are more central than the chart's. /ɛː/, as in *Bär*, uses the posture of /ɛ/. The four nasal vowels in loanwords use the French ones.
 
+## Chinese vowels
+
+Nine postures serve Chinese [typed words](text.md). They are not on the chart. We fitted them to the means of ten men in Zee & Lee ([2001](https://doi.org/10.21437/Eurospeech.2001-169)). The last three are made with the tongue tip or a curled tongue, and there we also fitted the third resonance.
+
+| Vowel | Measured | Model |
+| --- | --- | --- |
+| i | 300, 2443 | 294, 2304 |
+| y | 310, 2031 | 311, 2056 |
+| ɤ | 441, 1059 | 440, 1055 |
+| u | 345, 661 | 345, 662 |
+| a | 957, 1328 | 930, 1337 |
+| ɐ | 654, 1220 | 653, 1219 |
+| ɚ | 428, 1435, 1811 | 429, 1427, 1813 |
+| ɹ̩ | 397, 1296 | 397, 1296 |
+| ɻ̩ | 411, 1632, 1962 | 411, 1629, 1960 |
+
+This is a fit, not a prediction. The model's [i] has an F2 6% too low, the largest miss. Other vowels, such as those of *bei* and *hong*, use the postures of the chart.
+
+## Korean vowels
+
+Seven postures serve Korean typed words. We fitted them to values of male speakers from Han & Kang (2013), as plotted in Figure 4 of Han & Kim ([2014](https://doi.org/10.13064/KSSS.2014.6.1.031)). We read them by eye, so they may be off by some tens of hertz.
+
+| Vowel | Read by eye | Model |
+| --- | --- | --- |
+| i | 245, 2303 | 256, 2253 |
+| e | 471, 1995 | 469, 1999 |
+| ɯ | 292, 1250 | 298, 1267 |
+| u | 290, 762 | 291, 762 |
+| o | 325, 655 | 322, 657 |
+| ʌ | 487, 875 | 489, 872 |
+| a | 788, 1293 | 785, 1294 |
+
+This is a fit, not a prediction.
+
 ## Nasal vowels
 
 Four French nasal vowels have postures of their own. They are on the chart, in [typed words](text.md), and in the score editor.
