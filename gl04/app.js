@@ -50,7 +50,7 @@ function update(track=true){
 // Words from the score engine.
 const wordNotes={
   pie:'The lips close while the tongue is already moving toward the vowel. The vocal folds spread, so voicing stops and breath follows the release.',
-  spy:'The tongue tip narrows the airway first, then the lips close. The narrowing is too wide for a real /s/, so there is little hiss.'
+  spy:'The tongue tip narrows the airway first, then the lips close. The narrowing is too wide for a real /s/, so there is little hiss. For a real one, add the fricative s.'
 };
 const partNames={UL:'Upper lip down',LL:'Lower lip up',JAW:'Jaw up',TB:'Tongue body up',TBX:'Tongue body forward',TT:'Tongue tip up',GLO:'Glottis wider',VEL:'Nose open'};
 for(const name of Object.keys(TractWords)){
@@ -354,7 +354,7 @@ function save(ext,data){
 }
 function moving(){
   const ids=word.score.articulators.map(a=>a.id), names=['pharynx','tongue_body','tongue_tip','lips'];
-  return [['time_ms',...ids.map(i=>i+'_mm'),'jaw_deg','mouth_pressure_cmH2O','voicing_possible',...names.flatMap(n=>[n+'_gap_mm',n+'_at_mm']),'f1_hz','f2_hz'],
+  return [['time_ms',...ids.map(i=>i+(/^S[01]_/.test(i)?'_slit':'_mm')),'jaw_deg','mouth_pressure_cmH2O','voicing_possible',...names.flatMap(n=>[n+'_gap_mm',n+'_at_mm']),'f1_hz','f2_hz'],
     ...word.frames.map((f,t)=>[t,...word.rows[t].q,word.postures[t].jaw,word.air.mouth[t].toFixed(4),+word.air.can[t],...f.minima.flatMap(m=>[m.raw,m.s]),
       ...(f.rows.some(r=>r.raw<.5)?['','']:resonances(f.areas,2))])].map(r=>r.join(',')).join('\n');
 }
@@ -386,7 +386,7 @@ get('file').onchange=async()=>{
 function openWord(data,file){
   try{
     const saved=data.link!==undefined;
-    if(saved&&(![TractLink.MODEL,TractLink.OLD].includes(data.link)||data.model!==MODEL))throw RangeError('Unsupported model');
+    if(saved&&(![TractLink.MODEL,...TractLink.OLD].includes(data.link)||data.model!==MODEL))throw RangeError('Unsupported model');
     const {section}=data;
     if(saved&&(!Number.isInteger(section)||section<1||section>60))throw RangeError('Invalid section');
     const title=saved&&typeof data.name==='string'&&data.name.trim();

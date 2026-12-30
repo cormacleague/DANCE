@@ -252,10 +252,12 @@ with sync_playwright() as pw:
     assert len(left) == 2 and abs(left[0]-left[1]) < .5, left
     page.locator('#time').fill('300')
     word = json.loads(download('#save').read_text())
-    assert word['link'] == 'LINK/2' and word['time_ms'] == 300
+    assert word['link'] == 'LINK/3' and word['time_ms'] == 300
     page.locator('#words button', has_text='spy').click()
-    load_run(dict(word, link='LINK/1'))
-    expect(page.locator('#wordTitle')).to_have_text('pie')
+    for link in ['LINK/1', 'LINK/2']:
+        page.locator('#words button', has_text='spy').click()
+        load_run(dict(word, link=link))
+        expect(page.locator('#wordTitle')).to_have_text('pie')
     page.locator('#words button', has_text='spy').click()
     load_run(word)
     expect(page.locator('#now')).to_have_text('300')
@@ -367,6 +369,21 @@ with sync_playwright() as pw:
     page.select_option('#gWhat', 'v:a')
     page.click('#gAdd')
     expect(page.locator('.gesture')).to_have_count(2)
+    # A fricative is one block, with its own glottal gesture if voiceless. It moves and goes as a whole.
+    page.locator('#time').fill('350')
+    page.select_option('#gWhat', 'f:s')
+    page.click('#gAdd')
+    expect(page.locator('#gestureName')).to_have_text('Fricative · s')
+    expect(page.locator('#gTarget')).to_be_hidden()
+    expect(page.locator('.gesture')).to_have_count(4)
+    rows = trace()
+    hiss = [float(r['tongue_tip_gap_mm']) for r in rows[450:530]] + [float(r['lips_gap_mm']) for r in rows[450:530]]
+    assert 0 < min(hiss) < 3 and rows[500]['voicing_possible'] == '0'
+    fricative = json.loads(download('#save').read_text())
+    load_run(fricative)
+    expect(page.locator('.gesture')).to_have_count(4)
+    page.locator('.gesture[title^="Fricative"]').press('Delete')
+    expect(page.locator('.gesture')).to_have_count(3)
     # With no posture active, a drag adds a gesture. The jaw needs a posture.
     page.click('#blank')
     page.locator('#time').fill('300')

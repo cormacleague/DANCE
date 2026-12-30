@@ -96,10 +96,10 @@ const DanceAudio=(()=>{
     const nasal=!!port&&Array.from(port).some(v=>v>0),m=nose.length;
     const flowIn=sinuses.map(()=>0),held=sinuses.map(()=>0),push=sinuses.map(()=>0),ready=sinuses.map(()=>0),on=!flow?.plain;
     const noseR=new Float64Array(m),noseL=new Float64Array(m),nextNR=new Float64Array(m),nextNL=new Float64Array(m);
-    // Optional section of the teeth. The noise then forms there, as a pressure source, not just past the constriction.
+    // Optional section of the teeth, or 0 in frames without a sibilant. The noise then forms there, as a pressure source, not just past the constriction.
     // Optional level of voicing heard through the walls of a closed mouth.
     for(const k of ['teeth','walls'])if(flow?.[k]&&(flow[k].length!==frames.length||!Array.from(flow[k]).every(v=>Number.isFinite(v)&&v>=0)))throw RangeError('Invalid '+k);
-    const breath=flow&&noise(500,1),hiss=flow&&(flow.teeth?flat(2):noise(1000,2));let low=0,lower=0;const soft=1-Math.exp(-2*Math.PI*WALLS/(2*rate));
+    const breath=flow&&noise(500,1),hiss=flow&&noise(1000,2),jets=flow?.teeth&&flat(2);let low=0,lower=0;const soft=1-Math.exp(-2*Math.PI*WALLS/(2*rate));
     const pulse=source();
     const right=new Float64Array(n),left=new Float64Array(n);
     const nextR=new Float64Array(n),nextL=new Float64Array(n);
@@ -107,7 +107,7 @@ const DanceAudio=(()=>{
     const mix=(k,j,u)=>flow[k][j]+u*(flow[k][j+1]-flow[k][j]);
     let prev=0,dc=0;
     for(let k=0;k<pcm.length;k++){
-      let out=0;const puff=flow?breath():0,rush=flow?hiss():0;
+      let out=0;const puff=flow?breath():0,rush=flow?hiss():0,strike=jets?jets():0;
       for(let sub=0;sub<2;sub++){
         const t=(k+.5*sub)/rate, ms=t*1000;
         const j=Math.min(frames.length-2,Math.floor(ms)), u=Math.min(1,ms-j);
@@ -123,8 +123,8 @@ const DanceAudio=(()=>{
           area=next;
         }
         if(flow){
-          const x=rush*mix('hiss',j,u)/2;
-          if(flow.teeth){const i=Math.min(n-1,Math.max(flow.at[j]+1,Math.round(flow.teeth[j])));nextR[i]+=x;nextL[i-1]-=x}
+          const jet=flow.teeth?.[j]>0,x=(jet?strike:rush)*mix('hiss',j,u)/2;
+          if(jet){const i=Math.min(n-1,Math.max(flow.at[j]+1,Math.round(flow.teeth[j])));nextR[i]+=x;nextL[i-1]-=x}
           else{const i=Math.min(n-1,flow.at[j]+1);nextR[i]+=x;nextL[i]+=x}
         }
         if(nasal){
