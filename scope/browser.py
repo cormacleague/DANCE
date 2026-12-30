@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     picker=page.locator('#labTheme select')
     page.goto((root/'index.html').as_uri())
     picker.select_option('warm')
-    page.locator('a.start').click()
+    page.get_by_role('link',name='Open the vocal tract').click()
     assert 'start=neutral' in page.url
     expect(picker).to_have_value('warm')
     page.reload()
