@@ -1,10 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DANCE · Gestural score editor</title>
-<link rel="stylesheet" href="../theme.css?v=turquoise-1"><script src="../theme.js"></script>
+<link rel="stylesheet" href="../theme.css?v=turquoise-1"><script src="../theme.js?v=bar-1"></script>
 <link rel="stylesheet" href="../gl06/lab.css"></head>
-<body><header><div><strong>DANCE</strong><small>Dynamic Articulatory Network and Coordination Environment</small></div>
-<nav><a href="../index.html">Home</a><a href="../gl05/index.html" >Coordination</a><a href="../gl06/index.html" aria-current="page">Score editor</a></nav><label id="labTheme">Theme <select></select></label></header>
+<body><header class="lab-bar">
+<a class="lab-home" href="../index.html" aria-label="DANCE home">DANCE</a>
+<details class="lab-switch" data-lab="gl06">
+<summary>Experiments</summary>
+<nav aria-label="Experiments"></nav>
+</details>
+<label id="labTheme"><select aria-label="Theme"></select></label>
+</header>
 <main><div class="kicker">Synthetic experiment</div><h1>Gestural score editor</h1><p>Move gestures in time and compare the requested targets with the movements they produce.</p>
 <div id="motion"></div>
 <div class="grid"><aside><div class="spread"><h2>Selected gesture</h2><span id="which"></span></div>
