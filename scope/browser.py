@@ -25,7 +25,7 @@ with sync_playwright() as pw:
         print('Checking',lab,'at sample',before,flush=True)
         for theme,background,surface in [
             ('dark','rgb(9, 27, 30)','rgb(16, 37, 41)'),
-            ('warm','rgb(246, 232, 197)','rgb(255, 249, 233)'),
+            ('warm','rgb(255, 253, 247)','rgb(255, 254, 250)'),
             ('default',None,'rgb(255, 254, 250)')]:
             picker.select_option(theme)
             expect(page.locator('html')).to_have_attribute('data-theme',theme)
