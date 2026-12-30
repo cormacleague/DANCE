@@ -72,6 +72,12 @@ with sync_playwright() as pw:
     for width in [320, 390, 765, 800, 1200]:
         page.set_viewport_size({'width': width, 'height': 850})
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
+    # The shared About section names its sources and says that nobody has tested the sounds.
+    about = page.locator('#aboutChart')
+    expect(about.locator('ul')).to_be_hidden()
+    about.locator('summary').click()
+    expect(about).to_contain_text('No listener has tested')
+    expect(about.locator('a[href*="10.21437/Eurospeech.2001-254"]')).to_be_visible()
     assert not errors, errors
     print('PASS consonant chart in Chromium')
     browser.close()

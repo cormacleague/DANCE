@@ -354,7 +354,7 @@ function save(ext,data){
 }
 function moving(){
   const ids=word.score.articulators.map(a=>a.id), names=['pharynx','tongue_body','tongue_tip','lips'];
-  return [['time_ms',...ids.map(i=>i+(/^S[01]_/.test(i)?'_slit':'_mm')),'jaw_deg','mouth_pressure_cmH2O','voicing_possible',...names.flatMap(n=>[n+'_gap_mm',n+'_at_mm']),'f1_hz','f2_hz'],
+  return [['time_ms',...ids.map(i=>i+(/^S[01]_side$/.test(i)?'_open':/^S[01]_/.test(i)?'_slit':'_mm')),'jaw_deg','mouth_pressure_cmH2O','voicing_possible',...names.flatMap(n=>[n+'_gap_mm',n+'_at_mm']),'f1_hz','f2_hz'],
     ...word.frames.map((f,t)=>[t,...word.rows[t].q,word.postures[t].jaw,word.air.mouth[t].toFixed(4),+word.air.can[t],...f.minima.flatMap(m=>[m.raw,m.s]),
       ...(f.rows.some(r=>r.raw<.5)?['','']:resonances(f.areas,2))])].map(r=>r.join(',')).join('\n');
 }

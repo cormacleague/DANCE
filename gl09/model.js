@@ -5,7 +5,7 @@ const Consonants=(()=>{
   const G=node?require('../gl04/geometry.js'):Geometry;
   const V=node?require('../gl08/model.js'):Vowels;
   const S=node?require('../audio/flow.js'):DanceFlow;
-  const MODEL='GL-09/5';
+  const MODEL='GL-09/6';
   // Timing follows engine/examples/pie.json: 50 rad/s, and 120 degrees of a 3 Hz cycle for a stop.
   // The glottis starts opening 60 degrees after a stop begins, and together with a fricative.
   const CYCLE=1000/3, FAST=50, SLOW=25, STOP=CYCLE/3, LEAD=200, TAIL=330;
@@ -164,21 +164,30 @@ const Consonants=(()=>{
   }
   // Mouth pressure from AIR/1, then what it allows at the glottis and the constriction.
   const BREATHY=.25; // Glottal opening of ɦ.
-  // Larynx and throat. A voiced stop and an implosive enlarge the space behind the closure by the same volume,
-  // but an implosive does so later (Oh et al., Hausa) and with the folds pressed. An ejective shrinks it with the glottis shut.
+  // Larynx and throat. A voiced stop enlarges the space behind the closure by a set volume. An implosive enlarges it
+  // at a steady rate for as long as the closure lasts, later than a voiced stop (Oh et al., Hausa) and with the folds pressed.
+  // An ejective shrinks it with the glottis shut and the walls held tense.
   const LATE=60, EARLY=70, SMALL=.4; // Timing (ms) and size of the glottal opening: choices.
-  const VOLUME=9, TENSE=.6, REOPEN=10, BAR=.25; // ml, share of the usual opening, ms, and level through the walls: choices.
+  const VOLUME=9, TENSE=.6, BAR=.25; // ml, share of the usual opening, and level through the walls: choices.
+  const SINK=130; // ml/s. Chosen to leave the mouth below zero at the release, as in Seereer (McLaughlin 2005).
+  const PRESS=5, STIFF=.2; // ml, chosen to reach the 20 to 30 cm H2O of Solé (2023), and the lower published wall compliance.
+  // Delay of the glottal release (ms). The steps follow Yapese (Maddieson 2001). Palatal and uvular values are guesses.
+  const REOPEN={bilabial:5,alveolar:10,postalveolar:10,palatal:20,velar:25,uvular:25};
+  const BULK=1033; // cm H2O. Air behind the closure gives by its volume over this.
   const {ease}=S;
   function air(c,tight,open,nose,shut,frames){
     const B=S.BASE,glottis=open.map(x=>c.symbol==='ʔ'?B.modal*Math.max(0,1-x):B.modal+(B.peak-B.modal)*x*(c.symbol==='ɦ'?BREATHY:c.voiced?0:1));
-    const moves=shut&&(c.affricate||c.manner==='plosive')&&c.larynx,[from,to]=shut??[];
+    const moves=shut&&(c.affricate||c.manner==='plosive')&&c.larynx,[from,to]=shut??[],lag=REOPEN[c.place];
     if(moves==='plain'&&!c.affricate)glottis.forEach((_,t)=>glottis[t]=B.modal+(B.peak-B.modal)*SMALL*Math.max(0,open[t]));
     if(moves==='implosive')glottis.forEach((_,t)=>glottis[t]=B.modal*(1-(1-TENSE)*(ease(t,from-30,from)-ease(t,to,to+30))));
-    if(moves==='ejective')glottis.forEach((_,t)=>glottis[t]=B.modal*(1-ease(t,from-15,from+10)+ease(t,to+REOPEN,to+REOPEN+50)));
+    if(moves==='ejective')glottis.forEach((_,t)=>glottis[t]=B.modal*(1-ease(t,from-15,from+10)+ease(t,to+lag,to+lag+50)));
     // Volume change per second, spread smoothly over its span.
     const span=moves==='voiced'?[from-40,to]:moves==='implosive'?[from,to]:moves==='ejective'?[from+10,to]:null;
-    const squeeze=span&&tight.map((_,t)=>(moves==='ejective'?1:-1)*VOLUME*1000*(ease(t+.5,...span)-ease(t-.5,...span)));
-    const out=S.run(tight,glottis,nose,squeeze),{flow}=out;
+    const ml=moves==='ejective'?PRESS:moves==='implosive'?-SINK*(to-from)/1000:-VOLUME;
+    const squeeze=span&&tight.map((_,t)=>ml*1000*(ease(t+.5,...span)-ease(t-.5,...span)));
+    // The space from the glottis to the closure, halfway through it.
+    const behind=()=>{const {areas}=frames[Math.round((from+to)/2)];return areas.slice(0,areas.findIndex(a=>a<=0)).reduce((q,a)=>q+a,0)*G.dx/1000};
+    const out=S.run(tight,glottis,nose,squeeze,moves==='ejective'?{wall:STIFF,air:behind()/BULK}:null),{flow}=out;
     if(c.jet)flow.teeth=frames.map(f=>S.teeth(f.rows,c.place==='postalveolar'));
     // With the mouth shut, voicing is heard faintly through the cheeks and neck.
     if(moves&&c.voiced)flow.walls=tight.map((_,t)=>BAR*(ease(t,from-10,from)-ease(t,to-5,to)));

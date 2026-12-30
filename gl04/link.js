@@ -1,5 +1,5 @@
 'use strict';
-// Model LINK/3. Turns engine articulators into GL-04 postures, one per ms.
+// Model LINK/4. Turns engine articulators into GL-04 postures, one per ms.
 // Mapping, choices and limits: docs/tract-link.md
 const TractLink=(()=>{
   const node=typeof module!=='undefined';
@@ -7,8 +7,9 @@ const TractLink=(()=>{
   const E=node?require('../engine/dynamics.js'):DanceEngine;
   const P=node?require('../engine/planner.js'):DancePlanner;
   const S=node?require('../audio/flow.js'):DanceFlow;
-  // LINK/2 added postures, the nose and airflow. LINK/3 adds fricatives. Older files still open.
-  const MODEL='LINK/3', OLD=['LINK/1','LINK/2'], GAP=10, LAB_GAP=6, LIMIT=40, MAX_MS=3000;
+  // LINK/2 added postures, the nose and airflow. LINK/3 added fricatives. LINK/4 adds affricates and
+  // lateral fricatives. Older files still open.
+  const MODEL='LINK/4', OLD=['LINK/1','LINK/2','LINK/3'], GAP=10, LAB_GAP=6, LIMIT=40, MAX_MS=3000;
   const known=['UL','LL','JAW','TB','TBX','TT','GLO','VEL','RND','VT','BODY','PLACE','FRONT','ROOT','BLADE','EXT'];
   // A posture is one gesture for each control of the held tract. Each has its own task.
   // The jaw is shared with the other tasks. The lips and tip have separate parts, so a consonant can add to them.
@@ -27,25 +28,39 @@ const TractLink=(()=>{
     palatal:{at:122,width:16,pull:{place:[122,1],front:[0,1],root:[0,.5]}},
     velar:{at:98,width:16,pull:{place:[98,.6],root:[0,.5]}},
     uvular:{at:83,width:16,pull:{place:[83,.9],root:[0,.5]}},
-    pharyngeal:{at:44,width:14,pull:{body:[0,.5]}}
+    pharyngeal:{at:44,width:14,pull:{body:[0,.5]}},
+    lateral:{at:145,width:4,pull:crown}
   };
   const fricatives=Object.entries({bilabial:'ɸβ',labiodental:'fv',dental:'θð',alveolar:'sz',postalveolar:'ʃʒ',retroflex:'ʂʐ',palatal:'çʝ',velar:'xɣ',uvular:'χʁ',pharyngeal:'ħʕ'})
     .flatMap(([place,pair])=>[...pair].map((symbol,i)=>({symbol,place,voiced:!!i,part:'S'+i+'_'+place})));
+  // In a lateral fricative the tongue tip stays in contact, and a second part opens the sides of the tongue.
+  for(const [i,symbol] of [...'ɬɮ'].entries())fricatives.push({symbol,place:'lateral',voiced:!!i,part:'S'+i+'_lateral',side:'S'+i+'_side'});
+  const own=f=>[f.part,...(f.side?[f.side]:[])], noisy=new Set(fricatives.flatMap(own));
+  // An affricate closes at the place of its fricative, then opens into it. Times are those of the consonant chart.
+  const SHUT=111, HISS=120, LIGHT=-1.5, SIDES=14;
+  const affricates=Object.entries({'t͡s':'s','d͡z':'z','t͡ʃ':'ʃ','d͡ʒ':'ʒ','ʈ͡ʂ':'ʂ','ɖ͡ʐ':'ʐ','t͡ɬ':'ɬ','d͡ɮ':'ɮ','t͡sʰ':'s','t͡ʃʰ':'ʃ','ʈ͡ʂʰ':'ʂ','t͡ɬʰ':'ɬ'})
+    .map(([symbol,like])=>{const f=fricatives.find(f=>f.symbol===like);return {symbol,like,voiced:f.voiced,length:SHUT+HISS,
+      glottis:f.voiced?null:[55,symbol.endsWith('ʰ')?236:176]}}); // Start and length of the glottal opening, in ms.
   // Smallest gap that leaves an area open at s. The area rises with the gap.
   function gapFor(s,area,protrusion){
     let lo=0,hi=30;
     for(let i=0;i<30;i++){const m=(lo+hi)/2;if(G.areaAt(s,m,protrusion)<area)lo=m;else hi=m}
     return hi;
   }
-  // How much a slit must narrow the tract, whatever shape the tongue has at that moment. `on` runs from 0 to 1.
+  // How much a slit must narrow the tract, whatever shape the tongue has at that moment.
+  // `on` runs from 0 to 1 at the slit's opening, and on to 2 at light contact.
   function slit(p,{at,width},area,on){
-    let by=Infinity,where=at;
-    for(let s=at-width;s<=at+width+1e-9;s+=.5){
-      if(s<20)continue;
-      const need=(G.line(p,s).raw-gapFor(s,area,p.extension*G.dx))/G.gauss(s,at,width);
-      if(need<by){by=need;where=s}
-    }
-    return {at,width,by:on*Math.max(0,by),where,on};
+    const depth=gap=>{
+      let by=Infinity,where=at;
+      for(let s=at-width;s<=at+width+1e-9;s+=.5){
+        if(s<20)continue;
+        const need=(G.line(p,s).raw-gap(s))/G.gauss(s,at,width);
+        if(need<by){by=need;where=s}
+      }
+      return [Math.max(0,by),where];
+    };
+    const [open,where]=depth(s=>gapFor(s,area,p.extension*G.dx)),more=on>1?(on-1)*Math.max(0,depth(()=>LIGHT)[0]-open):0;
+    return {at,width,by:Math.min(1,on)*open+more,where,on:Math.min(1,on)};
   }
   // Jaw raising is measured at the lower lip, so its lever is the distance to there.
   const lip=G.measure(G.neutral).rows.find(r=>r.wall>=165), lever=lip.lx-G.hinge.x;
@@ -58,7 +73,8 @@ const TractLink=(()=>{
       upper:q.UL??0,tip:(q.TT??0)+(q.VT??0),up:q.TB??0,forward:q.TBX??0,root:q.ROOT??0,body:q.BODY??0,
       place:n.place+(q.PLACE??0),front:q.FRONT??0,blade:n.blade+(q.BLADE??0),extension:q.EXT??0};
     for(const f of fricatives){
-      const on=Math.min(1,q[f.part]??0);
+      const on=Math.min(2,q[f.part]??0),side=Math.min(1,q[f.side]??0)*(f.voiced?VOICED:SLIT);
+      if(side>.05)p.side=Math.max(p.side??0,side);
       if(on>.001)p.slits=[...(p.slits??[]),{...slit(p,places[f.place],f.voiced?VOICED:SLIT,on),teeth:!!places[f.place].teeth,exact:!!places[f.place].exact}];
     }
     return p;
@@ -80,14 +96,23 @@ const TractLink=(()=>{
   const pose=(n,p,on,off,omega=25)=>Object.keys(parts).map(k=>({id:'pose'+n+'_'+k,task:taskOf(k),target:toPart(k,p[k]),
     omega,zeta:1,weight:1,on,off,ramp:Math.min(20,(off-on)/2)}));
   // Gestures of a fricative. A pull becomes a blending weight against the vowel: 0.8 is 4 to 1.
-  function fricative(id,symbol,on,off){
-    const f=fricatives.find(f=>f.symbol===symbol),g=(part,task,target,weight)=>({id:id+'_'+part,task,target,omega:50,zeta:1,weight,on,off,ramp:10});
-    return [g('slit',f.part,1,1),...Object.entries(places[f.place].pull).map(([k,[to,pull]])=>g(k,taskOf(k),toPart(k,to),pull<1?pull/(1-pull):1000))];
+  const part=(id,name,task,target,on,off,weight=1,omega=50)=>({id:id+'_'+name,task,target,omega,zeta:1,weight,on,off,ramp:10});
+  const pulls=(id,f,on,off)=>Object.entries(places[f.place].pull).map(([k,[to,pull]])=>part(id,k,taskOf(k),toPart(k,to),on,off,pull<1?pull/(1-pull):1000));
+  const fricative=(id,symbol,on,off)=>{
+    const f=fricatives.find(f=>f.symbol===symbol);
+    return [part(id,'slit',f.part,f.side?2:1,on,off),...(f.side?[part(id,'side',f.side,1,on,off)]:[]),...pulls(id,f,on,off)];
+  };
+  // An affricate starting at `on`: contact, then a quick opening to the slit, or to the sides of the tongue.
+  function affricate(id,symbol,on){
+    const c=affricates.find(c=>c.symbol===symbol),f=fricatives.find(f=>f.symbol===c.like),mid=on+SHUT,off=on+c.length;
+    return [...(f.side?[part(id,'close',f.part,2,on,off),part(id,'side',f.side,1,mid,off,1,100)]:
+      [part(id,'close',f.part,2,on,mid),part(id,'slit',f.part,1,mid,off,1,100)]),...pulls(id,f,on,off)];
   }
-  // Only the fricatives in use are added to a score.
+  // Only the parts in use are added to a score.
   function extendFor(score,symbol){
-    const s=extend(score),{part}=fricatives.find(f=>f.symbol===symbol);
-    if(!s.articulators.some(a=>a.id===part)){s.articulators.push({id:part,cost:1,omega:50});s.tasks.push({id:part,map:{[part]:1}})}
+    const s=extend(score),like=affricates.find(c=>c.symbol===symbol)?.like??symbol;
+    for(const id of own(fricatives.find(f=>f.symbol===like)))
+      if(!s.articulators.some(a=>a.id===id)){s.articulators.push({id,cost:1,omega:50});s.tasks.push({id,map:{[id]:1}})}
     return E.normalize(s);
   }
   // Read a posture back from the gestures that hold it, in whole steps of the sliders.
@@ -127,7 +152,7 @@ const TractLink=(()=>{
   // `every` thins the tract to one frame per so many ms, for a quick look while editing.
   function run(data,{every=1}={}){
     const score=toScore(data), gap=labs[data.model]?LAB_GAP:GAP, names=score.articulators.map(a=>a.id);
-    const odd=names.filter(n=>!known.includes(n)&&!fricatives.some(f=>f.part===n));
+    const odd=names.filter(n=>!known.includes(n)&&!noisy.has(n));
     if(odd.length)throw RangeError('No place in the tract for '+odd.join(', '));
     if(score.duration_ms>MAX_MS)throw RangeError('Scores can last up to '+MAX_MS/1000+' s');
     const out=E.run(score);
@@ -145,6 +170,8 @@ const TractLink=(()=>{
         const q=G.line(p,c.where),r=f.rows.reduce((a,b)=>Math.abs(a.wall-c.where)<=Math.abs(b.wall-c.where)?a:b);
         if(q.raw>0&&q.area<r.area){Object.assign(r,q);f.areas[r.i]=q.area}
       }
+      // Air passes beside the tongue, even where its tip touches.
+      if(p.side)for(const r of f.rows)if(Math.abs(r.wall-places.lateral.at)<=SIDES&&r.area<p.side){r.area=p.side;f.areas[r.i]=p.side}
       return f;
     });
     return {...out,every,postures,frames,sections,gap,rest:posture({},gap),
@@ -163,6 +190,6 @@ const TractLink=(()=>{
     g.target=Math.round(10*lo)/10;
   }
   const isLab=data=>!!labs[data?.model];
-  return {MODEL,OLD,GAP,isLab,lever,angle,posture,toScore,run,parts,toPart,taskOf,poseOf,extend,extendFor,pose,fricative,fricatives,readPose,breathe,reach};
+  return {MODEL,OLD,GAP,isLab,lever,angle,posture,toScore,run,parts,toPart,taskOf,poseOf,extend,extendFor,pose,fricative,fricatives,affricate,affricates,readPose,breathe,reach};
 })();
 if(typeof module!=='undefined')module.exports=TractLink;

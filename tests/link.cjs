@@ -111,8 +111,8 @@ assert.throws(change(s=>{s.gestures[2].target=-300}),/beyond/);
       ...L.fricative('fri1_0',symbol,250,450),...(f.voiced?[]:[spread(250,450)])];
     return s;
   };
-  assert.equal(L.fricatives.length,20);
-  for(const f of L.fricatives)for(const vowels of ['aa','ii','uu','ai','iu']){
+  assert.equal(L.fricatives.length,22);
+  for(const f of L.fricatives.filter(f=>!f.side))for(const vowels of ['aa','ii','uu','ai','iu']){
     const s=make(f.symbol,...vowels), r=L.run(s,{every:5}), what=vowels[0]+f.symbol+vowels[1], want=f.voiced?5:10;
     for(let t=400;t<=440;t+=5){
       const p=r.postures[t/5], c=p.slits[0], area=G.line(p,c.where).area;
@@ -121,6 +121,14 @@ assert.throws(change(s=>{s.gestures[2].target=-300}),/beyond/);
       assert(r.frames[t/5].tightest.raw>0,what+' stays open');
     }
     assert(!r.postures.at(-1).slits&&!r.postures[40].slits,what+' ends');
+  }
+  // A lateral keeps the tip in contact and the sides open.
+  for(const f of L.fricatives.filter(f=>f.side))for(const v of ['a','i','u']){
+    const r=L.run(make(f.symbol,v),{every:5}),what=v+f.symbol+v;
+    for(let t=400;t<=440;t+=5){
+      assert(G.measure(r.postures[t/5],r.sections).tightest.raw<=0,what+' tip in contact');
+      within(r.frames[t/5].tightest.area,f.voiced?5:10,.5,what+' sides');
+    }
   }
   // With sound: voicing, the place of the noise, and hiss close to the consonant chart's.
   const level=(x,a,b)=>{let e=0;for(let i=a*44.1|0;i<b*44.1;i++)e+=x[i]**2;return 10*Math.log10(e/((b-a)*44.1))};
@@ -153,6 +161,23 @@ assert.throws(change(s=>{s.gestures[2].target=-300}),/beyond/);
     }
     assert(top.s>top['ʃ']+500&&top['ʃ']>=top['ʂ'],v+' order of s, ʃ, ʂ: '+Object.values(top));
   }
+  // An affricate closes once, about as long as in the consonant chart, then hisses like it. Nothing here was heard by anyone.
+  assert.equal(L.affricates.length,12);
+  const quick=structuredClone(empty);quick.articulators.find(a=>a.id==='GLO').omega=50; // As in a blank score on the page.
+  for(const c of L.affricates)for(const v of ['a','i']){
+    const s=L.extendFor({...quick,duration_ms:700},c.symbol),what=v+c.symbol+v;
+    s.gestures=[...L.pose(1,V.find(v).posture,20,690),...L.affricate('fri1_0',c.symbol,250),...(c.glottis?[spread(250+c.glottis[0],250+c.glottis[0]+c.glottis[1])]:[])];
+    const r=L.run(s),b=L.breathe(r),q=C.run(C.find(c.symbol),V.find(v)),[from,to]=b.spans[0],open=q.shut[1];
+    assert.equal(b.spans.length,1,what+' closes once');
+    within(to-from,open-q.shut[0],20,what+' closure');
+    const area=r.frames[to+45].tightest.area;assert(area>(c.voiced?4:8)&&area<(c.voiced?8:16),what+' slit '+area);
+    const wait=(can,t)=>can.findIndex((x,i)=>i>=t&&can.slice(i,i+20).every(Boolean))-t,late=wait(b.can,to);
+    if(c.voiced)assert(late<=40,what+' voicing returns '+late);else within(late,wait(q.can,open),30,what+' voicing');
+    if(c.symbol.endsWith('ʰ'))continue; // The same up to the end of the hiss.
+    const x=A.render(r.frames.map(f=>f.areas),135,b.flow),y=A.render(q.frames.map(f=>f.areas),135,q.flow);
+    within(level(x,to+30,to+80)-level(x,130,230),level(y,open+30,open+80)-level(y,80,180),4,what+' hiss against the chart');
+    assert(level(x,to-12,to-2)<level(x,130,230)-(c.voiced?8:18),what+' quiet while closed');
+  }
   assert.throws(()=>L.run({...empty,articulators:[...empty.articulators,{id:'S0_nowhere',cost:1,omega:50}]}),/No place/);
 }
-console.log('PASS score to tract: posture gestures, closures, fricatives, airflow, articulator directions, lip contact times, vowel movement, sound and refusals');
+console.log('PASS score to tract: posture gestures, closures, fricatives, affricates, airflow, articulator directions, lip contact times, vowel movement, sound and refusals');

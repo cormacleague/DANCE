@@ -17,11 +17,12 @@ const DanceFlow=(()=>{
   // Turbulence follows Stevens (1971): level rises with pressure drop^1.5. The square root of area is our choice.
   const turbulence=(drop,a)=>LOUD*Math.max(0,drop)**1.5*Math.sqrt(Math.max(0,a));
   // One value per ms. Glottis in cm^2, nose in mm^2, squeeze in ml/s.
-  function run(tight,glottis,nose,squeeze){
+  // `walls` replaces constants of AIR/1, such as the give of the walls when a speaker tenses them.
+  function run(tight,glottis,nose,squeeze,walls){
     // Air leaves the mouth through the constriction and through the nose.
     const area=tight.map(r=>r.area/100),out=area.map((a,t)=>a+nose[t]/100);
     const start=B.lung*B.modal**2/(B.modal**2+out[0]**2);
-    const mouth=F.pressure(tight.map((_,t)=>t),glottis,out,B,{step:.1,start,...(squeeze?{squeeze}:{})});
+    const mouth=F.pressure(tight.map((_,t)=>t),glottis,out,walls?{...B,...walls}:B,{step:.1,start,...(squeeze?{squeeze}:{})});
     const can=mouth.map((p,t)=>B.lung-p>B.threshold&&glottis[t]<B.limit&&glottis[t]>PRESSED*B.modal);
     // Voicing weakens with the pressure left across the vocal folds, by the same power as the noise: our choice.
     let level=1;const full=B.lung-mouth[0];
