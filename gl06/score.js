@@ -1,7 +1,7 @@
 'use strict';
 const Score = (()=>{
   const P=typeof module==='undefined'?Planner:require('../gl05/planner');
-  const tracks={lip:['Lip narrowing',10,'#08776d'],tip:['Tip raising',14,'#a64464'],body:['Body raising',16,'#594baa']};
+  const tracks={lip:['Lip narrowing',10,'var(--accent,#08776d)'],tip:['Tip raising',14,'var(--rose,#a64464)'],body:['Body raising',16,'var(--violet,#594baa)']};
   const version='dance.score/1', build='05-06.preview.1';
   function check(data){
     if(data?.schema==='DANCE-score/1')throw Error('This score is for the score engine, which uses a different format. Open it in Vocal tract shape.');

@@ -1,25 +1,27 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DANCE · Sharing the jaw</title>
+<link rel="stylesheet" href="../theme.css"><script src="../theme.js"></script>
+
 <style>
-*{box-sizing:border-box}body{margin:auto;padding:0 4% 48px;max-width:1240px;background:#f4f5ef;color:#183b3c;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:auto;padding:0 4% 48px;max-width:1240px;background:var(--paper,#f4f5ef);color:var(--ink,#183b3c);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
 header,nav,.line,.legend,.buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.line{justify-content:space-between}
-header{padding:17px 0;border-bottom:1px solid #d3dcd6}strong{font-size:21px;letter-spacing:-1px}
-a{color:#006660}nav a,nav b{padding:6px 10px;font-size:14px}nav b{border-radius:7px;background:#deebe4}
-h1{font-size:clamp(29px,4vw,42px);letter-spacing:-1.5px;margin:0}p{margin:4px 0 16px}small,.kicker{font-size:12px;color:#506964}.kicker{letter-spacing:1.4px;font-weight:700;margin-top:24px}
+header{padding:17px 0;border-bottom:1px solid var(--grid,#d3dcd6)}strong{font-size:21px;letter-spacing:-1px}
+a{color:var(--accent,#006660)}nav a,nav b{padding:6px 10px;font-size:14px}nav b{border-radius:7px;background:var(--hover,#deebe4)}
+h1{font-size:clamp(29px,4vw,42px);letter-spacing:-1.5px;margin:0}p{margin:4px 0 16px}small,.kicker{font-size:12px;color:var(--mute,#506964)}.kicker{letter-spacing:1.4px;font-weight:700;margin-top:24px}
 .grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px}
-section,aside,details{background:white;border:1px solid #d6ded9;border-radius:14px;padding:18px}
-h2{font-size:16px;margin:0 0 10px}button{background:white;border:1px solid #bbcfc9;border-radius:7px;padding:9px;color:inherit;cursor:pointer;font:600 13px system-ui}
-button:hover,button[aria-pressed=true]{background:#e2f2ed;border-color:#00766a}.primary{background:#006861;color:white}.primary:hover{background:#004d49}
-label{display:block;margin-top:20px;font-weight:600;font-size:14px}output{color:#006861;float:right}input{width:100%;margin:10px 0;accent-color:#007267}
-.buttons{gap:4px}.buttons button{flex:1;padding:9px 3px}aside p{font-size:13px;color:#4e6867}hr{border:0;border-top:1px solid #dae3df;margin:20px 0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.stats div{background:#f0f6f3;border-radius:8px;padding:10px}.stats b{display:block;font-size:clamp(16px,2vw,23px)}
-.legend{gap:15px;font-size:13px;margin:14px 0}.legend span:before{display:inline-block;content:'';width:22px;border-top:3px solid #006c68;vertical-align:middle;margin-right:6px}.legend .free:before{border-top:3px dashed #5544b0}.legend .fixed:before{border-top:2px dashed #953b61}.legend .fit:before{border-top:3px dotted #875100}
-svg{width:100%;display:block;touch-action:pan-y;cursor:crosshair}#read{font-size:13px;background:#f5f6ef;padding:9px;border-radius:7px}
+section,aside,details{background:var(--surface,white);border:1px solid var(--grid,#d6ded9);border-radius:14px;padding:18px}
+h2{font-size:16px;margin:0 0 10px}button{background:var(--surface,white);border:1px solid var(--grid,#bbcfc9);border-radius:7px;padding:9px;color:inherit;cursor:pointer;font:600 13px system-ui}
+button:hover,button[aria-pressed=true]{background:var(--hover,#e2f2ed);border-color:var(--accent,#00766a)}.primary{background:var(--action,#006861);color:var(--on-action,white)}.primary:hover{background:var(--pressed,#004d49)}
+label{display:block;margin-top:20px;font-weight:600;font-size:14px}output{color:var(--accent,#006861);float:right}input{width:100%;margin:10px 0;accent-color:var(--accent,#007267)}
+.buttons{gap:4px}.buttons button{flex:1;padding:9px 3px}aside p{font-size:13px;color:var(--mute,#4e6867)}hr{border:0;border-top:1px solid var(--grid,#dae3df);margin:20px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.stats div{background:var(--soft,#f0f6f3);border-radius:8px;padding:10px}.stats b{display:block;font-size:clamp(16px,2vw,23px)}
+.legend{gap:15px;font-size:13px;margin:14px 0}.legend span:before{display:inline-block;content:'';width:22px;border-top:3px solid var(--accent,#006c68);vertical-align:middle;margin-right:6px}.legend .free:before{border-top:3px dashed var(--violet,#5544b0)}.legend .fixed:before{border-top:2px dashed var(--rose,#953b61)}.legend .fit:before{border-top:3px dotted var(--gold,#875100)}
+svg{width:100%;display:block;touch-action:pan-y;cursor:crosshair}#read{font-size:13px;background:var(--soft,#f5f6ef);padding:9px;border-radius:7px}
 details{margin-top:16px}summary{font-weight:600;cursor:pointer}details p{margin:10px 0}
 @media(max-width:800px){.grid{display:flex;flex-direction:column}aside,section{padding:12px}aside{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}aside>*:first-child,.span{grid-column:1/-1}aside hr{display:none}aside p{margin:5px 0}label{margin-top:10px}.stats div{padding:6px}.legend{gap:8px}nav a,nav b{padding:5px;font-size:12px}.stats small{font-size:11px}}
 </style><link rel="stylesheet" href="../audio/panel.css"></head>
-<body><header><div class="dance-name"><strong>DANCE</strong><span>Dynamic Articulatory Network and Coordination Environment</span></div><nav><a href="../index.html">Home</a><a href="../gl04/index.html">Vocal tract shape</a><a href="../gl02/index.html">Phrase boundaries</a><b>Sharing the jaw</b></nav></header>
+<body><header><div class="dance-name"><strong>DANCE</strong><span>Dynamic Articulatory Network and Coordination Environment</span></div><nav><a href="../index.html">Home</a><a href="../gl04/index.html">Vocal tract shape</a><a href="../gl02/index.html">Phrase boundaries</a><b>Sharing the jaw</b></nav><label id="labTheme">Theme <select></select></label></header>
 <main><div class="kicker">SYNTHETIC EXPERIMENT</div>
 <h1>Sharing the jaw</h1><p>Can lip closure alone predict jaw movement? Shift the tongue tip gesture and compare the two controllers and two lip-only predictions.</p>
 <div id="motion"></div>

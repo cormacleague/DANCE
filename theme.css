@@ -1,0 +1,37 @@
+:root {
+  color-scheme: light;
+}
+:root[data-theme="default"] #motion,
+:root[data-theme="default"] #labTheme {
+  --paper:#f5f5ef; --surface:#fffefa; --soft:#f1f6f3; --grid:#d1ded7;
+  --ink:#173c40; --mute:#4b6566; --accent:#006e63;
+  --air:#acdcd7; --tissue:#edd0cb;
+}
+:root[data-theme="warm"] {
+  --paper:#f6e8c5; --surface:#fff9e9; --soft:#f9edce; --grid:#d9c79e;
+  --ink:#342f23; --mute:#65533b; --accent:#00665e; --hover:#f4dfad;
+  --gold:#824906; --highlight:#f6dfab; --bone:#ebdbb9;
+  --air:#b6dcd1; --tissue:#ecc2ad;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper:#091b1e; --surface:#102529; --soft:#163337; --grid:#355257;
+  --ink:#f3f5ed; --mute:#b0ccc8; --accent:#69e6cc; --hover:#235053;
+  --rose:#ff98bc; --violet:#c2b0ff; --blue:#a9c6ff; --gold:#ffca74;
+  --highlight:#473823; --bone:#304648; --air:#36676a; --tissue:#623f4a;
+  --action:#69e6cc; --pressed:#98f2dc; --on-action:#102529;
+}
+html {background:var(--paper,transparent); color:var(--ink,#173c40); accent-color:var(--accent,#006e63)}
+body header {flex-wrap:wrap}
+#labTheme {
+  display:inline-flex; align-items:center; gap:8px; margin:0 0 0 auto;
+  background:transparent; color:var(--mute); padding:0; font:600 13px system-ui;
+  white-space:nowrap; letter-spacing:normal;
+}
+#labTheme select {
+  font:600 14px system-ui; color:var(--ink); background:var(--surface);
+  border:1px solid var(--grid); border-radius:8px; padding:7px 10px;
+  width:auto; min-height:36px; cursor:pointer;
+}
+#labTheme select:hover {border-color:var(--accent)}
+:focus-visible {outline:2px solid var(--accent,#006e63); outline-offset:3px}

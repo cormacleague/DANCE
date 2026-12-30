@@ -8,7 +8,7 @@ function download(name,body,type='text/csv'){
   a.download='dance-'+name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
 const plot=(points,color,dash='')=>'<polyline stroke="'+color+'" fill="none" stroke-width="'+(dash?1.4:2.6)+'" stroke-dasharray="'+dash+'" points="'+points.join(' ')+'"/>';
-const rule=(y,label)=>'<path d="M0 '+y+'H700" stroke="#cedbd7"/><text x="2" y="'+(y-4)+'" fill="#4f6562" font-size="15">'+label+'</text>';
+const rule=(y,label)=>'<path d="M0 '+y+'H700" stroke="var(--grid,#cedbd7)"/><text x="2" y="'+(y-4)+'" fill="var(--mute,#4f6562)" font-size="15">'+label+'</text>';
 const View=(()=>{
   let score,rows,end,span,shape,pcm,url,animation;
   const audio=new Audio();
@@ -29,7 +29,7 @@ const View=(()=>{
     const {gap}=shape(r);
     $('gap').textContent='Lip opening '+gap.at(-1).toFixed(2);
     $('tube').innerHTML=gap.map((d,i)=>'<rect x="'+(700*i/gap.length)+'" y="'+(55-2.6*d)+
-      '" width="'+(700/gap.length-1)+'" height="'+Math.max(1,5.2*d)+'" fill="'+(d<.5?'#a64464':'#27877f')+'"/>').join('');
+      '" width="'+(700/gap.length-1)+'" height="'+Math.max(1,5.2*d)+'" fill="'+(d<.5?'var(--rose,#a64464)':'var(--accent,#27877f)')+'"/>').join('');
   }
   function draw(data,selected=-1,bind=null,fixedSpan=0,reference=null){
     stop(); pcm=null;
@@ -71,7 +71,7 @@ const View=(()=>{
       if(baseline) traces.push('<g opacity=".23">'+plot(baseline.map(r=>700*r.t/span+','+(170-r[key]*10).toFixed(3)),color)+'</g>');
       for(const k of [key+'Target',key]) traces.push(plot(rows.map(r=>700*r.t/span+','+(170-r[k]*10).toFixed(3)),color,k===key?'':'5 5'));
     }
-    $('trace').innerHTML=traces.join('')+'<path id="cursor" d="M0 0V170" stroke="#173b3b" stroke-width="2"/>';
+    $('trace').innerHTML=traces.join('')+'<path id="cursor" d="M0 0V170" stroke="var(--ink,#173b3b)" stroke-width="2"/>';
     $('timeline').insertAdjacentHTML('beforeend','<div id="needle"></div>');
     $('ticks').innerHTML=Array.from({length:5},(_,i)=>'<span>'+span*i/4+' ms</span>').join('');
     $('stats').innerHTML=stats([['Across tracks',rows.filter(r=>r.active>1).length+' ms'],

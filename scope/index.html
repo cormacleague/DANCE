@@ -1,12 +1,14 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DANCE · EMA recordings</title><style>
-body{margin:24px auto;padding:0 4%;max-width:1120px;font:16px/1.55 system-ui;color:#173c40;background:#f5f5ef}
-a{color:#00695f;font-weight:650}h1{margin:24px 0 0;font-size:clamp(32px,5vw,48px);letter-spacing:-1.5px}
-p{max-width:76ch}button,label{display:inline-block;padding:10px 14px;background:#00695f;color:white;border:0;border-radius:8px;cursor:pointer;font:600 14px system-ui;margin:3px}
+<title>DANCE · EMA recordings</title>
+<link rel="stylesheet" href="../theme.css"><script src="../theme.js"></script>
+<style>
+body{margin:24px auto;padding:0 4%;max-width:1120px;font:16px/1.55 system-ui;color:var(--ink,#173c40);background:var(--paper,#f5f5ef)}
+a{color:var(--accent,#00695f);font-weight:650}h1{margin:24px 0 0;font-size:clamp(32px,5vw,48px);letter-spacing:-1.5px}
+p{max-width:76ch}button,label{display:inline-block;padding:10px 14px;background:var(--action,#00695f);color:var(--on-action,white);border:0;border-radius:8px;cursor:pointer;font:600 14px system-ui;margin:3px}
 input{max-width:100%}code{overflow-wrap:anywhere}#status{font-size:14px}summary{font-weight:650;cursor:pointer}
 </style><link rel="stylesheet" href="measure.css"></head>
-<body><a href="../index.html">← DANCE</a>
+<body><header style="display:flex;align-items:center;gap:12px"><a href="../index.html">← DANCE</a><label id="labTheme">Theme <select></select></label></header>
 <h1>EMA recordings</h1>
 <p>Inspect movement from electromagnetic articulography (EMA). Files stay on this device. The example below uses synthetic coordinates so you can try the controls before opening a recording.</p>
 <input type="file" aria-label="Open recording" accept=".csv,.tsv,.txt" id="file">
