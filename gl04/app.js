@@ -114,7 +114,7 @@ function tracks(){
   const base=top+214, hzY=v=>base-90*v/2500;
   let html='';
   const step=w<450?200:100;
-  for(let t=0;t<=last;t+=step)html+='<path d="M'+tx(t)+' 0V'+base+'" stroke="#dde6e2"/>'+label(Math.min(tx(t)-8,w-28),base+16,t);
+  for(let t=0;t<=last;t+=step)html+='<path d="M'+tx(t)+' 0V'+base+'" stroke="var(--grid,#dde6e2)"/>'+label(Math.min(tx(t)-8,w-28),base+16,t);
   html+=label(0,base+16,'ms');
   lanes.forEach((task,i)=>{
     html+=label(0,i*21+14,taskNames[task.id]??task.id);
@@ -122,23 +122,23 @@ function tracks(){
       if(g.task!==task.id)return;
       const a=tx(events[j].on_ms), b=tx(Math.min(last,events[j].off_ms));
       const name=g.id.replace(/^[a-z]+_/i,'').replace(/_/g,' ');
-      html+='<rect x="'+a+'" y="'+(i*21+1)+'" width="'+Math.max(0,b-a)+'" height="17" rx="3" fill="#006c68" fill-opacity=".22" stroke="#006c68"/>'+
+      html+='<rect x="'+a+'" y="'+(i*21+1)+'" width="'+Math.max(0,b-a)+'" height="17" rx="3" fill="var(--accent,#006c68)" fill-opacity=".22" stroke="var(--accent,#006c68)"/>'+
         (b-a>name.length*6+6?label(a+5,i*21+14,name):'');
     });
   });
   html+=label(0,top+10,'Gap (mm)')+label(0,base-88,'F1, F2 (Hz)');
-  for(const v of [0,10,20])html+=label(62,gapY(v)+4,v)+'<path d="M84 '+gapY(v)+'H'+(w-10)+'" stroke="#d7e2de"/>';
-  for(const v of [0,1000,2000])html+=label(54,hzY(v)+4,v)+'<path d="M84 '+hzY(v)+'H'+(w-10)+'" stroke="#d7e2de"/>';
-  const styles=[['#4c5f9e','2 4'],['#a86400','none'],['#953b61','7 4'],['#006c68','none']]; // Pharynx, body, tip, lips
+  for(const v of [0,10,20])html+=label(62,gapY(v)+4,v)+'<path d="M84 '+gapY(v)+'H'+(w-10)+'" stroke="var(--grid,#d7e2de)"/>';
+  for(const v of [0,1000,2000])html+=label(54,hzY(v)+4,v)+'<path d="M84 '+hzY(v)+'H'+(w-10)+'" stroke="var(--grid,#d7e2de)"/>';
+  const styles=[['var(--blue,#4c5f9e)','2 4'],['var(--gold,#a86400)','none'],['var(--rose,#953b61)','7 4'],['var(--accent,#006c68)','none']]; // Pharynx, body, tip, lips
   styles.forEach(([color,dash],i)=>{html+='<polyline fill="none" stroke="'+color+'" stroke-width="2.5" stroke-dasharray="'+dash+
     '" points="'+ticks.map(k=>tx(k.t).toFixed(1)+','+gapY(k.gaps[i]).toFixed(1)).join(' ')+'"/>'});
   for(const i of [0,1]){
     let d='',pen=false;
     for(const k of ticks){if(k.f)d+=(pen?'L':'M')+tx(k.t).toFixed(1)+' '+hzY(k.f[i]).toFixed(1);pen=!!k.f}
-    html+='<path d="'+d+'" fill="none" stroke="#345658" stroke-width="2"/>';
+    html+='<path d="'+d+'" fill="none" stroke="var(--mute,#345658)" stroke-width="2"/>';
   }
   get('tracks').setAttribute('height',base+22);
-  get('tracks').innerHTML=html+'<path id="cursor" d="M0 0V'+base+'" stroke="#ba6702" stroke-width="2"/>';
+  get('tracks').innerHTML=html+'<path id="cursor" d="M0 0V'+base+'" stroke="var(--gold,#ba6702)" stroke-width="2"/>';
 }
 get('time').oninput=()=>{sound.stop();show(+get('time').value)};
 get('tracks').onpointerdown=e=>{
@@ -162,21 +162,21 @@ function profile(){
   const start=inner(r),end=outer(r);
   const ref=(word?word.rest:shape({...neutral,extension:p.extension})).rows.map(inner);
   get('tract').innerHTML=
-    '<path d="M118 66 Q190 12 283 22 L'+top[0]+' 22 L'+top+' L'+hi.slice(0,-1).reverse().join(' L')+' L76 300 L76 134 Q77 99 118 66" fill="#e2e7df"/>'+
+    '<path d="M118 66 Q190 12 283 22 L'+top[0]+' 22 L'+top+' L'+hi.slice(0,-1).reverse().join(' L')+' L76 300 L76 134 Q77 99 118 66" fill="var(--bone,#e2e7df)"/>'+
     '<path d="M'+hinge+' L'+angle+' L'+chin+'" fill="none" stroke="#9a8665" stroke-width="6" stroke-linejoin="round" opacity=".3"/>'+
-    '<path d="M'+lo.slice(0,front+1).join(' L')+' Q'+(mid[0]-10)+' '+(mid[1]+45)+' 274 '+(178+4*p.jaw)+' Q184 208 '+(lo[0][0]+36)+' 301 Z" fill="#edd0cb" opacity=".85"/>'+
-    path([...hi,...lo.slice().reverse()],'fill="#b3ddd8"')+
-    path(hi,'stroke="#365f60" fill="none" stroke-width="3"')+
-    path(lo,'stroke="#973f56" fill="none" stroke-width="3"')+
-    path(ref,'stroke="#755d5d" stroke-width="1.5" stroke-dasharray="4 4" fill="none"')+
+    '<path d="M'+lo.slice(0,front+1).join(' L')+' Q'+(mid[0]-10)+' '+(mid[1]+45)+' 274 '+(178+4*p.jaw)+' Q184 208 '+(lo[0][0]+36)+' 301 Z" fill="var(--tissue,#edd0cb)" opacity=".85"/>'+
+    path([...hi,...lo.slice().reverse()],'fill="var(--air,#b3ddd8)"')+
+    path(hi,'stroke="var(--ink,#365f60)" fill="none" stroke-width="3"')+
+    path(lo,'stroke="var(--rose,#973f56)" fill="none" stroke-width="3"')+
+    path(ref,'stroke="var(--mute,#755d5d)" stroke-width="1.5" stroke-dasharray="4 4" fill="none"')+
     rows.filter(v=>v.i%2===0).map(v=>line(outer(v),inner(v),'#559f9c',.8)).join('')+
-    line(hi[lip],top,'#a54253',6)+path(lo.slice(lip),'fill="none" stroke="#a54253" stroke-width="6" stroke-linejoin="round"')+
-    line([angle[0]+.45*(chin[0]-angle[0]),angle[1]+.45*(chin[1]-angle[1])],chin,'#9a8665',6)+'<circle cx="'+hinge[0]+'" cy="'+hinge[1]+'" r="7" fill="#fff" stroke="#9a8665" stroke-width="3"/>'+
-    line(start,end,'#ba6702',4)+[start,end].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#ba6702"/>').join('')+
+    line(hi[lip],top,'var(--rose,#a54253)',6)+path(lo.slice(lip),'fill="none" stroke="var(--rose,#a54253)" stroke-width="6" stroke-linejoin="round"')+
+    line([angle[0]+.45*(chin[0]-angle[0]),angle[1]+.45*(chin[1]-angle[1])],chin,'#9a8665',6)+'<circle cx="'+hinge[0]+'" cy="'+hinge[1]+'" r="7" fill="var(--surface,#fff)" stroke="#9a8665" stroke-width="3"/>'+
+    line(start,end,'var(--gold,#ba6702)',4)+[start,end].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="var(--gold,#ba6702)"/>').join('')+
     label(250,36,'Palate')+label(205,140,'Tongue')+label(chin[0]-18,chin[1]+20,'Jaw')+label(4,38,'Jaw')+label(4,53,'joint')+
     label(100,322,'Glottis')+label(top[0]+9,top[1]+4,'Upper lip')+label(last[0]+9,Math.max(last[1]+4,top[1]+20),'Lower lip')+label(14,219,'Pharynx')+
-    line([336,286],[362,286],'#b3ddd8',9)+label(369,291,'Airway')+
-    line([336,309],[362,309],'#ba6702',3)+label(369,314,'Section '+(index+1));
+    line([336,286],[362,286],'var(--air,#b3ddd8)',9)+label(369,291,'Airway')+
+    line([336,309],[362,309],'var(--gold,#ba6702)',3)+label(369,314,'Section '+(index+1));
 }
 // Exported files keep the short region names.
 const named=r=>({Body:'Tongue body',Tip:'Tongue tip'}[r]??r);
@@ -186,11 +186,11 @@ function areaPlot(){
   const max=Math.max(400,Math.ceil((word?word.peak:Math.max(...rows.map(r=>r.area)))/100)*100);
   const y=v=>h-22-(h-36)*v/max;
   let html='';
-  for(const v of [0,max/2,max])html+=label(0,y(v)+4,v)+'<path d="M32 '+y(v)+'H'+(w-10)+'" stroke="#d7e2de"/>';
+  for(const v of [0,max/2,max])html+=label(0,y(v)+4,v)+'<path d="M32 '+y(v)+'H'+(w-10)+'" stroke="var(--grid,#d7e2de)"/>';
   for(const r of rows){
-    html+='<rect x="'+(32+dx*r.i)+'" y="'+y(r.area)+'" width="'+(dx-.7)+'" height="'+(y(0)-y(r.area))+'" fill="'+(r.i===index?'#ba6702':'#398c87')+'"/>';
+    html+='<rect x="'+(32+dx*r.i)+'" y="'+y(r.area)+'" width="'+(dx-.7)+'" height="'+(y(0)-y(r.area))+'" fill="'+(r.i===index?'var(--gold,#ba6702)':'#398c87')+'"/>';
   }
-  html+='<path d="M'+(32+(index+.5)*dx)+' 5V'+y(0)+'" stroke="#ba6702" stroke-width="2"/>';
+  html+='<path d="M'+(32+(index+.5)*dx)+' 5V'+y(0)+'" stroke="var(--gold,#ba6702)" stroke-width="2"/>';
   for(const s of [0,50,100,150])html+=label(26+(w-45)*s/tract.length,h-5,s);
   svg.innerHTML=html+label(w-24,h-5,'mm');
 }

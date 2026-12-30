@@ -5,8 +5,7 @@ const Motion=(()=>{
   root.innerHTML=`<style>
   :host{display:block;margin:18px 0;min-width:0;font:14px/1.45 system-ui,sans-serif;letter-spacing:normal;font-variant-numeric:tabular-nums}
   *{box-sizing:border-box} [hidden]{display:none!important}
-  details{--bg:#fffefa;--ink:#173c40;--soft:#f1f6f3;--grid:#d1ded7;--mute:#4b6566;--accent:#006e63;--air:#acdcd7;--tissue:#edd0cb;background:var(--bg);color:var(--ink);border:1px solid var(--grid);border-radius:16px;padding:14px 18px}
-  .dark{--bg:#102529;--ink:#f3f5ed;--soft:#163337;--grid:#355257;--mute:#b0ccc8;--accent:#69e6cc;--air:#36676a;--tissue:#623f4a;color-scheme:dark}
+  details{--bg:var(--surface);background:var(--bg);color:var(--ink);border:1px solid var(--grid);border-radius:16px;padding:14px 18px}
   summary{cursor:pointer;font-size:17px;font-weight:700}summary span{font-size:12px;font-weight:500;color:var(--mute);margin-left:10px}
   .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
   .dual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:12px}
@@ -33,7 +32,7 @@ const Motion=(()=>{
   <label><input type="checkbox" id="trail" checked>Trails</label>
   <label><input type="checkbox" id="vector">From start</label>
   <label id="refbox"><input type="checkbox" id="ref" checked><span id="against"></span></label>
-  <button class="end" id="theme">Dark lab</button></div>
+  </div>
   <div class="dual">
   <div class="box"><svg id="scene" viewBox="0 0 400 282" role="img" aria-label="Articulator positions"></svg>
   <small id="scale"></small></div>
@@ -273,7 +272,6 @@ const Motion=(()=>{
   $('back').onclick=()=>manual(idx-1);$('next').onclick=()=>manual(idx+1);
   $('scrub').oninput=()=>manual(+$('scrub').value);
   for(const id of ['mode','sensor','metric','ref','vector','trail'])$(id).onchange=refresh;
-  $('theme').onclick=()=>{$('theme').textContent=panel.classList.toggle('dark')?'Light lab':'Dark lab'};
   panel.ontoggle=()=>panel.open?paint():stop();
   const scrub=e=>{
     const b=$('screen').getBoundingClientRect();manual((e.clientX-b.left)/b.width*(d.frames.length-1));

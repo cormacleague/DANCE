@@ -19,7 +19,7 @@ function clocks(t){
   $('dials').innerHTML=row.x.map((a,i)=>{
     const x=60+43*Math.sin(a),y=60-43*Math.cos(a);
     const name=i===0?'V · body':i===1&&p.mode==='cluster'?'C1 · tip':(i===1?'C1':'C2')+' · lips';
-    return '<div style="color:'+color(i)+'"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="#f5f8f5" stroke="currentColor" stroke-width="2"/>'+
+    return '<div style="color:'+color(i)+'"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="var(--soft,#f5f8f5)" stroke="currentColor" stroke-width="2"/>'+
       '<path d="M60 7V17M60 103V113M7 60H17M103 60H113M60 60L'+x+' '+y+'" stroke="currentColor" stroke-width="3"/>'+
       '<circle cx="'+x+'" cy="'+y+'" r="6" fill="currentColor"/></svg><b>'+name+'</b><br><small>'+
       (row.v[i]/(2*Math.PI)).toFixed(2)+' Hz</small></div>';
@@ -37,7 +37,7 @@ function update(){
   const limit=Math.max(90,Math.ceil(Math.max(...curves.flat().map(Math.abs))/45)*45);
   $('phase').innerHTML=rule(19,limit+'°')+rule(77,'0')+rule(135,'−'+limit+'°')+
     curves.map((ys,i)=>plot(ys.map((y,t)=>700*t/(p.settle||1)+','+(77-58*y/limit)),color(i+1))).join('')+
-    '<path id="marker" d="M0 8V140" stroke="#193e3e" stroke-width="2"/>';
+    '<path id="marker" d="M0 8V140" stroke="var(--ink,#193e3e)" stroke-width="2"/>';
   clocks(p.settle);
   const lag=run.ms[0], spread=run.rows.at(-1).spread;
   $('metrics').innerHTML=stats([['C1 − V',lag.toFixed(1)+' ms'],

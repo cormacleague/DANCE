@@ -2,40 +2,42 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DANCE · Vocal tract shape</title>
+<link rel="stylesheet" href="../theme.css"><script src="../theme.js"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:auto;padding:0 4% 44px;max-width:1290px;background:#f5f5ef;color:#163d40;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body{margin:auto;padding:0 4% 44px;max-width:1290px;background:var(--paper,#f5f5ef);color:var(--ink,#163d40);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
 header,nav,.line,.actions,.presets{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 header,.line{justify-content:space-between}
-header{padding:16px 0;border-bottom:1px solid #cedbd3}strong{font-size:22px;letter-spacing:-1px}
-a{color:#006660}nav a,nav b{padding:6px 10px;font-size:14px}nav b{border-radius:7px;background:#deebe4}
+header{padding:16px 0;border-bottom:1px solid var(--grid,#cedbd3)}strong{font-size:22px;letter-spacing:-1px}
+a{color:var(--accent,#006660)}nav a,nav b{padding:6px 10px;font-size:14px}nav b{border-radius:7px;background:var(--hover,#deebe4)}
 h1{font-size:clamp(28px,4vw,40px);line-height:1.2;letter-spacing:-1.5px;margin:3px 0 8px}
-p{margin:6px 0 14px}small,.tag{font-size:12px;color:#506964}.tag{letter-spacing:1.4px;font-weight:700;margin-top:18px}
+p{margin:6px 0 14px}small,.tag{font-size:12px;color:var(--mute,#506964)}.tag{letter-spacing:1.4px;font-weight:700;margin-top:18px}
 .grid{display:grid;grid-template-columns:minmax(234px,26%) 1fr;gap:16px;margin-top:14px}
-section,aside,details{background:white;border:1px solid #d6ded9;border-radius:14px;padding:18px;min-width:0}
-h2{font-size:16px;margin:0}button{background:white;border:1px solid #bbcfc9;border-radius:7px;padding:9px 12px;color:inherit;cursor:pointer;font:600 13px system-ui}
-button:hover{background:#deefe9}button[aria-pressed=true]{background:#006861;border-color:#006861;color:white}
-label{display:block;margin-top:13px;font-weight:600;font-size:14px}output{color:#006861;float:right}input[type=range]{width:100%;margin:8px 0 2px;accent-color:#007267}
-.actions{border-top:1px solid #d6ded9;padding-top:14px;margin-top:18px}.actions button{padding:8px}
-#status,#warning{color:#934026;font-size:13px}
+section,aside,details{background:var(--surface,white);border:1px solid var(--grid,#d6ded9);border-radius:14px;padding:18px;min-width:0}
+h2{font-size:16px;margin:0}button{background:var(--surface,white);border:1px solid var(--grid,#bbcfc9);border-radius:7px;padding:9px 12px;color:inherit;cursor:pointer;font:600 13px system-ui}
+button:hover{background:var(--hover,#deefe9)}button[aria-pressed=true]{background:var(--action,#006861);border-color:var(--accent,#006861);color:var(--on-action,white)}
+label{display:block;margin-top:13px;font-weight:600;font-size:14px}output{color:var(--accent,#006861);float:right}input[type=range]{width:100%;margin:8px 0 2px;accent-color:var(--accent,#007267)}
+.actions{border-top:1px solid var(--grid,#d6ded9);padding-top:14px;margin-top:18px}.actions button{padding:8px}
+#status,#warning{color:var(--gold,#934026);font-size:13px}
 .top{display:grid;grid-template-columns:minmax(0,1fr) 175px;align-items:center;gap:12px}
-svg{width:100%;display:block;font:14px system-ui;fill:#345658;cursor:crosshair;touch-action:pan-y}
-#tract{max-height:345px;background:#f8faf7;border-radius:10px}
+svg{width:100%;display:block;font:14px system-ui;fill:var(--mute,#345658);cursor:crosshair;touch-action:pan-y}
+#tract{max-height:345px;background:var(--soft,#f8faf7);border-radius:10px}
 #sites{display:grid;gap:8px}#sites button{padding:10px;text-align:left;white-space:normal}#sites b{font-size:19px;display:block}#sites button span{font-weight:400;font-size:12px}
-#sites button.active{border-color:#b97014;background:#fff6e5;color:#72430d}
+#sites button.active{border-color:var(--gold,#b97014);background:var(--highlight,#fff6e5);color:var(--gold,#72430d)}
 #area{height:142px;font-size:11px}
-#inspect{padding:7px 10px;background:#fff6e5;color:#70430d;font-weight:550;font-size:13px;border-radius:7px}
+#inspect{padding:7px 10px;background:var(--highlight,#fff6e5);color:var(--gold,#70430d);font-weight:550;font-size:13px;border-radius:7px}
 #station{margin-top:0}#stationLabel{margin:0;font-size:12px}
 details{margin-top:16px}summary{font-weight:600;cursor:pointer}
-.choose{display:flex;align-items:baseline;gap:8px;margin-top:8px}.choose>b{flex:none;width:112px;font-size:13px;color:#506964}
-#moving h2{margin-top:14px}#moving h2:first-child{margin-top:0}#moving p{font-size:13px}dl{display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin:10px 0;font-size:14px}dd{margin:0;color:#006861;font-weight:600;text-align:right}
-#timeline{margin-bottom:12px}#timeline #time{margin:2px 0 2px 76px;width:calc(100% - 78px)}.legend{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:12px}.legend span:before{content:'';display:inline-block;width:18px;border-top:3px solid #006c68;vertical-align:middle;margin-right:5px}.legend span:nth-child(2):before{border-color:#953b61;border-top-style:dashed}.legend span:nth-child(3):before{border-color:#a86400}.legend span:nth-child(4):before{border-color:#4c5f9e;border-top-style:dotted}
+.choose{display:flex;align-items:baseline;gap:8px;margin-top:8px}.choose>b{flex:none;width:112px;font-size:13px;color:var(--mute,#506964)}
+#moving h2{margin-top:14px}#moving h2:first-child{margin-top:0}#moving p{font-size:13px}dl{display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin:10px 0;font-size:14px}dd{margin:0;color:var(--accent,#006861);font-weight:600;text-align:right}
+#timeline{margin-bottom:12px}#timeline #time{margin:2px 0 2px 76px;width:calc(100% - 78px)}.legend{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:12px}.legend span:before{content:'';display:inline-block;width:18px;border-top:3px solid var(--accent,#006c68);vertical-align:middle;margin-right:5px}.legend span:nth-child(2):before{border-color:var(--rose,#953b61);border-top-style:dashed}.legend span:nth-child(3):before{border-color:var(--gold,#a86400)}.legend span:nth-child(4):before{border-color:var(--blue,#4c5f9e);border-top-style:dotted}
 #tracks{font-size:11px}[hidden]{display:none!important}
 @media(max-width:940px){.top{display:block}#sites{grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 0}#sites button{padding:6px}#sites b{font-size:16px}}
 @media(max-width:760px){body{padding:0 3% 25px}header{padding:9px 0}nav{gap:3px}nav a,nav b{font-size:12px;padding:5px}.grid{display:flex;flex-direction:column;gap:10px}section{order:-1}section,aside{padding:10px}#controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}label{font-size:12px}#sites b{font-size:14px}#sites button span{font-size:11px}.presets{gap:5px}.presets button{padding:7px;font-size:12px}.choose{display:block}.choose>b{display:block;margin-bottom:4px}dl{grid-template-columns:1fr auto 1fr auto}#tract{max-height:250px}#area{height:120px}}
 </style><link rel="stylesheet" href="../audio/panel.css">
 </head><body>
-<header><div class="dance-name"><strong>DANCE</strong><span>Dynamic Articulatory Network and Coordination Environment</span></div><nav><a href="../index.html">Home</a><a href="../gl02/index.html">Phrase boundaries</a><a href="../gl03/index.html">Sharing the jaw</a><b>Vocal tract shape</b></nav></header>
+<header><div class="dance-name"><strong>DANCE</strong><span>Dynamic Articulatory Network and Coordination Environment</span></div><nav><a href="../index.html">Home</a><a href="../gl02/index.html">Phrase boundaries</a><a href="../gl03/index.html">Sharing the jaw</a><b>Vocal tract shape</b></nav><label id="labTheme">Theme <select></select></label></header>
 <main><div class="tag">SCHEMATIC MODEL</div>
 <h1>Vocal tract shape</h1>
 <p>Where does the airway narrow? Hold a posture, or run a word from the score engine and watch its gestures move the tract.</p>
@@ -73,4 +75,4 @@ details{margin-top:16px}summary{font-weight:600;cursor:pointer}
 <script src="../engine/planner.js?v=link-2"></script><script src="../engine/dynamics.js?v=link-4"></script>
 <script src="geometry.js?v=link-4"></script><script src="link.js?v=link-3"></script><script src="words.js?v=link-2"></script>
 <script src="../scope/data.js"></script><script src="../scope/view.js"></script><script src="../scope/posture.js"></script>
-<script src="app.js?v=link-3"></script></body></html>
+<script src="app.js?v=themes-1"></script></body></html>

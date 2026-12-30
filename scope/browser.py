@@ -7,17 +7,43 @@ with sync_playwright() as pw:
     page=browser.new_page()
     errors=[]
     page.on('pageerror',lambda error: errors.append(str(error)))
+    picker=page.locator('#labTheme select')
+    page.goto((root/'index.html').as_uri())
+    picker.select_option('warm')
+    page.locator('a.start').click()
+    assert 'start=neutral' in page.url
+    expect(picker).to_have_value('warm')
+    page.reload()
+    expect(picker).to_have_value('warm')
     for lab in ['gl02','gl03','gl04','gl05','gl06','gl07','scope']:
         page.goto((root/lab/'index.html').as_uri())
         expect(page.locator('#scene')).to_be_visible()
         for width in [390,1200]:
             page.set_viewport_size({'width':width,'height':850})
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),lab
-        page.click('#theme')
-        expect(page.locator('#theme')).to_have_text('Light lab')
         before=page.input_value('#scrub')
-        page.click('#next')
-        assert int(page.input_value('#scrub'))==int(before)+1
+        print('Checking',lab,'at sample',before,flush=True)
+        for theme,background,surface in [
+            ('dark','rgb(9, 27, 30)','rgb(16, 37, 41)'),
+            ('warm','rgb(246, 232, 197)','rgb(255, 249, 233)'),
+            ('default',None,'rgb(255, 254, 250)')]:
+            picker.select_option(theme)
+            expect(page.locator('html')).to_have_attribute('data-theme',theme)
+            if background:
+                expect(page.locator('body')).to_have_css('background-color',background)
+            expect(page.locator('#motion details')).to_have_css('background-color',surface)
+            if lab=='gl02' and theme=='dark':
+                assert page.locator('#plot').evaluate('''canvas => {
+                    const ctx = canvas.getContext('2d');
+                    const pixels = ctx.getImageData(0,0,canvas.width,canvas.height).data;
+                    return pixels.some((v,i) => i%4===0 && v===105 &&
+                        pixels[i+1]===230 && pixels[i+2]===204 && pixels[i+3]===255);
+                }''')
+            assert not errors,(lab,theme,errors)
+            expect(page.locator('#scrub')).to_have_value(before)
+        page.get_by_role('button', name='Next sample',exact=True).click()
+        assert not errors,(lab,errors)
+        expect(page.locator('#scrub')).to_have_value(str(int(before)+1))
         if lab!='gl07':
             page.select_option('#metric','speed')
             expect(page.locator('#motionRead')).to_contain_text('mm/s')

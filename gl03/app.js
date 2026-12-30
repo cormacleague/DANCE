@@ -11,7 +11,7 @@ function inspect(){
   const width=el('tube').clientWidth;
   el('tube').innerHTML=[a,b].map((m,i)=>{
     const points=m.rows.map(v=>((v.i+.5)*width/m.rows.length)+','+(81-v.area*.14)).join(' ');
-    return '<polyline fill="none" stroke-width="2.4" stroke="'+(i?'#5544b0':'#006c68')+'" stroke-dasharray="'+(i?'7 4':'none')+'" points="'+points+'"/>';
+    return '<polyline fill="none" stroke-width="2.4" stroke="'+(i?'var(--violet,#5544b0)':'var(--accent,#006c68)')+'" stroke-dasharray="'+(i?'7 4':'none')+'" points="'+points+'"/>';
   }).join('');
   el('aperture').textContent='Lip gap · controlled '+a.rows.at(-1).gap.toFixed(2)+' mm · released '+b.rows.at(-1).gap.toFixed(2)+' mm';
   el('read').textContent+='   ·   Released jaw '+r.freeJaw.toFixed(2);
@@ -20,11 +20,11 @@ function inspect(){
 const x=t=>44+t*(chart.clientWidth-58)/600;
 function draw(){
   const width=chart.clientWidth;
-  const teal='#006c68',rose='#953b61',gold='#875100';
-  const label=(x,y,s)=>'<text x="'+x+'" y="'+y+'" fill="#435e5e" font-size="12">'+s+'</text>';
+  const teal='var(--accent,#006c68)',rose='var(--rose,#953b61)',gold='var(--gold,#875100)';
+  const label=(x,y,s)=>'<text x="'+x+'" y="'+y+'" fill="var(--mute,#435e5e)" font-size="12">'+s+'</text>';
   let svg='';
   for(let t=0;t<=600;t+=width<450?150:100){
-    svg+='<path d="M'+x(t)+' 5V350" stroke="#dde6e2"/>'+label(x(t)-9,367,t);
+    svg+='<path d="M'+x(t)+' 5V350" stroke="var(--grid,#dde6e2)"/>'+label(x(t)-9,367,t);
   }
   svg+=label(1,367,'ms');
   for(const [name,start,y,color] of [['Lips',120,8,teal],['Tip',120+p.lag,33,rose]]){
@@ -34,7 +34,7 @@ function draw(){
     svg+=label(0,base-110,title);
     for(const v of [0,max/2,max]){
       const y=base-98*v/max;
-      svg+=label(3,y+4,v)+'<path d="M44 '+y+'H'+x(600)+'" stroke="#dce5e1"/>';
+      svg+=label(3,y+4,v)+'<path d="M44 '+y+'H'+x(600)+'" stroke="var(--grid,#dce5e1)"/>';
     }
     for(const [key,color,dash] of series){
       const points=result.rows.map(r=>x(r.t).toFixed(2)+','+(base-98*r[key]/max).toFixed(2)).join(' ');
@@ -43,9 +43,9 @@ function draw(){
   }
   plot(190,6,'Lip closure and tip elevation (mm)',[['lip',teal,'none'],['tip',rose,'none']]);
   plot(350,Math.ceil(Math.max(...result.rows.flatMap(r=>[r.jaw,r.fit,r.fixed,r.freeJaw]))*2)/2,
-    'Jaw displacement (mm)',[['jaw',teal,'none'],['freeJaw','#5544b0','11 4'],['fixed',rose,'7 5'],['fit',gold,'2 4']]);
+    'Jaw displacement (mm)',[['jaw',teal,'none'],['freeJaw','var(--violet,#5544b0)','11 4'],['fixed',rose,'7 5'],['fit',gold,'2 4']]);
   chart.setAttribute('height',378);
-  chart.innerHTML=svg+'<path id="marker" d="M0 0V350" stroke="#183b3c"/>';
+  chart.innerHTML=svg+'<path id="marker" d="M0 0V350" stroke="var(--ink,#183b3c)"/>';
   inspect();
 }
 function update(){

@@ -16,7 +16,7 @@ const MeasurePanel=(()=>{
   const time=i=>+(data.start+i*data.dt).toFixed(6);
   const id=(i,k)=>'measure'+i+k;
   const item=(i,k)=>$(id(i,k));
-  const text=(x,y,s,anchor='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="#415b59" font-size="12">'+s+'</text>';
+  const text=(x,y,s,anchor='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="var(--mute,#415b59)" font-size="12">'+s+'</text>';
   function chart(i,w){
     const s=w.summary,sign=s.direction==='rise'?1:-1;
     const X=t=>12+416*(t-s.start_ms)/(s.end_ms-s.start_ms);
@@ -28,7 +28,7 @@ const MeasurePanel=(()=>{
       svg+='<rect x="'+X(s.onset_ms)+'" y="28" width="'+(X(s.offset_ms)-X(s.onset_ms))+'" height="116" rx="3" fill="var(--tone)" opacity=".09"/>';
     svg+='<path d="M12 '+Y(0)+'H428" stroke="#839a93"/>';
     if(s.threshold_mm_s!=null)
-      svg+='<path d="M12 '+Y(s.threshold_mm_s)+'H428" stroke="#ad691f" stroke-width="1.5" stroke-dasharray="5 4"/>';
+      svg+='<path d="M12 '+Y(s.threshold_mm_s)+'H428" stroke="var(--gold,#ad691f)" stroke-width="1.5" stroke-dasharray="5 4"/>';
     const points=[],step=Math.ceil(vel.length/900);
     for(let j=0;j<vel.length;j+=step){
       let a=j,b=j;
@@ -40,11 +40,11 @@ const MeasurePanel=(()=>{
     svg+='<polyline points="'+points.join(' ')+'" stroke="var(--tone)" stroke-width="2.3" fill="none"/>';
     for(const [label,t,v] of [['onset',s.onset_ms,s.threshold_mm_s],['peak',s.peak_ms,s.peak_speed_mm_s],['offset',s.offset_ms,s.threshold_mm_s]]){
       if(t==null)continue;
-      svg+='<circle cx="'+X(t)+'" cy="'+Y(v)+'" r="4" fill="'+(label==='peak'?'var(--tone)':'#ad691f')+'"><title>'+label+' '+fmt(t,'ms')+'</title></circle>';
+      svg+='<circle cx="'+X(t)+'" cy="'+Y(v)+'" r="4" fill="'+(label==='peak'?'var(--tone)':'var(--gold,#ad691f)')+'"><title>'+label+' '+fmt(t,'ms')+'</title></circle>';
     }
     svg+=text(12,16,'Directional velocity (mm/s)')+text(428,16,'Peak '+fmt(s.peak_speed_mm_s),'end')+
       text(12,162,fmt(s.start_ms,'ms'))+text(428,162,fmt(s.end_ms,'ms'),'end');
-    item(i,'chart').innerHTML=svg+'<path stroke="#233f43" stroke-width="1.5" id="'+id(i,'cursor')+'"/>';
+    item(i,'chart').innerHTML=svg+'<path stroke="var(--ink,#233f43)" stroke-width="1.5" id="'+id(i,'cursor')+'"/>';
   }
   function cursor(index){
     if(!windows)return;

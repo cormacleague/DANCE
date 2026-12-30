@@ -5,7 +5,7 @@ let p={...defaults}, trial, animation, resume=false;
 const labels={common:'Shared half-time',tip:'Tip half-time',lip:'Lip half-time',delay:'Lip onset delay',pause:'Pause duration'};
 const models={step:'Instantaneous',shared:'Shared',distributed:'Independent'};
 const fixed=n=>n.toFixed(2), signed=n=>(n>0?'+':'')+fixed(n);
-const line=(x,y,u,v,stroke='#cedbd5',dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+stroke+'" stroke-dasharray="'+dash+'"/>';
+const line=(x,y,u,v,stroke='var(--grid,#cedbd5)',dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+stroke+'" stroke-dasharray="'+dash+'"/>';
 const text=(x,y,s,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+s+'</text>';
 const X=t=>50+570*(t+250)/1850;
 const Y=q=>171-145*q;
@@ -47,16 +47,16 @@ function render(t=p.pause){
   const end=trial.rows[p.pause+250];
   $('predictions').innerHTML=Object.entries(models).map(([m,label])=>'<tr class="'+(m===p.model?'selected':'')+'"><td>'+label+'</td><td>'+
     fixed(end[m+'_tip_mm'])+'</td><td>'+fixed(end[m+'_lip_mm'])+'</td></tr>').join('');
-  let chart='<rect x="'+X(0)+'" y="26" width="'+(X(p.pause)-X(0))+'" height="145" fill="#f6e8d6"/>';
+  let chart='<rect x="'+X(0)+'" y="26" width="'+(X(p.pause)-X(0))+'" height="145" fill="var(--highlight,#f6e8d6)"/>';
   for(const q of [0,.5,1])chart+=line(50,Y(q),620,Y(q))+text(44,Y(q)+5,q*100+'%','end');
   for(const x of [-250,0,400,800,1200,1600])chart+=text(X(x),194,x);
-  chart+=line(X(0),20,X(0),177,'#76552d','4 4')+text(X(0),14,'Cue')+text(620,214,'ms','end');
+  chart+=line(X(0),20,X(0),177,'var(--gold,#76552d)','4 4')+text(X(0),14,'Cue')+text(620,214,'ms','end');
   const key=k=>p.model+'_'+k+'_fraction';
   for(const k of ['tip','lip']){
     const points=trial.rows.filter(r=>r.time_ms%5===0||r.time_ms===-1).map(r=>X(r.time_ms)+','+Y(r[key(k)]));
-    chart+=curve(points,k==='lip'?'#aa3c63':'#00796d',k==='lip'?'6 6':'');
+    chart+=curve(points,k==='lip'?'var(--rose,#aa3c63)':'var(--accent,#00796d)',k==='lip'?'6 6':'');
   }
-  $('chart').innerHTML=chart+'<path id="cursor" stroke="#163d40" stroke-width="2" d="M0 22V175"/>';
+  $('chart').innerHTML=chart+'<path id="cursor" stroke="var(--ink,#163d40)" stroke-width="2" d="M0 22V175"/>';
   const [a,b]=people[p.speaker];
   const xy=(tip,lip)=>[65+220*(lip-Math.min(b[0],b[2]))/Math.abs(b[0]-b[2]),199-158*(tip-Math.min(a[0],a[2]))/Math.abs(a[0]-a[2])];
   const en=xy(a[0],b[0]),fr=xy(a[2],b[2]);
@@ -65,13 +65,13 @@ function render(t=p.pause){
     path+=text(x,230,fixed(x===65?Math.min(b[0],b[2]):Math.max(b[0],b[2])))+
       text(49,y+4,fixed(y<100?Math.max(a[0],a[2]):Math.min(a[0],a[2])),'end');
   }
-  if(p.model!=='step')path+=curve(trial.rows.filter(r=>r.time_ms%5===0).map(r=>xy(r[p.model+'_tip_mm'],r[p.model+'_lip_mm']).join(',')),'#287f75');
-  path+=line(...fr,...en,'#5a526c','5 4');
+  if(p.model!=='step')path+=curve(trial.rows.filter(r=>r.time_ms%5===0).map(r=>xy(r[p.model+'_tip_mm'],r[p.model+'_lip_mm']).join(',')),'var(--accent,#287f75)');
+  path+=line(...fr,...en,'var(--violet,#5a526c)','5 4');
   for(const [name,[x,y]] of [['FR',fr],['EN',en]]){
-    path+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#183936"/>'+text(x+(x<100?18:-18),y+(y<100?-10:-13),name);
+    path+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="var(--ink,#183936)"/>'+text(x+(x<100?18:-18),y+(y<100?-10:-13),name);
   }
-  if(p.speaker===21)path+='<path d="M65 34l7 7 -7 7 -7 -7Z" fill="#a64464"/>'+text(78,46,'Mixed reference','start');
-  $('path').innerHTML=path+'<circle id="dot" r="8" fill="#e2a13a" fill-opacity=".7" stroke="#593914" stroke-width="2"/>';
+  if(p.speaker===21)path+='<path d="M65 34l7 7 -7 7 -7 -7Z" fill="var(--rose,#a64464)"/>'+text(78,46,'Mixed reference','start');
+  $('path').innerHTML=path+'<circle id="dot" r="8" fill="#e2a13a" fill-opacity=".7" stroke="var(--gold,#593914)" stroke-width="2"/>';
   trial.xy=xy;
   Motion.set({...MotionData.setting(trial,people),time:t,seek,stop});
   seek(t);
