@@ -143,6 +143,11 @@ with sync_playwright() as pw:
     page.click('a[href="../gl04/index.html"]')
     expect(page.locator('h1')).to_have_text('Vocal tract geometry')
     page.set_viewport_size({'width': 390, 'height': 844})
+    page.goto((ROOT / 'index.html').as_uri())
+    page.click('a[href="#about"]')
+    expect(page.locator('#about')).to_be_in_viewport()
+    assert page.locator('#about .refs li').count() == 8
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     open_lab('gl04')
     check_audio(900)
     page.get_by_role('button', name='Rounded lips').click()
