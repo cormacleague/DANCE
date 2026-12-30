@@ -1,0 +1,260 @@
+{
+ "items": 1109,
+ "tokens": 87,
+ "items_with_tokens": 45,
+ "sentences": 45,
+ "neither_active_samples": 0,
+ "samples": 1888,
+ "jaw_noise_mm": 0.1332,
+ "threshold_mm": 0.5,
+ "rmse_mm": {
+  "constant": 1.362,
+  "held": 1.255,
+  "released": 1.314,
+  "regression": 1.229
+ },
+ "bias_mm": {
+  "constant": 0.04852,
+  "held": 0.3035,
+  "released": 0.1809,
+  "regression": 0.2095
+ },
+ "versus_constant": {
+  "held": {
+   "gain_mm": 0.1073,
+   "interval_mm": [
+    0.04765,
+    0.167
+   ],
+   "tokens_better": 59,
+   "verdict": "no demonstrated advantage"
+  },
+  "released": {
+   "gain_mm": 0.04823,
+   "interval_mm": [
+    0.01514,
+    0.0815
+   ],
+   "tokens_better": 55,
+   "verdict": "no demonstrated advantage"
+  },
+  "regression": {
+   "gain_mm": 0.1334,
+   "interval_mm": [
+    0.05992,
+    0.2061
+   ],
+   "tokens_better": 61,
+   "verdict": "no demonstrated advantage"
+  }
+ },
+ "parameters": [
+  {
+   "fold": 0,
+   "model": "constant",
+   "slopes": [
+    0.02705
+   ]
+  },
+  {
+   "fold": 0,
+   "model": "held",
+   "h": 9.801
+  },
+  {
+   "fold": 0,
+   "model": "released",
+   "h": 14.66
+  },
+  {
+   "fold": 0,
+   "model": "regression",
+   "slopes": [
+    -0.0144,
+    0.1795
+   ]
+  },
+  {
+   "fold": 1,
+   "model": "constant",
+   "slopes": [
+    0.03984
+   ]
+  },
+  {
+   "fold": 1,
+   "model": "held",
+   "h": 8.103
+  },
+  {
+   "fold": 1,
+   "model": "released",
+   "h": 11.7
+  },
+  {
+   "fold": 1,
+   "model": "regression",
+   "slopes": [
+    -0.005938,
+    0.191
+   ]
+  },
+  {
+   "fold": 2,
+   "model": "constant",
+   "slopes": [
+    0.009939
+   ]
+  },
+  {
+   "fold": 2,
+   "model": "held",
+   "h": 11.33
+  },
+  {
+   "fold": 2,
+   "model": "released",
+   "h": 19.89
+  },
+  {
+   "fold": 2,
+   "model": "regression",
+   "slopes": [
+    -0.02687,
+    0.1754
+   ]
+  },
+  {
+   "fold": 3,
+   "model": "constant",
+   "slopes": [
+    0.02845
+   ]
+  },
+  {
+   "fold": 3,
+   "model": "held",
+   "h": 9.006
+  },
+  {
+   "fold": 3,
+   "model": "released",
+   "h": 13.95
+  },
+  {
+   "fold": 3,
+   "model": "regression",
+   "slopes": [
+    -0.01624,
+    0.1891
+   ]
+  },
+  {
+   "fold": 4,
+   "model": "constant",
+   "slopes": [
+    0.02964
+   ]
+  },
+  {
+   "fold": 4,
+   "model": "held",
+   "h": 12.29
+  },
+  {
+   "fold": 4,
+   "model": "released",
+   "h": 16.35
+  },
+  {
+   "fold": 4,
+   "model": "regression",
+   "slopes": [
+    -0.002948,
+    0.1328
+   ]
+  }
+ ],
+ "held_minus_regression": {
+  "gain_mm": -0.02613,
+  "interval_mm": [
+   -0.06107,
+   0.01074
+  ]
+ },
+ "with_intercept": {
+  "rmse_mm": {
+   "constant": 1.371,
+   "held": 1.186,
+   "released": 1.294,
+   "regression": 1.187
+  },
+  "versus_constant": {
+   "held": {
+    "gain_mm": 0.1852,
+    "interval_mm": [
+     0.09033,
+     0.2675
+    ],
+    "tokens_better": 59
+   },
+   "released": {
+    "gain_mm": 0.07692,
+    "interval_mm": [
+     0.03697,
+     0.1153
+    ],
+    "tokens_better": 62
+   },
+   "regression": {
+    "gain_mm": 0.1844,
+    "interval_mm": [
+     0.08921,
+     0.2668
+    ],
+    "tokens_better": 59
+   }
+  }
+ },
+ "other_folds_gain_range_mm": {
+  "held": [
+   0.09655,
+   0.1184
+  ],
+  "released": [
+   0.03308,
+   0.04962
+  ],
+  "regression": [
+   0.1289,
+   0.15
+  ]
+ },
+ "shuffled_control": {
+  "tokens": 85,
+  "real_gain": {
+   "held": 0.1066,
+   "released": 0.04256,
+   "regression": 0.1346
+  },
+  "shuffled_gain": {
+   "held": 0.05108,
+   "released": 0.01579,
+   "regression": 0.04959
+  },
+  "shuffled_range": {
+   "held": [
+    0.02383,
+    0.08444
+   ],
+   "released": [
+    -0.00181,
+    0.03172
+   ],
+   "regression": [
+    0.01751,
+    0.08215
+   ]
+  }
+ }
+}

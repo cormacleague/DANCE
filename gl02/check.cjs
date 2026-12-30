@@ -35,4 +35,23 @@ for(const width of [25,80,100]) for(const duration of [40,80,110]){
   close(m.at(m.physical(center)).rate,1-alpha);
   if(alpha>0) assert(1-alpha < 1/(1+alpha));
 }
+// Ramps with slowing. The page reads the reference to the end of the slower trial.
+let extended=0;
+for(const alpha of [.4,.5,.8]) for(const center of [100,140,180])
+for(const width of [25,80,100]) for(const duration of [40,80,110]) for(const ramp of [1,10,20]){
+  const trial=simulate({...base,alpha,center,width,duration,ramp});
+  const reference=simulate({...base,duration,ramp});
+  const end=Math.ceil((trial.e[3]+160)/50)*50;
+  if(end>=reference.e[3]+220) extended++;
+  for(const m of [trial,reference]){
+    const a=m.at(end), b=m.at(end+500), off=m.at(m.e[3]);
+    assert([a.z,a.v,b.z,b.v].every(Number.isFinite));
+    // After the last offset only the 24 rad/s return acts, which has an exact answer.
+    const h=(end-m.e[3])/1000, k=off.v+24*off.z;
+    close(a.z,(off.z+k*h)*Math.exp(-24*h),1e-4);
+    assert(Math.abs(b.z)<.01);
+  }
+}
+assert(extended>0);
+console.log('PASS GL-02 ramps with slowing to the end of the plot (243 settings, '+extended+' past the initial grid)');
 console.log('PASS GL-02 clock, event continuity, allocation and step response (81 settings)');

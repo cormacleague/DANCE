@@ -56,6 +56,8 @@ function simulate(p,dt=.05){
  function at(t){
   let i=0;while(i<4&&t>=e[i])i++;
   const s=score(t),a=ramp?activation(s):i%2,n=Math.floor(t/dt);
+  // A slower trial can ask for times past the initial grid, so extend it as needed.
+  if(ramp)while(grid.length<=n)grid.push(advance(grid[grid.length-1],(grid.length-1)*dt,dt));
   const [z,v]=ramp?advance(grid[n],n*dt,t-n*dt):step(...starts[i],a?6:0,a?omega:24,(t-(e[i-1]||0))*.001);
   const pi=Math.abs(s-center)<width?Math.cos(Math.PI*(s-center)/(2*width))**2:0;
   const jaw=z/(2*cost+1),lip=cost*jaw;
@@ -96,12 +98,12 @@ function update(){
  end=Math.ceil((trial.e[3]+160)/50)*50;cursor.max=end;
  const measures=m=>[m.e[1]-m.e[0],m.e[2]-m.e[1],m.e[3]-m.e[2],m.at(m.e[1]).z,m.at(m.e[1]).jaw,...movement(m,0),...movement(m,1)];
  let a=measures(ref),b=measures(trial);
- $('metrics').innerHTML=['First activation (ms)','Inactive interval (ms)','Second activation (ms)','Closure at first offset (mm)','Jaw at first offset (mm)',...[1,2].flatMap(i=>['Peak (mm/s)','Excursion (mm)','Peak / excursion (s⁻¹)','Closing time (ms)'].map(s=>i+' · '+s))].map((l,i)=>'<tr><td>'+l+'</td><td>'+f(a[i])+'</td><td>'+f(b[i])+'</td><td>'+f(a[i]==null||b[i]==null?null:b[i]-a[i])+'</td></tr>').join('');
+ $('metrics').innerHTML=['First activation (ms)','Inactive interval (ms)','Second activation (ms)','Lip closure at first offset (mm)','Jaw raising at first offset (mm)',...[1,2].flatMap(i=>['Peak (mm/s)','Excursion (mm)','Peak / excursion (s⁻¹)','Closing time (ms)'].map(s=>i+' · '+s))].map((l,i)=>'<tr><td>'+l+'</td><td>'+f(a[i])+'</td><td>'+f(b[i])+'</td><td>'+f(a[i]==null||b[i]==null?null:b[i]-a[i])+'</td></tr>').join('');
  draw()
 }
 function draw(){
  const t=+cursor.value,d=trial.at(t);
- $('read').textContent='Trial at '+t+' ms   ·   Score '+f(d.s)+' ms   ·   Clock '+f(d.rate)+'×   ·   Closure '+f(d.z)+' mm   ·   Velocity '+f(d.v)+' mm/s   ·   Jaw '+f(d.jaw)+' mm';
+ $('read').textContent='Trial at '+t+' ms   ·   Score '+f(d.s)+' ms   ·   Clock '+f(d.rate)+'×   ·   Lip closure '+f(d.z)+' mm   ·   Closing velocity '+f(d.v)+' mm/s   ·   Jaw raising '+f(d.jaw)+' mm';
  const W=plot.clientWidth,H=plot.clientHeight,R=devicePixelRatio||1,L=46,B=W-10,h=(H-24)/4,X=i=>L+i/end*(B-L);
  plot.width=W*R;plot.height=H*R;const c=plot.getContext('2d');c.scale(R,R);c.font='11px system-ui';
  function line(x,y,u,v,color){c.strokeStyle=color;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
@@ -109,7 +111,7 @@ function draw(){
  const tick=W<500?100:50;
  for(let i=0;i<=end;i+=tick){line(X(i),0,X(i),H-24,'#e3eae8');c.fillStyle='#48656a';c.textAlign='center';c.fillText(i,X(i),H-6)}
  line(X(trial.physical(140)),0,X(trial.physical(140)),H-24,'#c99030');
- [['a','Activation',0,1],['z','Closure · mm',0,6.5],['v','Velocity · mm/s',-100,160],['jaw','Jaw · mm',0,2.2]].forEach(([key,name,low,hi],j)=>{
+ [['a','Activation',0,1],['z','Lip closure · mm',0,6.5],['v','Closing velocity · mm/s',-100,160],['jaw','Jaw raising · mm',0,2.2]].forEach(([key,name,low,hi],j)=>{
  const Y=v=>j*h+21+(hi-v)/(hi-low)*(h-29);
  c.fillStyle='#24484c';c.textAlign='left';c.fillText(name,1,j*h+13);c.textAlign='right';
  for(const v of new Set([low,0,hi])){c.fillText(v,L-6,Y(v)+3);line(L,Y(v),B,Y(v),'#dce6e4')}

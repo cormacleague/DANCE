@@ -1,0 +1,22 @@
+{
+  "schema": "DANCE-score/1",
+  "model": "TD-linear/1",
+  "title": "Synthetic overlap: lips and tongue tip share the jaw, two lip targets blend, one slow region",
+  "duration_ms": 500,
+  "articulators": [
+    {"id": "UL", "cost": 1, "omega": 24},
+    {"id": "LL", "cost": 1, "omega": 24},
+    {"id": "JAW", "cost": 3, "omega": 18},
+    {"id": "TT", "cost": 1, "omega": 24}
+  ],
+  "tasks": [
+    {"id": "LC", "map": {"UL": 1, "LL": 1, "JAW": 1}},
+    {"id": "TTE", "map": {"TT": 1, "JAW": 1}}
+  ],
+  "gestures": [
+    {"id": "close", "task": "LC", "target": 6, "omega": 40, "on": 50, "off": 170, "ramp": 20},
+    {"id": "open", "task": "LC", "target": -3, "omega": 25, "weight": 2, "on": 140, "off": 300, "ramp": 30},
+    {"id": "tip", "task": "TTE", "target": 4, "omega": 40, "on": 100, "off": 220}
+  ],
+  "clock": [{"alpha": 0.4, "center": 200, "width": 60}]
+}

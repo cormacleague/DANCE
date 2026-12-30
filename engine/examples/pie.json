@@ -1,0 +1,65 @@
+{
+  "schema": "DANCE-graph/1",
+  "model": "PHASE/1",
+  "title": "pie, synthetic. Lip closure in phase with the vowel, glide half a cycle later",
+  "lead_ms": 50,
+  "duration_ms": 700,
+  "articulators": [
+    {"id": "UL", "cost": 1, "omega": 24},
+    {"id": "LL", "cost": 1, "omega": 24},
+    {"id": "JAW", "cost": 3, "omega": 18},
+    {"id": "TB", "cost": 1, "omega": 18},
+    {"id": "TBX", "cost": 1, "omega": 18},
+    {"id": "TT", "cost": 1, "omega": 24},
+    {"id": "GLO", "cost": 1, "omega": 30}
+  ],
+  "tasks": [
+    {"id": "LC", "map": {"UL": 1, "LL": 1, "JAW": 1}},
+    {"id": "TBH", "map": {"TB": 1, "JAW": 1}},
+    {"id": "TBF", "map": {"TBX": 1}},
+    {"id": "TTE", "map": {"TT": 1, "JAW": 1}},
+    {"id": "GLW", "map": {"GLO": 1}}
+  ],
+  "oscillators": [
+    {
+      "id": "P",
+      "hz": 3,
+      "start_lag_deg": 0,
+      "gestures": [
+        {"id": "p_close", "task": "LC", "target": 13, "omega": 50, "on_deg": 0, "off_deg": 120, "ramp": 10},
+        {"id": "p_open", "task": "LC", "target": 0, "omega": 50, "on_deg": 120, "off_deg": 220, "ramp": 10}
+      ]
+    },
+    {
+      "id": "H",
+      "hz": 3,
+      "start_lag_deg": 60,
+      "gestures": [
+        {"id": "spread", "task": "GLW", "target": 8, "omega": 50, "on_deg": 0, "off_deg": 120, "ramp": 15}
+      ]
+    },
+    {
+      "id": "A",
+      "hz": 3,
+      "start_lag_deg": 0,
+      "gestures": [
+        {"id": "a_low", "task": "TBH", "target": -10, "omega": 25, "on_deg": 0, "off_deg": 200, "ramp": 20},
+        {"id": "a_back", "task": "TBF", "target": -5, "omega": 25, "on_deg": 0, "off_deg": 200, "ramp": 20}
+      ]
+    },
+    {
+      "id": "I",
+      "hz": 3,
+      "start_lag_deg": 170,
+      "gestures": [
+        {"id": "i_high", "task": "TBH", "target": 6, "omega": 25, "on_deg": 0, "off_deg": 220, "ramp": 20},
+        {"id": "i_front", "task": "TBF", "target": 8, "omega": 25, "on_deg": 0, "off_deg": 220, "ramp": 20}
+      ]
+    }
+  ],
+  "couplings": [
+    {"from": "A", "to": "P", "lag_deg": 0, "strength": 10},
+    {"from": "P", "to": "H", "lag_deg": 60, "strength": 10},
+    {"from": "A", "to": "I", "lag_deg": 180, "strength": 10}
+  ]
+}

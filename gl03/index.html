@@ -25,7 +25,7 @@ details{margin-top:16px}summary{font-weight:600;cursor:pointer}details p{margin:
 <div class="grid"><aside>
 <div class="line"><h2>Gesture timing</h2><button id="reset">Reset</button></div>
 <div class="span buttons"><button data-lag="-50">Tip leads</button><button data-lag="0">Together</button><button data-lag="50">Tip lags</button></div>
-<div class="span"><label for="lag">Tip onset relative to lips <output id="olag"></output></label><input type="range" id="lag" min="-100" max="100" value="50"></div>
+<div class="span"><label for="lag">Tongue tip onset relative to lips <output id="olag"></output></label><input type="range" id="lag" min="-100" max="100" value="50"></div>
 <div><label for="duration">Duration <output id="oduration"></output></label><input type="range" id="duration" min="50" max="150" value="100"></div>
 <div><label for="cost">Jaw cost <output id="ocost"></output></label><input type="range" id="cost" min="1" max="10" value="3"></div>
 <hr><div class="span"><h2>Try “Together”</h2><p id="insight"></p><p>The fixed share comes from a lip-only model. The refit uses this trial’s entire jaw trace, so it cannot test prediction on new data.</p></div>
@@ -39,6 +39,6 @@ details{margin-top:16px}summary{font-weight:600;cursor:pointer}details p{margin:
 </section></div>
 <details><summary>How the model works</summary>
 <p>Two targets share one jaw. Lip closure is 6 mm and tongue tip elevation is 4 mm. Both use the same critically damped response (40 rad/s), including the return to zero. The colored bars show target intervals. Movement can persist after a bar ends.</p>
-<p>For lip closure L, tip elevation T, and jaw cost h, the shared jaw is (L + 2T)/(3 + 2h). The other articulators can compensate in either direction. Even outside a target interval, its task remains controlled toward zero. Lag is prescribed. No timing planner, contact, or anatomical geometry is included.</p>
+<p>For lip closure L, tip elevation T, and jaw cost h, the shared jaw is (L + 2T)/(3 + 2h). The other articulators can compensate in either direction. Even outside a target interval, its task remains controlled toward zero. Saltzman &amp; Munhall (1989) release idle tasks instead, and a score run in the DANCE engine does too. Lag is prescribed. No timing planner, contact, or anatomical geometry is included.</p>
 <p id="shares"></p><p><a href="https://github.com/cormacleague/DANCE/blob/main/docs/sharing.md">Equations, baselines, and limitations</a> · <a href="https://github.com/cormacleague/DANCE">Source</a></p></details>
 </main><script src="../audio/engine.js"></script><script src="../audio/panel.js"></script><script src="model.js"></script><script src="app.js?v=neutral"></script></body></html>

@@ -61,10 +61,12 @@ function profile(){
     line(hinge,chin,'#9a8665',6)+'<circle cx="'+hinge[0]+'" cy="'+hinge[1]+'" r="7" fill="#fff" stroke="#9a8665" stroke-width="3"/>'+
     line(start,end,'#ba6702',4)+[start,end].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="#ba6702"/>').join('')+
     label(234,30,'Palate')+label(192,136,'Tongue')+label(260,192+3*p.jaw,'Jaw')+
-    label(71,322,'Glottis')+label(top[0]+9,55,'Lips')+label(12,219,'Pharynx')+
+    label(71,322,'Glottis')+label(top[0]+9,top[1]+4,'Upper lip')+label(last[0]+9,Math.max(last[1]+4,top[1]+20),'Lower lip')+label(12,219,'Pharynx')+
     line([286,276],[315,276],'#b3ddd8',9)+label(322,281,'Airway')+
     line([286,301],[315,301],'#ba6702',3)+label(322,306,'Section '+(index+1));
 }
+// Exported files keep the short region names.
+const named=r=>({Body:'Tongue body',Tip:'Tongue tip'}[r]??r);
 function areaPlot(){
   const svg=get('area'),w=svg.clientWidth,h=svg.clientHeight;
   const rows=tract.rows,dx=(w-45)/rows.length;
@@ -82,9 +84,9 @@ function areaPlot(){
 function draw(){
   const r=tract.rows[index];
   get('station').value=index+1;
-  get('inspect').textContent=r.region+' · '+r.s.toFixed(1)+' mm from glottis · Gap '+r.gap.toFixed(2)+' mm · Area '+r.area.toFixed(2)+' mm²'+(r.raw<=0?' · Contact':'');
+  get('inspect').textContent=named(r.region)+' · '+r.s.toFixed(1)+' mm from glottis · Gap '+r.gap.toFixed(2)+' mm · Area '+r.area.toFixed(2)+' mm²'+(r.raw<=0?' · Contact':'');
   get('sites').innerHTML=tract.minima.map(a=>'<button class="'+(a.i===index?'active':'')+
-    '" data-index="'+a.i+'">'+a.region+'<b>'+a.gap.toFixed(2)+' mm</b><span>at '+a.s.toFixed(1)+' mm</span></button>').join('');
+    '" data-index="'+a.i+'">'+named(a.region)+'<b>'+a.gap.toFixed(2)+' mm</b><span>at '+a.s.toFixed(1)+' mm</span></button>').join('');
   profile();areaPlot();
 }
 get('sites').onclick=e=>{const b=e.target.closest('button');if(b){index=+b.dataset.index;draw()}};

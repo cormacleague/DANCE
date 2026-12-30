@@ -5,8 +5,8 @@ const chart=el('chart');
 let p,result;
 function inspect(){
   const r=result.rows[+el('time').value];
-  el('read').textContent=r.t+' ms   ·   Lips '+r.lip.toFixed(2)+'   ·   Tip '+r.tip.toFixed(2)+
-    '   ·   Jaw '+r.jaw.toFixed(2)+'   ·   Fixed '+r.fixed.toFixed(2)+'   ·   Refit '+r.fit.toFixed(2);
+  el('read').textContent=r.t+' ms   ·   Lip closure '+r.lip.toFixed(2)+'   ·   Tongue tip '+r.tip.toFixed(2)+
+    '   ·   Jaw raising '+r.jaw.toFixed(2)+'   ·   Fixed share '+r.fixed.toFixed(2)+'   ·   Refitted share '+r.fit.toFixed(2)+' mm';
   el('marker').setAttribute('transform','translate('+x(r.t)+' 0)');
 }
 const x=t=>44+t*(chart.clientWidth-58)/600;
@@ -19,7 +19,7 @@ function draw(){
     svg+='<path d="M'+x(t)+' 5V350" stroke="#dde6e2"/>'+label(x(t)-9,367,t);
   }
   svg+=label(1,367,'ms');
-  for(const [name,start,y,color] of [['Lips',120,8,teal],['Tip',120+p.lag,33,rose]]){
+  for(const [name,start,y,color] of [['Lips',120,8,teal],['Tongue',120+p.lag,33,rose]]){
     svg+=label(0,y+13,name)+'<rect x="'+x(start)+'" y="'+y+'" width="'+(x(p.duration)-44)+'" height="16" rx="3" fill="'+color+'"/>';
   }
   function plot(base,max,title,series){
@@ -33,9 +33,9 @@ function draw(){
       svg+='<polyline fill="none" stroke="'+color+'" stroke-width="2.5" stroke-dasharray="'+dash+'" points="'+points+'"/>';
     }
   }
-  plot(190,6,'Lip closure and tip elevation (mm)',[['lip',teal,'none'],['tip',rose,'none']]);
+  plot(190,6,'Lip closure and tongue tip raising (mm)',[['lip',teal,'none'],['tip',rose,'none']]);
   plot(350,Math.ceil(Math.max(...result.rows.flatMap(r=>[r.jaw,r.fit,r.fixed]))*2)/2,
-    'Jaw displacement (mm)',[['jaw',teal,'none'],['fixed',rose,'7 5'],['fit',gold,'2 4']]);
+    'Jaw raising (mm)',[['jaw',teal,'none'],['fixed',rose,'7 5'],['fit',gold,'2 4']]);
   chart.setAttribute('height',378);
   chart.innerHTML=svg+'<path id="marker" d="M0 0V350" stroke="#183b3c"/>';
   inspect();
