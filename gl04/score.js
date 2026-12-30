@@ -3,12 +3,23 @@
 // the score editor (gl06), but the gestures belong to the score engine. See docs/tract-link.md.
 const ScoreEditor=(()=>{
   const STEP=5, SHORTEST=20, LONGEST=3000;
-  const names={LC:'Lips',TBH:'Tongue height',TBF:'Tongue front',TTE:'Tongue tip',GLW:'Glottis'};
-  const colors={LC:'var(--accent)',TBH:'var(--gold)',TBF:'var(--violet,#7a4a9a)',TTE:'var(--rose,#953b61)',GLW:'var(--mute)'};
+  const L=typeof TractLink==='undefined'?null:TractLink;
+  const names={POSE:'Posture',LC:'Lips',TTE:'Tongue tip',TBH:'Tongue height',TBF:'Tongue front',NAS:'Nose',GLW:'Glottis'};
+  // Consonants as gestures: the closing task, its region in the tract, and what the nose or glottis adds.
+  const consonants={p:['LC',3,'GLW'],b:['LC',3],m:['LC',3,'NAS'],t:['TTE',2,'GLW'],d:['TTE',2],n:['TTE',2,'NAS'],k:['TBH',1,'GLW'],'ɡ':['TBH',1],'ŋ':['TBH',1,'NAS']};
+  const colors={POSE:'var(--blue,#4c5f9e)',NAS:'var(--accent)',LC:'var(--accent)',TBH:'var(--gold)',TBF:'var(--violet,#7a4a9a)',TTE:'var(--rose,#953b61)',GLW:'var(--mute)'};
   // Displacement limits in mm. Negative values open the lips or move the tongue down or back.
-  const limits={LC:[-6,14],TBH:[-12,12],TBF:[-12,12],TTE:[-5,14],GLW:[0,12]};
+  const limits={LC:[-6,14],TBH:[-15,26],TBF:[-12,12],TTE:[-15,26],GLW:[-2,12],NAS:[0,20]};
   const range=(task,target=0)=>{const [a,b]=limits[task]??[-20,20];return [Math.min(a,target),Math.max(b,target)]};
-  const blank=score=>({...structuredClone(score),title:'Blank score',gestures:[]});
+  // An empty score. Its lips and tongue let go faster than in *pie*, and the upper lip moves less: our choices.
+  function blank(score){
+    const s=L.extend({...structuredClone(score),title:'Blank score',gestures:[]});
+    for(const a of s.articulators){if(/^(UL|LL|TT|TB|TBX|GLO)$/.test(a.id))a.omega=50;if(a.id==='UL')a.cost=4}
+    return s;
+  }
+  const isPose=g=>!!L.poseOf(g.id), laneOf=g=>isPose(g)?'POSE':g.task;
+  // The vowel whose posture this is, if any.
+  const vowelOf=p=>Vowels.list.find(v=>L&&Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
   const $=id=>document.getElementById(id);
   const copy=x=>structuredClone(x);
   // apply(score, preview) runs a score and shows it, or throws and leaves the page unchanged.
@@ -34,7 +45,10 @@ const ScoreEditor=(()=>{
       }
       draw();
     }
-    const edit=change=>commit(snapshot(),()=>change(score.gestures[pick]));
+    // A posture is several gestures that move together. Any other gesture stands alone.
+    const mates=g=>{const n=L.poseOf(g.id)?.[1];return n?score.gestures.filter(o=>L.poseOf(o.id)?.[1]===n):[g]};
+    const edit=change=>commit(snapshot(),()=>mates(score.gestures[pick]).forEach(change));
+    const activeAt=(g,t)=>g&&g.on<=t&&t<g.off;
     // One preview per drawn frame, however fast the pointer moves.
     function preview(){
       if(pending)return;
@@ -47,17 +61,21 @@ const ScoreEditor=(()=>{
     }
     const nudge=(g,by,resize)=>resize?place(g,g.on,Math.min(last()-g.on,g.off-g.on+by)):place(g,g.on+by,g.off-g.on);
     const label=g=>{
+      if(isPose(g)){const v=vowelOf(L.readPose(mates(g)));return v?'/'+v.symbol+'/':'posture'}
+      const c=/^con\d+_(\d+)/.exec(g.id);if(c)return Object.keys(consonants)[c[1]]??g.target+' mm';
       const was=original.gestures.find(o=>o.id===g.id);
       return was&&was.target===g.target&&was.task===g.task?g.id.replace(/^[a-z]+_/i,'').replace(/_/g,' '):g.target+' mm';
     };
     function lanes(){
       const box=$('lanes'),end=last(),wide=box.clientWidth-94;
-      const shown=score.tasks.filter(t=>!locked||score.gestures.some(g=>g.task===t.id));
+      const have=new Set(score.tasks.map(t=>t.id.startsWith('P_')?'POSE':t.id));
+      const shown=[...Object.keys(names).filter(id=>have.has(id)),...[...have].filter(id=>!names[id])]
+        .filter(id=>!locked||score.gestures.some(g=>laneOf(g)===id)).map(id=>({id}));
       box.replaceChildren(...shown.map(task=>{
         const lane=document.createElement('div'),levels=[],name=names[task.id]??task.id;
         lane.className='lane';lane.innerHTML='<span></span><div></div>';lane.firstChild.textContent=name;
         const row=lane.lastChild,pos=(on,off)=>'left:'+100*on/end+'%;width:'+100*(Math.min(end,off)-on)/end+'%;';
-        score.gestures.map((g,i)=>[g,i]).filter(([g])=>g.task===task.id).sort(([a],[b])=>a.on-b.on).forEach(([g,i])=>{
+        score.gestures.map((g,i)=>[g,i]).filter(([g])=>laneOf(g)===task.id&&mates(g)[0]===g).sort(([a],[b])=>a.on-b.on).forEach(([g,i])=>{
           let level=levels.findIndex(t=>t<=g.on+1e-6);
           if(level<0)level=levels.length;
           levels[level]=g.off;
@@ -67,7 +85,7 @@ const ScoreEditor=(()=>{
           const b=document.createElement('button'),length=Math.round(g.off-g.on);
           b.className='gesture'+(i===pick?' picked':'');b.dataset.gesture=i;
           b.style.cssText='--c:'+(colors[task.id]??'var(--accent)')+';'+top+pos(g.on,g.off);
-          b.title=name+' · '+label(g)+' · '+Math.round(g.on)+' ms · '+length+' ms long · '+g.target+' mm';
+          b.title=name+' · '+label(g)+' · '+Math.round(g.on)+' ms · '+length+' ms long'+(isPose(g)?'':' · '+g.target+' mm');
           b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',i===pick);
           const text=label(g);b.textContent=wide*length/end>text.length*7+16?text:'';
           if(!locked)b.append(document.createElement('i'));
@@ -89,15 +107,15 @@ const ScoreEditor=(()=>{
       b.onpointerdown=e=>{
         if(e.button!==0||!e.isPrimary)return;
         e.preventDefault();pick=i;
-        const before=snapshot(),g=score.gestures[i],from={...g},resize=e.target.tagName==='I',box=$('lanes');
+        const before=snapshot(),g=score.gestures[i],from={...g},all=mates(g),resize=e.target.tagName==='I',box=$('lanes');
         let moved=false;
         box.setPointerCapture(e.pointerId);draw();
         box.onpointermove=ev=>{
           const by=(ev.clientX-e.clientX)*last()/wide;
           if(!moved&&Math.abs(ev.clientX-e.clientX)<3)return;
-          moved=true;Object.assign(g,from);
+          moved=true;
           const snap=v=>Math.round(v/STEP)*STEP;
-          if(resize)place(g,from.on,Math.min(last()-from.on,snap(from.off+by)-from.on));else place(g,snap(from.on+by),from.off-from.on);
+          for(const m of all){m.ramp=from.ramp;if(resize)place(m,from.on,Math.min(last()-from.on,snap(from.off+by)-from.on));else place(m,snap(from.on+by),from.off-from.on)}
           draw();preview();
         };
         box.onpointerup=box.onpointercancel=ev=>{
@@ -112,13 +130,16 @@ const ScoreEditor=(()=>{
     function draw(){
       const g=score.gestures[pick],off=!g||!!locked;
       lanes();
-      $('gestureName').textContent=g?(names[g.task]??g.task)+' · '+label(g)+(g.task==='GLW'?'. No effect on the picture or sound yet.':''):'No gesture selected';
-      for(const id of ['gTask','gOn','gLong','gTarget','gOmega','gCopy','gRemove'])$(id).disabled=off;
-      $('gAdd').disabled=$('gLength').disabled=!!locked;
-      $('gTask').replaceChildren(...score.tasks.map(t=>new Option(names[t.id]??t.id,t.id)));
+      $('gestureName').textContent=g?(names[laneOf(g)]??g.task)+' · '+label(g):'No gesture selected';
+      const posed=!!g&&isPose(g);
+      $('gTask').parentNode.hidden=$('gTarget').parentNode.hidden=posed;$('gVowel').parentNode.hidden=!posed;
+      for(const id of ['gTask','gVowel','gOn','gLong','gTarget','gOmega','gCopy','gRemove'])$(id).disabled=off;
+      $('gAdd').disabled=$('gWhat').disabled=$('gLength').disabled=!!locked;
+      $('gTask').replaceChildren(...score.tasks.filter(t=>!t.id.startsWith('P_')).map(t=>new Option(names[t.id]??t.id,t.id)));
       if(g){
         const [lo,hi]=range(g.task,g.target);
-        $('gTask').value=g.task;$('gOn').value=Math.round(g.on);$('gLong').value=Math.round(g.off-g.on);
+        if(posed)$('gVowel').value=vowelOf(L.readPose(mates(g)))?.symbol??'';else $('gTask').value=g.task;
+        $('gOn').value=Math.round(g.on);$('gLong').value=Math.round(g.off-g.on);
         $('gTarget').min=lo;$('gTarget').max=hi;$('gTarget').value=g.target;$('gOmega').value=g.omega;
       }else for(const id of ['gOn','gLong','gTarget','gOmega'])$(id).value='';
       $('gLength').value=last();
@@ -127,7 +148,7 @@ const ScoreEditor=(()=>{
       $('locked').textContent=locked;
     }
     const fresh=()=>{let n=1;while(score.gestures.some(g=>g.id==='added'+n))n++;return 'added'+n};
-    function remove(){commit(snapshot(),()=>{score.gestures.splice(pick,1);pick=Math.max(0,Math.min(pick,score.gestures.length-1))})}
+    function remove(){commit(snapshot(),()=>{const all=mates(score.gestures[pick]);score.gestures=score.gestures.filter(g=>!all.includes(g));pick=Math.max(0,Math.min(pick,score.gestures.length-1))})}
     const number=(id,set)=>{$(id).onchange=()=>{
       const v=$(id).valueAsNumber;
       if(!Number.isFinite(v)){draw();return}
@@ -143,19 +164,89 @@ const ScoreEditor=(()=>{
       if(!Number.isFinite(v)){draw();return}
       commit(snapshot(),()=>{score.duration_ms=Math.max(least,Math.min(LONGEST,Math.round(v)))});
     };
-    $('gAdd').onclick=()=>commit(snapshot(),()=>{
-      const task=score.gestures[pick]?.task??score.tasks[0].id,g={id:fresh(),task,target:task==='LC'?13:8,omega:50,zeta:1,weight:1,on:0,off:100,ramp:10};
-      place(g,+$('time').value,100);score.gestures.push(g);pick=score.gestures.length-1;
-    });
+    // One menu adds everything: a vowel, a consonant, or a single gesture, all at the time cursor.
+    const group=(name,items)=>{const o=document.createElement('optgroup');o.label=name;o.append(...items.map(([v,t])=>new Option(t,v)));return o};
+    $('gWhat').replaceChildren(
+      group('Vowel',Vowels.list.map(v=>['v:'+v.symbol,v.symbol+' '+v.name])),
+      group('Consonant',Object.keys(consonants).map(c=>['c:'+c,c])),
+      group('Single gesture',Object.keys(names).filter(k=>k!=='POSE').map(k=>['g:'+k,names[k]])));
+    $('gVowel').replaceChildren(new Option('Custom',''),...Vowels.list.map(v=>new Option(v.symbol+' '+v.name,v.symbol)));
+    const push=(task,target,on,long,id=fresh())=>{const g={id,task,target,omega:50,zeta:1,weight:1,on:0,off:100,ramp:10};place(g,on,long);score.gestures.push(g);return g};
+    const freshPose=()=>{let n=1;while(score.gestures.some(g=>L.poseOf(g.id)?.[1]==='pose'+n))n++;return n};
+    $('gAdd').onclick=()=>{
+      const kind=$('gWhat').value.slice(0,2),what=$('gWhat').value.slice(2),t=+$('time').value,long={'v:':300,'c:':111}[kind]??100;
+      commit(snapshot(),()=>{
+        if(kind==='v:'||!score.tasks.some(x=>x.id===what))score=L.extend(score);
+        // Make room at the end, so a late addition keeps its place.
+        score.duration_ms=Math.min(LONGEST,Math.max(last(),t+long+150));
+        let g;
+        if(kind==='v:'){
+          // A new vowel takes over from the posture before it.
+          for(const m of score.gestures)if(isPose(m)&&activeAt(m,t)&&m.on<t-SHORTEST)place(m,m.on,t+20-m.on);
+          const n=freshPose(),all=L.pose(n,Vowels.find(what).posture,0,300);
+          for(const m of all)place(m,t,300);
+          score.gestures.push(...all);g=all[0];
+        }else if(kind==='c:'){
+          const [task,region,extra]=consonants[what];
+          let n=1;while(score.gestures.some(g=>g.id.startsWith('con'+n+'_')))n++;
+          const id='con'+n+'_'+Object.keys(consonants).indexOf(what);
+          g=push(task,13,t,111,id);
+          if(extra==='GLW')push('GLW',8,g.on+55,111,id+'_glottis');
+          if(extra==='NAS')push('NAS',10,g.on-50,211,id+'_nose');
+          if(task!=='LC')L.reach(score,g,region,Math.min(last()-5,g.on+95));
+        }else g=push(what,{LC:13,GLW:8,NAS:10}[what]??8,t,100);
+        pick=score.gestures.indexOf(g);
+      });
+    };
+    $('gVowel').onchange=()=>{
+      const v=Vowels.find($('gVowel').value);if(!v){draw();return}
+      commit(snapshot(),()=>setPose(score.gestures[pick],v.posture));
+    };
+    function setPose(g,p){for(const m of mates(g)){const k=L.poseOf(m.id)[2];m.target=L.toPart(k,p[k])}}
     $('gCopy').onclick=()=>commit(snapshot(),()=>{
-      const from=score.gestures[pick],g={...from,id:fresh()};
-      place(g,from.off+20,from.off-from.on);score.gestures.push(g);pick=score.gestures.length-1;
+      const all=mates(score.gestures[pick]),n=freshPose(),long=all[0].off-all[0].on,made=[];
+      for(const from of all){
+        const k=L.poseOf(from.id)?.[2],g={...from,id:k?'pose'+n+'_'+k:fresh()};
+        place(g,from.off+20,long);score.gestures.push(g);made.push(g);
+      }
+      pick=score.gestures.indexOf(made[0]);
     });
+    // Dragging the tract at time t. Says whether a posture or a single gesture would change.
+    // The selected gesture comes first, then one already moving this part, then the posture held at the time.
+    function holder(tasks,t){
+      if(!score||locked)return null;
+      const sel=score.gestures[pick],pose=score.gestures.find(g=>isPose(g)&&activeAt(g,t));
+      if(activeAt(sel,t)){if(isPose(sel))return 'pose';if(tasks.includes(sel.task))return 'track'}
+      return score.gestures.some(g=>tasks.includes(g.task)&&activeAt(g,t))?'track':pose?'pose':tasks.length?'track':null;
+    }
+    const finish=(before,cancel)=>{
+      cancelAnimationFrame(pending);pending=0;
+      if(cancel){({score,pick}=before);apply(copy(score),false);draw()}else commit(before);
+    };
+    function grabPose(t){
+      const before=snapshot(),sel=score.gestures[pick];
+      const g=mates(activeAt(sel,t)&&isPose(sel)?sel:score.gestures.find(g=>isPose(g)&&activeAt(g,t)))[0];
+      pick=score.gestures.indexOf(g);draw();
+      return {posture:L.readPose(mates(g)),move(p){setPose(g,p);draw();preview()},end:cancel=>finish(before,cancel)};
+    }
+    // zAt(score, task, t) gives the position the model reaches. One trial run shows how far a target carries.
+    function grabTrack(task,t,zAt){
+      const before=snapshot(),sel=score.gestures[pick];
+      if(!score.tasks.some(x=>x.id===task))score=L.extend(score);
+      let g=activeAt(sel,t)&&sel.task===task?sel:score.gestures.find(g=>g.task===task&&activeAt(g,t));
+      if(!g)g=push(task,Math.round(10*zAt(score,task,t))/10,t-70,120);
+      pick=score.gestures.indexOf(g);draw();
+      const start=g.target,z=zAt(score,task,t);let share=1;
+      g.target=start+1;try{share=zAt(score,task,t)-z}catch{}g.target=start;
+      if(!(share>.15))share=1;
+      const [lo,hi]=range(task,start);
+      return {move(by){g.target=Math.max(lo,Math.min(hi,Math.round(10*(start+by/share))/10));draw();preview()},end:cancel=>finish(before,cancel)};
+    }
     $('gRemove').onclick=remove;
     const back=(from,to)=>()=>{to().push(snapshot());({score,pick}=from().pop());apply(copy(score),false);message('');draw()};
     $('undo').onclick=back(()=>undo,()=>redo);$('redo').onclick=back(()=>redo,()=>undo);
     $('restore').onclick=()=>commit(snapshot(),()=>{score=copy(original);pick=0});
-    return {open,edited:()=>!!score&&edited(),redraw:()=>{if(score)lanes()}};
+    return {open,holder,grabPose,grabTrack,edited:()=>!!score&&edited(),redraw:()=>{if(score)lanes()}};
   }
-  return {attach,blank,names};
+  return {attach,blank,names,consonants};
 })();

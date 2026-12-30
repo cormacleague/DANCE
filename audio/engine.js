@@ -45,12 +45,22 @@ const DanceAudio=(()=>{
     const geometry=typeof module==='undefined'?MotionBridge:require('../scope/bridge');
     return geometry.moving(lip,tip).areas;
   }
-  // Pink Trombone's nose: 28 sections, widest in the middle. Its diameters are read as centimeters.
-  // `VELUM` is the section of the mouth tube where the nose joins.
-  const VELUM=17;
-  const nose=Array.from({length:28},(_,i)=>{
-    const x=i/14,d=Math.min(1.9,x<1?.4+1.6*x:.5+1.5*(2-x));
-    return 25*Math.PI*d*d;
+  // The nose, from MRI of four people (Dang, Honda & Suzuki, ATR report TR-H-0030): 11.6 cm long, with
+  // the average volume of each third from Table I and the outline read by eye from Figure 6. Left and
+  // right passages are added together. `VELUM` is the section of the mouth tube where the nose joins.
+  const WALLS=250; // Hz. The walls pass low frequencies only: our choice.
+  const VELUM=17,SOUND=35000,STEP=SOUND/(2*rate),LONG=11.6;
+  const outline=[[0,1.05],[2,1.5],[3.3,3.9],[4.2,2.7],[7,2.6],[8.6,1.25],[9.2,1],[10.3,1.55],[11.6,1.4]];
+  const nose=Array.from({length:Math.round(LONG/STEP)},(_,i)=>{
+    const x=(i+.5)*STEP,k=Math.max(1,outline.findIndex(p=>p[0]>=x)),[a,b]=[outline[k-1],outline.at(k)];
+    return 100*(a[1]+(b[1]-a[1])*Math.min(1,(x-a[0])/(b[0]-a[0])));
+  });
+  // Four sinuses as Helmholtz resonators (Dang & Honda, ATR report TR-H-0179, Table VII): distance from
+  // the nostrils (cm), volume (cm3), neck length (cm), neck area (cm2) and bandwidth (Hz).
+  const sinuses=[[6.5,11.3,.3,.185,188],[6.5,6.8,.3,.185,216],[5,33,.45,.145,108],[4,6.2,1,.11,124]].map(([x,volume,neck,area,width])=>{
+    // Trapezoidal rule at each half sample. Flow is scaled by the impedance of air.
+    const mass=neck/(100*area*SOUND),h=1/(4*rate),stiff=SOUND/(100*volume),drag=2*Math.PI*width*mass;
+    return {at:Math.round((LONG-x)/STEP),mass,h,stiff,drag,d:1+h*drag/mass+h*h*stiff/mass};
   });
   // White noise from a fixed seed, through a band-pass filter centered on `center` Hz (Q 0.5,
   // as in Pink Trombone). The same call always gives the same samples.
@@ -63,6 +73,11 @@ const DanceAudio=(()=>{
       const x=((t^t>>>14)>>>0)/2147483648-1,y=b*(x-x2)-c*y1-d*y2;
       x2=x1;x1=x;y2=y1;y1=y;return y;
     };
+  }
+  // Flat white noise from a fixed seed, for a jet of air that strikes the teeth.
+  function flat(seed){
+    let s=seed>>>0;
+    return ()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296-.5};
   }
   // Control frames every millisecond. Interpolate areas at each half sample.
   function synth(frames,hz,impulse,flow){
@@ -79,8 +94,12 @@ const DanceAudio=(()=>{
     const port=flow?.port;
     if(port&&(port.length!==frames.length||!Array.from(port).every(v=>Number.isFinite(v)&&v>=0&&v<=400)))throw RangeError('Invalid port');
     const nasal=!!port&&Array.from(port).some(v=>v>0),m=nose.length;
+    const flowIn=sinuses.map(()=>0),held=sinuses.map(()=>0),push=sinuses.map(()=>0),ready=sinuses.map(()=>0),on=!flow?.plain;
     const noseR=new Float64Array(m),noseL=new Float64Array(m),nextNR=new Float64Array(m),nextNL=new Float64Array(m);
-    const breath=flow&&noise(500,1),hiss=flow&&noise(1000,2);
+    // Optional section of the teeth. The noise then forms there, as a pressure source, not just past the constriction.
+    // Optional level of voicing heard through the walls of a closed mouth.
+    for(const k of ['teeth','walls'])if(flow?.[k]&&(flow[k].length!==frames.length||!Array.from(flow[k]).every(v=>Number.isFinite(v)&&v>=0)))throw RangeError('Invalid '+k);
+    const breath=flow&&noise(500,1),hiss=flow&&(flow.teeth?flat(2):noise(1000,2));let low=0,lower=0;const soft=1-Math.exp(-2*Math.PI*WALLS/(2*rate));
     const pulse=source();
     const right=new Float64Array(n),left=new Float64Array(n);
     const nextR=new Float64Array(n),nextL=new Float64Array(n);
@@ -104,19 +123,32 @@ const DanceAudio=(()=>{
           area=next;
         }
         if(flow){
-          const i=Math.min(n-1,flow.at[j]+1),x=rush*mix('hiss',j,u)/2;
-          nextR[i]+=x;nextL[i]+=x;
+          const x=rush*mix('hiss',j,u)/2;
+          if(flow.teeth){const i=Math.min(n-1,Math.max(flow.at[j]+1,Math.round(flow.teeth[j])));nextR[i]+=x;nextL[i-1]-=x}
+          else{const i=Math.min(n-1,flow.at[j]+1);nextR[i]+=x;nextL[i]+=x}
         }
         if(nasal){
           // Three tubes meet at the velum: throat, mouth and nose. The nose starts at the port's area.
+          // The waves are of flow, so each tube takes its area times the shared pressure.
           const o=port[j]+u*(port[j+1]-port[j]),i=VELUM;
           const A=a[i-1]+u*(b[i-1]-a[i-1]),B=a[i]+u*(b[i]-a[i]),sum=A+B+o;
-          const p=2*(A*right[i-1]+B*left[i]+o*noseL[0])/sum;
-          nextL[i-1]=p-right[i-1];nextR[i]=p-left[i];nextNR[0]=p-noseL[0];
+          const p=2*(right[i-1]+left[i]+noseL[0])/sum;
+          nextL[i-1]=A*p-right[i-1];nextR[i]=B*p-left[i];nextNR[0]=o*p-noseL[0];
           let from=o;
           for(let q=1;q<m;q++){
-            const to=nose[q],scatter=(from-to)/(from+to)*(noseR[q-1]+noseL[q]);
-            nextNR[q]=noseR[q-1]-scatter;nextNL[q-1]=noseL[q]+scatter;from=to;
+            // Pressure at the joint, less the flow drawn by any sinus that opens there.
+            const to=nose[q];let top=2*(noseR[q-1]+noseL[q]),bottom=from+to;
+            for(let s=0;s<sinuses.length;s++)if(on&&sinuses[s].at===q){
+              const z=sinuses[s];
+              ready[s]=(flowIn[s]+z.h*push[s]-z.h/z.mass*z.stiff*(held[s]+z.h*flowIn[s]))/z.d;
+              top-=ready[s];bottom+=z.h/z.mass/z.d;
+            }
+            const y=top/bottom;
+            for(let s=0;s<sinuses.length;s++)if(on&&sinuses[s].at===q){
+              const z=sinuses[s],f=ready[s]+z.h/z.mass/z.d*y;
+              held[s]+=z.h*(flowIn[s]+f);flowIn[s]=f;push[s]=(y-z.drag*f-z.stiff*held[s])/z.mass;
+            }
+            nextNR[q]=to*y-noseL[q];nextNL[q-1]=from*y-noseR[q-1];from=to;
           }
           nextNL[m-1]=-.85*noseR[m-1];
           for(let q=0;q<m;q++){noseR[q]=nextNR[q]*.999;noseL[q]=nextNL[q]*.999}
@@ -126,6 +158,10 @@ const DanceAudio=(()=>{
           left[i]=nextL[i]*.999;
         }
         out+=.5*(nasal?right[n-1]+noseR[m-1]:right[n-1]);
+        if(flow?.walls){
+          low+=soft*(.14*pulse((t*hz)%1)*mix('voice',j,u)-low);lower+=soft*(low-lower);
+          out+=.5*lower*mix('walls',j,u);
+        }
       }
       if(impulse){pcm[k]=out;continue}
       // DC blocker, fixed gain and short click-free edges. No per-run normalization.
@@ -139,9 +175,12 @@ const DanceAudio=(()=>{
   }
   function render(frames,hz=135,flow){return synth(frames,hz,false,flow)}
   // Excite the same waveguide with a single impulse, bypassing source and limiter.
-  function resonances(areas,port=0){
-    const none=Array(41).fill(0);
-    const h=synth(Array(41).fill(areas),135,true,port?{voice:none,breath:none,hiss:none,at:none,port:none.map(()=>port)}:undefined);
+  function response(areas,port=0,plain=false,ms=40){
+    const none=Array(ms+1).fill(0);
+    return synth(none.map(()=>areas),135,true,port?{voice:none,breath:none,hiss:none,at:none,port:none.map(()=>port),plain}:undefined);
+  }
+  function resonances(areas,port=0,plain=false){
+    const h=response(areas,port,plain);
     function power(f){
       const w=2*Math.PI*f/rate, c=2*Math.cos(w);
       let x=0,y=0;
@@ -167,6 +206,6 @@ const DanceAudio=(()=>{
     pcm.forEach((v,i)=>view.setInt16(44+2*i,Math.round(v*32767),true));
     return bytes;
   }
-  return {render,proxy,wav,rate,resonances,nose,VELUM};
+  return {render,proxy,wav,rate,resonances,response,nose,sinuses,VELUM};
 })();
 if(typeof module!=='undefined')module.exports=DanceAudio;

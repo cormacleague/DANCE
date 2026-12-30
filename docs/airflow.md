@@ -32,6 +32,8 @@ One air space sits between two openings, the glottis and the lips.
 
 P is mouth pressure, P_s is lung pressure below the glottis, and C combines the give of the walls and the compression of the air. This is a reduced form of Rothenberg's (1968) circuit, with kinetic openings in place of his fixed resistances.
 
+The [consonant chart](consonants.md#how-it-works) adds an optional term, the rate at which the space behind the closure shrinks or grows. *Pie* and *spy* do not use it, so their results are unchanged.
+
 - Lip area is width × gap while the lips are apart, and zero in contact.
 - Glottal area is A_modal + s × glottal width. The one scale s is set so that *pie* peaks at the published area. *Spy* uses the same s.
 - **Voicing is possible** when P_s − P exceeds a pressure threshold *and* A_g is below an area limit.
@@ -145,4 +147,4 @@ If lung pressure changes the VOT of *pie* at a matched glottal movement, the fix
 
 ## 8. Not included
 
-This page has no sound. The [consonant chart](consonants.md) uses the same pressure model to switch voicing on and off and to set noise levels. *Pie* itself still plays without a breathy /p/.
+This page has no sound. The [consonant chart](consonants.md) uses the same pressure model to switch voicing on and off and to set noise levels. So does [*pie* in the vocal tract](tract-link.md#airflow-and-sound).

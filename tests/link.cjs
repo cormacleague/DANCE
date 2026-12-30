@@ -65,7 +65,40 @@ for(const [w,meet,part] of [['pie',111,166],['spy',219,277]]){
 L.run({model:'GL-03/1',parameters:{lag:50,cost:3,duration:100}});
 L.run({model:'GL-02/0.2',parameters:{alpha:.5,center:140,width:80,omega:40,cost:1,duration:80,ramp:0}});
 const change=f=>{const s=L.toScore(read('pie'));f(s);return ()=>L.run(s)};
-assert.throws(change(s=>{s.articulators.push({id:'VEL',cost:1,omega:20})}),/VEL/);
+assert.throws(change(s=>{s.articulators.push({id:'HYOID',cost:1,omega:20})}),/HYOID/);
 assert.throws(change(s=>{s.duration_ms=4000}),/3 s/);
 assert.throws(change(s=>{s.gestures[2].target=-300}),/beyond/);
-console.log('PASS score to tract: articulator directions, lip contact times, vowel movement, sound and refusals');
+// 7. A vowel posture written as gestures settles on the held posture, and reads back exactly.
+{
+  const V=require('../gl08/model.js'), empty=L.extend({...L.toScore(read('pie')),gestures:[]});
+  for(const v of V.list){
+    const s={...empty,duration_ms:900,gestures:L.pose(1,v.posture,50,890)};
+    assert.deepEqual(L.readPose(s.gestures),{...G.neutral,...v.posture});
+    const p=L.run(s,{every:50}).postures[16];
+    for(const k in L.parts)within(p[k],v.posture[k],1e-4,v.symbol+' '+k);
+  }
+  // The added parts leave the published word almost unchanged.
+  const a=L.run(read('pie'),{every:50}), b=L.run(L.extend(L.toScore(read('pie'))),{every:50});
+  a.rows.forEach((r,t)=>r.q.forEach((x,i)=>within(x,b.rows[t].q[i],.005,'pie with added parts')));
+  // Closures reach the wall between unlike vowels.
+  const C=[['LC',3,13],['TTE',2],['TBH',1]];
+  for(const vowel of ['a','i','u','ɑ','ə','y'])for(const [task,region,fixed] of C){
+    const g={id:'close',task,target:fixed??0,omega:50,zeta:1,weight:1,on:300,off:411,ramp:10};
+    const s={...empty,duration_ms:600,gestures:[...L.pose(1,V.find(vowel).posture,20,590),g]};
+    if(!fixed)L.reach(s,g,region,395);
+    const gaps=L.run(s,{every:5}).frames.map(f=>f.minima[region].raw);
+    assert(gaps[79]<=0&&gaps[79]>-5&&gaps[55]>0&&gaps.at(-1)>0,task+' in '+vowel+' '+gaps[79]);
+  }
+}
+// 8. Airflow in a score. Spreading the glottis stops voicing, and the nose keeps it going.
+{
+  const pie=read('pie'), on=x=>x.can.every(Boolean), run=f=>{const s=L.extend(L.toScore(pie));f?.(s);return L.breathe(L.run(s))};
+  const p=run(), b=run(s=>{s.gestures=s.gestures.filter(g=>g.task!=='GLW')});
+  const m=run(s=>{s.gestures=s.gestures.filter(g=>g.task!=='GLW');s.gestures.push({id:'nose',task:'NAS',target:10,omega:50,on:30,off:240,ramp:10})});
+  const [from,to]=p.spans[0], back=p.can.findIndex((x,t)=>t>=to&&x);
+  assert(back-to>60&&Math.max(...p.mouth)>6.5,'p '+(back-to));
+  assert(on(b)&&on(m),'b and m stay voiced');
+  assert(Math.max(...m.mouth.slice(from,to))<1&&Math.max(...m.flow.port)>80);
+  assert(Math.max(...p.flow.hiss.slice(to,to+20))>3*Math.max(...m.flow.hiss.slice(to,to+20)),'burst');
+}
+console.log('PASS score to tract: posture gestures, closures, airflow, articulator directions, lip contact times, vowel movement, sound and refusals');

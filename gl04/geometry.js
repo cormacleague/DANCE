@@ -124,6 +124,6 @@ const Geometry=(()=>{
     }
     return found;
   }
-  return {MODEL,controls,neutral,presets,shape,measure,resonances,areaAt,dx,hinge,rotate};
+  return {MODEL,controls,neutral,presets,line,shape,measure,resonances,areaAt,dx,hinge,rotate};
 })();
 if(typeof module!=='undefined')module.exports=Geometry;

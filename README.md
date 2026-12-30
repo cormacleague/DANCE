@@ -14,9 +14,9 @@ DANCE is a browser-based lab for exploring how speech gestures share articulator
 
 ## Listen to the [vocal tract](https://cormacleague.github.io/DANCE/gl04/)
 
-Choose **High front**, play the trial, and compare with **Neutral**. Then choose **Low back** to narrow the pharynx instead of the mouth. Try moving the tongue tip or extending the lips at the same F0. Select a cross section to see its location, gap, and estimated area. Export the shape as CSV or the sound as WAV.
+Drag the circles on the tongue, lips, or jaw to shape the airway. Choose **High front**, play the trial, and compare with **Neutral**. Then choose **Low back** to narrow the pharynx instead of the mouth. Try moving the tongue tip or extending the lips at the same F0. Select a cross section to see its location, gap, and estimated area. Export the shape as CSV or the sound as WAV.
 
-To work with gestures, choose **pie**. Drag the right edge of the lip **close** gesture to make the closure longer, then compare **Play trial** with **Original**. **Blank score** starts without gestures.
+To work with gestures, choose **pie**. Drag the right edge of the lip **close** gesture to make the closure longer, then compare **Play trial** with **Original**. **Start a score with this posture** turns the shape you made into a gesture. **Blank score** starts without gestures. **Add** puts a vowel, a consonant, or a single gesture at the time cursor.
 
 The browser experiments use a [local adaptation of Pink Trombone](docs/synthesis.md) by Neil Thapen. GL-02 and GL-03 use simplified movement-to-area mappings. GL-04 uses its own [schematic geometry](docs/geometry.md). Sound illustrates the consequences of those assumptions. It has not been validated against a speaker. For offline use keep the full directory tree together and open index.html.
 
@@ -137,7 +137,7 @@ See the [TaDA coverage checklist](REVIEW.md#tada-coverage-checklist) for what re
 - **Test predictions against measured movement.** Compare simulated lip and jaw trajectories with electromagnetic articulography (EMA) recordings from utterances held out of model fitting. The first test, on one speaker, showed no demonstrated improvement on simple proportional allocation. A test with a vowel task and more speakers comes next.
 - **Connect gestures to sound.** Explore how phonetic input and recorded speech can suggest editable scores. Test [the acoustic preview](docs/synthesis.md) against independent geometry and sound measurements before using it to make speech predictions.
 
-The [research roadmap](docs/design.md) describes the proposed models, validation criteria, and development sequence. [Consonants](docs/consonants.md) describes the 68 consonants, how far to trust each group, and what is missing.
+The [research roadmap](docs/design.md) describes the proposed models, validation criteria, and development sequence. [Consonants](docs/consonants.md) describes the 91 consonants, how far to trust each group, and what is missing.
 
 DANCE is independent of TaDA. No equivalence or institutional endorsement is claimed.
 
