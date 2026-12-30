@@ -154,7 +154,11 @@ with sync_playwright() as pw:
     expect(page.locator('h1')).to_have_text('Vocal tract shape')
     page.set_viewport_size({'width': 390, 'height': 844})
     page.goto((ROOT / 'index.html').as_uri())
-    expect(page.locator('header')).to_contain_text('Dynamic Articulatory Network and Coordination Environment')
+    expect(page.locator('main')).to_contain_text('Dynamic Articulatory Network and Coordination Environment')
+    expect(page.locator('#ipa a[href="./gl08/index.html"]')).to_have_count(1)
+    expect(page.locator('#experiments a[href="./gl08/index.html"]')).to_have_count(0)
+    expect(page.locator('#experiments .list a')).to_have_count(7)
+    expect(page.locator('footer #labTheme select')).to_have_count(1)
     page.click('a[href="#about"]')
     expect(page.locator('#about')).to_be_in_viewport()
     assert page.locator('#about .refs li').count() == 9

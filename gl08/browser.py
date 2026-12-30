@@ -10,6 +10,7 @@ with sync_playwright() as pw:
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto((root/'gl08/index.html').as_uri())
+    expect(page.locator('.lab-ipa')).to_have_attribute('aria-current', 'page')
     vowels = page.locator('#chart button')
     expect(vowels).to_have_count(16)
     expect(page.locator('#name')).to_have_text('Close front unrounded vowel')

@@ -12,7 +12,14 @@
   root.dataset.theme = valid(initial) ? initial : 'default';
 
   document.addEventListener('DOMContentLoaded', () => {
-    const picker = document.querySelector('#labTheme select');
+    // The picker sits at the bottom right, after the page content, so it never covers a control.
+    const label = document.querySelector('#labTheme');
+    const picker = label.querySelector('select');
+    label.prepend('Theme');
+    let foot = document.querySelector('footer');
+    if (!foot) (document.querySelector('main') || document.body).append(foot = document.createElement('footer'));
+    foot.classList.add('site-foot');
+    foot.append(label);
     for (const [value, label] of Object.entries(names)) picker.add(new Option(label, value));
     function carryTheme(link) {
       if (!link || link.protocol !== 'file:' || !link.pathname.endsWith('/index.html') ||
@@ -57,7 +64,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const trigger = menu.querySelector('summary');
   const links = menu.querySelector('nav');
   const labs = {
-    gl08: 'Vowel chart',
     gl02: 'Phrase boundaries',
     gl03: 'Sharing the jaw',
     gl04: 'Vocal tract shape',
@@ -73,6 +79,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (id === menu.dataset.lab) link.setAttribute('aria-current', 'page');
     links.append(link);
   }
+  // The IPA chart is its own area, beside the experiments.
+  const ipa = document.createElement('a');
+  ipa.className = 'lab-ipa';
+  ipa.href = '../gl08/index.html';
+  ipa.textContent = 'IPA chart';
+  if (menu.dataset.lab === 'gl08') ipa.setAttribute('aria-current', 'page');
+  menu.before(ipa);
   const close = () => { menu.open = false };
   document.addEventListener('click', e => {
     if (!menu.contains(e.target)) close();
