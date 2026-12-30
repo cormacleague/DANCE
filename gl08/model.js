@@ -32,7 +32,7 @@ const Vowels=(()=>{
     ['ɐ','near-open','central',null,648,1405, 6,-1,14,96,0,10,0]
   ];
   // Where each reference comes from. They are different kinds of value: see docs/vowels.md
-  const sources=[['ɪʊæ','Peterson & Barney 1952'],['ɨʉ','Arnaud et al. 2018'],['ʏəɜɐ','Schwartz et al. 1997']];
+  const sources=[['ɪʊæ','Peterson & Barney 1952'],['ɨʉ','Arnaud et al. 2018'],['ʏəɜɐ','Boë et al. 2002']];
   const list=rows.map(([symbol,height,back,rounded,f1,f2,jaw,root,body,place,front,lip,extension])=>({
     symbol,height,back,rounded:!!rounded,paired:rounded!==null,reference:[f1,f2],
     source:sources.find(([s])=>s.includes(symbol))?.[1]??'Catford 2001',

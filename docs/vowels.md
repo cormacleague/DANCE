@@ -24,15 +24,17 @@ That table has 16 vowels. Version GL-08/2 adds nine more, chosen from these sour
 
 | Vowels | Source | Kind of value |
 | --- | --- | --- |
-| ɪ, ʊ, æ | Peterson & Barney (1952), as [reprinted here](https://www.cs.princeton.edu/courses/archive/spr99/cs325/formants.html) | Averages for American men in *bit*, *book* and *bat* |
+| ɪ, ʊ, æ | Peterson & Barney ([1952](https://doi.org/10.1121/1.1906875)), as [reprinted here](https://www.cs.princeton.edu/courses/archive/spr99/cs325/formants.html) | Averages for American men in *bit*, *book* and *bat* |
 | ɨ, ʉ | [Arnaud et al. (2018)](https://doi.org/10.1016/j.neuropsychologia.2018.06.009), Table 1, found through PubMed | Prototypes for a synthesized adult male voice, based on vowels in the UPSID survey |
-| ʏ, ə, ɜ, ɐ | Schwartz, Boë, Vallée & Abry (1997), *Journal of Phonetics* 25, as reprinted in Table 2 of [Koffi, "The acoustic vowel space of Anyi"](https://langsci-press.org/catalog/view/120/1321/1099-2) | Prototypes, not recordings |
+| ʏ, ə, ɜ, ɐ | [Boë, Vallée, Schwartz & Abry (2002)](https://doi.org/10.1250/ast.23.221), Table 1 | Prototypes, not recordings |
 
-- **We read the first and third sources only as reprints.** They should be checked against the originals.
-- **The reprinted Schwartz table may swap two labels.** It gives [ʏ] a lower F1 (277 Hz) than [y] (344 Hz), the reverse of their usual heights. We took 344 and 1770 Hz for /ʏ/, which is the row labeled [y].
-- **Sources disagree.** For /ɨ/, F1 and F2 are 252 and 1521 Hz in Arnaud et al., 277 and 1520 in Schwartz et al., and 312 and 2078 for Daniel Jones, as reprinted by Koffi. [Recasens & Sánchez-Miret (2025)](https://doi.org/10.3390/languages10010012) cite cross-language averages of 415 and 1490. For /ə/ they give 568 and 1410, against 414 and 1516 here.
+- **Checked on 2026-12-29. No value changed.**
+  - *Peterson & Barney.* We could not open the paper itself, so we averaged the men's individual measurements, as [distributed with Praat](https://github.com/praat/praat/blob/master/dwtools/Table_dataSets.cpp). There are 66 tokens of each vowel. F1 and F2 come to 392 and 1993 Hz for /ɪ/, 437 and 1023 for /ʊ/, and 664 and 1727 for /æ/. All are within 1% of the values used here.
+  - *Boë et al.* We read the table in the paper. Our values for /ʏ/, /ə/, /ɜ/, and /ɐ/ match it exactly.
+- **One reprint swaps two labels.** We first took the prototypes from a table that [Koffi](https://langsci-press.org/catalog/view/120/1321/1099-2) credits to Schwartz, Boë, Vallée & Abry (1997), *Journal of Phonetics* 25. It exchanges [y] and [ʏ]. The authors' own 2002 table gives [y] 277 and 1937 Hz, and [ʏ] 344 and 1770 Hz, which is what we had assumed. We have not read the 1997 paper.
+- **Sources disagree.** For /ɨ/, F1 and F2 are 252 and 1521 Hz in Arnaud et al., 277 and 1520 in Boë et al., and 312 and 2078 for Daniel Jones, as reprinted by Koffi. [Recasens & Sánchez-Miret (2025)](https://doi.org/10.3390/languages10010012) cite cross-language averages of 415 and 1490. For /ə/ they give 568 and 1410, against 414 and 1516 here.
 - **Do not compare vowels across sources.** A difference between /ɪ/ and /ʏ/, for example, mixes a difference in vowels with a difference in method.
-- **/ɘ/, /ɵ/ and /ɞ/ are not modeled.** We found no reference values for them that we could read and check.
+- **/ɘ/, /ɵ/ and /ɞ/ are not modeled.** We found no reference values for them that we could read and check. Boë et al. list one shared prototype for a mid 'ə' or 'ɵ', at 487 and 1492 Hz. It is a mid vowel, and the IPA's /ɵ/ is close-mid, so we did not use it.
 
 ## How the postures were found
 
