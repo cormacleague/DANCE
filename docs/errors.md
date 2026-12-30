@@ -112,6 +112,18 @@ The model passes only if it passes all four. We expect it to fail mark 4. Its cl
 - **Mark 4 fails as expected.** The model needs a reason for final consonants to slip more. One candidate is a weaker learned link at the end of the word.
 - **The test was run twice.** In the first run the measuring window closed too early, so gestures that were there counted as missing. That run passed mark 4 for this wrong reason and failed the same three split-rule comparisons. We found the fault by comparing measurements with the clocks, fixed the window while looking at *top cop* only, and ran the test again with the same trials, model, and marks.
 
+## Comparing the two models
+
+**Pass marks, written before either model ran the new phrase.** Both models use settings chosen on *top cop*, and both are now frozen. Marks 1 to 4 are unchanged. *top tock* is no longer unseen: the first model had already failed it when the rival was built, although the rival itself had not run it. The new phrase is *taa kaa taa*, repeated at the same number of words per minute.
+
+[Pouplier (2008)](https://doi.org/10.1016/j.wocn.2007.01.002) recorded this phrase. Speakers made about 4% errors on /t/ and 1% on /k/, against 1% and 0.5% in *taa kaa*. The difference was a trend in five speakers (p = .08), so mark 5 rests on weak evidence. In the same study errors were more common at the fast rate over all phrases together.
+
+5. *taa kaa taa* has more errors of any kind per word than *taa kaa*, averaged over the three rates, with both rules.
+6. Errors in *taa kaa taa* are more common at 120 than at 80, with both rules.
+7. In *top cop*, the median added gesture is held for 25 to 50 ms and is 2 to 6 mm lower than the same articulator in control phrases, at 80 and at 120. Pouplier & Goldstein (2010) report holds of 40 and 34 ms, and heights 3 to 5 mm lower. The rival was not fitted to these. The first model was, so mark 7 says nothing about it.
+
+Intervals and trials are as before. We expect both models to fail mark 4, for the same reason as before. We expect the first model to fail mark 5, because its clocks almost never slip without a shared consonant. For the rival we have no firm expectation about mark 5.
+
 ## Checks
 
 - `gl10/check-detect.cjs` uses movements with known errors on both sides of every threshold, and closed forms for starts and holds.

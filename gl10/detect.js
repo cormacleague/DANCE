@@ -6,7 +6,8 @@ const SpeechErrors=(()=>{
   const fail=msg=>{throw new RangeError(msg)};
   const mean=x=>x.reduce((a,b)=>a+b,0)/x.length;
   const sd=x=>{const m=mean(x);return Math.sqrt(x.reduce((s,v)=>s+(v-m)**2,0)/(x.length-1))};
-  // trial: {start, dt, channels:{TT:[mm], TD:[mm]}, tokens:[{target:'TT'|'TD', from, to}]}, times in ms.
+  // trial: {start, dt, channels:{TT:[mm], TD:[mm]}, tokens:[{target:'TT'|'TD', from, to, begin}]}, times in ms.
+  // Peaks are taken between from and to. A rise may start earlier, back to begin, which is optional.
   function check(trial){
     const {start,dt,channels,tokens}=trial??{};
     if(!Number.isFinite(start)||!(dt>0))fail('Invalid time axis');
@@ -98,11 +99,11 @@ const SpeechErrors=(()=>{
     return {rule:'split',threshold,rows,summary:summary(rows,LIMIT.split)};
   }
   // Start, hold and release of a rise, after Pouplier & Goldstein (2010). The start and the hold use 20% of local speed.
-  function landmarks(trial,key,from,to,fraction=.2){
+  function landmarks(trial,key,from,to,fraction=.2,begin=from){
     const {start,dt}=trial,x=trial.channels[key],a=Math.ceil((from-start)/dt-1e-9),b=Math.floor((to-start)/dt+1e-9);
     const top=peak(x,a,b);
     if(top===null)return null;
-    const v=i=>(x[i+1]-x[i-1])/(2*dt),lo=Math.max(a,1),hi=Math.min(b,x.length-2);
+    const v=i=>(x[i+1]-x[i-1])/(2*dt),lo=Math.max(Math.min(a,Math.ceil((begin-start)/dt-1e-9)),1),hi=Math.min(b,x.length-2);
     let left=top;while(left>lo&&x[left-1]<=x[left])left--;
     let right=top;while(right<hi&&x[right+1]<=x[right])right++;
     let up=left,down=right;
@@ -124,7 +125,7 @@ const SpeechErrors=(()=>{
   // As in that paper, ignore a second gesture whose rise or fall is slower than 20% or 15% of the fastest
   // movement of the same sensor nearby. Here nearby means this word and its neighbours.
   function timing(trial,row,[rise,fall]=[.2,.15]){
-    const {from,to}=trial.tokens[row.index],a=landmarks(trial,row.target,from,to),b=landmarks(trial,row.other,from,to);
+    const {from,to,begin}=trial.tokens[row.index],a=landmarks(trial,row.target,from,to,.2,begin),b=landmarks(trial,row.other,from,to,.2,begin);
     if(!a||!b)return null;
     const {start,dt,tokens}=trial,x=trial.channels[row.other],near=tokens.slice(Math.max(0,row.index-1),row.index+2);
     const i=Math.max(1,Math.ceil((near[0].from-start)/dt)),j=Math.min(x.length-2,Math.floor((near.at(-1).to-start)/dt));

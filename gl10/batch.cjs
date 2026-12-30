@@ -1,17 +1,18 @@
 // Repeats phrases at three rates, measures them with both error rules, and prints a table.
 // node gl10/batch.cjs [trials]              movement measured with both rules, as CSV
+// node gl10/batch.cjs --rival [trials]      the same for the rival model
 // node gl10/batch.cjs --clocks [trials]      clock slips alone, for the default and four changed models
 // node gl10/batch.cjs --phases top_cop 120 1 noise-free clock phases and events, as JSON for check.py
 // node gl10/batch.cjs --trial top_cop 120 1  one trial's movement, as CSV for the EMA viewer
-const M=require('./model.js'),D=require('./detect.js'),E=require('../engine/dynamics.js');
+const M=require('./model.js'),G=require('./rival.js'),D=require('./detect.js'),E=require('../engine/dynamics.js');
 const RATES=[80,104,120], mean=x=>x.reduce((a,b)=>a+b,0)/x.length;
 const median=x=>{const s=[...x].sort((a,b)=>a-b),i=s.length>>1;return s.length%2?s[i]:(s[i-1]+s[i])/2};
-function norms(phrase,settings,trials=4){
+function norms(phrase,settings,trials=4,model=M){
   const [,,common,final]=M.phrases[phrase],pair=final?['top top (final)','tock tock']:common?['top top','cop cop']:['taa taa','kaa kaa'];
-  return D.norms(pair.flatMap((c,j)=>Array.from({length:trials},(_,i)=>M.simulate({...settings,phrase:c,seed:9000+100*j+i},E,{step:1}).trial)));
+  return D.norms(pair.flatMap((c,j)=>Array.from({length:trials},(_,i)=>model.simulate({...settings,phrase:c,seed:9000+100*j+i},E,{step:1}).trial)));
 }
-function condition(phrase,rate,trials,settings={},first=1){
-  const s={...settings,rate},norm=norms(phrase,s),runs=Array.from({length:trials},(_,i)=>M.simulate({...s,phrase,seed:first+i},E,{step:1}));
+function condition(phrase,rate,trials,settings={},first=1,model=M){
+  const s={...settings,rate},norm=norms(phrase,s,4,model),runs=Array.from({length:trials},(_,i)=>model.simulate({...s,phrase,seed:first+i},E,{step:1}));
   const out={phrase,rate};
   for(const [rule,find] of [['control',t=>D.byControl(t,norm)],['split',D.bySplit]]){
     const found=runs.map(r=>find(r.trial));
@@ -29,7 +30,7 @@ function condition(phrase,rate,trials,settings={},first=1){
         wanted:avg(rows.filter(x=>x.target===k&&!x.reduction).map(x=>x.targetHeight)),added:avg(rows.filter(x=>x.other===k&&x.intrusion).map(x=>x.otherHeight))}]));
     }
   }
-  const clock=runs.flatMap(r=>M.tally(r));
+  const clock=runs.flatMap(r=>model.tally(r));
   out.clock={intrusion:mean(clock.map(c=>+(c.added&&!c.missing))),reduction:mean(clock.map(c=>+(c.missing&&!c.added))),substitution:mean(clock.map(c=>+(c.added&&c.missing)))};
   return out;
 }
@@ -50,22 +51,22 @@ if(require.main===module){
   const a=process.argv.slice(2),mode=a[0]?.startsWith('--')?a.shift():'',f=v=>v==null||Number.isNaN(v)?'':typeof v==='number'?+v.toFixed(3):v;
   const print=row=>console.log(row.map(f).join(','));
   if(mode==='--trial'||mode==='--phases'){
-    const s={phrase:(a[0]??'top_cop').replace('_',' '),rate:+(a[1]??120),seed:+(a[2]??1)};
+    const s={phrase:(a[0]??'top_cop').replaceAll('_',' '),rate:+(a[1]??120),seed:+(a[2]??1)};
     if(mode==='--phases'){const s0={...s,noise:0,apart:1.5,vary:0,scatter:0},r=M.clocks(s0,1);console.log(JSON.stringify({settings:r.p,phases:r.phases,events:r.events}))}
     else{
       const r=M.simulate(s,E),{dt,channels:c}=r.trial;
       print(['time_ms','TT_mm','TD_mm','LC_mm']);c.TT.forEach((v,i)=>print([i*dt,v,c.TD[i],r.rows[i].tasks[0].z]));
     }
-  }else if(['','--clocks'].includes(mode)){
-    const trials=+(a[0]??(mode?200:10));
-    if(!Number.isInteger(trials)||trials<1)throw Error('Usage: node gl10/batch.cjs [--clocks] [trials]');
-    if(mode){
+  }else if(['','--rival','--clocks'].includes(mode)){
+    const trials=+(a[0]??(mode==='--clocks'?200:10));
+    if(!Number.isInteger(trials)||trials<1)throw Error('Usage: node gl10/batch.cjs [--rival|--clocks] [trials]');
+    if(mode==='--clocks'){
       print(['model','phrases_per_min','intrusion','reduction','substitution','early','late']);
       for(const [name,v] of Object.entries(VARIANTS))for(const rate of RATES)print([name,rate,...Object.values(slips({...v,rate},trials))]);
     }else{
       print(['phrase','phrases_per_min','rule','kept','of','intrusion','reduction','substitution','early','late','onset_lag_ms','wanted_hold_ms','added_hold_ms','wanted_mm','added_mm']);
       for(const phrase of ['top cop','cop top','taa kaa'])for(const rate of RATES){
-        const r=condition(phrase,rate,trials),t=r.timing;
+        const r=condition(phrase,rate,trials,{},1,mode?G:M),t=r.timing;
         for(const rule of ['control','split']){
           const k=r[rule+'_kept'],c=r[rule+'_course'];
           print([phrase,rate,rule,k.trials,trials,k.intrusion,k.reduction,k.substitution,mean(c.slice(0,4)),mean(c.slice(8)),
