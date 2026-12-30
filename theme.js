@@ -17,18 +17,23 @@
     function carryTheme(link) {
       if (!link || link.protocol !== 'file:' || !link.pathname.endsWith('/index.html') ||
           link.getAttribute('href').startsWith('#')) return;
+      const original = link.getAttribute('href');
       const url = new URL(link.href);
       url.searchParams.set('theme', root.dataset.theme);
       link.href = url.href;
+      setTimeout(() => { if (link.href === url.href) link.setAttribute('href', original) }, 0);
     }
     // The score editor link can be regenerated after a parameter change.
-    if (offline) document.addEventListener('click', e => carryTheme(e.target.closest('a[href]')), true);
+    if (offline) {
+      for (const event of ['click', 'auxclick']) {
+        document.addEventListener(event, e => carryTheme(e.target.closest('a[href]')), true);
+      }
+    }
     function apply(value) {
       const theme = valid(value) ? value : 'default';
       picker.value = theme;
       root.dataset.theme = theme;
       // Local files may have separate storage for each page.
-      if (offline) Array.from(document.links).forEach(carryTheme);
       window.dispatchEvent(new Event('dance-theme'));
     }
     picker.onchange = () => {
