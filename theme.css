@@ -24,6 +24,7 @@
   --ink:#342f23; --mute:#65533b; --accent:#00665e; --hover:#f5efdf;
   --gold:#824906; --highlight:#f8efd9; --bone:#eee9dc;
   --air:#b6dcd1; --tissue:#ecc2ad;
+  --action:#00665e; --pressed:#004c46; --on-action:#fff;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;

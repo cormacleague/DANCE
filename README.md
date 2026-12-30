@@ -1,3 +1,5 @@
+<img src="brand/logo.svg" alt="" width="84">
+
 # DANCE
 
 **Dynamic Articulatory Network and Coordination Environment**

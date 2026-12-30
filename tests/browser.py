@@ -165,6 +165,15 @@ with sync_playwright() as pw:
     page.click('a[href="#about"]')
     expect(page.locator('#about')).to_be_in_viewport()
     assert page.locator('#about .refs li').count() == 9
+    # The pictures have no box behind them, and every theme gives them and the buttons a color.
+    for theme in ['default', 'aqua', 'warm', 'dark']:
+        page.evaluate('t => document.documentElement.dataset.theme = t', theme)
+        for part in ['.intro .art path', '#coordination .art path']:
+            assert page.locator(part).last.evaluate('e => getComputedStyle(e).stroke') != 'none', (theme, part)
+        clear = 'rgba(0, 0, 0, 0)'
+        assert page.locator('.intro .art').evaluate('e => getComputedStyle(e).backgroundColor') == clear
+        assert page.locator('.start a').first.evaluate('e => getComputedStyle(e).backgroundColor') != clear, theme
+    page.evaluate("document.documentElement.dataset.theme = 'default'")
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     open_lab('gl04')
     check_audio(900)
