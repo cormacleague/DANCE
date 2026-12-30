@@ -79,4 +79,6 @@ const count=S.rounded(I);[[7.6,9.7,15.6],[13.4,15.6,15.6]].forEach((v,j)=>v.forE
 // Wioland's totals, and what rounding French schwa would do.
 {const total=v=>I.fr.filter(s=>+(s[2]&&s[0]!=='ɥ')===v).reduce((a,s)=>a+s[1],0);near(total(1),43.45,1e-9);near(total(0),56.55,1e-9)}
 {const Q=require('./inventory.cjs'),d=Q.roundedSchwa();near(d.fr.reduce((a,s)=>a+s.share,0),100,1e-9);near(Q.mix(d.en).protrusion-Q.mix(d.fr).protrusion,-1.41,.005)}
+// Without consonants the average tongue tip is 5 to 6 mm lower.
+{const Q=require('./inventory.cjs'),d=Q.build();for(const l of ['en','fr']){const drop=Q.mix(d[l]).tip-Q.mix(d[l],s=>s.vowel).tip;assert(drop>5&&drop<6,l+' '+drop)}}
 console.log('PASS published values, one-pause guess, pause movement, CSV, limits, the average of sounds, twelve measures, and lip assumptions');

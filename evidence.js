@@ -60,7 +60,7 @@
     wilson13:'Wilson, I. (2013). <a href="https://www.u-aizu.ac.jp/~wilson/publications/Wilson2013SUWPP_final.pdf">Articulatory settings of French and English monolinguals</a> [Working paper].',
     wilson06:'Wilson, I., &amp; Gick, B. (2006). <a href="https://www.u-aizu.ac.jp/~wilson/publications/Wilson&amp;Gick2006ASA.pdf">Articulatory settings of French &amp; English monolinguals &amp; bilinguals</a> [Poster]. Acoustical Society of America.',
     wilson14:'Wilson, I., &amp; Gick, B. (2014). <a href="https://doi.org/10.1044/2013_JSLHR-S-12-0345">Bilinguals use language-specific articulatory settings</a>. <i>Journal of Speech, Language, and Hearing Research, 57</i>(2), 361–373.',
-    wilson25:'Wilson, I., Perkins, J., Sato, A., &amp; Ishii, D. (2025). <a href="https://doi.org/10.1177/00238309251353727">Articulatory settings of Japanese–English bilinguals</a>. <i>Language and Speech, 68</i>(4), 933–962.†',
+    wilson25:'Wilson, I., Perkins, J., Sato, A., &amp; Ishii, D. (2025). <a href="https://doi.org/10.1177/00238309251353727">Articulatory settings of Japanese–English bilinguals</a>. <i>Language and Speech, 68</i>(4), 933–962.',
     swiecinski:'Święciński, R. (2012). <a href="https://doi.org/10.1007/978-3-642-24019-5_6">An EMA study of articulatory settings in Polish speakers of English</a>. <i>Second Language Learning and Teaching</i>, 73–82.‡'};
   const labs={
     gl02:{refs:'byrd03 byrd06 katsika16 kriv12 lee',trust:['<b>The mathematics is checked.</b> The strength and reach of the slowing are choices, not measurements.'],intro:'This page simulates two lip movements. None of its settings were fitted to a speaker.',rows:[

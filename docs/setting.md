@@ -16,7 +16,7 @@ An articulatory setting is the posture that a language's speakers tend to hold b
 **What to be careful about.**
 
 - The two group studies disagree on the lower lip. Gick et al. found it further forward in French. Wilson found it further forward in English.
-- Wilson ran 12 tests without correcting for their number. With 12 tests at p < .05, there is about a 46% chance of at least one false positive if nothing differs and the tests are independent. His smallest p value, .016, would not survive a Bonferroni limit of .0042.
+- Wilson ran 12 tests without correcting for their number. With 12 tests at p < .05, there is about a 46% chance of at least one false positive if nothing differs and the tests are independent. The smallest p value, .016, would not survive a Bonferroni limit of .0042.
 - Gick et al. treated each pause as an independent observation. Pauses from one speaker resemble each other, so their p values are likely too small.
 - **Forward lips in English go with sounding native in both languages.** All four such speakers show it for both lips. None of the other four does. Fisher's exact test gives p = .029, two-sided. We chose the lips after seeing twelve measures, so this is a description and not a test.
 - The 2006 poster lists speaker 23 as sounding native in French only. The 2014 paper lists the same speaker as native in both. We follow the paper. With the poster's grouping, p = .14. The two sources agree on every measure they share.
@@ -48,7 +48,7 @@ The same speaker took 132 to 333 ms to reach the neutral posture (their Table 2,
 
 **Why it matters.** Suppose speakers lean 20% and the next sounds in two languages differ by 5 mm. The resting postures would then seem to differ by 1 mm with no difference in setting. Wilson and Gick balanced the sounds around each pause for this reason.
 
-**Result.** After 100 ms, 31% of the last sound remains at 24 per second and 9% at 40. After 333 ms, less than 1% remains at either. Gick et al. accepted postures that were still for about 100 ms. Wilson asked for 333 ms. This agrees with his suggestion that short pauses blurred the earlier study. It is not proof. Stillness starts some time after the voice stops, so the real remainder is smaller than these figures.
+**Result.** After 100 ms, 31% of the last sound remains at 24 per second and 9% at 40. After 333 ms, less than 1% remains at either. Gick et al. accepted postures that were still for about 100 ms. Wilson asked for 333 ms. This agrees with Wilson's suggestion that short pauses blurred the earlier study. It is not proof. Stillness starts some time after the voice stops, so the real remainder is smaller than these figures.
 
 ## Where could a setting come from?
 
@@ -57,7 +57,7 @@ The same speaker took 132 to 333 ms to reach the neutral posture (their Table 2,
 | A target of its own | Rest positions vary about as little as the vowel /i/ ([Gick et al. 2004](https://doi.org/10.1159/000084159)ᵃ). Brain recordings fit active holding ([Easthope et al. 2023](https://doi.org/10.3389/fnhum.2023.1139569)ᵃ) | Assumed by the first account |
 | Preparation for the next sound | Shamei et al. (2023) | The lean |
 | A good place to start | [Ramanarayanan et al. (2014)](https://doi.org/10.1371/journal.pone.0104168), Table 1. Three of five speakers differed significantly between pauses and rest. Medians differed by about 1% | Not tested. It needs whole postures, and the French and English studies report single distances |
-| An average of the sounds used | [Wilson et al. (2025)](https://doi.org/10.1177/00238309251353727)ᵃ found a lower tongue tip predicted than measured for three of four Japanese speakers | Tested below |
+| An average of the sounds used | [Wilson et al. (2025)](https://doi.org/10.1177/00238309251353727), read in full, averaged each speaker's Japanese vowels by frequency. The predicted tongue tip was lower than the measured one for three of four speakers and higher for the fourth. The comparison was by eye | Tested below |
 
 ᵃ Read as an abstract. The ideas do not exclude each other. [Huang et al. (2024)](https://doi.org/10.21437/Interspeech.2024-2175) also note that cause may run the other way, from the setting to the sounds.
 
@@ -108,7 +108,15 @@ What is known about the lips: Wilson (2013) suggests that Québec French may rou
 
 **The tongue results are weak support.** The sign for the tongue root can change when the frequencies move by 25%. Each is a match between two possible signs. The measures are related, so they are not five separate tests. The predicted tongue tip difference is also less than half of the 5.5 mm that Wilson measured.
 
-Both results test the idea together with DANCE's own postures. Those postures give no difference in lip rounding between, for example, French and English /u/, and place French /t d n l/ as in English. A better test would use measured positions from the same speakers whose pauses were measured. [Wilson et al. (2025)](https://doi.org/10.1177/00238309251353727) did something close to that for Japanese, and also report a mismatch.
+Both results test the idea together with DANCE's own postures. Those postures give no difference in lip rounding between, for example, French and English /u/, and place French /t d n l/ as in English. A better test would use measured positions from the same speakers whose pauses were measured. [Wilson et al. (2025)](https://doi.org/10.1177/00238309251353727) did this for Japanese, using vowels only, and also report a mismatch.
+
+**Vowels alone give a lower tongue tip.** In our tables, leaving out the consonants lowers the average tip by 5.6 mm in English (2.88 to −2.74) and 5.4 mm in French (0.64 to −4.71). This might help explain the low predicted tip in Wilson et al. (2025). It is our suggestion, not theirs. We have not tested it on Japanese, their fourth speaker goes the other way, and we take each consonant at its tightest point, which raises the tip.
+
+What else that study found, from the full text:
+
+- Tongue shape differed significantly between English and Japanese in three of four speakers. Two (F1 and F3) had a higher tip and blade and a lower dorsum in English. The third (F2) differed only in small regions. The most fluent speaker (M1) showed no significant difference.
+- None of the four was judged native in English. The authors note this limit, and the small number of English pauses, 5 to 10 per speaker in the side view.
+- Lips and jaw were not analyzed, so the study says nothing about the open question above.
 
     node gl07/inventory.cjs           # the table above
     node gl07/inventory.cjs --write   # rebuild gl07/inventory.js
