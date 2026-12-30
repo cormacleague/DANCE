@@ -22,7 +22,7 @@
 <section>
 <h2>Vowels</h2>
 <div id="chart" role="group" aria-label="Vowels by tongue height and position"></div>
-<small>In each pair, the right symbol is rounded. Small gray symbols are not modeled yet.</small>
+<small>In each pair, the right symbol is rounded.</small>
 </section>
 <section aria-labelledby="name">
 <div class="title"><b id="symbol"></b><h2 id="name"></h2></div>
@@ -41,17 +41,17 @@
 <div class="line"><h2>Model and reference formants</h2><button id="csv">Export CSV</button></div>
 <div class="legend"><span class="model">Model</span><span class="ref">Reference</span><span class="path" id="pathKey" hidden>Movement</span></div>
 <svg id="plot" role="img" aria-label="First and second formants of each vowel, model against reference. The table below lists the values."></svg>
-<details><summary>All 25 vowels</summary><div class="scroll"><table id="all"><thead><tr><th>Vowel</th><th>Model F1, F2</th><th>Reference F1, F2</th><th>Difference</th><th>Reference source</th></tr></thead><tbody></tbody></table></div></details>
+<details><summary>All 28 vowels</summary><div class="scroll"><table id="all"><thead><tr><th>Vowel</th><th>Model F1, F2</th><th>Reference F1, F2</th><th>Difference</th><th>Reference source</th></tr></thead><tbody></tbody></table></div></details>
 </section>
 <details class="about"><summary>Reading the model</summary>
 <p>The postures were found by searching the settings of <a href="../gl04/index.html">Vocal tract shape</a> for a match to published formants. The match is therefore built in and is not evidence for the model. Different tongue shapes can give the same two formants, so each picture is one possible posture, not a measurement of how the vowel is made.</p>
-<p>The reference values are for a male voice, as listed in <a href="https://en.wikipedia.org/wiki/Formant">Wikipedia’s formant table</a>, which cites Catford (2001, p. 154). We have not checked them against the book. That table lists 16 vowels. The other nine come from three more sources, named in the table above: averages for American men for /ɪ/, /ʊ/, and /æ/, and prototype values, not recordings, for the rest. Values from different sources are not directly comparable. Real values vary with the speaker and the language.</p>
-<p>The search kept jaw height, tongue position, and lip rounding in line with each vowel’s label. Even so, the model does not reach /ɒ/ or /ɨ/ closely. The two reference formants of /ɒ/ lie nearly on top of each other, which is hard for a tract of this length. For /ɨ/, the first formant stays too high with unrounded lips. /ɘ/, /ɵ/, and /ɞ/ are missing because we found no reference values we could check. No one has yet tested whether listeners recognize these vowels.</p>
+<p>The reference values are for a male voice, as listed in <a href="https://en.wikipedia.org/wiki/Formant">Wikipedia’s formant table</a>, which cites Catford (2001, p. 154). We have not checked them against the book. That table lists 16 vowels. Nine more come from three other sources, named in the table above: averages for American men for /ɪ/, /ʊ/, and /æ/, and prototype values, not recordings, for the rest. For /ɘ/, /ɵ/, and /ɞ/ we found no published values we could check, so their references are our own estimates, halfway between the front and back vowels beside them. Values from different sources are not directly comparable. Real values vary with the speaker and the language.</p>
+<p>The search kept jaw height, tongue position, and lip rounding in line with each vowel’s label. Even so, the model does not reach /ɒ/ or /ɨ/ closely. The two reference formants of /ɒ/ lie nearly on top of each other, which is hard for a tract of this length. For /ɨ/, the first formant stays too high with unrounded lips. No one has yet tested whether listeners recognize these vowels.</p>
 <p>To move between vowels, every setting of the tract follows the same smooth response, <a href="https://github.com/cormacleague/DANCE/blob/main/docs/engine.md">critically damped</a> as in the score engine, with a short hold at each end. Real speakers move the jaw, tongue, and lips on different schedules, so treat this as a demonstration, not a model of diphthongs. The sound engine keeps one tube length during a movement. That shifts the formants at the two ends, by up to 8% for /u/.</p>
 <p>Symbols and their arrangement follow the <a href="https://www.internationalphoneticassociation.org/content/ipa-chart">International Phonetic Association’s chart</a>. This is a simplified drawing, not the official chart.</p>
 <a href="https://github.com/cormacleague/DANCE/blob/main/docs/vowels.md">Method, sources, and limits</a> · <a href="https://github.com/cormacleague/DANCE/blob/main/docs/geometry.md">Geometry equations</a>
 </details>
 </main>
-<script src="../audio/engine.js?v=noise-1"></script><script src="../audio/panel.js?v=noise-1"></script>
-<script src="../gl04/geometry.js?v=vowels-2"></script><script src="model.js?v=sources-1"></script><script src="view.js?v=1"></script><script src="app.js?v=view-1"></script>
+<script src="../audio/engine.js?v=nose-1"></script><script src="../audio/panel.js?v=noise-1"></script>
+<script src="../gl04/geometry.js?v=edge-1"></script><script src="model.js?v=full-1"></script><script src="view.js?v=3"></script><script src="app.js?v=full-1"></script>
 </body></html>

@@ -1,7 +1,7 @@
 /*
 Adapted from Pink Trombone 1.1 by Neil Thapen, Glottis and Tract
 https://github.com/IMAGINARY/pink-trombone/blob/dd2e9447e1e101139aa37a949dd1e6f2ba0842b6/index.html
-DANCE changes: deterministic excitation, oral-only propagation, area control,
+DANCE changes: deterministic excitation, optional nose, area control,
 fixed-rate offline synthesis, output filtering, WAV encoding, and noise levels
 set by air pressure instead of touch.
 
@@ -45,6 +45,13 @@ const DanceAudio=(()=>{
     const geometry=typeof module==='undefined'?MotionBridge:require('../scope/bridge');
     return geometry.moving(lip,tip).areas;
   }
+  // Pink Trombone's nose: 28 sections, widest in the middle. Its diameters are read as centimeters.
+  // `VELUM` is the section of the mouth tube where the nose joins.
+  const VELUM=17;
+  const nose=Array.from({length:28},(_,i)=>{
+    const x=i/14,d=Math.min(1.9,x<1?.4+1.6*x:.5+1.5*(2-x));
+    return 25*Math.PI*d*d;
+  });
   // White noise from a fixed seed, through a band-pass filter centered on `center` Hz (Q 0.5,
   // as in Pink Trombone). The same call always gives the same samples.
   function noise(center,seed){
@@ -68,6 +75,11 @@ const DanceAudio=(()=>{
     // Optional levels per frame: voicing, breath at the glottis, and hiss just past section `at`.
     if(flow)for(const k of ['voice','breath','hiss','at'])
       if(flow[k]?.length!==frames.length||!Array.from(flow[k]).every(v=>Number.isFinite(v)&&v>=0))throw RangeError('Invalid '+k);
+    // Optional area of the opening into the nose, in square mm. A run that never opens it is unchanged.
+    const port=flow?.port;
+    if(port&&(port.length!==frames.length||!Array.from(port).every(v=>Number.isFinite(v)&&v>=0&&v<=400)))throw RangeError('Invalid port');
+    const nasal=!!port&&Array.from(port).some(v=>v>0),m=nose.length;
+    const noseR=new Float64Array(m),noseL=new Float64Array(m),nextNR=new Float64Array(m),nextNL=new Float64Array(m);
     const breath=flow&&noise(500,1),hiss=flow&&noise(1000,2);
     const pulse=source();
     const right=new Float64Array(n),left=new Float64Array(n);
@@ -95,11 +107,25 @@ const DanceAudio=(()=>{
           const i=Math.min(n-1,flow.at[j]+1),x=rush*mix('hiss',j,u)/2;
           nextR[i]+=x;nextL[i]+=x;
         }
+        if(nasal){
+          // Three tubes meet at the velum: throat, mouth and nose. The nose starts at the port's area.
+          const o=port[j]+u*(port[j+1]-port[j]),i=VELUM;
+          const A=a[i-1]+u*(b[i-1]-a[i-1]),B=a[i]+u*(b[i]-a[i]),sum=A+B+o;
+          const p=2*(A*right[i-1]+B*left[i]+o*noseL[0])/sum;
+          nextL[i-1]=p-right[i-1];nextR[i]=p-left[i];nextNR[0]=p-noseL[0];
+          let from=o;
+          for(let q=1;q<m;q++){
+            const to=nose[q],scatter=(from-to)/(from+to)*(noseR[q-1]+noseL[q]);
+            nextNR[q]=noseR[q-1]-scatter;nextNL[q-1]=noseL[q]+scatter;from=to;
+          }
+          nextNL[m-1]=-.85*noseR[m-1];
+          for(let q=0;q<m;q++){noseR[q]=nextNR[q]*.999;noseL[q]=nextNL[q]*.999}
+        }
         for(let i=0;i<n;i++){
           right[i]=nextR[i]*.999;
           left[i]=nextL[i]*.999;
         }
-        out+=.5*right[n-1];
+        out+=.5*(nasal?right[n-1]+noseR[m-1]:right[n-1]);
       }
       if(impulse){pcm[k]=out;continue}
       // DC blocker, fixed gain and short click-free edges. No per-run normalization.
@@ -113,8 +139,9 @@ const DanceAudio=(()=>{
   }
   function render(frames,hz=135,flow){return synth(frames,hz,false,flow)}
   // Excite the same waveguide with a single impulse, bypassing source and limiter.
-  function resonances(areas){
-    const h=synth(Array(41).fill(areas),135,true);
+  function resonances(areas,port=0){
+    const none=Array(41).fill(0);
+    const h=synth(Array(41).fill(areas),135,true,port?{voice:none,breath:none,hiss:none,at:none,port:none.map(()=>port)}:undefined);
     function power(f){
       const w=2*Math.PI*f/rate, c=2*Math.cos(w);
       let x=0,y=0;
@@ -140,6 +167,6 @@ const DanceAudio=(()=>{
     pcm.forEach((v,i)=>view.setInt16(44+2*i,Math.round(v*32767),true));
     return bytes;
   }
-  return {render,proxy,wav,rate,resonances};
+  return {render,proxy,wav,rate,resonances,nose,VELUM};
 })();
 if(typeof module!=='undefined')module.exports=DanceAudio;

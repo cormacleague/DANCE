@@ -70,3 +70,7 @@ The first version measured length along the outer wall, turned the jaw about a p
 Neither the dimensions nor the postures were estimated from a speaker. Each held posture lasts 900 ms. [Words from the score engine](tract-link.md) move the same tract. The acoustic area has a floor of 0.2 mm², so the model cannot produce a true seal. CSV includes midline and wall distances and both geometric and acoustic areas. JSON stores the posture, selected section, and audio settings. See [sound](synthesis.md) for the synthesis procedure. The static model is independent of the reduced mappings in GL-02 and GL-03.
 
 [tests/acoustics.cjs](../tests/acoustics.cjs) checks tube theory, the synthesized spectrum against a separate frequency-domain solution, F0, the area formulas by hand, and the direction of jaw and tongue root movement.
+
+## Raised lip or tongue tip
+
+The consonant chart can also pass `edge` and `edgeAt`. They raise the lower outline by `edge` mm around the wall position `edgeAt`, in a bump about 4 mm wide. This brings the lower lip or the tongue tip up to the upper teeth. Without them the shape is unchanged.

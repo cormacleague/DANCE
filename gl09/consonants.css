@@ -2,10 +2,9 @@
 #table th,#table td{text-align:center;padding:2px;border-bottom:1px solid var(--grid);border-left:1px solid var(--grid);white-space:nowrap}
 #table th{font-weight:600}#table tbody th,#table thead th:first-child{position:sticky;left:0;z-index:1;text-align:left;padding-right:8px;background:var(--surface);border-left:0}
 #table button,#table span,#other button{display:inline-block;width:32px;height:34px;padding:0;margin:0 1px;font:500 21px/32px "Charis SIL","Doulos SIL","Noto Sans",system-ui,sans-serif;text-align:center}
-#table button,#table span{vertical-align:middle}#table span{width:26px;height:24px;line-height:24px;font-size:16px;color:color-mix(in srgb,var(--mute) 60%,var(--surface))}
-:root[data-theme=contrast] #table span{color:var(--mute)}
+#table button,#table span{vertical-align:middle}#table span{visibility:hidden}
 button[aria-pressed=true]{background:var(--action);border-color:var(--action);color:var(--on-action)}
-#other{margin:10px 0 6px;font-size:13px}#around{display:flex;align-items:center;gap:6px;min-width:0;font-size:13px;font-weight:600}
+#other{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 0 6px;font-size:13px}#other>span{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px}#other button{width:auto;min-width:32px;padding:0 6px}#around{display:flex;align-items:center;gap:6px;min-width:0;font-size:13px;font-weight:600}
 #around select{font:600 15px "Charis SIL","Doulos SIL","Noto Sans",system-ui,sans-serif;color:inherit;background:var(--surface);border:1px solid var(--grid);border-radius:7px;padding:7px 8px;min-width:0;max-width:210px}
 #timer{margin:8px 0}#plot{margin:10px 0}
 #fit{color:var(--ink)}

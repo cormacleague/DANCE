@@ -22,9 +22,7 @@ function chart(){
   for(const i of [0,1,2])html+='<path vector-effect="non-scaling-stroke" d="M'+xs(9)[i]+' 9L'+xs(90)[i]+' 90"/>';
   html+='</g></svg>';
   for(const [h,t] of [['close','Close'],['close-mid','Close-mid'],['open-mid','Open-mid'],['open','Open']])html+='<i style="left:0;top:'+heights[h]+'%">'+t+'</i>';
-  const faint=[['ɘ','close-mid','-'],['ɵ','close-mid','+'],['ɞ','open-mid','+']];
   const at=(y,u,side)=>'calc('+across(y,u)+'% '+(side||'+')+' '+(side?'var(--pair)':'0px')+')';
-  for(const [s,h,side] of faint)html+='<span aria-hidden="true" style="left:'+at(heights[h],.5,side)+';top:'+heights[h]+'%">'+s+'</span>';
   get('chart').innerHTML=html;
   for(const v of Vowels.list){
     const b=document.createElement('button'), y=heights[v.height];

@@ -50,6 +50,7 @@ const Geometry=(()=>{
   }
   // One grid line at distance s along the wall. A score also moves the tongue
   // body as a whole, forward and up, and the upper lip down. See docs/tract-link.md.
+  // `edge` raises the lower lip or the tongue tip at the upper teeth. See docs/consonants.md.
   function line(p,s){
     const {x,y,nx,ny}=wall(s), mouth=blend((s-153)/12);
     const rest=(1-mouth)*(7+8*blend(s/48)+3*gauss(s,105,23)-2*gauss(s,146,10))+mouth*9;
@@ -57,7 +58,7 @@ const Geometry=(()=>{
     const jaw=blend((s-10)/96)*((q.x-rx)*nx+(q.y-ry)*ny);
     const tongue=p.body*gauss(s,p.place,16)+p.tip*gauss(s,p.blade,6)-p.root*gauss(s,42,14)-(p.front??0)*gauss(s,120,16)
       -blend((s-10)/30)*blend((140-s)/25)*((p.forward??0)*nx-(p.up??0)*ny);
-    const raw=rest+jaw-(1-mouth)*tongue-mouth*p.lip, gap=Math.max(0,raw);
+    const raw=rest+jaw-(1-mouth)*tongue-mouth*p.lip-(p.edge?p.edge*gauss(s,p.edgeAt,4):0), gap=Math.max(0,raw);
     const top=y+mouth*(p.upper??0); // A lowered upper lip carries its side of the gap.
     return {wall:s,x,y:top,lx:x+nx*gap,ly:top+ny*gap,mx:x+nx*gap/2,my:top+ny*gap/2,raw,gap,
       area:areaAt(s,gap,p.extension*dx)};

@@ -4,7 +4,7 @@
 
 ## What it does
 
-Each of 25 vowel symbols has one held posture of the [GL-04/2 vocal tract](geometry.md). The page computes the first two resonances of that shape, synthesizes the sound with [PT-oral/1](synthesis.md), and lists both against reference formants. There are no recordings. **Adjust this posture** opens it in GL-04.
+Each of 28 vowel symbols has one held posture of the [GL-04/2 vocal tract](geometry.md). The page computes the first two resonances of that shape, synthesizes the sound with [PT-oral/1](synthesis.md), and lists both against reference formants. There are no recordings. **Adjust this posture** opens it in GL-04.
 
 ## Movement between vowels
 
@@ -13,7 +13,7 @@ Choose a second vowel under **Move to**. The tract, the formant values, and a pa
 Every setting of the tract follows one [critically damped](engine.md) response from the first posture to the second, 1 − (1 + ωt)e^(−ωt), after a 150 ms hold. **Time to 90%** sets ω = 3.89/time, so 200 ms gives 19.4 rad/s. The movement runs until t = 10/ω, when it is 99.95% complete, and then holds for 150 ms.
 
 - **One schedule for all parts.** Real speakers move the jaw, tongue, and lips on different schedules. The three times are choices for a demonstration, not measurements, and no pair is offered as a model of a diphthong.
-- **One tube length.** The sound engine cannot change the number of sections during a sound, so a movement uses the mean midline length of its two postures. Across all 600 pairs this shifts F1 or F2 at the ends by up to 8.1% (for /u/) and by 2.4% at the median, compared with the held vowels.
+- **One tube length.** The sound engine cannot change the number of sections during a sound, so a movement uses the mean midline length of its two postures. Across the 600 pairs of the first 25 vowels this shifts F1 or F2 at the ends by up to 8.1% (for /u/) and by 2.4% at the median, compared with the held vowels.
 - In no pair does the airway close on the way. The smallest gap is 1.14 mm, from /ɔ/ to /ʊ/.
 
 ## Reference formants
@@ -34,7 +34,8 @@ That table has 16 vowels. Version GL-08/2 adds nine more, chosen from these sour
 - **One reprint swaps two labels.** We first took the prototypes from a table that [Koffi](https://langsci-press.org/catalog/view/120/1321/1099-2) credits to Schwartz, Boë, Vallée & Abry (1997), *Journal of Phonetics* 25. It exchanges [y] and [ʏ]. The authors' own 2002 table gives [y] 277 and 1937 Hz, and [ʏ] 344 and 1770 Hz, which is what we had assumed. We have not read the 1997 paper.
 - **Sources disagree.** For /ɨ/, F1 and F2 are 252 and 1521 Hz in Arnaud et al., 277 and 1520 in Boë et al., and 312 and 2078 for Daniel Jones, as reprinted by Koffi. [Recasens & Sánchez-Miret (2025)](https://doi.org/10.3390/languages10010012) cite cross-language averages of 415 and 1490. For /ə/ they give 568 and 1410, against 414 and 1516 here.
 - **Do not compare vowels across sources.** A difference between /ɪ/ and /ʏ/, for example, mixes a difference in vowels with a difference in method.
-- **/ɘ/, /ɵ/ and /ɞ/ are not modeled.** We found no reference values for them that we could read and check. Boë et al. list one shared prototype for a mid 'ə' or 'ɵ', at 487 and 1492 Hz. It is a mid vowel, and the IPA's /ɵ/ is close-mid, so we did not use it.
+- **/ɘ/, /ɵ/ and /ɞ/ use our own estimates.** We searched again on 2026-12-30 and found no reference values for them that we could read and check. Boë et al. list one shared prototype for a mid 'ə' or 'ɵ', at 487 and 1492 Hz, but the IPA's /ɵ/ is close-mid. Version GL-08/3 therefore puts each one halfway, in log frequency, between the front and back vowels beside it on the chart: /ɘ/ between /e/ and /ɤ/, /ɵ/ between /ø/ and /o/, /ɞ/ between /œ/ and /ɔ/.
+  - *How good is the rule?* For three central vowels with published values it gives 268 and 1826 Hz for /ɨ/ (published 252 and 1521), 242 and 1118 for /ʉ/ (262 and 1257), and 605 and 1491 for /ɜ/ (565 and 1462). It misses F2 of /ɨ/ by 20%. Treat the three estimates as placeholders until measured values are found.
 
 ## How the postures were found
 
@@ -76,6 +77,9 @@ Several very different postures can give the same F1 and F2. Without the limits,
 | ə | 416, 1517 | 414, 1516 | +0.4, +0.1 |
 | ɜ | 566, 1464 | 565, 1462 | +0.2, +0.1 |
 | ɐ | 648, 1412 | 648, 1405 | −0.1, +0.5 |
+| ɘ | 424, 1734 | 424, 1736 (estimate) | 0.0, −0.1 |
+| ɵ | 365, 1103 | 365, 1103 (estimate) | 0.0, 0.0 |
+| ɞ | 540, 1094 | 541, 1094 (estimate) | −0.2, 0.0 |
 
 **/ɨ/ is not reached.** Within these limits, the search could not bring F1 below about 300 Hz while the lips stayed at least 8 mm apart. The same happens with /ɯ/, whose reference F1 is 300 Hz. We kept the target rather than change to a source that fits better.
 
@@ -115,7 +119,7 @@ There is **no validation** yet. The formant match is built in by the search. It 
 - Only F1 and F2 were fitted. F3, bandwidths, and voice quality were not.
 - In the synthesized /ʉ/, losses lower the first peak to about 237 Hz, 10% below the tube resonance in the table.
 - /ø/, /œ/, /ɶ/, and /ɒ/ are rounded mostly by protrusion. Their lips stay more than 13 mm apart.
-- /ɘ/, /ɵ/, /ɞ/, and nasal vowels are missing.
+- Nasal vowels are missing.
 - The tract is one schematic size, without measured anatomy.
 
 The symbols and arrangement follow the [IPA chart](https://www.internationalphoneticassociation.org/content/ipa-chart). The drawing is our own simplification and includes no IPA artwork.
