@@ -21,6 +21,8 @@ with sync_playwright() as pw:
         for width in [390,1200]:
             page.set_viewport_size({'width':width,'height':850})
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),lab
+        before=page.input_value('#scrub')
+        print('Checking',lab,'at sample',before,flush=True)
         for theme,background,surface in [
             ('dark','rgb(9, 27, 30)','rgb(16, 37, 41)'),
             ('warm','rgb(246, 232, 197)','rgb(255, 249, 233)'),
@@ -37,9 +39,11 @@ with sync_playwright() as pw:
                     return pixels.some((v,i) => i%4===0 && v===105 &&
                         pixels[i+1]===230 && pixels[i+2]===204 && pixels[i+3]===255);
                 }''')
-        before=page.input_value('#scrub')
-        page.click('#next')
-        assert int(page.input_value('#scrub'))==int(before)+1
+            assert not errors,(lab,theme,errors)
+            expect(page.locator('#scrub')).to_have_value(before)
+        page.get_by_role('button', name='Next sample',exact=True).click()
+        assert not errors,(lab,errors)
+        expect(page.locator('#scrub')).to_have_value(str(int(before)+1))
         if lab!='gl07':
             page.select_option('#metric','speed')
             expect(page.locator('#motionRead')).to_contain_text('mm/s')
