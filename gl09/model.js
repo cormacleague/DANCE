@@ -5,7 +5,7 @@ const Consonants=(()=>{
   const G=node?require('../gl04/geometry.js'):Geometry;
   const V=node?require('../gl08/model.js'):Vowels;
   const S=node?require('../audio/flow.js'):DanceFlow;
-  const MODEL='GL-09/6';
+  const MODEL='GL-09/7';
   // Timing follows engine/examples/pie.json: 50 rad/s, and 120 degrees of a 3 Hz cycle for a stop.
   // The glottis starts opening 60 degrees after a stop begins, and together with a fricative.
   const CYCLE=1000/3, FAST=50, SLOW=25, STOP=CYCLE/3, LEAD=200, TAIL=330;
@@ -26,6 +26,8 @@ const Consonants=(()=>{
     dental:{make:'edge',at:158,to:crown,pull:body},
     alveolar:{make:'tip',at:145,to:crown,pull:body},
     postalveolar:{make:'tip',at:139,to:{...crown,body:12,extension:2},pull:{...body,extension:1}},
+    // Flat, with the tongue body raised behind the channel and the lips left alone.
+    'alveolo-palatal':{make:'tip',at:146,to:{jaw:0,body:14,place:124,front:0,root:0,extension:0},pull:{jaw:.5,body:.9,place:.9,front:.9,root:.8,extension:1}},
     retroflex:{make:'tip',at:131,to:{jaw:0,body:4,place:95,front:0,root:0},pull:body},
     palatal:{make:'body',to:{jaw:0,place:122,front:0,root:0},pull:{...back,place:1,front:1}},
     velar:{make:'body',to:{jaw:0,place:98,root:0},pull:back},
@@ -55,20 +57,20 @@ const Consonants=(()=>{
   const make=(symbol,place,manner,voiced,larynx=voiced?'voiced':'plain')=>{
     // Sibilants: the jet of air strikes the teeth. For /s/ the tongue tip rises just behind them.
     // A retroflex pushes the lips forward, in place of the missing space under the tongue.
-    const jet=/[szʃʒʂʐ]/.test(symbol),hissing=/[sz]/.test(symbol);
+    const jet=/[szʃʒʂʐɕʑ]/.test(symbol),hissing=/[sz]/.test(symbol);
     const p=hissing?{...places.alveolar,make:'edge',at:155}:/[ʂʐ]/.test(symbol)?retracted:places[place],w=whole[symbol],lateral=manner.startsWith('lateral'),affricate=manner.endsWith('affricate');
     return {symbol,place,manner,voiced,larynx,lateral,affricate,jet,make:w&&!lateral?null:p.make,to:w?w[0]:{...p.to},
       pull:w?Object.fromEntries(Object.keys(w[0]).map(k=>[k,1])):p.pull,reference:w?.[1],
       at:p.at,name:larynx==='ejective'?place+' ejective '+(affricate?manner:'stop'):(voiced?'voiced ':'voiceless ')+(larynx==='aspirated'?'aspirated ':'')+place+' '+(larynx==='implosive'?'implosive':manner)};
   };
   const list=chart.flatMap(({manner,cells})=>cells.flatMap((cell,i)=>[...cell].map((s,v)=>s==='-'?null:make(s,order[i],manner,!!v)).filter(Boolean)));
-  list.push(make('w','labial-velar','approximant',true));
+  list.push(make('w','labial-velar','approximant',true),make('ɕ','alveolo-palatal','fricative',false),make('ʑ','alveolo-palatal','fricative',true));
   // Affricates have no cell in the main table. The last pair opens at the sides of the tongue.
-  const affricates=[['t͡s','d͡z','alveolar'],['t͡ʃ','d͡ʒ','postalveolar'],['ʈ͡ʂ','ɖ͡ʐ','retroflex'],['t͡ɬ','d͡ɮ','alveolar','lateral ']];
+  const affricates=[['t͡s','d͡z','alveolar'],['t͡ʃ','d͡ʒ','postalveolar'],['ʈ͡ʂ','ɖ͡ʐ','retroflex'],['t͡ɕ','d͡ʑ','alveolo-palatal'],['t͡ɬ','d͡ɮ','alveolar','lateral ']];
   for(const [a,b,p,side=''] of affricates)list.push(make(a,p,side+'affricate',false),make(b,p,side+'affricate',true));
   // Series that differ from the main table only in what the larynx does.
   const series={
-    aspirated:'pʰ tʰ ʈʰ cʰ kʰ qʰ t͡sʰ t͡ʃʰ ʈ͡ʂʰ t͡ɬʰ',ejective:'pʼ tʼ cʼ kʼ qʼ t͡sʼ t͡ʃʼ t͡ɬʼ',implosive:'ɓ ɗ ʄ ɠ ʛ'
+    aspirated:'pʰ tʰ ʈʰ cʰ kʰ qʰ t͡sʰ t͡ʃʰ ʈ͡ʂʰ t͡ɕʰ t͡ɬʰ',ejective:'pʼ tʼ cʼ kʼ qʼ t͡sʼ t͡ʃʼ t͡ɬʼ',implosive:'ɓ ɗ ʄ ɠ ʛ'
   };
   const voicedPair={'ɓ':'b','ɗ':'d','ʄ':'ɟ','ɠ':'ɡ','ʛ':'ɢ'};
   for(const larynx in series)for(const symbol of series[larynx].split(' ')){
@@ -188,7 +190,7 @@ const Consonants=(()=>{
     // The space from the glottis to the closure, halfway through it.
     const behind=()=>{const {areas}=frames[Math.round((from+to)/2)];return areas.slice(0,areas.findIndex(a=>a<=0)).reduce((q,a)=>q+a,0)*G.dx/1000};
     const out=S.run(tight,glottis,nose,squeeze,moves==='ejective'?{wall:STIFF,air:behind()/BULK}:null),{flow}=out;
-    if(c.jet)flow.teeth=frames.map(f=>S.teeth(f.rows,c.place==='postalveolar'));
+    if(c.jet)flow.teeth=frames.map(f=>S.teeth(f.rows,/postalveolar|palatal/.test(c.place)));
     // With the mouth shut, voicing is heard faintly through the cheeks and neck.
     if(moves&&c.voiced)flow.walls=tight.map((_,t)=>BAR*(ease(t,from-10,from)-ease(t,to-5,to)));
     return out;

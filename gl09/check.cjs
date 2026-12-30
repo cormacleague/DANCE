@@ -121,7 +121,7 @@ function vowel(v){
   assert(top.s>top['ʃ']+500&&top['ʃ']>=top['ʂ'],v.symbol+' s, ʃ, ʂ: '+[top.s,top['ʃ'],top['ʂ']]);
   // The jet of ʃ strikes exactly 169 mm along the wall. Rounded up to a section, much of the hiss was above 16 kHz next to u.
   for(const c of C.list.filter(c=>c.jet)){
-    const r=runs[c.symbol],z=r.flow.teeth[r.peak],i=Math.floor(z),rows=r.frames[r.peak].rows,exact=c.place==='postalveolar';
+    const r=runs[c.symbol],z=r.flow.teeth[r.peak],i=Math.floor(z),rows=r.frames[r.peak].rows,exact=/postalveolar|palatal/.test(c.place);
     if(exact)assert(Math.abs(rows[i].wall+(z-i)*(rows[i+1].wall-rows[i].wall)-169)<1e-6,c.symbol+' noise place');
     else assert(z===i&&rows[i].wall>=169&&rows[i-1].wall<169,c.symbol+' noise place');
   }
@@ -135,13 +135,15 @@ function vowel(v){
   }
   if(v.symbol!=='u')assert(Math.abs(top.s/6376-1)<.1,'s '+top.s);
   if(v.symbol==='a')assert(Math.abs(top['ʃ']/2772-1)<.1,'ʃ '+top['ʃ']);
+  // ɕ lies between ʃ and s. One Japanese speaker peaked at 3.5 kHz in ɕi (Yoshinaga et al. 2021). The place was chosen for this.
+  assert(top['ɕ']>top['ʃ']&&top['ɕ']<top.s,v.symbol+' ɕ '+top['ɕ']);if(v.symbol==='i')assert(Math.abs(top['ɕ']/3500-1)<.1,'ɕ '+top['ɕ']);
   return {...out,top,high,level};
 }
 if(!isMainThread){
   parentPort.on('message',i=>{if(i===null)return parentPort.close();parentPort.postMessage(vowel(V.list[i]))});
   return;
 }
-assert.equal(C.list.length,91);assert.equal(new Set(C.list.map(c=>c.symbol)).size,91);
+assert.equal(C.list.length,96);assert.equal(new Set(C.list.map(c=>c.symbol)).size,96);
 // 1. The noise source and the nose leave every earlier sound unchanged, and repeat exactly.
 {
   const f=Array(301).fill(G.shape(G.neutral).areas),n=f.length,fill=x=>Array(n).fill(x);
@@ -229,5 +231,5 @@ for(const c of C.list.filter(c=>c.reference&&!c.lateral))
   const slopes={b:slope('b'),d:slope('d'),ɡ:slope('ɡ')};
   if(process.argv.includes('--values'))console.log(JSON.stringify({slopes,got:got.map(({v,branch,top,high,level,wait,press})=>({v,branch,top,high,level,wait,press}))}));
   for(const [s,want] of [['b',.50],['d',.52],['ɡ',1.09]])assert(Math.abs(slopes[s]-want)<.03,s+' slope '+slopes[s]);
-  console.log('PASS 91 consonants with 28 vowels: closure, pressure, voice onset, nose, slits, trills and unchanged earlier sound');
+  console.log('PASS 96 consonants with 28 vowels: closure, pressure, voice onset, nose, slits, trills and unchanged earlier sound');
 })().catch(e=>{console.error(e);process.exit(1)});

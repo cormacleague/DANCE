@@ -33,7 +33,7 @@ function chart(){
   const {series}=Consonants,all=k=>series[k].split(' '),stops=s=>s.length<3,rest=s=>!stops(s);
   get('other').append(group('Affricates',Consonants.affricates.flatMap(a=>a.slice(0,2))),
     group('Aspirated stops',all('aspirated').filter(stops)),group('Aspirated affricates',all('aspirated').filter(rest)),
-    group('Ejectives',all('ejective')),group('Implosives',all('implosive')),group('Labial-velar approximant',['w']));
+    group('Ejectives',all('ejective')),group('Implosives',all('implosive')),group('Alveolo-palatal fricatives',['ɕ','ʑ']),group('Labial-velar approximant',['w']));
 }
 const hz=f=>f===null?'–':Math.round(f)+' Hz';
 const signed=x=>(Math.round(x)>0?'+':Math.round(x)<0?'−':'')+Math.abs(Math.round(x))+'%';

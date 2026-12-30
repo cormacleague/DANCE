@@ -16,6 +16,7 @@ Engine coordinates are displacements from rest in mm. Wall distance s, normals n
 | `TB`, `TBX` | Shift the tongue body as a whole, up and forward. The gap changes by the shift projected on n, weighted by B((s−10)/30) × B((140−s)/25). |
 | `TT` | Raises the tongue tip around s = 145, like the GL-04 slider |
 | `GLO` | Spreads the glottis. No effect on the picture. 8 mm gives 0.30 cm², the peak in the [airflow notes](airflow.md) |
+| `F0` | Pitch, in semitones instead of mm. No effect on the picture. See [Pitch](pitch.md) |
 | `VEL` | Opens the nose, 10 mm² for each mm. No effect on the picture |
 | `RND` `VT` `BODY` `PLACE` `FRONT` `ROOT` `BLADE` `EXT` | The [held tract's sliders](geometry.md) for lips, tongue tip, and so on, as distances from neutral |
 

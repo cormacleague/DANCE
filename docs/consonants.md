@@ -1,6 +1,6 @@
-# Consonants: GL-09/6
+# Consonants: GL-09/7
 
-[The consonant chart](https://cormacleague.github.io/DANCE/gl09/) models all 59 symbols in the main table of the IPA's consonant chart, plus /w/, eight affricates, ten aspirated sounds, eight ejectives, and five implosives, 91 in all. Each plays between two like vowels (for example /aba/). It uses the [vocal tract](geometry.md) (GL-04/2), the [vowels](vowels.md), the [airflow model](airflow.md) (AIR/1), and the [sound engine](synthesis.md). **No listener has tested whether these sound like the intended consonants.** A symbol on the chart means the model makes the described movement, not that the result is right.
+[The consonant chart](https://cormacleague.github.io/DANCE/gl09/) models all 59 symbols in the main table of the IPA's consonant chart, plus /w/, /ɕ ʑ/, ten affricates, eleven aspirated sounds, eight ejectives, and five implosives, 96 in all. Each plays between two like vowels (for example /aba/). It uses the [vocal tract](geometry.md) (GL-04/2), the [vowels](vowels.md), the [airflow model](airflow.md) (AIR/1), and the [sound engine](synthesis.md). **No listener has tested whether these sound like the intended consonants.** A symbol on the chart means the model makes the described movement, not that the result is right.
 
 How far to trust each group, in our judgment:
 
@@ -145,7 +145,7 @@ Speakers order them b, ɡ, d. The model puts /ɡ/ first at every time, and /b/ f
 
 ## Checks
 
-`node gl09/check.cjs` runs all 91 consonants in all 28 vowels. It covers closure, pressure, voicing, the pressures and the order of plain, aspirated, ejective, and implosive stops, the pitch of the sibilants, slits, nasal order, the nose against a separate solution, steady levels around nasals, the Klatt comparison, the direction of F2 for /d/, and the slopes above, including the failed order. It also confirms that sounds without noise are unchanged from earlier versions. `python gl09/browser.py` tests the page. These are **verification**: they show the model does what we describe, not that it matches speech.
+`node gl09/check.cjs` runs all 96 consonants in all 28 vowels. It covers closure, pressure, voicing, the pressures and the order of plain, aspirated, ejective, and implosive stops, the pitch of the sibilants, slits, nasal order, the nose against a separate solution, steady levels around nasals, the Klatt comparison, the direction of F2 for /d/, and the slopes above, including the failed order. It also confirms that sounds without noise are unchanged from earlier versions. `python gl09/browser.py` tests the page. These are **verification**: they show the model does what we describe, not that it matches speech.
 
 **Validation** needs people or measurements. The first test would ask listeners to identify the consonants, with the answer choices and the analysis fixed beforehand. A second would compare tract shapes with MRI: Story et al. ([1996](https://doi.org/10.1121/1.415960)) give area functions for three nasals and three plosives from one speaker.
 
@@ -187,6 +187,10 @@ With the vowel's tongue body, F2 *rises* from /d/ into /ɑ/. With a fronted body
 - **Exact place for /ʃ ʒ/ (GL-09/5).** The 169 mm used to be rounded up to a whole tube section, up to 4 mm too far forward. /ʃ ʒ/ and /t͡ʃ d͡ʒ t͡ʃʰ t͡ʃʼ/ now use the exact place, shared between the two nearest sections. In /ʃ/, energy above 16 kHz fell from about −8 to −22 dB of the total next to /u/, and by 9 to 15 dB in 27 of 28 vowels. /ɔ/ barely changed. The strongest frequency did not move in any vowel. The four affricates fell by a similar amount. All other sounds are unchanged.
 - **Other sibilants keep the rounding.** The exact place made /ʂ/ brighter than /ʃ/ next to /i/, the wrong order. This is a choice by sound, not a general rule.
 - **Order in affricates.** By average frequency from 1 to 12 kHz, /t͡s/ is above /t͡ʃ/ and /t͡ʃ/ above /ʈ͡ʂ/ in 22 of 28 vowels, against 14 before. It fails in /a ɒ ɔ y ʏ ø/.
+
+### Placing /ɕ ʑ/
+
+These alveolo-palatal sounds, with /t͡ɕ d͡ʑ t͡ɕʰ/, are new in GL-09/7. Yoshinaga, Maekawa & Iida ([2021](https://doi.org/10.1121/10.0003936)) measured Japanese /ɕ/ before /i/. Its first peak was at 3.5 kHz. We chose the tongue tip at 146 mm, with the body raised toward the palate, so that the strongest peak next to [i] is within 10% of that. This is a fit in one vowel. In their data a higher peak, near 5.5 kHz, was the strongest, which the model does not show. By peak frequency /ɕ/ falls between /ʃ/ and /s/ next to [i a u].
 
 ## Limits
 

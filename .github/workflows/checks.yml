@@ -32,6 +32,7 @@ jobs:
       - run: node scope/analysis-check.cjs
       - run: node tests/link.cjs
       - run: node tests/text.cjs
+      - run: node tests/japanese.cjs
       - run: node tests/engine.cjs
       - run: python tests/engine.py
       - run: python tests/saltzman.py

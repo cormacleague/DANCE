@@ -1,13 +1,13 @@
 'use strict';
 // From spelling to IPA with syllables, for one word. Rules, sources and limits: docs/text.md
-// General American English comes from the CMU dictionary, and French from Lexique. Spanish and Greek come from spelling rules.
+// General American English comes from the CMU dictionary, and French from Lexique. Spanish, Greek and Japanese kana come from spelling rules.
 const Pronounce=(()=>{
   const fail=m=>{throw new RangeError(m)};
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
-  const consonants=['β̞','ð̞','ɣ̞','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','pʰ','tʰ','kʰ',...'pbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟ'];
+  const consonants=['β̞','ð̞','ɣ̞','ɰ̃','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡ɕʰ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','t͡ɕ','d͡ʑ','pʰ','tʰ','kʰ',...'pbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟɕʑɴ'];
   // Written without a mark, these count as one vowel that glides. Any vowel can also carry the mark ̯ on its second part.
-  const pairs=['aɪ','aʊ','ɔɪ','eɪ','oʊ'], GLIDE='\u032f', NASAL='\u0303';
-  const isVowel=s=>vowels.includes(s.replace(NASAL,'')), soft={b:'β̞',d:'ð̞','ɡ':'ɣ̞'},
+  const pairs=['aɪ','aʊ','ɔɪ','eɪ','oʊ'], GLIDE='\u032f', NASAL='\u0303', QUIET='\u0325', LONG='ː', DROP='ꜜ';
+  const isVowel=s=>vowels.includes(s.replace(/[\u0303\u0325]/,'')), soft={b:'β̞',d:'ð̞','ɡ':'ɣ̞'},
     bare=s=>Object.keys(soft).find(k=>soft[k]===s)??s.replace('ʰ','');
   // Consonants that may begin a syllable. A longer legal beginning wins.
   const set=text=>new Set(text.split(' '));
@@ -21,6 +21,8 @@ const Pronounce=(()=>{
   };
   const velar={c:'k','ɟ':'ɡ','ç':'x','ʝ':'ɣ','ʎ':'l','ɲ':'n',z:'s'};
   const legal=(list,lang)=>{
+    // A Japanese beat starts with one consonant, or a consonant and j. What is left over closes the syllable before.
+    if(lang==='ja')return !list.length||!/^(ŋ|ɴ|ɰ̃)$/.test(list[0].normalize('NFC'))&&(list.length===1||list.length===2&&list[1]==='j');
     let s=list.map(bare);
     if(lang==='fr')s=s.map(c=>c==='χ'?'ʁ':c);
     if(lang==='el'&&s.length>1){
@@ -41,7 +43,7 @@ const Pronounce=(()=>{
       if(!isVowel(t.s)){waiting.push(t.s);continue}
       let cut=0;
       if(out.length){while(!legal(waiting.slice(cut),lang))cut++;out.at(-1).coda.push(...waiting.slice(0,cut))}
-      out.push({onset:waiting.slice(cut),nucleus:t.glide?[t.s,t.glide]:[t.s],coda:[],stress:t.stress??0});waiting=[];
+      out.push({onset:waiting.slice(cut),nucleus:t.glide?[t.s,t.glide]:[t.s],coda:[],stress:t.stress??0,...(t.long&&{long:true}),...(t.drop&&{drop:true})});waiting=[];
     }
     if(!out.length)fail('A word needs a vowel');
     out.at(-1).coda.push(...waiting);
@@ -49,10 +51,10 @@ const Pronounce=(()=>{
   }
   const mark=['','ˈ','ˌ'];
   const write=list=>list.map((y,i)=>(list.length>1&&mark[y.stress]||(i?'.':''))+y.onset.join('')+
-    y.nucleus.join('')+(y.nucleus[1]&&!pairs.includes(y.nucleus.join(''))?GLIDE:'')+y.coda.join('')).join('');
+    y.nucleus.join('')+(y.nucleus[1]&&!pairs.includes(y.nucleus.join(''))?GLIDE:'')+(y.drop?DROP:'')+(y.long?LONG:'')+y.coda.join('')).join('');
   // Read IPA. Dots and stress marks set the syllables. Without them the rules above do.
   function read(text,lang='en'){
-    let s=text.normalize('NFD').trim().replace(/^[[/]|[\]/]$/g,'').replace(/g/g,'ɡ').replace(/['’]/g,'ˈ')
+    let s=text.normalize('NFD').trim().replace(/^[[/]|[\]/]$/g,'').replace(/g/g,'ɡ').replace(/['’]/g,'ˈ').replace(/↓/g,DROP)
       .replace(/ʧ/g,'t͡ʃ').replace(/ʤ/g,'d͡ʒ').replace(/tʃ/g,'t͡ʃ').replace(/dʒ/g,'d͡ʒ');
     if(!s)fail('Type a word or its IPA');
     if(/\s/.test(s))fail('One word at a time');
@@ -61,9 +63,16 @@ const Pronounce=(()=>{
       const m='ˈˌ'.indexOf(s[0]);
       if(m>=0||s[0]==='.'){if(pieces.at(-1).length){pieces.push([]);stress.push(0)}if(m>=0)stress[stress.length-1]=m+1;s=s.slice(1);continue}
       const c=consonants.find(c=>s.startsWith(c.normalize('NFD')))??vowels.find(v=>s.startsWith(v));
+      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':'Length and pitch marks work only in Japanese for now');
+      if(c==='ɰ̃'.normalize('NFC')&&lang!=='ja')fail('No gestures yet for “ɰ̃” outside Japanese');
       if(!c)fail('No gestures yet for “'+s.match(/^.\p{M}*/u)[0]+'”');
       s=s.slice(c.normalize('NFD').length);
       const t={s:c};if(isVowel(c)&&s[0]===NASAL){t.s+=NASAL;s=s.slice(1)}
+      // In Japanese a vowel can be voiceless or long, and pitch can fall after its first beat.
+      if(lang==='ja'&&isVowel(c)){
+        if(s[0]===QUIET){t.s+=QUIET;s=s.slice(1)}
+        for(;s[0]===LONG||s[0]===DROP;s=s.slice(1))t[s[0]===LONG?'long':'drop']=true;
+      }
       const next=s[0];
       if(isVowel(c)&&next&&isVowel(next)&&(s[1]===GLIDE||pairs.includes(c+next))){t.glide=next;s=s.slice(s[1]===GLIDE?2:1)}
       pieces.at(-1).push(t);
@@ -216,6 +225,69 @@ const Pronounce=(()=>{
     const plainWays=ways(false);
     return [...new Set([...plainWays,...(choice?ways(true):[])])];
   }
-  return {vowels,consonants,isVowel,read,write,english,spanish,french,greek,fromArpa};
+  // --- Japanese ------------------------------------------------------------------------------------------------
+  // One kana is one beat. Kana do not show pitch, so every place where it could fall is offered, unless a mark gives it.
+  const kana=(()=>{
+    const out={'を':['','o'],'わ':['w','a'],'や':['j','a'],'ゆ':['j','ɯ'],'よ':['j','o'],'ゔ':['b','ɯ']},vs=['a','i','ɯ','e','o'];
+    const rows={'':'あいうえお',k:'かきくけこ','ɡ':'がぎぐげご',s:'さしすせそ',z:'ざじずぜぞ',t:'たちつてと',d:'だぢづでど',n:'なにぬねの',h:'はひふへほ',b:'ばびぶべぼ',p:'ぱぴぷぺぽ',m:'まみむめも','ɾ':'らりるれろ'};
+    for(const c in rows)[...rows[c]].forEach((k,i)=>{out[k]=[c,vs[i]]});
+    const special={'し':'ɕ','ち':'t͡ɕ','つ':'t͡s','ひ':'ç','ふ':'ɸ','に':'ɲ','じ':'ʑ','ぢ':'ʑ','づ':'z'};
+    for(const k in special)out[k]=[special[k],out[k][1]];
+    return out;
+  })();
+  const small={'ゃ':'a','ゅ':'ɯ','ょ':'o','ぁ':'a','ぃ':'i','ぅ':'ɯ','ぇ':'e','ぉ':'o'};
+  const noVoice=s=>/^(p|t|k|s|ɕ|h|ç|ɸ|t͡s|t͡ɕ)$/.test(s??'');
+  function japanese(word){
+    const w=[...word.normalize('NFKC').normalize('NFC')].map(c=>c>='ァ'&&c<='ヶ'?String.fromCharCode(c.charCodeAt(0)-0x60):/[\\'’↓]/.test(c)?DROP:c);
+    if(w.some(c=>/\p{Script=Han}/u.test(c)))fail('Type Japanese in kana. Kanji need a dictionary');
+    const beats=[];let marked=false;
+    for(const c of w){
+      const last=beats.at(-1);
+      if(c===DROP){if(!last)fail('The fall in pitch comes after a kana');marked=true;last.drop=true}
+      else if(c in small){
+        if(!last?.v||last.done)fail('“'+c+'” has to follow another kana');
+        const y=/[ゃゅょ]/.test(c),[o]=last.on;last.v=small[c];last.done=true;
+        // し ち じ ひ に already sit at the palate. Others add a glide. In ティ and トゥ the consonant stays plain.
+        if(last.kana==='う'&&!y)last.on=['w'];
+        else if(y&&!/^(ɕ|t͡ɕ|ʑ|ɲ|ç)$/.test(o))last.on=[...(o?[o]:[]),'j'];
+      }
+      else if(c==='ん')beats.push({kind:'N'});
+      else if(c==='っ')beats.push({kind:'Q'});
+      else if(c==='ー'){if(!last?.v)fail('“ー” has to follow a vowel');beats.push({kind:'R'})}
+      else{
+        const [o,v]=kana[c]??fail('Use kana only');
+        // おう and えい are long vowels, as is any vowel written twice.
+        if(!o&&last?.v&&(last.v===v||last.v==='o'&&c==='う'||last.v==='e'&&c==='い'))beats.push({kind:'R'});
+        else beats.push({on:o?[o]:[],v,kana:c});
+      }
+    }
+    if(!beats.length||!beats[0].v)fail('A Japanese word starts with a vowel or a consonant and a vowel');
+    if(beats.at(-1).kind==='Q')fail('A small っ needs a consonant after it');
+    if(beats.filter(b=>b.drop).length>1)fail('Pitch can fall only once in a word');
+    // At the start of a word, and after ん or っ, z and ʑ begin with a closure.
+    beats.forEach((b,i)=>{if(/^[zʑ]$/.test(b.on?.[0])&&(!i||/[NQ]/.test(beats[i-1].kind??'')))b.on[0]=b.on[0]==='z'?'d͡z':'d͡ʑ'});
+    // The fall cannot follow ん, っ, or the second half of a long vowel. It moves to the beat before.
+    const home=i=>{while(beats[i].kind)i--;return i},given=beats.findIndex(b=>b.drop);
+    const say=fall=>{
+      const out=[];let quiet=-9;
+      beats.forEach((b,i)=>{
+        const next=beats[i+1],then=next?.kind==='Q'?beats[i+2]?.on?.[0]:next?.on?.[0],y=out.at(-1);
+        if(b.v){
+          // i and ɯ lose their voice between two voiceless consonants, but not twice in a row and not where the pitch falls.
+          const hush=/[iɯ]/.test(b.v)&&noVoice(b.on[0])&&noVoice(then)&&i!==fall&&quiet!==i-1;if(hush)quiet=i;
+          out.push({onset:[...b.on],nucleus:[b.v+(hush?QUIET:'')],coda:[],stress:0,...(i===fall&&{drop:true})});
+        }else if(b.kind==='R')y.long=true;
+        else if(b.kind==='Q')y.coda.push(/^t͡/.test(then)?'t':/^d͡/.test(then)?'d':then??fail('A small っ needs a consonant after it'));
+        else{
+          const v=y.nucleus[0][0];
+          y.coda.push(!next?{i:'ɲ',e:'ŋ','ɯ':'ŋ'}[v]??'ɴ':/^[pbm]$/.test(then)?'m':/^([tdnɾ]|t͡s|d͡z)$/.test(then)?'n':/^[kɡ]$/.test(then)?'ŋ':/^(ɲ|t͡ɕ|d͡ʑ)$/.test(then)?'ɲ':'ɰ̃');
+        }
+      });
+      return write(out);
+    };
+    if(marked)return [say(home(given))];
+    return [...new Set([-1,...beats.flatMap((b,i)=>b.kind?[]:[i])].map(say))];
+  }
+  return {vowels,consonants,isVowel,read,write,english,spanish,french,greek,japanese,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

@@ -103,6 +103,20 @@ The remaining difference is partly in the target. The reference /ɑ/ has F2 at 9
 
 Tract length also sets a limit. In a lossless tube made of two uniform sections, with an area ratio of at most 20 and F1 of at least 730 Hz, the lowest possible F2 is about 1140 Hz at 175 mm and 973 Hz at 205 mm. The posture for /ɑ/ is about 171 mm long. It does better than the simple tube because its shape is more complex. The model also omits the lip end correction, which would lower both resonances. A longer pharynx, a lowered larynx, or that correction could be studied next. We did not adjust them just to match these two vowels.
 
+## Japanese vowels
+
+Five more postures serve Japanese [typed words](text.md). They are not on the chart. We fitted them to the long vowels of four men saying words alone (Nishi et al. [2008](https://doi.org/10.1121/1.2931949), according to PubMed). Short vowels in that study were nearer the middle. Here they use the same posture and may not reach it in time.
+
+| Vowel | Measured F1, F2 | Model |
+| --- | --- | --- |
+| i | 295, 2243 | 295, 2248 |
+| e | 443, 1982 | 444, 1967 |
+| a | 709, 1175 | 709, 1176 |
+| o | 423, 732 | 424, 732 |
+| ɯ | 322, 1139 | 322, 1132 |
+
+This is a fit, not a prediction. Many postures give the same two resonances. The lips of /ɯ/ are nearly neutral, which is *ours*.
+
 ## Nasal vowels
 
 Four French nasal vowels have postures for [typed words](text.md) and the score editor. They are not on the chart.

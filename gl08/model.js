@@ -77,6 +77,9 @@ const Vowels=(()=>{
     const sections=Math.round((lengths[0]+lengths[1])/2/geometry.dx);
     return {from,to,reach,last,sections,postures,frames:postures.map(p=>geometry.measure(p,sections))};
   }
-  return {MODEL,HOLD,list,nasals,frenchSchwa,find,measure,merged,move};
+  // Japanese vowels, fitted to the long vowels of four men (Nishi et al. 2008, citation form). See docs/vowels.md.
+  const japanese=[['i',295,2243, -1,8,13,121,0,0,0],['e',443,1982, 2,8,16,108,1,0,0],['a',709,1175, 3,-8,12,80,6,5,0],['o',423,732, 4,-5,16,85,9,9,3],['ɯ',322,1139, -1,7,15,92,0,3,0]]
+    .map(([symbol,f1,f2,jaw,root,body,place,front,lip,extension])=>({symbol,name:'Japanese '+symbol,reference:[f1,f2],source:'Nishi et al. 2008',posture:{...find(symbol).posture,jaw,root,body,place,front,lip,extension}}));
+  return {MODEL,HOLD,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

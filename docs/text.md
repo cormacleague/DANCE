@@ -1,6 +1,6 @@
-# WORD/3 · From spelling to movement
+# WORD/4 · From spelling to movement
 
-Type one English, Spanish, French, or Greek word on the [vocal tract page](https://cormacleague.github.io/DANCE/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *barriga*, *aventure*, *ψυχολογία*.
+Type one English, Spanish, French, Greek, or Japanese word on the [vocal tract page](https://cormacleague.github.io/DANCE/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *barriga*, *aventure*, *ψυχολογία*.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -42,6 +42,20 @@ The dictionary keeps [œ̃] in *un*. Many speakers now say [ɛ̃].
 | *μπ ντ γκ* are [b d ɡ]. A second version adds the nasal inside a word | *πέντε* [ˈpe.de] or [ˈpen.de] |
 
 Spelling does not say when *ι* keeps its own syllable, as in *κύριος* [ˈci.ɾi.os]. The page offers both, with our guess first. We wrote these rules from general descriptions of Greek and checked them on 23 words. They have not been checked against a pronunciation dictionary or by a Greek speaker.
+
+**Japanese** is typed in kana, hiragana or katakana. Kanji would need a dictionary.
+
+| Rule | Example |
+| --- | --- |
+| *し ち じ* are [ɕi t͡ɕi ʑi], *ひ* [çi], *ふ* [ɸɯ], *に* [ɲi], *つ* [t͡sɯ] | *ひと* [çi̥.to] |
+| [z ʑ] begin with a closure at the start of a word and after *ん* or *っ* | *ざっし* [d͡zaɕ.ɕi], *かぜ* [ka.ze] |
+| *っ* holds the next consonant for an extra beat | *きっぷ* [ki̥p.pɯ] |
+| *ー*, a repeated vowel, *おう*, and *えい* are long | *とうきょう* [toː.kjoː] |
+| *ん* takes the place of the next closure. Before a vowel, glide, or fricative it is a nasal glide | *さんぽ* [sam.po], *でんわ* [deɰ̃.wa] |
+| At the end of a word *ん* is [ɲ] after *i*, [ŋ] after *e ɯ*, and [ɴ] after *a o* | *さん* [saɴ], *きん* [kiɲ] |
+| [i ɯ] lose their voice between voiceless consonants, but not twice in a row or where pitch falls | *すし* [sɯ̥.ɕi] |
+
+Kana do not show where pitch falls, so the page offers every place, with no fall first. For the demo word *いらっしゃい* it is known, so that version comes first. You can type ＼ after a kana to give it. The last-but-one rule simplifies Maekawa ([2023](https://doi.org/10.1017/S0025100321000050)), who found in 11 speakers that the vowel before predicts where the final nasal closes. We read the abstract and a summary, not the article. The other rules come from general descriptions. No Japanese speaker has checked them. Particles are not handled, so *は* is always [ha].
 
 **Syllables.** Consonants between vowels join the later vowel if they can begin a syllable in that language. In typed IPA, dots and stress marks decide instead. A mark under a vowel, as in [oi̯], makes it glide. For French, our syllable breaks match Lexique's own in 98.3% of 14,441 sampled words. Most of the rest are words where Lexique is not consistent, as with *ex-*.
 
@@ -97,6 +111,8 @@ The clock runs 1.52 times as fast without stress. Vowels stop 12% short, and the
 
 **French has no word stress.** Its last syllable is longer instead. [Kehoe (2022)](https://doi.org/10.1177/00238309211030312) (tables read, article found through PubMed) had French speakers name pictures with two-syllable words. In adults the last syllable averaged 1.77 times the first (166 and 96 ms). Our syllables are much slower, and we match only the ratio: a last vowel of 400 ms and a clock 1.35 times as fast before it give 1.77. French vowels are not reduced, and typed stress marks change nothing.
 
+**Japanese has no stress.** See [below](#6-japanese-beats).
+
 Secondary stress counts as stress. If no syllable is marked, none is reduced. Stress does not yet change pitch or loudness, which speakers also use.
 
 ## 4. Spanish *b d g*
@@ -124,7 +140,29 @@ In [ɑ̃ ɛ̃ ɔ̃ œ̃] the nose opens, and the tongue and lips change too. [De
 - **Any vowel** can carry the nasal mark in typed IPA. Without a posture of its own, it keeps the oral one.
 - **This is one accent.** Speakers of Québec French shape [ɛ̃] in the opposite way ([Carignan 2011](https://discovery.ucl.ac.uk/10152459/1/Carignan_ICPhS_2011.pdf)).
 
-## 6. Gestures
+## 6. Japanese beats
+
+Each vowel starts a whole number of beats after the one before. *っ*, *ん*, and the second half of a long vowel each fill one beat. Consonants start with their vowel, as in the other languages.
+
+| Value | Basis |
+| --- | --- |
+| A beat lasts 162 ms | The slow rate of eight speakers in [Lee (2015)](https://discovery.ucl.ac.uk/id/eprint/1470249/1/Submmission.pdf). Their normal rate was 118 |
+| Consonants last .66 to .95 of their usual length | *Ours*, so that a single closure takes the share measured below |
+| A long consonant closes one beat earlier | *Ours* |
+| [j] after a consonant starts 45 ms later | *Ours* |
+
+| Comparison | Measured | Model | |
+| --- | --- | --- | --- |
+| Closure as a share of its beats, single | .22 | .22 | Set |
+| The same, long | .45 | .48 | Follows from the extra beat |
+| Long vowel against short | 2.9 (2.6 to 3.4) | 3.0 | Not set |
+| Words with *っ*, *ん*, a long vowel, or another kana | About the same length | The same | Built in |
+
+The first two and the last are from Hirata & Amano ([2010](https://www.isca-archive.org/interspeech_2010/hirata10_interspeech.pdf)), four speakers. The vowels are from Nishi et al. ([2008](https://doi.org/10.1121/1.2931949), tables read; according to PubMed a correction appeared in 2010, which we have not read), four men. We compare the voiced time in [te.te] and [teː.te], 81 and 245 ms.
+
+The last vowel lasts at least 250 ms after the consonant before it (*ours*). Shepherd ([2008](https://dornsife.usc.edu/ling/wp-content/uploads/sites/50/2023/09/2008_1_Shepherd.pdf)) found vowels 1.3 to 2.1 times as long before a pause in four speakers. Vowels use [Japanese postures](vowels.md#japanese-vowels). Pitch has [its own page](pitch.md).
+
+## 7. Gestures
 
 - **Vowels** use the postures of the [vowel chart](vowels.md).
 - **Stops and nasals of the tongue** close with the same slit as an affricate, 1.5 mm past contact, so contact does not depend on the vowels around it. This differs from **Add** in the score editor, which searches for a tongue target.
@@ -135,7 +173,7 @@ In [ɑ̃ ɛ̃ ɔ̃ œ̃] the nose opens, and the tongue and lips change too. [De
 - **Glottis.** Aspirated stops open it 55 ms after the closure begins. Plain ones open it 3.7 mm for the first 70 ms, so voicing can start soon after release (*ours*).
 - **Breath.** Lung pressure rises as the first sound forms and falls after the last. Without this the model voices the resting tract, which sounds like an extra vowel. Older scores have no breath gesture and keep constant pressure, so *pie* and *spy* are unchanged.
 
-## 7. What we checked
+## 8. What we checked
 
 `node tests/text.cjs` checks:
 
@@ -149,11 +187,13 @@ In [ɑ̃ ɛ̃ ɔ̃ œ̃] the nose opens, and the tongue and lips change too. [De
 - that stressed vowels are 1.2 to 1.4 times as long, and unstressed ones nearer to the middle
 - that full breath gives exactly the old air pressure, breath noise, and hiss. Only the start of the voice differs, because it begins from silence
 
+`node tests/japanese.cjs` checks kana spellings, beats, the comparisons above, and pitch.
+
 ## Limits
 
-- **Pitch is flat.**
+- **Pitch is flat,** except in Japanese.
 - **The same stress rule for English and Spanish.** Reviews describe a larger stress difference in English. Here it differs only through its [ə].
-- **No lengthening at the end of a word,** except in French, although speakers do this.
+- **No lengthening at the end of a word,** except in French and Japanese, although speakers do this.
 - **Shared sounds are the same in every language.** Greek and Spanish /e o/ use the close-mid postures. Greek /s/ and French /t d/ are not adjusted.
 - **Greek /i u/ keep their voice** without stress, although speakers often lose it.
 - **Slow and careful.** Two cycles per second is slower than conversation. It leaves room for vowels in closed syllables.

@@ -14,7 +14,7 @@ with sync_playwright() as pw:
     expect(page.locator('h1')).to_have_text('Consonant chart')
     expect(page.locator('.lab-ipa')).to_have_attribute('aria-current', 'page')
     buttons = page.locator('#table button, #other button')
-    expect(buttons).to_have_count(91)
+    expect(buttons).to_have_count(96)
     expect(page.locator('#symbol')).to_have_text('aba')
     expect(page.locator('#fit')).to_contain_text('closed for 61 ms')
     expect(page.locator('.voiced')).to_have_count(1)

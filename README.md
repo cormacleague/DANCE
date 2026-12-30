@@ -17,8 +17,8 @@ Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue ca
 | Page | What it does | Notes |
 | --- | --- | --- |
 | [Vowel chart](https://cormacleague.github.io/DANCE/gl08/) (GL-08) | Hear and see 28 IPA vowels, and glide from one to another | [Vowels](docs/vowels.md) |
-| [Consonant chart](https://cormacleague.github.io/DANCE/gl09/) (GL-09) | Hear and see 91 consonants between two vowels. Early version | [Consonants](docs/consonants.md) |
-| [Vocal tract shape](https://cormacleague.github.io/DANCE/gl04/) (GL-04) | Drag the tongue, lips, and jaw, build a gestural score, or type a word in English, Spanish, French, or Greek, and listen | [Geometry](docs/geometry.md), [scores](docs/tract-link.md), [typed words](docs/text.md) |
+| [Consonant chart](https://cormacleague.github.io/DANCE/gl09/) (GL-09) | Hear and see 96 consonants between two vowels. Early version | [Consonants](docs/consonants.md) |
+| [Vocal tract shape](https://cormacleague.github.io/DANCE/gl04/) (GL-04) | Drag the tongue, lips, and jaw, build a gestural score, or type a word in English, Spanish, French, Greek, or Japanese, and listen | [Geometry](docs/geometry.md), [scores](docs/tract-link.md), [typed words](docs/text.md), [pitch](docs/pitch.md) |
 | [Gestural score editor](https://cormacleague.github.io/DANCE/gl06/) (GL-06) | Drag gestures along a timeline and compare the movements | [Clocks and scores](docs/clocks.md) |
 | [Gestural coordination](https://cormacleague.github.io/DANCE/gl05/) (GL-05) | Couple rhythmic clocks and see when each gesture begins | [Clocks and scores](docs/clocks.md) |
 | [Phrase boundaries](https://cormacleague.github.io/DANCE/gl02/) (GL-02) | Slow the speech clock near a phrase boundary | [Timing](docs/timing.md) |

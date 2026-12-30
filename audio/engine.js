@@ -79,10 +79,15 @@ const DanceAudio=(()=>{
     let s=seed>>>0;
     return ()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296-.5};
   }
+  // Cycles of the voice completed by each ms, when its frequency changes. Between two frames it changes in a straight line.
+  const cycles=hz=>{const out=new Float64Array(hz.length);for(let i=1;i<hz.length;i++)out[i]=out[i-1]+(hz[i-1]+hz[i])/2000;return out};
   // Control frames every millisecond. Interpolate areas at each half sample.
+  // `hz` is one frequency, or one for each frame.
   function synth(frames,hz,impulse,flow){
-    if(!Number.isFinite(hz)||hz<70||hz>350||frames.length<2||frames.length>3001)
+    const moving=typeof hz!=='number',list=moving?Array.from(hz??[]):[hz],[low0,high0]=moving?[40,600]:[70,350];
+    if(!list.length||list.some(f=>!Number.isFinite(f)||f<low0||f>high0)||moving&&list.length!==frames.length||frames.length<2||frames.length>3001)
       throw RangeError('Invalid source or duration');
+    const turns=moving&&cycles(list);
     const n=frames[0].length;
     if(n<36||n>52)throw RangeError("Invalid tract length");
     for(const a of frames)if(a.length!==n||!Array.from(a).every(v=>Number.isFinite(v)&&v>0&&v<=2000))
@@ -111,9 +116,10 @@ const DanceAudio=(()=>{
       for(let sub=0;sub<2;sub++){
         const t=(k+.5*sub)/rate, ms=t*1000;
         const j=Math.min(frames.length-2,Math.floor(ms)), u=Math.min(1,ms-j);
+        const phase=moving?turns[j]+(list[j]*u+(list[j+1]-list[j])*u*u/2)/1000:t*hz;
         const a=frames[j], b=frames[j+1];
         let area=a[0]+u*(b[0]-a[0]);
-        nextR[0]=.75*left[0]+(impulse ? +(k===0&&sub===0) : .14*pulse((t*hz)%1)*(flow?mix('voice',j,u):1)+(flow?puff*mix('breath',j,u):0));
+        nextR[0]=.75*left[0]+(impulse ? +(k===0&&sub===0) : .14*pulse(phase%1)*(flow?mix('voice',j,u):1)+(flow?puff*mix('breath',j,u):0));
         nextL[n-1]=-.85*right[n-1];
         for(let i=1;i<n;i++){
           const next=a[i]+u*(b[i]-a[i]);
@@ -159,7 +165,7 @@ const DanceAudio=(()=>{
         }
         out+=.5*(nasal?right[n-1]+noseR[m-1]:right[n-1]);
         if(flow?.walls){
-          low+=soft*(.14*pulse((t*hz)%1)*mix('voice',j,u)-low);lower+=soft*(low-lower);
+          low+=soft*(.14*pulse(phase%1)*mix('voice',j,u)-low);lower+=soft*(low-lower);
           out+=.5*lower*mix('walls',j,u);
         }
       }

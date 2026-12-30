@@ -4,7 +4,7 @@
 <title>DANCE · Vocal tract shape</title>
 <link rel="icon" type="image/svg+xml" href="../brand/icon.svg"><link rel="stylesheet" href="../theme.css?v=contrast-1"><script src="../theme.js?v=contrast-1"></script>
 
-<link rel="stylesheet" href="tract.css?v=4"><link rel="stylesheet" href="../audio/panel.css">
+<link rel="stylesheet" href="tract.css?v=5"><link rel="stylesheet" href="../audio/panel.css">
 </head><body>
 <header class="lab-bar">
 <a class="lab-home" href="../index.html" aria-label="DANCE home">DANCE</a>
@@ -19,7 +19,7 @@
 <div class="choices"><div class="choose"><b id="heldLabel">Hold a posture</b><div id="presets" class="presets" role="group" aria-labelledby="heldLabel"></div></div>
 <div class="choose"><b id="wordLabel">Run a word</b><div id="words" class="presets" role="group" aria-labelledby="wordLabel"></div></div>
 <form id="typed" class="choose" autocomplete="off"><b id="typedLabel">Type a word</b><div class="typed" role="group" aria-labelledby="typedLabel">
-<select id="language" aria-label="Language"><option value="en">English</option><option value="es">Spanish</option><option value="fr">French</option><option value="el">Greek</option></select>
+<select id="language" aria-label="Language"><option value="en">English</option><option value="es">Spanish</option><option value="fr">French</option><option value="el">Greek</option><option value="ja">Japanese (kana)</option></select>
 <input id="spelling" aria-label="Word" maxlength="40" spellcheck="false" autocapitalize="off">
 <button id="sayWord" type="submit">Say it</button>
 <label for="ipa">IPA</label><input id="ipa" maxlength="80" spellcheck="false" autocapitalize="off">
@@ -34,7 +34,7 @@
 <label hidden>Vowel <select id="gVowel"></select></label>
 <label>Onset (ms) <input type="number" id="gOn" min="0" max="3000"></label>
 <label>Duration (ms) <input type="number" id="gLong" min="20" max="3000"></label>
-<label>Target (mm) <input type="number" id="gTarget" step="any"></label>
+<label><span>Target (<span id="gUnit">mm</span>)</span> <input type="number" id="gTarget" step="any"></label>
 <label>Stiffness (rad/s) <input type="number" id="gOmega" min="5" max="100" step="any" title="Natural frequency. Higher values reach the target sooner."></label></div>
 <div class="edit"><button id="gCopy">Duplicate</button><button id="gRemove">Delete</button></div>
 <div class="fields"><label>Score length (ms) <input type="number" id="gLength" min="200" max="3000"></label></div>
@@ -47,14 +47,14 @@
 <div class="edit"><span class="add"><select id="gWhat" aria-label="What to add"></select><button id="gAdd" title="Adds at the time cursor">Add</button></span><button id="undo">Undo</button><button id="redo">Redo</button><button id="restore" hidden>Restore original</button></div></div>
 <input type="range" id="time" min="0" value="0" aria-label="Inspect time in milliseconds">
 <div class="axis"><div id="lanes" role="group" aria-label="Gestures by track. Arrow keys move the selected gesture. Shift and arrow keys resize it."></div>
-<div class="lane result" id="voicing"><span>Voicing</span><div role="img"></div></div>
+<div class="lane result" id="voicing"><span>Voicing</span><div role="img"></div></div><div class="lane result" id="melody" hidden><span>Pitch heard</span><div role="img"></div></div>
 <svg id="ticks" aria-hidden="true"></svg><div class="needle"></div></div>
 <details class="panel" id="plotPanel"><summary>Gaps and resonances over time</summary><div class="legend"><span>Lips</span><span>Tongue tip</span><span>Tongue body</span><span>Pharynx</span></div>
 <div class="axis"><svg id="tracks" role="img" aria-label="Smallest gap in four regions, and the first two resonances over time"></svg><div class="needle"></div></div></details></div>
 <details class="panel" id="areaPanel"><summary>Area along the airway</summary><div class="line"><small>Estimated area, mm²</small><small id="length"></small></div>
 <svg id="area" role="img" aria-label="Estimated area by distance along the airway from glottis to lips"></svg>
 <input type="range" id="station" min="1" max="47" value="32" aria-label="Inspect a section"></details>
-<details class="panel" id="rulesPanel" hidden><summary>How this word was timed</summary><small>Which sounds were linked, and why. One cycle lasts 500 ms. Syllables without stress then run 1.32 times as fast.</small><div class="scroll"><table id="rules"><thead><tr><th>Sound</th><th>Linked to</th><th>Asked for</th><th>Settled at</th><th>Rule</th></tr></thead><tbody></tbody></table></div></details>
+<details class="panel" id="rulesPanel" hidden><summary>How this word was timed</summary><small>Which sounds were linked, and why. One cycle lasts 500 ms. Stress can then make some syllables pass faster.</small><div class="scroll"><table id="rules"><thead><tr><th>Sound</th><th>Linked to</th><th>Asked for</th><th>Settled at</th><th>Rule</th></tr></thead><tbody></tbody></table></div></details>
 <div id="toScore" class="line"><div><h2>Gestural score</h2><small>A held posture does not move. Put it in a score to make it start, stop, and blend with other gestures.</small></div><button id="useScore">Start a score with this posture</button></div>
 </section>
 <section class="read"><h2>Selected section</h2><div id="inspect"></div>
@@ -70,16 +70,16 @@
 <p>Tongue movements and a rotated jaw change the local gap. Published formulas, different for each region, turn gaps into areas. The formulas are averages from other speakers. The tongue root has its own control, so raising the tongue body does not widen the pharynx by itself. These are synthetic postures with sustained voicing, without measured anatomy.</p>
 <p><b>Dragging the tract.</b> Each circle moves one part: tongue root, tongue body, tongue tip, lips, and jaw. The sliders do the same from the keyboard. In a score, dragging changes the gesture that controls that part at the time shown, or adds one. A gesture needs time to act, so the tract may lag behind your pointer. The jaw and tongue root can be dragged only while a posture is active.</p>
 <p><b>Editing the score.</b> Drag a gesture to move it, or drag its right edge to resize it. Choose a vowel, a consonant, or a single gesture and press Add to put it at the time cursor. A vowel is a posture from the <a href="../gl08/index.html">vowel chart</a>, and it ends the posture before it. For /t d n k ɡ ŋ/ the page finds the target that closes the airway there. Moving a vowel afterward can undo that. A fricative such as /s/ keeps its narrow opening even if you move the vowels. An affricate such as /t͡ʃ/ closes first, then opens into its fricative, and moves as one block. Gestures on the same track blend where they overlap. The lips, tongue tip, and tongue height share the jaw, so changing one can move the others.</p>
-<p><b>Typing a word.</b> English words are looked up in the <a href="https://github.com/cmusphinx/cmudict">CMU Pronouncing Dictionary</a> and shown in General American. French words are looked up in <a href="http://www.lexique.org">Lexique</a>. Spanish words follow spelling rules for a general Latin American accent, and Greek words follow Greek spelling. You can correct the IPA. Each sound then gets its gestures, and coupled clocks time them. Stress slows the clock, so stressed syllables last longer. Vowels without stress move part of the way to [ə]. French has no word stress, so its last syllable is longer instead. In French nasal vowels the nose opens and the tongue and lips change too. Spanish <i>b d g</i> aim just past contact, so they close at the start of a word but not between vowels, where they are too short. Every word has a flat pitch. Nobody has tested whether listeners recognize these words. <a href="https://github.com/cormacleague/DANCE/blob/main/docs/text.md">Rules and sources</a></p>
+<p><b>Typing a word.</b> English words are looked up in the <a href="https://github.com/cmusphinx/cmudict">CMU Pronouncing Dictionary</a> and shown in General American. French words are looked up in <a href="http://www.lexique.org">Lexique</a>. Spanish words follow spelling rules for a general Latin American accent, and Greek words follow Greek spelling. Japanese is typed in kana. You can correct the IPA. Each sound then gets its gestures, and coupled clocks time them. Stress slows the clock, so stressed syllables last longer. Vowels without stress move part of the way to [ə]. French has no word stress, so its last syllable is longer instead. In French nasal vowels the nose opens and the tongue and lips change too. Spanish <i>b d g</i> aim just past contact, so they close at the start of a word but not between vowels, where they are too short. In Japanese every beat lasts equally long, and pitch rises and falls. Kana do not show where it falls, so the page offers each place. You can also type ＼ after a kana. Words in the other languages have a flat pitch. Nobody has tested whether listeners recognize these words. <a href="https://github.com/cormacleague/DANCE/blob/main/docs/text.md">Rules and sources</a></p>
 <p>A word begins as gestures with planned times. The score engine turns them into movements of the lips, jaw, and tongue, and those movements shape the tract. The tongue body shifts as a whole. The engine lets the jaw move the tongue as far as the lips. Here the jaw turns about its joint, so it moves the tongue less. The glottis and the nose do not appear in the picture, but they change the sound. The movements are synthetic.</p>
 <p>In a score, estimated air pressure decides when the vocal folds can vibrate and how much noise the air makes. This is the same model as in the <a href="../gl09/index.html">consonant chart</a>, with fewer details. A held posture is always voiced.</p>
-<p>Resonances come from the area plot with no energy loss, so treat them as approximate formants. The comparison plays a neutral posture with the same F0. A minimum area of 0.2 mm² keeps the acoustic calculation stable. The plot reports geometric area before this adjustment.</p>
+<p>Resonances come from the area plot with no energy loss, so treat them as approximate formants. The comparison plays a neutral posture with a flat voice at the chosen F0. A minimum area of 0.2 mm² keeps the acoustic calculation stable. The plot reports geometric area before this adjustment.</p>
 <a href="https://github.com/cormacleague/DANCE/blob/main/docs/geometry.md">Geometry equations</a> · <a href="https://github.com/cormacleague/DANCE/blob/main/docs/tract-link.md">From score to tract</a> · <a href="https://github.com/cormacleague/DANCE/blob/main/docs/synthesis.md">Acoustic assumptions</a>
 </details>
 <details id="evidence" data-lab="gl04"><summary>How far can you trust this?</summary></details></main>
-<script src="../audio/engine.js?v=teeth-4"></script><script src="../audio/panel.js?v=score-1"></script>
+<script src="../audio/engine.js?v=pitch-1"></script><script src="../audio/panel.js?v=pitch-1"></script>
 <script src="../engine/airflow.js?v=breath-1"></script><script src="../audio/flow.js?v=4"></script><script src="../engine/planner.js?v=tempo-1"></script><script src="../engine/dynamics.js?v=link-5"></script>
-<script src="geometry.js?v=slit-1"></script><script src="link.js?v=9"></script><script src="words.js?v=link-2"></script>
+<script src="geometry.js?v=slit-1"></script><script src="link.js?v=10"></script><script src="words.js?v=link-2"></script>
 <script src="../scope/data.js?v=contrast-1"></script><script src="../scope/view.js?v=contrast-2"></script><script src="../scope/posture.js?v=2"></script>
-<script src="../gl08/model.js?v=nasal-1"></script>
-<script src="score.js?v=9"></script><script src="../text/pronounce.js?v=3"></script><script src="../text/plan.js?v=3"></script><script src="app.js?v=10"></script><script src="../evidence.js?v=5"></script></body></html>
+<script src="../gl08/model.js?v=japanese-1"></script>
+<script src="score.js?v=10"></script><script src="../text/pronounce.js?v=4"></script><script src="../text/plan.js?v=4"></script><script src="app.js?v=11"></script><script src="../evidence.js?v=5"></script></body></html>

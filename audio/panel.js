@@ -1,6 +1,7 @@
 'use strict';
 // The labs use the same offline samples for playback and export.
-function soundPanel({lab,comparison,frames,flow,seek,prepare,note}){
+// `melody` gives the pitch of each frame in semitones from the chosen frequency, or nothing for a flat voice.
+function soundPanel({lab,comparison,frames,flow,melody,seek,prepare,note}){
   const panel=document.getElementById('sound');
   panel.innerHTML=`<div class="soundrow"><b>Listen</b>
     <button type="button" id="hear">▶ Play trial</button>
@@ -21,7 +22,7 @@ function soundPanel({lab,comparison,frames,flow,seek,prepare,note}){
     compare.textContent='▶ '+other();
     status.textContent='';
   }
-  function samples(other){return DanceAudio.render(frames(other),+pitch.value,flow?.(other))}
+  function samples(other){const tune=melody?.(other),hz=+pitch.value;return DanceAudio.render(frames(other),tune?tune.map(st=>hz*2**(st/12)):hz,flow?.(other))}
   async function listen(other){
     const button=other?compare:play;
     const stopping=button.textContent==='■ Stop';

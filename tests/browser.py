@@ -259,9 +259,9 @@ with sync_playwright() as pw:
     assert len(left) == 2 and abs(left[0]-left[1]) < .5, left
     page.locator('#time').fill('300')
     word = json.loads(download('#save').read_text())
-    assert word['link'] == 'LINK/4' and word['time_ms'] == 300
+    assert word['link'] == 'LINK/5' and word['time_ms'] == 300
     page.locator('#words button', has_text='spy').click()
-    for link in ['LINK/1', 'LINK/2', 'LINK/3']:
+    for link in ['LINK/1', 'LINK/2', 'LINK/3', 'LINK/4']:
         page.locator('#words button', has_text='spy').click()
         load_run(dict(word, link=link))
         expect(page.locator('#wordTitle')).to_have_text('pie')
@@ -343,7 +343,7 @@ with sync_playwright() as pw:
     expect(page.locator('#rules tbody tr')).to_have_count(3)
     assert closed() > 0
     # Each language brings up a demo word.
-    for lang, word, ipa in (('fr', 'aventure', 'a.vɑ̃.tyʁ'), ('el', 'ψυχολογία', 'psi.xo.loˈʝi.a'), ('es', 'pato', 'ˈpa.to')):
+    for lang, word, ipa in (('fr', 'aventure', 'a.vɑ̃.tyʁ'), ('el', 'ψυχολογία', 'psi.xo.loˈʝi.a'), ('ja', 'いらっしゃい', 'i.ɾaɕ.ɕaꜜ.i'), ('es', 'pato', 'ˈpa.to')):
         page.select_option('#language', lang)
         expect(page.locator('#spelling')).to_have_value(word)
         expect(page.locator('#ipa')).to_have_value(ipa, timeout=20000)
@@ -357,7 +357,7 @@ with sync_playwright() as pw:
     page.click('#blank')
     expect(page.locator('#rulesPanel')).to_be_hidden()
     expect(page.locator('.gesture')).to_have_count(0)
-    expect(page.locator('#lanes .lane')).to_have_count(7)
+    expect(page.locator('#lanes .lane')).to_have_count(8)
     page.locator('#time').fill('200')
     page.select_option('#gWhat', 'c:p')
     page.click('#gAdd')
