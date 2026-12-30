@@ -79,8 +79,8 @@ This is a rough check. Their sequences start from another vowel, and *pie* start
 
 ## Limits
 
-- **Contact and sound.** In the tables above the lips pass through each other. [Lip contact and airflow](airflow.md) are a separate step on the same movements. There is no aspiration noise. The [sound preview](synthesis.md) is voiced only and is not connected to this model.
-- **Tongue.** Two straight-line displacements stand in for tongue shape. They do not feed the GL-04 tract.
+- **Contact and sound.** In the tables above the lips pass through each other. [Lip contact and airflow](airflow.md) are a separate step on the same movements. There is no aspiration noise. The [sound preview](synthesis.md) is voiced only.
+- **Tongue.** Two straight-line displacements stand in for tongue shape. They now [move the GL-04 tract](tract-link.md), where the vowel turns out to be too small.
 - **Jaw.** The equal leverage of lips and tongue on the jaw had [no demonstrated advantage](validation.md#results-on-pb2007) in the first empirical test. The vowel's use of the jaw is untested.
 - **Prosody.** Clock slowing still acts on the finished score. The oscillators themselves are not slowed.
 

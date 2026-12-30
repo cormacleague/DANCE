@@ -12,7 +12,7 @@ DANCE fixes Rd at 1.2, uses constant F0, and removes the nasal branch, random mo
 
 - **GL-02.** Trial and reference use the same duration on the displayed time axis. Lip closure drives a narrowing at the end of a 44-section tube. The quarter-speed animation remains silent.
 - **GL-03.** The comparison sets onset lag to zero and preserves duration and cost. Absolute tip elevation and total lip closure drive sound. Changing jaw cost changes the allocation while leaving the waveform invariant.
-- **GL-04.** The [geometry calculation](geometry.md) supplies a held posture and its assumed areas directly. The comparison uses a neutral posture with no protrusion.
+- **GL-04.** The [geometry calculation](geometry.md) supplies a held posture and its assumed areas directly. The comparison uses a neutral posture with no protrusion. A [word from the score engine](tract-link.md) supplies one set of areas per millisecond instead.
 
 For GL-02 and GL-03, use zero-based section i, resting diameter d of 6 mm for i < 7, 11 mm for i < 12 after that, and 15 mm elsewhere. Define m = clamp((i−38)/3,0,1). Effective diameter in mm is
 

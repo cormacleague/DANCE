@@ -20,7 +20,7 @@ Full functional coverage is a development goal. Use the [Haskins overview](https
 | Coupling graph to gestural score | Partial. [PHASE/1](docs/planning.md) settles phase oscillators, reports phases, and writes a score. Second-order oscillators and an editor remain planned. | Load a graph independently, inspect oscillator phases, save the initial conditions, and reproduce the timing. Check alternative stable solutions. |
 | Score editing and prosodic timing | Partial. GL-02 adjusts a fixed pair of gestures, ramps, and a local clock. The score engine loads and reruns independent JSON scores. No editor yet. | Load a score independently, edit timing, ramps, targets, and weights, apply a π gesture, and reopen the edited score without losing the original. |
 | Task dynamics and articulator trajectories | Partial. GL-03 shares a jaw between two linear tasks with fixed constraints. The [score engine](docs/engine.md) adds overlap, blending, and release for any constant task map. | Run overlapping constrictions with shared articulators. Compare task and articulator trajectories separately under matched assumptions. |
-| Synchronized inspection and animation | Partial. GL-02 provides plots, playback, and a time cursor. | At one cursor time, check agreement among activation, trajectories, tract shape, area function, and numerical readouts. |
+| Synchronized inspection and animation | Partial. GL-02 provides plots, playback, and a time cursor. GL-04 shows gestures, gaps, tract shape, and areas at one cursor for [*pie* and *spy*](docs/tract-link.md). | At one cursor time, check agreement among activation, trajectories, tract shape, area function, and numerical readouts. |
 | File interchange, synthesis, and playback | GL-02 and GL-03 save settings and export CSV. GL-03 also supports batch replay. GL-02 through GL-04 support voiced previews and WAV export. TaDA interchange remains planned. | Test graph and score round trips, trajectory exports, HLSyn-compatible output, and acoustic playback and export. Identify any external software required. |
 
 Report workflow coverage, file compatibility, and numerical agreement separately. A working editor alone establishes neither file compatibility nor model equivalence. For any numerical comparison, document the reference version, inputs, units, initial conditions, and tolerances. Mark comparisons you could not run as unverified.
@@ -44,6 +44,10 @@ Check in the git history that the constants and comparisons in [the airflow note
 ## Review the acoustic preview and GL-04
 
 At fixed F0, test for identical GL-03 samples when only jaw cost changes and for differences with onset lag. Compare GL-04 exported wall coordinates with reported gaps. Check that the tube follows the midline as posture and protrusion change. Compare the area formulas and jaw joint position with Mermelstein (1973), pp. 1072–1074. Separate the plotted area from the acoustic floor at contact. Inspect numerical stability and audible artifacts at extremes. Identify which conclusions would require independent anatomy, airflow, or acoustic data.
+
+## Try to falsify the link from score to tract
+
+Run *pie* in GL-04 and compare its lip closure with [the airflow notes](docs/airflow.md#5-results). Check the jaw leverage table in [the link notes](docs/tract-link.md) by hand. Find a score whose task reaches its target in the engine and clearly misses it in the tract.
 
 ## Evaluate the proposed extensions
 

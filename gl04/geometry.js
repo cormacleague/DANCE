@@ -47,21 +47,28 @@ const Geometry=(()=>{
     ends.forEach((e,i)=>{const u=blend((s-e)/fade+.5);a+=u*(areas[i+1]-a)});
     return 100*a;
   }
-  // One grid line at distance s along the wall.
+  // One grid line at distance s along the wall. A score also moves the tongue
+  // body as a whole, forward and up, and the upper lip down. See docs/tract-link.md.
   function line(p,s){
     const {x,y,nx,ny}=wall(s), mouth=blend((s-153)/12);
     const rest=(1-mouth)*(7+8*blend(s/48)+3*gauss(s,105,23)-2*gauss(s,146,10))+mouth*9;
     const rx=x+nx*rest, ry=y+ny*rest, q=rotate(rx,ry,p.jaw);
     const jaw=blend((s-10)/96)*((q.x-rx)*nx+(q.y-ry)*ny);
-    const tongue=p.body*gauss(s,p.place,16)+p.tip*gauss(s,p.blade,6)-p.root*gauss(s,42,14);
+    const tongue=p.body*gauss(s,p.place,16)+p.tip*gauss(s,p.blade,6)-p.root*gauss(s,42,14)
+      -blend((s-10)/30)*blend((140-s)/25)*((p.forward??0)*nx-(p.up??0)*ny);
     const raw=rest+jaw-(1-mouth)*tongue-mouth*p.lip, gap=Math.max(0,raw);
-    return {wall:s,x,y,lx:x+nx*gap,ly:y+ny*gap,mx:x+nx*gap/2,my:y+ny*gap/2,raw,gap,
+    const top=y+mouth*(p.upper??0); // A lowered upper lip carries its side of the gap.
+    return {wall:s,x,y:top,lx:x+nx*gap,ly:top+ny*gap,mx:x+nx*gap/2,my:top+ny*gap/2,raw,gap,
       area:areaAt(s,gap,p.extension*dx)};
   }
   const regionOf=s=>s<20?'Larynx':s<71?'Pharynx':s<131?'Body':s<155?'Tip':'Lips';
   function shape(p){
     for(const [k,,lo,hi] of controls)
       if(!Number.isInteger(p[k])||p[k]<lo||p[k]>hi)throw RangeError('Invalid '+k);
+    return measure(p);
+  }
+  // Any real-valued posture. A moving tract needs one section count throughout.
+  function measure(p,sections){
     // Length runs along the midline of the airway, so it depends on posture.
     const count=Math.round((44+p.extension)*dx/STEP), h=(44+p.extension)*dx/count;
     const along=[0];let last=line(p,0);
@@ -69,7 +76,7 @@ const Geometry=(()=>{
       const next=line(p,i*h);
       along.push(along[i-1]+Math.hypot(next.mx-last.mx,next.my-last.my));last=next;
     }
-    const length=along[count], n=Math.round(length/dx);
+    const length=along[count], n=sections??Math.round(length/dx);
     // The tube has whole sections. Its ends match the midline within half a section.
     let j=0;
     const rows=Array.from({length:n},(_,i)=>{
@@ -104,6 +111,6 @@ const Geometry=(()=>{
     }
     return found;
   }
-  return {MODEL,controls,neutral,presets,shape,resonances,areaAt,dx,hinge,rotate};
+  return {MODEL,controls,neutral,presets,shape,measure,resonances,areaAt,dx,hinge,rotate};
 })();
 if(typeof module!=='undefined')module.exports=Geometry;

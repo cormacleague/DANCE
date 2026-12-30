@@ -65,6 +65,6 @@ The first version measured length along the outer wall, turned the jaw about a p
 
 ## Limits and export
 
-Neither the dimensions nor the postures were estimated from a speaker. Each trial is a held posture lasting 900 ms. The acoustic area has a floor of 0.2 mm², so the model cannot produce a true seal. CSV includes midline and wall distances and both geometric and acoustic areas. JSON stores the posture, selected section, and audio settings. See [sound](synthesis.md) for the synthesis procedure. The static model is independent of the reduced mappings in GL-02 and GL-03.
+Neither the dimensions nor the postures were estimated from a speaker. Each held posture lasts 900 ms. [Words from the score engine](tract-link.md) move the same tract. The acoustic area has a floor of 0.2 mm², so the model cannot produce a true seal. CSV includes midline and wall distances and both geometric and acoustic areas. JSON stores the posture, selected section, and audio settings. See [sound](synthesis.md) for the synthesis procedure. The static model is independent of the reduced mappings in GL-02 and GL-03.
 
 [tests/acoustics.cjs](../tests/acoustics.cjs) checks tube theory, the synthesized spectrum against a separate frequency-domain solution, F0, the area formulas by hand, and the direction of jaw and tongue root movement.

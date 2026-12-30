@@ -8,7 +8,7 @@ Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue ca
 
 DANCE is a browser-based lab for exploring how speech gestures share articulators. Four synthetic experiments are the first steps toward a toolkit for phonetics teaching and scientific modeling. The long-term goal is to cover the full functionality of [TaDA](https://www.haskinslaboratories.org/tada) independently, without MATLAB.
 
-**Research preview.** GL-01 verifies a linear allocation model. GL-02 explores boundary timing. GL-03 adds overlapping lip and tongue tip targets with prescribed timing. GL-04 links a schematic vocal tract to sound. A score engine, an oscillator planner, and a simple airflow model run from the command line. The numerical tests check the implementation. The one [test against a speaker](docs/validation.md#results-on-pb2007) so far could not settle the shared-jaw rule.
+**Research preview.** GL-01 verifies a linear allocation model. GL-02 explores boundary timing. GL-03 adds overlapping lip and tongue tip targets with prescribed timing. GL-04 links a schematic vocal tract to sound, and can [run *pie* and *spy*](docs/tract-link.md) from planned gestures to a moving tract. The score engine and oscillator planner behind them also run from the command line, as does a simple airflow model. The numerical tests check the implementation. The one [test against a speaker](docs/validation.md#results-on-pb2007) so far could not settle the shared-jaw rule.
 
 ## Listen to the [vocal tract](https://cormacleague.github.io/DANCE/gl04/)
 
@@ -80,6 +80,7 @@ From the repository root, use Python 3 with NumPy and SciPy, a C++17 compiler na
     node gl02/check.cjs
     node tests/models.cjs
     node tests/acoustics.cjs
+    node tests/link.cjs
     node tests/engine.cjs
     python3 tests/engine.py
     python3 tests/saltzman.py
