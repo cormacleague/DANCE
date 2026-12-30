@@ -36,6 +36,21 @@ const Vowels=(()=>{
   }
   // True if the sound has a single peak where the lossless tube has two resonances.
   const merged=(peaks,[f1,f2])=>peaks.filter(f=>f>.92*f1&&f<1.08*f2).length===1&&f2<1.5*f1;
-  return {MODEL,list,find,measure,merged};
+  // Move from one posture to another. After a hold, every setting follows one critically damped
+  // response, the same kind of movement as in docs/engine.md. `reach` is the time to cover 90%.
+  const HOLD=150, K90=3.88972; // (1+K90)e^-K90 = .1
+  function move(geometry,from,to,reach=200){
+    if(!(reach>=50&&reach<=600))throw RangeError('Invalid movement time');
+    const w=K90/reach,last=Math.round(HOLD+10/w+HOLD),keys=Object.keys(from.posture);
+    const postures=Array.from({length:last+1},(_,t)=>{
+      const x=w*Math.max(0,t-HOLD),u=1-(1+x)*Math.exp(-x);
+      return Object.fromEntries(keys.map(k=>[k,from.posture[k]+u*(to.posture[k]-from.posture[k])]));
+    });
+    // The sound engine keeps one tube length, so use the mean of the two ends.
+    const lengths=[from,to].map(v=>geometry.measure(v.posture).length);
+    const sections=Math.round((lengths[0]+lengths[1])/2/geometry.dx);
+    return {from,to,reach,last,sections,postures,frames:postures.map(p=>geometry.measure(p,sections))};
+  }
+  return {MODEL,HOLD,list,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

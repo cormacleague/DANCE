@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DANCE · Vowel chart</title>
 <link rel="stylesheet" href="../theme.css?v=home-1"><script src="../theme.js?v=home-1"></script>
-<link rel="stylesheet" href="../audio/panel.css"><link rel="stylesheet" href="chart.css">
+<link rel="stylesheet" href="../audio/panel.css"><link rel="stylesheet" href="chart.css?v=move-2">
 </head><body>
 <header class="lab-bar">
 <a class="lab-home" href="../index.html" aria-label="DANCE home">DANCE</a>
@@ -16,7 +16,7 @@
 <main>
 <div class="tag">SCHEMATIC MODEL</div>
 <h1>Vowel chart</h1>
-<p>Choose a vowel to hear it and see one tract shape that produces it. Each sound comes from the same model vocal tract, with no recordings.</p>
+<p>Choose a vowel to hear it and see one tract shape that produces it, or move from one vowel to another. Each sound comes from the same model vocal tract, with no recordings.</p>
 <div class="grid">
 <section>
 <h2>Vowels</h2>
@@ -26,7 +26,10 @@
 <section aria-labelledby="name">
 <div class="title"><b id="symbol"></b><h2 id="name"></h2></div>
 <svg id="tract" role="img" aria-label="Side view of the model vocal tract, facing right" viewBox="70 0 380 325"></svg>
-<table id="facts"><thead><tr><th></th><th>Model</th><th>Reference</th><th>Difference</th></tr></thead><tbody></tbody></table>
+<div id="move"><label>Move to <select id="to"><option value="">Hold</option></select></label>
+<label>Time to 90% <select id="reach"><option value="100">100 ms</option><option value="200" selected>200 ms</option><option value="400">400 ms</option></select></label>
+<div id="timer" hidden><input type="range" id="time" min="0" value="0" aria-label="Time in milliseconds"><output id="now"></output></div></div>
+<table id="facts"><thead></thead><tbody></tbody></table>
 <p id="shape"></p>
 <p id="fit" role="status"></p>
 <a id="open">Adjust this posture in Vocal tract shape →</a>
@@ -35,7 +38,7 @@
 <div id="sound"></div>
 <section>
 <div class="line"><h2>Model and reference formants</h2><button id="csv">Export CSV</button></div>
-<div class="legend"><span class="model">Model</span><span class="ref">Reference</span></div>
+<div class="legend"><span class="model">Model</span><span class="ref">Reference</span><span class="path" id="pathKey" hidden>Movement</span></div>
 <svg id="plot" role="img" aria-label="First and second formants of each vowel, model against reference. The table below lists the values."></svg>
 <details><summary>All 16 vowels</summary><div class="scroll"><table id="all"><thead><tr><th>Vowel</th><th>Model F1, F2</th><th>Reference F1, F2</th><th>Difference</th></tr></thead><tbody></tbody></table></div></details>
 </section>
@@ -43,10 +46,11 @@
 <p>The postures were found by searching the settings of <a href="../gl04/index.html">Vocal tract shape</a> for a match to published formants. The match is therefore built in and is not evidence for the model. Different tongue shapes can give the same two formants, so each picture is one possible posture, not a measurement of how the vowel is made.</p>
 <p>The reference values are for a male voice, as listed in <a href="https://en.wikipedia.org/wiki/Formant">Wikipedia’s formant table</a>, which cites Catford (2001, p. 154). We have not checked them against the book. Real values vary with the speaker and the language.</p>
 <p>The search kept jaw height, tongue position, and lip rounding in line with each vowel’s label. Even so, the model does not reach /ɒ/ closely. Its two reference formants lie nearly on top of each other, which is hard for a tract of this length. No one has yet tested whether listeners recognize these vowels.</p>
+<p>To move between vowels, every setting of the tract follows the same smooth response, <a href="https://github.com/cormacleague/DANCE/blob/main/docs/engine.md">critically damped</a> as in the score engine, with a short hold at each end. Real speakers move the jaw, tongue, and lips on different schedules, so treat this as a demonstration, not a model of diphthongs. The sound engine keeps one tube length during a movement. That shifts the formants at the two ends, by up to 8% for /u/.</p>
 <p>Symbols and their arrangement follow the <a href="https://www.internationalphoneticassociation.org/content/ipa-chart">International Phonetic Association’s chart</a>. This is a simplified drawing, not the official chart.</p>
 <a href="https://github.com/cormacleague/DANCE/blob/main/docs/vowels.md">Method, sources, and limits</a> · <a href="https://github.com/cormacleague/DANCE/blob/main/docs/geometry.md">Geometry equations</a>
 </details>
 </main>
-<script src="../audio/engine.js?v=link-2"></script><script src="../audio/panel.js"></script>
-<script src="../gl04/geometry.js?v=vowels-2"></script><script src="model.js"></script><script src="app.js"></script>
+<script src="../audio/engine.js?v=link-2"></script><script src="../audio/panel.js?v=move-1"></script>
+<script src="../gl04/geometry.js?v=vowels-2"></script><script src="model.js?v=move-1"></script><script src="app.js?v=move-1"></script>
 </body></html>

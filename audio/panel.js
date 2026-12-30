@@ -1,5 +1,5 @@
 'use strict';
-// All three labs use the same offline samples for playback and export.
+// The labs use the same offline samples for playback and export.
 function soundPanel({lab,comparison,frames,seek,prepare,note}){
   const panel=document.getElementById('sound');
   panel.innerHTML=`<div class="soundrow"><b>Listen</b>

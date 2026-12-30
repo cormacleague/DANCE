@@ -38,7 +38,7 @@ function update(track=true){
   for(const b of get('presets').children)
     b.setAttribute('aria-pressed',!word&&controls.every(([k])=>p[k]===presets[b.textContent][k]));
   get('length').textContent=tract.rows.length+' sections · midline '+tract.length.toFixed(1)+' mm';
-  get('formants').textContent='Resonances '+hertz(tract.areas)+' Hz   (Neutral '+hertz(shape(neutral).areas)+')';
+  get('formants').textContent=hertz(tract.areas)+' Hz (Neutral '+hertz(shape(neutral).areas)+')';
   get('warning').textContent=tract.rows.some(r=>r.raw<.5)?
     'Narrowing below 0.5 mm. The acoustic tube never closes completely. See model notes.':'';
   get('station').max=tract.rows.length;
@@ -102,7 +102,7 @@ function show(t){
   get('parts').innerHTML=word.score.articulators.map((a,i)=>
     '<dt>'+partNames[a.id]+'</dt><dd>'+(word.rows[time].q[i]+0).toFixed(1).replace('-0.0','0.0').replace('-','−')+' mm</dd>').join('');
   get('length').textContent=time+' ms · '+word.sections+' sections';
-  get('formants').textContent=tract.rows.some(r=>r.raw<.5)?'Resonances not shown while the airway is closed':'Resonances '+hertz(tract.areas)+' Hz';
+  get('formants').textContent=tract.rows.some(r=>r.raw<.5)?'Not shown while the airway is closed':hertz(tract.areas)+' Hz';
   get('cursor').setAttribute('transform','translate('+tx(time)+' 0)');
   draw();
 }
@@ -188,7 +188,7 @@ function areaPlot(){
   let html='';
   for(const v of [0,max/2,max])html+=label(0,y(v)+4,v)+'<path d="M32 '+y(v)+'H'+(w-10)+'" stroke="var(--grid,#d7e2de)"/>';
   for(const r of rows){
-    html+='<rect x="'+(32+dx*r.i)+'" y="'+y(r.area)+'" width="'+(dx-.7)+'" height="'+(y(0)-y(r.area))+'" fill="'+(r.i===index?'var(--gold,#ba6702)':'#398c87')+'"/>';
+    html+='<rect x="'+(32+dx*r.i)+'" y="'+y(r.area)+'" width="'+(dx-.7)+'" height="'+(y(0)-y(r.area))+'" fill="'+(r.i===index?'var(--gold,#ba6702)':'var(--accent)')+'"/>';
   }
   html+='<path d="M'+(32+(index+.5)*dx)+' 5V'+y(0)+'" stroke="var(--gold,#ba6702)" stroke-width="2"/>';
   for(const s of [0,50,100,150])html+=label(26+(w-45)*s/tract.length,h-5,s);

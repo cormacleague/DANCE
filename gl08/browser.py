@@ -28,6 +28,32 @@ with sync_playwright() as pw:
     with page.expect_download() as dl:
         page.click('#wav')
     assert dl.value.path().read_bytes()[:4] == b'RIFF'
+    # Move from one vowel to another. The tract, table and formant path follow the sound.
+    page.get_by_role('button', name='a, open front unrounded vowel').click()
+    page.select_option('#to', 'i')
+    expect(page.locator('#symbol')).to_have_text('a → i')
+    expect(page.locator('#hear')).to_have_text('■ Stop')
+    expect(page.locator('#path')).to_have_count(1)
+    expect(page.locator('#hear')).to_have_text('▶ Play trial', timeout=5000)
+    expect(page.locator('#now')).to_have_text('814 ms')
+    before = page.locator('#tract').inner_html()
+    page.locator('#time').fill('0')
+    expect(page.locator('#facts')).to_contain_text('850 Hz')
+    assert page.locator('#tract').inner_html() != before
+    page.select_option('#reach', '100')
+    expect(page.locator('#time')).to_have_attribute('max', '557')
+    page.get_by_role('button', name='u, close back rounded vowel').click()
+    expect(page.locator('#symbol')).to_have_text('u → i')
+    with page.expect_download() as dl:
+        page.click('#wav')
+    assert abs(len(dl.value.path().read_bytes())-44-2*round(.557*44100)) <= 2
+    for width in [320, 390]:
+        page.set_viewport_size({'width': width, 'height': 850})
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
+    page.select_option('#to', '')
+    expect(page.locator('#symbol')).to_have_text('u')
+    expect(page.locator('#path')).to_have_count(0)
+    expect(page.locator('#timer')).to_be_hidden()
     for width in [320, 390, 1200]:
         page.set_viewport_size({'width': width, 'height': 850})
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
