@@ -18,6 +18,8 @@ with sync_playwright() as pw:
     for lab in ['gl02','gl03','gl04','gl05','gl06','gl07','scope']:
         page.goto((root/lab/'index.html').as_uri())
         expect(page.locator('#scene')).to_be_visible()
+        expect(picker).to_have_count(1)
+        expect(page.locator('#motion #theme')).to_have_count(0)
         for width in [390,1200]:
             page.set_viewport_size({'width':width,'height':850})
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),lab
