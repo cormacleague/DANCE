@@ -9,6 +9,8 @@ with sync_playwright() as pw:
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
     def download(selector):
+        # Chromium silently drops downloads after ten in one second.
+        page.wait_for_timeout(120)
         with page.expect_download() as dl:
             page.click(selector)
         return dl.value.path()
@@ -55,8 +57,7 @@ with sync_playwright() as pw:
     for _ in range(3):
         open_score({'name':'bad.json','mimeType':'application/json','buffer':b'{}'})
         assert 'Expected a DANCE score' in page.inner_text('#status')
-        # Read the page state here. A lost download would say nothing about rejection.
-        assert page.evaluate('score')==json.loads(changed.read_text())
+        assert saved()==json.loads(changed.read_text())
     engine=Path(__file__).resolve().parents[1]/'engine/examples/overlap.json'
     open_score(engine)
     assert 'score engine' in page.inner_text('#status')
