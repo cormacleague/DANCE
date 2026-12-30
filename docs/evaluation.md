@@ -38,17 +38,18 @@ It was done by the same AI assistant that helped write DANCE. It is not peer rev
 8. **GL-04 leaves out the end correction at the lips.** Its resonances are somewhat too high. *Open.* Adding it would change the airway length that all 28 vowels were fitted with, so they would have to be fitted again.
 9. **The timing planner assumes that lags shrink in proportion to speaking rate.** We have no source for this. *Open, now stated on the page.*
 10. **Two papers behind the engine were not fully checked.** Equation numbers for Parrell et al. (2019) and Byrd & Saltzman (2003) in the [engine notes](engine.md#assumptions-and-where-they-come-from) come from an automated extraction and from earlier work. *Open.*
-11. **Some values come through a second source.** Catford's vowel resonances were read on Wikipedia, French sound frequencies in course slides, and one set of air pressure values in a patent. *Open.* Each is marked where it is used.
+11. **Some values come through a second source.** Catford's vowel resonances were read on Wikipedia, French sound frequencies in a thesis that reproduces the original table, and one set of air pressure values in a patent. *Open.* Each is marked where it is used.
 
 ## GL-02 in detail
 
 | Finding | Source | GL-02 |
 | --- | --- | --- |
-| Lengthening on both sides of a boundary, weaker with distance where it spreads | [Byrd, Krivokapić & Lee (2006)](https://doi.org/10.1121/1.2217135)† | Same pattern, by construction |
-| Slowing grows toward the boundary and fades after it | [Lee, Byrd & Krivokapić (2006)](https://doi.org/10.1121/1.2161436)† | Same pattern, by construction |
-| Small shortening further after the boundary | Byrd, Krivokapić & Lee (2006)† | Impossible. dτ/dt = 1 − αP is never above 1, so no stretch of score time can take less than its planned length |
-| Stress changes where lengthening starts | [Katsika (2016)](https://doi.org/10.1016/j.wocn.2015.12.003)† | Not modeled |
-| Differences in strength among boundaries of one kind | [Krivokapić & Byrd (2012)](https://doi.org/10.1016/j.wocn.2012.02.011)† | α can vary, but no value is tied to a boundary |
+| Lengthening on both sides of a boundary, weaker with distance where it spreads | [Byrd, Krivokapić & Lee (2006)](https://doi.org/10.1121/1.2217135), 4 speakers | Same pattern, by construction |
+| Slowing grows toward the boundary | [Byrd, Lee & Campos-Astorkiza (2008)](https://doi.org/10.1121/1.2912444), 2 speakers | Same pattern, by construction |
+| Slowing fades after the boundary | [Lee, Byrd & Krivokapić (2006)](https://doi.org/10.1121/1.2161436), the same 4 speakers. It did not examine the stretch before | Same pattern, by construction |
+| Small shortening further after the boundary | Byrd, Krivokapić & Lee (2006), all 4 speakers. Katsika (2016), 5 Greek speakers | Impossible. dτ/dt = 1 − αP is never above 1, so no stretch of score time can take less than its planned length |
+| Stress changes where lengthening starts | [Katsika (2016)](https://doi.org/10.1016/j.wocn.2015.12.003) | Not modeled |
+| Differences in strength among boundaries of one kind | [Krivokapić & Byrd (2012)](https://doi.org/10.1016/j.wocn.2012.02.011), 3 speakers and 25 listeners | α can vary, but no value is tied to a boundary |
 
 Letting P fall below zero after the boundary would allow shortening. That would be a new assumption and needs its own test.
 
@@ -71,10 +72,11 @@ Two other findings count against both controllers. With a fixed cost, the jaw al
 
 | Finding | Source | GL-05 |
 | --- | --- | --- |
-| In a cluster, the first consonant moves away from the vowel and the last one moves into it | [Marin & Pouplier (2010)](https://doi.org/10.1123/mcj.14.3.380)†, [Cheng et al. (2024)](https://doi.org/10.1044/2024_JSLHR-24-00025)† | Same direction. ±41.7 ms at the default settings. The size was not fitted or compared |
-| The shift depends on the consonants | Cheng et al. (2024)† | Not modeled |
+| In a cluster, the first consonant moves away from the vowel | [Marin & Pouplier (2010)](https://doi.org/10.1123/mcj.14.3.380)†, [Cheng et al. (2024)](https://doi.org/10.1044/2024_JSLHR-24-00025) | Same direction. −41.7 ms at the default settings. The size was not fitted or compared |
+| The last consonant moves into the vowel | The same two. In Cheng et al., when the sound before the single consonant was matched to the cluster, only /fl/ kept the shift | Always moves, +41.7 ms at the default settings |
+| The size of that move depends on the consonants | Cheng et al. (2024) | Not modeled |
 | Final clusters line up in order, but not with /l/ | Marin & Pouplier (2010)† | One final consonant only |
-| Consonant and vowel start together, or not, depending on the landmark | [Svensson Lundmark et al. (2021)](https://doi.org/10.1515/phon-2021-2014)† | Assumes they start together |
+| Consonant and vowel start about 1 ms apart, or the vowel 60 to 68 ms later, depending on the landmark | [Svensson Lundmark et al. (2021)](https://doi.org/10.1515/phon-2021-2014), 19 speakers, /ma/ only | Assumes they start together |
 
 ## What would help most
 
