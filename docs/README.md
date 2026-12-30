@@ -20,11 +20,13 @@ Each page gives the equations or method, the assumptions, the sources, and the l
 - [Clocks and scores](clocks.md). Classroom steps, equations, and file format (GL-05, GL-06)
 - [Phrase boundaries](timing.md). Slowing the speech clock (GL-02)
 - [Jaw sharing](sharing.md). Two gestures that use one jaw (GL-03)
+- [Articulatory setting](setting.md). Measured resting postures, a simulated pause, and a test of one explanation (GL-07)
 
 ## Recordings
 
 - [Movement viewer](movement.md). What each marker means, and how speed is computed
 - [Measuring two windows](measuring.md). Definitions and exports in the EMA recording viewer
+- [Evaluation](evaluation.md). How sound each experiment is, and the problems we know about
 - [Test on a speaker](validation.md). Plan, results, and what the test could detect
 
 ## Project

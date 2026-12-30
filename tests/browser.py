@@ -171,7 +171,10 @@ with sync_playwright() as pw:
     mark, title = (page.locator(q).bounding_box() for q in ['.brand .mark', 'h1'])
     assert 64 <= mark['height'] <= 72 and mark['x']+mark['width'] < title['x']
     assert abs(mark['y']+mark['height']/2 - title['y']-title['height']/2) < 3
-    assert page.locator('#about .refs li').count() == 9
+    assert page.locator('#sources .refs li').count() == 24
+    for link in page.locator('header a[href^="#"]').all():
+        expect(page.locator(link.get_attribute('href'))).to_have_count(1)
+    expect(page.locator('#evidence .row')).to_have_count(5)
     # The pictures have no box behind them, and every theme gives them and the buttons a color.
     for theme in ['default', 'aqua', 'warm', 'sage', 'earth', 'dark', 'contrast', 'contrast-dark']:
         page.evaluate('t => document.documentElement.dataset.theme = t', theme)

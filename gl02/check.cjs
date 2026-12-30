@@ -61,3 +61,13 @@ for(const ramp of [1,10,20]){
 }
 assert.throws(()=>simulate({...base,ramp:51}),RangeError);
 console.log('PASS ramp bounds and exact neutral tail');
+
+{ // Lengthening fades with distance, never turns negative, and adds up to the closed-form delay.
+  const {reach}=require('./model');
+  for(const alpha of [0,.3,.8])for(const width of [25,80,100]){
+    const m=simulate({...base,ramp:0,alpha,width,center:140}),bars=reach(m);
+    bars.forEach((b,i)=>{assert(b.percent>-1e-9);close(b.percent,bars[8-i].percent,1e-6);if(i&&i<=4)assert(b.percent>=bars[i-1].percent-1e-9)});
+    close(bars.reduce((s,b)=>s+.4*b.percent,0),2*width*(1/Math.sqrt(1-alpha)-1),1e-6);
+  }
+  console.log('PASS reach of the slowing: symmetric, fading, never shortening, total delay');
+}

@@ -74,12 +74,13 @@ const MotionData=(()=>{
       note:'Surface samples at fixed tract stations. The upper wall stays fixed. Lip narrowing moves the lower surface only. Score targets appear in Tasks.'};
   }
   function setting(run,people){
-    const {p,rows}=run;
-    const series=m=>rows.map(r=>({values:{TT:r[m+'_tip_mm'],LL:r[m+'_lip_mm']}}));
-    const other=p.model==='shared'?'distributed':'shared';
-    return {frames:series(p.model),reference:series(other),compare:other==='shared'?'Shared':'Independent',start:-250,
-      name:'Speaker '+p.speaker+' · '+(p.reverse?'EN → FR':'FR → EN'),scalar:true,means:people[p.speaker],
-      note:'Wilson & Gick (2014), Table 2. Measured means anchor the simulated paths. These distances use different origins. The step model has no finite velocity at the jump.',step:p.model==='step'};
+    const {p,rows}=run,series=m=>rows.map(r=>({values:{TT:r[m+'_tip_mm'],LL:r[m+'_lip_mm']}}));
+    const other=p.account==='setting'?'hold':'setting',frames=series(p.account),means=people[p.speaker];
+    // The rulers hold both measured means and every simulated position.
+    const range=['TT','LL'].map((k,i)=>{const all=rows.flatMap(r=>['setting','hold','glide'].map(m=>r[m+(i?'_lip_mm':'_tip_mm')]));return [Math.min(means[i][0],means[i][2],...all),Math.max(means[i][0],means[i][2],...all)]});
+    return {frames,reference:series(other),compare:other==='setting'?'Return to rest':'Hold the last sound',start:rows[0].time_ms,
+      name:'Speaker '+p.speaker+' · '+(p.language==='en'?'English':'French'),scalar:true,means,range,
+      note:'Rings mark the measured means of Wilson & Gick (2014). The movement between sounds is simulated. The two distances have different origins.'};
   }
   // Time stamps are often rounded on export. Take the step from the whole
   // recording, since a rounded first step would drift. Allow for the rounding.

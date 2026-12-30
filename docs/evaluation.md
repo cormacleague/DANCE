@@ -1,0 +1,83 @@
+# How sound is each experiment?
+
+A review of every experiment, written on 30 December 2026. It asks three questions. Is the mathematics right? Does the page say what is assumed? Does the model agree with studies of speakers?
+
+It was done by the same AI assistant that helped write DANCE. It is not peer review. A phonetician should check it.
+
+## Method
+
+- We recomputed the documented results of GL-02, GL-03, and GL-05 from the code. All matched.
+- We ran every check in the repository.
+- We searched for studies that measure what each experiment simulates, and looked for results that disagree.
+- Studies marked † were read as abstracts only. An abstract can hide conditions that matter. Read the paper before relying on one of these comparisons.
+
+## Verdicts
+
+| Experiment | Mathematics | Compared with speakers | Main weakness |
+| --- | --- | --- | --- |
+| GL-01 Shared jaw, exact case | Checked against a known answer | No | A test of the solver, not of speech |
+| [GL-02](timing.md) Phrase boundaries | Checked | Pattern agrees by construction. One finding cannot be reproduced | The clock can only slow down. Its reach is short |
+| [GL-03](sharing.md) Sharing the jaw | Checked | [One speaker](validation.md), no clear advantage. A study of pushed jaws favors one controller | Equal help from the jaw for lips and tongue |
+| [GL-04](tract-link.md) Vocal tract shape | Checked | Voicing delays plausible. The vowel of *pie* is too close | No sound radiation at the lips, one invented anatomy |
+| [GL-05](clocks.md) Gestural coordination | Checked | Direction of the cluster effect agrees | All consonants behave alike |
+| [GL-06](clocks.md) Score editor | Checked | No | A drawing tool. Articulators are independent |
+| [GL-07](setting.md) Articulatory setting | Checked | Built on measurements. The tested explanation fails for the lips | Very few speakers in the literature |
+| [GL-08](vowels.md) Vowels | Checked | Fitted to published resonances | Fit is not evidence. No listeners |
+| [GL-09](consonants.md) Consonants | Checked | Partly fitted to published values | Trills are imposed. No listeners |
+| [Recording viewer](measuring.md) | Checked on synthetic signals | Does not apply | No smoothing, so noisy data give false peaks |
+
+## Problems found, most serious first
+
+1. **No listener has heard any of the sounds.** This limits GL-04, GL-08, and GL-09 more than anything else. *Open.* It needs a listening test with people.
+2. **GL-07 simulated something no study describes.** The earlier page showed how a speaker might switch between two resting postures. There was nothing to compare it with. *Fixed.* It now simulates a pause, which has been measured, and tests an explanation.
+3. **GL-07 showed one study as if it settled the matter.** Two group studies disagree on the lower lip, and a recent one found no systematic difference in bilinguals. *Fixed.* The page now shows them.
+4. **GL-03 gave no reason to prefer either controller.** They differ in what happens to a part that is not needed. Shaiman (1989)† pushed the jaw during /ædæ/ and saw no lip reaction in five of six speakers. The always-controlled rule predicts a full reaction. *Fixed.* The page now has this test. Our result on [one speaker](validation.md#results-on-pb2007) leans slightly the other way, and the page says so.
+5. **GL-02 compared itself with data on focus, not on boundaries.** *Partly fixed.* The page now shows how far the slowing reaches and lists boundary studies. A numerical comparison still needs trajectories.
+6. **The vowel in *pie* is too close.** Its first resonance is near 570 Hz, where /ɑ/ in men is near 730. *Open.* Larger targets alone do not fix it. See [what it shows](tract-link.md#what-it-shows).
+7. **GL-04 leaves out the end correction at the lips.** Its resonances are somewhat too high. *Open.* Adding it would change the airway length that all 28 vowels were fitted with, so they would have to be fitted again.
+8. **The timing planner assumes that lags shrink in proportion to speaking rate.** We have no source for this. *Open, now stated on the page.*
+9. **Two papers behind the engine were not fully checked.** Equation numbers for Parrell et al. (2019) and Byrd & Saltzman (2003) in the [engine notes](engine.md#assumptions-and-where-they-come-from) come from an automated extraction and from earlier work. *Open.*
+10. **Some values come through a second source.** Catford's vowel resonances were read on Wikipedia, French sound frequencies in course slides, and one set of air pressure values in a patent. *Open.* Each is marked where it is used.
+
+## GL-02 in detail
+
+| Finding | Source | GL-02 |
+| --- | --- | --- |
+| Lengthening on both sides of a boundary, weaker with distance where it spreads | [Byrd, Krivokapić & Lee (2006)](https://doi.org/10.1121/1.2217135)† | Same pattern, by construction |
+| Slowing grows toward the boundary and fades after it | [Lee, Byrd & Krivokapić (2006)](https://doi.org/10.1121/1.2161436)† | Same pattern, by construction |
+| Small shortening further after the boundary | Byrd, Krivokapić & Lee (2006)† | Impossible. dτ/dt = 1 − αP is never above 1, so no stretch of score time can take less than its planned length |
+| Stress changes where lengthening starts | [Katsika (2016)](https://doi.org/10.1016/j.wocn.2015.12.003)† | Not modeled |
+| Differences in strength among boundaries of one kind | [Krivokapić & Byrd (2012)](https://doi.org/10.1016/j.wocn.2012.02.011)† | α can vary, but no value is tied to a boundary |
+
+Letting P fall below zero after the boundary would allow shortening. That would be a new assumption and needs its own test.
+
+## GL-03 in detail
+
+Suppose something holds the jaw d mm lower during a gesture, and let the controller settle. A controlled task keeps its value, so its own articulators must supply d.
+
+| Sound | Controller | Lips | Tongue tip |
+| --- | --- | ---: | ---: |
+| Tongue tip | Always controlled | d | d |
+| Tongue tip | Released | 0 | d |
+| Lips | Always controlled | d | d |
+| Lips | Released | d | 0 |
+
+[Shaiman (1989)](https://doi.org/10.1121/1.398223)† reports compensation in the lips, the jaw, or both during /æbæ/, and none in the lips during /ædæ/ except in one speaker. This matches *released*. The comparison concerns where the parts settle. It says nothing about reaction time, and the model has no feedback.
+
+Two other findings count against both controllers. With a fixed cost, the jaw always takes the same share. [Hertrich & Ackermann (2000)](https://doi.org/10.1121/1.428504)† found that rate and vowel affect the jaw and the lips differently. Both controllers also trade jaw against lip movement exactly. [Smith & McLean-Muse (1987)](https://doi.org/10.1121/1.395282)† found little sign of such a trade across repetitions.
+
+## GL-05 in detail
+
+| Finding | Source | GL-05 |
+| --- | --- | --- |
+| In a cluster, the first consonant moves away from the vowel and the last one moves into it | [Marin & Pouplier (2010)](https://doi.org/10.1123/mcj.14.3.380)†, [Cheng et al. (2024)](https://doi.org/10.1044/2024_JSLHR-24-00025)† | Same direction. ±41.7 ms at the default settings. The size was not fitted or compared |
+| The shift depends on the consonants | Cheng et al. (2024)† | Not modeled |
+| Final clusters line up in order, but not with /l/ | Marin & Pouplier (2010)† | One final consonant only |
+| Consonant and vowel start together, or not, depending on the landmark | [Svensson Lundmark et al. (2021)](https://doi.org/10.1515/phon-2021-2014)† | Assumes they start together |
+
+## What would help most
+
+1. A listening test for the vowels, then the consonants.
+2. Recordings with several speakers for jaw sharing, with vowels in the model and tongue tip height alone as a baseline.
+3. A lip end correction, followed by fitting the vowels again.
+4. Measured trajectories across phrase boundaries, to set the reach and strength of slowing.

@@ -22,8 +22,8 @@ Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue ca
 | [Gestural score editor](https://cormacleague.github.io/DANCE/gl06/) (GL-06) | Drag gestures along a timeline and compare the movements | [Clocks and scores](docs/clocks.md) |
 | [Gestural coordination](https://cormacleague.github.io/DANCE/gl05/) (GL-05) | Couple rhythmic clocks and see when each gesture begins | [Clocks and scores](docs/clocks.md) |
 | [Phrase boundaries](https://cormacleague.github.io/DANCE/gl02/) (GL-02) | Slow the speech clock near a phrase boundary | [Timing](docs/timing.md) |
-| [Sharing the jaw](https://cormacleague.github.io/DANCE/gl03/) (GL-03) | See how the jaw serves the lips and the tongue tip at once | [Jaw sharing](docs/sharing.md) |
-| [Articulatory setting](https://cormacleague.github.io/DANCE/gl07/) (GL-07) | Compare published French and English resting postures | [Movement viewer](docs/movement.md) |
+| [Sharing the jaw](https://cormacleague.github.io/DANCE/gl03/) (GL-03) | See how the jaw serves the lips and the tongue tip at once, or push it | [Jaw sharing](docs/sharing.md) |
+| [Articulatory setting](https://cormacleague.github.io/DANCE/gl07/) (GL-07) | See measured French and English resting postures, simulate a pause, and test an explanation | [Setting](docs/setting.md) |
 | [EMA recording viewer](https://cormacleague.github.io/DANCE/scope/) | Explore your own articulography file. It stays on your device | [Measuring](docs/measuring.md) |
 
 GL-01 has no page. It is a [small C++ experiment](docs/design.md#4-executable-reference-experiment-gl-01) with a known exact answer.
@@ -71,6 +71,7 @@ The browser tests also need Playwright:
 
 - **Verified.** Separate solvers, closed forms, and hand calculations agree with the code. See each page's notes.
 - **Tested on one speaker.** A shared-jaw rule showed [no demonstrated advantage](docs/validation.md#results-on-pb2007) over giving the jaw a constant share of lip closure. The test [could rarely have shown one](docs/validation.md#what-the-test-could-detect) at realistic settings.
+- **Compared with published studies.** Each simulation page lists findings that agree, disagree, or are left out. The [evaluation](docs/evaluation.md) covers all of them and ranks the known problems.
 - **Not tested.** Whether the vowels and consonants are recognizable, whether the postures match real speakers, and whether output agrees with TaDA.
 
 ## Where DANCE is headed

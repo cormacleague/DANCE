@@ -35,3 +35,15 @@ near(beforeTip.freeJaw,beforeTip.freeLip/7,1e-10);
 near(beforeTip.jaw,beforeTip.lip/9,1e-10);
 console.log('PASS projection, neutral controls, regional areas and rotation');
 console.log('PASS tube modes, preset spectrum and voiced fundamental');
+
+{ // Pushing the jaw. With the jaw fixed lower, solve again for the least effort that keeps each controlled task.
+  const {pushJaw}=require('../gl03/model'),near=(a,b)=>{if(Math.abs(a-b)>1e-9)throw Error(a+' vs '+b)};
+  for(const push of [0,1,3])for(const cost of [1,3])for(const [gesture,L,T] of [['lip',6,0],['tip',0,4]]){
+    const j=(L+2*T)/(3+2*cost),solve=jaw=>({u:(L-jaw)/2,l:(L-jaw)/2,b:T-jaw}),a=solve(j),b=solve(j-push),r=pushJaw('always',gesture,push);
+    near(r.upper,b.u-a.u);near(r.lower,b.l-a.l);near(r.tongue,b.b-a.b);near(r.lipClosure,0);near(r.tipHeight,0);
+    const f=pushJaw('released',gesture,push);
+    near(f.upper+f.lower-push,f.lipClosure);near(f.tongue-push,f.tipHeight);
+    near(f.upper,gesture==='lip'?push/2:0);near(f.tongue,gesture==='tip'?push:0);
+  }
+  console.log('PASS jaw push: controlled tasks are kept, released parts do not react');
+}
