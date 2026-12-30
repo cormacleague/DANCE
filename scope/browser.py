@@ -50,7 +50,7 @@ with sync_playwright() as pw:
         for theme,background,surface in [
             ('dark','rgb(9, 27, 30)','rgb(16, 37, 41)'),
             ('warm','rgb(255, 253, 247)','rgb(255, 254, 250)'),
-            ('aqua','rgb(211, 237, 238)','rgb(251, 255, 255)'),
+            ('aqua','rgb(133, 206, 209)','rgb(251, 255, 255)'),
             ('default','rgb(226, 230, 233)','rgb(255, 255, 255)')]:
             picker.select_option(theme)
             expect(page.locator('html')).to_have_attribute('data-theme',theme)

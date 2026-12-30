@@ -10,12 +10,12 @@
   --highlight:#fdf3cf; --air:#c9def2; --tissue:#ead7d3; --bone:#d7dce0;
 }
 :root[data-theme="aqua"] {
-  /* Aqua Splash: built around #85ced1, which fills the airway. Text and controls use a darker aqua. */
-  --paper:#d3edee; --surface:#fbffff; --soft:#e9f6f7; --grid:#a3d2d5;
-  --ink:#10333a; --mute:#33565d; --accent:#005a63; --hover:#b9e2e4;
-  --action:#005a63; --pressed:#00444b; --on-action:#fff;
-  --rose:#c94a3a; --violet:#8a56b5; --blue:#2c62a8; --gold:#8a5a00;
-  --highlight:#fdf1cf; --air:#85ced1; --tissue:#f0d5cb; --bone:#d0e3e5;
+  /* Aqua Splash: #85ced1 is the page and the airway. Panels stay near white so plots read clearly. */
+  --paper:#85ced1; --surface:#fbffff; --soft:#e8f6f6; --grid:#a3d2d5;
+  --ink:#0c2c33; --mute:#1c434a; --accent:#004a52; --hover:#bfe6e8;
+  --action:#004a52; --pressed:#00363c; --on-action:#fff;
+  --rose:#c04232; --violet:#8a56b5; --blue:#2c62a8; --gold:#8a5a00;
+  --highlight:#fdf1cf; --air:#85ced1; --tissue:#f0d5cb; --bone:#cfe3e5;
 }
 :root[data-theme="warm"] {
   --paper:#fffdf7; --surface:#fffefa; --soft:#faf7ef; --grid:#ded9cc;
