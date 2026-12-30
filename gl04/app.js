@@ -134,7 +134,8 @@ function show(t){
     '<dt>'+partNames[a.id]+'</dt><dd>'+(word.rows[time].q[i]+0).toFixed(1).replace('-0.0','0.0').replace('-','−')+' mm</dd>').join('');
   get('length').textContent=time+' ms · '+word.sections+' sections';
   get('formants').textContent=tract.rows.some(r=>r.raw<.5)?'Not shown while the airway is closed':hertz(tract.areas)+' Hz';
-  get('needle').style.left=tx(time)+'px';
+  // The same scale as tx, but in CSS, so the line stays inside the page while it resizes.
+  get('needle').style.left='calc(84px + (100% - 94px)*'+time/word.last+')';
   draw();
 }
 const tx=t=>84+t*(get('tracks').clientWidth-94)/word.last;
