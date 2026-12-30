@@ -70,16 +70,19 @@ footer{margin-top:40px;border-top:1px solid var(--grid,#cad6ce);border-bottom:0;
 <h2 id="about-title">About DANCE</h2>
 <div class="about"><div>
 <h3>Why a dance?</h3>
-<p>Say <i>pie</i> slowly. While your lips are still closed for the <i>p</i>, your tongue can already be moving toward the vowel. That overlap gives DANCE its name. In articulatory phonology, the timing of speech gestures is part of how words are organized.</p>
-<p>DANCE is a free, open-source lab for phonetics classes and speech research. In <a href="./gl03/index.html">Sharing the jaw</a>, start with both gestures together, then move the tongue gesture earlier. Watch what happens to the jaw when the lips follow exactly the same path.</p>
-<h3>What the dots represent</h3>
-<p>Electromagnetic articulography (EMA) tracks sensors attached to articulators. In the simulations, dots represent model positions or points reconstructed from a schematic surface. The recording viewer plots the coordinates you supply.</p>
+<p>Say <i>pie</i> slowly. Your tongue can start moving toward the vowel while your lips are still closed for the <i>p</i>. That overlap gives DANCE its name. In articulatory phonology, the way gestures fit together in time helps shape the sounds we hear.</p>
+<p>DANCE is a free, open-source lab for teaching and research. Compare <a href="./gl04/index.html?word=pie"><i>pie</i></a> and <a href="./gl04/index.html?word=spy"><i>spy</i></a> to see how the timing of lip closure changes. Then try <a href="./gl03/index.html">Sharing the jaw</a>. Can you change how far the jaw rises by shifting the tongue tip gesture while keeping lip closure the same?</p>
+<h3>What do the dots represent?</h3>
+<p>In the simulations, the dots mark positions calculated by the model or estimated from a schematic vocal tract. In the <a href="./scope/index.html">recording viewer</a>, they follow the coordinates in your file. Electromagnetic articulography (EMA) records those movements using small sensors attached to the tongue, lips, and other articulators.</p>
+<h3>How the simulations work</h3>
+<p>The <a href="./gl06/index.html">gestural score editor</a> lets you move gestures along a timeline. It calculates each task independently. The command-line <a href="https://github.com/cormacleague/DANCE/blob/main/docs/engine.md">score engine</a> can model how several tasks share an articulator such as the jaw. Explore the <a href="https://github.com/cormacleague/DANCE/blob/main/docs/planning.md">timing planner</a> and <a href="https://github.com/cormacleague/DANCE/blob/main/docs/airflow.md">airflow model</a> for details.</p>
 </div><div>
-<h3>Evidence and predictions</h3>
-<p><a href="./gl07/index.html">Articulatory setting</a> starts with published measurements from eight French–English bilingual speakers. The curves between those postures are predictions you can change. A separate <a href="https://github.com/cormacleague/DANCE/blob/main/docs/validation.md">comparison with one recorded speaker</a> left the jaw-sharing question open.</p>
-<h3>Under the hood</h3>
-<p>Try <a href="./gl04/index.html?word=pie"><i>pie</i></a> and <a href="./gl04/index.html?word=spy"><i>spy</i></a> to see planned gestures drive a moving vocal tract. The browser editor lets you move gestures and compare their effects. It uses independent movement equations. The command-line <a href="https://github.com/cormacleague/DANCE/blob/main/docs/engine.md">score engine</a> can allocate tasks across shared articulators. You can also inspect the <a href="https://github.com/cormacleague/DANCE/blob/main/docs/planning.md">timing planner</a> and <a href="https://github.com/cormacleague/DANCE/blob/main/docs/airflow.md">airflow model</a>.</p>
-<p>Our long-term goal is to support the full TaDA workflow without MATLAB. We have yet to compare the two systems numerically.</p>
+<h3>Measurements and predictions</h3>
+<p>In <a href="./gl07/index.html">Articulatory setting</a>, you can compare where the tongue and lips rest between utterances in French and English. Wilson and Gick measured these postures in eight bilingual speakers. DANCE simulates the paths between them so you can explore how the tongue and lips might adjust at different rates.</p>
+<p>We also tested whether accounting for tongue movement improves predictions of jaw height during lip closure. In <a href="https://github.com/cormacleague/DANCE/blob/main/docs/validation.md">recordings from one French speaker</a>, we found no clear advantage over a simpler model that assigns the jaw a fixed share of lip closure. The test had limited power to detect a difference, so the question remains open.</p>
+<h3>Where is DANCE headed?</h3>
+<p>Our next milestone is to support the full TaDA workflow without MATLAB. We have yet to compare the two systems’ outputs numerically.</p>
+<p>From there, we want to give researchers new ways to test ideas about speech movement. Imagine rotating a three-dimensional EMA recording to see how the tongue moves from side to side, then comparing that movement with a model’s prediction for the same utterance.</p>
 </div></div>
 <h3>Research behind DANCE</h3>
 <ul class="refs">
