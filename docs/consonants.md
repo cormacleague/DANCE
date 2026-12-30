@@ -1,4 +1,4 @@
-# Consonants: GL-09/2
+# Consonants: GL-09/3
 
 [The consonant chart](https://cormacleague.github.io/DANCE/gl09/) models all 59 symbols in the main table of the IPA's consonant chart, plus /w/ and eight affricates. Each plays between two like vowels (for example /aba/). It uses the [vocal tract](geometry.md) (GL-04/2), the [vowels](vowels.md), the [airflow model](airflow.md) (AIR/1), and the [sound engine](synthesis.md). **No listener has tested whether these sound like the intended consonants.** A symbol on the chart means the model makes the described movement, not that the result is right.
 
@@ -27,7 +27,7 @@ This form is Öhman's ([1967](https://doi.org/10.1121/1.1910340)). `pull` runs f
 
 **Voicing.** AIR/1 estimates the pressure in the mouth from the glottis and the narrowest point. Voicing is on when the pressure across the glottis exceeds 3 cm H₂O and the glottis is not too open. It fades over 5 ms. Its strength falls with the remaining pressure to the power 1.5, our choice. /p/ and /b/ make the same movements in the mouth. Only the glottis differs.
 
-**Nose.** Nasals close the mouth like stops, but open a 100 mm² passage to the nose. The passage has 28 sections with the shape used in [Pink Trombone](synthesis.md), about 11 cm long. It has one channel and no sinuses. The size of the opening is our choice. Pruthi et al. ([2007](https://doi.org/10.1121/1.2722220)) simulated openings up to about 3.5 cm². Air escapes through the nose, so voicing continues.
+**Nose.** Nasals close the mouth like stops, but open a 100 mm² passage to the nose. The passage is 11.6 cm long and follows MRI measurements of four people by [Dang, Honda & Suzuki](https://results.atr.jp/35th/techreport/TR-H-0030/TR-H-0030.pdf) (ATR report TR-H-0030): the average volume of each third from Table I, and an outline read by eye from Figure 6. Left and right passages are added together. Four sinuses open into it, with the sizes in [Dang & Honda](https://results.atr.jp/35th/techreport/TR-H-0179/TR-H-0179.pdf) (TR-H-0179, Table VII). The size of the opening is our choice. It is close to the average start of the measured passage, 105 mm². Pruthi et al. ([2007](https://doi.org/10.1121/1.2722220)) simulated openings up to about 3.5 cm². Air escapes through the nose, so voicing continues.
 
 **Sides of the tongue.** For laterals the tongue touches, but the closed sections keep an opening of 30 mm² (10 or 5 mm² in the fricatives). This stands for channels on both sides. The pocket of air on top of the tongue is left out.
 
@@ -78,6 +78,12 @@ The postures were searched for this match, so it is a fit, not a test. Between v
 
 **Nasals.** The closed mouth is a side branch that cancels some frequencies. The farther back the closure, the shorter the branch and the higher the lowest canceled frequency. We predicted the order m < n < ɲ < ŋ before measuring, and it holds in all 28 vowels. In /a/ the values are 1055, 1748, and 3968 Hz, and above 6000 Hz for /ŋ/. This follows from the geometry of any tube with a side branch, so it checks the implementation more than the model of speech. [MIT lecture notes](https://ocw.mit.edu/courses/24-915-linguistic-phonetics-fall-2015/56c93bcc81ae77636b824daaeb43f160_MIT24_915F15_lec11.pdf), known to us from a search summary, give branch lengths of 8 cm for /m/ and 5.5 cm for /n/. As quarter-wave tubes these would give about 1100 and 1600 Hz. Next to rounded vowels, /m/ falls far lower, to 262 Hz in /ɔ/.
 
+The first resonance of the nose is a stronger test, because nothing was adjusted to match it. For /n/, Dang & Honda compute 422 Hz without sinuses and 301 Hz with them. Ours are 338 and 260 Hz, 20% and 14% too low. In both, the sinuses lower the resonance and widen it. Their mouth and throat shapes differ from ours, and so do their losses.
+
+Nasals are about as loud as the vowels beside them (−1 to +2 dB in /a i u/). We expect real nasals to be weaker, especially next to /a/, but have no measured values to compare with.
+
+**Correction, 2026-12-30.** The first published version of the nasals (GL-09/2) had an error where the nose joins the throat. The engine's waves carry flow, and the joint treated them as pressure. This weakened /a/ by 13 to 15 dB before a nasal, made sudden jumps in level, and changed the vowel even while the nose was shut. The nostrils were also about five times too narrow. The checks now compare the nose with a separate solution, which agrees within 0.01%.
+
 **A prediction that failed.** F2 just after release depends on the vowel. The slope of that relation shows how much the tongue follows the vowel. Before measuring, we took slopes from Iskarous, Fowler & Whalen ([2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2981116/), Table 3) and predicted the same order in the model.
 
 | | Speakers | Model, 10 ms after release | Model, 30 ms |
@@ -104,7 +110,7 @@ Speakers order them b, ɡ, d. The model puts /ɡ/ first at every time, and /b/ f
 
 ## Checks
 
-`node gl09/check.cjs` runs all 68 consonants in all 28 vowels. It covers closure, pressure, voicing, slits, nasal order, the nose against a separate calculation, the Klatt comparison, the direction of F2 for /d/, and the slopes above, including the failed order. It also confirms that sounds without noise are unchanged from earlier versions. `python gl09/browser.py` tests the page. These are **verification**: they show the model does what we describe, not that it matches speech.
+`node gl09/check.cjs` runs all 68 consonants in all 28 vowels. It covers closure, pressure, voicing, slits, nasal order, the nose against a separate solution, steady levels around nasals, the Klatt comparison, the direction of F2 for /d/, and the slopes above, including the failed order. It also confirms that sounds without noise are unchanged from earlier versions. `python gl09/browser.py` tests the page. These are **verification**: they show the model does what we describe, not that it matches speech.
 
 **Validation** needs people or measurements. The first test would ask listeners to identify the consonants, with the answer choices and the analysis fixed beforehand. A second would compare tract shapes with MRI: Story et al. ([1996](https://doi.org/10.1121/1.415960)) give area functions for three nasals and three plosives from one speaker.
 

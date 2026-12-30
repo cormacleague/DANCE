@@ -5,7 +5,7 @@ const Consonants=(()=>{
   const G=node?require('../gl04/geometry.js'):Geometry;
   const V=node?require('../gl08/model.js'):Vowels;
   const F=node?require('../engine/airflow.js'):DanceAirflow;
-  const MODEL='GL-09/2';
+  const MODEL='GL-09/3';
   // Timing follows engine/examples/pie.json: 50 rad/s, and 120 degrees of a 3 Hz cycle for a stop.
   // The glottis starts opening 60 degrees after a stop begins, and together with a fricative.
   const CYCLE=1000/3, FAST=50, SLOW=25, STOP=CYCLE/3, LEAD=200, TAIL=330;

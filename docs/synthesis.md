@@ -12,7 +12,7 @@ DANCE fixes Rd at 1.2, uses constant F0, and removes random modulation and relea
 
 The [consonant chart](consonants.md) also passes three levels per millisecond: voicing, breath, and hiss. Voicing scales the glottal source. Breath enters at the glottis and hiss just in front of the narrowest section. Both are white noise from a fixed seed, through a band-pass filter with Q 0.5 at 500 Hz (breath) or 1000 Hz (hiss), so repeated runs are identical. All other pages pass no levels, and their sound is unchanged. Levels come from estimated air pressure, not from this engine.
 
-Nasal consonants also pass the area of the opening to the nose. The nose joins the mouth at section 17 and has 28 sections, with Pink Trombone's diameters read as centimeters. At the junction, pressure is shared and flow is conserved. If the opening stays shut, the output is identical to the engine without a nose. The mouth and nose outputs are added.
+Nasal consonants also pass the area of the opening to the nose. The nose joins the mouth at section 17 and has 29 sections, with [measured dimensions](consonants.md#how-it-works). Four sinuses are Helmholtz resonators (a volume of air behind a narrow neck) solved with the trapezoidal rule. At each joint, pressure is shared and flow is conserved. The waves are of flow, so each tube takes its area times the shared pressure. If the opening stays shut, the output is identical to the engine without a nose. The mouth and nose outputs are added.
 
 ## Area inputs
 

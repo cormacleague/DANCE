@@ -86,7 +86,14 @@ function vowel(v){
     assert(x.every(q=>Number.isFinite(q)&&Math.abs(q)<.81),what);
     level[c.symbol]=20*Math.log10(rms(x,r.peak-20,r.peak+20)/loud);
     if(c.manner==='plosive'&&r.shut)assert(rms(x,r.shut[1]-12,r.shut[1]-2)<.1*loud,what+' closed');
-    if(c.manner==='nasal')assert(level[c.symbol]>-20&&level[c.symbol]<0,what+' hum '+level[c.symbol]);
+    if(c.manner==='nasal'){
+      // Until the port opens, the vowel is the same as with no nose. Then nothing collapses, jumps or hits the limiter.
+      const {port,...shut}=r.flow,z=A.render(r.frames.map(f=>f.areas),135,shut);
+      for(let i=0;i<145*44.1;i++)assert(Math.abs(x[i]-z[i])<1e-6,what+' changed before the nose opens');
+      const db=t=>20*Math.log10(rms(x,t,t+7.4)/loud);
+      for(let t=150;t<500;t+=4)assert(db(t)>-5&&db(t)<5&&Math.abs(db(t+7.4)-db(t))<4,what+' level at '+t+': '+db(t)+' then '+db(t+7.4));
+      assert(x.every(q=>Math.abs(q)<.7),what+' limiter');
+    }
     if(c.affricate)assert(rms(x,r.shut[1]-12,r.shut[1]-2)<.12*loud&&level[c.symbol]>-30&&level[c.symbol]<2,what+' quiet, then hiss '+level[c.symbol]);
     if(c.manner.endsWith('fricative')){
       assert(level[c.symbol]>-30&&level[c.symbol]<2,what+' level '+level[c.symbol]);
@@ -114,19 +121,57 @@ assert.equal(C.list.length,68);assert.equal(new Set(C.list.map(c=>c.symbol)).siz
   assert(A.render(f,135,{...quiet,voice:fill(0)}).every(x=>x===0),'silent without voice or noise');
   for(const bad of [{...quiet,hiss:fill(-1)},{...quiet,voice:[1]},{voice:fill(1)},{...quiet,port:fill(-1)},{...quiet,port:[1]}])assert.throws(()=>A.render(f,135,bad));
 }
-// 2. The nose against an independent calculation: lossless resonances of three joined tubes.
+// 2. The nose and sinuses against a separate solution in the frequency domain, with every loss included.
 {
-  const areas=C.run(C.find('n'),V.find('a')).frames[297].areas.map(a=>Math.max(a,.2)),port=100;
-  const walk=(tube,p,u,k)=>{for(const a of tube){const c=Math.cos(k),s=Math.sin(k);[p,u]=[p*c-u*s/a,p*s*a+u*c]}return [p,u]};
-  const f=hz=>{
-    const k=2*Math.PI*hz/88200,[p,u]=walk(areas.slice(0,A.VELUM),1,0,k);
-    const [pm,um]=walk(areas.slice(A.VELUM).reverse(),0,1,k),[pn,un]=walk([port,...A.nose.slice(1)].reverse(),0,1,k);
-    return p*(um*pn+un*pm)+u*pm*pn;
+  const mul=([a,b],[c,d])=>[a*c-b*d,a*d+b*c],add=(...z)=>z.reduce(([a,b],[c,d])=>[a+c,b+d]),scale=(k,[a,b])=>[k*a,k*b];
+  const div=([a,b],[c,d])=>{const n=c*c+d*d;return [(a*c+b*d)/n,(b*c-a*d)/n]},one=[1,0],minus=z=>scale(-1,z);
+  const spectrum=(areas,port,turn,sinuses)=>{
+    const go=[.999*Math.cos(turn),-.999*Math.sin(turn)],there=mul(go,go),z=[Math.cos(turn),-Math.sin(turn)];
+    // Work back from each opening: the admittance of everything ahead, and the wave each section passes on.
+    const line=(tube,load,side=()=>[0,0])=>{
+      let ahead=load,gain=one,Y;
+      for(let i=tube.length-1;i>=0;i--){
+        const end=i===tube.length-1?ahead:div(add([tube[i],0],minus(Y)),add([tube[i],0],Y)),start=mul(there,end);
+        const passed=scale(tube[i],div(go,add(one,start)));           // wave at the far end for unit pressure at the near end
+        gain=i===tube.length-1?passed:mul(gain,scale(1/tube[i],mul(passed,add(one,end))));
+        Y=scale(tube[i],div(add(one,minus(start)),add(one,start)));
+        if(i>0)Y=add(Y,side(i));
+      }
+      return {Y,gain};
+    };
+    const s=scale(2*88200,div(add(one,minus(z)),add(one,z)));
+    const side=i=>sinuses.filter(q=>q.at===i).reduce((y,q)=>add(y,div(one,add(scale(q.mass,s),[q.drag,0],div([q.stiff,0],s)))),[0,0]);
+    const mouth=line(areas.slice(A.VELUM),[-.85,0]),nose=line([port,...A.nose.slice(1)],[-.85,0],side);
+    // The throat ends in both. Its source end returns .75 of what arrives.
+    let Y=add(mouth.Y,nose.Y),gain=add(mouth.gain,nose.gain),start;
+    for(let i=A.VELUM-1;i>=0;i--){
+      const a=[areas[i],0],end=div(add(a,minus(Y)),add(a,Y));start=mul(there,end);
+      gain=mul(gain,scale(1/areas[i],mul(scale(areas[i],div(go,add(one,start))),add(one,end))));
+      Y=scale(areas[i],div(add(one,minus(start)),add(one,start)));
+    }
+    // Pressure at the source end, for a unit impulse.
+    const source=scale(1/areas[0],div(add(one,start),add(one,scale(-.75,start))));
+    return mul(gain,source);
   };
-  const roots=[];for(let h=50,a=f(h);h<3500;h+=5){const b=f(h+5);if(a*b<0)roots.push(h+2.5);a=b}
-  // Losses lower the first peak by about 6%. A resonance beside the antiresonance leaves no peak.
-  const peaks=A.resonances(areas,port).filter(x=>x<3000);
-  assert(peaks.length>=3&&peaks.every(x=>roots.some(r=>Math.abs(r/x-1)<.07)),'nasal peaks '+peaks.map(Math.round)+' against '+roots);
+  for(const plain of [true,false])for(const [sound,port] of [['n',100],['m',100],['ŋ',40]]){
+    const areas=C.run(C.find(sound),V.find('a')).frames[297].areas,h=A.response(areas,port,plain,300);
+    for(let f=100;f<5000;f+=77){
+      // The engine averages two half samples, so its spectrum folds once.
+      const t=2*Math.PI*f/88200,part=t=>{const ahead=[Math.cos(t),Math.sin(t)];return scale(.25,mul(mul(ahead,add(one,ahead)),spectrum(areas,port,t,plain?[]:A.sinuses)))};
+      const want=Math.hypot(...add(part(t),part(t+Math.PI)));
+      let x=0,y=0;h.forEach((v,i)=>{x+=v*Math.cos(2*t*i);y+=v*Math.sin(2*t*i)});
+      assert(Math.abs(Math.hypot(x,y)/want-1)<.01,sound+' nose at '+f+' Hz: '+Math.hypot(x,y)+' against '+want);
+    }
+  }
+}
+// The nose has the measured length and volumes (Dang et al., Table I) within 10%.
+{
+  const step=35000/88200,part=(a,b)=>A.nose.reduce((s,x,i)=>s+((i+.5)*step>=a&&(i+.5)*step<b?x*step/100:0),0);
+  assert(Math.abs(A.nose.length*step-11.6)<.2);
+  for(const [a,b,want] of [[0,3.9,7.8],[3.9,8.3,10.7],[8.3,12,4.6]])assert(Math.abs(part(a,b)/want-1)<.1,'nose volume '+part(a,b));
+  // The sinuses lower the first resonance of /n/, as Dang & Honda computed (422 to 301 Hz). Ours is 20% and 14% lower, and was not adjusted to match.
+  const n=C.run(C.find('n'),V.find('a')).frames[297].areas,first=plain=>A.resonances(n,100,plain)[0];
+  assert(Math.abs(first(true)/422-1)<.25&&Math.abs(first(false)/301-1)<.25&&first(false)<first(true)-60,'first nasal resonance '+first(true)+' '+first(false));
 }
 // 3. The approximants match Klatt (1980), Table III, within 10% at the target posture.
 for(const c of C.list.filter(c=>c.reference&&!c.lateral))
