@@ -123,7 +123,7 @@ GL-03 holds an idle task at zero. GL-01 releases it. In the engine both are scor
 
 GL-03 reports a refit error of 0.203 mm for lip-only sharing at ±50 ms. The effect of the idle rule is about as large. A comparison with recorded jaw movement therefore needs to state the idle rule in advance.
 
-**Recommendation: release idle tasks.** Saltzman & Munhall ([1989](https://doi.org/10.1207/s15326969eco0104_2), pp. 353–355) describe an early version of their model that kept every task in the transformation, active or not. For /əbæbæ/ it held the jaw completely flat, which they judged unacceptable. They concluded that the transformation must be gated by the active gestures. An idle tongue tip should not hold the jaw in place.
+**Recommendation: release idle tasks.** Saltzman & Munhall ([1989](https://doi.org/10.1207/s15326969eco0104_2), pp. 353–355) describe an early version of their model that kept every task in the transformation, active or not. For /əbæbæ/ it held the jaw completely flat, which they judged unacceptable. The cause was an idle task for lower tooth height, which maps directly onto the jaw. They concluded that the transformation must be gated by the active gestures. Their case was not about the tongue tip. Applying the same rule to an idle tongue tip is our extension.
 
 - New scores already follow this rule, because a task without an active gesture is removed.
 - GL-03 keeps its held rule. It gives the short formula used in class and keeps saved runs valid. Read it as a teaching simplification.

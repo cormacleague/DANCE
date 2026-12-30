@@ -14,6 +14,8 @@ The lips meet when closure z reaches the gap at rest. Beyond that, tissue pushes
 
 f is added to the acceleration of lip closure. It is shared among the upper lip, lower lip, and jaw in inverse proportion to their costs. The force only pushes. The lips never stick. The controller does not know about contact and keeps aiming for its virtual target.
 
+Because the jaw takes part of the push, contact also moves the tongue body. With ω_c = 150 rad/s, tongue body height differs from the same run without contact by up to 0.76 mm in *pie* and 0.80 mm in *spy*. This follows from the sharing rule and has not been compared with data.
+
 A held closure settles at c = ω²(T − gap)/(ω² + ω_c²).
 
 Published support is qualitative. According to PubMed, Löfqvist & Gracco ([1997](https://doi.org/10.1044/jslhr.4004.877)) found the lips moving fast at contact, tissue compression, and the lower lip pushing the upper lip up. They infer a target beyond contact. Ho et al. ([1982](https://doi.org/10.1016/0021-9290(82)90051-3)) report that lip force is nearly linear below 1 mm. Only the abstracts were read, and neither gives a value in our units.

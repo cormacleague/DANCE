@@ -8,7 +8,7 @@ Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue ca
 
 DANCE is a browser-based lab for exploring how speech gestures share articulators. Four synthetic experiments are the first steps toward a toolkit for phonetics teaching and scientific modeling. The long-term goal is to cover the full functionality of [TaDA](https://www.haskinslaboratories.org/tada) independently, without MATLAB.
 
-**Research preview.** GL-01 verifies a linear allocation model. GL-02 explores boundary timing. GL-03 adds overlapping lip and tongue tip targets with prescribed timing. GL-04 links a schematic vocal tract to sound. A score engine, an oscillator planner, and a simple airflow model run from the command line. The numerical tests check the implementation. The one [test against a speaker](docs/validation.md#results-on-pb2007) so far did not support the shared-jaw rule.
+**Research preview.** GL-01 verifies a linear allocation model. GL-02 explores boundary timing. GL-03 adds overlapping lip and tongue tip targets with prescribed timing. GL-04 links a schematic vocal tract to sound. A score engine, an oscillator planner, and a simple airflow model run from the command line. The numerical tests check the implementation. The one [test against a speaker](docs/validation.md#results-on-pb2007) so far could not settle the shared-jaw rule.
 
 ## Listen to the [vocal tract](https://cormacleague.github.io/DANCE/gl04/)
 
@@ -32,7 +32,7 @@ See the [derivation and baseline choices](docs/sharing.md). Save a run as JSON a
 
 See the [equations, assumptions, and checks](docs/engine.md). The engine builds on the task dynamics of [Saltzman & Munhall (1989)](https://doi.org/10.1207/s15326969eco0104_2) and [departs from it in stated ways](docs/engine.md#checked-against-saltzman--munhall-1989). It has been verified numerically. Its movements have not been tested against recorded speech.
 
-A [first empirical test](docs/validation.md#results-on-pb2007) of the shared-jaw rule used articulography from one French speaker. It showed no demonstrated advantage over a constant share of lip closure. Tongue tip height alone predicted the jaw slightly better.
+A [first empirical test](docs/validation.md#results-on-pb2007) of the shared-jaw rule used articulography from one French speaker. It showed no demonstrated advantage over a constant share of lip closure. The test [could rarely have shown one](docs/validation.md#what-the-test-could-detect) at realistic jaw costs, so it does not settle the question. Tongue tip height alone predicted the jaw slightly better.
 
 ## Plan the timing of *pie*
 
