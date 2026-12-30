@@ -48,6 +48,7 @@ const DanceAudio=(()=>{
   // The nose, from MRI of four people (Dang, Honda & Suzuki, ATR report TR-H-0030): 11.6 cm long, with
   // the average volume of each third from Table I and the outline read by eye from Figure 6. Left and
   // right passages are added together. `VELUM` is the section of the mouth tube where the nose joins.
+  const WALLS=250; // Hz. The walls pass low frequencies only: our choice.
   const VELUM=17,SOUND=35000,STEP=SOUND/(2*rate),LONG=11.6;
   const outline=[[0,1.05],[2,1.5],[3.3,3.9],[4.2,2.7],[7,2.6],[8.6,1.25],[9.2,1],[10.3,1.55],[11.6,1.4]];
   const nose=Array.from({length:Math.round(LONG/STEP)},(_,i)=>{
@@ -73,6 +74,11 @@ const DanceAudio=(()=>{
       x2=x1;x1=x;y2=y1;y1=y;return y;
     };
   }
+  // Flat white noise from a fixed seed, for a jet of air that strikes the teeth.
+  function flat(seed){
+    let s=seed>>>0;
+    return ()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296-.5};
+  }
   // Control frames every millisecond. Interpolate areas at each half sample.
   function synth(frames,hz,impulse,flow){
     if(!Number.isFinite(hz)||hz<70||hz>350||frames.length<2||frames.length>3001)
@@ -90,7 +96,10 @@ const DanceAudio=(()=>{
     const nasal=!!port&&Array.from(port).some(v=>v>0),m=nose.length;
     const flowIn=sinuses.map(()=>0),held=sinuses.map(()=>0),push=sinuses.map(()=>0),ready=sinuses.map(()=>0),on=!flow?.plain;
     const noseR=new Float64Array(m),noseL=new Float64Array(m),nextNR=new Float64Array(m),nextNL=new Float64Array(m);
-    const breath=flow&&noise(500,1),hiss=flow&&noise(1000,2);
+    // Optional section of the teeth. The noise then forms there, as a pressure source, not just past the constriction.
+    // Optional level of voicing heard through the walls of a closed mouth.
+    for(const k of ['teeth','walls'])if(flow?.[k]&&(flow[k].length!==frames.length||!Array.from(flow[k]).every(v=>Number.isFinite(v)&&v>=0)))throw RangeError('Invalid '+k);
+    const breath=flow&&noise(500,1),hiss=flow&&(flow.teeth?flat(2):noise(1000,2));let low=0,lower=0;const soft=1-Math.exp(-2*Math.PI*WALLS/(2*rate));
     const pulse=source();
     const right=new Float64Array(n),left=new Float64Array(n);
     const nextR=new Float64Array(n),nextL=new Float64Array(n);
@@ -114,8 +123,9 @@ const DanceAudio=(()=>{
           area=next;
         }
         if(flow){
-          const i=Math.min(n-1,flow.at[j]+1),x=rush*mix('hiss',j,u)/2;
-          nextR[i]+=x;nextL[i]+=x;
+          const x=rush*mix('hiss',j,u)/2;
+          if(flow.teeth){const i=Math.min(n-1,Math.max(flow.at[j]+1,Math.round(flow.teeth[j])));nextR[i]+=x;nextL[i-1]-=x}
+          else{const i=Math.min(n-1,flow.at[j]+1);nextR[i]+=x;nextL[i]+=x}
         }
         if(nasal){
           // Three tubes meet at the velum: throat, mouth and nose. The nose starts at the port's area.
@@ -148,6 +158,10 @@ const DanceAudio=(()=>{
           left[i]=nextL[i]*.999;
         }
         out+=.5*(nasal?right[n-1]+noseR[m-1]:right[n-1]);
+        if(flow?.walls){
+          low+=soft*(.14*pulse((t*hz)%1)*mix('voice',j,u)-low);lower+=soft*(low-lower);
+          out+=.5*lower*mix('walls',j,u);
+        }
       }
       if(impulse){pcm[k]=out;continue}
       // DC blocker, fixed gain and short click-free edges. No per-run normalization.

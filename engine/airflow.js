@@ -12,18 +12,21 @@ const DanceAirflow=(()=>{
   const flow=(area,drop,density)=>area*Math.sign(drop)*Math.sqrt(2*Math.abs(drop)*CGS/density);
   // Mouth pressure by implicit Euler. Each step has one root, since net inflow
   // falls as mouth pressure rises. t may be uneven. Areas are linear in between.
-  function pressure(t,glottis,lips,{lung,density,wall,air},{step=.02,start=0}={}){
+  // `squeeze` (ml/s, optional) is the rate at which the air space shrinks. Negative values enlarge it.
+  function pressure(t,glottis,lips,{lung,density,wall,air},{step=.02,start=0,squeeze}={}){
     const n=t.length,C=wall+air,out=[start];
     for(const a of [...glottis,...lips])if(!(a>=0&&Number.isFinite(a)))throw new RangeError('Invalid area');
     if(![lung,density,C].every(x=>x>0&&Number.isFinite(x)))throw new RangeError('Invalid constant');
+    if(squeeze&&!(squeeze.length===n&&squeeze.every(Number.isFinite)))throw new RangeError('Invalid volume change');
     let p=start;
     for(let i=1;i<n;i++){
       const m=Math.max(1,Math.ceil((t[i]-t[i-1])/step-1e-9)),h=(t[i]-t[i-1])/m/1000;
       if(!(h>0))throw new RangeError('Times must increase');
       for(let j=1;j<=m;j++){
         const g=glottis[i-1]+(glottis[i]-glottis[i-1])*j/m,l=lips[i-1]+(lips[i]-lips[i-1])*j/m;
-        const f=x=>p+h/C*(flow(g,lung-x,density)-flow(l,x,density))-x;
-        let lo=Math.min(0,p),hi=Math.max(lung,p);
+        const q=squeeze?squeeze[i-1]+(squeeze[i]-squeeze[i-1])*j/m:0;
+        const f=x=>p+h/C*(flow(g,lung-x,density)-flow(l,x,density)+q)-x;
+        let lo=Math.min(0,p)-h/C*Math.max(0,-q),hi=Math.max(lung,p)+h/C*Math.max(0,q);
         for(let k=0;k<60&&hi-lo>1e-12;k++){const c=(lo+hi)/2;if(f(c)>0)lo=c;else hi=c}
         p=(lo+hi)/2;
       }

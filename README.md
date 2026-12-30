@@ -137,7 +137,7 @@ See the [TaDA coverage checklist](REVIEW.md#tada-coverage-checklist) for what re
 - **Test predictions against measured movement.** Compare simulated lip and jaw trajectories with electromagnetic articulography (EMA) recordings from utterances held out of model fitting. The first test, on one speaker, showed no demonstrated improvement on simple proportional allocation. A test with a vowel task and more speakers comes next.
 - **Connect gestures to sound.** Explore how phonetic input and recorded speech can suggest editable scores. Test [the acoustic preview](docs/synthesis.md) against independent geometry and sound measurements before using it to make speech predictions.
 
-The [research roadmap](docs/design.md) describes the proposed models, validation criteria, and development sequence. [Consonants](docs/consonants.md) describes the 68 consonants, how far to trust each group, and what is missing.
+The [research roadmap](docs/design.md) describes the proposed models, validation criteria, and development sequence. [Consonants](docs/consonants.md) describes the 91 consonants, how far to trust each group, and what is missing.
 
 DANCE is independent of TaDA. No equivalence or institutional endorsement is claimed.
 

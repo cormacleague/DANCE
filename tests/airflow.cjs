@@ -35,6 +35,14 @@ A.pressure(t,flat(.1),flat(0),k,{step:.005}).forEach((p,i)=>{
 assert(worst<.01,worst);
 // Emptying through the lips with a shut glottis.
 A.pressure(t,flat(0),flat(.1),k,{step:.005,start:8}).forEach((p,i)=>near(p,8*Math.max(0,1-rate(.1,8)*t[i])**2,.01));
+// A sealed space: pressure changes by the volume moved over the compliance, up or down.
+{
+  const rate=t.map(()=>20),volume=20*(t.at(-1)-t[0])/1000;
+  near(A.pressure(t,flat(0),flat(0),k,{start:2,squeeze:rate}).at(-1),2+volume/C,1e-6);
+  near(A.pressure(t,flat(0),flat(0),k,{start:2,squeeze:rate.map(x=>-x)}).at(-1),2-volume/C,1e-6);
+  assert.deepEqual(A.pressure(t,flat(.1),flat(.05),k,{squeeze:flat(0)}),A.pressure(t,flat(.1),flat(.05),k));
+  assert.throws(()=>A.pressure(t,flat(0),flat(0),k,{squeeze:[1]}));
+}
 // Voicing logic with movement that has an exact answer. Lips part at 50 ms.
 const trace={t,closure:t.map(t=>10+(50-t)*(t>20?.1:-.1)*(t>20?1:0)-(t<=20?1:0)),gap:10};
 const ramp=t.map(t=>Math.max(0,6-Math.max(0,t-50)*.1)); // mm, closing at 0.1 mm/ms

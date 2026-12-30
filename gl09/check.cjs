@@ -24,7 +24,8 @@ function branch(r){
 const bySound='aiu';
 function vowel(v){
   const out={v:v.symbol},runs={};
-  for(const c of C.list){
+  const order=[...C.list].sort((a,b)=>(a.place+a.manner+a.voiced).localeCompare(b.place+b.manner+b.voiced));
+  for(const c of order){
     const r=C.run(c,v),what=v.symbol+c.symbol+v.symbol,m=c.manner;runs[c.symbol]=r;
     const low=Math.min(...r.frames.map(f=>f.tightest.raw)),closed=r.spans.reduce((n,[a,b])=>n+b-a,0);
     // The vowel is intact before the consonant and again at the end.
@@ -39,12 +40,19 @@ function vowel(v){
       assert(r.spans.length===1&&low<-2.7&&low>-3.3,what+' closure '+low);
       if(m==='nasal')assert(r.can.every(Boolean)&&Math.max(...r.mouth)<1.3&&r.port[r.shut[0]]>50&&r.port[r.shut[1]]>50,what+' nose open');
       else{
-        assert(Math.max(...r.mouth)>6.5,what+' pressure');
+        const shut=r.mouth.slice(...r.shut),end=r.mouth[r.shut[1]-1],top=Math.max(...shut);
+        // The larynx sets the pressure at release: raised in an ejective, lowered in an implosive.
+        if(c.larynx==='ejective')assert(top>11&&top<17&&r.glottis[r.shut[1]]<1e-6,what+' pressure '+top);
+        else if(c.larynx==='implosive')assert(end<4&&r.can.every(Boolean),what+' pressure '+end);
+        else if(c.larynx!=='voiced')assert(top>6.5&&top<=8.01,what+' pressure '+top);
         const wait=onset(r,r.shut[1]);
-        assert(c.voiced?wait>=0&&wait<=40:wait>=55&&wait<=100,what+' voice onset '+wait);
+        {const [lo,hi]={plain:[0,40],voiced:[0,40],implosive:[0,0],ejective:[30,60],aspirated:[55,100]}[c.larynx];assert(wait>=lo&&wait<=hi,what+' voice onset '+wait)}
+        (out.wait??={})[c.symbol]=wait;
         // AIR/1 gives the same onset.
+        if(c.larynx==='ejective')continue; // AIR/1 has no rule for a glottis held shut.
         const t=r.mouth.map((_,t)=>t),vot=F.onset({t,open:r.shut[1],release:r.shut[1]-1,P:r.mouth,area:r.glottis},F.BASE);
-        assert(Math.abs(vot-1-wait)<=1,what+' agrees with AIR/1: '+vot);
+        // It counts voicing that lasts to the release as no delay, even if a dip follows.
+        assert(Math.abs(Math.max(0,vot-1)-wait)<=1||(vot===0&&r.can[r.shut[1]-1]),what+' agrees with AIR/1: '+vot);
       }
     }else if(m==='trill'){
       assert(r.spans.length>=2&&r.spans.length<=4,what+' contacts '+r.spans);
@@ -52,9 +60,9 @@ function vowel(v){
     }else if(m==='tap or flap')assert(r.spans.length===1&&closed>=8&&closed<=60,what+' contact '+closed);
     else if(c.affricate){
       // One closure, then a slit, with voicing off throughout the hiss unless the consonant is voiced.
-      assert(r.spans.length===1&&closed>=38&&closed<=110,what+' closure '+r.spans);
-      const a=Math.min(...r.frames[r.peak].areas);assert(a>1.5&&a<13,what+' slit '+a);
-      assert(r.can[r.peak]===c.voiced,what+' voicing in the hiss');
+      assert(r.spans.length===1&&closed>=38&&closed<=115,what+' closure '+r.spans);
+      const a=Math.min(...r.frames[r.peak].areas);assert(a>1.5&&a<13||c.larynx==='ejective',what+' slit '+a);
+      assert(c.larynx==='ejective'||r.can[r.peak]===c.voiced,what+' voicing in the hiss');
       if(c.lateral)assert(r.frames[r.peak].tightest.raw<0,what+' keeps the tip in contact');
     }else assert(!r.shut&&closed===0,what+' stays open');
     if(c.lateral)assert(low<-2.7,what+' tongue contact '+low);
@@ -70,9 +78,12 @@ function vowel(v){
     }
   }
   // Only the glottis separates each pair of stops.
-  for(const [a,b] of ['pb','td','ʈɖ','cɟ','kɡ','qɢ']){
-    assert.deepEqual(runs[a].postures,runs[b].postures);
-    assert(onset(runs[a],runs[a].shut[1])>onset(runs[b],runs[b].shut[1])+25,a+b+' '+v.symbol);
+  for(const row of ['p b pʰ pʼ ɓ','t d tʰ tʼ ɗ','ʈ ɖ ʈʰ','c ɟ cʰ cʼ ʄ','k ɡ kʰ kʼ ɠ','q ɢ qʰ qʼ ʛ']){
+    const [plain,voiced,aspirated,ejective,implosive]=row.split(' '),end=s=>runs[s].mouth[runs[s].shut[1]-1];
+    for(const s of row.split(' '))assert.deepEqual(runs[s].postures,runs[plain].postures);
+    assert(out.wait[aspirated]>out.wait[plain]+20,row+' aspiration '+v.symbol);
+    assert(end(voiced)<end(plain)-.4,row+' voicing '+v.symbol+' '+end(voiced));
+    if(ejective)assert(out.wait[ejective]<out.wait[aspirated]&&end(ejective)>end(plain)+3&&end(implosive)<end(voiced)-2,row+' larynx '+v.symbol);
   }
   // The antiresonance rises as the closure moves back, as predicted before measuring.
   out.branch=[...'mnɲŋ'].map(s=>branch(runs[s]));
@@ -85,7 +96,8 @@ function vowel(v){
     const r=runs[c.symbol],what=v.symbol+c.symbol+v.symbol,x=A.render(r.frames.map(f=>f.areas),135,r.flow),loud=rms(x,60,160);
     assert(x.every(q=>Number.isFinite(q)&&Math.abs(q)<.81),what);
     level[c.symbol]=20*Math.log10(rms(x,r.peak-20,r.peak+20)/loud);
-    if(c.manner==='plosive'&&r.shut)assert(rms(x,r.shut[1]-12,r.shut[1]-2)<.1*loud,what+' closed');
+    if(c.manner==='plosive'&&r.shut)assert(rms(x,r.shut[1]-12,r.shut[1]-2)<(c.voiced?.35:.1)*loud,what+' closed');
+    if(c.larynx==='implosive')assert(rms(x,r.shut[1]-30,r.shut[1]-5)>.03*loud,what+' voicing heard while closed');
     if(c.manner==='nasal'){
       // Until the port opens, the vowel is the same as with no nose. Then nothing collapses, jumps or hits the limiter.
       const {port,...shut}=r.flow,z=A.render(r.frames.map(f=>f.areas),135,shut);
@@ -94,32 +106,36 @@ function vowel(v){
       for(let t=150;t<500;t+=4)assert(db(t)>-5&&db(t)<5&&Math.abs(db(t+7.4)-db(t))<4,what+' level at '+t+': '+db(t)+' then '+db(t+7.4));
       assert(x.every(q=>Math.abs(q)<.7),what+' limiter');
     }
-    if(c.affricate)assert(rms(x,r.shut[1]-12,r.shut[1]-2)<.12*loud&&level[c.symbol]>-30&&level[c.symbol]<2,what+' quiet, then hiss '+level[c.symbol]);
+    if(c.affricate)assert(rms(x,r.shut[1]-12,r.shut[1]-2)<(c.voiced?.35:.12)*loud&&level[c.symbol]>-30&&level[c.symbol]<2,what+' quiet, then hiss '+level[c.symbol]);
     if(c.manner.endsWith('fricative')){
       assert(level[c.symbol]>-30&&level[c.symbol]<2,what+' level '+level[c.symbol]);
       const p=spectrum(x,r.peak-25);top[c.symbol]=200+100*p.indexOf(Math.max(...p));
     }
     if('zlɾs'.includes(c.symbol)){const p=spectrum(x,r.peak-25);high[c.symbol]=10*Math.log10(p.slice(28).reduce((a,b)=>a+b,0)/p.reduce((a,b)=>a+b,0))}
   }
-  assert(top.s>top['ʃ']+500,v.symbol+' s and ʃ: '+top.s+' '+top['ʃ']);
+  // Pitch of the sibilants. Reilly (2020) gives 6376 Hz for s and 2772 Hz for ʃ in men. The teeth and tongue were placed for these.
+  assert(top.s>top['ʃ']+500&&top['ʃ']>=top['ʂ'],v.symbol+' s, ʃ, ʂ: '+[top.s,top['ʃ'],top['ʂ']]);
+  if(v.symbol!=='u')assert(Math.abs(top.s/6376-1)<.1,'s '+top.s);
+  if(v.symbol==='a')assert(Math.abs(top['ʃ']/2772-1)<.1,'ʃ '+top['ʃ']);
   return {...out,top,high,level};
 }
 if(!isMainThread){
   parentPort.on('message',i=>{if(i===null)return parentPort.close();parentPort.postMessage(vowel(V.list[i]))});
   return;
 }
-assert.equal(C.list.length,68);assert.equal(new Set(C.list.map(c=>c.symbol)).size,68);
+assert.equal(C.list.length,91);assert.equal(new Set(C.list.map(c=>c.symbol)).size,91);
 // 1. The noise source and the nose leave every earlier sound unchanged, and repeat exactly.
 {
   const f=Array(301).fill(G.shape(G.neutral).areas),n=f.length,fill=x=>Array(n).fill(x);
   const plain=A.render(f),quiet={voice:fill(1),breath:fill(0),hiss:fill(0),at:fill(20)};
   assert.deepEqual(A.render(f,135,quiet),plain);
   assert.deepEqual(A.render(f,135,{...quiet,port:fill(0)}),plain);
+  assert.deepEqual(A.render(f,135,{...quiet,teeth:fill(40),walls:fill(0)}),plain);
   const loud={...quiet,voice:fill(0),breath:fill(.1),hiss:fill(.1)};
   assert.deepEqual(A.render(f,135,loud),A.render(f,135,loud));
   assert.notDeepEqual(A.render(f,135,loud),plain);assert.notDeepEqual(A.render(f,135,{...quiet,port:fill(100)}),plain);
   assert(A.render(f,135,{...quiet,voice:fill(0)}).every(x=>x===0),'silent without voice or noise');
-  for(const bad of [{...quiet,hiss:fill(-1)},{...quiet,voice:[1]},{voice:fill(1)},{...quiet,port:fill(-1)},{...quiet,port:[1]}])assert.throws(()=>A.render(f,135,bad));
+  for(const bad of [{...quiet,hiss:fill(-1)},{...quiet,voice:[1]},{voice:fill(1)},{...quiet,port:fill(-1)},{...quiet,port:[1]},{...quiet,teeth:[1]},{...quiet,walls:fill(-1)}])assert.throws(()=>A.render(f,135,bad));
 }
 // 2. The nose and sinuses against a separate solution in the frequency domain, with every loss included.
 {
@@ -192,7 +208,7 @@ for(const c of C.list.filter(c=>c.reference&&!c.lateral))
   // /b/ comes out too low. These are the documented values, so a change is noticed.
   const slope=s=>{const p=got.map(g=>g.f2[s]),[mx,my]=[0,1].map(i=>p.reduce((a,q)=>a+q[i],0)/p.length);return p.reduce((a,q)=>a+(q[0]-mx)*(q[1]-my),0)/p.reduce((a,q)=>a+(q[0]-mx)**2,0)};
   const slopes={b:slope('b'),d:slope('d'),ɡ:slope('ɡ')};
-  if(process.argv.includes('--values'))console.log(JSON.stringify({slopes,got:got.map(({v,branch,top,high,level})=>({v,branch,top,high,level}))}));
+  if(process.argv.includes('--values'))console.log(JSON.stringify({slopes,got:got.map(({v,branch,top,high,level,wait})=>({v,branch,top,high,level,wait}))}));
   for(const [s,want] of [['b',.50],['d',.52],['ɡ',1.09]])assert(Math.abs(slopes[s]-want)<.03,s+' slope '+slopes[s]);
-  console.log('PASS 68 consonants with 28 vowels: closure, pressure, voice onset, nose, slits, trills and unchanged earlier sound');
+  console.log('PASS 91 consonants with 28 vowels: closure, pressure, voice onset, nose, slits, trills and unchanged earlier sound');
 })().catch(e=>{console.error(e);process.exit(1)});

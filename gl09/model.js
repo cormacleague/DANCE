@@ -5,7 +5,7 @@ const Consonants=(()=>{
   const G=node?require('../gl04/geometry.js'):Geometry;
   const V=node?require('../gl08/model.js'):Vowels;
   const F=node?require('../engine/airflow.js'):DanceAirflow;
-  const MODEL='GL-09/3';
+  const MODEL='GL-09/4';
   // Timing follows engine/examples/pie.json: 50 rad/s, and 120 degrees of a 3 Hz cycle for a stop.
   // The glottis starts opening 60 degrees after a stop begins, and together with a fricative.
   const CYCLE=1000/3, FAST=50, SLOW=25, STOP=CYCLE/3, LEAD=200, TAIL=330;
@@ -19,11 +19,11 @@ const Consonants=(()=>{
   const body={jaw:.5,body:.8,place:.8,front:.8,root:.8}, lift={jaw:.5}, back={jaw:.5,place:.6,root:.5};
   const crown={jaw:0,body:8,place:118,front:0,root:0};
   // An affricate closes lightly, for about as long as a stop, then opens quickly into the matching fricative.
-  const HISS=120, RELEASE=100, LIGHT=-1.5;
+  const HISS=120, SHORT=60, RELEASE=100, LIGHT=-1.5;
   const places={
     bilabial:{make:'lip',to:{jaw:0},pull:lift},
     labiodental:{make:'edge',at:163,to:{jaw:0},pull:lift},
-    dental:{make:'edge',at:155,to:crown,pull:body},
+    dental:{make:'edge',at:158,to:crown,pull:body},
     alveolar:{make:'tip',at:145,to:crown,pull:body},
     postalveolar:{make:'tip',at:139,to:{...crown,body:12,extension:2},pull:{...body,extension:1}},
     retroflex:{make:'tip',at:131,to:{jaw:0,body:4,place:95,front:0,root:0},pull:body},
@@ -34,6 +34,7 @@ const Consonants=(()=>{
     glottal:{make:null,to:{},pull:{}},
     'labial-velar':{make:null}
   };
+  const retracted={...places.retroflex,at:129,to:{...places.retroflex.to,extension:3},pull:{...body,extension:1}};
   // Whole postures, matched to Klatt (1980), Table III.
   const whole={
     'ɹ':[{jaw:0,root:-10,body:10,place:72,front:0,tip:14,blade:136,lip:4,extension:3},[310,1060,1380]],
@@ -50,17 +51,30 @@ const Consonants=(()=>{
     approximant:'|-ʋ||-ɹ||-ɻ|-j|-ɰ|||','lateral approximant':'|||-l||-ɭ|-ʎ|-ʟ|||'
   };
   const chart=Object.entries(manners).map(([manner,line])=>({manner,cells:line.split('|')}));
-  const make=(symbol,place,manner,voiced)=>{
-    const p=places[place],w=whole[symbol],lateral=manner.startsWith('lateral'),affricate=manner.endsWith('affricate');
-    return {symbol,place,manner,voiced,lateral,affricate,make:w&&!lateral?null:p.make,to:w?w[0]:{...p.to},
+  // How the larynx acts: plain, voiced, aspirated, ejective or implosive.
+  const make=(symbol,place,manner,voiced,larynx=voiced?'voiced':'plain')=>{
+    // Sibilants: the jet of air strikes the teeth. For /s/ the tongue tip rises just behind them.
+    // A retroflex pushes the lips forward, in place of the missing space under the tongue.
+    const jet=/[szʃʒʂʐ]/.test(symbol),hissing=/[sz]/.test(symbol);
+    const p=hissing?{...places.alveolar,make:'edge',at:155}:/[ʂʐ]/.test(symbol)?retracted:places[place],w=whole[symbol],lateral=manner.startsWith('lateral'),affricate=manner.endsWith('affricate');
+    return {symbol,place,manner,voiced,larynx,lateral,affricate,jet,make:w&&!lateral?null:p.make,to:w?w[0]:{...p.to},
       pull:w?Object.fromEntries(Object.keys(w[0]).map(k=>[k,1])):p.pull,reference:w?.[1],
-      at:/^(s|z|t͡s|d͡z)$/.test(symbol)?151:p.at,name:(voiced?'voiced ':'voiceless ')+place+' '+manner};
+      at:p.at,name:larynx==='ejective'?place+' ejective '+(affricate?manner:'stop'):(voiced?'voiced ':'voiceless ')+(larynx==='aspirated'?'aspirated ':'')+place+' '+(larynx==='implosive'?'implosive':manner)};
   };
   const list=chart.flatMap(({manner,cells})=>cells.flatMap((cell,i)=>[...cell].map((s,v)=>s==='-'?null:make(s,order[i],manner,!!v)).filter(Boolean)));
   list.push(make('w','labial-velar','approximant',true));
   // Affricates have no cell in the main table. The last pair opens at the sides of the tongue.
   const affricates=[['t͡s','d͡z','alveolar'],['t͡ʃ','d͡ʒ','postalveolar'],['ʈ͡ʂ','ɖ͡ʐ','retroflex'],['t͡ɬ','d͡ɮ','alveolar','lateral ']];
   for(const [a,b,p,side=''] of affricates)list.push(make(a,p,side+'affricate',false),make(b,p,side+'affricate',true));
+  // Series that differ from the main table only in what the larynx does.
+  const series={
+    aspirated:'pʰ tʰ ʈʰ cʰ kʰ qʰ t͡sʰ t͡ʃʰ ʈ͡ʂʰ t͡ɬʰ',ejective:'pʼ tʼ cʼ kʼ qʼ t͡sʼ t͡ʃʼ t͡ɬʼ',implosive:'ɓ ɗ ʄ ɠ ʛ'
+  };
+  const voicedPair={'ɓ':'b','ɗ':'d','ʄ':'ɟ','ɠ':'ɡ','ʛ':'ɢ'};
+  for(const larynx in series)for(const symbol of series[larynx].split(' ')){
+    const like=list.find(c=>c.symbol===(voicedPair[symbol]??symbol.slice(0,-1)));
+    list.push({...make(like.symbol,like.place,like.manner,like.voiced,larynx),symbol,like:like.symbol});
+  }
   const find=symbol=>list.find(c=>c.symbol===symbol);
   const contact=c=>c.lateral||c.affricate||['plosive','nasal','trill','tap or flap'].includes(c.manner);
   function solve(f){ // f falls as the control rises
@@ -103,11 +117,21 @@ const Consonants=(()=>{
     let at=on;for(let t=on;t<off+200;t++)if(raw(t)>raw(at))at=t;
     return Object.assign(t=>raw(t)/raw(at),{at});
   }
+  // Sounds that differ only at the larynx, such as p, b and pʰ, share their movements. Keep the last set.
+  let kept={};
   function run(c,v){
+    const key=JSON.stringify([c.make,c.at,c.to,c.pull,c.manner,c.larynx==='ejective'&&c.affricate,c.manner==='plosive'||c.voiced,v.symbol,v.posture]);
+    if(kept.key!==key)kept={key,...move(c,v)};
+    const {off,last,k,tight,nose,stop,base,...rest}=kept;
+    // Aspiration keeps the glottis open past the release. A plain stop closes it in time to voice at once.
+    const open=c.larynx==='aspirated'||!stop?pulse(LEAD+(stop?CYCLE/6:0),c.affricate?off+LATE:stop?LEAD+CYCLE/2:off,FAST):
+      pulse(LEAD+(c.affricate?CYCLE/6:0),c.affricate?off:LEAD+EARLY,FAST);
+    return {c,v,last,...rest,shut:rest.spans[0]??null,port:nose,...air(c,tight,rest.frames.map((_,t)=>open(t)),nose,rest.spans[0],rest.frames)};
+  }
+  function move(c,v){
     const {base,top,loose,slit,sections}=peak(c,v),m=c.manner,stop=m==='plosive'||m==='nasal'||c.affricate,glide=m.endsWith('approximant');
-    const hold=c.affricate?STOP+HISS:stop?STOP:m==='tap or flap'?TAP.hold:m==='trill'?TRILL.hold:200;
+    const hold=c.affricate?STOP+(c.larynx==='ejective'?SHORT:HISS):stop?STOP:m==='tap or flap'?TAP.hold:m==='trill'?TRILL.hold:200;
     const off=LEAD+hold,last=Math.round(off+TAIL),k=pulse(LEAD,off,glide?SLOW:m==='tap or flap'?TAP.speed:m==='trill'?TRILL.speed:FAST);
-    const open=pulse(LEAD+(stop?CYCLE/6:0),c.affricate?off:stop?LEAD+CYCLE/2:off,FAST);
     // Progress of an affricate from closure to slit.
     const release=t=>{const x=RELEASE/1000*Math.max(0,t-LEAD-STOP-20);return 1-(1+x)*Math.exp(-x)};
     // The nasal port opens before the mouth closes and shuts after it opens.
@@ -137,19 +161,31 @@ const Consonants=(()=>{
     const tight=frames.map(f=>f.rows.filter(r=>r.region!=='Larynx').reduce((a,b)=>a.area<=b.area?a:b));
     const spans=[];tight.forEach((r,t)=>{if(r.area>0)return;const s=spans.at(-1);s&&s[1]===t?s[1]++:spans.push([t,t+1])});
     const nose=frames.map((_,t)=>port?PORT*Math.max(0,port(t)):0);
-    return {c,v,last,sections,postures,frames,top,spans,shut:spans[0]??null,peak:Math.round(c.affricate?off-20:k.at),port:nose,
-      ...air(c,tight,frames.map((_,t)=>open(t)),nose)};
+    return {off,last,k,tight,nose,stop,base,sections,postures,frames,top,spans,peak:Math.round(c.affricate?off-20:k.at)};
   }
   // Mouth pressure from AIR/1, then what it allows at the glottis and the constriction.
   // Turbulence follows Stevens (1971): level rises with pressure drop^1.5. The square root of area is our choice.
   const LOUD=.008, SETTLE=5; // Overall noise level and the voicing time constant (ms): choices.
+  const TEETH=169; // Where the jet strikes the teeth, in mm along the wall. Chosen for the measured pitch of s and ʃ.
   const BREATHY=.25, PRESSED=.5; // Glottal opening of ɦ, and the share of the usual opening below which the folds are held shut.
-  function air(c,tight,open,nose){
+  // Larynx and throat. A voiced stop and an implosive enlarge the space behind the closure by the same volume,
+  // but an implosive does so later (Oh et al., Hausa) and with the folds pressed. An ejective shrinks it with the glottis shut.
+  const LATE=60, EARLY=70, SMALL=.4; // Timing (ms) and size of the glottal opening: choices.
+  const VOLUME=9, TENSE=.6, REOPEN=10, BAR=.25; // ml, share of the usual opening, ms, and level through the walls: choices.
+  const ease=(t,a,b)=>{const u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*u*(3-2*u)};
+  function air(c,tight,open,nose,shut,frames){
     const B=F.BASE,glottis=open.map(x=>c.symbol==='ʔ'?B.modal*Math.max(0,1-x):B.modal+(B.peak-B.modal)*x*(c.symbol==='ɦ'?BREATHY:c.voiced?0:1));
+    const moves=shut&&(c.affricate||c.manner==='plosive')&&c.larynx,[from,to]=shut??[];
+    if(moves==='plain'&&!c.affricate)glottis.forEach((_,t)=>glottis[t]=B.modal+(B.peak-B.modal)*SMALL*Math.max(0,open[t]));
+    if(moves==='implosive')glottis.forEach((_,t)=>glottis[t]=B.modal*(1-(1-TENSE)*(ease(t,from-30,from)-ease(t,to,to+30))));
+    if(moves==='ejective')glottis.forEach((_,t)=>glottis[t]=B.modal*(1-ease(t,from-15,from+10)+ease(t,to+REOPEN,to+REOPEN+50)));
+    // Volume change per second, spread smoothly over its span.
+    const span=moves==='voiced'?[from-40,to]:moves==='implosive'?[from,to]:moves==='ejective'?[from+10,to]:null;
+    const squeeze=span&&tight.map((_,t)=>(moves==='ejective'?1:-1)*VOLUME*1000*(ease(t+.5,...span)-ease(t-.5,...span)));
     // Air leaves the mouth through the constriction and, in nasals, through the nose.
     const area=tight.map(r=>r.area/100),out=area.map((a,t)=>a+nose[t]/100);
     const start=B.lung*B.modal**2/(B.modal**2+out[0]**2);
-    const mouth=F.pressure(tight.map((_,t)=>t),glottis,out,B,{step:.1,start});
+    const mouth=F.pressure(tight.map((_,t)=>t),glottis,out,B,{step:.1,start,...(squeeze?{squeeze}:{})});
     const turbulence=(drop,a)=>LOUD*Math.max(0,drop)**1.5*Math.sqrt(Math.max(0,a));
     const can=mouth.map((p,t)=>B.lung-p>B.threshold&&glottis[t]<B.limit&&glottis[t]>PRESSED*B.modal);
     // Voicing weakens with the pressure left across the vocal folds, by the same power as the noise: our choice.
@@ -157,9 +193,12 @@ const Consonants=(()=>{
     const voice=can.map((on,t)=>level+=((on?Math.min(1,(B.lung-mouth[t])/full)**1.5:0)-level)*(1-Math.exp(-1/SETTLE)));
     const flow={voice,breath:mouth.map((p,t)=>turbulence(B.lung-p,glottis[t]-B.modal)),
       hiss:mouth.map((p,t)=>turbulence(p,area[t])),at:tight.map(r=>r.i)};
+    if(c.jet)flow.teeth=frames.map(f=>f.rows.findIndex(r=>r.wall>=TEETH));
+    // With the mouth shut, voicing is heard faintly through the cheeks and neck.
+    if(moves&&c.voiced)flow.walls=tight.map((_,t)=>BAR*(ease(t,from-10,from)-ease(t,to-5,to)));
     if(nose.some(a=>a>0))flow.port=nose;
     return {mouth,glottis,can,flow};
   }
-  return {MODEL,LEAD,SLIT,PORT,TRILL,order,chart,affricates,list,find,peak,run};
+  return {MODEL,LEAD,SLIT,PORT,TRILL,order,chart,affricates,series,list,find,peak,run};
 })();
 if(typeof module!=='undefined')module.exports=Consonants;

@@ -30,8 +30,10 @@ function chart(){
     }
   }
   const group=(name,symbols)=>{const s=document.createElement('span');s.append(name+' ',...symbols.map(button));return s};
-  get('other').append(group('Affricates',Consonants.affricates.filter(a=>!a[3]).flatMap(a=>a.slice(0,2))),
-    group('Lateral affricates',Consonants.affricates.filter(a=>a[3]).flatMap(a=>a.slice(0,2))),group('Labial-velar approximant',['w']));
+  const {series}=Consonants,all=k=>series[k].split(' '),stops=s=>s.length<3,rest=s=>!stops(s);
+  get('other').append(group('Affricates',Consonants.affricates.flatMap(a=>a.slice(0,2))),
+    group('Aspirated stops',all('aspirated').filter(stops)),group('Aspirated affricates',all('aspirated').filter(rest)),
+    group('Ejectives',all('ejective')),group('Implosives',all('implosive')),group('Labial-velar approximant',['w']));
 }
 const hz=f=>f===null?'–':Math.round(f)+' Hz';
 const signed=x=>(Math.round(x)>0?'+':Math.round(x)<0?'−':'')+Math.abs(Math.round(x))+'%';
@@ -55,10 +57,13 @@ function summary(){
   const closed=run.spans.reduce((n,[a,b])=>n+b-a,0),off=run.can.findIndex((on,t)=>t>Consonants.LEAD&&!on);
   if(c.manner==='nasal')return 'The mouth is closed for '+closed+' ms. Air leaves through the nose, so voicing continues. The formants drawn are those of the mouth and throat alone.';
   if(c.manner==='trill')return 'The airway closes '+run.spans.length+' times. This rhythm is set by hand, not produced by the airflow.';
+  const back=run.shut&&run.can.findIndex((on,t)=>t>=run.shut[1]&&on)-run.shut[1],peak=run.shut&&Math.max(...run.mouth.slice(...run.shut)).toFixed(1);
+  if(c.larynx==='ejective')return 'The airway is closed for '+closed+' ms with the vocal folds shut. The rising larynx presses the trapped air to '+peak+' cm H₂O. Voicing starts '+back+' ms after the release.';
+  if(c.larynx==='implosive')return 'The airway is closed for '+closed+' ms. The larynx moves down, so pressure in the mouth is '+run.mouth[run.shut[1]-1].toFixed(1).replace('-','−')+' cm H₂O at the release and voicing continues.';
   if(c.affricate)return 'The airway is closed for '+closed+' ms, then opens '+(c.lateral?'at the sides of the tongue':'into a narrow slit')+'. '+(off<0?'The vocal folds can vibrate throughout.':'Voicing stops for '+gap(off)+' ms.');
   if(c.lateral)return (off<0?'The vocal folds can vibrate throughout. ':'Voicing stops for '+gap(off)+' ms. ')+'Air passes beside the tongue.';
   if(!run.shut)return off<0?'The vocal folds can vibrate throughout.':'Voicing stops for '+gap(off)+' ms.';
-  const [from,to]=run.shut,back=run.can.findIndex((on,t)=>t>=to&&on)-to;
+  const [from,to]=run.shut;
   return 'The airway is closed for '+(to-from)+' ms. '+(off<0?'The vocal folds can vibrate throughout.':'Voicing can start again '+back+' ms after it opens.');
 }
 const gap=off=>run.can.findIndex((on,t)=>t>off&&on)-off;
