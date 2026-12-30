@@ -82,6 +82,7 @@ From the repository root, use Python 3 with NumPy and SciPy, a C++17 compiler na
 
     python3 gl01/check.py
     node gl02/check.cjs
+    node tests/themes.cjs
     node tests/models.cjs
     node tests/acoustics.cjs
     node tests/physics.cjs
@@ -141,7 +142,7 @@ The [research roadmap](docs/design.md) describes the proposed models, validation
 
 DANCE is independent of TaDA. No equivalence or institutional endorsement is claimed.
 
-[Review guide](REVIEW.md) · [Research roadmap and references](docs/design.md) · [Timing model](docs/timing.md)
+[Review guide](REVIEW.md) · [Themes](docs/themes.md) · [Research roadmap and references](docs/design.md) · [Timing model](docs/timing.md)
 
 ## License and citation
 

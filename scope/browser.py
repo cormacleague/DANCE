@@ -58,6 +58,7 @@ with sync_playwright() as pw:
             ('earth','rgb(224, 157, 123)','rgb(255, 250, 244)'),
             ('sage','rgb(183, 195, 162)','rgb(253, 252, 245)'),
             ('contrast','rgb(255, 255, 255)','rgb(255, 255, 255)'),
+            ('contrast-dark','rgb(0, 0, 0)','rgb(0, 0, 0)'),
             ('default','rgb(226, 230, 233)','rgb(255, 255, 255)')]:
             picker.select_option(theme)
             expect(page.locator('html')).to_have_attribute('data-theme',theme)
@@ -70,6 +71,13 @@ with sync_playwright() as pw:
                     return pixels.some((v,i) => i%4===0 && v===105 &&
                         pixels[i+1]===230 && pixels[i+2]===204 && pixels[i+3]===255);
                 }''')
+            # The high-contrast rules reach the page and the viewer, which has its own shadow root.
+            strong=theme.startswith('contrast')
+            assert page.locator('#motion details').evaluate('e => e.classList.contains("contrast")')==strong,(lab,theme)
+            if lab!='gl07':
+                width=page.locator('#motionTrace polyline').last
+                if width.count():
+                    expect(width).to_have_css('stroke-width','4px' if strong else '2.6px')
             assert not errors,(lab,theme,errors)
             expect(page.locator('#scrub')).to_have_value(before)
         page.get_by_role('button', name='Next sample',exact=True).click()

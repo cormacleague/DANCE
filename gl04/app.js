@@ -200,7 +200,7 @@ function profile(){
   const ref=(word?word.rest:shape({...neutral,extension:p.extension})).rows.map(inner);
   get('art').innerHTML=
     '<path d="M118 66 Q190 12 283 22 L'+top[0]+' 22 L'+top+' L'+hi.slice(0,-1).reverse().join(' L')+' L76 300 L76 134 Q77 99 118 66" fill="var(--bone,#e2e7df)"/>'+
-    '<path d="M'+hinge+' L'+angle+' L'+chin+'" fill="none" stroke="#9a8665" stroke-width="6" stroke-linejoin="round" opacity=".3"/>'+
+    '<path d="M'+hinge+' L'+angle+' L'+chin+'" fill="none" stroke="var(--jaw,#9a8665)" stroke-width="6" stroke-linejoin="round" opacity=".3"/>'+
     '<path d="M'+lo.slice(0,front+1).join(' L')+' Q'+(mid[0]-10)+' '+(mid[1]+45)+' 274 '+(178+4*p.jaw)+' Q184 208 '+(lo[0][0]+36)+' 301 Z" fill="var(--tissue,#edd0cb)" opacity=".85"/>'+
     path([...hi,...lo.slice().reverse()],'fill="var(--air,#b3ddd8)"')+
     path(hi,'stroke="var(--ink,#365f60)" fill="none" stroke-width="3"')+
@@ -208,7 +208,7 @@ function profile(){
     path(ref,'stroke="var(--mute,#755d5d)" stroke-width="1.5" stroke-dasharray="4 4" fill="none"')+
     rows.filter(v=>v.i%2===0).map(v=>line(outer(v),inner(v),'#559f9c',.8)).join('')+
     line(hi[lip],top,'var(--rose,#a54253)',6)+path(lo.slice(lip),'fill="none" stroke="var(--rose,#a54253)" stroke-width="6" stroke-linejoin="round"')+
-    line([angle[0]+.45*(chin[0]-angle[0]),angle[1]+.45*(chin[1]-angle[1])],chin,'#9a8665',6)+'<circle cx="'+hinge[0]+'" cy="'+hinge[1]+'" r="7" fill="var(--surface,#fff)" stroke="#9a8665" stroke-width="3"/>'+
+    line([angle[0]+.45*(chin[0]-angle[0]),angle[1]+.45*(chin[1]-angle[1])],chin,'var(--jaw,#9a8665)',6)+'<circle cx="'+hinge[0]+'" cy="'+hinge[1]+'" r="7" fill="var(--surface,#fff)" stroke="var(--jaw,#9a8665)" stroke-width="3"/>'+
     line(start,end,'var(--gold,#ba6702)',4)+[start,end].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="var(--gold,#ba6702)"/>').join('')+
     label(250,36,'Palate')+label(205,140,'Tongue')+label(chin[0]-18,chin[1]+27,'Jaw')+label(4,38,'Jaw')+label(4,53,'joint')+
     label(100,322,'Glottis')+label(top[0]+15,top[1]+4,'Upper lip')+label(last[0]+15,Math.max(last[1]+4,top[1]+20),'Lower lip')+label(14,219,'Pharynx')+

@@ -1,10 +1,11 @@
+@import url("contrast.css?v=1");
 :root {
   color-scheme: light;
   --logo-wall:var(--accent); --logo-tongue:var(--rose,#b5502f); --logo-dot:#c07729;
   --logo-paper:var(--surface);
 }
 :root[data-theme="default"] {
-  /* Cool Slate: cool gray surrounds, white plots, and track colors that stay apart in color blindness. */
+  /* Alpine Slate: cool gray surrounds, white plots, and track colors that stay apart in color blindness. */
   --paper:#e2e6e9; --surface:#fff; --soft:#f3f5f6; --grid:#c5ccd2;
   --ink:#1b232a; --mute:#4a5661; --accent:#174f8a; --hover:#d8dfe5;
   --action:#174f8a; --pressed:#103a68; --on-action:#fff;
@@ -20,6 +21,7 @@
   --highlight:#fdf1cf; --air:#85ced1; --tissue:#f0d5cb; --bone:#cfe3e5;
 }
 :root[data-theme="warm"] {
+  /* Coastal Dune: warm paper, sand borders, and sea-green accents. */
   --paper:#fffdf7; --surface:#fffefa; --soft:#faf7ef; --grid:#ded9cc;
   --ink:#342f23; --mute:#65533b; --accent:#00665e; --hover:#f5efdf;
   --gold:#824906; --highlight:#f8efd9; --bone:#eee9dc;
@@ -45,15 +47,31 @@
   --logo-tongue:#a83c1c; --logo-dot:#7d5200;
 }
 :root[data-theme="contrast"] {
-  /* High Contrast: for projectors and low vision. Text and track colors reach 7:1 on white, and borders 3:1. */
+  /* High Contrast Light: for projectors and low vision. Text and tracks reach 7:1 on white, and borders 3:1.
+     The five tracks also stay apart in simulated color blindness. contrast.css holds the thicker lines. */
   --paper:#fff; --surface:#fff; --soft:#fff; --grid:#808080;
-  --ink:#000; --mute:#1f1f1f; --accent:#002f9c; --hover:#dcdcdc;
-  --action:#002f9c; --pressed:#001d63; --on-action:#fff;
-  --rose:#9c0022; --violet:#8a1fb5; --blue:#006052; --gold:#4f3b00;
-  --highlight:#fff2a0; --air:#a6d0ff; --tissue:#ffcdbd; --bone:#c8c8c8;
-  --logo-dot:#4f3b00;
+  --ink:#000; --mute:#1f1f1f; --accent:#1100ee; --hover:#e6e6e6;
+  --action:#1100ee; --pressed:#0a0090; --on-action:#fff;
+  --rose:#440011; --violet:#992277; --blue:#004400; --gold:#665500;
+  --highlight:#fffce0; --air:#a6d0ff; --tissue:#ffcdbd; --bone:#c8c8c8;
+  --logo-tongue:#9c0022; --logo-dot:#665500; --off:#595959; --focus:#b0005a;
+  --jaw:#5a4300; --lips:#440011; --target:#665500; --zero:#595959; --phrase:#665500;
+  --s-ul:#550000; --s-ll:#992277; --s-jaw:#555500; --s-tt:#118844; --s-tb:#002255; --s-td:#3300bb; --s-tr:#aa00ff;
+}
+:root[data-theme="contrast-dark"] {
+  /* High Contrast Dark: the same rules on pure black, for dark rooms. Tracks reach 7:1. */
+  color-scheme: dark;
+  --paper:#000; --surface:#000; --soft:#000; --grid:#8c8c8c;
+  --ink:#fff; --mute:#e6e6e6; --accent:#aabbff; --hover:#2a2a2a;
+  --action:#aabbff; --pressed:#dde4ff; --on-action:#000;
+  --rose:#ff6600; --violet:#bb77ff; --blue:#55aa88; --gold:#ffbb00;
+  --highlight:#2e2400; --air:#10304f; --tissue:#4a1a10; --bone:#3a3a3a;
+  --logo-tongue:#ff6600; --logo-dot:#ffbb00; --off:#a6a6a6; --focus:#00e5ff;
+  --jaw:#d9bd77; --lips:#ff6600; --target:#ffbb00; --zero:#a6a6a6; --phrase:#ffbb00;
+  --s-ul:#ff5500; --s-ll:#cc7799; --s-jaw:#ddbb00; --s-tt:#55cc99; --s-tb:#aaccff; --s-td:#7788ff; --s-tr:#bb99dd;
 }
 :root[data-theme="dark"] {
+  /* Spectral Reef: deep teal with bright traces. */
   color-scheme: dark;
   --paper:#091b1e; --surface:#102529; --soft:#163337; --grid:#355257;
   --ink:#f3f5ed; --mute:#b0ccc8; --accent:#69e6cc; --hover:#235053;
@@ -140,6 +158,3 @@ body .site-foot {
   .lab-bar .lab-ipa {font-size:13px}
   .lab-bar summary {padding:0 4px;font-size:13px;gap:6px}
 }
-/* High Contrast marks disabled controls and symbols without a model by style, not by fading them. */
-:root[data-theme="contrast"] :is(button,input,select):disabled {opacity:1!important; color:#595959; border-style:dashed}
-:root[data-theme="contrast"] #chart span[aria-hidden] {color:#595959; opacity:1}

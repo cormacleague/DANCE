@@ -173,7 +173,7 @@ with sync_playwright() as pw:
     assert abs(mark['y']+mark['height']/2 - title['y']-title['height']/2) < 3
     assert page.locator('#about .refs li').count() == 9
     # The pictures have no box behind them, and every theme gives them and the buttons a color.
-    for theme in ['default', 'aqua', 'warm', 'earth', 'sage', 'dark', 'contrast']:
+    for theme in ['default', 'aqua', 'warm', 'sage', 'earth', 'dark', 'contrast', 'contrast-dark']:
         page.evaluate('t => document.documentElement.dataset.theme = t', theme)
         for part in ['.intro .art path', '#coordination .art path']:
             assert page.locator(part).last.evaluate('e => getComputedStyle(e).stroke') != 'none', (theme, part)
@@ -181,6 +181,9 @@ with sync_playwright() as pw:
         assert page.locator('.intro .art').evaluate('e => getComputedStyle(e).backgroundColor') == clear
         assert page.locator('.start a').first.evaluate('e => getComputedStyle(e).backgroundColor') != clear, theme
     page.evaluate("document.documentElement.dataset.theme = 'default'")
+    # Six standard themes, a divider, then the two high-contrast themes.
+    assert page.locator('#labTheme select').evaluate('e => [...e.children].map(o => o.tagName === "HR" ? "-" : o.text)') == [
+        'Alpine Slate', 'Aqua Splash', 'Coastal Dune', 'Desert Sage', 'Red Earth', 'Spectral Reef', '-', 'High Contrast Light', 'High Contrast Dark']
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     open_lab('gl04')
     check_audio(900)

@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DANCE · Phrase boundaries</title>
-<link rel="icon" type="image/svg+xml" href="../brand/icon.svg"><link rel="stylesheet" href="../theme.css?v=mark-1"><script src="../theme.js?v=mark-1"></script>
+<link rel="icon" type="image/svg+xml" href="../brand/icon.svg"><link rel="stylesheet" href="../theme.css?v=contrast-1"><script src="../theme.js?v=contrast-1"></script>
 
 <style>
 *{box-sizing:border-box}body{margin:0;background:var(--paper,#f3f4f1);color:var(--ink,#18383b);font:15px system-ui,sans-serif}header,main{max-width:1230px;margin:auto;padding:18px 3%}header,.row,nav,.key{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid var(--grid,#cdd8d5)}header strong{font-size:21px;letter-spacing:-.8px}nav{margin-left:auto;gap:7px}button,select{font:inherit;font-size:13px;background:var(--surface,white);color:var(--ink,#18383b);border:1px solid var(--grid,#c5d0ce);border-radius:7px;padding:8px 11px;cursor:pointer}button:hover{background:var(--hover,#e1eeea)}.dark{background:var(--action,#075f60);color:var(--on-action,white)}.dark:hover{background:var(--pressed,#0a7374)}h1{font-size:clamp(25px,3vw,36px);letter-spacing:-1.2px;margin:3px 0 4px}p{margin:6px 0 16px;line-height:1.5;color:var(--mute,#476265)}.layout{display:grid;grid-template-columns:265px 1fr;gap:16px}section,aside,details{background:var(--surface,white);border:1px solid var(--grid,#dbe1df);border-radius:13px;padding:18px;min-width:0}h2{font-size:16px;margin:0 0 13px}label{font-size:13px;font-weight:550;display:block;margin-top:14px}output{font-variant-numeric:tabular-nums;float:right;color:var(--accent,#006e68)}input[type=range]{width:100%;margin:10px 0 4px;accent-color:var(--accent,#04766f);cursor:pointer}small,.key,summary{font-size:13px;color:var(--mute,#547172)}summary{cursor:pointer;font-weight:600}hr{border:0;border-top:1px solid var(--grid,#dde4e2);margin:15px 0}.key{gap:16px}.key b{font-weight:600}.key b:before{content:'';display:inline-block;width:22px;border-top:3px solid var(--accent,#00756f);margin-right:6px;vertical-align:middle}.key .base:before{border-top:2px dashed var(--rose,#94506c)}.key .zone:before{border-top:8px solid var(--highlight,#fbe3b8)}.key span{margin-left:auto}canvas{display:block;width:100%;height:350px;touch-action:pan-y;cursor:crosshair}.read{font-size:13px;font-variant-numeric:tabular-nums;background:var(--soft,#f2f7f5);padding:9px;border-radius:6px;line-height:1.6}table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:7px 3px;border-bottom:1px solid var(--grid,#e6ece9)}th:first-child,td:first-child{text-align:left}details{margin-top:14px;font-size:14px}details p:last-child{margin-bottom:0}select{width:100%}a{color:var(--accent,#00695f)} @media(max-width:780px){.layout{grid-template-columns:1fr}section{grid-row:1}nav{margin:0}section,aside{padding:11px}canvas{height:315px}.key{gap:7px}.key span{margin:0}td,th{font-size:12px}}
@@ -22,7 +22,7 @@
 <div class="read" id="read"></div><table><thead><tr><th>Measure</th><th>Reference</th><th>Trial</th><th>Change</th></tr></thead><tbody id="metrics"></tbody></table></section></div>
 <details><summary>Model, assumptions and sources</summary><p>The boundary timing model uses Byrd &amp; Saltzman (2003), <a href="https://doi.org/10.1016/S0095-4470(02)00085-2">§5.3, Eq. 4</a>. The score clock obeys dτ/dt = 1 − αP(τ). Our chosen P is a raised cosine with peak 1 at the selected center and zero outside the selected half-width. Shading shows P, even when its strength is zero. The vertical gold line marks the trial boundary. The half-open score intervals optionally have raised-cosine edges. Changing the center moves the slowing relative to the fixed score boundary.</p>
 <p>Unit-mass, critically damped closure follows z″ = ω²(T − z) − 2ωz′ in physical seconds. At full activation T = 6 mm. At rest T = 0 and ω = 24 rad/s. During ramps we blend those two acceleration commands by activation, using a 0.05 ms midpoint approximation. Position and velocity carry through exact event times. The upper lip and jaw-relative lower lip each contribute cost × jaw. All start at rest. Closure is displacement, without a contact or acoustic model. This is a reduced experiment, not a replication of the paper’s simulations. See also <a href="https://doi.org/10.1207/s15326969eco0104_2">Saltzman &amp; Munhall (1989)</a>.</p><p>For each gesture, measure the largest closing velocity and its associated excursion from minimum to maximum closure around that peak, using 0.1 ms samples from onset to the next onset or 160 ms past the last offset. A dash means no measurable closing excursion. A longer movement can have a higher peak velocity. The ratio is peak velocity divided by excursion. CSV samples at 1 ms. Saved JSON includes the exact activation edges. A Δ is trial minus reference. No human data are included.</p></details><p id="status" role="status"></p></main>
-<script src="../scope/data.js"></script><script src="../scope/view.js?v=audio-2"></script><script src="../version.js"></script><script src="../gl04/geometry.js"></script><script src="../scope/bridge.js"></script><script src="../audio/engine.js"></script><script src="../audio/panel.js"></script><script src="../core/step.js"></script><script src="model.js"></script><script>
+<script src="../scope/data.js?v=contrast-1"></script><script src="../scope/view.js?v=contrast-1"></script><script src="../version.js"></script><script src="../gl04/geometry.js"></script><script src="../scope/bridge.js"></script><script src="../audio/engine.js"></script><script src="../audio/panel.js"></script><script src="../core/step.js"></script><script src="model.js"></script><script>
 const $=id=>document.getElementById(id), fields=[
  ['alpha','Slowing strength α',0,.8,.05,''],['center','Peak in score time',100,180,1,' ms'],['width','Half-width',25,100,1,' ms'],['duration','Each activation (score time)',40,110,1,' ms'],['ramp','Ramp per edge',0,20,1,' ms'],['omega','Natural frequency ω',20,65,1,' rad/s'],['cost','Jaw cost',1,10,1,'']];
 const defaults={alpha:.5,center:140,width:80,duration:80,ramp:0,omega:40,cost:1};
@@ -51,7 +51,7 @@ let palette;
 function updatePalette(){
  const css=getComputedStyle(document.documentElement);
  const color=(name,fallback)=>css.getPropertyValue('--'+name).trim()||fallback;
- palette={surface:color('surface','#fff'),grid:color('grid','#dce6e4'),label:color('ink','#24484c'),trial:color('accent','#00756f'),ref:color('rose','#99476b')};
+ palette={surface:color('surface','#fff'),grid:color('grid','#dce6e4'),label:color('ink','#24484c'),trial:color('accent','#00756f'),ref:color('rose','#99476b'),phrase:color('phrase','#c99030'),strong:!!document.documentElement.dataset.theme?.startsWith('contrast')};
 }
 updatePalette();
 window.addEventListener('dance-theme',()=>{updatePalette();draw()});
@@ -59,23 +59,23 @@ function draw(){
  const t=+cursor.value,d=trial.at(t); Motion.follow(t);
  $('read').textContent='Trial at '+t+' ms   ·   Score '+f(d.s)+' ms   ·   Clock '+f(d.rate)+'×   ·   Lip closure '+f(d.z)+' mm   ·   Closing velocity '+f(d.v)+' mm/s   ·   Jaw raising '+f(d.jaw)+' mm';
  const W=plot.clientWidth,H=plot.clientHeight,R=devicePixelRatio||1,L=46,B=W-16,h=(H-24)/4,X=i=>L+i/end*(B-L);
- plot.width=W*R;plot.height=H*R;const c=plot.getContext('2d');c.scale(R,R);c.font='12px system-ui';
- function line(x,y,u,v,color){c.strokeStyle=color;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+ plot.width=W*R;plot.height=H*R;const c=plot.getContext('2d');c.scale(R,R);c.font=palette.strong?'700 13px system-ui':'12px system-ui';
+ function line(x,y,u,v,color,w=1){c.lineWidth=w;c.strokeStyle=color;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
  for(let x=L;x<B;x++){c.fillStyle='rgba(248,187,79,'+trial.at(end*(x-L)/(B-L)).pi*.28+')';c.fillRect(x,0,1,H-24)}
  const tick=W<500?100:50;
  for(let i=0;i<=end;i+=tick){line(X(i),0,X(i),H-24,palette.grid);c.fillStyle=palette.label;c.textAlign='center';c.fillText(i,X(i),H-6)}
- line(X(trial.physical(140)),0,X(trial.physical(140)),H-24,'#c99030');
+ line(X(trial.physical(140)),0,X(trial.physical(140)),H-24,palette.phrase,palette.strong?3:1);
  [['a','Activation',0,1],['z','Lip closure · mm',0,6.5],['v','Closing velocity · mm/s',-100,160],['jaw','Jaw raising · mm',0,2.2]].forEach(([key,name,low,hi],j)=>{
  const Y=v=>j*h+21+(hi-v)/(hi-low)*(h-29);
  c.textAlign='left';c.fillStyle=palette.surface;c.fillRect(0,j*h,c.measureText(name).width+8,17);c.fillStyle=palette.label;c.fillText(name,1,j*h+13);c.textAlign='right';
  for(const v of new Set([low,0,hi])){c.fillText(v,L-6,Y(v)+3);line(L,Y(v),B,Y(v),palette.grid)}
  for(const m of [trial,ref]){
- c.lineWidth=m===ref?1.7:2.3;c.strokeStyle=m===ref?palette.ref:palette.trial;c.setLineDash(m===ref?[5,4]:[]);c.beginPath();
+ c.lineWidth=(m===ref?1.7:2.3)*(palette.strong?1.7:1);c.strokeStyle=m===ref?palette.ref:palette.trial;c.setLineDash(m===ref?[5,4]:[]);c.beginPath();
  if(key==='a'&&!p.ramp){c.moveTo(L,Y(0));m.e.forEach((e,i)=>{c.lineTo(X(e),Y(i%2));c.lineTo(X(e),Y(1-i%2))});c.lineTo(B,Y(0))}
  else for(let i=0;i<=end;i++)c.lineTo(X(i),Y(m.at(i)[key]));
  c.stroke();c.setLineDash([]);c.lineWidth=1}
- c.beginPath();c.arc(X(t),Y(d[key]),3.5,0,2*Math.PI);c.fillStyle=palette.trial;c.fill()
- });line(X(t),0,X(t),H-24,palette.label)
+ c.beginPath();c.arc(X(t),Y(d[key]),palette.strong?6:3.5,0,2*Math.PI);c.fillStyle=palette.trial;c.fill()
+ });line(X(t),0,X(t),H-24,palette.label,palette.strong?3:1)
 }
 function pick(e){sound.stop();stop();cursor.value=Math.min(end,Math.max(0,Math.round((e.clientX-plot.getBoundingClientRect().left-46)*end/(plot.clientWidth-62))));draw()}
 plot.onpointerdown=e=>{plot.setPointerCapture(e.pointerId);pick(e)};plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId))pick(e)};

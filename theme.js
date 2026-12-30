@@ -1,7 +1,8 @@
 (() => {
   const key = 'dance.theme';
-  const names = {default:'Cool Slate', aqua:'Aqua Splash', warm:'Warm Light', earth:'Red Earth', sage:'Desert Sage',
-    dark:'Dark Lab', contrast:'High Contrast'};
+  // The ids stay as they were when a theme is renamed, so saved choices keep working.
+  const names = {default:'Alpine Slate', aqua:'Aqua Splash', warm:'Coastal Dune', sage:'Desert Sage', earth:'Red Earth',
+    dark:'Spectral Reef', contrast:'High Contrast Light', 'contrast-dark':'High Contrast Dark'};
   const root = document.documentElement;
   const offline = location.protocol === 'file:';
   const read = () => {
@@ -21,7 +22,10 @@
     if (!foot) (document.querySelector('main') || document.body).append(foot = document.createElement('footer'));
     foot.classList.add('site-foot');
     foot.append(label);
-    for (const [value, label] of Object.entries(names)) picker.add(new Option(label, value));
+    for (const [value, label] of Object.entries(names)) {
+      if (value === 'contrast') picker.append(document.createElement('hr'));
+      picker.add(new Option(label, value));
+    }
     function carryTheme(link) {
       if (!link || link.protocol !== 'file:' || !link.pathname.endsWith('/index.html') ||
           link.getAttribute('href').startsWith('#')) return;

@@ -26,7 +26,7 @@ const MeasurePanel=(()=>{
     let svg='';
     if(s.onset_ms!=null&&s.offset_ms!=null)
       svg+='<rect x="'+X(s.onset_ms)+'" y="28" width="'+(X(s.offset_ms)-X(s.onset_ms))+'" height="116" rx="3" fill="var(--tone)" opacity=".09"/>';
-    svg+='<path d="M12 '+Y(0)+'H428" stroke="#839a93"/>';
+    svg+='<path d="M12 '+Y(0)+'H428" stroke="var(--zero,#839a93)" stroke-width="1"/>';
     if(s.threshold_mm_s!=null)
       svg+='<path d="M12 '+Y(s.threshold_mm_s)+'H428" stroke="var(--gold,#ad691f)" stroke-width="1.5" stroke-dasharray="5 4"/>';
     const points=[],step=Math.ceil(vel.length/900);
