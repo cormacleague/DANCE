@@ -2,7 +2,7 @@
 
 **Dynamic Articulatory Network and Coordination Environment**
 
-[**GL-04 · Vocal tract geometry**](https://cormacleague.github.io/DANCE/gl04/) · [**GL-03 · Sharing the jaw**](https://cormacleague.github.io/DANCE/gl03/) · [**GL-02 · Boundary timing**](https://cormacleague.github.io/DANCE/gl02/)
+[**GL-04 · Vocal tract shape**](https://cormacleague.github.io/DANCE/gl04/) · [**GL-03 · Sharing the jaw**](https://cormacleague.github.io/DANCE/gl03/) · [**GL-02 · Phrase boundaries**](https://cormacleague.github.io/DANCE/gl02/)
 
 Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue can already be moving toward the vowel. DANCE takes its name from the way these gestures overlap and coordinate in time.
 

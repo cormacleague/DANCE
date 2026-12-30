@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const {people,defaults,bounds,run,check,csv,version,doi}=Setting;
+const {people,native,defaults,bounds,run,check,csv,version,doi}=Setting;
 let p={...defaults}, trial, animation, resume=false;
 const labels={common:'Shared half-time',tip:'Tip half-time',lip:'Lip half-time',delay:'Lip onset delay',pause:'Pause duration'};
 const models={step:'Instantaneous',shared:'Shared',distributed:'Independent'};
@@ -15,7 +15,7 @@ function curve(points,color,dash=''){
 for(const [id,data] of Object.entries(people)){
   $('speaker').add(new Option('#'+id,id));
   $('all').insertAdjacentHTML('beforeend','<tr><td><button data-id="'+id+'">#'+id+'</button></td>'+
-    data.map(a=>'<td>'+signed(a[0]-a[2])+(a[4]?' *':'')+'</td>').join('')+'</tr>');
+    data.map(a=>'<td>'+signed(a[0]-a[2])+(a[4]?' *':'')+'</td>').join('')+'<td>'+native[id]+'</td></tr>');
 }
 for(const b of document.querySelectorAll('[data-id]'))b.onclick=()=>{p.speaker=+b.dataset.id;render()};
 for(const [k,[min,max]] of Object.entries(bounds)){
@@ -34,6 +34,11 @@ function render(t=p.pause){
     '<div class="measure"><b class="'+(i?'lip':'tip')+'">'+(i?'Lower-lip protrusion':'Tongue-tip height')+'</b>'+
     '<div><small>Québécois French</small>'+fixed(fr)+' ± '+fixed(sf)+'</div><div><small>Canadian English</small>'+fixed(en)+' ± '+fixed(se)+
     '</div><div><b>'+signed(en-fr)+' mm</b><small>'+(sig?'Reported p < .05':'Not significant')+'</small></div></div>').join('');
+  $('native').textContent='Listeners took speaker '+p.speaker+' for a native speaker of '+
+    {Both:'both languages',Neither:'neither language','French only':'French only','English only':'English only'}[native[p.speaker]]+'.';
+  const weak=people[p.speaker].map((a,i)=>a[4]?'':(i?'lower lip':'tongue tip')+' ('+fixed(Math.abs(a[0]-a[2]))+' mm)').filter(Boolean);
+  $('weak').textContent=weak.length?'Not significant for this speaker: '+weak.join(' and ')+
+    '. The plots stretch this change to 0–100%, so it looks larger than the evidence supports.':'';
   for(const k in bounds){
     $(k).value=p[k];$('o'+k).textContent=p[k]+' ms';
     $('field'+k).style.display=k==='pause'||(k==='common'?p.model==='shared':p.model==='distributed')?'':'none';
