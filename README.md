@@ -48,6 +48,7 @@ These need only Node.js 18 or later.
 | `node engine/pie.cjs pie.svg` | Plans the [timing of *pie*](docs/planning.md) with coupled oscillators |
 | `node engine/vot.cjs vot.svg` | Predicts [when the voice starts](docs/airflow.md) in *pie* and *spy* |
 | `node gl03/batch.cjs run.json > traces.csv` | Replays saved [jaw-sharing](docs/sharing.md) runs |
+| `node gl10/batch.cjs` | Repeats *top cop* until it goes wrong, and [counts the speech errors](docs/errors.md) (GL-10, early version) |
 
 ![Gestures and simulated movement for pie](docs/pie.svg)
 
@@ -84,7 +85,7 @@ DANCE is independent of TaDA and Haskins Laboratories. It contains no TaDA code 
 
 | Folder | Contents |
 | --- | --- |
-| `gl01` to `gl09`, `scope` | One folder per experiment, plus the recording viewer. Checks sit beside the code |
+| `gl01` to `gl10`, `scope` | One folder per experiment, plus the recording viewer. Checks sit beside the code |
 | `engine`, `core` | Score engine, oscillator planner, airflow model, and example files |
 | `audio` | Sound synthesis, and the rules that turn air pressure into noise and voicing |
 | `tests` | Checks that cover more than one folder |

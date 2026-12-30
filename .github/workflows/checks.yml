@@ -28,6 +28,9 @@ jobs:
       - run: node gl07/check.cjs
       - run: node gl08/check.cjs
       - run: node gl09/check.cjs
+      - run: node gl10/check-detect.cjs
+      - run: node gl10/check.cjs
+      - run: python gl10/check.py
       - run: node scope/check.cjs
       - run: node scope/analysis-check.cjs
       - run: node tests/link.cjs

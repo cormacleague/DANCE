@@ -21,6 +21,7 @@ Each page gives the equations or method, the assumptions, the sources, and the l
 - [Phrase boundaries](timing.md). Slowing the speech clock (GL-02)
 - [Jaw sharing](sharing.md). Two gestures that use one jaw (GL-03)
 - [Articulatory setting](setting.md). Measured resting postures, a simulated pause, and a test of one explanation (GL-07)
+- [Speech errors](errors.md). Repeating *top cop*, slipping clocks, and two ways to count errors (GL-10)
 
 ## Recordings
 
