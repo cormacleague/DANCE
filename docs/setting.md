@@ -2,7 +2,7 @@
 
 An articulatory setting is the posture that a language's speakers tend to hold between stretches of speech. [Open the experiment](https://cormacleague.github.io/DANCE/gl07/). It has four parts: published measurements, a simulated pause, a comparison of explanations, and a test of one of them.
 
-**Status.** The measurements are published. The pause is a simulation with assumed timing. The explanation we tested gets the direction of the tongue right. For the lips it is undecided, because the answer depends on how far speakers push their lips forward. The one small study we know that measured this in both languages does not favor our explanation.
+**Status.** The measurements are published. The pause is a simulation with assumed timing. The explanation we tested gets the direction of the tongue right. For the lips it is undecided, because the answer depends on how far speakers push their lips forward. The two small studies we know that measured this in both languages do not favor our explanation.
 
 ## Measurements
 
@@ -113,13 +113,24 @@ So in our tables rounded sounds are more common in French on every count. If Fre
 
 What is known about the lips: Wilson (2013) suggests that Québec French may round by narrowing the opening more than by pushing forward. [Noiray et al. (2011)](https://doi.org/10.1121/1.3518452) measured the upper lip moving from /i/ to /u/. All four Canadian French speakers moved it forward, by 3.7 to 6.7 mm. Three of four American English speakers moved it less than 2 mm, and the fourth up to 6.9 mm. All eight narrowed the opening between the lips.
 
-[Zerling (1992)](https://doi.org/10.1016/S0095-4470(19)30249-9) compared lips from the front, using 105 French speakers and two published American English groups. French rounded vowels fell into two clear steps, with /y ø u o/ more closed than /ɔ/. One American group shaped rounded vowels much like the French. The other kept the lips flat, and Zerling classes those vowels as not pushed forward. The study gives no forward distances and does not cover schwa.
+[Linker (1982)](https://escholarship.org/uc/item/0wq546xq) photographed the lips of eight men in each of five languages while they held a vowel. The report gives distances from the upper teeth to the front of each lip, which also grow when a lip moves up or down. It gives enough other distances to work out the forward part. We did that for /i/ and /u/ in English and French.
+
+| Forward movement from /i/ to /u/ | English | French | Exact permutation test |
+| --- | ---: | ---: | ---: |
+| Upper lip (mm) | 0.87 | 2.44 | p = .053 |
+| Lower lip (mm) | 2.22 | 1.99 | p = .675 |
+
+Run `node gl07/linker.cjs` for each speaker. Our reading of the scan reproduces her published means, and the rebuilt points agree with every printed distance to within 0.2 mm. The upper lip agrees with Noiray et al. The lower lip shows no difference. We chose this comparison after reading the report, so the p-values describe the data and do not test a prediction. Three limits matter. The vowels were held still. The English speakers were photographed earlier, with other equipment, and several had very small mouth openings, which Linker points out. And English /u/ was in *who'd*, French /u/ in an open syllable.
+
+Linker found that English speakers differed mostly in how wide the mouth opens, while French speakers also used forward movement. That is one more sign that a single lip rounding value, as in DANCE, is too simple.
+
+[Zerling (1992)](https://doi.org/10.1016/S0095-4470(19)30249-9) compared lips from the front, using 105 French speakers and two published American English groups. French rounded vowels fell into two clear steps, with /y ø u o/ more closed than /ɔ/. One American group shaped rounded vowels much like the French. The other, from Linker's report, kept the lips flat, and Zerling classes those vowels as not pushed forward. By our calculation its upper lip moved little, but its lower lip did move forward. The study gives no forward distances and does not cover schwa.
 
 [Toda and others (2003)](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2003/papers/p15_1763.pdf) tracked markers on the faces of two French speakers and one American. All three pushed the lips forward for both /w/ and /ʃ ʒ/, but narrowed the opening only for /w/. Forward movement and narrowing can therefore vary separately, which DANCE should allow for.
 
 [King & Ferragne (2019)](https://doi.org/10.21437/Interspeech.2019-2851) studied /r/ in 24 speakers of Anglo-English. The lips came further forward when the tongue was bunched than when its tip was curled up.
 
-If French lips usually move further than English ones, the average of the sounds puts French lips even further forward. That is the opposite of most pause measurements. So the present evidence leans against this explanation for the lips. It comes from eight speakers, one vowel, and invented phrases, so we still call the result undecided.
+If French lips usually move further than English ones, the average of the sounds puts French lips even further forward. That is the opposite of most pause measurements. To remove the difference, French lips would have to move only 64% as far as English lips. Neither study shows that for either lip. In Linker's data the lower lip moved about 90% as far, and the upper lip further. So the present evidence leans against this explanation for the lips. It comes from 24 speakers and one pair of vowels, so we still call the result undecided.
 
 **What would settle it.** Forward lip position for rounded sounds and for pauses, from the same bilingual speakers.
 
