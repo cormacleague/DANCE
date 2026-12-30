@@ -166,6 +166,7 @@ with sync_playwright() as pw:
     expect(page.locator('#about')).to_be_in_viewport()
     # The home page has the logo beside the title, not in the header.
     expect(page.locator('header .logo')).to_have_count(0)
+    expect(page.locator('header')).not_to_contain_text('DANCE')
     mark, title = (page.locator(q).bounding_box() for q in ['.brand .mark', 'h1'])
     assert 64 <= mark['height'] <= 72 and mark['x']+mark['width'] < title['x']
     assert abs(mark['y']+mark['height']/2 - title['y']-title['height']/2) < 3
