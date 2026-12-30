@@ -2,42 +2,55 @@
 
 When people repeat *top cop* quickly, they often raise the tongue tip for /t/ and the tongue body for /k/ at the same time. This experiment simulates that and measures it as the articulography studies did. It runs from the command line and has no page yet.
 
-**Status.** The equations and the measurements are checked. The model is not validated. Its settings were chosen by hand and by a coarse search against published averages for this kind of phrase, so agreement with those averages is not evidence. One important pattern, how errors build up, is wrong.
+**Status.** The equations and the measurements are checked. The model is not validated, and it **failed its first test** on a new phrase. Errors now build up gradually, but too few occur at the start of a trial and too few of them are intrusions. The hold and size of an added gesture are taken from published data, so the model does not explain them.
 
-    node gl10/batch.cjs 20                    # measured errors by phrase and rate, about half a minute
+    node gl10/batch.cjs 20                    # measured errors by phrase and rate, about a minute
     node gl10/batch.cjs --clocks 200          # clock slips alone, with parts of the model removed
     node gl10/batch.cjs --trial top_cop 120 1 # movement of one trial, as CSV
+    node gl10/test.cjs                        # the test on top tock
 
 ## Clocks (LOCK/1)
 
-One clock L turns once per word. Each first consonant has a clock x, which should turn once every two words. n is 2 when the consonants alternate and 1 when they do not. Ω is the speed of L.
+One clock L turns once per word. Each alternating consonant has a clock x, which should turn once every two words. n is 2 when consonants alternate and 1 when they do not. Ω is the speed of L.
 
 > dx/dt = Ω/n + a·sin(L − n·x) + B(t)·sin(L − x) + c·sin(x − x′) + noise
 >
-> B(t) = (b_p + b_v) · (rate/80)^g · (1 − e^(−t/τ))
+> B(t) = (b_s + b_v) · (rate/80)^g · (s + (1 − s)(1 − e^(−t/τ))) · e^(v·z(t))
 
 - **a** holds the learned pattern, one gesture every second word.
-- **B** draws each clock toward one gesture in every word. This is the frequency locking that [Goldstein et al. (2007)](https://doi.org/10.1016/j.cognition.2006.05.010) proposed. The part b_p is there only if the words share a final /p/.
+- **B** draws each clock toward one gesture in every word. This is the frequency locking that [Goldstein et al. (2007)](https://doi.org/10.1016/j.cognition.2006.05.010) proposed. The part b_s is there only if the words share a consonant.
+- **z** wanders at random with mean 0 and standard deviation 1, and forgets its past over about w seconds. It lets errors come and go within a trial.
 - **c** keeps the two consonants apart. It is 0 by default.
+- Each clock starts a trial slightly off the learned pattern.
 - A gesture starts when its clock completes a turn. An extra turn is an added gesture.
 
 | Setting | Default | Origin |
 | --- | --- | --- |
 | Rate | 120 phrases per minute, two words each | Goldstein et al. used about 80, 104, and 120 beats per minute. One beat per phrase is our reading |
-| a, b_p, b_v | 12, 11, 3 per second | DANCE choice. b_p > b_v builds in part of the effect of the shared /p/ |
-| g | 1 | Assumption. Goldstein et al. call for a pull that depends on rate, and give no equation |
-| τ | 2 s | Assumption, for the same reason |
-| Noise | 0.7 rad/√s | DANCE choice |
+| a, b_s, b_v | 4, 2.6, 0.65 per second | Search, see below. b_s is fixed at four times b_v, which builds in most of the effect of the shared consonant |
+| g | 3 | Search. Goldstein et al. call for a pull that depends on rate, and give no equation |
+| s, τ | 0.25, 4.4 s | Search |
+| v, w | 0.65, 1.8 s | Search. DANCE addition |
+| Spread of starting phases | 0.45 rad | Search. DANCE addition |
+| Noise | 0.55 rad/√s | Search |
 
-L is not affected by the consonants. The /p/ is therefore never early, late, or missing.
+**The search.** A random search and local refinement, with the clocks alone, compared *top cop* with the error rates at three rates and with the build-up at the fast rate in Goldstein et al. It left out trials with 75% errors, as they did, and penalized settings that lose more than 15% of fast trials. With ten free settings and about a dozen published numbers, a good fit would mean little.
+
+L is not affected by the consonants. The shared consonant is therefore never early, late, or missing.
 
 ## Movement
 
-Clock events become a [score](engine.md) with the lips, tongue height, tongue frontness, and tongue tip. Tongue height stands in for the tongue dorsum. All targets, speeds, and durations are synthetic. An added gesture is stopped after half the usual time, following a suggestion in [Pouplier & Goldstein (2010)](https://doi.org/10.1080/01690960903395380). **Its smaller size and shorter hold are therefore built in, not explained.** Each target varies randomly with a standard deviation of 1 mm.
+Clock events become a [score](engine.md) with the lips, tongue height, tongue frontness, and tongue tip. Tongue height stands in for the tongue dorsum. Targets and speeds are synthetic. Each target varies randomly with a standard deviation of 1 mm.
+
+Vowel gestures are as fast as the alternating consonants, 60 per second. A slower vowel does not finish before the next consonant at the fast rate, and the control rule then reports errors where the clocks made none.
+
+**Holds.** In this engine a hold lasts about 68 ms less than its gesture. We set the lengths from [Pouplier & Goldstein (2010)](https://doi.org/10.1080/01690960903395380): 68 ms plus 30% of a word for intended gestures, and 104 ms for added ones at every rate.
+
+**Stopping early does not explain the added gesture.** That paper suggests that added gestures are the same as intended ones but stopped early. In this engine, a gesture stopped early enough to be clearly smaller is held for 15 ms or less. One held for the published 34 to 40 ms gets within 5% of full height. To have both, we also lower the target of added gestures by 4 mm. This is a statement about our second-order gestures and fixed settings, not about speakers. It does favor the idea of a weaker target, as in partial activation.
 
 ## Measuring errors (ERR/1)
 
-Each word is measured at the highest point of the intended articulator. The other articulator is measured at the same moment.
+Each articulator is measured at its highest peak in a window for each word. If it has no peak, it is read at the moment of the other one's peak. In the simulation the window runs from 5% of a word after the word's beat to the next beat, because a gesture peaks as it is released.
 
 | Rule | An articulator is out of place when | Trial left out at |
 | --- | --- | --- |
@@ -50,28 +63,28 @@ For intrusions, `timing` gives the lag between the two starts, the holds, and th
 
 The detector needs only positions and word times, so it can also be used on recordings. It has been tested only on made-up signals.
 
-## Results
+## Results on *top cop*
 
-*top cop*, 20 trials of 12 repetitions at each rate, control rule. Published values are Goldstein et al. (2007).
+40 trials of 12 repetitions at each rate, control rule, without trials that reach 75% errors. Published values are from Goldstein et al. (2007), pooled over their phrases.
 
-| Phrases per minute | Intrusions | Published | Reductions | Published | Substitutions |
-| --- | --- | --- | --- | --- | --- |
-| 80 | .16 | .13 | .10 | .03–.04 | .04 |
-| 104 | .26 | .28 | .06 | .03–.04 | .10 |
-| 120 | .32 | .37 | .04 | .03–.04 | .15 |
+| Phrases per minute | Trials kept | Intrusions | Published | Reductions | Published | Substitutions | Published |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 80 | 39 of 40 | .07 | .13 | .05 | .03 | .04 | .02 |
+| 104 | 34 of 40 | .13 | .28 | .06 | .03 | .02 | .05 |
+| 120 | 30 of 40 | .21 | .37 | .10 | .04 | .06 | .05 |
 
-Two misses stand out: too many reductions at 80, and too many substitutions at 120, where the study found .02 to .05. The published averages guided the settings. The table shows that one group of settings can come near them, and no more.
+**Build-up at 120.** Goldstein et al. count errors per articulator, two per word. In that unit the clocks give .01, .06, .10, .15, .20, .24, .29, .33, .36, .39, .41, .43 for repetitions 1 to 12, all trials included. The study reports .09 at repetition 1 and .32 at repetition 7, with no significant difference between repetitions 5–8 and 9–12. The model starts too low, passes close to the second value, and keeps rising where speakers level off.
 
 | Published pattern | In the model |
 | --- | --- |
-| Intrusions outnumber reductions | Yes with the control rule. **Not at 80 and 104 with the split rule** (.07 against .11, and .13 against .14) |
-| Intrusions rise with rate | Yes, but only because the pull is made to grow with rate. With a constant pull they fall, from .12 to .01 of words |
-| Errors build up over the first repetitions | **Wrong shape.** At 120, almost no slips in repetitions 1 to 4, then more than 90% of words from repetition 10. In Goldstein et al. errors rose from .09 to .32 between repetitions 1 and 7 |
-| Without the shared /p/, few intrusions | The clocks never slip in *taa kaa*. The control rule still reports 6 to 9% intrusions, because the movement of a neighbouring word is not the same as in the control phrases. The split rule reports none. Speakers made about 1% errors on /t/ in *taa kaa* ([Pouplier 2008](https://doi.org/10.1016/j.wocn.2007.01.002)) |
-| Both gestures start together | Yes. The median lag is 5 to 7 ms |
-| The added gesture is smaller and shorter | Smaller and shorter by construction. **Held too briefly**, 7 to 11 ms against 36 ms in Pouplier & Goldstein (2010). At 120, intended gestures are held 33 ms, against 76 ms at their fast rate |
+| Intrusions outnumber reductions | With the control rule. With the split rule there are slightly more reductions. That rule misses many added gestures, because they are small |
+| Intrusions rise with rate | Yes, but only because the pull is made to grow with rate. With a constant pull they fall, from .07 to .02 of words |
+| Errors build up | Gradually, but see above |
+| Without the shared consonant, few intrusions | Yes, mostly by construction. *taa kaa* has 2 to 4% with the control rule, near its false alarm rate, and almost none with the split rule |
+| Both gestures start together | Yes. The median lag is under 5 ms |
+| The added gesture is smaller and shorter | Set from the data |
 
-*Main lesson.* At these settings the clocks switch once and stay switched. Speakers seem to slip and recover. A better model must let errors come and go from the first repetition, or let speakers differ.
+**What the build-up costs.** The first version of this model kept the averages closer to the published ones, but every fast trial was perfect for about four repetitions and then wrong in nearly every word. During the search we could match the whole published curve only with settings where more than half of the fast trials reached 75% errors and had to be left out. We do not know how many trials Goldstein et al. left out. If it was few, this kind of clock model has a real problem.
 
 ## Test on *top tock*
 
@@ -84,15 +97,30 @@ Two misses stand out: too many reductions at 80, and too many substitutions at 1
 
 The model passes only if it passes all four. We expect it to fail mark 4. Its clocks treat first and final consonants alike, and nothing in it makes the end of a word weaker. Only the direction is tested, because we could not check the paper's exact numbers.
 
+**Result: failed.** The model passes 7 of the 11 comparisons.
+
+| Mark | Control rule | Split rule |
+| --- | --- | --- |
+| 1. Intrusions minus reductions at 80 | Pass, .09 [.06, .11] | **Fail**, −.02 [−.04, −.01] |
+| 1. At 104 | Pass, .16 [.12, .21] | **Fail**, .01 [−.02, .03] |
+| 1. At 120 | Pass, .27 [.22, .33] | **Fail**, −.02 [−.05, .00] |
+| 2. Intrusions at 120 minus 80 | Pass, .20 [.14, .26] | Pass, .05 [.03, .07] |
+| 3. Late minus early errors at 120 | Pass, .36 [.21, .51] | Pass, .19 [.08, .29] |
+| 4. *top tock* minus *top cop* | Not a mark | **Fail**, .01 [−.00, .02] |
+
+- **Marks 2 and 3 are weak evidence.** The clocks are the same as for *top cop*, so these patterns carry over from the settings.
+- **Mark 4 fails as expected.** The model needs a reason for final consonants to slip more. One candidate is a weaker learned link at the end of the word.
+- **The test was run twice.** In the first run the measuring window closed too early, so gestures that were there counted as missing. That run passed mark 4 for this wrong reason and failed the same three split-rule comparisons. We found the fault by comparing measurements with the clocks, fixed the window while looking at *top cop* only, and ran the test again with the same trials, model, and marks.
+
 ## Checks
 
 - `gl10/check-detect.cjs` uses movements with known errors on both sides of every threshold, and closed forms for starts and holds.
-- `gl10/check.cjs` tests the clocks with no pull and with a strong pull against theory, the spread that noise causes, and repeatability. It also compares measured errors with clock slips, using full-length added gestures and fixed control values. They agree on 140 of 144 words, and 21 of the 144 contain a slip.
-- `gl10/check.py` solves the clocks again with SciPy, without noise.
+- `gl10/check.cjs` tests the clocks with no pull and with a strong pull against theory, the spread that noise causes, the wandering pull, and repeatability. It also compares measured errors with clock slips, using full-length added gestures and fixed control values. They agree on all 192 words, 41 of which contain a slip.
+- `gl10/check.py` solves the clocks again with SciPy, without noise or a wandering pull.
 
 ## Limits
 
-- **Next step.** Write pass marks for the six patterns, change the model, set it on *top cop* only, and then predict *taa kaa* and *top tock*. Because *taa kaa* has now been looked at, it is a weaker test than a new phrase. *top tock* is not in the model yet.
+- **Next step.** Give the rival below the same detector and the same marks. *top tock* has now been seen, so a changed model needs another new phrase for a fair test.
 - **No rival yet.** [Goldrick & Chu (2013)](https://doi.org/10.1080/01690965.2013.807347) explain small, short added gestures by partial activation, without frequency locking. That account should face the same detector.
 - **Sources.** Pouplier & Goldstein (2010) was read directly. The other papers were read through automatic summaries of their full text. Check a number against the paper before reusing it.
 - The model has no speakers, no words, no monitoring or repair, and no sound.
