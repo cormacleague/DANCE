@@ -9,11 +9,13 @@
   --rose:#c2452d; --violet:#965ab1; --blue:#0b7a75; --gold:#8a5a00;
   --highlight:#fdf3cf; --air:#c9def2; --tissue:#ead7d3; --bone:#d7dce0;
 }
-:root[data-theme="turquoise"] {
-  --paper:#daf5f2; --surface:#f8fffe; --soft:#e6f9f7; --grid:#abd5d2;
-  --ink:#103b40; --mute:#385f63; --accent:#006d70; --hover:#c3eeeb;
-  --action:#006d70; --pressed:#005458; --on-action:#fff;
-  --air:#9edfdc; --tissue:#edd0cb; --bone:#dbecea;
+:root[data-theme="aqua"] {
+  /* Aqua Splash: built around #85ced1, which fills the airway. Text and controls use a darker aqua. */
+  --paper:#d3edee; --surface:#fbffff; --soft:#e9f6f7; --grid:#a3d2d5;
+  --ink:#10333a; --mute:#33565d; --accent:#005a63; --hover:#b9e2e4;
+  --action:#005a63; --pressed:#00444b; --on-action:#fff;
+  --rose:#c94a3a; --violet:#8a56b5; --blue:#2c62a8; --gold:#8a5a00;
+  --highlight:#fdf1cf; --air:#85ced1; --tissue:#f0d5cb; --bone:#d0e3e5;
 }
 :root[data-theme="warm"] {
   --paper:#fffdf7; --surface:#fffefa; --soft:#faf7ef; --grid:#ded9cc;
