@@ -147,4 +147,4 @@ If lung pressure changes the VOT of *pie* at a matched glottal movement, the fix
 
 ## 8. Not included
 
-This page has no sound. The [consonant chart](consonants.md) uses the same pressure model to switch voicing on and off and to set noise levels. *Pie* itself still plays without a breathy /p/.
+This page has no sound. The [consonant chart](consonants.md) uses the same pressure model to switch voicing on and off and to set noise levels. So does [*pie* in the vocal tract](tract-link.md#airflow-and-sound).

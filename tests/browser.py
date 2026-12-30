@@ -252,7 +252,10 @@ with sync_playwright() as pw:
     assert len(left) == 2 and abs(left[0]-left[1]) < .5, left
     page.locator('#time').fill('300')
     word = json.loads(download('#save').read_text())
-    assert word['link'] == 'LINK/1' and word['time_ms'] == 300
+    assert word['link'] == 'LINK/2' and word['time_ms'] == 300
+    page.locator('#words button', has_text='spy').click()
+    load_run(dict(word, link='LINK/1'))
+    expect(page.locator('#wordTitle')).to_have_text('pie')
     page.locator('#words button', has_text='spy').click()
     load_run(word)
     expect(page.locator('#now')).to_have_text('300')
@@ -324,15 +327,60 @@ with sync_playwright() as pw:
     expect(page.locator('.gesture')).to_have_count(count-1)
     page.click('#blank')
     expect(page.locator('.gesture')).to_have_count(0)
-    expect(page.locator('.lane')).to_have_count(5)
+    expect(page.locator('#lanes .lane')).to_have_count(7)
     page.locator('#time').fill('200')
+    page.select_option('#gWhat', 'c:p')
     page.click('#gAdd')
     expect(page.locator('#gOn')).to_have_value('200')
+    expect(page.locator('.gesture')).to_have_count(2)
     assert closed() > 0
+    assert {r['voicing_possible'] for r in trace()} == {'0', '1'}
+    # Drag parts of the tract. A held posture follows the pointer in slider steps.
+    def drag(part, dx, dy):
+        page.locator('#tract').scroll_into_view_if_needed()
+        box = page.locator(f'#handles [data-part={part}]').bounding_box()
+        x, y = box['x']+box['width']/2, box['y']+box['height']/2
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x+dx, y+dy, steps=5)
+        page.mouse.up()
+    page.get_by_role('button', name='Neutral', exact=True).click()
+    expect(page.locator('#handles circle')).to_have_count(5)
+    expect(page.locator('#body')).to_have_value('0')
+    drag('body', 0, -25)
+    assert int(page.locator('#body').input_value()) > 3
+    drag('jaw', 0, 25)
+    assert int(page.locator('#jaw').input_value()) > 0
+    drag('lips', 0, -15)
+    assert int(page.locator('#lip').input_value()) > 0
+    # The posture becomes a gesture that can be dragged, changed and undone.
+    page.click('#useScore')
+    expect(page.locator('#gestureName')).to_have_text('Posture · posture')
+    expect(page.locator('#gTarget')).to_be_hidden()
+    page.select_option('#gVowel', 'i')
+    expect(page.locator('#gestureName')).to_have_text('Posture · /i/')
+    drag('body', 0, 20)
+    expect(page.locator('#gestureName')).to_have_text('Posture · posture')
+    page.click('#undo')
+    expect(page.locator('#gestureName')).to_have_text('Posture · /i/')
+    page.locator('#time').fill('450')
+    page.select_option('#gWhat', 'v:a')
+    page.click('#gAdd')
+    expect(page.locator('.gesture')).to_have_count(2)
+    # With no posture active, a drag adds a gesture. The jaw needs a posture.
+    page.click('#blank')
+    page.locator('#time').fill('300')
+    expect(page.locator('#handles [data-part=jaw]')).to_be_hidden()
+    drag('tip', 0, -12)
+    expect(page.locator('#gestureName')).to_contain_text('Tongue tip')
+    assert float(page.locator('#gTarget').input_value()) > 2
+    page.click('#undo')
+    expect(page.locator('.gesture')).to_have_count(0)
     # Runs from other experiments can be watched but not edited here.
     load_run({'model': 'GL-03/1', 'parameters': {'lag': 0, 'cost': 3, 'duration': 250}})
     expect(page.locator('#locked')).to_contain_text('another experiment')
     expect(page.locator('#gAdd')).to_be_disabled()
+    expect(page.locator('#dragRow')).to_be_hidden()
     for width in [320, 390, 800]:
         page.set_viewport_size({'width': width, 'height': 844})
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width

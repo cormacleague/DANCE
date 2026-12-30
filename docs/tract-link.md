@@ -1,4 +1,4 @@
-# LINK/1 · From score to vocal tract
+# LINK/2 · From score to vocal tract
 
 [Open *pie*](https://cormacleague.github.io/DANCE/gl04/?word=pie). A coupling graph becomes a [score](planning.md), the score becomes [movement](engine.md), and the movement shapes the [GL-04 tract](geometry.md) every millisecond. The moving tract can be [heard](synthesis.md).
 
@@ -15,7 +15,9 @@ Engine coordinates are displacements from rest in mm. Wall distance s, normals n
 | `JAW` | Turns the jaw about its joint, so that the lower lip rises by the same amount, within 3% at s = 165 |
 | `TB`, `TBX` | Shift the tongue body as a whole, up and forward. The gap changes by the shift projected on n, weighted by B((s−10)/30) × B((140−s)/25). |
 | `TT` | Raises the tongue tip around s = 145, like the GL-04 slider |
-| `GLO` | No effect on the picture or the sound |
+| `GLO` | Spreads the glottis. No effect on the picture. 8 mm gives 0.30 cm², the peak in the [airflow notes](airflow.md) |
+| `VEL` | Opens the nose, 10 mm² for each mm. No effect on the picture |
+| `RND` `VT` `BODY` `PLACE` `FRONT` `ROOT` `BLADE` `EXT` | The [held tract's sliders](geometry.md) for lips, tongue tip, and so on, as distances from neutral |
 
 The projection has a useful consequence. Raising the tongue body narrows the palate and leaves the lower pharynx alone. Moving it forward widens the pharynx and leaves the palate alone. This is a rigid shift. A real tongue also changes shape and keeps its volume.
 
@@ -23,13 +25,38 @@ The lip gap at rest is 10 mm, as assumed for [lip contact](airflow.md), instead 
 
 **One section count.** The sound engine cannot add or remove sections during a run. The count is fixed from the average midline length. The midline differs from the tube by at most 2.3 mm in *pie* and 2.6 mm in *spy*, about 1.5%.
 
+## Postures as gestures
+
+A held posture can enter a score. It becomes nine gestures, one for each slider, that start, stop, and move together. The engine then treats it like any other gesture, so postures blend where they overlap. Held long enough, a posture settles on the held shape within 0.0001 of a slider unit in all 28 vowels.
+
+- **The posture sets the jaw** while it lasts. Consonants then reach their targets with the lips and tongue only.
+- **Lips and tongue tip have extra parts** for the posture, so a consonant adds to a vowel's lip rounding. These parts are 1000 times as costly to other gestures. Adding them to *pie* moves it by less than 0.005 mm.
+- **New and blank scores** return the lips and tongue to rest at 50 rad/s and give the upper lip a cost of 4, so that it moves less than the lower lip. These are our choices.
+
+**Consonants.** Add places /p b m t d n k ɡ ŋ/ as a 111 ms closing gesture, the length used in *pie*. /p t k/ also spread the glottis 55 ms later. /m n ŋ/ open the nose 50 ms before the closure and 50 ms after. The tongue target depends on the vowel, so the page searches for one about 3 mm past contact (within 5 mm in the vowels checked). Moving the vowel later does not repeat the search. This is simpler than the [consonant chart](consonants.md), which also shapes the tongue body and the size of a fricative's slit. Use the chart for the best version of a single sound.
+
+## Dragging the tract
+
+Each circle changes one part. On a held posture, the shape passes through the pointer as closely as the sliders allow. In a score, the drag applies at the time shown:
+
+1. If the selected gesture is active and controls that part, it changes.
+2. Otherwise a gesture already moving that part changes.
+3. Otherwise an active posture changes.
+4. Otherwise a new 120 ms gesture is added.
+
+For a single gesture, the page runs the score once more to see how far a change of target carries at that moment, then scales your movement to match. A posture's target follows the pointer directly, so the tract can lag behind it.
+
+## Airflow and sound
+
+Scores use the airflow model of the [consonant chart](consonants.md#how-it-works). Air pressure decides when the vocal folds can vibrate and sets the breath, burst, and hiss. While the airway is closed with the glottis and nose at rest, the space behind it grows by 9 ml, as for /b/ in the chart. In *pie*, voicing stops at 129 ms and can start again at 290 ms, 124 ms after the lips part. The [airflow notes](airflow.md) give 126 ms for the same gestures. This checks the connection and is not new evidence. A held posture is always voiced.
+
 ## Editing the score
 
 The page turns the word's coupling graph into a score, and edits change that score. Drag a gesture to move it, or drag its right edge to resize it. Both snap to 5 ms. The arrow keys move the selected gesture by 5 ms, and Shift with an arrow key resizes it. Target and stiffness are typed in. Every edit runs the full engine again, so blending and jaw sharing apply as they do in the original word.
 
 - **Coordination is not recalculated.** Moving one gesture does not move the others, because the edited score no longer uses the oscillators that planned it.
 - **Dragging shows every fifth frame** of the same simulation. Letting go recomputes the tract for every millisecond.
-- **Limits** on typed targets keep the schematic tract usable. They are not anatomical limits. Lips −6 to 14 mm, tongue height and front ±12 mm, tongue tip −5 to 14 mm, glottis 0 to 12 mm.
+- **Limits** on typed targets keep the schematic tract usable. They are not anatomical limits. Lips −6 to 14 mm, tongue height and tip −15 to 26 mm, tongue front ±12 mm, glottis −2 to 12 mm, nose 0 to 20 mm.
 - **Rejected edits.** If an edit would open a section beyond 2000 mm², or the engine refuses it, the page goes back to the last valid score.
 - **Compare** plays the unedited word. **Save run** keeps both the edited score and its original.
 - **Not editable here:** GL-02 and GL-03 runs, and scores with a slowed clock.
@@ -65,13 +92,13 @@ So the tongue body target that the controller believes it has reached is missed 
 
 ## Limits
 
-- **Sound.** The source is voiced from start to end at a fixed F0. The glottal gesture and the [airflow model](airflow.md) are not connected. There is no burst, breath, or hiss, so *pie* is likely to sound closer to *buy*, and the /s/ of *spy* is missing.
-- **/s/.** The tongue tip gap stays above 5 mm in *spy*, far too wide for a fricative.
+- **Sound.** F0 is fixed. No listener has judged whether *pie* or an added consonant sounds as intended.
+- **/s/.** The tongue tip gap stays above 5 mm in *spy*, far too wide for a fricative. Its hiss is weak.
 - **Closure.** The acoustic area has a floor of 0.2 mm², so a little sound leaks through closed lips.
 - **One direction.** The tract does not affect the controller. Computing tasks from the geometry would need a changing Jacobian and a new engine model.
 
 ## Files
 
-**Open run** accepts a saved word, a coupling graph, a score, or a saved GL-02 or GL-03 run of up to 3 s. Scores may use only the articulators above. **Save run** keeps the full source, the time, and the section. **Export CSV** gives articulator positions, regional gaps, and two resonances for every millisecond. Gaps below 0.5 mm leave the resonances blank.
+**Open run** accepts a saved word, a coupling graph, a score, or a saved GL-02 or GL-03 run of up to 3 s. Scores may use only the articulators above. **Save run** keeps the full source, the time, and the section. Files saved by LINK/1 still open, and now play with airflow. **Export CSV** gives articulator positions, mouth pressure, voicing, regional gaps, and two resonances for every millisecond. Gaps below 0.5 mm leave the resonances blank.
 
-`node tests/link.cjs` checks each articulator by hand calculation, the lip times above, the direction of the vowel, and the sound level during closure.
+`node tests/link.cjs` checks each articulator by hand calculation, the lip times above, the direction of the vowel, the sound level during closure, postures as gestures in 28 vowels, closures in six vowels, and voicing with the glottis or nose open.

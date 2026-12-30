@@ -9,7 +9,8 @@ const heldNote='Sustained vowel-like preview · 0.9 s · areas estimated from ga
 const sound=soundPanel({
   lab:'GL04', comparison:()=>word&&editor.edited()?'Original':'Neutral',
   note:'<span id="soundNote">'+heldNote+'</span>',
-  frames:other=>word?(other&&editor.edited()?original():word.frames).map(f=>other&&!editor.edited()?word.rest.areas:f.areas):
+  flow:other=>!word?undefined:!other?word.air.flow:editor.edited()?original().air.flow:undefined,
+  frames:other=>word?(other&&editor.edited()?original():word).frames.map(f=>other&&!editor.edited()?word.rest.areas:f.areas):
     Array(901).fill((other?shape(neutral):tract).areas),
   seek:t=>{if(word)show(t)},
   prepare:()=>{if(word)show(0)}
@@ -48,10 +49,10 @@ function update(track=true){
 }
 // Words from the score engine.
 const wordNotes={
-  pie:'The lips close while the tongue is already moving toward the vowel. The sound is voiced throughout, with no burst or breath noise, so expect something closer to “buy”.',
-  spy:'The tongue tip narrows the airway first, then the lips close. There is no hiss, because the sound engine makes no noise. The narrowing is also too wide for a real /s/.'
+  pie:'The lips close while the tongue is already moving toward the vowel. The vocal folds spread, so voicing stops and breath follows the release.',
+  spy:'The tongue tip narrows the airway first, then the lips close. The narrowing is too wide for a real /s/, so there is little hiss.'
 };
-const partNames={UL:'Upper lip down',LL:'Lower lip up',JAW:'Jaw up',TB:'Tongue body up',TBX:'Tongue body forward',TT:'Tongue tip up',GLO:'Glottis wider'};
+const partNames={UL:'Upper lip down',LL:'Lower lip up',JAW:'Jaw up',TB:'Tongue body up',TBX:'Tongue body forward',TT:'Tongue tip up',GLO:'Glottis wider',VEL:'Nose open'};
 for(const name of Object.keys(TractWords)){
   const b=document.createElement('button');
   b.textContent=name;
@@ -66,7 +67,7 @@ for(const name of Object.keys(TractWords)){
 }
 function hold(){
   word=null;
-  get('held').hidden=false;get('moving').hidden=get('timeline').hidden=true;
+  get('held').hidden=get('toScore').hidden=false;get('moving').hidden=get('timeline').hidden=true;
   get('soundNote').textContent=heldNote;
   for(const b of get('words').children)b.setAttribute('aria-pressed',false);
 }
@@ -75,7 +76,7 @@ function build(source,every=1){
   const run=TractLink.run(source,{every});
   if(run.frames.some(f=>f.areas.some(a=>a>2000)))throw RangeError('The tract opens too wide');
   const thin=run.frames.filter((f,i)=>i*every%5===0);
-  return {...run,source,rest:Geometry.measure(run.rest,run.sections),last:run.rows.length-1,
+  return {...run,source,...(every===1&&{air:TractLink.breathe(run)}),rest:Geometry.measure(run.rest,run.sections),last:run.rows.length-1,
     ticks:thin.map((f,i)=>({t:5*i,gaps:f.minima.map(m=>m.gap),f:f.rows.some(r=>r.raw<.5)?null:resonances(f.areas,2)})),
     peak:Math.max(...run.frames.flatMap(f=>f.rows.map(r=>r.area)))};
 }
@@ -89,7 +90,7 @@ function start(name,source,at,from=source){
   const known=Object.keys(TractWords).find(w=>JSON.stringify(TractWords[w])===JSON.stringify(from));
   if(known)name=known;else if(Object.hasOwn(TractWords,name))name+=' (edited)';
   word={...run,name,from,known};first=null;
-  get('held').hidden=true;get('moving').hidden=get('timeline').hidden=false;
+  get('held').hidden=get('toScore').hidden=true;get('moving').hidden=get('timeline').hidden=false;
   get('wordTitle').textContent=name;
   get('status').textContent=get('warning').textContent='';
   for(const b of get('presets').children)b.setAttribute('aria-pressed',false);
@@ -103,22 +104,23 @@ function start(name,source,at,from=source){
 // Show the current run, after opening it or after an edit.
 function refresh(){
   const changed=editor.edited(), {last,known}=word;
-  get('wordNote').textContent=changed?'Edited. The sound is voiced throughout, with no noise.':
+  get('wordNote').textContent=changed?'Edited.':
     word.source.model==='GL-03/2'?'Opened the always-controlled trial. The released comparison is available in Sharing the jaw.':
-    wordNotes[known]??(word.name==='Blank score'?'Add a gesture at the time cursor. Each one moves the tract from rest toward a target.':
-      'Opened from a file. The sound is voiced throughout, with no noise.');
-  get('soundNote').textContent='Voiced preview of the moving tract · '+(last/1000).toFixed(1)+' s · areas estimated from gaps.';
+    wordNotes[known]??(word.name==='Blank score'?'Use Add to place a vowel, a consonant, or a gesture at the time cursor.':
+      word.name==='New score'?'Your posture is now a gesture. Drag it, or add others around it.':'Opened from a file.');
+  get('soundNote').textContent='Moving tract · '+(last/1000).toFixed(1)+' s · voicing and noise follow estimated air pressure.';
   for(const b of get('words').children)b.setAttribute('aria-pressed',b.id==='blank'?word.name==='Blank score':b.textContent===known);
   sound.stop();
   postureView.moving(word,show,()=>sound.stop());
   scale();show(time);
 }
 let first=null; // The unedited run, for listening. Made only when asked for.
-function original(){return first??=build(word.from).frames}
+function original(){return first??=build(word.from)}
 // From the editor. A preview has fewer frames and leaves the movement viewer alone.
 function apply(score,preview){
   const run=build(score,preview?5:1);
   sound.stop();word={...word,...run};
+  if(!preview)editor.redraw();
   if(preview){scale();show(time)}else refresh();
 }
 function scale(){
@@ -130,7 +132,7 @@ function show(t){
   tract=frameAt(word.frames,time);p=frameAt(word.postures,time);
   if(word.every===1)Motion.follow(time);
   get('time').value=time;get('now').textContent=time;
-  get('parts').innerHTML=word.score.articulators.map((a,i)=>
+  get('parts').innerHTML=word.score.articulators.map((a,i)=>!partNames[a.id]?'':
     '<dt>'+partNames[a.id]+'</dt><dd>'+(word.rows[time].q[i]+0).toFixed(1).replace('-0.0','0.0').replace('-','−')+' mm</dd>').join('');
   get('length').textContent=time+' ms · '+word.sections+' sections';
   get('formants').textContent=tract.rows.some(r=>r.raw<.5)?'Not shown while the airway is closed':hertz(tract.areas)+' Hz';
@@ -151,6 +153,14 @@ function tracks(){
     return s;
   };
   get('ticks').innerHTML=marks(4);
+  if(word.air){
+    // Where the folds can vibrate. The rest is silent or noisy.
+    const {can}=word.air,runs=[];
+    can.forEach((on,t)=>{if(on)runs.at(-1)?.[1]===t?runs.at(-1)[1]++:runs.push([t,t+1])});
+    const row=get('voicing').lastChild;
+    row.innerHTML=runs.map(([a,b])=>'<i style="left:'+100*a/(last+1)+'%;width:'+100*(b-a)/(last+1)+'%"></i>').join('');
+    row.setAttribute('aria-label','Voicing possible: '+(runs.map(([a,b])=>a+' to '+(b-1)+' ms').join(', ')||'never'));
+  }
   if(!get('plotPanel').open)return;
   let html=marks(base);
   html+=label(0,top+10,'Gap (mm)')+label(0,base-88,'F1, F2 (Hz)');
@@ -188,7 +198,7 @@ function profile(){
   const path=(a,attrs)=>'<path d="M'+a.join(' L')+'" '+attrs+'/>';
   const start=inner(r),end=outer(r);
   const ref=(word?word.rest:shape({...neutral,extension:p.extension})).rows.map(inner);
-  get('tract').innerHTML=
+  get('art').innerHTML=
     '<path d="M118 66 Q190 12 283 22 L'+top[0]+' 22 L'+top+' L'+hi.slice(0,-1).reverse().join(' L')+' L76 300 L76 134 Q77 99 118 66" fill="var(--bone,#e2e7df)"/>'+
     '<path d="M'+hinge+' L'+angle+' L'+chin+'" fill="none" stroke="#9a8665" stroke-width="6" stroke-linejoin="round" opacity=".3"/>'+
     '<path d="M'+lo.slice(0,front+1).join(' L')+' Q'+(mid[0]-10)+' '+(mid[1]+45)+' 274 '+(178+4*p.jaw)+' Q184 208 '+(lo[0][0]+36)+' 301 Z" fill="var(--tissue,#edd0cb)" opacity=".85"/>'+
@@ -200,8 +210,8 @@ function profile(){
     line(hi[lip],top,'var(--rose,#a54253)',6)+path(lo.slice(lip),'fill="none" stroke="var(--rose,#a54253)" stroke-width="6" stroke-linejoin="round"')+
     line([angle[0]+.45*(chin[0]-angle[0]),angle[1]+.45*(chin[1]-angle[1])],chin,'#9a8665',6)+'<circle cx="'+hinge[0]+'" cy="'+hinge[1]+'" r="7" fill="var(--surface,#fff)" stroke="#9a8665" stroke-width="3"/>'+
     line(start,end,'var(--gold,#ba6702)',4)+[start,end].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4" fill="var(--gold,#ba6702)"/>').join('')+
-    label(250,36,'Palate')+label(205,140,'Tongue')+label(chin[0]-18,chin[1]+20,'Jaw')+label(4,38,'Jaw')+label(4,53,'joint')+
-    label(100,322,'Glottis')+label(top[0]+9,top[1]+4,'Upper lip')+label(last[0]+9,Math.max(last[1]+4,top[1]+20),'Lower lip')+label(14,219,'Pharynx')+
+    label(250,36,'Palate')+label(205,140,'Tongue')+label(chin[0]-18,chin[1]+27,'Jaw')+label(4,38,'Jaw')+label(4,53,'joint')+
+    label(100,322,'Glottis')+label(top[0]+15,top[1]+4,'Upper lip')+label(last[0]+15,Math.max(last[1]+4,top[1]+20),'Lower lip')+label(14,219,'Pharynx')+
     line([336,286],[362,286],'var(--air,#b3ddd8)',9)+label(369,291,'Airway')+
     line([336,309],[362,309],'var(--gold,#ba6702)',3)+label(369,314,'Section '+(index+1));
 }
@@ -222,13 +232,89 @@ function areaPlot(){
   for(const s of [0,50,100,150])html+=label(26+(w-45)*s/tract.length,h-5,s);
   svg.innerHTML=html+label(w-24,h-5,'mm');
 }
+// Circles that move one part of the tract. Each sits on the inner wall.
+const handleNames={root:'Tongue root',body:'Tongue body',tip:'Tongue tip',lips:'Lips',jaw:'Jaw'};
+get('handles').innerHTML=Object.entries(handleNames).map(([k,n])=>'<circle data-part="'+k+'" r="8"><title>'+n+'</title></circle>').join('');
+const tasksOf={lips:['LC'],tip:['TTE'],body:['TBH','TBF'],root:[],jaw:[]};
+function handleAt(part){
+  if(part==='lips')return inner(tract.rows.at(-1));
+  if(part==='jaw'){const q=Geometry.rotate(88,-52,p.jaw);return xy(q.x,q.y)}
+  return inner(Geometry.line(p,{root:42,body:p.place,tip:p.blade}[part]));
+}
+function placeHandles(){
+  for(const c of get('handles').children){
+    const part=c.dataset.part,[x,y]=handleAt(part);
+    c.setAttribute('cx',x);c.setAttribute('cy',y);
+    c.style.display=!word||editor.holder(tasksOf[part],time)?'':'none';
+  }
+  get('dragRow').hidden=[...get('handles').children].every(c=>c.style.display==='none');
+}
+const steps=Object.fromEntries(controls.map(([k,,lo,hi])=>[k,v=>Math.max(lo,Math.min(hi,Math.round(v)))]));
+// The posture `q` changed so that this part of the tongue, lips or jaw passes through a point, as far as the sliders allow.
+function pulled(q,part,x,y){
+  const next={...q},{hinge}=Geometry;
+  if(part==='jaw'){
+    next.jaw=steps.jaw((Math.atan2(y-hinge.y,x-hinge.x)-Math.atan2(-52-hinge.y,88-hinge.x))*180/Math.PI);
+    return next;
+  }
+  if(part==='root'){const r=Geometry.line(q,42);next.root=steps.root(q.root+(x-r.x)-r.raw);return next}
+  if(part==='lips'){
+    const end=Geometry.line(q,(44+q.extension)*Geometry.dx);
+    next.extension=steps.extension(q.extension+(x-end.x)/Geometry.dx);
+    next.lip=steps.lip(q.lip+end.raw-(y-end.y));
+    return next;
+  }
+  const [center,amount]=part==='body'?['place','body']:['blade','tip'],[,,lo,hi]=controls.find(([k])=>k===center);
+  let best=Infinity,at=q[center];
+  for(let s=lo;s<=hi;s++){
+    // Distance from the point to the line across the airway at s.
+    const r=Geometry.line({...neutral},s),l=Math.hypot(r.lx-r.x,r.ly-r.y),d=Math.abs((x-r.x)*(r.ly-r.y)-(y-r.y)*(r.lx-r.x))/l;
+    if(d<best-1e-9){best=d;at=s}
+  }
+  next[center]=at;
+  const r=Geometry.line({...neutral},at),l=Math.hypot(r.lx-r.x,r.ly-r.y),want=((x-r.x)*(r.lx-r.x)+(y-r.y)*(r.ly-r.y))/l;
+  next[amount]=steps[amount](q[amount]+Geometry.line(next,at).raw-want);
+  return next;
+}
+function grab(part,e,at){
+  const [hx,hy]=handleAt(part),svg=get('tract'),mm=([x,y])=>[(x-118)/2.86,(y-303)/2.86];
+  const point=ev=>{const q=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(svg.getScreenCTM().inverse());return [q.x,q.y]};
+  const dx=hx-at[0],dy=hy-at[1],from=mm([hx,hy]),how=word&&editor.holder(tasksOf[part],time),t=time;
+  const zAt=(score,task,t)=>TractLink.run(score,{every:50}).rows[t].tasks[score.tasks.findIndex(x=>x.id===task)].z;
+  let hold=null,axis='',moved=false;
+  sound.stop();svg.setPointerCapture(e.pointerId);svg.classList.add('dragging');
+  svg.onpointermove=ev=>{
+    const [px,py]=point(ev),[x,y]=mm([px+dx,py+dy]);
+    if(!moved&&Math.hypot(px-at[0],py-at[1])<3)return;
+    moved=true;
+    try{
+      if(!word){
+        const next=pulled(p,part,x,y);
+        if(controls.some(([k])=>next[k]!==p[k])){p=next;update()}
+      }else if(how==='pose'){
+        hold??=editor.grabPose(t);
+        hold.move(pulled(hold.posture,part,x,y));
+      }else{
+        const right=x-from[0],up=from[1]-y;
+        axis||=part!=='body'||Math.abs(up)>=Math.abs(right)?tasksOf[part][0]:'TBF';
+        hold??=editor.grabTrack(axis,t,zAt);
+        hold.move(axis==='TBF'?right:up);
+      }
+    }catch(err){get('status').textContent=err.message+'.'}
+  };
+  svg.onpointerup=svg.onpointercancel=ev=>{
+    svg.onpointermove=svg.onpointerup=svg.onpointercancel=null;svg.classList.remove('dragging');
+    hold?.end(ev.type==='pointercancel');
+    if(moved&&ev.type==='pointerup'&&get('auto').checked)get('hear').click();
+  };
+}
 function draw(){
   const r=tract.rows[index];
   get('station').value=index+1;
   get('inspect').textContent=named(r.region)+' · '+r.s.toFixed(1)+' mm from glottis · Gap '+r.gap.toFixed(2)+' mm · Area '+r.area.toFixed(2)+' mm²'+(r.raw<=0?' · Contact':'');
   get('sites').innerHTML=tract.minima.map(a=>'<button class="'+(a.i===index?'active':'')+
     '" data-index="'+a.i+'">'+named(a.region)+'<b>'+a.gap.toFixed(2)+' mm</b><span>at '+a.s.toFixed(1)+' mm</span></button>').join('');
-  profile();areaPlot();
+  profile();placeHandles();areaPlot();
 }
 get('sites').onclick=e=>{const b=e.target.closest('button');if(b){index=+b.dataset.index;draw()}};
 get('station').oninput=e=>{index=+e.target.value-1;draw()};
@@ -239,7 +325,13 @@ get('area').onpointerdown=e=>{
 };
 get('tract').onpointerdown=e=>{
   const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(get('tract').getScreenCTM().inverse());
-  let best=Infinity;
+  let best=22,part='';
+  for(const c of get('handles').children){
+    const d=Math.hypot(pt.x-c.getAttribute('cx'),pt.y-c.getAttribute('cy'));
+    if(c.style.display!=='none'&&d<best){best=d;part=c.dataset.part}
+  }
+  if(part&&e.isPrimary&&e.button===0){e.preventDefault();grab(part,e,[pt.x,pt.y]);return}
+  best=Infinity;
   for(const r of tract.rows){
     const [x,y]=outer(r),[u,v]=inner(r);
     const d=Math.hypot(pt.x-(x+u)/2,pt.y-(y+v)/2);
@@ -248,6 +340,10 @@ get('tract').onpointerdown=e=>{
   draw();
 };
 window.onresize=()=>{if(word){editor.redraw();tracks();show(time)}else areaPlot()};
+get('useScore').onclick=()=>{
+  const score=ScoreEditor.blank(TractLink.toScore(TractWords.pie));
+  start('New score',{...score,title:'New score',duration_ms:800,gestures:TractLink.pose(1,p,100,600)},350);
+};
 get('reset').onclick=()=>{hold();p={...initialPosture};sound.restore();update()};
 function save(ext,data){
   const a=document.createElement('a');
@@ -258,8 +354,8 @@ function save(ext,data){
 }
 function moving(){
   const ids=word.score.articulators.map(a=>a.id), names=['pharynx','tongue_body','tongue_tip','lips'];
-  return [['time_ms',...ids.map(i=>i+'_mm'),'jaw_deg',...names.flatMap(n=>[n+'_gap_mm',n+'_at_mm']),'f1_hz','f2_hz'],
-    ...word.frames.map((f,t)=>[t,...word.rows[t].q,word.postures[t].jaw,...f.minima.flatMap(m=>[m.raw,m.s]),
+  return [['time_ms',...ids.map(i=>i+'_mm'),'jaw_deg','mouth_pressure_cmH2O','voicing_possible',...names.flatMap(n=>[n+'_gap_mm',n+'_at_mm']),'f1_hz','f2_hz'],
+    ...word.frames.map((f,t)=>[t,...word.rows[t].q,word.postures[t].jaw,word.air.mouth[t].toFixed(4),+word.air.can[t],...f.minima.flatMap(m=>[m.raw,m.s]),
       ...(f.rows.some(r=>r.raw<.5)?['','']:resonances(f.areas,2))])].map(r=>r.join(',')).join('\n');
 }
 get('csv').onclick=()=>save('csv',word?moving():['section,region,distance_mm,wall_mm,outer_x_mm,outer_y_mm,inner_x_mm,inner_y_mm,signed_gap_mm,gap_mm,area_mm2,audio_area_mm2',
@@ -290,7 +386,7 @@ get('file').onchange=async()=>{
 function openWord(data,file){
   try{
     const saved=data.link!==undefined;
-    if(saved&&(data.link!==TractLink.MODEL||data.model!==MODEL))throw RangeError('Unsupported model');
+    if(saved&&(![TractLink.MODEL,TractLink.OLD].includes(data.link)||data.model!==MODEL))throw RangeError('Unsupported model');
     const {section}=data;
     if(saved&&(!Number.isInteger(section)||section<1||section>60))throw RangeError('Invalid section');
     const title=saved&&typeof data.name==='string'&&data.name.trim();
