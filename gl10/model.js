@@ -93,10 +93,12 @@ const LockModel=(()=>{
       articulators,tasks,gestures:gestures.filter(g=>g.on>=0)};
   }
   // A trial the detector can read. TT is tongue tip height, TD is tongue height, and LC is lip closing, in mm from neutral.
+  // A gesture peaks as it is released, about half a word after it starts. The window is centred there, so that one
+  // that starts up to a third of a word late still peaks inside it.
   function trial(run,rows,dt=2){
     const at={t:'TT',k:'TD',p:'LC'},index=run.final?{LC:0,TD:1}:{TT:3,TD:1},shift=run.final?.5:0;
     return {start:0,dt,channels:Object.fromEntries(Object.entries(index).map(([k,i])=>[k,rows.map(r=>r.tasks[i].z)])),
-      tokens:run.plan.map((c,i)=>({target:at[c],from:LEAD+(i+shift-.25)*run.period,to:LEAD+(i+shift+.65)*run.period}))};
+      tokens:run.plan.map((c,i)=>({target:at[c],from:LEAD+(i+shift+.05)*run.period,to:LEAD+(i+shift+1)*run.period}))};
   }
   function simulate(input,engine,{dt=2,step=.5}={}){
     const run=clocks(input),s=score(run),out=engine.run(s,{step,sample:dt});

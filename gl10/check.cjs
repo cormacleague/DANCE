@@ -47,7 +47,7 @@ for(let seed=1;seed<=8;seed++){
   const r=M.simulate({...settings,seed},E,{step:1}),truth=M.tally(r),seen=D.byControl(r.trial,norm).rows;
   seen.forEach((x,i)=>{words++;slipped+=+(truth[i].added||truth[i].missing);agree+=+(!!x.intrusion===truth[i].added&&!!x.reduction===truth[i].missing)});
 }
-assert(slipped>=15&&agree/words>=.9,agree+' of '+words+', '+slipped+' slipped');
+assert(slipped>=15&&agree/words>=.97,agree+' of '+words+', '+slipped+' slipped');
 console.log('PASS the detector agrees with the clocks on '+agree+' of '+words+' words, '+slipped+' of them with a slip');}
 
 // What the demonstration shows. These are properties of the chosen settings, not tests against speakers.
