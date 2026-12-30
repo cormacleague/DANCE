@@ -30,6 +30,6 @@ Each command is the arithmetic mean of active targets on its track over half-ope
 
 ## Integration and checks
 
-Keep the full repository together. See [movement and geometry assumptions](../docs/movement.md). The browser editor uses its own preview schema. Its output cannot be passed directly to the command-line score engine.
+Keep the full repository together. See [movement and geometry assumptions](../docs/movement.md). The browser editor uses its own preview schema, `dance.score/1`. The score engine uses `DANCE-score/1`. Only the letter case of the names differs, but the contents do too. Each reader refuses the other's files and says where to open them.
 
 From the repository root run `node gl05/check.cjs`. With Python Playwright and Chromium installed, run `python gl05/browser.py`. The browser suite exercises the offline handoff, playback, downloads, drag, resize, undo, file validation and narrow layouts. Run both again after merging the geometry changes.

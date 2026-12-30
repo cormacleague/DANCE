@@ -4,6 +4,7 @@ const Score = (()=>{
   const tracks={lip:['Lip narrowing',10,'#08776d'],tip:['Tip raising',14,'#a64464'],body:['Body raising',16,'#594baa']};
   const version='dance.score/1', build='05-06.preview.1';
   function check(data){
+    if(data?.schema==='DANCE-score/1')throw Error('This score is for the score engine, which uses a different format. Open it in Vocal tract shape.');
     if(data?.schema!==version || data.build!==build || !Array.isArray(data.events) ||
        !data.events.length || data.events.length>48) throw Error('Expected a DANCE score v1 from '+build);
     const events=data.events.map(({track,start,duration,target})=>{

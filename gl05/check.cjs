@@ -58,3 +58,18 @@ assert.equal(a.length,b.length);
 assert(a.every(Number.isFinite)&&a.some((v,i)=>Math.abs(v-b[i])>.001));
 assert.equal(new DataView(A.wav(a)).getUint32(40,true),2*a.length);
 console.log('PASS exact pair, drift, lock, symmetric cluster, 36 refinement cases, score validation, motion, GL-04 gaps, WAV and timing sensitivity');
+// Each score reader refuses the other's format and says where to go.
+const E=require('../engine/dynamics'),example=JSON.parse(require('node:fs').readFileSync(__dirname+'/../engine/examples/overlap.json','utf8'));
+assert.throws(()=>S.check(example),/Vocal tract shape/);
+assert.throws(()=>E.run(score),/score editor/);
+assert.throws(()=>require('../gl04/link').run(score),/score editor/);
+// A held posture must close wherever the editor closes, whatever the section count.
+const T=require('../gl04/geometry'),touch={...T.neutral,tip:13,body:8};
+assert(Math.min(...shape({lip:0,tip:13,body:8}).gap)===0);
+for(let n=38;n<=48;n++){
+  const m=T.measure(touch,n);
+  assert(m.tightest.raw<=0&&m.tightest.region==='Tip'&&m.areas.length===n);
+  m.rows.slice(1).forEach((r,i)=>assert(r.wall>m.rows[i].wall));
+}
+assert(T.shape({...touch,tip:12}).tightest.gap>.5);
+console.log('PASS score format messages and tongue tip closure at every section count');
