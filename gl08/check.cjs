@@ -45,4 +45,25 @@ assert.throws(()=>G.shape({...G.neutral,place:59}));for(const front of [-1,13])a
   const gap=(front,s)=>G.shape({...G.neutral,front}).rows.find(r=>r.wall>=s).gap;
   close(gap(12,120)-gap(0,120),12,.6,'mouth');close(gap(12,50),gap(0,50),.1,'throat');close(gap(12,170),gap(0,170),.1,'lips');
 }
-console.log('PASS 16 vowel postures, formants, sound, slider limits and unchanged presets');
+// Movements between vowels. Every vowel starts one movement and ends another.
+{
+  const pairs=[...V.list.map((v,i)=>[v,V.list[(i+5)%16],200]),[V.find('a'),V.find('u'),100],[V.find('u'),V.find('i'),400]];
+  for(const [a,b,reach] of pairs){
+    const m=V.move(G,a,b,reach),what=a.symbol+' to '+b.symbol,p=m.postures;
+    assert.equal(m.frames.length,m.last+1);
+    assert(m.frames.every(f=>f.areas.length===m.sections&&f.rows.every(r=>r.raw>1)),what+' stays open');
+    // The hold keeps the first posture. The response then covers 90% at `reach` and never overshoots.
+    assert.deepEqual(p[V.HOLD],a.posture);
+    const k=Object.keys(a.posture).find(k=>a.posture[k]!==b.posture[k]),part=t=>(p[t][k]-a.posture[k])/(b.posture[k]-a.posture[k]);
+    close(part(V.HOLD+reach),.9,1e-5,what+' at 90%');
+    assert(p.every((_,t)=>!t||part(t)>=part(t-1)-1e-12)&&part(m.last)>.999&&part(m.last)<=1,what+' settles');
+    // One tube length for both ends shifts the formants. The page and docs/vowels.md give this limit.
+    for(const [v,f] of [[a,m.frames[0]],[b,m.frames[m.last]]])
+      G.resonances(f.areas,2).forEach((x,i)=>close(x/got[v.symbol].formants[i],1,.082,what+' formants at /'+v.symbol+'/'));
+  }
+  const m=V.move(G,V.find('a'),V.find('i')),sound=A.render(m.frames.map(f=>f.areas));
+  assert(sound.every(Number.isFinite)&&sound.some(x=>Math.abs(x)>.05));
+  assert.deepEqual(Buffer.from(A.wav(sound)),Buffer.from(A.wav(A.render(m.frames.map(f=>f.areas)))));
+  assert.throws(()=>V.move(G,V.find('a'),V.find('i'),10));
+}
+console.log('PASS 16 vowel postures, formants, sound, movements, slider limits and unchanged presets');

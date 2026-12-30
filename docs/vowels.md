@@ -6,6 +6,16 @@
 
 Each of 16 vowel symbols has one held posture of the [GL-04/2 vocal tract](geometry.md). The page computes the first two resonances of that shape, synthesizes the sound with [PT-oral/1](synthesis.md), and lists both against reference formants. There are no recordings. **Adjust this posture** opens it in GL-04.
 
+## Movement between vowels
+
+Choose a second vowel under **Move to**. The tract, the formant values, and a path on the formant plot follow the sound.
+
+Every setting of the tract follows one [critically damped](engine.md) response from the first posture to the second, 1 − (1 + ωt)e^(−ωt), after a 150 ms hold. **Time to 90%** sets ω = 3.89/time, so 200 ms gives 19.4 rad/s. The movement runs until t = 10/ω, when it is 99.95% complete, and then holds for 150 ms.
+
+- **One schedule for all parts.** Real speakers move the jaw, tongue, and lips on different schedules. The three times are choices for a demonstration, not measurements, and no pair is offered as a model of a diphthong.
+- **One tube length.** The sound engine cannot change the number of sections during a sound, so a movement uses the mean midline length of its two postures. Across all 240 pairs this shifts F1 or F2 at the ends by up to 8.1% (for /u/) and by 2.4% at the median, compared with the held vowels.
+- In no pair does the airway close on the way. The smallest gap is 1.46 mm.
+
 ## Reference formants
 
 The values are for a male voice, taken from [Wikipedia's formant table](https://en.wikipedia.org/wiki/Formant) on 2026-12-29. The table cites Catford, J. C. (2001), *A Practical Introduction to Phonetics* (2nd ed.), Oxford University Press, p. 154. **We have not checked them against the book.** They describe one style of reference vowel, not any language's average.
@@ -63,7 +73,7 @@ Tract length also sets a limit. In a lossless tube made of two uniform sections,
 
 ## Verification and validation
 
-[gl08/check.cjs](../gl08/check.cjs) checks that the postures are valid, that the listed formants and synthesized peaks agree with the geometry, that known misses stay the same size, and that the presets are unchanged. This is **verification**.
+[gl08/check.cjs](../gl08/check.cjs) checks that the postures are valid, that the listed formants and synthesized peaks agree with the geometry, that known misses stay the same size, that movements settle, stay open, and keep to the limits above, and that the presets are unchanged. This is **verification**.
 
 There is **no validation** yet. The formant match is built in by the search. It says nothing about whether the postures are realistic or the sounds recognizable. Suggested tests, planned before looking at results:
 
