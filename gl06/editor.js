@@ -165,6 +165,8 @@ const View=(()=>{
   // Block labels and lane heights depend on the width too. Leave them alone during a drag or an edit.
   let width=0;
   new ResizeObserver(()=>{
+    // The first call can arrive before app.js has opened a score.
+    if(!rows)return;
     chart();
     const w=$('timeline').clientWidth;
     if(w&&w!==width){width=w;if(!$('timeline').contains(document.activeElement))lanes(rebind)}
