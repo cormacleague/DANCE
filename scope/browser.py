@@ -1,4 +1,5 @@
 """Offline viewer smoke test with a real browser, including the shadow DOM."""
+import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 root=Path(__file__).resolve().parents[1]
@@ -105,6 +106,46 @@ with sync_playwright() as pw:
         else:
             expect(page.locator('#audioToggle')).to_be_hidden()
         assert not errors,(lab,errors)
+    # Each simulation page compares itself with speakers, on phones too.
+    page.set_viewport_size({'width':390,'height':850})
+    for lab in ['gl02','gl03','gl04','gl05']:
+        page.goto((root/lab/'index.html').as_uri())
+        expect(page.locator('#evidence tbody tr')).to_have_count(5)
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),lab
+    page.goto((root/'gl02'/'index.html').as_uri())
+    expect(page.locator('#reach rect')).to_have_count(9)
+    page.goto((root/'gl03'/'index.html').as_uri())
+    expect(page.locator('#pushTable tbody tr').nth(1)).to_contain_text('Released')
+    expect(page.locator('#pushTable tbody tr').nth(1).locator('td').nth(2)).to_have_text('0')
+    page.goto((root/'gl07'/'index.html').as_uri())
+    expect(page.locator('#dotsTip circle')).to_have_count(8)
+    page.locator('#dotsLip .pick').nth(5).click()
+    expect(page.locator('#speaker')).to_have_value('18')
+    expect(page.locator('#native')).to_contain_text('French only')
+    page.select_option('#account','hold')
+    expect(page.locator('#result')).to_contain_text('still frame')
+    page.select_option('#account','setting')
+    page.locator('#pause').fill('150')
+    expect(page.locator('#result')).to_contain_text('never gets a chance')
+    page.select_option('#sounds','Rounded vowel → spread vowel')
+    expect(page.locator('#olip0')).to_have_text('6 mm')
+    with page.expect_download() as saved:
+        page.click('#save')
+    kept=json.loads(Path(saved.value.path()).read_text())
+    assert kept['schema']=='dance.setting/2' and kept['p']['pause']==150
+    page.click('#reset')
+    expect(page.locator('#pause')).to_have_value('600')
+    page.set_input_files('#file',{'name':'run.json','mimeType':'application/json','buffer':json.dumps(kept).encode()})
+    expect(page.locator('#pause')).to_have_value('150')
+    page.set_input_files('#file',{'name':'old.json','mimeType':'application/json','buffer':json.dumps({'schema':'dance.setting/1'}).encode()})
+    expect(page.locator('#status')).to_contain_text('earlier version')
+    expect(page.locator('#predicted tbody tr')).to_have_count(5)
+    expect(page.locator('#predicted tbody tr').nth(3)).to_contain_text('No')
+    page.select_option('#measure','tip')
+    expect(page.locator('#pulls rect')).to_have_count(10)
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert not errors,errors
+    page.goto((root/'scope'/'index.html').as_uri())
     page.set_input_files('#file',{'name':'test.csv','mimeType':'text/csv','buffer':b'time_ms,TT_x,TT_y\n0,0,0\n5,3,4\n10,6,8'})
     expect(page.locator('#status')).to_contain_text('3 samples')
     page.select_option('#metric','speed')

@@ -71,11 +71,11 @@ const Motion=(()=>{
     let s='';
     if(d.scalar){
       for(const [i,k] of ['TT','LL'].entries()){
-        const [en,,fr]=d.means[i],lo=Math.min(fr,en),range=Math.abs(en-fr);
+        const [en,,fr]=d.means[i],[lo,hi]=d.range[i],range=hi-lo;
         const x=v=>42+315*(v-lo)/range,y=76+128*i;
         s+=label(20,y-43,i?'Lower-lip protrusion':'Tongue-tip height',16)+label(380,y-43,f.values[k].toFixed(2)+' mm',16,'end');
         s+=line([42,y],[357,y],'var(--grid)',5);
-        for(const [name,v] of [['FR',fr],['EN',en]])s+=dot([x(v),y],'var(--bg)',6,'var(--ink)')+label(x(v),y+29,name+' '+v.toFixed(2),13,'middle');
+        for(const [name,v] of [['FR',fr],['EN',en]])s+=dot([x(v),y],'var(--bg)',6,'var(--ink)')+label(Math.max(x(v)-4,82)*(v===Math.min(fr,en))+(x(v)+4)*(v!==Math.min(fr,en)),y+29,name+' '+v.toFixed(2),13,v===Math.min(fr,en)?'end':'start');
         if(ref)s+=dot([x(ref.values[k]),y-13],'none',5,'var(--ink)');
         if($('trail').checked)s+=line([x(d.frames[Math.max(0,idx-100)].values[k]),y],[x(f.values[k]),y],colors[k],4);
         s+=dot([x(f.values[k]),y],colors[k],8);

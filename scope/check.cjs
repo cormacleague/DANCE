@@ -25,7 +25,10 @@ for(const f of score.frames){
 const setting=require('../gl07/model');
 const bilingual=M.setting(setting.run(setting.defaults),setting.people);
 assert(bilingual.scalar&&!bilingual.frames[0].points);
-near(bilingual.frames[250].values.TT,67.55);
+// Speaker 23 in English: the last sound is 8 mm below the resting posture, and both rulers cover every position.
+assert.equal(bilingual.start,-200);
+near(bilingual.frames[0].values.TT,64.16-8);near(bilingual.frames[200+400].values.TT,64.16,.01);near(bilingual.reference[200+400].values.TT,64.16-8);
+for(const f of [...bilingual.frames,...bilingual.reference])for(const [i,k] of ['TT','LL'].entries())assert(f.values[k]>=bilingual.range[i][0]&&f.values[k]<=bilingual.range[i][1]);
 const csv='time_ms,TT_y,TT_x\n-5,0,2\n0,4,5\n5,8,8';
 for(const text of [csv,csv.replaceAll(',','\t')]){
   const d=M.readCSV(text);

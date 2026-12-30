@@ -1,8 +1,9 @@
 'use strict';
-// Paired descriptors from Wilson & Gick (2014), author manuscript, Tables 2–3.
-// For each measure [English mean, SD, French mean, SD, reported p < .05].
+// GL-07/2. Published resting postures, and what happens to a posture during a pause. Sources: docs/setting.md
 const Setting=(()=>{
-  const doi='10.1044/2013_JSLHR-S-12-0345', version='dance.setting/1';
+  const doi='10.1044/2013_JSLHR-S-12-0345', version='dance.setting/2';
+  // Wilson & Gick (2014), author manuscript, Tables 2-3. Tongue tip height, then lower lip protrusion (mm).
+  // [English mean, SD, French mean, SD, reported p < .05].
   const people={
     16:[[72.40,.92,72.98,2.01,false],[35.48,2.26,34.55,2.44,false]],
     18:[[63.19,1.72,64.65,1.23,false],[27.12,2.17,32.53,4.37,true]],
@@ -13,49 +14,92 @@ const Setting=(()=>{
     23:[[64.16,1.04,62.63,.99,true],[39.44,1.52,34.86,1.68,true]],
     24:[[65.86,1.44,65.23,1.44,false],[26.95,1.70,28.01,6.23,false]]
   };
-  // Listener judgments from Wilson & Gick (2014), Table 1.
-  // Speaker 23 is in the bilingual native-perception group in Tables 1–3.
+  // Listener judgments from the same manuscript, Table 1.
   const native={16:'Neither',18:'French only',19:'Both',20:'French only',21:'Both',22:'Both',23:'Both',24:'English only'};
-  const defaults={speaker:21,reverse:false,model:'distributed',common:200,tip:100,lip:300,delay:60,pause:250};
-  const bounds={common:[20,500],tip:[20,500],lip:[20,500],delay:[-200,200],pause:[0,800]};
+  // Groups of single-language speakers. +1 is greater in English, -1 greater in French, 0 no reported difference.
+  // x-ray: Gick et al. (2004), 5 + 5 speakers, as described by Wilson (2013). ultrasound: Wilson (2013), Table 5, 7 + 8 speakers.
+  const groups={
+    tip:{name:'Tongue tip height',xray:1,ultrasound:1,mm:[63.88,58.35],p:.0340},
+    body:{name:'Tongue body height',xray:1,ultrasound:0,mm:[66.41,63.33],p:.2542},
+    root:{name:'Tongue root pulled back',xray:1,ultrasound:0,mm:[48.60,48.69],p:.9848},
+    upper:{name:'Upper lip forward',xray:1,ultrasound:1,mm:[31.80,23.60],p:.0242},
+    lower:{name:'Lower lip forward',xray:-1,ultrasound:1,mm:[36.00,27.01],p:.0163},
+    jaw:{name:'Jaw opening',xray:0,ultrasound:0,mm:[6.36,6.53],p:.9254}
+  };
+  const erf=x=>{ // Abramowitz & Stegun 7.1.26, error below 1.5e-7
+    const t=1/(1+.3275911*x);
+    return 1-t*(.254829592+t*(-.284496736+t*(1.421413741+t*(-1.453152027+t*1.061405429))))*Math.exp(-x*x);
+  };
+  // Share of single pauses whose language could be told from one measure, if postures are normally distributed.
+  // The cut-off is placed so that both languages are mistaken equally often.
+  const tell=([en,sen,fr,sfr])=>.5+.5*erf(Math.abs(en-fr)/(sen+sfr)/Math.SQRT2);
+
+  const accounts={setting:'Return to a resting posture',hold:'Hold the last sound',glide:'Glide to the next sound'};
+  const defaults={speaker:23,language:'en',account:'setting',tip0:-8,lip0:-4,tip1:6,lip1:3,pause:600,lead:200,rate:24};
+  const bounds={tip0:[-12,12],lip0:[-12,12],tip1:[-12,12],lip1:[-12,12],pause:[50,1500],lead:[0,400],rate:[10,60]};
+  const BEFORE=200, AFTER=300;
   function check(p){
-    if(!Number.isInteger(p?.speaker)||!Object.hasOwn(people,p.speaker)||typeof p.reverse!=='boolean'||
-      !['step','shared','distributed'].includes(p.model))throw Error('Invalid speaker, direction or model');
+    if(!Number.isInteger(p?.speaker)||!Object.hasOwn(people,p.speaker)||!['en','fr'].includes(p.language)||!Object.hasOwn(accounts,p.account))
+      throw Error('Invalid speaker, language or account');
     for(const [key,[a,b]] of Object.entries(bounds))
       if(!Number.isInteger(p[key])||p[key]<a||p[key]>b)throw Error('Invalid '+key);
     return Object.fromEntries(Object.keys(defaults).map(k=>[k,p[k]]));
   }
-  // Movement progress following a step in an equilibrium, parameterized by half-time.
-  function progress(t,h){
-    if(t<0)return 0;
-    if(h===0)return 1;
-    const z=1.6783469900166605*t/h;
-    return 1-(1+z)*Math.exp(-z);
+  // Share of the last sound that remains after t ms of return at `rate` rad/s, from rest.
+  const left=(t,rate)=>{const z=rate*Math.max(0,t)/1000;return (1+z)*Math.exp(-z)};
+  // Critically damped step from (x,v) toward `to`. Time in ms, speed per second.
+  function step(x,v,to,rate,ms){
+    const t=ms/1000,d=x-to,b=v+rate*d,e=Math.exp(-rate*t);
+    return [to+(d+b*t)*e,(v-rate*b*t)*e];
+  }
+  // One pause. Offsets are mm from the resting posture. The pause runs from 0 to p.pause.
+  function path(p,account,from,to){
+    const go=Math.max(0,p.pause-p.lead);
+    if(account==='glide')return t=>from+(to-from)*Math.max(0,Math.min(1,t/p.pause));
+    const waiting=t=>account==='hold'?[from,0]:step(from,0,0,p.rate,Math.max(0,t)),[x,v]=waiting(go);
+    return t=>t<go?waiting(t)[0]:step(x,v,to,p.rate,t-go)[0];
   }
   function run(input){
-    const p=check(input), measures=people[p.speaker];
-    const start=measures.map(a=>a[p.reverse?0:2]), end=measures.map(a=>a[p.reverse?2:0]);
-    const rows=[];
-    for(let t=-250;t<=1600;t++){
+    const p=check(input),k=p.language==='en'?0:2,rest=people[p.speaker].map(a=>a[k]),spread=people[p.speaker].map(a=>a[k+1]);
+    const go=Math.max(0,p.pause-p.lead),rows=[];
+    const paths=Object.fromEntries(Object.keys(accounts).map(a=>[a,[path(p,a,p.tip0,p.tip1),path(p,a,p.lip0,p.lip1)]]));
+    for(let t=-BEFORE;t<=p.pause+AFTER;t++){
       const row={time_ms:t};
-      for(const model of ['step','shared','distributed']){
-        for(const [i,k] of ['tip','lip'].entries()){
-          const h=model==='step'?0:model==='shared'?p.common:p[k];
-          const u=progress(t-(model==='distributed'&&i?p.delay:0),h);
-          row[model+'_'+k+'_fraction']=u;
-          row[model+'_'+k+'_mm']=start[i]+(end[i]-start[i])*u;
-        }
-      }
+      for(const a in accounts){row[a+'_tip_mm']=rest[0]+paths[a][0](t);row[a+'_lip_mm']=rest[1]+paths[a][1](t)}
       rows.push(row);
     }
-    return {schema:version,doi,p,start,end,rows};
+    return {schema:version,doi,p,rest,spread,go,rows,left:left(go,p.rate)};
   }
+  // Time (ms) until the last sound has faded to `share` of its size.
+  function settle(share,rate){
+    if(!(share>0))return Infinity;
+    if(share>=1)return 0;
+    let lo=0,hi=1e5;
+    for(let i=0;i<60;i++){const m=(lo+hi)/2;left(m,rate)>share?lo=m:hi=m}
+    return (lo+hi)/2;
+  }
+  // Scatter of the posture after t ms, if last sounds scatter by `sounds` mm and the resting posture by `own` mm.
+  const scatter=(t,rate,own,sounds)=>Math.hypot(own,left(t,rate)*sounds);
   function csv(r){
-    const keys=Object.keys(r.rows[0]);
-    const meta=[version,doi,r.p.speaker,r.p.reverse?'en-fr':'fr-en',r.p.model,r.p.common,r.p.tip,r.p.lip,r.p.delay,r.p.pause,...r.start,...r.end];
-    return ['schema,doi,speaker,direction,selected,common_half_ms,tip_half_ms,lip_half_ms,lip_delay_ms,pause_ms,tip_start_mm,lip_start_mm,tip_end_mm,lip_end_mm,'+keys.join(','),
-      ...r.rows.map(row=>[...meta,...keys.map(k=>row[k])].join(','))].join('\n');
+    const keys=Object.keys(r.rows[0]),set=Object.keys(defaults);
+    return ['schema,doi,'+set.join(',')+',tip_rest_mm,lip_rest_mm,'+keys.join(','),
+      ...r.rows.map(row=>[version,doi,...set.map(k=>r.p[k]),...r.rest,...keys.map(k=>row[k])].join(','))].join('\n');
   }
-  return {doi,version,people,native,defaults,bounds,check,run,progress,csv};
+  // English minus French over the sounds of running speech. See gl07/inventory.cjs
+  function predict(inventory,keep=()=>true){
+    return Object.fromEntries(inventory.keys.map((k,i)=>{
+      const mean=list=>{let a=0,b=0;for(const s of list)if(keep(s)){a+=s[1]*s[3+i];b+=s[1]}return a/b};
+      return [k,{en:mean(inventory.en),fr:mean(inventory.fr)}];
+    }));
+  }
+  // What each sound adds to the difference, in mm, relative to the mean of the two languages.
+  function pulls(inventory,key){
+    const i=3+inventory.keys.indexOf(key),{en,fr}=predict(inventory)[key],middle=(en+fr)/2;
+    return [['en',1],['fr',-1]].flatMap(([lang,sign])=>{
+      const total=inventory[lang].reduce((s,x)=>s+x[1],0);
+      return inventory[lang].map(x=>({lang,symbol:x[0],share:x[1],value:x[i],pull:sign*x[1]/total*(x[i]-middle)}));
+    }).sort((a,b)=>Math.abs(b.pull)-Math.abs(a.pull));
+  }
+  return {doi,version,people,native,groups,accounts,defaults,bounds,BEFORE,AFTER,tell,check,run,left,settle,scatter,csv,predict,pulls};
 })();
 if(typeof module!=='undefined')module.exports=Setting;

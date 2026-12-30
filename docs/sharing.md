@@ -44,6 +44,10 @@ Compare the first column to isolate release. At synchrony both tasks switch off 
 
 `node tests/physics.cjs` checks these values.
 
+## Push the jaw
+
+The controllers disagree most clearly about a part that is not needed. If the jaw is held lower during a tongue tip gesture, the always-controlled rule closes the lips by the same amount, and the released rule leaves them alone. [A study of pushed jaws](evaluation.md#gl-03-in-detail) favors the released rule. The page lets you set the push.
+
 ## Toward a recording test
 
 A [first test on one speaker](validation.md#results-on-pb2007) found no demonstrated advantage for this rule. It used measured positions and sentence-level folds, as described there.

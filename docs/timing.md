@@ -10,6 +10,8 @@ The score intervals are [120−D,120) and [160,160+D) ms. Both conditions share 
 
 For jaw cost h, jaw displacement is z/(2h+1). Upper and jaw-relative lower lip displacements each equal h times that value. This algebraic allocation assumes constant costs and a start at rest at zero. GL-02 uses its own scalar calculation, with no general solver for changing costs. The two rectangular gestures and return law are simplifications. The demonstration does not reproduce the full published simulation or measure a speaker's boundary strength.
 
+**Reach.** For a stretch of score time from a to b, the added time is t(b) − t(a) − (b − a), which is never negative. The page shows it for nine 40 ms stretches around the boundary. They add up to the total delay above when the slowing is centered on the boundary.
+
 ## Try it
 
 [Open the experiment](https://cormacleague.github.io/DANCE/gl02/).
@@ -39,4 +41,4 @@ With default settings the first peak stays at 88.29 mm/s. For the second movemen
 | DM | 68 | 5.2 | 128 | 24.62 |
 | AH | 70 | 5.0 | 114 | 22.80 |
 
-The simulated duration is close in scale while excursion and speed are much smaller. The study manipulates focus, and the simulation supplies two arbitrary lip pulses. This comparison uses published summaries only. It tests neither the boundary effect nor jaw allocation. Raw trajectories, matched materials, and independent calibration remain necessary.
+The simulated duration is close in scale while excursion and speed are much smaller. The study manipulates focus, and the simulation supplies two arbitrary lip pulses. This comparison uses published summaries only. It tests neither the boundary effect nor jaw allocation. [Studies of boundaries](evaluation.md#gl-02-in-detail) are compared separately. One of their findings, slight shortening after a boundary, is impossible here. Raw trajectories, matched materials, and independent calibration remain necessary.

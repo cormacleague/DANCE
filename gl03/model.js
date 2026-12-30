@@ -41,7 +41,14 @@ function jawCSV(p) {
   return [head,...rows.map(r=>['GL-03/2',p.lag,p.cost,p.duration,r.t,r.lipOn,r.tipOn,
     r.lip,r.tip,r.jaw,r.upper,r.lower,r.tongue,r.fixed,r.fit,r.freeJaw,r.freeLip,r.freeTip,p.neutralOmega??40].join(','))].join('\n');
 }
-if(typeof module!=='undefined') module.exports={sharedJaw,jawCSV};
+// Settled answer of each part (mm) if something holds the jaw `push` mm lower during a gesture.
+// A controlled task keeps its value, so its own parts make up the difference. A task that is not controlled gets no answer.
+function pushJaw(controller,gesture,push){
+  const held=task=>controller==='always'||gesture===task;
+  return {upper:held('lip')?push/2:0,lower:held('lip')?push/2:0,tongue:held('tip')?push:0,
+    lipClosure:held('lip')?0:-push,tipHeight:held('tip')?0:-push};
+}
+if(typeof module!=='undefined') module.exports={sharedJaw,jawCSV,pushJaw};
 // Exact propagation on each constant active set. P maps active task
 // coordinates to the W-minimum solution. (I-PJ) evolves toward neutral.
 function released(rows,cost,neutralOmega=40){

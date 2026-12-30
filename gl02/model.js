@@ -69,4 +69,8 @@ function movement(m,i){
  const delta=samples[r].z-samples[l].z, speed=samples[peak].v;
  return delta>1e-6&&speed>0?[speed,delta,speed/delta,samples[r].t-samples[l].t]:[null,null,null,null];
 }
-if(typeof module!=='undefined')module.exports={simulate,movement};
+// Lengthening (%) of a 40 ms stretch of score time, by distance from the boundary at 140 ms.
+function reach(m,size=40){
+ return Array.from({length:9},(_,i)=>{const off=(i-4)*size,a=140+off-size/2;return {off,percent:100*((m.physical(a+size)-m.physical(a))/size-1)}});
+}
+if(typeof module!=='undefined')module.exports={simulate,movement,reach};

@@ -111,3 +111,15 @@ const sound=soundPanel({
   seek:t=>{el('time').value=t;inspect()}
 });
 update();
+
+{ // Pushing the jaw
+  const at=id=>document.getElementById(id),cell='padding:9px 12px 9px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--grid,#d6ded9)';
+  const show=()=>{
+    const d=+at('pushBy').value,mm=x=>x?'+'+x.toFixed(2)+' mm':'0';at('opushBy').textContent=d+' mm';
+    at('pushTable').innerHTML='<thead><tr>'+['Sound made with','Controller','Lips close further','Tongue tip rises further'].map(x=>'<th style="'+cell+'">'+x+'</th>').join('')+'</tr></thead><tbody>'+
+      [['tip','Tongue tip, as in /d/'],['lip','Lips, as in /b/']].flatMap(([g,name])=>[['always','Always controlled'],['released','Released']].map(([c,label])=>{const r=pushJaw(c,g,d);
+        return '<tr>'+[name,label,mm(r.upper+r.lower),mm(r.tongue)].map(x=>'<td style="'+cell+'">'+x+'</td>').join('')+'</tr>'})).join('')+'</tbody>';
+  };
+  at('pushBy').oninput=show;show();
+  at('pushText').innerHTML='<a href="https://doi.org/10.1121/1.398223">Shaiman (1989)</a> pushed the jaws of six speakers. During /ædæ/, a tongue tip sound, five showed no reaction in the lips. During /æbæ/, the lips or jaw made up for the push. That pattern fits the released controller. The comparison is ours, from the paper’s abstract. It looks only at where the parts settle, not at how fast they react.';
+}
