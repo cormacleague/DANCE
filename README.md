@@ -18,7 +18,7 @@ Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue ca
 | --- | --- | --- |
 | [Vowel chart](https://cormacleague.github.io/DANCE/gl08/) (GL-08) | Hear and see 28 IPA vowels, and glide from one to another | [Vowels](docs/vowels.md) |
 | [Consonant chart](https://cormacleague.github.io/DANCE/gl09/) (GL-09) | Hear and see 91 consonants between two vowels. Early version | [Consonants](docs/consonants.md) |
-| [Vocal tract shape](https://cormacleague.github.io/DANCE/gl04/) (GL-04) | Drag the tongue, lips, and jaw, or build a gestural score, and listen | [Geometry](docs/geometry.md), [scores](docs/tract-link.md) |
+| [Vocal tract shape](https://cormacleague.github.io/DANCE/gl04/) (GL-04) | Drag the tongue, lips, and jaw, build a gestural score, or type an English or Spanish word, and listen | [Geometry](docs/geometry.md), [scores](docs/tract-link.md), [typed words](docs/text.md) |
 | [Gestural score editor](https://cormacleague.github.io/DANCE/gl06/) (GL-06) | Drag gestures along a timeline and compare the movements | [Clocks and scores](docs/clocks.md) |
 | [Gestural coordination](https://cormacleague.github.io/DANCE/gl05/) (GL-05) | Couple rhythmic clocks and see when each gesture begins | [Clocks and scores](docs/clocks.md) |
 | [Phrase boundaries](https://cormacleague.github.io/DANCE/gl02/) (GL-02) | Slow the speech clock near a phrase boundary | [Timing](docs/timing.md) |
@@ -86,6 +86,7 @@ DANCE is independent of TaDA and Haskins Laboratories. It contains no TaDA code 
 | --- | --- |
 | `gl01` to `gl09`, `scope` | One folder per experiment, plus the recording viewer. Checks sit beside the code |
 | `engine`, `core` | Score engine, oscillator planner, airflow model, and example files |
+| `text` | Spelling to IPA, the English dictionary, and the timing rules for words |
 | `audio` | Sound synthesis, and the rules that turn air pressure into noise and voicing |
 | `tests` | Checks that cover more than one folder |
 | `validation` | The speaker test and its results. The recordings are not included |
@@ -94,6 +95,6 @@ DANCE is independent of TaDA and Haskins Laboratories. It contains no TaDA code 
 
 ## License and citation
 
-DANCE is free software under the [GNU General Public License, version 3](LICENSE). Copyright © 2026 Cormac League. If you share a modified version, share its source under the same license. Versions through 0.2.0-rc.1 stay available under the MIT License. The [sound engine](docs/synthesis.md) is adapted from Pink Trombone by Neil Thapen and keeps its [2017 MIT notice](THIRD_PARTY_NOTICES.md).
+DANCE is free software under the [GNU General Public License, version 3](LICENSE). Copyright © 2026 Cormac League. If you share a modified version, share its source under the same license. Versions through 0.2.0-rc.1 stay available under the MIT License. The [sound engine](docs/synthesis.md) is adapted from Pink Trombone by Neil Thapen and keeps its [2017 MIT notice](THIRD_PARTY_NOTICES.md). English pronunciations come from the CMU Pronouncing Dictionary under [its own license](THIRD_PARTY_NOTICES.md).
 
 For research use, please cite [DANCE](CITATION.cff) and report the experiment, commit, and saved settings.

@@ -1,4 +1,4 @@
-# LINK/4 · From score to vocal tract
+# LINK/5 · From score to vocal tract
 
 [Open *pie*](https://cormacleague.github.io/DANCE/gl04/?word=pie). A coupling graph becomes a [score](planning.md), the score becomes [movement](engine.md), and the movement shapes the [GL-04 tract](geometry.md) every millisecond. The moving tract can be [heard](synthesis.md).
 
@@ -61,6 +61,8 @@ These times are the chart's, and they are our choices. The glottis opens 55 ms a
 - **Against the chart.** In /a/ and /i/, the closure lasts within 20 ms of the chart's (65 to 95 ms), and the hiss is within 4 dB. The two share their places, openings, and times, so this checks the connection and is not evidence about speech.
 - **Voicing pauses in voiced affricates** for about 30 ms as the closure opens. The chart does the same next to /i/, but not next to /a/ for most of them.
 - **Ejective affricates and stops are not included.** They need the larynx movement of the chart.
+
+**Whole words.** [Typed words](text.md) also use /l ɹ j w ɾ r ɲ/ and a breath gesture. **Add** places the consonants too. They take the postures of the consonant chart, and the slit makes their contacts.
 
 ## Dragging the tract
 
@@ -126,6 +128,6 @@ So the tongue body target that the controller believes it has reached is missed 
 
 ## Files
 
-**Open run** accepts a saved word, a coupling graph, a score, or a saved GL-02 or GL-03 run of up to 3 s. Scores may use only the articulators above. **Save run** keeps the full source, the time, and the section. Files saved by LINK/1 and LINK/2 still open. **Export CSV** gives articulator positions, mouth pressure, voicing, regional gaps, and two resonances for every millisecond. Gaps below 0.5 mm leave the resonances blank.
+**Open run** accepts a saved word, a coupling graph, a score, or a saved GL-02 or GL-03 run of up to 3 s. Scores may use only the articulators above. **Save run** keeps the full source, the time, and the section. Files saved by LINK/1 to LINK/4 still open. **Export CSV** gives articulator positions, mouth pressure, voicing, regional gaps, and two resonances for every millisecond. Gaps below 0.5 mm leave the resonances blank.
 
 `node tests/link.cjs` checks each articulator by hand calculation, the lip times above, the direction of the vowel, the sound level during closure, postures as gestures in 28 vowels, closures in six vowels, 20 fricatives in five vowel settings, and voicing with the glottis or nose open.

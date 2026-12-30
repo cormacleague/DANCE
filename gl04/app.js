@@ -53,6 +53,7 @@ const wordNotes={
   spy:'The tongue tip narrows the airway first, then the lips close. The narrowing is too wide for a real /s/, so there is little hiss. For a real one, add the fricative s.'
 };
 const partNames={UL:'Upper lip down',LL:'Lower lip up',JAW:'Jaw up',TB:'Tongue body up',TBX:'Tongue body forward',TT:'Tongue tip up',GLO:'Glottis wider',VEL:'Nose open'};
+let spoken=null; // The typed word on show: its graph, its rules, and a note.
 for(const name of Object.keys(TractWords)){
   const b=document.createElement('button');
   b.textContent=name;
@@ -66,7 +67,7 @@ for(const name of Object.keys(TractWords)){
   get('words').append(b);
 }
 function hold(){
-  word=null;
+  word=null;spoken=null;showRules();
   get('held').hidden=get('toScore').hidden=false;get('moving').hidden=get('timeline').hidden=true;
   get('soundNote').textContent=heldNote;
   for(const b of get('words').children)b.setAttribute('aria-pressed',false);
@@ -82,6 +83,7 @@ function build(source,every=1){
 }
 const frameAt=(list,t)=>list[Math.min(list.length-1,Math.round(t/word.every))];
 function start(name,source,at,from=source){
+  if(spoken&&spoken.graph!==source)spoken=null;
   const run=build(source), {last}=run, base=TractLink.toScore(from);
   if(from!==source)build(from,5);
   if(at!==undefined&&(!Number.isInteger(at)||at<0||at>last))throw RangeError('Invalid time');
@@ -99,20 +101,71 @@ function start(name,source,at,from=source){
   index=run.frames[tight].tightest.i;time=at??tight;
   editor.open(run.score,base,TractLink.isLab(source)?'This run belongs to another experiment. Edit it there.':
     run.score.clock.length?'This score slows its clock, so its gestures cannot be edited here.':'');
-  refresh();
+  showRules();refresh();
 }
 // Show the current run, after opening it or after an edit.
 function refresh(){
   const changed=editor.edited(), {last,known}=word;
   get('wordNote').textContent=changed?'Edited.':
     word.source.model==='GL-03/2'?'Opened the always-controlled trial. The released comparison is available in Sharing the jaw.':
-    wordNotes[known]??(word.name==='Blank score'?'Use Add to place a vowel, a consonant, or a gesture at the time cursor.':
+    spoken?.note??wordNotes[known]??(word.name==='Blank score'?'Use Add to place a vowel, a consonant, or a gesture at the time cursor.':
       word.name==='New score'?'Your posture is now a gesture. Drag it, or add others around it.':'Opened from a file.');
   get('soundNote').textContent='Moving tract · '+(last/1000).toFixed(1)+' s · voicing and noise follow estimated air pressure.';
   for(const b of get('words').children)b.setAttribute('aria-pressed',b.id==='blank'?word.name==='Blank score':b.textContent===known);
   sound.stop();
   postureView.moving(word,show,()=>sound.stop());
   scale();show(time);
+}
+// A typed word: spelling, then IPA, then a coupling graph, then the same path as *pie*.
+const languages={en:['English','spot'],es:['Spanish','pato']};
+function loadDictionary(){
+  if(typeof CMUDict!=='undefined')return Promise.resolve();
+  return loadDictionary.wait??=new Promise((done,fail)=>{
+    const s=document.createElement('script');s.src='../text/cmudict.js?v=1';
+    s.onload=done;s.onerror=()=>{loadDictionary.wait=null;s.remove();fail(Error('The English dictionary did not load'))};
+    document.head.append(s);
+  });
+}
+function speak(ipa,name,from,play){
+  const lang=get('language').value,list=Pronounce.read(ipa,lang),text=Pronounce.write(list);
+  const {graph,nodes,rules}=WordPlan.graph(list,name);
+  const was=spoken;spoken={graph,nodes,rules,note:'['+text+'] '+from};
+  try{start(name,graph,0)}catch(e){spoken=was;throw e}
+  get('ipa').value=text;
+  if(play)get('hear').click();
+}
+async function say(play=true){
+  const lang=get('language').value,w=get('spelling').value.trim();
+  const status=s=>{get('status').textContent=s};
+  try{
+    if(!w)throw RangeError('Type a word first');
+    if(/\s/.test(w))throw RangeError('One word at a time for now');
+    if(lang==='en'&&typeof CMUDict==='undefined'){status('Loading the English dictionary…');await loadDictionary()}
+    const found=lang==='en'?Pronounce.english(w,CMUDict):Pronounce.spanish(w);
+    if(!found.length)throw RangeError('“'+w+'” is not in the English dictionary. Type its IPA instead');
+    const from=lang==='en'?'from the CMU dictionary, in General American.':'from Spanish spelling, in a general Latin American accent.';
+    get('variants').replaceChildren(...(found.length>1?found:[]).map(ipa=>{
+      const b=document.createElement('button');b.type='button';b.textContent=ipa;
+      b.onclick=()=>{try{speak(ipa,w,from,true)}catch(e){status(e.message+'.')}mark()};return b;
+    }));
+    speak(found[0],w,from,play);mark();
+  }catch(e){status(e.message+'.')}
+}
+const mark=()=>{for(const b of get('variants').children)b.setAttribute('aria-pressed',b.textContent===get('ipa').value)};
+function sayIpa(){
+  try{const ipa=get('ipa').value.trim();get('variants').replaceChildren();speak(ipa,get('spelling').value.trim()||ipa,'typed as IPA.',true)}
+  catch(e){get('status').textContent=e.message+'.'}
+}
+get('typed').onsubmit=e=>{e.preventDefault();say()};
+get('sayIpa').onclick=sayIpa;
+get('ipa').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sayIpa()}};
+get('language').onchange=()=>{get('spelling').placeholder=languages[get('language').value][1];get('spelling').value=get('ipa').value='';get('variants').replaceChildren()};
+get('spelling').placeholder=languages.en[1];
+function showRules(){
+  const box=get('rulesPanel');box.hidden=!spoken;if(!spoken)return;
+  const {nodes,rules}=spoken,find=id=>nodes.find(n=>n.id===id),name=n=>(n.role==='nose'?'Nose for ':'')+'/'+n.sound+'/',cells=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+  const cycle=d=>Math.round(d/.72)+' ms';
+  get('rules').tBodies[0].innerHTML=rules.map(r=>cells([name(find(r.to)),name(find(r.from)),cycle(r.lag_deg),cycle(r.settled_deg),r.rule])).join('');
 }
 let first=null; // The unedited run, for listening. Made only when asked for.
 function original(){return first??=build(word.from)}
@@ -409,7 +462,8 @@ function openWord(data,file){
   }
 }
 update();
-const asked=new URLSearchParams(location.search).get('word');
+const query=new URLSearchParams(location.search),asked=query.get('word');
+if(query.get('say')){if(query.get('lang')==='es'){get('language').value='es';get('language').onchange()}get('spelling').value=query.get('say').slice(0,40);say(false)}
 if(Object.hasOwn(TractWords,asked??''))start(asked,TractWords[asked]);
 const vowel=Vowels.find(new URLSearchParams(location.search).get('vowel'));
 if(vowel&&!word){p={...vowel.posture};update();get('status').textContent='Posture for /'+vowel.symbol+'/ from the vowel chart.'}

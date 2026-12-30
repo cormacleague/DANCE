@@ -1,0 +1,114 @@
+'use strict';
+// Model WORD/1. From syllables to a coupling graph (DANCE-graph/1), which PHASE/1 turns into a score.
+// Rules, their sources, and what we chose ourselves: docs/text.md
+const WordPlan=(()=>{
+  const node=typeof module!=='undefined';
+  const L=node?require('../gl04/link.js'):TractLink, V=node?require('../gl08/model.js'):Vowels;
+  const P=node?require('../engine/planner.js'):DancePlanner;
+  const MODEL='WORD/1', HZ=2, DEG=360*HZ/1000; // Degrees per ms.
+  const STRONG=10, APART=6.5; // Coupling to the vowel, and between two consonants that begin a syllable (1/s).
+  const OVERLAP=15, SYLLABLE=240, GLIDE=180, AFTER_GLIDE=300, HALF=180;
+  const LEAD=150, FINAL=300, FADE=200;
+  // How long each constriction is held (ms).
+  const lasts=s=>{
+    const c=s.replace('ʰ','');
+    return c.includes('͡')?190:c==='h'||c==='ɦ'?100:c==='ɾ'?50:c==='r'?130:c==='l'?110:'ɹjw'.includes(c)?120:'pbmtdnkɡŋɲ'.includes(c)?111:150;
+  };
+  const voiceless=s=>/^(p|t|k|h|t͡s|t͡ʃ|ʈ͡ʂ)ʰ?$/.test(s)||L.fricatives.some(f=>f.symbol===s&&!f.voiced);
+  const articulators=[['UL',4,50],['LL',1,50],['JAW',3,18],['GLO',1,50],['VEL',1,50],['LUNG',1,50],['RND',1000,25],['VT',1000,25],...['BODY','PLACE','FRONT','ROOT','BLADE','EXT'].map(a=>[a,1,25])]
+    .map(([id,cost,omega])=>({id,cost,omega}));
+  const tasks=[{id:'LC',map:{UL:1,LL:1,JAW:1,RND:1}},{id:'GLW',map:{GLO:1}},{id:'NAS',map:{VEL:1}},{id:'BREATH',map:{LUNG:1}},...Object.entries(L.parts).map(([k,a])=>({id:L.taskOf(k),map:{[a]:1}}))];
+  // syllables: [{onset, nucleus, coda, stress}] from Pronounce.read.
+  function graph(syllables,title='word'){
+    const nodes=[],edges=[];let consonant=0,pose=0;
+    // `at` is where the node should land, in degrees, if every coupling were met. It only sets the starting phases.
+    const add=(id,sound,role,at,gestures,long)=>{const n={id,sound,role,at,gestures,long};nodes.push(n);return n};
+    const couple=(from,to,lag,strength,rule)=>edges.push({from:from.id,to:to.id,lag_deg:lag,strength,rule});
+    const single=(id,task,target,on,off)=>({id,task,target,omega:50,zeta:1,weight:1,on,off,ramp:Math.min(10,(off-on)/2)});
+    function make(symbol,role,at,{final=false}={}){
+      const n=++consonant,index=L.sounds.indexOf(symbol.replace('ʰ','')),known=L.sounds.indexOf(symbol),i=known<0?index:known,long=lasts(symbol),base=symbol.replace('ʰ','');
+      const glottal=symbol==='h'||symbol==='ɦ',held=symbol==='ɦ'?2:8;
+      const id=('pbm'.includes(base)?'con'+n+'_'+'pbm'.indexOf(base):'fri'+n+'_'+i);
+      let list=glottal?[]:'pbm'.includes(base)?[single(id,'LC',13,0,long)]:L.segment(id,i===known?symbol:base,0,long);
+      const open=(target,on,off)=>list.push(single('air'+n+'_'+i,'GLW',target,on,off));
+      const stop=/^[ptk]ʰ?$/.test(symbol),blend=symbol.includes('͡');
+      if(glottal)open(held,0,long);
+      else if(voiceless(symbol)){
+        // Breath after the release, or a small early opening without it. At the end of a word the glottis stays open.
+        if(final)open(8,blend?55:stop?40:0,long+FADE);
+        else if(symbol.endsWith('ʰ'))open(8,55,blend?long+60:166);
+        else if(stop)open(3.7,0,70);
+        else open(8,blend?55:0,long);
+      }
+      const o=add('C'+n,symbol,role,at,list,long);
+      // The nose opens 50 ms before the closure and closes 50 ms after it.
+      if('mnŋɲ'.includes(symbol)){
+        const nose=add('N'+n,symbol,'nose',at-50*DEG,[single('nose'+n,'NAS',10,0,long+100)],long+100);
+        couple(o,nose,-50*DEG,STRONG,'Nose opens 50 ms before the mouth closes');
+      }
+      return o;
+    }
+    let before=null,ready=0; // The vowel before, and the end of the last sound.
+    let lastC=null;
+    for(const [k,y] of syllables.entries()){
+      // After a consonant and a tap, as in *truena*, the glide follows the tap instead of joining the cluster.
+      const tail=y.onset.length===3&&y.onset[1]==='ɾ',count=y.onset.length-(+tail);
+      if(count>3)throw RangeError('No timing yet for four consonants at the start of a syllable');
+      // Where the consonants should settle around the vowel.
+      // A tap needs a wider gap, or it would merge with the closure before it.
+      const push=y.onset[1]==='ɾ'?STRONG:APART,spread=count===2?Math.acos(STRONG/(2*push))*180/Math.PI:75,places=[[],[0],[-spread,spread],[-spread,0,spread]][count],lead=Math.min(0,...places);
+      const [first,second]=y.nucleus;
+      const at=!before?0:lastC?ready-OVERLAP*DEG-lead:Math.max(before.at+(before.glide?AFTER_GLIDE:SYLLABLE),0);
+      const v=add('V'+(k+1),first,'vowel',at,[],0);v.syllable=k;
+      if(before){
+        if(lastC)couple(lastC,v,at-lastC.at,STRONG,'Next syllable follows the last consonant');
+        else couple(before,v,at-before.at,STRONG,'Next syllable '+Math.round((at-before.at)/DEG)+' ms after the vowel before');
+      }
+      const cs=y.onset.slice(0,count).map((s,i)=>{const c=make(s,'onset',at+places[i]);c.syllable=k;couple(v,c,0,STRONG,'Starts with its vowel');return c});
+      for(let i=1;i<count;i++)couple(cs[i-1],cs[i],count===3?150:HALF,count===3?STRONG:push,count===3?'Kept apart from its neighbor (our value)':'Half a cycle from its neighbor');
+      if(tail){const by=cs[1].long*DEG,g=make(y.onset[2],'onset',cs[1].at+by);g.syllable=k;couple(cs[1],g,by,STRONG,'Follows the tap (our value)')}
+      let end=at+HALF,link=v,lag=HALF,rule='Half a cycle after its vowel';
+      if(second){
+        const g=add('G'+(k+1),second,'glide',at+GLIDE,[],0);g.syllable=k;v.glide=g;couple(v,g,GLIDE,STRONG,'Half a cycle after its vowel');
+        link=g;lag=120;rule='A third of a cycle after the glide (our value)';end=at+GLIDE+lag;
+      }
+      lastC=null;
+      y.coda.forEach((s,i)=>{
+        const last=k===syllables.length-1&&i===y.coda.length-1;
+        const c=make(s,'coda',end,{final:k===syllables.length-1&&y.coda.slice(i).every(voiceless)});c.syllable=k;
+        couple(link,c,lag,STRONG,rule);link=lastC=c;lag=c.long*DEG-OVERLAP*DEG;rule='Follows the consonant before it (our value)';
+        ready=end+c.long*DEG;end+=lag;
+      });
+      before=v;
+    }
+    const wrap=x=>x-360*Math.round(x/360);
+    const data=(list,duration)=>({schema:P.SCHEMA,model:P.MODEL,title,lead_ms:LEAD,duration_ms:duration,articulators:[...articulators,...slits(list).map(id=>({id,cost:1,omega:50}))],
+      tasks:[...tasks,...slits(list).map(id=>({id,map:{[id]:1}}))].filter(t=>t.id!=='NAS'||nodes.some(n=>n.role==='nose')),
+      oscillators:nodes.map(n=>({id:n.id,hz:HZ,start_lag_deg:Math.round(1e4*wrap(n.at))/1e4,
+        gestures:n.gestures.map(({on,off,...g})=>({...g,on_deg:on*DEG,off_deg:off*DEG}))})),
+      couplings:edges.map(({rule,...e})=>({...e,lag_deg:Math.round(1e6*e.lag_deg)/1e6}))});
+    const slits=list=>[...new Set(list.flatMap(n=>n.gestures.map(g=>g.task)))].filter(t=>/^S[01]_/.test(t));
+    // Settle once to learn when each vowel starts. A vowel lasts until the next one takes over.
+    const settled=P.settle(data(nodes,1000)),ms=i=>settled.lag_deg[i]/DEG,when=new Map(nodes.map((n,i)=>[n,ms(i)]));
+    const poses=nodes.filter(n=>n.role==='vowel'||n.role==='glide').sort((a,b)=>when.get(a)-when.get(b));
+    const held=nodes.filter(n=>n.role==='onset'||n.role==='coda'),final=poses.at(-1);
+    const lastEnd=Math.max(when.get(final)+FINAL,...held.map(n=>when.get(n)+n.long+(n.role==='coda'&&voiceless(n.sound)?70:0)));
+    const total=Math.ceil(lastEnd+FADE);
+    poses.forEach((n,i)=>{
+      const from=when.get(n),to=i+1<poses.length?when.get(poses[i+1])+20:total;
+      const vowel=V.find(n.sound)??(()=>{throw RangeError('No vowel '+n.sound)})();
+      n.gestures=L.pose(++pose,vowel.posture,0,to-from);n.long=to-from;
+    });
+    // Breath starts as the first consonant forms, or once the first vowel has formed, and stops with the last sound.
+    const start=nodes.find((n,i)=>ms(i)===Math.min(...nodes.map((_,j)=>ms(j)))),firstVowel=syllables[0].onset.length===0;
+    const from=firstVowel?Math.max(0,when.get(poses[0])-when.get(start)+100):Math.max(0,Math.min(...held.map(n=>when.get(n)))-when.get(start))+(L.fricatives.some(f=>f.symbol===syllables[0].onset[0])||/^[hɦ]/.test(syllables[0].onset[0])?30:60);
+    start.gestures=[...start.gestures,{...single('breath','BREATH',1,from,lastEnd-when.get(start)),ramp:10}];
+    const duration=LEAD+total;
+    if(duration>3000)throw RangeError('This word would last '+(duration/1000).toFixed(1)+' s. The limit is 3 s');
+    const out=data(nodes,duration);
+    return {graph:out,nodes:nodes.map(n=>({id:n.id,sound:n.sound,role:n.role,syllable:n.syllable,on:LEAD+when.get(n),long:n.long})),
+      rules:edges.map((e,i)=>({...e,settled_deg:settled.couplings[i].settled_deg}))};
+  }
+  return {MODEL,HZ,LEAD,lasts,voiceless,graph};
+})();
+if(typeof module!=='undefined')module.exports=WordPlan;
