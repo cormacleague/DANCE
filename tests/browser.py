@@ -343,7 +343,7 @@ with sync_playwright() as pw:
     expect(page.locator('#rules tbody tr')).to_have_count(3)
     assert closed() > 0
     # Each language brings up a demo word.
-    for lang, word, ipa in (('fr', 'aventure', 'a.vɑ̃.tyʁ'), ('el', 'ψυχολογία', 'psi.xo.loˈʝi.a'), ('ja', 'いらっしゃい', 'i.ɾaɕ.ɕaꜜ.i'), ('es', 'pato', 'ˈpa.to')):
+    for lang, word, ipa in (('fr', 'aventure', 'a.vɑ̃.tyʁ'), ('el', 'ψυχολογία', 'psi.xo.loˈʝi.a'), ('ja', 'いらっしゃい', 'i.ɾaɕ.ɕaꜜ.i'), ('de', 'Apfelstrudel', 'ˈa.p͡fəlˌʃtʁuː.dəl'), ('es', 'pato', 'ˈpa.to')):
         page.select_option('#language', lang)
         expect(page.locator('#spelling')).to_have_value(word)
         expect(page.locator('#ipa')).to_have_value(ipa, timeout=20000)

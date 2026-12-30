@@ -1,6 +1,6 @@
 # GL-07 · Articulatory setting
 
-An articulatory setting is the posture that a language's speakers tend to hold between stretches of speech. [Open the experiment](https://cormacleague.github.io/DANCE/gl07/). It has four parts: published measurements, a simulated pause, a comparison of explanations, and a test of one of them.
+An articulatory setting is the posture that a language's speakers tend to hold between stretches of speech. [Open the experiment](http://dance.cormacleague.com/gl07/). It has four parts: published measurements, a simulated pause, a comparison of explanations, and a test of one of them.
 
 **Status.** The measurements are published. The pause is a simulation with assumed timing. The explanation we tested gets the direction of the tongue right. For the lips it is undecided, because the answer depends on how far speakers push their lips forward. The two small studies we know that measured this in both languages do not favor our explanation.
 

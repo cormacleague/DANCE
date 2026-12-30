@@ -14,7 +14,7 @@ For jaw cost h, jaw displacement is z/(2h+1). Upper and jaw-relative lower lip d
 
 ## Try it
 
-[Open the experiment](https://cormacleague.github.io/DANCE/gl02/).
+[Open the experiment](http://dance.cormacleague.com/gl02/).
 
 1. Select **Centered slowing**. Two 80 ms activations in score time each last about 94.97 ms in physical time. The 40 ms between them stretches to 76.33 ms. The clock slows most near the middle of that interval.
 2. Select **Lower natural frequency only**. The activations keep their durations. The slower approach to the target changes how far the closure gets before release.

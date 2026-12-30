@@ -1,10 +1,10 @@
 'use strict';
 // From spelling to IPA with syllables, for one word. Rules, sources and limits: docs/text.md
-// General American English comes from the CMU dictionary, and French from Lexique. Spanish, Greek and Japanese kana come from spelling rules.
+// General American English comes from the CMU dictionary, French from Lexique, and German from Wiktionary. Spanish, Greek and Japanese kana come from spelling rules.
 const Pronounce=(()=>{
   const fail=m=>{throw new RangeError(m)};
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
-  const consonants=['β̞','ð̞','ɣ̞','ɰ̃','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡ɕʰ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','t͡ɕ','d͡ʑ','pʰ','tʰ','kʰ',...'pbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟɕʑɴ'];
+  const consonants=['p͡f','β̞','ð̞','ɣ̞','ɰ̃','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡ɕʰ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','t͡ɕ','d͡ʑ','pʰ','tʰ','kʰ',...'pbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟɕʑɴʔ'];
   // Written without a mark, these count as one vowel that glides. Any vowel can also carry the mark ̯ on its second part.
   const pairs=['aɪ','aʊ','ɔɪ','eɪ','oʊ'], GLIDE='\u032f', NASAL='\u0303', QUIET='\u0325', LONG='ː', DROP='ꜜ';
   const isVowel=s=>vowels.includes(s.replace(/[\u0303\u0325]/,'')), soft={b:'β̞',d:'ð̞','ɡ':'ɣ̞'},
@@ -17,7 +17,9 @@ const Pronounce=(()=>{
     // /s/ and a stop after a vowel are split, as in *rester*. At the start of a word anything goes.
     fr:set('pl bl kl ɡl fl vl pʁ bʁ tʁ dʁ kʁ ɡʁ fʁ vʁ'),
     // Pairs that begin Greek words, after palatals are read as velars.
-    el:set('pl pɾ tɾ kl kɾ bl bɾ dɾ ɡl ɡɾ fl fɾ vl vɾ θl θɾ ðɾ ɣl ɣɾ xl xɾ pt kt ft xt fθ xθ sp st sk sf sx sθ sv sɣ sm sn sl sb sd sɡ ks ps pn kn mn ɣn vɣ vð ɣð θn xn tm spl spɾ stɾ skɾ skl sfɾ')
+    el:set('pl pɾ tɾ kl kɾ bl bɾ dɾ ɡl ɡɾ fl fɾ vl vɾ θl θɾ ðɾ ɣl ɣɾ xl xɾ pt kt ft xt fθ xθ sp st sk sf sx sθ sv sɣ sm sn sl sb sd sɡ ks ps pn kn mn ɣn vɣ vð ɣð θn xn tm spl spɾ stɾ skɾ skl sfɾ'),
+    // As in French, /s/ and a stop are split after a vowel, as in *Kiste*.
+    de:set('pl pʁ bl bʁ tʁ dʁ kl kʁ kn kv ɡl ɡʁ ɡn fl fʁ vʁ ʃl ʃʁ ʃm ʃn ʃv ʃp ʃt ʃpl ʃpʁ ʃtʁ t͡sv p͡fl p͡fʁ tw kw sw')
   };
   const velar={c:'k','ɟ':'ɡ','ç':'x','ʝ':'ɣ','ʎ':'l','ɲ':'n',z:'s'};
   const legal=(list,lang)=>{
@@ -31,9 +33,9 @@ const Pronounce=(()=>{
       s=s.map(c=>velar[c]??c);
     }
     if(!s.length)return true;
-    if(s.length===1)return s[0]!=='ŋ'&&!(lang==='en'&&s[0]==='ʒ');
-    // In Spanish and French a glide can follow any beginning.
-    if((lang==='es'||lang==='fr')&&/^[jwɥ]$/.test(s.at(-1)))return legal(s.slice(0,-1),lang)&&!/^[jwɥ]$/.test(s.at(-2));
+    if(s.length===1)return s[0]!=='ŋ'&&!(lang==='de'&&s[0]==='x')&&!(lang==='en'&&s[0]==='ʒ');
+    // In Spanish, French and German a glide can follow any beginning.
+    if((lang==='es'||lang==='fr'||lang==='de')&&/^[jwɥ]$/.test(s.at(-1)))return legal(s.slice(0,-1),lang)&&!/^[jwɥ]$/.test(s.at(-2));
     return onsets[lang].has(s.join(''));
   };
   // Tokens: {s} for a consonant, {s, glide, stress} for a vowel. Fills syllables around each vowel.
@@ -51,7 +53,7 @@ const Pronounce=(()=>{
   }
   const mark=['','ˈ','ˌ'];
   const write=list=>list.map((y,i)=>(list.length>1&&mark[y.stress]||(i?'.':''))+y.onset.join('')+
-    y.nucleus.join('')+(y.nucleus[1]&&!pairs.includes(y.nucleus.join(''))?GLIDE:'')+(y.drop?DROP:'')+(y.long?LONG:'')+y.coda.join('')).join('');
+    y.nucleus[0]+(y.drop?DROP:'')+(y.long?LONG:'')+(y.nucleus[1]?y.nucleus[1]+(!y.long&&pairs.includes(y.nucleus.join(''))?'':GLIDE):'')+y.coda.join('')).join('');
   // Read IPA. Dots and stress marks set the syllables. Without them the rules above do.
   function read(text,lang='en'){
     let s=text.normalize('NFD').trim().replace(/^[[/]|[\]/]$/g,'').replace(/g/g,'ɡ').replace(/['’]/g,'ˈ').replace(/↓/g,DROP)
@@ -63,7 +65,7 @@ const Pronounce=(()=>{
       const m='ˈˌ'.indexOf(s[0]);
       if(m>=0||s[0]==='.'){if(pieces.at(-1).length){pieces.push([]);stress.push(0)}if(m>=0)stress[stress.length-1]=m+1;s=s.slice(1);continue}
       const c=consonants.find(c=>s.startsWith(c.normalize('NFD')))??vowels.find(v=>s.startsWith(v));
-      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':'Length and pitch marks work only in Japanese for now');
+      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&lang==='de'?'The mark ː goes after a vowel':'Length marks work only in German and Japanese for now, and pitch marks only in Japanese');
       if(c==='ɰ̃'.normalize('NFC')&&lang!=='ja')fail('No gestures yet for “ɰ̃” outside Japanese');
       if(!c)fail('No gestures yet for “'+s.match(/^.\p{M}*/u)[0]+'”');
       s=s.slice(c.normalize('NFD').length);
@@ -73,8 +75,9 @@ const Pronounce=(()=>{
         if(s[0]===QUIET){t.s+=QUIET;s=s.slice(1)}
         for(;s[0]===LONG||s[0]===DROP;s=s.slice(1))t[s[0]===LONG?'long':'drop']=true;
       }
+      if(lang==='de'&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1)}
       const next=s[0];
-      if(isVowel(c)&&next&&isVowel(next)&&(s[1]===GLIDE||pairs.includes(c+next))){t.glide=next;s=s.slice(s[1]===GLIDE?2:1)}
+      if(isVowel(c)&&next&&isVowel(next)&&(s[1]===GLIDE||!t.long&&pairs.includes(c+next))){t.glide=next;s=s.slice(s[1]===GLIDE?2:1)}
       pieces.at(-1).push(t);
     }
     const out=pieces.filter(p=>p.length).flatMap((p,i)=>{const y=syllables(p,lang);y[0].stress=stress[i];return y});
@@ -159,6 +162,45 @@ const Pronounce=(()=>{
       const list=[...c].map(x=>dictionary.sounds[x.charCodeAt(0)-dictionary.first]).join(' ').replace(/t ʃ/g,'t͡ʃ').replace(/d ʒ/g,'d͡ʒ').split(' ');
       // /ʁ/ loses its voice next to a voiceless consonant.
       return write(syllables(list.map((s,i)=>({s:s==='ʁ'&&[list[i-1],list[i+1]].some(x=>'ptkfsʃ'.includes(x??'-'))?'χ':s})),'fr'));
+    }))];
+  }
+  // --- German --------------------------------------------------------------------------------------------------
+  // The dictionary leaves out forms that follow from a shorter word by these endings. `text/build-de.cjs` uses the same
+  // code and only leaves a word out if it comes back exactly. Each word is a list of sounds with stress marks among them.
+  const NN='n\u0329', MM='m\u0329';
+  const endings=(()=>{
+    const cut=p=>p.slice(0,-1),open=p=>/^[mnŋʁl]$/.test(p.at(-1))||isVowel(p.at(-1)[0]);
+    // The stem's last consonant before a vowel: voiced where it is spelled so, and r as a consonant.
+    const soft=(p,w)=>{
+      const x=p.at(-1),to={bp:'b',dt:'d',gk:'ɡ',vf:'v'}[w.at(-1)+x]??(x==='ç'&&w.endsWith('ig')?'ɡ':x==='s'&&/[^sß]s$/.test(w)?'z':x==='ɐ\u032f'?'ʁ':null);
+      return to?[...cut(p),to]:x==='ɐ'&&w.endsWith('er')?[...cut(p),'ə','ʁ']:p;
+    };
+    const n=p=>[...p,...(open(p)?['ə','n']:[NN])],m=p=>[...p,...(open(p)?['ə','m']:[MM])],weak=(p,w)=>w.endsWith('e')&&p.at(-1)==='ə';
+    return [['nen',(p,w)=>w.endsWith('in')?[...p,'ə','n']:null],['ten',p=>[...p,'t',NN]],['te',p=>[...p,'t','ə']],['st',p=>[...p,'s','t']],
+      ['en',(p,w)=>n(soft(p,w))],['er',(p,w)=>[...soft(p,w),'ɐ']],['em',(p,w)=>m(soft(p,w))],['es',(p,w)=>[...soft(p,w),'ə','s']],['e',(p,w)=>[...soft(p,w),'ə']],
+      ['n',(p,w)=>weak(p,w)?n(cut(p)):[...p,'n']],['r',(p,w)=>weak(p,w)?[...cut(p),'ɐ']:null],['m',(p,w)=>weak(p,w)?m(cut(p)):null],
+      ['s',p=>p.at(-1)==='t'?[...cut(p),'t͡s']:[...p,'s']],['t',p=>[...p,'t']]];
+  })();
+  // All pronunciations of a word, from `get` or by the first ending that leaves a known word.
+  // The dictionary marks stress only in words of two or more syllables.
+  const marked=p=>p&&!p.includes('ˈ')&&p.filter(s=>isVowel(s[0])&&!s.includes(GLIDE)||s.includes('\u0329')).length>1?['ˈ',...p]:p;
+  function germanForms(w,get){
+    const own=get(w);if(own)return own;
+    for(const [end,add] of endings)if(w.length>end.length+1&&w.endsWith(end)){
+      const stem=w.slice(0,-end.length),all=germanForms(stem,get)?.map(p=>marked(add(p,stem)));
+      if(all&&all.every(Boolean))return all;
+    }
+    return null;
+  }
+  function german(word,dictionary){
+    const w=word.toLowerCase().normalize('NFC');
+    const look=w=>{const at=dictionary.text.indexOf('\n'+w+' ');return at<0?null:dictionary.text.slice(at+w.length+2,dictionary.text.indexOf('\n',at+1)).split(' ').map(c=>[...c].map(x=>dictionary.sounds[x.charCodeAt(0)-dictionary.first]))};
+    return [...new Set((germanForms(w,look)??[]).map(p=>{
+      // A consonant that carries a syllable gets a short [ə] before it.
+      const list=read(p.map(s=>/^[nmlŋ]\u0329$/.test(s)?'ə'+s[0]:s).join(''),'de');
+      // Breath after /p t k/ that begin a word or a stressed syllable. The dictionary does not write it.
+      list.forEach((y,i)=>{if('ptk'.includes(y.onset[0]??'-')&&!/^[sʃ]$/.test(y.onset[1]??'')&&(!i||y.stress))y.onset[0]+='ʰ'});
+      return write(list);
     }))];
   }
   // --- Greek ---------------------------------------------------------------------------------------------------
@@ -288,6 +330,6 @@ const Pronounce=(()=>{
     if(marked)return [say(home(given))];
     return [...new Set([-1,...beats.flatMap((b,i)=>b.kind?[]:[i])].map(say))];
   }
-  return {vowels,consonants,isVowel,read,write,english,spanish,french,greek,japanese,fromArpa};
+  return {vowels,consonants,isVowel,read,write,english,spanish,french,german,germanForms,greek,japanese,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

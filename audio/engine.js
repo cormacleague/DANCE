@@ -104,6 +104,11 @@ const DanceAudio=(()=>{
     // Optional section of the teeth, or 0 in frames without a sibilant. A place between two sections is shared between them. The noise then forms there, as a pressure source, not just past the constriction.
     // Optional level of voicing heard through the walls of a closed mouth.
     for(const k of ['teeth','walls'])if(flow?.[k]&&(flow[k].length!==frames.length||!Array.from(flow[k]).every(v=>Number.isFinite(v)&&v>=0)))throw RangeError('Invalid '+k);
+    // Optional pops: a click's pocket of thin air filling when its front closure opens. Each is a short inward flow. Like the
+    // voice source, it enters as the rate of change of flow.
+    // {ms, at, level, width}, with its center time, section, size and length in ms. It is computed at each half sample.
+    const pops=flow?.pops??[];
+    for(const q of pops)if(![q.ms,q.at,q.level,q.width].every(Number.isFinite)||q.width<.05||q.width>10||!Number.isInteger(q.at)||q.at<1||q.at>=n||Math.abs(q.level)>5)throw RangeError('Invalid pop');
     const breath=flow&&noise(500,1),hiss=flow&&noise(1000,2),jets=flow?.teeth&&flat(2);let low=0,lower=0;const soft=1-Math.exp(-2*Math.PI*WALLS/(2*rate));
     const pulse=source();
     const right=new Float64Array(n),left=new Float64Array(n);
@@ -133,6 +138,7 @@ const DanceAudio=(()=>{
           if(jet){const z=Math.min(n-1,Math.max(flow.at[j]+1,flow.teeth[j])),i=Math.floor(z),f=z-i;nextR[i]+=x*(1-f);nextL[i-1]-=x*(1-f);if(f){nextR[i+1]+=x*f;nextL[i]-=x*f}}
           else{const i=Math.min(n-1,flow.at[j]+1);nextR[i]+=x;nextL[i]+=x}
         }
+        for(const q of pops){const d=(ms-q.ms)/q.width;if(Math.abs(d)<.5){const x=q.level*Math.sin(2*Math.PI*d)/2;nextR[q.at]+=x;nextL[q.at-1]+=x}}
         if(nasal){
           // Three tubes meet at the velum: throat, mouth and nose. The nose starts at the port's area.
           // The waves are of flow, so each tube takes its area times the shared pressure.

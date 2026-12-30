@@ -1,6 +1,6 @@
 # GL-04 · Vocal tract geometry
 
-[Open the experiment](https://cormacleague.github.io/DANCE/gl04/). Choose **High front**, then **Low back**. Watch where the airway narrows and how the resonances change. Compare each with **Neutral** at the same source frequency. Choose a regional minimum, touch a section of the plot, or move the inspection slider. Increase lip narrowing until the geometric gap reaches zero. Examine the two area columns in the CSV.
+[Open the experiment](http://dance.cormacleague.com/gl04/). Choose **High front**, then **Low back**. Watch where the airway narrows and how the resonances change. Compare each with **Neutral** at the same source frequency. Choose a regional minimum, touch a section of the plot, or move the inspection slider. Increase lip narrowing until the geometric gap reaches zero. Examine the two area columns in the CSV.
 
 ## Coordinate conventions, `GL-04/2`
 

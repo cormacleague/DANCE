@@ -6,7 +6,7 @@
 
 DANCE is a free, open-source lab for modeling how the lips, tongue, and jaw move together during speech. It runs in your browser, for teaching and research in phonetics.
 
-[**Open DANCE**](https://cormacleague.github.io/DANCE/) · [Documentation](docs/README.md) · [Review guide](REVIEW.md)
+[**Open DANCE**](http://dance.cormacleague.com/) · [Documentation](docs/README.md) · [Review guide](REVIEW.md)
 
 Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue can already be moving toward the vowel. DANCE takes its name from the way these gestures overlap and coordinate in time.
 
@@ -16,15 +16,15 @@ Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue ca
 
 | Page | What it does | Notes |
 | --- | --- | --- |
-| [Vowel chart](https://cormacleague.github.io/DANCE/gl08/) (GL-08) | Hear and see 28 IPA vowels, and glide from one to another | [Vowels](docs/vowels.md) |
-| [Consonant chart](https://cormacleague.github.io/DANCE/gl09/) (GL-09) | Hear and see 96 consonants between two vowels. Early version | [Consonants](docs/consonants.md) |
-| [Vocal tract shape](https://cormacleague.github.io/DANCE/gl04/) (GL-04) | Drag the tongue, lips, and jaw, build a gestural score, or type a word in English, Spanish, French, Greek, or Japanese, and listen | [Geometry](docs/geometry.md), [scores](docs/tract-link.md), [typed words](docs/text.md), [pitch](docs/pitch.md) |
-| [Gestural score editor](https://cormacleague.github.io/DANCE/gl06/) (GL-06) | Drag gestures along a timeline and compare the movements | [Clocks and scores](docs/clocks.md) |
-| [Gestural coordination](https://cormacleague.github.io/DANCE/gl05/) (GL-05) | Couple rhythmic clocks and see when each gesture begins | [Clocks and scores](docs/clocks.md) |
-| [Phrase boundaries](https://cormacleague.github.io/DANCE/gl02/) (GL-02) | Slow the speech clock near a phrase boundary | [Timing](docs/timing.md) |
-| [Sharing the jaw](https://cormacleague.github.io/DANCE/gl03/) (GL-03) | See how the jaw serves the lips and the tongue tip at once, or push it | [Jaw sharing](docs/sharing.md) |
-| [Articulatory setting](https://cormacleague.github.io/DANCE/gl07/) (GL-07) | See measured French and English resting postures, simulate a pause, and test an explanation | [Setting](docs/setting.md) |
-| [EMA recording viewer](https://cormacleague.github.io/DANCE/scope/) | Explore your own articulography file. It stays on your device | [Measuring](docs/measuring.md) |
+| [Vowel chart](http://dance.cormacleague.com/gl08/) (GL-08) | Hear and see 28 IPA vowels, and glide from one to another | [Vowels](docs/vowels.md) |
+| [Consonant chart](http://dance.cormacleague.com/gl09/) (GL-09) | Hear and see 131 consonants, clicks included, between two vowels. Early version | [Consonants](docs/consonants.md) |
+| [Vocal tract shape](http://dance.cormacleague.com/gl04/) (GL-04) | Drag the tongue, lips, and jaw, build a gestural score, or type a word in English, German, Spanish, French, Greek, or Japanese, and listen | [Geometry](docs/geometry.md), [scores](docs/tract-link.md), [typed words](docs/text.md), [pitch](docs/pitch.md) |
+| [Gestural score editor](http://dance.cormacleague.com/gl06/) (GL-06) | Drag gestures along a timeline and compare the movements | [Clocks and scores](docs/clocks.md) |
+| [Gestural coordination](http://dance.cormacleague.com/gl05/) (GL-05) | Couple rhythmic clocks and see when each gesture begins | [Clocks and scores](docs/clocks.md) |
+| [Phrase boundaries](http://dance.cormacleague.com/gl02/) (GL-02) | Slow the speech clock near a phrase boundary | [Timing](docs/timing.md) |
+| [Sharing the jaw](http://dance.cormacleague.com/gl03/) (GL-03) | See how the jaw serves the lips and the tongue tip at once, or push it | [Jaw sharing](docs/sharing.md) |
+| [Articulatory setting](http://dance.cormacleague.com/gl07/) (GL-07) | See measured French and English resting postures, simulate a pause, and test an explanation | [Setting](docs/setting.md) |
+| [EMA recording viewer](http://dance.cormacleague.com/scope/) | Explore your own articulography file. It stays on your device | [Measuring](docs/measuring.md) |
 
 GL-01 has no page. It is a [small C++ experiment](docs/design.md#4-executable-reference-experiment-gl-01) with a known exact answer.
 
@@ -32,11 +32,11 @@ GL-01 has no page. It is a [small C++ experiment](docs/design.md#4-executable-re
 
 ## Start here
 
-1. **Hear a shape.** Open [Vocal tract shape](https://cormacleague.github.io/DANCE/gl04/), choose **High front**, and select **Play trial**. Then try **Low back**, which narrows the pharynx instead of the mouth.
+1. **Hear a shape.** Open [Vocal tract shape](http://dance.cormacleague.com/gl04/), choose **High front**, and select **Play trial**. Then try **Low back**, which narrows the pharynx instead of the mouth.
 2. **Change a word.** On the same page choose **pie**. Drag the right edge of the lip **close** gesture to make the closure longer, then compare **Play trial** with **Original**.
 3. **Build your own.** Choose **Blank score**, then use **Add** to put a vowel, a consonant, or a single gesture at the time cursor.
 
-**A question for class.** Can you tell how much the jaw moved just by watching the lips close? In [Phrase boundaries](https://cormacleague.github.io/DANCE/gl02/), choose **Higher jaw cost only**. Compare the closure curves first, then the jaw curves.
+**A question for class.** Can you tell how much the jaw moved just by watching the lips close? In [Phrase boundaries](http://dance.cormacleague.com/gl02/), choose **Higher jaw cost only**. Compare the closure curves first, then the jaw curves.
 
 ## Run models from the command line
 

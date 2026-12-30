@@ -1,14 +1,29 @@
 'use strict';
 const get=id=>document.getElementById(id);
-const results=new Map(Vowels.list.map(v=>[v,Vowels.measure(Geometry,v)]));
+const results=new Map([...Vowels.list,...Vowels.nasals].map(v=>[v,Vowels.measure(Geometry,v)]));
 let chosen=Vowels.find('i'), glide=null, time=0; // A movement to another vowel, or null while one is held.
-const heldNote='Sustained voiced preview · 0.9 s · areas estimated from gaps.';
+const lengths={hold:['Hold',900,''],'extra-short':['Extra-short',80,'\u0306'],short:['Short',160,''],half:['Half-long',240,'ˑ'],long:['Long',320,'ː']};
+const tones=[['','Flat'],['5','˥ Extra high'],['4','˦ High'],['3','˧ Mid'],['2','˨ Low'],['1','˩ Extra low'],['15','˩˥ Rising'],['51','˥˩ Falling'],['45','˦˥ High rising'],['12','˩˨ Low rising'],['354','˧˥˦ Rising-falling'],['214','˨˩˦ Falling-rising']];
+const marks=['','˩','˨','˧','˦','˥'];
+const still=()=>lengths[get('length').value][1],open=()=>chosen.nasal||get('nose').checked,mute=()=>get('voiceless').checked,levels=()=>[...get('tone').value].map(Number);
+const span=other=>glide&&!other?glide.last:other&&glide?900:still();
+const heldNote=()=>(mute()?'Preview without voice · ':'Sustained voiced preview · ')+still()/1000+' s · areas estimated from gaps.';
+// What the nose and the vocal folds add. Without either, the sound is the plain voiced tube.
+function air(){
+  if(!open()&&!mute())return;
+  const list=glide?glide.frames:Array(still()+1).fill(results.get(chosen).tract),fill=x=>list.map(()=>x),port=open()?{port:fill(100)}:{};
+  if(!mute())return {voice:fill(1),breath:fill(0),hiss:fill(0),at:fill(20),...port};
+  const {flow}=DanceFlow.run(DanceFlow.narrow(list),fill(DanceFlow.BASE.peak),fill(open()?100:0));
+  return {...flow,voice:fill(0)};
+}
 const sound=soundPanel({
   lab:'GL08',comparison:'Neutral',
-  note:'<span id="soundNote">'+heldNote+'</span>',
+  note:'<span id="soundNote"></span>',
   seek:t=>{if(glide)show(t)},
   prepare:()=>{if(glide)show(0)},
-  frames:other=>glide&&!other?glide.frames.map(f=>f.areas):Array(901).fill((other?Geometry.shape(Geometry.neutral):results.get(chosen).tract).areas)
+  flow:other=>other?undefined:air(),
+  melody:other=>other||!levels().length||mute()?null:Vowels.tone(levels(),span()),
+  frames:other=>glide&&!other?glide.frames.map(f=>f.areas):Array(span(other)+1).fill((other?Geometry.shape(Geometry.neutral):results.get(chosen).tract).areas)
 });
 // Chart positions in percent. The left edge slopes and the right edge is upright.
 const heights={'close':9,'near-close':22.5,'close-mid':36,'mid':49.5,'open-mid':63,'near-open':76.5,'open':90};
@@ -47,7 +62,7 @@ function plot(){
   for(const f of [250,400,600,900])html+='<path d="M'+L+' '+Y(f)+'H'+(w-8)+'" stroke="var(--grid)"/>'+text(L-6,Y(f)+4,f,'end');
   html+=text((L+w)/2,h-3,'F2 (Hz)')+text(2,11,'F1 (Hz)','start');
   if(glide)html+='<path id="path" d="M'+glide.path.map(([a,b])=>X(b).toFixed(1)+' '+Y(a).toFixed(1)).join('L')+'" fill="none" stroke="var(--gold,#a35c00)" stroke-width="3" stroke-linejoin="round" opacity=".8"/>';
-  for(const v of Vowels.list){
+  for(const v of chosen.nasal?[...Vowels.list,chosen]:Vowels.list){
     const {formants:[a,b]}=results.get(v),[c,d]=v.reference,on=v===chosen||v===glide?.to, color=on?'var(--gold,#a35c00)':'var(--accent)';
     html+='<path d="M'+X(b)+' '+Y(a)+'L'+X(d)+' '+Y(c)+'" stroke="'+color+'" stroke-width="1.5"/>'+
       '<circle cx="'+X(d)+'" cy="'+Y(c)+'" r="8" fill="none" stroke="'+(on?color:'var(--mute)')+'" stroke-width="1.5"/>'+
@@ -67,27 +82,27 @@ function choose(v){
   get('to').value='';
   sound.stop();chosen=v;glide=null;
   get('timer').hidden=get('pathKey').hidden=true;get('open').hidden=false;
-  get('soundNote').textContent=heldNote;
+  get('soundNote').textContent=heldNote();
   heads(['Model','Reference','Difference']);
   const r=results.get(v);
-  for(const b of get('chart').querySelectorAll('button'))b.setAttribute('aria-pressed',b.textContent===v.symbol);
-  get('symbol').textContent=v.symbol;get('name').textContent=sentence(v.name);
+  for(const b of document.querySelectorAll('#chart button,#nasals button'))b.setAttribute('aria-pressed',b.textContent===v.symbol);
+  get('symbol').textContent=written();get('length').disabled=false;get('nose').disabled=!!v.nasal;get('name').textContent=sentence(v.name);
   get('facts').tBodies[0].innerHTML=['F1','F2'].map((n,i)=>row(n,[hz(r.formants[i]),hz(v.reference[i]),signed(r.error[i])])).join('');
   get('shape').textContent='The tongue comes closest at the '+place(r.narrow.wall)+', with a gap of '+r.narrow.gap.toFixed(1)+' mm. The lips are '+r.lips.gap.toFixed(1)+' mm apart'+(v.rounded?' and protruded.':'.');
   get('fit').textContent=r.error.some(e=>Math.abs(e)>5)?'The model does not reach this vowel closely. Expect the sound to be off.'+(Vowels.merged(DanceAudio.resonances(r.tract.areas),r.formants)?' In the sound, F1 and F2 blur into one broad peak.':''):'';
-  get('open').href='../gl04/index.html?vowel='+encodeURIComponent(v.symbol);
+  get('open').hidden=!!v.nasal;get('open').href='../gl04/index.html?vowel='+encodeURIComponent(v.symbol);
   tractView(get('tract'),r.tract,v.posture);plot();
 }
 function start(from,to){
-  sound.stop();chosen=from;
+  sound.stop();chosen=from;get('length').disabled=true;get('nose').disabled=!!from.nasal;
   glide=Vowels.move(Geometry,from,to,+get('reach').value);
   glide.path=glide.frames.filter((f,t)=>t%PATH===0).map(f=>Geometry.resonances(f.areas,2));
   get('timer').hidden=get('pathKey').hidden=false;get('open').hidden=true;
   get('time').max=glide.last;
-  for(const b of get('chart').querySelectorAll('button'))b.setAttribute('aria-pressed',b.textContent===from.symbol||b.textContent===to.symbol);
+  for(const b of document.querySelectorAll('#chart button,#nasals button'))b.setAttribute('aria-pressed',b.textContent===from.symbol||b.textContent===to.symbol);
   get('symbol').textContent=from.symbol+' → '+to.symbol;
   get('name').textContent=sentence(from.name).replace(/ vowel$/,'')+' to '+to.name;
-  get('soundNote').textContent='Voiced preview of the movement · '+(glide.last/1000).toFixed(1)+' s · areas estimated from gaps.';
+  get('soundNote').textContent=(mute()?'Preview of the movement without voice · ':'Voiced preview of the movement · ')+(glide.last/1000).toFixed(1)+' s · areas estimated from gaps.';
   get('fit').textContent='';
   heads(['Start','Now','End']);
   show(0);plot();
@@ -101,6 +116,18 @@ function show(t){
   get('shape').textContent='The tongue comes closest at the '+place(narrow.wall)+', with a gap of '+narrow.gap.toFixed(1)+' mm. The lips are '+f.minima[3].gap.toFixed(1)+' mm apart.';
   tractView(get('tract'),f,glide.postures[time]);spot?.(path[k]);
 }
+// The chosen vowel with its marks: length, no voice, open nose, and tone.
+function written(){
+  const s=chosen.symbol.normalize('NFD'),l=lengths[get('length').value][2];
+  return s+(mute()?'\u0325':'')+(open()&&!chosen.nasal?'\u0303':'')+l+levels().map(n=>marks[n]).join('');
+}
+for(const v of Vowels.nasals){
+  const b=document.createElement('button');b.textContent=v.symbol;b.title='Nasal '+Vowels.find(v.oral).name;b.setAttribute('aria-label',v.symbol+', nasal '+Vowels.find(v.oral).name);
+  b.onclick=()=>{choose(v);get('hear').click()};get('nasals').append(b);
+}
+for(const k in lengths)get('length').add(new Option(lengths[k][0],k));
+for(const [k,name] of tones)get('tone').add(new Option(name,k));
+for(const id of ['length','tone','nose','voiceless'])get(id).onchange=()=>{choose(chosen);get('hear').click()};
 for(const v of Vowels.list)get('to').add(new Option(v.symbol+'  '+v.name,v.symbol));
 get('to').onchange=()=>{const moving=!!Vowels.find(get('to').value)&&get('to').value!==chosen.symbol;choose(chosen);if(moving)get('hear').click()};
 get('reach').onchange=()=>choose(chosen);

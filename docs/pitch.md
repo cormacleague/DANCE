@@ -1,6 +1,6 @@
 # Pitch
 
-A gesture can move pitch, as it can move the lips. Japanese words on the [vocal tract page](https://cormacleague.github.io/DANCE/gl04/) use this, and you can add a pitch gesture to any score. Words in the other languages have a flat pitch.
+A gesture can move pitch, as it can move the lips. Japanese words on the [vocal tract page](http://dance.cormacleague.com/gl04/) use this, and you can add a pitch gesture to any score. Words in the other languages have a flat pitch.
 
 **What this is evidence for.** The tests verify that pitch follows the equations and that the sound has the pitch asked for. The timing and size of the movements were set from published measurements, so agreement with those is a fit. No listener has judged a word.
 

@@ -1,6 +1,6 @@
 # WORD/4 · From spelling to movement
 
-Type one English, Spanish, French, Greek, or Japanese word on the [vocal tract page](https://cormacleague.github.io/DANCE/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *barriga*, *aventure*, *ψυχολογία*.
+Type one English, German, Spanish, French, Greek, or Japanese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *ψυχολογία*.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -29,6 +29,19 @@ The dictionary lists sounds, not fine detail. We add these, for General American
 - /tʃ dʒ/ become affricates.
 
 The dictionary keeps [œ̃] in *un*. Many speakers now say [ɛ̃].
+
+**German** comes from the [German Wiktionary](https://de.wiktionary.org), as collected by [german-ipa-dict](https://github.com/devio-at/german-ipa-dict) and [ipa-dict](https://github.com/open-dict-data/ipa-dict), under CC BY-SA. 490,968 spellings of up to four syllables can be found. The file keeps 187,385 of them. The rest follow from a shorter word by a regular ending, as *machst* from *mach*, and are left out only if the rule gives back exactly the same pronunciation. The same rules can also answer for a form that Wiktionary does not list, and then the result is a guess. Capital letters do not matter. We add or change:
+
+| Rule | Example |
+| --- | --- |
+| /p t k/ are aspirated at the start of a word or stressed syllable, but not after [ʃ] or [s]. The dictionary does not mark this | *Kiste* [ˈkʰɪs.tə], *Straße* [ˈʃtʁaː.sə] |
+| A consonant that carries a syllable gets a short [ə] | *Apfel* [ˈa.p͡fəl] |
+| [i̯ u̯ o̯ y̯] before a vowel become [j w w ɥ] | *Familie* [faˈmiː.ljə] |
+
+- **[ʔ]** is kept where the dictionary has it, inside words, as in *beantworten*. The dictionary does not write it at the start of a word, and we do not add it.
+- **[ʁ]** keeps its voice next to voiceless consonants, although speakers often lose it there.
+- **[ɔɪ]** ends with rounded lips, at [ʏ]. Pätzold & Simpson ([1997](https://www.ipds.uni-kiel.de/kjk/pub_exx/aipuk32/mpas.pdf)) measured its end at 398 and 1440 Hz, almost the same as [ʏ].
+- No German speaker has checked these words.
 
 **Greek** comes from its spelling, for Standard Modern Greek. The accent mark gives the stress. Without one, a longer word is spoken with no stress, and the page says so.
 
@@ -109,6 +122,15 @@ Only the last row is a comparison with something we did not fit, and it checks a
 
 The clock runs 1.52 times as fast without stress. Vowels stop 12% short, and the shorter time does the rest. Consonants never run faster than 1.32, or stops would be too short to close (*ours*).
 
+**German** has its own numbers.
+
+| | Model | Measured |
+| --- | --- | --- |
+| Length, stressed over unstressed syllable | 1.2 | 1.20 for verb prefixes in accented verbs, 140 and 117 ms ([Samlowski, Möbius & Wagner 2014](https://www.coli.uni-saarland.de/~moebius/documents/samlowski_etal_2014_fpsyg-05-00500.pdf), Table 3, read). Used to set it |
+| Length, long over short vowel under stress | 1.9 to 2 | About 2 (used to set it) |
+
+The second number is from Hoole & Mooshammer (2002), which we have not read. According to PubMed, a study of ten speakers cites it for tense vowels being about twice as long as lax ones, and only under stress ([DOI](https://doi.org/10.1177/00238309211064857)). In the model the next sound starts 350 ms after a long vowel begins and 210 ms after a short one. A group of consonants before the vowel, or one longer than a stop, adds its extra time, so that it does not cover a short vowel (*ours*). In /p͡f/ the lower lip closes against the teeth. Many speakers close both lips first. Between [m] and [p͡f], as in *Strumpf*, the mouth stays shut. Unstressed vowels are not reduced further, because the [targets](vowels.md#german-vowels) are medians over stressed and unstressed vowels.
+
 **French has no word stress.** Its last syllable is longer instead. [Kehoe (2022)](https://doi.org/10.1177/00238309211030312) (tables read, article found through PubMed) had French speakers name pictures with two-syllable words. In adults the last syllable averaged 1.77 times the first (166 and 96 ms). Our syllables are much slower, and we match only the ratio: a last vowel of 400 ms and a clock 1.35 times as fast before it give 1.77. French vowels are not reduced, and typed stress marks change nothing.
 
 **Japanese has no stress.** See [below](#6-japanese-beats).
@@ -187,13 +209,15 @@ The last vowel lasts at least 250 ms after the consonant before it (*ours*). She
 - that stressed vowels are 1.2 to 1.4 times as long, and unstressed ones nearer to the middle
 - that full breath gives exactly the old air pressure, breath noise, and hiss. Only the start of the voice differs, because it begins from silence
 
+`node tests/german.cjs` checks 17 German spellings, the endings, the vowels, 12 words from start to sound, and the two ratios above.
+
 `node tests/japanese.cjs` checks kana spellings, beats, the comparisons above, and pitch.
 
 ## Limits
 
 - **Pitch is flat,** except in Japanese.
 - **The same stress rule for English and Spanish.** Reviews describe a larger stress difference in English. Here it differs only through its [ə].
-- **No lengthening at the end of a word,** except in French and Japanese, although speakers do this.
+- **No lengthening at the end of a word,** except in French and Japanese, although speakers do this. In German, Samlowski et al. measured 229 ms for prefixes at the end of a phrase, against 140.
 - **Shared sounds are the same in every language.** Greek and Spanish /e o/ use the close-mid postures. Greek /s/ and French /t d/ are not adjusted.
 - **Greek /i u/ keep their voice** without stress, although speakers often lose it.
 - **Slow and careful.** Two cycles per second is slower than conversation. It leaves room for vowels in closed syllables.

@@ -1,6 +1,6 @@
-# Consonants: GL-09/7
+# Consonants: GL-09/8
 
-[The consonant chart](https://cormacleague.github.io/DANCE/gl09/) models all 59 symbols in the main table of the IPA's consonant chart, plus /w/, /ɕ ʑ/, ten affricates, eleven aspirated sounds, eight ejectives, and five implosives, 96 in all. Each plays between two like vowels (for example /aba/). It uses the [vocal tract](geometry.md) (GL-04/2), the [vowels](vowels.md), the [airflow model](airflow.md) (AIR/1), and the [sound engine](synthesis.md). **No listener has tested whether these sound like the intended consonants.** A symbol on the chart means the model makes the described movement, not that the result is right.
+[The consonant chart](http://dance.cormacleague.com/gl09/) models all 59 symbols in the main table of the IPA's consonant chart, plus five clicks, twenty affricates, eleven aspirated sounds, eight ejectives, five implosives, five breathy and four prenasalized stops, four voiceless nasals, three double closures, and /ʍ w ɥ ɕ ʑ ʡ ɺ/, 131 in all. Each plays between two like vowels (for example /aba/). It uses the [vocal tract](geometry.md) (GL-04/2), the [vowels](vowels.md), the [airflow model](airflow.md) (AIR/1), and the [sound engine](synthesis.md). **No listener has tested whether these sound like the intended consonants.** A symbol on the chart means the model makes the described movement, not that the result is right.
 
 How far to trust each group, in our judgment:
 
@@ -10,9 +10,11 @@ How far to trust each group, in our judgment:
 | Airflow decides voicing and noise | p b t d ʈ ɖ c ɟ k ɡ q ɢ, ɸ β f v s z ʃ ʒ ç ʝ x ɣ χ ʁ ħ ʕ h ɦ | Timing from *pie*. Places are our choices |
 | Nose added | m ɱ n ɳ ɲ ŋ ɴ | Order of antiresonances predicted and found. Size of the nasal opening is our choice |
 | Larynx series | pʰ pʼ ɓ and the like | Same movements as p or b. Mouth pressure is fitted to published measurements. Most of the timing is our choice |
-| Affricates | t͡s d͡z t͡ʃ d͡ʒ ʈ͡ʂ ɖ͡ʐ t͡ɬ d͡ɮ | A stop joined to a fricative. Timing is our choice |
+| Clicks | ʘ ǀ ǃ ǂ ǁ | Two closures and thinned air. Pressure and loudness are our choices. Length of the noise follows Miller & Shah (2009) |
+| Breath and nose | bʱ and the like, ᵐb and the like, m̥ and the like | The tongue and lips of b and m. Timing is our choice |
+| Affricates | p͡f t͡θ t͡s t͡ʃ ʈ͡ʂ t͡ɕ c͡ç k͡x q͡χ t͡ɬ, and voiced | A stop joined to a fricative. Timing is our choice |
 | Simplified | ɾ ɽ ⱱ, ʔ, ʋ ɰ | Short contact, closed glottis, or a set opening |
-| Least certain | ʙ r ʀ, retroflex ʂ ʐ ɻ ɭ, θ ð, ɬ ɮ ʎ ʟ | Imposed trill, or parts of the mouth the model lacks |
+| Least certain | ʡ ʍ ɥ ɺ, k͡p ɡ͡b ŋ͡m, ʙ r ʀ, retroflex ʂ ʐ ɻ ɭ, θ ð, ɬ ɮ ʎ ʟ | Imposed trill, or parts of the mouth the model lacks |
 
 ## How it works
 
@@ -68,6 +70,28 @@ According to PubMed, Westbury ([1983](https://doi.org/10.1121/1.389236)) saw the
 **Taps and trills.** A tap is a short, fast contact, set to about 20 ms in /a/. Papers that cite Zue & Laferriere (1979) give an average near 26 ms for American English. We have not read the original. A trill swings between contact and a 2 mm gap every 36 ms, a period reported in a [corpus study of Spanish](https://arxiv.org/pdf/2609.17424) (a preprint, known to us from a search summary). **The swing is imposed.** In a real trill, airflow drives it.
 
 **Affricates.** The closure lasts about as long as a stop, then opens quickly into the slit of the matching fricative. In /t͡ɬ d͡ɮ/ the tip stays in contact and only the sides open.
+
+**Clicks (GL-09/8).** The back of the tongue closes at 90 mm along the wall, and the lips or the front of the tongue close as well. The tongue between them then sinks until the trapped air has thinned to −120 cm H₂O, by Boyle's law. The front opens first and the back 30 to 75 ms later.
+
+| | Front closure | Opening | Length of the noise |
+| --- | --- | --- | --- |
+| ʘ | Lips | Slower | About 25 ms |
+| ǀ | Behind the teeth, 158 mm | Slower | About 28 ms |
+| ǃ | Tongue tip, 141 mm | At once | About 6 ms |
+| ǂ | Tongue tip, 133 mm | At once | About 8 ms |
+| ǁ | Tip stays shut at 145 mm, and the sides open | Slower | About 28 ms |
+
+- **What is measured.** Miller & Shah ([2009](https://www.isca-archive.org/interspeech_2009/miller09b_interspeech.pdf), read in full) recorded Mangetti Dune !Xung. ǀ and ǁ had longer, noisy bursts, and ǃ and ǂ short, abrupt ones. By average frequency ǀ was highest, near 3000 Hz in men, then ǂ at 1500 to 2000, and ǃ lowest, near 1000.
+- **What is ours.** The pressure, the speeds, the lengths above, and the loudness of the pop. We found no open source with pressures in the pocket that we could read. The size and length of each pop were adjusted so that ǀ is above ǂ, and ǂ above ǃ, next to /a/ and /i/. This is a fit.
+- **How it comes out.** Next to /a e i/ the averages are 2900, 5100, and 3800 Hz for ǀ, 1700, 1500, and 1700 for ǂ, and 1500, 1200, and 1300 for ǃ. Next to /o/ and /u/ the values scatter, because the lips are nearly closed.
+- **The pop** is one small pulse of air into the pocket, shorter than 2 ms, computed twice per sample. The sound engine takes it as an optional input, and without it every other sound is unchanged.
+- **Only plain clicks.** Languages combine clicks with voicing, nasality, breath, and more. The back closure is velar here, though many clicks have it farther back.
+
+**Two closures at once.** In /k͡p ɡ͡b ŋ͡m/ the lips and the back of the tongue close and open together. Speakers often open the back slightly earlier.
+
+**Breathy, prenasalized, and voiceless nasal.** /bʱ/ is /b/ with the glottis open a quarter as far as for breath, from 30 ms before the release to about 70 after. In /ᵐb/ the nose is open when the mouth closes and starts to shut 30 ms later, and the closure lasts 20 ms longer than in /b/. The nose must shut completely, because in a tube without losses even a pinhole carries the full sound. /m̥/ is /m/ with an open glottis. All these times are ours.
+
+**Other symbols.** /ʍ/ is /w/ without voice. /ɥ/ has the tongue of /j/ with rounded lips. /ɺ/ is a tap with open sides. /ʡ/ closes at 44 mm along the wall, the lowest place this tract can narrow.
 
 **Glottal sounds.** /h/ and /ɦ/ have no constriction in the mouth. For /ɦ/ the glottis opens a quarter as far, so voicing continues with breath. For /ʔ/ it closes.
 
@@ -145,7 +169,7 @@ Speakers order them b, ɡ, d. The model puts /ɡ/ first at every time, and /b/ f
 
 ## Checks
 
-`node gl09/check.cjs` runs all 96 consonants in all 28 vowels. It covers closure, pressure, voicing, the pressures and the order of plain, aspirated, ejective, and implosive stops, the pitch of the sibilants, slits, nasal order, the nose against a separate solution, steady levels around nasals, the Klatt comparison, the direction of F2 for /d/, and the slopes above, including the failed order. It also confirms that sounds without noise are unchanged from earlier versions. `python gl09/browser.py` tests the page. These are **verification**: they show the model does what we describe, not that it matches speech.
+`node gl09/check.cjs` runs all 131 consonants in all 28 vowels. It covers closure, pressure, voicing, the pressures and the order of plain, aspirated, ejective, and implosive stops, the pitch of the sibilants, slits, nasal order, the nose against a separate solution, steady levels around nasals, the Klatt comparison, the direction of F2 for /d/, and the slopes above, including the failed order. It also confirms that sounds without noise are unchanged from earlier versions. `python gl09/browser.py` tests the page. These are **verification**: they show the model does what we describe, not that it matches speech.
 
 **Validation** needs people or measurements. The first test would ask listeners to identify the consonants, with the answer choices and the analysis fixed beforehand. A second would compare tract shapes with MRI: Story et al. ([1996](https://doi.org/10.1121/1.415960)) give area functions for three nasals and three plosives from one speaker.
 
@@ -156,7 +180,8 @@ Speakers order them b, ɡ, d. The model puts /ɡ/ first at every time, and /b/ f
 - **Space under the tongue.** Needed for retroflex consonants and /ɹ/.
 - **Trills driven by air.** They need moving tissue in the model.
 - **Dental and postalveolar stops, nasals, and laterals.** The IPA gives /t d n l/ one cell each across three places. We model the alveolar version only.
-- **Clicks, voiced aspirates, ejective fricatives,** and other symbols outside the main table.
+- **/ɧ/.** The IPA describes it as [ʃ] and [x] at once, and that description is disputed. **/ʜ ʢ/.** This tract cannot tell them from /ħ ʕ/.
+- **Ejective fricatives, and clicks with voice, breath, or a nasal.**
 
 **Next:** listen to every symbol and rank the worst ones. Then a finer tongue tip.
 

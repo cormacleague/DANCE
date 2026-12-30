@@ -126,6 +126,9 @@ const languages={
   es:{name:'Spanish',demo:'barriga',shows:'A trilled rr, and a g that softens between vowels.',from:'from Spanish spelling, in a general Latin American accent.',look:w=>Pronounce.spanish(w)},
   fr:{name:'French',demo:'aventure',shows:'A nasal vowel [ɑ̃], the rounded front vowel [y], and an r made at the back. The last syllable is the longest.',from:'from the Lexique dictionary.',
     file:'../text/lexique.js?v=1',words:()=>typeof Lexique==='undefined'?null:Lexique,look:(w,d)=>Pronounce.french(w,d)},
+  // The rounded end of [ɔɪ] and the dictionary's own notation are explained in docs/text.md.
+  de:{name:'German',demo:'Apfelstrudel',shows:'The sound [p͡f], a syllable that begins with three consonants, [ʃtʁ], and a long [uː] next to short vowels.',from:'from the German Wiktionary.',
+    file:'../text/german.js?v=1',words:()=>typeof GermanWords==='undefined'?null:GermanWords,look:(w,d)=>Pronounce.german(w,d)},
   el:{name:'Greek',demo:'ψυχολογία',shows:'It starts with [ps], both sounds spoken, and γ becomes [ʝ] before i.',from:'from Greek spelling.',look:w=>Pronounce.greek(w)},
   // Kana do not show the pitch. For the demo word it is known, so that version comes first.
   ja:{name:'Japanese',demo:'いらっしゃい',shows:'Every beat lasts equally long, and [ɕɕ] fills a beat of its own. The pitch rises, then falls after [ɕa].',from:'from kana.',

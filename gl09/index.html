@@ -22,7 +22,7 @@
 <div class="line"><h2>Consonants</h2><label id="around">Vowel <select id="vowel"></select></label></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Consonant table"><table id="table"></table></div>
 <p id="other"></p>
-<small>In each pair, the right symbol is voiced. ʰ marks aspiration and ʼ marks an ejective.</small>
+<small>In each pair, the right symbol is voiced. ʰ marks aspiration, ʱ breathy voice, ʼ an ejective, and a ring no voice.</small>
 </section>
 <div class="grid">
 <section aria-labelledby="name">
@@ -44,6 +44,7 @@
 <p>The model estimates air pressure in the mouth from the size of the airway. Pressure then decides two things. The vocal folds can vibrate only while enough air flows up from the lungs, and air rushing through a narrow gap makes noise. The burst of /p/ and the hiss of /s/ both come from this rule.</p>
 <p>Many stops differ only at the larynx. In plain /p/, the vocal folds open briefly and voicing starts soon after the lips part. In aspirated /pʰ/, they stay open longer, so breath follows. In /b/, the space behind the lips grows, which keeps air flowing and the voice going. In the ejective /pʼ/, the folds close and the space above them shrinks, which squeezes the trapped air to two or three times the usual pressure. In the implosive /ɓ/, the larynx drops for as long as the lips stay shut. This pulls the pressure below that of the air outside, and voicing continues. We set these movements so that the pressures fall in the range measured in speakers.</p>
 <p>For /m/ and the other nasals, a passage to the nose opens while the mouth is closed. For /l/, the tongue tip touches but air passes on both sides. For /r/, we set the tongue tip swinging every 36 ms. In a real trill, the airflow does this. An affricate such as /t͡ʃ/ starts as a stop and opens into the matching fricative. In /t͡ɬ/, only the sides of the tongue open.</p>
+<p>In a click such as /ǃ/, the tongue closes the airway in two places and sinks between them. The trapped air thins, and it pops when the front closure opens. We chose the pressure and the loudness of the pop. In /ǀ/ and /ǁ/ the opening is slower and noisier, as measured in speakers of Mangetti Dune !Xung (<a href="https://www.isca-archive.org/interspeech_2009/miller09b_interspeech.pdf">Miller &amp; Shah 2009</a>).</p>
 <p><b>Expect a rough likeness.</b> Some symbols are closer to speech than others. We placed the tongue and teeth so that the noise of /s/ and /ʃ/ has the pitch measured in men. Next to /u/, /s/ is too high. /h/ is too loud next to an open vowel. The model has no space under the tongue, so the retroflex consonants are among the least certain. Just after /b/, the resonances follow the vowel less closely than in real speech. Movement times are the same for every vowel. No one has yet tested whether listeners recognize these consonants.</p>
 <p>The layout follows the <a href="https://www.internationalphoneticassociation.org/content/ipa-chart">International Phonetic Association’s chart</a>, simplified. This is not the official chart.</p>
 <a href="https://github.com/cormacleague/DANCE/blob/main/docs/consonants.md">Method, sources, and limits</a> · <a href="https://github.com/cormacleague/DANCE/blob/main/docs/airflow.md">Airflow model</a>
@@ -51,7 +52,7 @@
 <details class="about" id="aboutChart"></details>
 <details class="about" id="evidence" data-lab="gl09"><summary>How far can you trust this?</summary></details>
 </main>
-<script src="../audio/engine.js?v=pitch-1"></script><script src="../audio/panel.js?v=pitch-1"></script>
-<script src="../gl04/geometry.js?v=edge-1"></script><script src="../gl08/model.js?v=full-1"></script><script src="../gl08/view.js?v=3"></script>
-<script src="../engine/airflow.js?v=volume-1"></script><script src="../audio/flow.js?v=3"></script><script src="model.js?v=alveolo-1"></script><script src="app.js?v=alveolo-1"></script><script src="../gl08/about.js?v=1"></script>
+<script src="../audio/engine.js?v=pop-1"></script><script src="../audio/panel.js?v=pitch-1"></script>
+<script src="../gl04/geometry.js?v=edge-1"></script><script src="../gl08/model.js?v=tone-1"></script><script src="../gl08/view.js?v=3"></script>
+<script src="../engine/airflow.js?v=volume-1"></script><script src="../audio/flow.js?v=3"></script><script src="model.js?v=clicks-1"></script><script src="app.js?v=clicks-1"></script><script src="../gl08/about.js?v=1"></script>
 <script src="../evidence.js?v=5"></script></body></html>

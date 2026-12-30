@@ -44,7 +44,8 @@ const TractLink=(()=>{
   const own=f=>[f.part,...(f.side?[f.side]:[])], BESIDE='S1_beside', noisy=new Set([...fricatives.flatMap(own),BESIDE,'S2_dental','S2_velar']);
   // An affricate closes at the place of its fricative, then opens into it. Times are those of the consonant chart.
   const SHUT=111, HISS=120, LIGHT=-1.5, SIDES=14;
-  const affricates=Object.entries({'t͡s':'s','d͡z':'z','t͡ʃ':'ʃ','d͡ʒ':'ʒ','ʈ͡ʂ':'ʂ','ɖ͡ʐ':'ʐ','t͡ɬ':'ɬ','d͡ɮ':'ɮ','t͡sʰ':'s','t͡ʃʰ':'ʃ','ʈ͡ʂʰ':'ʂ','t͡ɬʰ':'ɬ','t͡ɕ':'ɕ','d͡ʑ':'ʑ','t͡ɕʰ':'ɕ'})
+  // /p͡f/ closes at its slit, between the lower lip and the teeth. Speakers often close both lips first.
+  const affricates=Object.entries({'t͡s':'s','d͡z':'z','t͡ʃ':'ʃ','d͡ʒ':'ʒ','ʈ͡ʂ':'ʂ','ɖ͡ʐ':'ʐ','t͡ɬ':'ɬ','d͡ɮ':'ɮ','t͡sʰ':'s','t͡ʃʰ':'ʃ','ʈ͡ʂʰ':'ʂ','t͡ɬʰ':'ɬ','t͡ɕ':'ɕ','d͡ʑ':'ʑ','t͡ɕʰ':'ɕ','p͡f':'f'})
     .map(([symbol,like])=>{const f=fricatives.find(f=>f.symbol===like);return {symbol,like,voiced:f.voiced,length:SHUT+HISS,
       glottis:f.voiced?null:[55,symbol.endsWith('ʰ')?236:176]}}); // Start and length of the glottal opening, in ms.
   // Smallest gap that leaves an area open at s. The area rises with the gap.
@@ -179,7 +180,7 @@ const TractLink=(()=>{
     return affricate(id,symbol,0).map(g=>({...g,on:at(g.on),off:at(g.off)}));
   }
   // Every sound a score can hold. Saved files name a sound by its place in this list, so new ones go at the end.
-  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol)];
+  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol),'ʔ'];
   // Add pitch to a score that has none.
   function withPitch(score){
     const s=structuredClone(score);

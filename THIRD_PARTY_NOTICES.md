@@ -79,3 +79,17 @@ of the "Lexique" French lexical database. Behavior Research Methods.
 License: Creative Commons Attribution-ShareAlike 4.0 International,
 https://creativecommons.org/licenses/by-sa/4.0/. `text/lexique.js` keeps this license. It is provided as is,
 without warranties. The authors of Lexique do not endorse DANCE.
+
+# German Wiktionary, through ipa-dict
+
+`text/german.js` is made from https://github.com/open-dict-data/ipa-dict (data/de.txt), taken on 29 December
+2026, by `text/build-de.cjs`. That list comes from https://github.com/devio-at/german-ipa-dict, which was
+extracted from the German Wiktionary, https://de.wiktionary.org. DANCE changes: words of more than four
+syllables, phrases, and entries with rare symbols are left out, forms that follow from a shorter word by a
+regular ending are left out, spellings are in lower case, and each sound is stored as one character.
+
+By the contributors to the German Wiktionary.
+
+License: Creative Commons Attribution-ShareAlike, https://creativecommons.org/licenses/by-sa/4.0/.
+`text/german.js` keeps this license. It is provided as is, without warranties. The contributors do not
+endorse DANCE.

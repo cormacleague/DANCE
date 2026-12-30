@@ -1,6 +1,6 @@
 # GL-08 · Vowel chart
 
-[Open the chart](https://cormacleague.github.io/DANCE/gl08/). Choose **i**, then **y**. The lips round while the tongue stays high and forward. Then compare **i** with **ɯ**.
+[Open the chart](http://dance.cormacleague.com/gl08/). Choose **i**, then **y**. The lips round while the tongue stays high and forward. Then compare **i** with **ɯ**.
 
 ## What it does
 
@@ -15,6 +15,15 @@ Every setting of the tract follows one [critically damped](engine.md) response f
 - **One schedule for all parts.** Real speakers move the jaw, tongue, and lips on different schedules. The three times are choices for a demonstration, not measurements, and no pair is offered as a model of a diphthong.
 - **One tube length.** The sound engine cannot change the number of sections during a sound, so a movement uses the mean midline length of its two postures. Across the 600 pairs of the first 25 vowels this shifts F1 or F2 at the ends by up to 8.1% (for /u/) and by 2.4% at the median, compared with the held vowels.
 - In no pair does the airway close on the way. The smallest gap is 1.14 mm, from /ɔ/ to /ʊ/.
+
+## Length, tone, nose, and no voice
+
+These can be added to any vowel, and the symbol shows them.
+
+- **Length.** Extra-short, short, half-long, and long are 80, 160, 240, and 320 ms. **Hold** is 0.9 s. A long vowel here is twice as long as a short one, as in stressed [German vowels](#german-vowels). In [Japanese](text.md#6-japanese-beats) it is about three times as long. The values are *ours*.
+- **Tone.** The five level marks ˥ ˦ ˧ ˨ ˩ are 3 semitones apart, a full octave in all (*ours*). The middle is the pitch chosen on the page. A contour such as ˥˩ starts at its first level and moves to the next like a [pitch gesture](pitch.md), at the speed of the fastest falls that speakers make. Tones of particular languages are not modeled yet.
+- **Nose open** opens the same passage as in the [nasal consonants](consonants.md), 100 mm². The tongue and lips stay as they are. The table still lists the resonances of the mouth and throat alone.
+- **No voice** holds the glottis open, so only breath sounds.
 
 ## Reference formants
 
@@ -117,9 +126,26 @@ Five more postures serve Japanese [typed words](text.md). They are not on the ch
 
 This is a fit, not a prediction. Many postures give the same two resonances. The lips of /ɯ/ are nearly neutral, which is *ours*.
 
+## German vowels
+
+Sixteen postures serve German [typed words](text.md). They are not on the chart. We fitted them to the medians of Pätzold & Simpson ([1997](https://www.ipds.uni-kiel.de/kjk/pub_exx/aipuk32/mpas.pdf), Table 2b, table read), from twelve recordings of men reading sentences and stories.
+
+| Vowel | Measured F1, F2 | Model | | Vowel | Measured F1, F2 | Model |
+| --- | --- | --- | --- | --- | --- | --- |
+| iː | 290, 1986 | 290, 1993 | | ɪ | 343, 1803 | 342, 1816 |
+| yː | 310, 1505 | 311, 1501 | | ʏ | 374, 1431 | 374, 1431 |
+| eː | 372, 1879 | 372, 1872 | | ɛ | 498, 1639 | 497, 1636 |
+| øː | 375, 1458 | 373, 1467 | | œ | 437, 1504 | 437, 1504 |
+| aː | 639, 1225 | 636, 1227 | | a | 608, 1309 | 607, 1301 |
+| oː | 380, 907 | 380, 911 | | ɔ | 506, 1060 | 507, 1060 |
+| uː | 309, 961 | 310, 961 | | ʊ | 382, 1058 | 383, 1060 |
+| ɐ | 503, 1372 | 505, 1381 | | ə | 370, 1521 | 372, 1520 |
+
+This is a fit, not a prediction, and only the resonances were matched. Some postures are unlikely in detail: for /œ/ the search kept the tongue low and narrowed the lips instead. Vowels in running speech lie nearer the middle than vowels said alone, so these are more central than the chart's. /ɛː/, as in *Bär*, uses the posture of /ɛ/. The four nasal vowels in loanwords use the French ones.
+
 ## Nasal vowels
 
-Four French nasal vowels have postures for [typed words](text.md) and the score editor. They are not on the chart.
+Four French nasal vowels have postures of their own. They are on the chart, in [typed words](text.md), and in the score editor.
 
 [Delvaux (2007)](https://hdl.handle.net/20.500.12907/11641) compared oral and nasal vowels in two women and two men who spoke Belgian French. We took the ratio of nasal to oral F1 and F2 (Table 4, mean of the two groups in log frequency) and applied it to our oral vowels. We did the same with the lip opening and the width of the throat (Table 2). A search like the one above then looked for a posture that meets all four.
 

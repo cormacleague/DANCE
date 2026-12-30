@@ -73,4 +73,19 @@ assert.throws(()=>G.shape({...G.neutral,place:59}));for(const front of [-1,13])a
   assert.deepEqual(Buffer.from(A.wav(sound)),Buffer.from(A.wav(A.render(m.frames.map(f=>f.areas)))));
   assert.throws(()=>V.move(G,V.find('a'),V.find('i'),10));
 }
+// Tones start at their first level and reach the last. The levels are even steps, and pitch never leaves their range.
+{
+  for(const levels of [[5],[1],[1,5],[5,1],[4,5],[2,1,4],[3,5,4]])for(const ms of [320,900]){
+    const p=V.tone(levels,ms),at=l=>(l-3)*V.TONE;assert.equal(p.length,ms+1);
+    close(p[0],at(levels[0]),1e-9,'tone start');assert(p.every(x=>x>=at(Math.min(...levels))-1e-9&&x<=at(Math.max(...levels))+1e-9),'tone range '+levels);
+    if(ms===900)assert(Math.abs(p.at(-1)-at(levels.at(-1)))<.6*V.TONE,'tone end '+levels+' '+p.at(-1));
+  }
+  for(const bad of [[],[0],[6]])assert.throws(()=>V.tone(bad,300));
+}
+// With the nose open every vowel changes, and the four nasal vowels sound.
+for(const v of [V.find('a'),V.find('i'),...V.nasals]){
+  const f=Array(201).fill(G.shape(v.posture).areas),fill=x=>f.map(()=>x),flow={voice:fill(1),breath:fill(0),hiss:fill(0),at:fill(20),port:fill(100)};
+  const open=A.render(f,135,flow),shut=A.render(f,135);
+  assert(open.every(Number.isFinite)&&open.some(x=>Math.abs(x)>.05)&&open.some((x,i)=>Math.abs(x-shut[i])>.02),v.symbol+' nose');
+}
 console.log('PASS 28 vowel postures, formants, sound, movements, slider limits and unchanged presets');

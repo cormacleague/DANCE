@@ -22,15 +22,15 @@ const ScoreEditor=(()=>{
   // Postures and fricatives are groups. An id such as pose1_jaw or fri2_4_jaw gives the group first.
   const groupOf=g=>/^(pose\d+|fri\d+_\d+)_\w+$/.exec(g.id)?.[1], isFric=g=>/^fri\d+_\d+_/.test(g.id);
   const isPose=g=>!!L.poseOf(g.id), laneOf=g=>isPose(g)?'POSE':isFric(g)?'FRIC':g.task;
-  const glottal={h:8,'ɦ':2}, blends=(L?.affricates??[]).map(c=>c.symbol), sounds=L?.sounds??[];
-  const others={l:110,'ɹ':120,j:120,w:120,'ɾ':50,r:130,'ɲ':111,'β̞':90,'ð̞':90,'ɣ̞':80,c:111,'ɟ':111,'ʎ':110,'ɥ':120,'ɴ':111}, hissing=sounds.filter(c=>!blends.includes(c)&&!L.extras.includes(c));
-  const kinds={l:'Approximant','ɹ':'Approximant',j:'Approximant',w:'Approximant','ɾ':'Tap',r:'Trill','ɲ':'Nasal','β̞':'Approximant','ð̞':'Approximant','ɣ̞':'Approximant','ʎ':'Approximant','ɥ':'Approximant','ɴ':'Nasal'};
+  const glottal={h:8,'ɦ':2,'ʔ':-2}, blends=(L?.affricates??[]).map(c=>c.symbol), sounds=L?.sounds??[];
+  const others={l:110,'ɹ':120,j:120,w:120,'ɾ':50,r:130,'ɲ':111,'β̞':90,'ð̞':90,'ɣ̞':80,c:111,'ɟ':111,'ʎ':110,'ɥ':120,'ɴ':111,'ʔ':90}, hissing=sounds.filter(c=>!blends.includes(c)&&!L.extras.includes(c));
+  const kinds={l:'Approximant','ɹ':'Approximant',j:'Approximant',w:'Approximant','ɾ':'Tap',r:'Trill','ɲ':'Nasal','β̞':'Approximant','ð̞':'Approximant','ɣ̞':'Approximant','ʎ':'Approximant','ɥ':'Approximant','ɴ':'Nasal','ʔ':'Stop'};
   const kindOf=s=>blends.includes(s)?'Affricate':kinds[s]??(L.extras.includes(s)?'ŋnm'.includes(s)?'Nasal':'Stop':hissing.includes(s)?'Fricative':'Consonant');
   // The vowel whose posture this is, if any.
   const vowels=typeof Vowels==='undefined'?[]:[...Vowels.list,...Vowels.nasals];
   const vowelOf=p=>vowels.find(v=>L&&Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
   const vowelNear=p=>vowelOf(p)??vowels.find(v=>[L.REDUCE,.12].some(by=>{const r=L.reduce(v.posture,Vowels.find('ə').posture,by);return Object.keys(L.parts).every(k=>r[k]===p[k])}))??
-    [Vowels.frenchSchwa,...Vowels.japanese].find(v=>Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
+    [Vowels.frenchSchwa,...Vowels.japanese,...Vowels.german].find(v=>Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
   const $=id=>document.getElementById(id);
   const copy=x=>structuredClone(x);
   // apply(score, preview) runs a score and shows it, or throws and leaves the page unchanged.

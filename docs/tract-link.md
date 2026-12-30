@@ -1,6 +1,6 @@
 # LINK/5 · From score to vocal tract
 
-[Open *pie*](https://cormacleague.github.io/DANCE/gl04/?word=pie). A coupling graph becomes a [score](planning.md), the score becomes [movement](engine.md), and the movement shapes the [GL-04 tract](geometry.md) every millisecond. The moving tract can be [heard](synthesis.md).
+[Open *pie*](http://dance.cormacleague.com/gl04/?word=pie). A coupling graph becomes a [score](planning.md), the score becomes [movement](engine.md), and the movement shapes the [GL-04 tract](geometry.md) every millisecond. The moving tract can be [heard](synthesis.md).
 
 **Status.** Synthetic. The link was written after the scores, and no score was changed to suit it. No recording was used.
 
@@ -62,6 +62,8 @@ These times are the chart's, and they are our choices. The glottis opens 55 ms a
 - **Against the chart.** In /a/ and /i/, the closure lasts within 20 ms of the chart's (65 to 95 ms), and the hiss is within 4 dB. The two share their places, openings, and times, so this checks the connection and is not evidence about speech.
 - **Voicing pauses in voiced affricates** for about 30 ms as the closure opens. The chart does the same next to /i/, but not next to /a/ for most of them.
 - **Ejective affricates and stops are not included.** They need the larynx movement of the chart.
+
+**/p͡f/ and /ʔ/** came with German. /p͡f/ closes at the slit of /f/, between the lower lip and the teeth. /ʔ/ presses the vocal folds shut (−2 mm).
 
 **Whole words.** [Typed words](text.md) also use /l ɹ j w ɾ r ɲ c ɟ ʎ ɥ/, French nasal vowels, and a breath gesture. **Add** places the consonants too. They take the postures of the consonant chart, and the slit makes their contacts.
 

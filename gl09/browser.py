@@ -14,7 +14,7 @@ with sync_playwright() as pw:
     expect(page.locator('h1')).to_have_text('Consonant chart')
     expect(page.locator('.lab-ipa')).to_have_attribute('aria-current', 'page')
     buttons = page.locator('#table button, #other button')
-    expect(buttons).to_have_count(96)
+    expect(buttons).to_have_count(131)
     expect(page.locator('#symbol')).to_have_text('aba')
     expect(page.locator('#fit')).to_contain_text('closed for 61 ms')
     expect(page.locator('.voiced')).to_have_count(1)
@@ -41,6 +41,12 @@ with sync_playwright() as pw:
     page.get_by_role('button', name='ɓ, voiced bilabial implosive').click()
     expect(page.locator('#symbol')).to_have_text('aɓa')
     expect(page.locator('#fit')).to_contain_text('voicing continues')
+    # Clicks close twice and pop when the front opens. Prenasalized stops begin with the nose open.
+    page.get_by_role('button', name='ǃ, voiceless alveolar click').click()
+    expect(page.locator('#symbol')).to_have_text('aǃa')
+    expect(page.locator('#fit')).to_contain_text('−120 cm')
+    page.get_by_role('button', name='ᵐb, prenasalized voiced bilabial plosive').click()
+    expect(page.locator('#fit')).to_contain_text('Then the nose shuts')
     # Nasals, trills, and affricates describe how they close.
     page.get_by_role('button', name='n, voiced alveolar nasal').click()
     expect(page.locator('#fit')).to_contain_text('through the nose')
