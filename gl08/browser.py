@@ -14,10 +14,10 @@ with sync_playwright() as pw:
     expect(vowels).to_have_count(16)
     expect(page.locator('#name')).to_have_text('Close front unrounded vowel')
     expect(page.locator('#fit')).to_be_hidden()
-    page.get_by_role('button', name='ɑ, open back unrounded vowel').click()
-    expect(page.locator('#symbol')).to_have_text('ɑ')
+    page.get_by_role('button', name='ɒ, open back rounded vowel').click()
+    expect(page.locator('#symbol')).to_have_text('ɒ')
     expect(page.locator('#hear')).to_have_text('■ Stop')
-    expect(page.locator('#fit')).to_contain_text('does not reach')
+    expect(page.locator('#fit')).to_contain_text('one broad peak')
     expect(page.locator('#chart button[aria-pressed=true]')).to_have_count(1)
     expect(page.locator('#hear')).to_have_text('▶ Play trial', timeout=5000)
     with page.expect_download() as dl:
@@ -34,12 +34,14 @@ with sync_playwright() as pw:
         for b in vowels.all():
             q = b.bounding_box()
             assert q['x'] >= box['x'] and q['x']+q['width'] <= box['x']+box['width']+8, width
-    # The posture opens in GL-04, including settings below the earlier slider limits.
+    # The posture opens in GL-04, including the tongue front.
+    page.get_by_role('button', name='ɑ, open back unrounded vowel').click()
+    expect(page.locator('#fit')).to_be_hidden()
     page.click('#open')
     expect(page.locator('h1')).to_have_text('Vocal tract shape')
     expect(page.locator('#status')).to_contain_text('/ɑ/')
-    expect(page.locator('#place')).to_have_value('70')
-    expect(page.locator('#tip')).to_have_value('-8')
+    expect(page.locator('#place')).to_have_value('74')
+    expect(page.locator('#front')).to_have_value('12')
     page.goto((root/'gl04/index.html').as_uri()+'?vowel='+quote('?'))
     expect(page.locator('#place')).to_have_value('116')
     assert not errors, errors

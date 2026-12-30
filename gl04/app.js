@@ -247,6 +247,7 @@ get('file').onchange=async()=>{
     if(data.link!==undefined||data.schema||/^GL-0[23]/.test(data.model))return openWord(data,file.name);
     const {model,parameters:q,section,audio}=data;
     const old=model==='GL-04/1';
+    if(q.front===undefined)q.front=0; // Saved before the control existed.
     if(old)q.root=0;
     if(!old&&model!==MODEL||!Number.isInteger(section)||section<1)throw Error();
     const size=shape(q).rows.length;

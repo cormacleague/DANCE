@@ -9,12 +9,13 @@ const Geometry=(()=>{
     ['root','Tongue root advancing',-10,8,1,' mm'],
     ['body','Tongue body raising',-5,16,1,' mm'],
     ['place','Tongue body center',60,126,1,' mm'],
-    ['tip','Tongue tip raising',-8,14,1,' mm'],
+    ['front','Tongue front lowering',0,12,1,' mm'],
+    ['tip','Tongue tip raising',0,14,1,' mm'],
     ['blade','Tongue tip center',135,151,1,' mm'],
     ['lip','Lip narrowing',0,10,1,' mm'],
     ['extension','Protrusion',0,3,1,' sections']
   ];
-  const neutral={jaw:0,root:0,body:0,place:110,tip:0,blade:145,lip:0,extension:0};
+  const neutral={jaw:0,root:0,body:0,place:110,front:0,tip:0,blade:145,lip:0,extension:0};
   const presets={
     'Neutral':neutral,
     'High front':{...neutral,root:4,body:15,place:116,tip:3},
@@ -54,7 +55,7 @@ const Geometry=(()=>{
     const rest=(1-mouth)*(7+8*blend(s/48)+3*gauss(s,105,23)-2*gauss(s,146,10))+mouth*9;
     const rx=x+nx*rest, ry=y+ny*rest, q=rotate(rx,ry,p.jaw);
     const jaw=blend((s-10)/96)*((q.x-rx)*nx+(q.y-ry)*ny);
-    const tongue=p.body*gauss(s,p.place,16)+p.tip*gauss(s,p.blade,6)-p.root*gauss(s,42,14)
+    const tongue=p.body*gauss(s,p.place,16)+p.tip*gauss(s,p.blade,6)-p.root*gauss(s,42,14)-(p.front??0)*gauss(s,120,16)
       -blend((s-10)/30)*blend((140-s)/25)*((p.forward??0)*nx-(p.up??0)*ny);
     const raw=rest+jaw-(1-mouth)*tongue-mouth*p.lip, gap=Math.max(0,raw);
     const top=y+mouth*(p.upper??0); // A lowered upper lip carries its side of the gap.
