@@ -171,7 +171,7 @@ with sync_playwright() as pw:
     mark, title = (page.locator(q).bounding_box() for q in ['.brand .mark', 'h1'])
     assert 64 <= mark['height'] <= 72 and mark['x']+mark['width'] < title['x']
     assert abs(mark['y']+mark['height']/2 - title['y']-title['height']/2) < 3
-    assert page.locator('#sources .refs li').count() == 24
+    assert page.locator('#sources .refs li').count() == 25
     for link in page.locator('header a[href^="#"]').all():
         expect(page.locator(link.get_attribute('href'))).to_have_count(1)
     expect(page.locator('#about .caveats li')).to_have_count(4)
@@ -259,9 +259,9 @@ with sync_playwright() as pw:
     assert len(left) == 2 and abs(left[0]-left[1]) < .5, left
     page.locator('#time').fill('300')
     word = json.loads(download('#save').read_text())
-    assert word['link'] == 'LINK/4' and word['time_ms'] == 300
+    assert word['link'] == 'LINK/5' and word['time_ms'] == 300
     page.locator('#words button', has_text='spy').click()
-    for link in ['LINK/1', 'LINK/2', 'LINK/3']:
+    for link in ['LINK/1', 'LINK/2', 'LINK/3', 'LINK/4']:
         page.locator('#words button', has_text='spy').click()
         load_run(dict(word, link=link))
         expect(page.locator('#wordTitle')).to_have_text('pie')
@@ -334,9 +334,30 @@ with sync_playwright() as pw:
     count = page.locator('.gesture').count()
     page.locator('.gesture.picked').press('Delete')
     expect(page.locator('.gesture')).to_have_count(count-1)
+    # A typed word becomes a score, and can be corrected in IPA.
+    page.select_option('#language', 'es')
+    page.fill('#spelling', 'pato')
+    page.click('#sayWord')
+    expect(page.locator('#ipa')).to_have_value('ˈpa.to')
+    expect(page.locator('#wordTitle')).to_have_text('pato')
+    expect(page.locator('#rules tbody tr')).to_have_count(3)
+    assert closed() > 0
+    # Each language brings up a demo word.
+    for lang, word, ipa in (('fr', 'aventure', 'a.vɑ̃.tyʁ'), ('el', 'ψυχολογία', 'psi.xo.loˈʝi.a'), ('ja', 'いらっしゃい', 'i.ɾaɕ.ɕaꜜ.i'), ('de', 'Apfelstrudel', 'ˈa.p͡fəlˌʃtʁuː.dəl'), ('es', 'pato', 'ˈpa.to')):
+        page.select_option('#language', lang)
+        expect(page.locator('#spelling')).to_have_value(word)
+        expect(page.locator('#ipa')).to_have_value(ipa, timeout=20000)
+    page.select_option('#language', 'en')
+    page.fill('#spelling', 'tomato')
+    page.click('#sayWord')
+    expect(page.locator('#variants button')).to_have_count(2)
+    page.fill('#ipa', 'spɑt')
+    page.click('#sayIpa')
+    expect(page.locator('#rules tbody tr')).to_have_count(4)
     page.click('#blank')
+    expect(page.locator('#rulesPanel')).to_be_hidden()
     expect(page.locator('.gesture')).to_have_count(0)
-    expect(page.locator('#lanes .lane')).to_have_count(7)
+    expect(page.locator('#lanes .lane')).to_have_count(8)
     page.locator('#time').fill('200')
     page.select_option('#gWhat', 'c:p')
     page.click('#gAdd')

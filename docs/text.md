@@ -1,0 +1,226 @@
+# WORD/4 · From spelling to movement
+
+Type one English, German, Spanish, French, Greek, or Japanese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *ψυχολογία*.
+
+    spelling → IPA and syllables → coupling graph → score → movement → air and sound
+             text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
+
+**What this is evidence for.** The tests verify that the rules below are applied as written. They do not show that people time words this way, or that listeners recognize the words. No listener has judged one. Every value marked *ours* is a choice, not a measurement.
+
+## 1. Pronunciation
+
+**English** comes from the [CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict) (124,926 words here). It loads the first time you ask for an English word. We leave out entries with dots, hyphens, or digits. A word with several entries offers each one. A word that is not listed needs its IPA typed in.
+
+The dictionary lists sounds, not fine detail. We add these, for General American:
+
+| Rule | Example |
+| --- | --- |
+| /p t k/ are aspirated at the start of a word or stressed syllable, but not after /s/ | *pie* [pʰaɪ], *spy* [spaɪ] |
+| /t d/ become a tap between a vowel, or a vowel and /ɹ/, and an unstressed vowel. Not before /ən/, as in *button* | *water* [ˈwɔ.ɾəɹ] |
+| ER is a vowel followed by /ɹ/: [ɜɹ] with stress, [ə] + [ɹ] without | *bird* [bɜɹd] |
+| A final /oʊ/ with second stress counts as unstressed | *tomato* [tʰəˈmeɪ.ɾoʊ] |
+
+**Spanish** comes from its spelling, for a general Latin American accent. *C* before *e i* and *z* are /s/. *Ll* and *y* are /ʝ/. *R* at the start of a word, after *l n s*, and *rr* are the trill. *H* is silent. *N* becomes [ŋ] before velars and [m] before lips. Between vowels, and in most other places, *b d g* are the softer [β̞ ð̞ ɣ̞]. They stay [b d ɡ] at the start of a word and after a nasal, and so does *d* after *l*. An unaccented *i* or *u* next to another vowel glides. The written accent marks stress. Without one, stress falls on the next to last syllable after a vowel, *n*, or *s*, and otherwise on the last. A few words with *x* as in *México* are listed by hand. We wrote these rules from the standard spelling system and checked them on 30 words. They have not been checked against a pronunciation dictionary.
+
+**French** comes from [Lexique 4](http://www.lexique.org) (New, Pallier, and others, 2026), under CC BY-SA 4.0: 132,818 spellings here. We keep only spellings and sounds. A plural in *-s* that sounds like its singular is found from the singular. Names and most phrases are missing. Three changes are ours:
+
+- /ʁ/ becomes [χ] next to a voiceless consonant, as in *trois* [tχwa].
+- Nine entries with /ø/ before a final /ʁ/ get /œ/, as the other 4,399 have.
+- /tʃ dʒ/ become affricates.
+
+The dictionary keeps [œ̃] in *un*. Many speakers now say [ɛ̃].
+
+**German** comes from the [German Wiktionary](https://de.wiktionary.org), as collected by [german-ipa-dict](https://github.com/devio-at/german-ipa-dict) and [ipa-dict](https://github.com/open-dict-data/ipa-dict), under CC BY-SA. 490,968 spellings of up to four syllables can be found. The file keeps 187,385 of them. The rest follow from a shorter word by a regular ending, as *machst* from *mach*, and are left out only if the rule gives back exactly the same pronunciation. The same rules can also answer for a form that Wiktionary does not list, and then the result is a guess. Capital letters do not matter. We add or change:
+
+| Rule | Example |
+| --- | --- |
+| /p t k/ are aspirated at the start of a word or stressed syllable, but not after [ʃ] or [s]. The dictionary does not mark this | *Kiste* [ˈkʰɪs.tə], *Straße* [ˈʃtʁaː.sə] |
+| A consonant that carries a syllable gets a short [ə] | *Apfel* [ˈa.p͡fəl] |
+| [i̯ u̯ o̯ y̯] before a vowel become [j w w ɥ] | *Familie* [faˈmiː.ljə] |
+
+- **[ʔ]** is kept where the dictionary has it, inside words, as in *beantworten*. The dictionary does not write it at the start of a word, and we do not add it.
+- **[ʁ]** keeps its voice next to voiceless consonants, although speakers often lose it there.
+- **[ɔɪ]** ends with rounded lips, at [ʏ]. Pätzold & Simpson ([1997](https://www.ipds.uni-kiel.de/kjk/pub_exx/aipuk32/mpas.pdf)) measured its end at 398 and 1440 Hz, almost the same as [ʏ].
+- No German speaker has checked these words.
+
+**Greek** comes from its spelling, for Standard Modern Greek. The accent mark gives the stress. Without one, a longer word is spoken with no stress, and the page says so.
+
+| Rule | Example |
+| --- | --- |
+| Two letters for one vowel: *αι ει οι υι ου*, unless an accent or dots separate them | *και* [ce], *τσάι* [ˈt͡sa.i] |
+| *αυ ευ ηυ* end in [v], or in [f] before a voiceless consonant or at the end | *αυγό* [aˈvɣo], *ευχαριστώ* [ef.xa.ɾiˈsto] |
+| /k ɡ x ɣ/ become [c ɟ ç ʝ] before /i e/ | *χέρι* [ˈçe.ɾi] |
+| An unstressed *ι* between a consonant and a vowel becomes a palatal | *μάτια* [ˈma.tça], *ήλιος* [ˈi.ʎos] |
+| /s/ becomes [z] before a voiced consonant, but not before /l/ | *κόσμος* [ˈko.zmos] |
+| *μπ ντ γκ* are [b d ɡ]. A second version adds the nasal inside a word | *πέντε* [ˈpe.de] or [ˈpen.de] |
+
+Spelling does not say when *ι* keeps its own syllable, as in *κύριος* [ˈci.ɾi.os]. The page offers both, with our guess first. We wrote these rules from general descriptions of Greek and checked them on 23 words. They have not been checked against a pronunciation dictionary or by a Greek speaker.
+
+**Japanese** is typed in kana, hiragana or katakana. Kanji would need a dictionary.
+
+| Rule | Example |
+| --- | --- |
+| *し ち じ* are [ɕi t͡ɕi ʑi], *ひ* [çi], *ふ* [ɸɯ], *に* [ɲi], *つ* [t͡sɯ] | *ひと* [çi̥.to] |
+| [z ʑ] begin with a closure at the start of a word and after *ん* or *っ* | *ざっし* [d͡zaɕ.ɕi], *かぜ* [ka.ze] |
+| *っ* holds the next consonant for an extra beat | *きっぷ* [ki̥p.pɯ] |
+| *ー*, a repeated vowel, *おう*, and *えい* are long | *とうきょう* [toː.kjoː] |
+| *ん* takes the place of the next closure. Before a vowel, glide, or fricative it is a nasal glide | *さんぽ* [sam.po], *でんわ* [deɰ̃.wa] |
+| At the end of a word *ん* is [ɲ] after *i*, [ŋ] after *e ɯ*, and [ɴ] after *a o* | *さん* [saɴ], *きん* [kiɲ] |
+| [i ɯ] lose their voice between voiceless consonants, but not twice in a row or where pitch falls | *すし* [sɯ̥.ɕi] |
+
+Kana do not show where pitch falls, so the page offers every place, with no fall first. For the demo word *いらっしゃい* it is known, so that version comes first. You can type ＼ after a kana to give it. The last-but-one rule simplifies Maekawa ([2023](https://doi.org/10.1017/S0025100321000050)), who found in 11 speakers that the vowel before predicts where the final nasal closes. We read the abstract and a summary, not the article. The other rules come from general descriptions. No Japanese speaker has checked them. Particles are not handled, so *は* is always [ha].
+
+**Syllables.** Consonants between vowels join the later vowel if they can begin a syllable in that language. In typed IPA, dots and stress marks decide instead. A mark under a vowel, as in [oi̯], makes it glide. For French, our syllable breaks match Lexique's own in 98.3% of 14,441 sampled words. Most of the rest are words where Lexique is not consistent, as with *ex-*.
+
+## 2. Timing
+
+Each consonant, vowel, and glide has one oscillator at 2 Hz (*ours*; a cycle lasts 500 ms). [PHASE/1](planning.md) finds the timing they settle on. The page lists each link, its rule, and what it settled at under **How this word was timed**.
+
+| Link | Asked for | Basis |
+| --- | --- | --- |
+| Consonant that begins a syllable, and its vowel | Together, strength 10 | In-phase coupling, as in [*pie*](planning.md) |
+| Two consonants that begin a syllable | Half a cycle apart, strength 6.5 (10 before a tap) | Competing coupling, as in *spy*. The strengths are *ours* |
+| Three consonants that begin a syllable | 150° from each neighbor, strength 10 | *Ours*. With 180° the three have no single best order |
+| First consonant after the vowel | Half a cycle later | Anti-phase coupling |
+| Later consonants after the vowel | When the one before ends, less 15 ms | *Ours*, so that the mouth does not open between them, as in *hand* |
+| Second half of a diphthong | Half a cycle later | As in *pie* |
+| Next syllable | 333 ms after a simple vowel, 417 ms after a diphthong, or right after the last consonant | *Ours* |
+| Nose | 50 ms before the closure | As in the [score editor](tract-link.md#postures-as-gestures) |
+
+Two consonants pull against their shared vowel and settle 79° (110 ms) apart, with their center on the vowel. Three settle 75° apart. In words such as *truena*, the glide follows the tap and does not join the cluster. French *trois* works the same way after /ʁ/ or /l/.
+
+**Length, before stress.** Stops and nasals last 111 ms, as in *pie*, or 125 for unaspirated /p t k/. Fricatives last 150 ms, affricates 190, /l ʎ/ 110, /ʁ χ/ 100, /ɹ j w ɥ/ 120, the trill 130, and the tap 50 (all *ours*). A vowel lasts until the next one begins. The last one lasts at least 170 ms after the consonants before it (*ours*). Words can last up to 3 s.
+
+## 3. Stress
+
+Two changes, both from the framework DANCE already uses. [Saltzman et al. (2008)](https://www.isca-archive.org/speechprosody_2008/saltzman08_speechprosody.pdf) describe *modulation gestures* that change the rate of time or the size of movements in part of an utterance.
+
+**1. The clock.** They slow the clock during a stressed syllable. Here an unstressed syllable runs 1.32 times as fast as a stressed one, which is the same idea stated the other way round. Everything in the syllable shortens together: vowel, consonants, and gaps. The planner stores this as `tempo`, and it is applied after the phases settle, so the coupling does not change.
+
+- The number comes from [Zhang, Nissen & Francis (2008)](https://doi.org/10.1121/1.2902165). Ten speakers of American English read seven noun and verb pairs such as *permit*. Stressed syllables averaged 329 ms and unstressed ones 250. Every word occurs with both stresses, so place in the word is balanced. We read these values in a machine-made summary of the article's table and have not checked them against the page.
+- Saltzman et al.'s own simulation gives 1.39 for two syllables and 1.36 for three.
+- Spanish uses the same number, because we found no balanced Spanish measurement we could read. See the comparison below.
+
+**2. The size of vowels.** A vowel without stress stops 23% of the way from its posture toward [ə]. The number comes from the ten native speakers in [Bland's thesis (2016)](https://vtechworks.lib.vt.edu/server/api/core/bitstreams/8a24097a-96a8-415b-bf81-66d24f3bed52/content), Table E-2. Their unstressed Spanish /e/ and /o/ lay 23% closer to the middle of the vowel space in F2, averaged over two tasks. We apply it to all vowels in both languages, which is *ours*. English also has [ə] in many unstressed syllables, from the dictionary.
+
+Shorter vowels alone were not enough. At this slow rate they still reached their targets.
+
+| Test words *tata, tete, toto*, stressed on either syllable | Model | Measured |
+| --- | --- | --- |
+| Length, stressed over unstressed, same place in the word | 1.29 | 1.32 for English syllables (used to set it). About 1.5 for native Spanish vowels (Bland, Table E-4), where place in the word was not balanced |
+| Share of F2 distance kept by unstressed /e/, /o/ | 0.89, 0.69 | 0.82, 0.67 (their average was used to set it) |
+| F1 of /a/ | About 823 Hz with stress, 768 without | Higher with stress in Argentine Spanish ([Romanelli et al. 2018](https://doi.org/10.1159/000484611), abstract only). Not used to set anything |
+
+Only the last row is a comparison with something we did not fit, and it checks a direction, not a size.
+
+**Greek** has its own numbers, from [Christodoulidou, Nicolaidis & Stamovlasis (2023)](https://doi.org/10.21437/Interspeech.2023-995) (read in full). They compared the first vowel of pairs such as *πόλη* and *πολύ*.
+
+| First vowel, stressed on it or on the next | Model | Measured |
+| --- | --- | --- |
+| Length ratio | 1.51 | 1.52: unstressed vowels were 34% shorter in adults (used to set it) |
+| Area of the vowel space, unstressed over stressed | 0.69 | 0.69, children and adults together, normalized (used to set it) |
+
+The clock runs 1.52 times as fast without stress. Vowels stop 12% short, and the shorter time does the rest. Consonants never run faster than 1.32, or stops would be too short to close (*ours*).
+
+**German** has its own numbers.
+
+| | Model | Measured |
+| --- | --- | --- |
+| Length, stressed over unstressed syllable | 1.2 | 1.20 for verb prefixes in accented verbs, 140 and 117 ms ([Samlowski, Möbius & Wagner 2014](https://www.coli.uni-saarland.de/~moebius/documents/samlowski_etal_2014_fpsyg-05-00500.pdf), Table 3, read). Used to set it |
+| Length, long over short vowel under stress | 1.9 to 2 | About 2 (used to set it) |
+
+The second number is from Hoole & Mooshammer (2002), which we have not read. According to PubMed, a study of ten speakers cites it for tense vowels being about twice as long as lax ones, and only under stress ([DOI](https://doi.org/10.1177/00238309211064857)). In the model the next sound starts 350 ms after a long vowel begins and 210 ms after a short one. A group of consonants before the vowel, or one longer than a stop, adds its extra time, so that it does not cover a short vowel (*ours*). In /p͡f/ the lower lip closes against the teeth. Many speakers close both lips first. Between [m] and [p͡f], as in *Strumpf*, the mouth stays shut. Unstressed vowels are not reduced further, because the [targets](vowels.md#german-vowels) are medians over stressed and unstressed vowels.
+
+**French has no word stress.** Its last syllable is longer instead. [Kehoe (2022)](https://doi.org/10.1177/00238309211030312) (tables read, article found through PubMed) had French speakers name pictures with two-syllable words. In adults the last syllable averaged 1.77 times the first (166 and 96 ms). Our syllables are much slower, and we match only the ratio: a last vowel of 400 ms and a clock 1.35 times as fast before it give 1.77. French vowels are not reduced, and typed stress marks change nothing.
+
+**Japanese has no stress.** See [below](#6-japanese-beats).
+
+Secondary stress counts as stress. If no syllable is marked, none is reduced. Stress does not yet change pitch or loudness, which speakers also use.
+
+## 4. Spanish *b d g*
+
+[Parrell (2011)](https://doi.org/10.1515/labphon.2011.016) (read in full) recorded lip movement in Spanish /p/ and /b/. He proposed that /b/ does not have two versions. It has one target, only just past contact, and between vowels it is too short to get there. In his TaDA simulations a target 0.5 mm past contact stayed open at 80 ms and closed at 200 ms.
+
+DANCE uses that account. [b d ɡ] and [β̞ ð̞ ɣ̞] share one target, 0.5 mm past contact, against 3 mm for the lips in /p/. Only the length differs: 180 ms at the start of a word, 90 between vowels (80 for *g*), all before stress. After a nasal the closure simply continues. The *b* and *d* of *boda* show both cases.
+
+**Try it.** Type *nada* and stretch the [ð̞]. It closes.
+
+| What follows without being built in | |
+| --- | --- |
+| Tighter in a stressed syllable | [aˈβ̞a] narrows to 19 mm², [ˈa.β̞a] to 68. Studies cited by Parrell report the same direction |
+| Tighter next to a close vowel | [ˈi.β̞i] narrows to 26 mm². For *g*, a study cited by Parrell found more closure in *aga* than *ugu*, so this may be wrong |
+
+**Not from Parrell.** He measured only the lips, and we extend the account to the tongue. The spelling rule still decides which length a sound gets, so where softening happens is given, not predicted. His /b/ averaged 72 ms between vowels.
+
+## 5. French nasal vowels
+
+In [ɑ̃ ɛ̃ ɔ̃ œ̃] the nose opens, and the tongue and lips change too. [Delvaux (2007)](https://hdl.handle.net/20.500.12907/11641), a manuscript read in full, measured both with MRI and sound in four speakers of Belgian French. The postures follow those measurements: see the [vowel chart notes](vowels.md#nasal-vowels).
+
+- **The nose** opens as far as in a nasal consonant. Delvaux found the same opening for all four vowels, and nearly the same for oral vowels spoken with the nose open.
+- **It opens when the consonant before is over,** so *bon* does not begin like *mon*, and starts to shut 60 ms before the next one (both *ours*). It stays open beside a nasal consonant.
+- **Schwa** is rounded, halfway between /ø/ and /œ/, as in [Articulatory setting](setting.md).
+- **Any vowel** can carry the nasal mark in typed IPA. Without a posture of its own, it keeps the oral one.
+- **This is one accent.** Speakers of Québec French shape [ɛ̃] in the opposite way ([Carignan 2011](https://discovery.ucl.ac.uk/10152459/1/Carignan_ICPhS_2011.pdf)).
+
+## 6. Japanese beats
+
+Each vowel starts a whole number of beats after the one before. *っ*, *ん*, and the second half of a long vowel each fill one beat. Consonants start with their vowel, as in the other languages.
+
+| Value | Basis |
+| --- | --- |
+| A beat lasts 162 ms | The slow rate of eight speakers in [Lee (2015)](https://discovery.ucl.ac.uk/id/eprint/1470249/1/Submmission.pdf). Their normal rate was 118 |
+| Consonants last .66 to .95 of their usual length | *Ours*, so that a single closure takes the share measured below |
+| A long consonant closes one beat earlier | *Ours* |
+| [j] after a consonant starts 45 ms later | *Ours* |
+
+| Comparison | Measured | Model | |
+| --- | --- | --- | --- |
+| Closure as a share of its beats, single | .22 | .22 | Set |
+| The same, long | .45 | .48 | Follows from the extra beat |
+| Long vowel against short | 2.9 (2.6 to 3.4) | 3.0 | Not set |
+| Words with *っ*, *ん*, a long vowel, or another kana | About the same length | The same | Built in |
+
+The first two and the last are from Hirata & Amano ([2010](https://www.isca-archive.org/interspeech_2010/hirata10_interspeech.pdf)), four speakers. The vowels are from Nishi et al. ([2008](https://doi.org/10.1121/1.2931949), tables read; according to PubMed a correction appeared in 2010, which we have not read), four men. We compare the voiced time in [te.te] and [teː.te], 81 and 245 ms.
+
+The last vowel lasts at least 250 ms after the consonant before it (*ours*). Shepherd ([2008](https://dornsife.usc.edu/ling/wp-content/uploads/sites/50/2023/09/2008_1_Shepherd.pdf)) found vowels 1.3 to 2.1 times as long before a pause in four speakers. Vowels use [Japanese postures](vowels.md#japanese-vowels). Pitch has [its own page](pitch.md).
+
+## 7. Gestures
+
+- **Vowels** use the postures of the [vowel chart](vowels.md).
+- **Stops and nasals of the tongue** close with the same slit as an affricate, 1.5 mm past contact, so contact does not depend on the vowels around it. This differs from **Add** in the score editor, which searches for a tongue target.
+- **/l ɹ j w/** use the whole postures of the [consonant chart](consonants.md). In /l/ the sides open to 30 mm².
+- **[c ɟ]** close at the place of [ɲ]. **[ʎ]** has the tongue of /j/ with contact behind the teeth ridge and open sides. **[ɥ]** has the tongue of /j/ with rounded lips. All are *ours*.
+- **The jaw** stays with the vowel in /l ʎ/, as in the other tongue tip sounds. Before this, /l/ after [o] shut the rounded lips for a moment, as in *sol*.
+- **The tap** is one brief contact. **The trill** is four contacts, 36 ms apart or close to it. The beat is imposed. It does not come from the air, as it would in a speaker.
+- **Glottis.** Aspirated stops open it 55 ms after the closure begins. Plain ones open it 3.7 mm for the first 70 ms, so voicing can start soon after release (*ours*).
+- **Breath.** Lung pressure rises as the first sound forms and falls after the last. Without this the model voices the resting tract, which sounds like an extra vowel. Older scores have no breath gesture and keep constant pressure, so *pie* and *spy* are unchanged.
+
+## 8. What we checked
+
+`node tests/text.cjs` checks:
+
+- 30 Spanish, 10 English, 23 Greek, and 12 French spellings against pronunciations written by hand
+- that writing and reading IPA agree, for every 97th word in both dictionaries
+- that every link settles where the analysis says it should, for every 388th English and 970th French word
+- that the nose is shut during [b] and open in the vowel of *bombe*, and that each nasal vowel is near its target
+- the Greek and French ratios above
+- in 34 words, that each stop, nasal, affricate, and tap closes the airway, each vowel is voiced for over 60 ms, and nothing is voiced before or after the word
+- that Spanish [β̞ ð̞ ɣ̞] leave a gap, close when the same gesture lasts 200 ms, and are tighter with stress
+- that stressed vowels are 1.2 to 1.4 times as long, and unstressed ones nearer to the middle
+- that full breath gives exactly the old air pressure, breath noise, and hiss. Only the start of the voice differs, because it begins from silence
+
+`node tests/german.cjs` checks 17 German spellings, the endings, the vowels, 12 words from start to sound, and the two ratios above.
+
+`node tests/japanese.cjs` checks kana spellings, beats, the comparisons above, and pitch.
+
+## Limits
+
+- **Pitch is flat,** except in Japanese.
+- **The same stress rule for English and Spanish.** Reviews describe a larger stress difference in English. Here it differs only through its [ə].
+- **No lengthening at the end of a word,** except in French and Japanese, although speakers do this. In German, Samlowski et al. measured 229 ms for prefixes at the end of a phrase, against 140.
+- **Shared sounds are the same in every language.** Greek and Spanish /e o/ use the close-mid postures. Greek /s/ and French /t d/ are not adjusted.
+- **Greek /i u/ keep their voice** without stress, although speakers often lose it.
+- **Slow and careful.** Two cycles per second is slower than conversation. It leaves room for vowels in closed syllables.
+- **No blending rule between sounds.** English /l/ is the same at both ends of a word, and nasals do not spread beyond their own 50 ms.
+- **One word at a time.** Four consonants cannot begin a syllable.
+- **Not compared with TaDA** or with recordings. See the [coverage list](tada.md).

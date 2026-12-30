@@ -41,7 +41,18 @@ const Vowels=(()=>{
     source:sources.find(([s])=>s.includes(symbol))?.[1]??'Catford 2001',
     name:height+' '+back+(rounded===null?'':rounded?' rounded':' unrounded')+' vowel',
     posture:{jaw,root,body,place,front,tip:0,blade:145,lip,extension}}));
-  const find=symbol=>list.find(v=>v.symbol===symbol);
+  // French nasal vowels, fitted to measured differences from the oral vowels: see docs/vowels.md. They are not on the chart.
+  // Symbol, oral vowel, reference F1 and F2 with the nose shut, then jaw, root, body, place, front, lip and extension.
+  const nasals=[
+    ['ɑ\u0303','a',866,1172, 7,-8,9,76,1,5,2],
+    ['ɛ\u0303','ɛ',767,1494, 6,-5,16,101,9,4,0],
+    ['ɔ\u0303','ɔ',448,749, 4,1,14,70,11,10,2],
+    ['œ\u0303','œ',710,1492, 7,-4,4,96,0,5,3]
+  ].map(([symbol,oral,f1,f2,jaw,root,body,place,front,lip,extension])=>({symbol,oral,nasal:true,rounded:extension>0,reference:[f1,f2],
+    source:'Delvaux 2007',name:'nasal vowel',posture:{jaw,root,body,place,front,tip:0,blade:145,lip,extension}}));
+  const find=symbol=>list.find(v=>v.symbol===symbol)??nasals.find(v=>v.symbol===symbol);
+  // French schwa is rounded: halfway between /ø/ and /œ/, as in docs/setting.md.
+  const frenchSchwa={symbol:'ə',name:'French schwa',posture:Object.fromEntries(Object.entries(find('ø').posture).map(([k,x])=>[k,Math.round((x+find('œ').posture[k])/2)]))};
   function measure(geometry,v){
     const tract=geometry.shape(v.posture), formants=geometry.resonances(tract.areas,2);
     // The lips are listed separately, so describe the narrowest point behind them.
@@ -66,6 +77,30 @@ const Vowels=(()=>{
     const sections=Math.round((lengths[0]+lengths[1])/2/geometry.dx);
     return {from,to,reach,last,sections,postures,frames:postures.map(p=>geometry.measure(p,sections))};
   }
-  return {MODEL,HOLD,list,find,measure,merged,move};
+  // Japanese vowels, fitted to the long vowels of four men (Nishi et al. 2008, citation form). See docs/vowels.md.
+  const japanese=[['i',295,2243, -1,8,13,121,0,0,0],['e',443,1982, 2,8,16,108,1,0,0],['a',709,1175, 3,-8,12,80,6,5,0],['o',423,732, 4,-5,16,85,9,9,3],['ɯ',322,1139, -1,7,15,92,0,3,0]]
+    .map(([symbol,f1,f2,jaw,root,body,place,front,lip,extension])=>({symbol,name:'Japanese '+symbol,reference:[f1,f2],source:'Nishi et al. 2008',posture:{...find(symbol).posture,jaw,root,body,place,front,lip,extension}}));
+  // Pitch of a tone in semitones, one value per ms. `levels` are Chao's, from 1 (low) to 5 (high), 3 semitones apart (ours).
+  // Pitch starts at the first level and moves to each later one like a pitch gesture in a score: see docs/pitch.md.
+  const TONE=3, SPEED=19;
+  function tone(levels,ms){
+    if(!levels.length||levels.some(l=>!(l>=1&&l<=5))||!(ms>=1))throw RangeError('Invalid tone');
+    const at=l=>(l-3)*TONE,n=levels.length-1,w=SPEED/1000,out=[];let x=at(levels[0]),v=0;
+    for(let t=0;t<=ms;t++){
+      out.push(x);
+      const to=at(levels[Math.min(n,Math.floor(n*(t/ms)+.85))]),d=x-to,b=v+w*d,e=Math.exp(-w); // Exact step of a critically damped spring.
+      x=to+(d+b)*e;v=(v-w*b)*e;
+    }
+    return out;
+  }
+  // German vowels in read speech: medians of twelve recordings of men (Pätzold & Simpson 1997, Table 2b). The same search as for
+  // the Japanese ones. ː marks a long vowel. /aː/ and /a/ differ mostly in length, and so do their targets here.
+  const german=[['iː',290,1986,-1,8,14,115,0,1,0],['ɪ',343,1803,0,-8,15,121,0,0,0],['yː',310,1505,0,8,13,122,3,3,3],['ʏ',374,1431,-1,-6,12,115,2,4,1],
+    ['eː',372,1879,1,6,16,107,0,1,0],['ɛ',498,1639,-1,-3,9,108,2,2,0],['øː',375,1458,2,2,16,118,0,3,3],['œ',437,1504,3,8,-2,121,0,8,2],
+    ['aː',639,1225,1,-10,12,88,3,5,0],['a',608,1309,4,-1,16,94,7,5,0],['oː',380,907,4,5,16,95,9,10,3],['ɔ',506,1060,6,-2,12,85,12,10,3],
+    ['uː',309,961,2,7,12,86,2,8,3],['ʊ',382,1058,1,5,12,66,6,4,3],['ɐ',503,1372,4,2,16,92,1,5,0],['ə',370,1521,1,5,16,101,0,3,0]]
+    .map(([symbol,f1,f2,jaw,root,body,place,front,lip,extension])=>({symbol,reference:[f1,f2],source:'Pätzold & Simpson 1997',
+      posture:{jaw,root,body,place,front,tip:0,blade:145,lip,extension}}));
+  return {MODEL,HOLD,german,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

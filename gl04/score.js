@@ -3,28 +3,34 @@
 // the score editor (gl06), but the gestures belong to the score engine. See docs/tract-link.md.
 const ScoreEditor=(()=>{
   const STEP=5, SHORTEST=20, LONGEST=3000;
-  const L=typeof TractLink==='undefined'?null:TractLink;
-  const names={POSE:'Posture',FRIC:'Fricative',LC:'Lips',TTE:'Tongue tip',TBH:'Tongue height',TBF:'Tongue front',NAS:'Nose',GLW:'Glottis'};
+  const L=typeof TractLink!=='undefined'?TractLink:require('./link.js');
+  const names={POSE:'Posture',FRIC:'Consonant',LC:'Lips',TTE:'Tongue tip',TBH:'Tongue height',TBF:'Tongue front',NAS:'Nose',GLW:'Glottis',BREATH:'Breath',PITCH:'Pitch'};
+  const unit=g=>g.task==='PITCH'?' semitones':' mm', signed=x=>(x>0?'+':x<0?'−':'')+Math.abs(x);
   // Consonants as gestures: the closing task, its region in the tract, and what the nose or glottis adds.
   const consonants={p:['LC',3,'GLW'],b:['LC',3],m:['LC',3,'NAS'],t:['TTE',2,'GLW'],d:['TTE',2],n:['TTE',2,'NAS'],k:['TBH',1,'GLW'],'ɡ':['TBH',1],'ŋ':['TBH',1,'NAS']};
-  const colors={FRIC:'var(--rose,#953b61)',POSE:'var(--blue,#4c5f9e)',NAS:'var(--accent)',LC:'var(--accent)',TBH:'var(--gold)',TBF:'var(--violet,#7a4a9a)',TTE:'var(--rose,#953b61)',GLW:'var(--mute)'};
+  const colors={FRIC:'var(--rose,#953b61)',POSE:'var(--blue,#4c5f9e)',NAS:'var(--accent)',LC:'var(--accent)',TBH:'var(--gold)',TBF:'var(--violet,#7a4a9a)',TTE:'var(--rose,#953b61)',GLW:'var(--mute)',PITCH:'var(--violet,#7a4a9a)'};
   // Displacement limits in mm. Negative values open the lips or move the tongue down or back.
-  const limits={LC:[-6,14],TBH:[-15,26],TBF:[-12,12],TTE:[-15,26],GLW:[-2,12],NAS:[0,20]};
+  const limits={LC:[-6,14],TBH:[-15,26],TBF:[-12,12],TTE:[-15,26],GLW:[-2,12],NAS:[0,20],BREATH:[0,1],PITCH:[-12,12]};
   const range=(task,target=0)=>{const [a,b]=limits[task]??[-20,20];return [Math.min(a,target),Math.max(b,target)]};
   // An empty score. Its lips and tongue let go faster than in *pie*, and the upper lip moves less: our choices.
   function blank(score){
-    const s=L.extend({...structuredClone(score),title:'Blank score',gestures:[]});
+    const s=L.extend({...structuredClone(score),title:'Blank score',gestures:[]}),pitched=L.withPitch(s);
+    s.articulators=pitched.articulators;s.tasks=pitched.tasks;
     for(const a of s.articulators){if(/^(UL|LL|TT|TB|TBX|GLO)$/.test(a.id))a.omega=50;if(a.id==='UL')a.cost=4}
     return s;
   }
   // Postures and fricatives are groups. An id such as pose1_jaw or fri2_4_jaw gives the group first.
   const groupOf=g=>/^(pose\d+|fri\d+_\d+)_\w+$/.exec(g.id)?.[1], isFric=g=>/^fri\d+_\d+_/.test(g.id);
   const isPose=g=>!!L.poseOf(g.id), laneOf=g=>isPose(g)?'POSE':isFric(g)?'FRIC':g.task;
-  // Saved files name a sound by its place in this list, so new sounds go at the end.
-  const glottal={h:8,'ɦ':2}, first=20, hisses=(L?.fricatives??[]).map(f=>f.symbol), blends=(L?.affricates??[]).map(c=>c.symbol);
-  const sounds=[...hisses.slice(0,first),...Object.keys(glottal),...hisses.slice(first),...blends];
+  const glottal={h:8,'ɦ':2,'ʔ':-2}, blends=(L?.affricates??[]).map(c=>c.symbol), sounds=L?.sounds??[];
+  const others={l:110,'ɹ':120,j:120,w:120,'ɾ':50,r:130,'ɲ':111,'β̞':90,'ð̞':90,'ɣ̞':80,c:111,'ɟ':111,'ʎ':110,'ɥ':120,'ɴ':111,'ʔ':90}, hissing=sounds.filter(c=>!blends.includes(c)&&!L.extras.includes(c));
+  const kinds={l:'Approximant','ɹ':'Approximant',j:'Approximant',w:'Approximant','ɾ':'Tap',r:'Trill','ɲ':'Nasal','β̞':'Approximant','ð̞':'Approximant','ɣ̞':'Approximant','ʎ':'Approximant','ɥ':'Approximant','ɴ':'Nasal','ʔ':'Stop'};
+  const kindOf=s=>blends.includes(s)?'Affricate':kinds[s]??(L.extras.includes(s)?'ŋnm'.includes(s)?'Nasal':'Stop':hissing.includes(s)?'Fricative':'Consonant');
   // The vowel whose posture this is, if any.
-  const vowelOf=p=>Vowels.list.find(v=>L&&Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
+  const vowels=typeof Vowels==='undefined'?[]:[...Vowels.list,...Vowels.nasals];
+  const vowelOf=p=>vowels.find(v=>L&&Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
+  const vowelNear=p=>vowelOf(p)??vowels.find(v=>[L.REDUCE,.12].some(by=>{const r=L.reduce(v.posture,Vowels.find('ə').posture,by);return Object.keys(L.parts).every(k=>r[k]===p[k])}))??
+    [Vowels.frenchSchwa,...Vowels.japanese,...Vowels.german].find(v=>Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
   const $=id=>document.getElementById(id);
   const copy=x=>structuredClone(x);
   // apply(score, preview) runs a score and shows it, or throws and leaves the page unchanged.
@@ -75,21 +81,25 @@ const ScoreEditor=(()=>{
       g.off=g.on+duration;g.ramp=Math.min(g.ramp,duration/2);
     }
     const label=g=>{
-      if(isPose(g)){const v=vowelOf(L.readPose(mates(g)));return v?'/'+v.symbol+'/':'posture'}
+      if(isPose(g)){const v=vowelNear(L.readPose(mates(g)));return v?'/'+v.symbol+'/':'posture'}
+      if(g.task==='BREATH')return 'breath';
+      if(g.task==='PITCH')return signed(g.target);
+      if(/^voiceless\d/.test(g.id))return 'voiceless';
+      if(/^nose\d/.test(g.id))return 'open';
       const f=/^(?:fri|air)\d+_(\d+)/.exec(g.id);if(f)return sounds[f[1]]??'fricative';
-      const c=/^con\d+_(\d+)/.exec(g.id);if(c)return Object.keys(consonants)[c[1]]??g.target+' mm';
+      const c=/^con\d+_(\d+)/.exec(g.id);if(c)return [...Object.keys(consonants),'β̞'][c[1]]??g.target+' mm';
       const was=original.gestures.find(o=>o.id===g.id);
       return was&&was.target===g.target&&was.task===g.task?g.id.replace(/^[a-z]+_/i,'').replace(/_/g,' '):g.target+' mm';
     };
     function lanes(){
       const box=$('lanes'),end=last(),wide=box.clientWidth-94;
-      const have=new Set(score.tasks.map(t=>t.id.startsWith('P_')?'POSE':/^S[01]_/.test(t.id)?'FRIC':t.id));
+      const have=new Set(score.tasks.map(t=>t.id.startsWith('P_')?'POSE':/^S\d_/.test(t.id)?'FRIC':t.id));
       const shown=[...Object.keys(names).filter(id=>have.has(id)),...[...have].filter(id=>!names[id])]
         .filter(id=>!locked||score.gestures.some(g=>laneOf(g)===id)).map(id=>({id}));
       box.replaceChildren(...shown.map(task=>{
         const lane=document.createElement('div'),levels=[],name=names[task.id]??task.id;
         lane.className='lane';lane.innerHTML='<span></span><div></div>';lane.firstChild.textContent=name;
-        const kind=g=>task.id==='FRIC'&&blends.includes(label(g))?'Affricate':name;
+        const kind=g=>task.id==='FRIC'?kindOf(label(g)):name;
         const row=lane.lastChild,pos=(on,off)=>'left:'+100*on/end+'%;width:'+100*(Math.min(end,off)-on)/end+'%;';
         score.gestures.map((g,i)=>[g,i]).filter(([g])=>laneOf(g)===task.id&&mates(g)[0]===g).sort(([a],[b])=>a.on-b.on).forEach(([g,i])=>{
           const {on,off}=span(mates(g));
@@ -102,9 +112,9 @@ const ScoreEditor=(()=>{
           const b=document.createElement('button'),length=Math.round(off-on);
           b.className='gesture'+(i===pick?' picked':'');b.dataset.gesture=i;
           b.style.cssText='--c:'+(colors[task.id]??'var(--accent)')+';'+top+pos(on,off);
-          b.title=kind(g)+' · '+label(g)+' · '+Math.round(on)+' ms · '+length+' ms long'+(groupOf(g)?'':' · '+g.target+' mm');
+          b.title=kind(g)+' · '+label(g)+' · '+Math.round(on)+' ms · '+length+' ms long'+(groupOf(g)||g.task==='BREATH'?'':' · '+(g.task==='PITCH'?signed(g.target):g.target)+unit(g));
           b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',i===pick);
-          const text=label(g);b.textContent=wide*length/end>text.length*7+16?text:'';
+          const text=label(g);b.textContent=wide*length/end>text.replace(/\p{M}/gu,'').length*7+13?text:'';
           if(!locked)b.append(document.createElement('i'));
           bind(b,i,wide);row.append(b);
         });
@@ -147,12 +157,13 @@ const ScoreEditor=(()=>{
     function draw(){
       const g=score.gestures[pick],off=!g||!!locked;
       lanes();
-      $('gestureName').textContent=g?(isFric(g)&&blends.includes(label(g))?'Affricate':names[laneOf(g)]??g.task)+' · '+label(g):'No gesture selected';
+      $('gestureName').textContent=g?(isFric(g)?kindOf(label(g)):names[laneOf(g)]??g.task)+' · '+label(g):'No gesture selected';
       const posed=!!g&&isPose(g),whole=!!g&&!!groupOf(g);
       $('gTask').parentNode.hidden=$('gTarget').parentNode.hidden=whole;$('gVowel').parentNode.hidden=!posed;
       for(const id of ['gTask','gVowel','gOn','gLong','gTarget','gOmega','gCopy','gRemove'])$(id).disabled=off;
       $('gAdd').disabled=$('gWhat').disabled=$('gLength').disabled=!!locked;
-      $('gTask').replaceChildren(...score.tasks.filter(t=>!/^(P|S[01])_/.test(t.id)).map(t=>new Option(names[t.id]??t.id,t.id)));
+      $('gTask').replaceChildren(...score.tasks.filter(t=>!/^(P|S\d)_/.test(t.id)).map(t=>new Option(names[t.id]??t.id,t.id)));
+      $('gUnit').textContent=g?.task==='PITCH'?'semitones':'mm';
       if(g){
         const [lo,hi]=range(g.task,g.target);
         if(posed)$('gVowel').value=vowelOf(L.readPose(mates(g)))?.symbol??'';else if(!whole)$('gTask').value=g.task;
@@ -184,18 +195,20 @@ const ScoreEditor=(()=>{
     // One menu adds everything: a vowel, a consonant, or a single gesture, all at the time cursor.
     const group=(name,items)=>{const o=document.createElement('optgroup');o.label=name;o.append(...items.map(([v,t])=>new Option(t,v)));return o};
     $('gWhat').replaceChildren(
-      group('Vowel',Vowels.list.map(v=>['v:'+v.symbol,v.symbol+' '+v.name])),
+      group('Vowel',vowels.map(v=>['v:'+v.symbol,v.symbol+' '+v.name])),
       group('Consonant',Object.keys(consonants).map(c=>['c:'+c,c])),
-      group('Fricative',sounds.filter(c=>!blends.includes(c)).map(c=>['f:'+c,c])),
+      group('Fricative',hissing.map(c=>['f:'+c,c])),
       group('Affricate',blends.map(c=>['a:'+c,c])),
-      group('Single gesture',Object.keys(names).filter(k=>k!=='POSE'&&k!=='FRIC').map(k=>['g:'+k,names[k]])));
-    $('gVowel').replaceChildren(new Option('Custom',''),...Vowels.list.map(v=>new Option(v.symbol+' '+v.name,v.symbol)));
+      group('Other consonant',Object.keys(others).map(c=>['o:'+c,c])),
+      group('Single gesture',Object.keys(names).filter(k=>k!=='POSE'&&k!=='FRIC'&&k!=='BREATH').map(k=>['g:'+k,names[k]])));
+    $('gVowel').replaceChildren(new Option('Custom',''),...vowels.map(v=>new Option(v.symbol+' '+v.name,v.symbol)));
     const push=(task,target,on,long,id=fresh())=>{const g={id,task,target,omega:50,zeta:1,weight:1,on:0,off:100,ramp:10};place(g,on,long);score.gestures.push(g);return g};
     const freshPose=()=>{let n=1;while(score.gestures.some(g=>L.poseOf(g.id)?.[1]==='pose'+n))n++;return n};
     $('gAdd').onclick=()=>{
-      const kind=$('gWhat').value.slice(0,2),what=$('gWhat').value.slice(2),t=+$('time').value,long={'v:':300,'c:':111,'f:':200,'a:':231}[kind]??100;
+      const kind=$('gWhat').value.slice(0,2),what=$('gWhat').value.slice(2),t=+$('time').value,long={'v:':300,'c:':111,'f:':200,'a:':231,'o:':others[what]}[kind]??100;
       commit(snapshot(),()=>{
         if(kind!=='g:'||!score.tasks.some(x=>x.id===what))score=L.extend(score);
+        if(what==='PITCH')score=L.withPitch(score);
         // Make room at the end, so a late addition keeps its place.
         score.duration_ms=Math.min(LONGEST,Math.max(last(),t+long+150));
         let g;
@@ -205,6 +218,7 @@ const ScoreEditor=(()=>{
           const n=freshPose(),all=L.pose(n,Vowels.find(what).posture,0,300);
           for(const m of all)place(m,t,300);
           score.gestures.push(...all);g=all[0];
+          if(Vowels.find(what).nasal){let k=1;while(score.gestures.some(g=>g.id==='nose'+k+'v'))k++;push('NAS',10,t,300,'nose'+k+'v')}
         }else if(kind==='c:'){
           const [task,region,extra]=consonants[what];
           let n=1;while(score.gestures.some(g=>g.id.startsWith('con'+n+'_')))n++;
@@ -225,7 +239,14 @@ const ScoreEditor=(()=>{
             const open=blend?blend.glottis:L.fricatives.find(f=>f.symbol===what).voiced?null:[0,200];
             if(open)push('GLW',8,g.on+open[0],open[1],'air'+n+'_'+i);
           }
-        }else g=push(what,{LC:13,GLW:8,NAS:10}[what]??8,t,100);
+        }else if(kind==='o:'){
+          const n=1+Math.max(0,...score.gestures.map(g=>+(/^(?:fri|air|con)(\d+)_/.exec(g.id)?.[1]??0)));
+          const all=what==='β̞'?[{...L.segment('x',what,0,long)[0],id:'con'+n+'_9'}]:L.segment('fri'+n+'_'+sounds.indexOf(what),what,0,long);
+          score=L.extendWith(score,all);arrange(all,times(all),t,long);
+          score.gestures.push(...all);g=all[0];
+          if(what==='ɲ'||what==='ɴ')push('NAS',10,g.on-50,long+100);
+        }else if(what==='PITCH'){g=push(what,4,t,300);g.omega=L.PITCH.omega}
+        else g=push(what,{LC:13,GLW:8,NAS:10}[what]??8,t,100);
         pick=score.gestures.indexOf(g);
       });
     };
@@ -282,3 +303,4 @@ const ScoreEditor=(()=>{
   }
   return {attach,blank,names,consonants};
 })();
+if(typeof module!=='undefined')module.exports=ScoreEditor;

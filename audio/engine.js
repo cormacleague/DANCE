@@ -79,10 +79,15 @@ const DanceAudio=(()=>{
     let s=seed>>>0;
     return ()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296-.5};
   }
+  // Cycles of the voice completed by each ms, when its frequency changes. Between two frames it changes in a straight line.
+  const cycles=hz=>{const out=new Float64Array(hz.length);for(let i=1;i<hz.length;i++)out[i]=out[i-1]+(hz[i-1]+hz[i])/2000;return out};
   // Control frames every millisecond. Interpolate areas at each half sample.
+  // `hz` is one frequency, or one for each frame.
   function synth(frames,hz,impulse,flow){
-    if(!Number.isFinite(hz)||hz<70||hz>350||frames.length<2||frames.length>3001)
+    const moving=typeof hz!=='number',list=moving?Array.from(hz??[]):[hz],[low0,high0]=moving?[40,600]:[70,350];
+    if(!list.length||list.some(f=>!Number.isFinite(f)||f<low0||f>high0)||moving&&list.length!==frames.length||frames.length<2||frames.length>3001)
       throw RangeError('Invalid source or duration');
+    const turns=moving&&cycles(list);
     const n=frames[0].length;
     if(n<36||n>52)throw RangeError("Invalid tract length");
     for(const a of frames)if(a.length!==n||!Array.from(a).every(v=>Number.isFinite(v)&&v>0&&v<=2000))
@@ -99,6 +104,11 @@ const DanceAudio=(()=>{
     // Optional section of the teeth, or 0 in frames without a sibilant. A place between two sections is shared between them. The noise then forms there, as a pressure source, not just past the constriction.
     // Optional level of voicing heard through the walls of a closed mouth.
     for(const k of ['teeth','walls'])if(flow?.[k]&&(flow[k].length!==frames.length||!Array.from(flow[k]).every(v=>Number.isFinite(v)&&v>=0)))throw RangeError('Invalid '+k);
+    // Optional pops: a click's pocket of thin air filling when its front closure opens. Each is a short inward flow. Like the
+    // voice source, it enters as the rate of change of flow.
+    // {ms, at, level, width}, with its center time, section, size and length in ms. It is computed at each half sample.
+    const pops=flow?.pops??[];
+    for(const q of pops)if(![q.ms,q.at,q.level,q.width].every(Number.isFinite)||q.width<.05||q.width>10||!Number.isInteger(q.at)||q.at<1||q.at>=n||Math.abs(q.level)>5)throw RangeError('Invalid pop');
     const breath=flow&&noise(500,1),hiss=flow&&noise(1000,2),jets=flow?.teeth&&flat(2);let low=0,lower=0;const soft=1-Math.exp(-2*Math.PI*WALLS/(2*rate));
     const pulse=source();
     const right=new Float64Array(n),left=new Float64Array(n);
@@ -111,9 +121,10 @@ const DanceAudio=(()=>{
       for(let sub=0;sub<2;sub++){
         const t=(k+.5*sub)/rate, ms=t*1000;
         const j=Math.min(frames.length-2,Math.floor(ms)), u=Math.min(1,ms-j);
+        const phase=moving?turns[j]+(list[j]*u+(list[j+1]-list[j])*u*u/2)/1000:t*hz;
         const a=frames[j], b=frames[j+1];
         let area=a[0]+u*(b[0]-a[0]);
-        nextR[0]=.75*left[0]+(impulse ? +(k===0&&sub===0) : .14*pulse((t*hz)%1)*(flow?mix('voice',j,u):1)+(flow?puff*mix('breath',j,u):0));
+        nextR[0]=.75*left[0]+(impulse ? +(k===0&&sub===0) : .14*pulse(phase%1)*(flow?mix('voice',j,u):1)+(flow?puff*mix('breath',j,u):0));
         nextL[n-1]=-.85*right[n-1];
         for(let i=1;i<n;i++){
           const next=a[i]+u*(b[i]-a[i]);
@@ -127,6 +138,7 @@ const DanceAudio=(()=>{
           if(jet){const z=Math.min(n-1,Math.max(flow.at[j]+1,flow.teeth[j])),i=Math.floor(z),f=z-i;nextR[i]+=x*(1-f);nextL[i-1]-=x*(1-f);if(f){nextR[i+1]+=x*f;nextL[i]-=x*f}}
           else{const i=Math.min(n-1,flow.at[j]+1);nextR[i]+=x;nextL[i]+=x}
         }
+        for(const q of pops){const d=(ms-q.ms)/q.width;if(Math.abs(d)<.5){const x=q.level*Math.sin(2*Math.PI*d)/2;nextR[q.at]+=x;nextL[q.at-1]+=x}}
         if(nasal){
           // Three tubes meet at the velum: throat, mouth and nose. The nose starts at the port's area.
           // The waves are of flow, so each tube takes its area times the shared pressure.
@@ -159,7 +171,7 @@ const DanceAudio=(()=>{
         }
         out+=.5*(nasal?right[n-1]+noseR[m-1]:right[n-1]);
         if(flow?.walls){
-          low+=soft*(.14*pulse((t*hz)%1)*mix('voice',j,u)-low);lower+=soft*(low-lower);
+          low+=soft*(.14*pulse(phase%1)*mix('voice',j,u)-low);lower+=soft*(low-lower);
           out+=.5*lower*mix('walls',j,u);
         }
       }

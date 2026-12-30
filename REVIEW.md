@@ -18,7 +18,7 @@ For each finding, give the file and section, how to reproduce it, what you expec
 
 This is where help is needed most. No listener has judged any sound in DANCE.
 
-- Have someone play sounds from the [vowel](https://cormacleague.github.io/DANCE/gl08/) and [consonant](https://cormacleague.github.io/DANCE/gl09/) charts while you look away. Write down what you hear before you check.
+- Have someone play sounds from the [vowel](http://dance.cormacleague.com/gl08/) and [consonant](http://dance.cormacleague.com/gl09/) charts while you look away. Write down what you hear before you check.
 - Report which symbols sound wrong and what they sound like instead. Name your headphones or speakers and the languages you speak.
 - Compare your list with [how far we trust each group](docs/consonants.md). Which rating is too generous?
 - Check whether the text ever treats a formant that was fitted as if it were predicted.

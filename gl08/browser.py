@@ -33,6 +33,23 @@ with sync_playwright() as pw:
     expect(page.locator('#fit')).to_contain_text('does not reach')
     page.get_by_role('button', name='ə, mid central vowel').click()
     expect(page.locator('#fit')).to_be_hidden()
+    # Length, tone, an open nose, and no voice are marked in the symbol. Nasal vowels have their own postures.
+    page.get_by_role('button', name='a, open front unrounded vowel').click()
+    page.select_option('#length', 'long')
+    page.select_option('#tone', '51')
+    expect(page.locator('#symbol')).to_have_text('aː˥˩')
+    with page.expect_download() as dl:
+        page.click('#wav')
+    assert abs(len(dl.value.path().read_bytes())-44-2*round(.32*44100)) <= 2
+    page.check('#voiceless')
+    expect(page.locator('#symbol')).to_have_text('a\u0325ː˥˩')
+    expect(page.locator('#soundNote')).to_contain_text('without voice')
+    page.uncheck('#voiceless')
+    page.select_option('#tone', '')
+    page.select_option('#length', 'hold')
+    page.locator('#nasals button').first.click()
+    expect(page.locator('#symbol')).to_have_text('ɑ\u0303')
+    expect(page.locator('#nose')).to_be_disabled()
     # Move from one vowel to another. The tract, table and formant path follow the sound.
     page.get_by_role('button', name='a, open front unrounded vowel').click()
     page.select_option('#to', 'i')
