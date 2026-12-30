@@ -4,10 +4,11 @@
 const Pronounce=(()=>{
   const fail=m=>{throw new RangeError(m)};
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
-  const consonants=['t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','pʰ','tʰ','kʰ',...'pbmtdnkɡŋɲɾrlɹjwɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦ'];
+  const consonants=['β̞','ð̞','ɣ̞','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','pʰ','tʰ','kʰ',...'pbmtdnkɡŋɲɾrlɹjwɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦ'];
   // Written without a mark, these count as one vowel that glides. Any vowel can also carry the mark ̯ on its second part.
   const pairs=['aɪ','aʊ','ɔɪ','eɪ','oʊ'], GLIDE='\u032f';
-  const isVowel=s=>vowels.includes(s), bare=s=>s.replace('ʰ','');
+  const isVowel=s=>vowels.includes(s), soft={b:'β̞',d:'ð̞','ɡ':'ɣ̞'},
+    bare=s=>Object.keys(soft).find(k=>soft[k]===s)??s.replace('ʰ','');
   // Consonants that may begin a syllable. A longer legal beginning wins.
   const set=text=>new Set(text.split(' '));
   const onsets={
@@ -119,6 +120,12 @@ const Pronounce=(()=>{
     // Written accent, else next to last after a vowel, n or s, else last.
     const n=list.length,open=/[aeiouns]$/.test(w);
     list[given>=0?given:n>1&&open?n-2:n-1].stress=1;
+    // b d g soften unless they start the word or follow a nasal. After l, only d stays a stop.
+    let last='';
+    for(const y of list)for(const part of [y.onset,y.nucleus,y.coda])part.forEach((s,i)=>{
+      if(s in soft&&last&&!'mnŋɲ'.includes(last)&&!(s==='d'&&last==='l'))part[i]=soft[s];
+      last=s;
+    });
     return [write(list)];
   }
   return {vowels,consonants,isVowel,read,write,english,spanish,fromArpa};

@@ -21,11 +21,12 @@ const ScoreEditor=(()=>{
   const groupOf=g=>/^(pose\d+|fri\d+_\d+)_\w+$/.exec(g.id)?.[1], isFric=g=>/^fri\d+_\d+_/.test(g.id);
   const isPose=g=>!!L.poseOf(g.id), laneOf=g=>isPose(g)?'POSE':isFric(g)?'FRIC':g.task;
   const glottal={h:8,'ɦ':2}, blends=(L?.affricates??[]).map(c=>c.symbol), sounds=L?.sounds??[];
-  const others={l:110,'ɹ':120,j:120,w:120,'ɾ':50,r:130,'ɲ':111}, hissing=sounds.filter(c=>!blends.includes(c)&&!L.extras.includes(c));
-  const kinds={l:'Approximant','ɹ':'Approximant',j:'Approximant',w:'Approximant','ɾ':'Tap',r:'Trill','ɲ':'Nasal'};
+  const others={l:110,'ɹ':120,j:120,w:120,'ɾ':50,r:130,'ɲ':111,'β̞':90,'ð̞':90,'ɣ̞':80}, hissing=sounds.filter(c=>!blends.includes(c)&&!L.extras.includes(c));
+  const kinds={l:'Approximant','ɹ':'Approximant',j:'Approximant',w:'Approximant','ɾ':'Tap',r:'Trill','ɲ':'Nasal','β̞':'Approximant','ð̞':'Approximant','ɣ̞':'Approximant'};
   const kindOf=s=>blends.includes(s)?'Affricate':kinds[s]??(L.extras.includes(s)?'ŋnm'.includes(s)?'Nasal':'Stop':hissing.includes(s)?'Fricative':'Consonant');
   // The vowel whose posture this is, if any.
   const vowelOf=p=>Vowels.list.find(v=>L&&Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
+  const vowelNear=p=>vowelOf(p)??Vowels.list.find(v=>{const r=L.reduce(v.posture,Vowels.find('ə').posture);return Object.keys(L.parts).every(k=>r[k]===p[k])});
   const $=id=>document.getElementById(id);
   const copy=x=>structuredClone(x);
   // apply(score, preview) runs a score and shows it, or throws and leaves the page unchanged.
@@ -76,16 +77,17 @@ const ScoreEditor=(()=>{
       g.off=g.on+duration;g.ramp=Math.min(g.ramp,duration/2);
     }
     const label=g=>{
-      if(isPose(g)){const v=vowelOf(L.readPose(mates(g)));return v?'/'+v.symbol+'/':'posture'}
+      if(isPose(g)){const v=vowelNear(L.readPose(mates(g)));return v?'/'+v.symbol+'/':'posture'}
       if(g.task==='BREATH')return 'breath';
+      if(/^nose\d/.test(g.id))return 'open';
       const f=/^(?:fri|air)\d+_(\d+)/.exec(g.id);if(f)return sounds[f[1]]??'fricative';
-      const c=/^con\d+_(\d+)/.exec(g.id);if(c)return Object.keys(consonants)[c[1]]??g.target+' mm';
+      const c=/^con\d+_(\d+)/.exec(g.id);if(c)return [...Object.keys(consonants),'β̞'][c[1]]??g.target+' mm';
       const was=original.gestures.find(o=>o.id===g.id);
       return was&&was.target===g.target&&was.task===g.task?g.id.replace(/^[a-z]+_/i,'').replace(/_/g,' '):g.target+' mm';
     };
     function lanes(){
       const box=$('lanes'),end=last(),wide=box.clientWidth-94;
-      const have=new Set(score.tasks.map(t=>t.id.startsWith('P_')?'POSE':/^S[01]_/.test(t.id)?'FRIC':t.id));
+      const have=new Set(score.tasks.map(t=>t.id.startsWith('P_')?'POSE':/^S\d_/.test(t.id)?'FRIC':t.id));
       const shown=[...Object.keys(names).filter(id=>have.has(id)),...[...have].filter(id=>!names[id])]
         .filter(id=>!locked||score.gestures.some(g=>laneOf(g)===id)).map(id=>({id}));
       box.replaceChildren(...shown.map(task=>{
@@ -106,7 +108,7 @@ const ScoreEditor=(()=>{
           b.style.cssText='--c:'+(colors[task.id]??'var(--accent)')+';'+top+pos(on,off);
           b.title=kind(g)+' · '+label(g)+' · '+Math.round(on)+' ms · '+length+' ms long'+(groupOf(g)||g.task==='BREATH'?'':' · '+g.target+' mm');
           b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',i===pick);
-          const text=label(g);b.textContent=wide*length/end>text.length*7+16?text:'';
+          const text=label(g);b.textContent=wide*length/end>text.replace(/\p{M}/gu,'').length*7+13?text:'';
           if(!locked)b.append(document.createElement('i'));
           bind(b,i,wide);row.append(b);
         });
@@ -154,7 +156,7 @@ const ScoreEditor=(()=>{
       $('gTask').parentNode.hidden=$('gTarget').parentNode.hidden=whole;$('gVowel').parentNode.hidden=!posed;
       for(const id of ['gTask','gVowel','gOn','gLong','gTarget','gOmega','gCopy','gRemove'])$(id).disabled=off;
       $('gAdd').disabled=$('gWhat').disabled=$('gLength').disabled=!!locked;
-      $('gTask').replaceChildren(...score.tasks.filter(t=>!/^(P|S[01])_/.test(t.id)).map(t=>new Option(names[t.id]??t.id,t.id)));
+      $('gTask').replaceChildren(...score.tasks.filter(t=>!/^(P|S\d)_/.test(t.id)).map(t=>new Option(names[t.id]??t.id,t.id)));
       if(g){
         const [lo,hi]=range(g.task,g.target);
         if(posed)$('gVowel').value=vowelOf(L.readPose(mates(g)))?.symbol??'';else if(!whole)$('gTask').value=g.task;
@@ -229,8 +231,8 @@ const ScoreEditor=(()=>{
             if(open)push('GLW',8,g.on+open[0],open[1],'air'+n+'_'+i);
           }
         }else if(kind==='o:'){
-          const n=1+Math.max(0,...score.gestures.map(g=>+(/^(?:fri|air)(\d+)_/.exec(g.id)?.[1]??0)));
-          const all=L.segment('fri'+n+'_'+sounds.indexOf(what),what,0,long);
+          const n=1+Math.max(0,...score.gestures.map(g=>+(/^(?:fri|air|con)(\d+)_/.exec(g.id)?.[1]??0)));
+          const all=what==='β̞'?[{...L.segment('x',what,0,long)[0],id:'con'+n+'_9'}]:L.segment('fri'+n+'_'+sounds.indexOf(what),what,0,long);
           score=L.extendWith(score,all);arrange(all,times(all),t,long);
           score.gestures.push(...all);g=all[0];
           if(what==='ɲ')push('NAS',10,g.on-50,long+100);

@@ -35,7 +35,7 @@ const TractLink=(()=>{
     .flatMap(([place,pair])=>[...pair].map((symbol,i)=>({symbol,place,voiced:!!i,part:'S'+i+'_'+place})));
   // In a lateral fricative the tongue tip stays in contact, and a second part opens the sides of the tongue.
   for(const [i,symbol] of [...'ɬɮ'].entries())fricatives.push({symbol,place:'lateral',voiced:!!i,part:'S'+i+'_lateral',side:'S'+i+'_side'});
-  const own=f=>[f.part,...(f.side?[f.side]:[])], BESIDE='S1_beside', noisy=new Set([...fricatives.flatMap(own),BESIDE]);
+  const own=f=>[f.part,...(f.side?[f.side]:[])], BESIDE='S1_beside', noisy=new Set([...fricatives.flatMap(own),BESIDE,'S2_dental','S2_velar']);
   // An affricate closes at the place of its fricative, then opens into it. Times are those of the consonant chart.
   const SHUT=111, HISS=120, LIGHT=-1.5, SIDES=14;
   const affricates=Object.entries({'t͡s':'s','d͡z':'z','t͡ʃ':'ʃ','d͡ʒ':'ʒ','ʈ͡ʂ':'ʂ','ɖ͡ʐ':'ʐ','t͡ɬ':'ɬ','d͡ɮ':'ɮ','t͡sʰ':'s','t͡ʃʰ':'ʃ','ʈ͡ʂʰ':'ʂ','t͡ɬʰ':'ɬ'})
@@ -62,6 +62,12 @@ const TractLink=(()=>{
     const [open,where]=depth(s=>gapFor(s,area,p.extension*G.dx)),more=on>1?(on-1)*Math.max(0,depth(()=>LIGHT)[0]-open):0;
     return {at,width,by:Math.min(1,on)*open+more,where,on:Math.min(1,on)};
   }
+  // How far the tongue must move at a place to bring its narrowest point to a given gap.
+  function reachTo(p,{at,width},gap){
+    let by=Infinity;
+    for(let s=at-width;s<=at+width+1e-9;s+=.5)by=Math.min(by,(G.line(p,s).raw-gap)/G.gauss(s,at,width));
+    return Math.max(0,by);
+  }
   // Jaw raising is measured at the lower lip, so its lever is the distance to there.
   const lip=G.measure(G.neutral).rows.find(r=>r.wall>=165), lever=lip.lx-G.hinge.x;
   const angle=raise=>-Math.asin(raise/lever)*180/Math.PI;
@@ -77,8 +83,14 @@ const TractLink=(()=>{
       if(side>.05)p.side=Math.max(p.side??0,side);
       if(on>.001)p.slits=[...(p.slits??[]),{...slit(p,places[f.place],f.voiced?VOICED:SLIT,on),teeth:!!places[f.place].teeth,exact:!!places[f.place].exact}];
     }
+    // Soft stops aim just past contact. Here the strength is the share of the way there, so a short one leaves a gap.
+    for(const [id,place] of Object.entries(SOFT_PARTS)){
+      const on=q[id]??0,{at,width}=places[place];
+      if(on>.001)p.slits=[...(p.slits??[]),{...slit(p,{at,width},0,0),by:on*reachTo(p,places[place],-SOFT),on:0}];
+    }
     // Channels beside the tongue in /l/, as wide as in the consonant chart.
-    if(q[BESIDE]>.01)p.side=Math.max(p.side??0,CHANNEL*Math.min(1,q[BESIDE]));
+    // They shut below a small strength, so that a stop can follow, as in *caldo*.
+    if(q[BESIDE]>.15)p.side=Math.max(p.side??0,CHANNEL*Math.min(1,(q[BESIDE]-.15)/.85));
     return p;
   }
   // Target of each posture part, in the units of its articulator, and back again.
@@ -94,6 +106,9 @@ const TractLink=(()=>{
     for(const [task,part] of [['LC','RND'],['TTE','VT']]){const t=s.tasks.find(t=>t.id===task);if(t)t.map[part]??=1}
     return E.normalize(s);
   }
+  // A vowel without stress stops short of its posture, part of the way to the central vowel. See docs/text.md.
+  const REDUCE=.23;
+  const reduce=(p,center,by=REDUCE)=>Object.fromEntries(Object.keys(p).map(k=>[k,k in center?Math.round(p[k]+by*(center[k]-p[k])):p[k]]));
   // Gestures that hold a posture from `on` to `off`. Speed and edges follow the vowels of *pie*.
   const pose=(n,p,on,off,omega=25)=>Object.keys(parts).map(k=>({id:'pose'+n+'_'+k,task:taskOf(k),target:toPart(k,p[k]),
     omega,zeta:1,weight:1,on,off,ramp:Math.min(20,(off-on)/2)}));
@@ -113,6 +128,9 @@ const TractLink=(()=>{
   // Consonants for whole words. Stops close with the slit part of their place, so contact does not depend on the vowels
   // around them. Gliding sounds take the whole postures of the consonant chart (docs/consonants.md).
   const CHANNEL=30, HOLD=1000, SWIFT=80, BEAT=36;
+  // Spanish /b d ɡ/ aim 0.5 mm past contact (Parrell 2011). Held long, they close. Between vowels they are too short to.
+  const SOFT=.5, SOFT_PARTS={S2_dental:'dental',S2_velar:'velar'}, soft={'β̞':'b','ð̞':'d','ɣ̞':'ɡ'}, FIRM=Object.fromEntries(['alveolar','velar'].map(k=>{
+    const open=gapFor(places[k].at,VOICED,0);return [k,1+(open+SOFT)/(open-LIGHT)]})); // The same target for the parts of a full stop.
   const stops={t:'alveolar',d:'alveolar',n:'alveolar',k:'velar','ɡ':'velar','ŋ':'velar','ɲ':'palatal'};
   const glides={
     'ɹ':{jaw:0,root:-10,body:10,place:72,front:0,tip:14,blade:136,lip:4,extension:3},
@@ -120,13 +138,19 @@ const TractLink=(()=>{
     'l':{jaw:0,root:7,body:16,place:97,front:5,extension:0},
     'w':{jaw:0,root:-10,body:16,place:92,front:0,tip:0,blade:136,lip:7,extension:2}
   };
-  const extras=['p','b','m',...Object.keys(stops),'l','ɹ','j','w','ɾ','r'];
+  const extras=['p','b','m',...Object.keys(stops),'l','ɹ','j','w','ɾ','r',...Object.keys(soft)];
   // The gestures that make one sound's constriction, from `on` for `long` ms. The nose and glottis are separate.
-  function segment(id,symbol,on,long){
+  // `gentle` gives b d ɡ the soft target. `joined` is for one that goes on from a closure, as after a nasal.
+  function segment(id,symbol,on,long,{gentle=symbol in soft,joined=false,beat=BEAT}={}){
+    symbol=soft[symbol]??symbol;
     const off=on+long,f=fricatives.find(f=>f.symbol===symbol),c=affricates.find(c=>c.symbol===symbol);
-    if('pbm'.includes(symbol))return [part(id,'close','LC',13,on,off)];
+    if('pbm'.includes(symbol))return [part(id,'close','LC',gentle?GAP+SOFT:13,on,off)];
     if(symbol in stops){
       const place=stops[symbol],voiced=!'tk'.includes(symbol);
+      // After l, the tip stays where it is and the sides close.
+      if(gentle&&joined==='l')return [part(id,'close','S1_lateral',FIRM.alveolar,on,off),part(id,'side',BESIDE,0,on,off,1,100),...pulls(id,{place},on,off)];
+      if(gentle&&joined)return [part(id,'close','S1_'+place,FIRM[place],on,off),...pulls(id,{place},on,off)];
+      if(gentle){const at=symbol==='d'?'dental':'velar';return [part(id,'close','S2_'+at,1,on,off),...pulls(id,{place:at},on,off)]}
       return [part(id,'close','S'+(+voiced)+'_'+place,2,on,off),...pulls(id,{place},on,off)];
     }
     if(symbol in glides)return [...Object.entries(glides[symbol]).map(([k,x])=>part(id,k,taskOf(k),toPart(k,x),on,off,HOLD,40)),
@@ -134,7 +158,7 @@ const TractLink=(()=>{
     if(symbol==='ɾ')return [part(id,'close','S1_lateral',2.4,on,off,1,SWIFT)];
     // A trill is a run of light contacts. As in the chart, the beat is imposed and not caused by air.
     if(symbol==='r'){
-      const n=Math.max(2,Math.round(long/BEAT));
+      const n=Math.max(2,Math.round(long/beat));
       return [...Array.from({length:2*n},(_,i)=>({...part(id,(i%2?'open':'close')+(1+(i>>1)),'S1_lateral',i%2?-.6:3,on+i*long/(2*n),on+(i+1)*long/(2*n),1,150),ramp:2})),...pulls(id,{place:'alveolar'},on,off)];
     }
     if(f)return fricative(id,symbol,on,off);
@@ -145,7 +169,7 @@ const TractLink=(()=>{
   // Every sound a score can hold. Saved files name a sound by its place in this list, so new ones go at the end.
   const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20).map(f=>f.symbol),...affricates.map(c=>c.symbol),...extras];
   // Articulators and tasks that a list of gestures needs beyond those already there.
-  const needs=(gestures,tasks)=>[...new Set(gestures.map(g=>g.task))].filter(t=>/^S[01]_/.test(t)&&!tasks.some(x=>x.id===t));
+  const needs=(gestures,tasks)=>[...new Set(gestures.map(g=>g.task))].filter(t=>/^S\d_/.test(t)&&!tasks.some(x=>x.id===t));
   // Only the parts in use are added to a score.
   function extendFor(score,symbol){
     const s=extend(score),like=affricates.find(c=>c.symbol===symbol)?.like??symbol;
@@ -234,6 +258,6 @@ const TractLink=(()=>{
     g.target=Math.round(10*lo)/10;
   }
   const isLab=data=>!!labs[data?.model];
-  return {MODEL,OLD,GAP,isLab,lever,angle,posture,toScore,run,parts,toPart,taskOf,poseOf,extend,extendFor,pose,fricative,fricatives,affricate,affricates,extras,stops,glides,sounds,segment,extendWith,readPose,breathe,reach};
+  return {MODEL,OLD,GAP,isLab,lever,angle,posture,toScore,run,parts,toPart,taskOf,poseOf,extend,extendFor,pose,fricative,fricatives,affricate,affricates,extras,soft,stops,glides,sounds,segment,extendWith,reduce,readPose,breathe,reach};
 })();
 if(typeof module!=='undefined')module.exports=TractLink;

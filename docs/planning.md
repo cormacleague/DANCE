@@ -78,6 +78,8 @@ This is a rough check. Their sequences start from another vowel, and *pie* start
 
 **Glottal timing.** Saltzman & Munhall ([1989](https://doi.org/10.1207/s15326969eco0104_2), p. 369) summarize transillumination studies of English, Swedish, and Icelandic. In word-initial /p/ the glottis is widest at or slightly before release. In /s/ + stop it is widest in the middle of the /s/. *Pie* here peaks 30 ms **after** release, so it disagrees. A [retimed version](airflow.md#5-results) needs a lag of 11°. *Spy* peaks 137 ms before release, during the first consonant, in line with that pattern.
 
+**Tempo.** A graph can carry a `tempo`: stretches of phase that run faster or slower than the clock. It is applied after the phases settle, so it changes times and not coordination. [Typed words](text.md#3-stress) use it for stress. *Pie* and *spy* have none.
+
 ## Limits
 
 - **Contact and sound.** In the tables above the lips pass through each other. [Lip contact and airflow](airflow.md) are a separate step on the same movements. This page has no sound. *Pie* on the [vocal tract page](tract-link.md#airflow-and-sound) has breath and burst noise.

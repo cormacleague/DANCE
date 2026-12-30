@@ -11,12 +11,18 @@ const DancePlanner=(()=>{
   }
   const wrap=x=>x-2*Math.PI*Math.round(x/(2*Math.PI));
   function check(g){
-    keys(g,['schema','model','title','lead_ms','duration_ms','articulators','tasks','clock','oscillators','couplings'],'graph');
+    keys(g,['schema','model','title','lead_ms','duration_ms','articulators','tasks','clock','tempo','oscillators','couplings'],'graph');
     if(g.schema!==SCHEMA)fail('Unsupported schema '+g.schema);
     if(g.model!==MODEL)fail('Unsupported model '+g.model);
     finite(g.lead_ms,0,10000,'lead_ms');
     if(!Array.isArray(g.oscillators)||!g.oscillators.length||g.oscillators.length>50)fail('Invalid oscillators');
     if(!Array.isArray(g.couplings)||g.couplings.length>500)fail('Invalid couplings');
+    // `tempo` runs the settled plan faster or slower between two phases, as stress does. Phases count from the first oscillator.
+    if(!Array.isArray(g.tempo??[])||g.tempo?.length>200)fail('Invalid tempo');
+    (g.tempo??[]).forEach((x,i,all)=>{
+      keys(x,['from_deg','to_deg','rate'],'tempo');
+      finite(x.from_deg,i?all[i-1].to_deg:0,36000,'from_deg');finite(x.to_deg,x.from_deg,36000,'to_deg');finite(x.rate,.25,4,'rate');
+    });
     const index=new Map();
     g.oscillators.forEach((o,i)=>{
       keys(o,['id','hz','start_lag_deg','gestures'],'oscillator');
@@ -95,15 +101,17 @@ const DancePlanner=(()=>{
     return {hz:mean/(2*Math.PI),lag_deg:order.map(x=>(x-first)/RAD),settled_s:t,
       couplings:graph.couplings.map((c,i)=>({...c,settled_deg:(edges[i].target+error[i])/RAD,error_deg:error[i]/RAD}))};
   }
+  // A phase after the tempo is applied, in degrees of the plain clock.
+  const warp=(tempo,x)=>(tempo??[]).reduce((y,{from_deg:a,to_deg:b,rate})=>y+Math.max(0,Math.min(x,b)-a)*(1/rate-1),x);
   function plan(graph,options){
-    const locked=settle(graph,options),ms=1000/(360*locked.hz);
+    const locked=settle(graph,options),ms=1000/(360*locked.hz),time=x=>graph.lead_ms+warp(graph.tempo,x)*ms;
     const gestures=graph.oscillators.flatMap((o,i)=>o.gestures.map(({on_deg,off_deg,...rest})=>({
-      ...rest,on:graph.lead_ms+(locked.lag_deg[i]+on_deg)*ms,off:graph.lead_ms+(locked.lag_deg[i]+off_deg)*ms})));
+      ...rest,on:time(locked.lag_deg[i]+on_deg),off:time(locked.lag_deg[i]+off_deg)})));
     const score={schema:'DANCE-score/1',model:'TD-linear/1',duration_ms:graph.duration_ms,
       articulators:graph.articulators,tasks:graph.tasks,gestures,clock:graph.clock??[]};
     if(graph.title!==undefined)score.title=graph.title;
     return {...locked,score};
   }
-  return {SCHEMA,MODEL,settle,plan};
+  return {SCHEMA,MODEL,settle,plan,warp};
 })();
 if(typeof module!=='undefined')module.exports=DancePlanner;
