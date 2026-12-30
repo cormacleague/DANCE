@@ -41,13 +41,14 @@ function vowel(v){
       if(m==='nasal')assert(r.can.every(Boolean)&&Math.max(...r.mouth)<1.3&&r.port[r.shut[0]]>50&&r.port[r.shut[1]]>50,what+' nose open');
       else{
         const shut=r.mouth.slice(...r.shut),end=r.mouth[r.shut[1]-1],top=Math.max(...shut);
-        // The larynx sets the pressure at release: raised in an ejective, lowered in an implosive.
-        if(c.larynx==='ejective')assert(top>11&&top<17&&r.glottis[r.shut[1]]<1e-6,what+' pressure '+top);
-        else if(c.larynx==='implosive')assert(end<4&&r.can.every(Boolean),what+' pressure '+end);
+        // The larynx sets the pressure at release. An ejective reaches the 20 to 30 cm H2O of Solé (2023), and an
+        // implosive falls below zero but no lower than the -6 of McLaughlin (2005). Both were fitted.
+        if(c.larynx==='ejective')assert(top>20&&top<30&&r.glottis[r.shut[1]]<1e-6,what+' pressure '+top);
+        else if(c.larynx==='implosive')assert(end<0&&end>-6&&r.can.every(Boolean),what+' pressure '+end);
         else if(c.larynx!=='voiced')assert(top>6.5&&top<=8.01,what+' pressure '+top);
         const wait=onset(r,r.shut[1]);
-        {const [lo,hi]={plain:[0,40],voiced:[0,40],implosive:[0,0],ejective:[30,60],aspirated:[55,100]}[c.larynx];assert(wait>=lo&&wait<=hi,what+' voice onset '+wait)}
-        (out.wait??={})[c.symbol]=wait;
+        {const [lo,hi]={plain:[0,40],voiced:[0,40],implosive:[0,0],ejective:[25,55],aspirated:[55,100]}[c.larynx];assert(wait>=lo&&wait<=hi,what+' voice onset '+wait)}
+        (out.wait??={})[c.symbol]=wait;(out.press??={})[c.symbol]=+(c.larynx==='ejective'?top:end).toFixed(1);
         // AIR/1 gives the same onset.
         if(c.larynx==='ejective')continue; // AIR/1 has no rule for a glottis held shut.
         const t=r.mouth.map((_,t)=>t),vot=F.onset({t,open:r.shut[1],release:r.shut[1]-1,P:r.mouth,area:r.glottis},F.BASE);
@@ -85,6 +86,9 @@ function vowel(v){
     assert(end(voiced)<end(plain)-.4,row+' voicing '+v.symbol+' '+end(voiced));
     if(ejective)assert(out.wait[ejective]<out.wait[aspirated]&&end(ejective)>end(plain)+3&&end(implosive)<end(voiced)-2,row+' larynx '+v.symbol);
   }
+  // With less air trapped, a velar ejective reaches a higher pressure than an alveolar one. This was not set. The delays were.
+  out.velar=['pʼ','tʼ'].map(s=>Math.max(...runs['kʼ'].mouth)>Math.max(...runs[s].mouth));
+  assert(out.velar[1]&&out.wait['kʼ']>out.wait['tʼ']&&out.wait['tʼ']>out.wait['pʼ'],'ejective place '+v.symbol);
   // The antiresonance rises as the closure moves back, as predicted before measuring.
   out.branch=[...'mnɲŋ'].map(s=>branch(runs[s]));
   out.branch.forEach((f,i,a)=>assert(!i||f>a[i-1]||f===Infinity,'nasal order in '+v.symbol+': '+a));
@@ -221,8 +225,9 @@ for(const c of C.list.filter(c=>c.reference&&!c.lateral))
   // F2 after release against F2 in the vowel. Speakers order the slopes b > ɡ > d. The model does not:
   // /b/ comes out too low. These are the documented values, so a change is noticed.
   const slope=s=>{const p=got.map(g=>g.f2[s]),[mx,my]=[0,1].map(i=>p.reduce((a,q)=>a+q[i],0)/p.length);return p.reduce((a,q)=>a+(q[0]-mx)*(q[1]-my),0)/p.reduce((a,q)=>a+(q[0]-mx)**2,0)};
+  assert.equal(got.filter(g=>g.velar[0]).length,26,'vowels where kʼ has more pressure than pʼ');
   const slopes={b:slope('b'),d:slope('d'),ɡ:slope('ɡ')};
-  if(process.argv.includes('--values'))console.log(JSON.stringify({slopes,got:got.map(({v,branch,top,high,level,wait})=>({v,branch,top,high,level,wait}))}));
+  if(process.argv.includes('--values'))console.log(JSON.stringify({slopes,got:got.map(({v,branch,top,high,level,wait,press})=>({v,branch,top,high,level,wait,press}))}));
   for(const [s,want] of [['b',.50],['d',.52],['ɡ',1.09]])assert(Math.abs(slopes[s]-want)<.03,s+' slope '+slopes[s]);
   console.log('PASS 91 consonants with 28 vowels: closure, pressure, voice onset, nose, slits, trills and unchanged earlier sound');
 })().catch(e=>{console.error(e);process.exit(1)});

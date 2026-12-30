@@ -255,9 +255,9 @@ with sync_playwright() as pw:
     assert len(left) == 2 and abs(left[0]-left[1]) < .5, left
     page.locator('#time').fill('300')
     word = json.loads(download('#save').read_text())
-    assert word['link'] == 'LINK/3' and word['time_ms'] == 300
+    assert word['link'] == 'LINK/4' and word['time_ms'] == 300
     page.locator('#words button', has_text='spy').click()
-    for link in ['LINK/1', 'LINK/2']:
+    for link in ['LINK/1', 'LINK/2', 'LINK/3']:
         page.locator('#words button', has_text='spy').click()
         load_run(dict(word, link=link))
         expect(page.locator('#wordTitle')).to_have_text('pie')
@@ -387,6 +387,31 @@ with sync_playwright() as pw:
     expect(page.locator('.gesture')).to_have_count(4)
     page.locator('.gesture[title^="Fricative"]').press('Delete')
     expect(page.locator('.gesture')).to_have_count(3)
+    # An affricate closes, then hisses. Its parts keep their proportions when moved, resized, copied and reopened.
+    page.locator('#time').fill('350')
+    page.select_option('#gWhat', 'a:t͡ʃ')
+    page.click('#gAdd')
+    expect(page.locator('#gestureName')).to_have_text('Affricate · t͡ʃ')
+    expect(page.locator('#gLong')).to_have_value('231')
+    parts = lambda: {g['id'].split('_')[-1]: (g['on'], g['off']) for g in json.loads(download('#save').read_text())['source']['gestures'] if g['id'].startswith('fri')}
+    assert parts()['close'] == (350, 461) and parts()['slit'] == (461, 581), parts()
+    rows = trace()
+    assert min(float(r['tongue_tip_gap_mm']) for r in rows[400:450]) <= 0 < min(float(r['tongue_tip_gap_mm']) for r in rows[490:560])
+    page.locator('.gesture.picked').press('ArrowRight')
+    assert parts()['close'] == (355, 466) and parts()['slit'] == (466, 586), parts()
+    page.locator('#gLong').fill('462')
+    page.locator('#gLong').press('Enter')
+    assert parts()['close'][1] == parts()['slit'][0] == parts()['close'][0]+222, parts()
+    page.click('#undo')
+    page.click('#undo')
+    count = page.locator('.gesture').count()
+    page.click('#gCopy')
+    expect(page.locator('.gesture')).to_have_count(count+1)
+    page.click('#undo')
+    affricate = json.loads(download('#save').read_text())
+    load_run(affricate)
+    expect(page.locator('.gesture[title^="Affricate · t͡ʃ"]')).to_have_count(1)
+    page.locator('.gesture[title^="Affricate"]').press('Delete')
     # With no posture active, a drag adds a gesture. The jaw needs a posture.
     page.click('#blank')
     page.locator('#time').fill('300')

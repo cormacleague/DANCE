@@ -20,7 +20,9 @@ const ScoreEditor=(()=>{
   // Postures and fricatives are groups. An id such as pose1_jaw or fri2_4_jaw gives the group first.
   const groupOf=g=>/^(pose\d+|fri\d+_\d+)_\w+$/.exec(g.id)?.[1], isFric=g=>/^fri\d+_\d+_/.test(g.id);
   const isPose=g=>!!L.poseOf(g.id), laneOf=g=>isPose(g)?'POSE':isFric(g)?'FRIC':g.task;
-  const glottal={h:8,'ɦ':2}, sounds=[...(L?.fricatives??[]).map(f=>f.symbol),...Object.keys(glottal)];
+  // Saved files name a sound by its place in this list, so new sounds go at the end.
+  const glottal={h:8,'ɦ':2}, first=20, hisses=(L?.fricatives??[]).map(f=>f.symbol), blends=(L?.affricates??[]).map(c=>c.symbol);
+  const sounds=[...hisses.slice(0,first),...Object.keys(glottal),...hisses.slice(first),...blends];
   // The vowel whose posture this is, if any.
   const vowelOf=p=>Vowels.list.find(v=>L&&Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
   const $=id=>document.getElementById(id);
@@ -51,6 +53,16 @@ const ScoreEditor=(()=>{
     // A posture is several gestures that move together. Any other gesture stands alone.
     const mates=g=>{const n=groupOf(g);return n?score.gestures.filter(o=>groupOf(o)===n):[g]};
     const edit=change=>commit(snapshot(),()=>mates(score.gestures[pick]).forEach(change));
+    // The parts of an affricate follow each other, so a group moves and stretches as a whole.
+    const span=all=>({on:Math.min(...all.map(g=>g.on)),off:Math.max(...all.map(g=>g.off))});
+    const times=all=>all.map(({on,off,ramp})=>({on,off,ramp}));
+    function arrange(all,was,on,duration){
+      const {on:start,off:end}=span(was),whole={ramp:0};
+      place(whole,on,duration);
+      const at=t=>whole.on+Math.round((t-start)/(end-start)*(whole.off-whole.on));
+      all.forEach((g,i)=>{g.on=at(was[i].on);g.off=at(was[i].off);g.ramp=Math.min(was[i].ramp,(g.off-g.on)/2)});
+    }
+    const retime=change=>commit(snapshot(),()=>{const all=mates(score.gestures[pick]),{on,off}=span(all);arrange(all,times(all),...change(on,off-on))});
     const activeAt=(g,t)=>g&&g.on<=t&&t<g.off;
     // One preview per drawn frame, however fast the pointer moves.
     function preview(){
@@ -62,7 +74,6 @@ const ScoreEditor=(()=>{
       g.on=Math.max(0,Math.min(last()-duration,Math.round(on)));
       g.off=g.on+duration;g.ramp=Math.min(g.ramp,duration/2);
     }
-    const nudge=(g,by,resize)=>resize?place(g,g.on,Math.min(last()-g.on,g.off-g.on+by)):place(g,g.on+by,g.off-g.on);
     const label=g=>{
       if(isPose(g)){const v=vowelOf(L.readPose(mates(g)));return v?'/'+v.symbol+'/':'posture'}
       const f=/^(?:fri|air)\d+_(\d+)/.exec(g.id);if(f)return sounds[f[1]]??'fricative';
@@ -78,18 +89,20 @@ const ScoreEditor=(()=>{
       box.replaceChildren(...shown.map(task=>{
         const lane=document.createElement('div'),levels=[],name=names[task.id]??task.id;
         lane.className='lane';lane.innerHTML='<span></span><div></div>';lane.firstChild.textContent=name;
+        const kind=g=>task.id==='FRIC'&&blends.includes(label(g))?'Affricate':name;
         const row=lane.lastChild,pos=(on,off)=>'left:'+100*on/end+'%;width:'+100*(Math.min(end,off)-on)/end+'%;';
         score.gestures.map((g,i)=>[g,i]).filter(([g])=>laneOf(g)===task.id&&mates(g)[0]===g).sort(([a],[b])=>a.on-b.on).forEach(([g,i])=>{
-          let level=levels.findIndex(t=>t<=g.on+1e-6);
+          const {on,off}=span(mates(g));
+          let level=levels.findIndex(t=>t<=on+1e-6);
           if(level<0)level=levels.length;
-          levels[level]=g.off;
-          const top='top:'+(3+level*26)+'px;',was=original.gestures.find(o=>o.id===g.id);
-          if(i===pick&&was&&was.task===g.task&&(Math.abs(was.on-g.on)>.5||Math.abs(was.off-g.off)>.5))
+          levels[level]=off;
+          const top='top:'+(3+level*26)+'px;',old=original.gestures.find(o=>o.id===g.id),was=old&&old.task===g.task&&span(groupOf(g)?original.gestures.filter(o=>groupOf(o)===groupOf(g)):[old]);
+          if(i===pick&&was&&(Math.abs(was.on-on)>.5||Math.abs(was.off-off)>.5))
             row.insertAdjacentHTML('beforeend','<div class="was" title="Original timing" style="'+top+pos(was.on,was.off)+'"></div>');
-          const b=document.createElement('button'),length=Math.round(g.off-g.on);
+          const b=document.createElement('button'),length=Math.round(off-on);
           b.className='gesture'+(i===pick?' picked':'');b.dataset.gesture=i;
-          b.style.cssText='--c:'+(colors[task.id]??'var(--accent)')+';'+top+pos(g.on,g.off);
-          b.title=name+' · '+label(g)+' · '+Math.round(g.on)+' ms · '+length+' ms long'+(groupOf(g)?'':' · '+g.target+' mm');
+          b.style.cssText='--c:'+(colors[task.id]??'var(--accent)')+';'+top+pos(on,off);
+          b.title=kind(g)+' · '+label(g)+' · '+Math.round(on)+' ms · '+length+' ms long'+(groupOf(g)?'':' · '+g.target+' mm');
           b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',i===pick);
           const text=label(g);b.textContent=wide*length/end>text.length*7+16?text:'';
           if(!locked)b.append(document.createElement('i'));
@@ -106,12 +119,12 @@ const ScoreEditor=(()=>{
       b.onkeydown=e=>{
         if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();pick=i;remove();focus();return}
         if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
-        e.preventDefault();pick=i;edit(g=>nudge(g,e.key==='ArrowLeft'?-STEP:STEP,e.shiftKey));focus();
+        e.preventDefault();pick=i;{const by=e.key==='ArrowLeft'?-STEP:STEP;retime((on,long)=>e.shiftKey?[on,Math.min(last()-on,long+by)]:[on+by,long])};focus();
       };
       b.onpointerdown=e=>{
         if(e.button!==0||!e.isPrimary)return;
         e.preventDefault();pick=i;
-        const before=snapshot(),g=score.gestures[i],from={...g},all=mates(g),resize=e.target.tagName==='I',box=$('lanes');
+        const before=snapshot(),all=mates(score.gestures[i]),was=times(all),from=span(all),resize=e.target.tagName==='I',box=$('lanes');
         let moved=false;
         box.setPointerCapture(e.pointerId);draw();
         box.onpointermove=ev=>{
@@ -119,7 +132,7 @@ const ScoreEditor=(()=>{
           if(!moved&&Math.abs(ev.clientX-e.clientX)<3)return;
           moved=true;
           const snap=v=>Math.round(v/STEP)*STEP;
-          for(const m of all){m.ramp=from.ramp;if(resize)place(m,from.on,Math.min(last()-from.on,snap(from.off+by)-from.on));else place(m,snap(from.on+by),from.off-from.on)}
+          if(resize)arrange(all,was,from.on,Math.min(last()-from.on,snap(from.off+by)-from.on));else arrange(all,was,snap(from.on+by),from.off-from.on);
           draw();preview();
         };
         box.onpointerup=box.onpointercancel=ev=>{
@@ -134,7 +147,7 @@ const ScoreEditor=(()=>{
     function draw(){
       const g=score.gestures[pick],off=!g||!!locked;
       lanes();
-      $('gestureName').textContent=g?(names[laneOf(g)]??g.task)+' · '+label(g):'No gesture selected';
+      $('gestureName').textContent=g?(isFric(g)&&blends.includes(label(g))?'Affricate':names[laneOf(g)]??g.task)+' · '+label(g):'No gesture selected';
       const posed=!!g&&isPose(g),whole=!!g&&!!groupOf(g);
       $('gTask').parentNode.hidden=$('gTarget').parentNode.hidden=whole;$('gVowel').parentNode.hidden=!posed;
       for(const id of ['gTask','gVowel','gOn','gLong','gTarget','gOmega','gCopy','gRemove'])$(id).disabled=off;
@@ -143,7 +156,7 @@ const ScoreEditor=(()=>{
       if(g){
         const [lo,hi]=range(g.task,g.target);
         if(posed)$('gVowel').value=vowelOf(L.readPose(mates(g)))?.symbol??'';else if(!whole)$('gTask').value=g.task;
-        $('gOn').value=Math.round(g.on);$('gLong').value=Math.round(g.off-g.on);
+        const {on,off}=span(mates(g));$('gOn').value=Math.round(on);$('gLong').value=Math.round(off-on);
         $('gTarget').min=lo;$('gTarget').max=hi;$('gTarget').value=g.target;$('gOmega').value=g.omega;
       }else for(const id of ['gOn','gLong','gTarget','gOmega'])$(id).value='';
       $('gLength').value=last();
@@ -156,12 +169,12 @@ const ScoreEditor=(()=>{
     const number=(id,set)=>{$(id).onchange=()=>{
       const v=$(id).valueAsNumber;
       if(!Number.isFinite(v)){draw();return}
-      edit(g=>set(g,Math.max(+$(id).min,Math.min(+$(id).max,v))));
+      set(Math.max(+$(id).min,Math.min(+$(id).max,v)));
     }};
-    number('gOn',(g,v)=>place(g,v,g.off-g.on));
-    number('gLong',(g,v)=>place(g,g.on,Math.min(last()-g.on,v)));
-    number('gTarget',(g,v)=>{g.target=v});
-    number('gOmega',(g,v)=>{g.omega=v});
+    number('gOn',v=>retime((on,long)=>[v,long]));
+    number('gLong',v=>retime(on=>[on,Math.min(last()-on,v)]));
+    number('gTarget',v=>edit(g=>{g.target=v}));
+    number('gOmega',v=>edit(g=>{g.omega=v}));
     $('gTask').onchange=()=>edit(g=>{g.task=$('gTask').value;const [a,b]=range(g.task);g.target=Math.max(a,Math.min(b,g.target))});
     $('gLength').onchange=()=>{
       const v=$('gLength').valueAsNumber,least=Math.max(200,...score.gestures.map(g=>Math.ceil(g.off)));
@@ -173,13 +186,14 @@ const ScoreEditor=(()=>{
     $('gWhat').replaceChildren(
       group('Vowel',Vowels.list.map(v=>['v:'+v.symbol,v.symbol+' '+v.name])),
       group('Consonant',Object.keys(consonants).map(c=>['c:'+c,c])),
-      group('Fricative',sounds.map(c=>['f:'+c,c])),
+      group('Fricative',sounds.filter(c=>!blends.includes(c)).map(c=>['f:'+c,c])),
+      group('Affricate',blends.map(c=>['a:'+c,c])),
       group('Single gesture',Object.keys(names).filter(k=>k!=='POSE'&&k!=='FRIC').map(k=>['g:'+k,names[k]])));
     $('gVowel').replaceChildren(new Option('Custom',''),...Vowels.list.map(v=>new Option(v.symbol+' '+v.name,v.symbol)));
     const push=(task,target,on,long,id=fresh())=>{const g={id,task,target,omega:50,zeta:1,weight:1,on:0,off:100,ramp:10};place(g,on,long);score.gestures.push(g);return g};
     const freshPose=()=>{let n=1;while(score.gestures.some(g=>L.poseOf(g.id)?.[1]==='pose'+n))n++;return n};
     $('gAdd').onclick=()=>{
-      const kind=$('gWhat').value.slice(0,2),what=$('gWhat').value.slice(2),t=+$('time').value,long={'v:':300,'c:':111,'f:':200}[kind]??100;
+      const kind=$('gWhat').value.slice(0,2),what=$('gWhat').value.slice(2),t=+$('time').value,long={'v:':300,'c:':111,'f:':200,'a:':231}[kind]??100;
       commit(snapshot(),()=>{
         if(kind!=='g:'||!score.tasks.some(x=>x.id===what))score=L.extend(score);
         // Make room at the end, so a late addition keeps its place.
@@ -199,15 +213,17 @@ const ScoreEditor=(()=>{
           if(extra==='GLW')push('GLW',8,g.on+55,111,id+'_glottis');
           if(extra==='NAS')push('NAS',10,g.on-50,211,id+'_nose');
           if(task!=='LC')L.reach(score,g,region,Math.min(last()-5,g.on+95));
-        }else if(kind==='f:'){
+        }else if(kind==='f:'||kind==='a:'){
           const n=1+Math.max(0,...score.gestures.map(g=>+(/^(?:fri|air)(\d+)_/.exec(g.id)?.[1]??0))),i=sounds.indexOf(what);
           if(what in glottal)g=push('GLW',glottal[what],t,200,'air'+n+'_'+i);
           else{
             score=L.extendFor(score,what);
-            const all=L.fricative('fri'+n+'_'+i,what,0,200);
-            for(const m of all)place(m,t,200);
+            const blend=L.affricates.find(c=>c.symbol===what),id='fri'+n+'_'+i;
+            const all=blend?L.affricate(id,what,0):L.fricative(id,what,0,long);
+            arrange(all,times(all),t,long);
             score.gestures.push(...all);g=all[0];
-            if(!L.fricatives[i].voiced)push('GLW',8,g.on,200,'air'+n+'_'+i);
+            const open=blend?blend.glottis:L.fricatives.find(f=>f.symbol===what).voiced?null:[0,200];
+            if(open)push('GLW',8,g.on+open[0],open[1],'air'+n+'_'+i);
           }
         }else g=push(what,{LC:13,GLW:8,NAS:10}[what]??8,t,100);
         pick=score.gestures.indexOf(g);
@@ -219,11 +235,12 @@ const ScoreEditor=(()=>{
     };
     function setPose(g,p){for(const m of mates(g)){const k=L.poseOf(m.id)[2];m.target=L.toPart(k,p[k])}}
     $('gCopy').onclick=()=>commit(snapshot(),()=>{
-      const all=mates(score.gestures[pick]),n=freshPose(),f=1+Math.max(0,...score.gestures.map(g=>+(/^fri(\d+)_/.exec(g.id)?.[1]??0))),long=all[0].off-all[0].on,made=[];
+      const all=mates(score.gestures[pick]),n=freshPose(),f=1+Math.max(0,...score.gestures.map(g=>+(/^fri(\d+)_/.exec(g.id)?.[1]??0))),was=times(all),{on,off}=span(all),made=[];
       for(const from of all){
         const k=L.poseOf(from.id)?.[2],g={...from,id:k?'pose'+n+'_'+k:isFric(from)?from.id.replace(/^fri\d+/,'fri'+f):fresh()};
-        place(g,from.off+20,long);score.gestures.push(g);made.push(g);
+        score.gestures.push(g);made.push(g);
       }
+      arrange(made,was,off+20,off-on);
       pick=score.gestures.indexOf(made[0]);
     });
     // Dragging the tract at time t. Says whether a posture or a single gesture would change.

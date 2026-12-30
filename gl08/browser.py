@@ -72,6 +72,12 @@ with sync_playwright() as pw:
             for b in boxes[:i]:
                 assert (a['x']+a['width'] <= b['x']+.5 or b['x']+b['width'] <= a['x']+.5 or
                         a['y']+a['height'] <= b['y']+.5 or b['y']+b['height'] <= a['y']+.5), (width, a, b)
+    # The shared About section names its sources and says that nobody has tested the sounds.
+    about = page.locator('#aboutChart')
+    expect(about.locator('ul')).to_be_hidden()
+    about.locator('summary').click()
+    expect(about).to_contain_text('No listener has tested')
+    expect(about.locator('a[href*="10.21437/Eurospeech.2001-254"]')).to_be_visible()
     # The posture opens in GL-04, including the tongue front.
     page.get_by_role('button', name='ɑ, open back unrounded vowel').click()
     expect(page.locator('#fit')).to_be_hidden()

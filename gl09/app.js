@@ -58,7 +58,7 @@ function summary(){
   if(c.manner==='nasal')return 'The mouth is closed for '+closed+' ms. Air leaves through the nose, so voicing continues. The formants drawn are those of the mouth and throat alone.';
   if(c.manner==='trill')return 'The airway closes '+run.spans.length+' times. This rhythm is set by hand, not produced by the airflow.';
   const back=run.shut&&run.can.findIndex((on,t)=>t>=run.shut[1]&&on)-run.shut[1],peak=run.shut&&Math.max(...run.mouth.slice(...run.shut)).toFixed(1);
-  if(c.larynx==='ejective')return 'The airway is closed for '+closed+' ms with the vocal folds shut. The rising larynx presses the trapped air to '+peak+' cm H₂O. Voicing starts '+back+' ms after the release.';
+  if(c.larynx==='ejective')return 'The airway is closed for '+closed+' ms with the vocal folds shut. The space above them shrinks, which presses the trapped air to '+peak+' cm H₂O. Voicing starts '+back+' ms after the release.';
   if(c.larynx==='implosive')return 'The airway is closed for '+closed+' ms. The larynx moves down, so pressure in the mouth is '+run.mouth[run.shut[1]-1].toFixed(1).replace('-','−')+' cm H₂O at the release and voicing continues.';
   if(c.affricate)return 'The airway is closed for '+closed+' ms, then opens '+(c.lateral?'at the sides of the tongue':'into a narrow slit')+'. '+(off<0?'The vocal folds can vibrate throughout.':'Voicing stops for '+gap(off)+' ms.');
   if(c.lateral)return (off<0?'The vocal folds can vibrate throughout. ':'Voicing stops for '+gap(off)+' ms. ')+'Air passes beside the tongue.';

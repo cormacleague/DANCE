@@ -1,4 +1,4 @@
-# LINK/3 · From score to vocal tract
+# LINK/4 · From score to vocal tract
 
 [Open *pie*](https://cormacleague.github.io/DANCE/gl04/?word=pie). A coupling graph becomes a [score](planning.md), the score becomes [movement](engine.md), and the movement shapes the [GL-04 tract](geometry.md) every millisecond. The moving tract can be [heard](synthesis.md).
 
@@ -35,7 +35,7 @@ A held posture can enter a score. It becomes nine gestures, one for each slider,
 
 **Consonants.** Add places /p b m t d n k ɡ ŋ/ as a 111 ms closing gesture, the length used in *pie*. /p t k/ also spread the glottis 55 ms later. /m n ŋ/ open the nose 50 ms before the closure and 50 ms after. The tongue target depends on the vowel, so the page searches for one about 3 mm past contact (within 5 mm in the vowels checked). Moving the vowel later does not repeat the search. This is simpler than the [consonant chart](consonants.md), which also shapes the tongue body and the size of a fricative's slit. Use the chart for the best version of a single sound.
 
-**Fricatives.** Add also places ten pairs, /ɸ β f v θ ð s z ʃ ʒ ʂ ʐ ç ʝ x ɣ χ ʁ ħ ʕ/, and /h ɦ/. Hiss needs an opening near 10 mm² (5 mm² if voiced), too fine for a fixed target while the tongue and lips move. So the gesture sets only *how far* the slit has formed, from 0 to 1. At every millisecond, the page works out how much narrowing the current tract needs:
+**Fricatives.** Add also places these ten pairs, /ɸ β f v θ ð s z ʃ ʒ ʂ ʐ ç ʝ x ɣ χ ʁ ħ ʕ/, and /h ɦ/. Hiss needs an opening near 10 mm² (5 mm² if voiced), too fine for a fixed target while the tongue and lips move. So the gesture sets only *how far* the slit has formed, from 0 to 1. At every millisecond, the page works out how much narrowing the current tract needs:
 
     needed = smallest over s of (gap(s) − gap for the wanted area) / bump(s)
     applied = strength · needed
@@ -46,9 +46,21 @@ The bump is a Gaussian at the place of articulation, with the places and widths 
 - **Close to the chart, not equal.** Hiss level for /s z ʃ f x/ in /a/ and /i/ is within 5 dB of the chart. The jaw stays with the vowel here, because raising it nearly closed the lips in /u/. The chart moves the lips to compensate.
 - **Place of the noise in /ʃ ʒ/.** Sibilant noise forms at the teeth, 169 mm along the wall. Rounding that up to a whole tube section can move it 4 mm. In /ʃ/ next to /u/ this put 18 dB more of the energy above 16 kHz (−5 against −23 dB). As in the chart, /ʃ ʒ/ use the exact place, shared between the two nearest sections. The strongest frequency is near 1.3 kHz both ways.
 - **The other sibilants keep the rounding.** We tried the exact place for all of them. /ʂ/ then peaked at 8.8 kHz next to /i/, above /ʃ/, when it should be lower. So this is a choice by sound, not a general rule. It shows how much the hiss depends on millimeters in a one-dimensional tube, which is unreliable at these frequencies.
-- **Not included:** the lateral fricatives /ɬ ɮ/ and affricates.
 - **/h/ and /ɦ/** are glottal gestures of 8 and 2 mm.
 - **This is a geometric rule, not control.** The engine does not know the size of the slit, so this is not yet task dynamics on constriction degree. No listener has judged these sounds.
+
+**Lateral fricatives.** In /ɬ ɮ/ the tip of the tongue stays in contact, and a second part opens the sides. Tube sections within 14 mm of the contact keep at least 10 mm² (5 mm² in /ɮ/), as in the chart.
+
+**Affricates.** Add places /t͡s d͡z t͡ʃ d͡ʒ ʈ͡ʂ ɖ͡ʐ t͡ɬ d͡ɮ/ and aspirated /t͡sʰ t͡ʃʰ ʈ͡ʂʰ t͡ɬʰ/. Each is two gestures in a row on the same slit:
+
+1. **Close, 111 ms.** The strength of the slit goes on from 1 (the fricative's opening) to 2 (1.5 mm past contact).
+2. **Open, 120 ms.** It returns to 1 at 100 rad/s, and the fricative follows. In /t͡ɬ d͡ɮ/ the tip stays and only the sides open.
+
+These times are the chart's, and they are our choices. The glottis opens 55 ms after the start, for 176 ms, or 236 ms if aspirated. The parts move, stretch, and copy together. The glottis is a separate gesture, as in the fricatives.
+
+- **Against the chart.** In /a/ and /i/, the closure lasts within 20 ms of the chart's (65 to 95 ms), and the hiss is within 4 dB. The two share their places, openings, and times, so this checks the connection and is not evidence about speech.
+- **Voicing pauses in voiced affricates** for about 30 ms as the closure opens. The chart does the same next to /i/, but not next to /a/ for most of them.
+- **Ejective affricates and stops are not included.** They need the larynx movement of the chart.
 
 ## Dragging the tract
 

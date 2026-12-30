@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DANCE · Consonant chart</title>
 <link rel="icon" type="image/svg+xml" href="../brand/icon.svg"><link rel="stylesheet" href="../theme.css?v=contrast-1"><script src="../theme.js?v=contrast-1"></script>
-<link rel="stylesheet" href="../audio/panel.css"><link rel="stylesheet" href="../gl08/chart.css?v=kinds-1"><link rel="stylesheet" href="consonants.css?v=7">
+<link rel="stylesheet" href="../audio/panel.css"><link rel="stylesheet" href="../gl08/chart.css?v=about-1"><link rel="stylesheet" href="consonants.css?v=7">
 </head><body>
 <header class="lab-bar">
 <a class="lab-home" href="../index.html" aria-label="DANCE home">DANCE</a>
@@ -42,14 +42,15 @@
 <details class="about"><summary>Reading the model</summary>
 <p>Each consonant pulls part of the tract away from the vowel and then lets go. For /b/, the lips close and the tongue stays with the vowel. For /d/, the tongue tip rises and the tongue body follows partway. We chose how far each part follows. This way of combining a consonant with a vowel comes from <a href="https://doi.org/10.1121/1.1910340">Öhman (1967)</a>.</p>
 <p>The model estimates air pressure in the mouth from the size of the airway. Pressure then decides two things. The vocal folds can vibrate only while enough air flows up from the lungs, and air rushing through a narrow gap makes noise. The burst of /p/ and the hiss of /s/ both come from this rule.</p>
-<p>Many stops differ only at the larynx. In plain /p/, the vocal folds open briefly and voicing starts soon after the lips part. In aspirated /pʰ/, they stay open longer, so breath follows. In /b/, the space behind the lips grows, which keeps air flowing and the voice going. In the ejective /pʼ/, the folds close and the larynx rises, which squeezes the trapped air. In the implosive /ɓ/, the larynx drops and voicing continues. We set these larynx movements by hand.</p>
+<p>Many stops differ only at the larynx. In plain /p/, the vocal folds open briefly and voicing starts soon after the lips part. In aspirated /pʰ/, they stay open longer, so breath follows. In /b/, the space behind the lips grows, which keeps air flowing and the voice going. In the ejective /pʼ/, the folds close and the space above them shrinks, which squeezes the trapped air to two or three times the usual pressure. In the implosive /ɓ/, the larynx drops for as long as the lips stay shut. This pulls the pressure below that of the air outside, and voicing continues. We set these movements so that the pressures fall in the range measured in speakers.</p>
 <p>For /m/ and the other nasals, a passage to the nose opens while the mouth is closed. For /l/, the tongue tip touches but air passes on both sides. For /r/, we set the tongue tip swinging every 36 ms. In a real trill, the airflow does this. An affricate such as /t͡ʃ/ starts as a stop and opens into the matching fricative. In /t͡ɬ/, only the sides of the tongue open.</p>
 <p><b>Expect a rough likeness.</b> Some symbols are closer to speech than others. We placed the tongue and teeth so that the noise of /s/ and /ʃ/ has the pitch measured in men. Next to /u/, /s/ is too high. /h/ is too loud next to an open vowel. The model has no space under the tongue, so the retroflex consonants are among the least certain. Just after /b/, the resonances follow the vowel less closely than in real speech. Movement times are the same for every vowel. No one has yet tested whether listeners recognize these consonants.</p>
 <p>The layout follows the <a href="https://www.internationalphoneticassociation.org/content/ipa-chart">International Phonetic Association’s chart</a>, simplified. This is not the official chart.</p>
 <a href="https://github.com/cormacleague/DANCE/blob/main/docs/consonants.md">Method, sources, and limits</a> · <a href="https://github.com/cormacleague/DANCE/blob/main/docs/airflow.md">Airflow model</a>
 </details>
+<details class="about" id="aboutChart"></details>
 </main>
 <script src="../audio/engine.js?v=teeth-4"></script><script src="../audio/panel.js?v=noise-1"></script>
 <script src="../gl04/geometry.js?v=edge-1"></script><script src="../gl08/model.js?v=full-1"></script><script src="../gl08/view.js?v=3"></script>
-<script src="../engine/airflow.js?v=volume-1"></script><script src="../audio/flow.js?v=2"></script><script src="model.js?v=10"></script><script src="app.js?v=7"></script>
+<script src="../engine/airflow.js?v=volume-1"></script><script src="../audio/flow.js?v=3"></script><script src="model.js?v=11"></script><script src="app.js?v=8"></script><script src="../gl08/about.js?v=1"></script>
 </body></html>

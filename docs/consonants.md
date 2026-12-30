@@ -1,4 +1,4 @@
-# Consonants: GL-09/5
+# Consonants: GL-09/6
 
 [The consonant chart](https://cormacleague.github.io/DANCE/gl09/) models all 59 symbols in the main table of the IPA's consonant chart, plus /w/, eight affricates, ten aspirated sounds, eight ejectives, and five implosives, 91 in all. Each plays between two like vowels (for example /aba/). It uses the [vocal tract](geometry.md) (GL-04/2), the [vowels](vowels.md), the [airflow model](airflow.md) (AIR/1), and the [sound engine](synthesis.md). **No listener has tested whether these sound like the intended consonants.** A symbol on the chart means the model makes the described movement, not that the result is right.
 
@@ -9,7 +9,7 @@ How far to trust each group, in our judgment:
 | Fitted to published formants | j ɹ w l | Klatt (1980), before front vowels only |
 | Airflow decides voicing and noise | p b t d ʈ ɖ c ɟ k ɡ q ɢ, ɸ β f v s z ʃ ʒ ç ʝ x ɣ χ ʁ ħ ʕ h ɦ | Timing from *pie*. Places are our choices |
 | Nose added | m ɱ n ɳ ɲ ŋ ɴ | Order of antiresonances predicted and found. Size of the nasal opening is our choice |
-| Larynx series | pʰ pʼ ɓ and the like | Same movements as p or b. Larynx timing and volume are our choices, compared below with Georgian |
+| Larynx series | pʰ pʼ ɓ and the like | Same movements as p or b. Mouth pressure is fitted to published measurements. Most of the timing is our choice |
 | Affricates | t͡s d͡z t͡ʃ d͡ʒ ʈ͡ʂ ɖ͡ʐ t͡ɬ d͡ɮ | A stop joined to a fricative. Timing is our choice |
 | Simplified | ɾ ɽ ⱱ, ʔ, ʋ ɰ | Short contact, closed glottis, or a set opening |
 | Least certain | ʙ r ʀ, retroflex ʂ ʐ ɻ ɭ, θ ð, ɬ ɮ ʎ ʟ | Imposed trill, or parts of the mouth the model lacks |
@@ -41,10 +41,27 @@ This form is Öhman's ([1967](https://doi.org/10.1121/1.1910340)). `pull` runs f
 | p, plain | The glottis opens to 40% of the usual peak and starts to close 70 ms after the lips start to move |
 | pʰ, aspirated | It opens fully and starts to close 167 ms after they start |
 | b, voiced | The space behind the closure grows by 9 ml, from 40 ms before the closure until the release |
-| ɓ, implosive | The same 9 ml, but only during the closure, with the vocal folds pressed to 60% of the usual opening |
-| pʼ, ejective | The glottis shuts at the closure. The space shrinks by 9 ml. The glottis reopens from 10 ms after the release |
+| ɓ, implosive | The space grows by 130 ml/s for as long as the closure lasts (8 ml for /ɓ/ in /a/), with the vocal folds pressed to 60% of the usual opening |
+| pʼ, ejective | The glottis shuts at the closure, the walls are held tense, and the space shrinks by 5 ml. The glottis starts to reopen 5 to 25 ms after the release, later for places farther back |
 
-According to PubMed, Westbury ([1983](https://doi.org/10.1121/1.389236)) saw the space above the larynx grow during /b d ɡ/ in one speaker. Oh et al. ([abstract](https://conference.unisalento.it/ocs/public/conferences/27/fmgr_upload/Abstracts/oral_10_Oh-etal.pdf)) found that the larynx drops equally far in Hausa implosives and voiced stops, but at different times. We use the same volume for both for that reason. The 9 ml, and all the times above, are our choices. The volume change affects pressure only. The tube keeps its length. While the mouth is shut, voicing is heard faintly through the walls (below about 250 Hz, level our choice).
+According to PubMed, Westbury ([1983](https://doi.org/10.1121/1.389236)) saw the space above the larynx grow during /b d ɡ/ in one speaker. The 9 ml and the timing of plain, aspirated, and voiced stops are our choices. The next section covers ejectives and implosives. The volume change affects pressure only. The tube keeps its length. While the mouth is shut, voicing is heard faintly through the walls (below about 250 Hz, level our choice).
+
+**Ejectives and implosives (GL-09/6).** The previous version squeezed ejectives to 13 cm H₂O and let implosives next to close vowels rise above zero. We compared both with published measurements and changed them.
+
+| | Published | Before | Now, all 28 vowels |
+| --- | --- | --- | --- |
+| Peak pressure, ejective stops | 31.3 and 26.1 cm H₂O in two speakers, and 20 to 30 in general. Plain stops 4.6 and 9.2 ([Solé 2023](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2023/full_papers/391.pdf)) | 13 to 15 | 21 to 27 |
+| Pressure in implosives | 0 to −6 cm H₂O, never positive, in Seereer-Siin ([McLaughlin 2005](https://people.clas.ufl.edu/fmcl/files/McLaughlinJIPA2005.pdf)) | −5 to +3 at release | −1.7 to −4.2 at release |
+| Voicing after ejectives p, t, k | 29, 35, and 61 ms in casual Yapese, 60, 64, and 78 ms in isolated words ([Maddieson 2001](https://doi.org/10.21437/Eurospeech.2001-254)) | 36, 36, 36 to 48 | 31, 36, 51 |
+
+- **These are fits, not tests.** We chose the volume, the rate, and the delays to land in these ranges. The pressures come from two trained phoneticians and from a few Seereer words. Other languages differ, so treat the values as typical, not universal.
+- **How ejectives reach the pressure.** The walls are set to the lower published compliance, 0.20 ml/cm H₂O instead of 0.68 ([airflow notes](airflow.md#3-constants)), as if held tense. The air behind the closure adds its own give, from its volume in the model. With 5 ml, less than before, the pressure rises by about 70%.
+- **The larynx cannot do all of it.** In Hausa it rises 5.1 mm on average in ejectives ([Oh et al. 2024](https://doi.org/10.1515/phon-2023-0052), Table 2, three speakers, SD 4.0). Over an assumed 3 to 4 cm² that is about 2 ml. The rest must come from the tongue and throat, which the model does not show. Demolin (2002) concluded the same for Amharic, as reported in Price's 2026 dissertation (Munich). We have not read the original.
+- **What was not set: place.** Less air is trapped behind a velar closure, so its pressure should be higher. Solé measured this in one speaker clearly, and in the other only as a trend. In the model /kʼ/ exceeds /tʼ/ in all 28 vowels and /pʼ/ in 26. It fails in /ʊ/ and /ʉ/, where the lips close for longer.
+- **Implosives sink at a steady rate.** Air leaks up through the vibrating folds for as long as the closure lasts, so a fixed volume runs out in long closures. A steady rate does not. In the longest closures, next to close vowels, this needs 17 ml, which is probably too much. Those closures are themselves too long (see [Limits](#limits)).
+- **Later than in a voiced stop.** In Hausa the larynx starts to move about 65 ms after the mouth does, in both ejectives (64 ms) and implosives (68 ms), but before or with it in voiced stops (−23 ms). It drops about as far in implosives as in voiced stops. The model follows the timing, but its volumes for the two now differ.
+- **Negative pressure is not required** of an implosive. Clements & Osu (2002), as cited by McLaughlin, define it by the absence of a pressure rise.
+- **Left out.** The creaky start of the vowel after many ejectives, and weak or voiced variants. Languages range from strong ejectives to weak ones.
 
 **Teeth and lips.** For /f v ʋ ɱ ⱱ/ the lower lip rises at 163 mm along the wall, and for /θ ð/ the tongue tip rises at 158 mm. The tooth in the picture is a marker.
 
@@ -72,7 +89,7 @@ Every stop, nasal, and affricate closes once and reopens in all 28 vowels. Every
 | p, pʰ | 56 to 107 | 4 to 25, 72 to 93 | 4, 89 |
 | t, tʰ | 43 to 90 | 3 to 8, 80 to 94 | 4, 91 |
 | k, kʰ | 52 to 135 | 7 to 38, 60 to 92 | 7, 91 |
-| pʼ, tʼ, kʼ | as above | 36, 36, 36 to 48 | 36, 36, 36 |
+| pʼ, tʼ, kʼ | as above | 31, 36, 51 | 31, 36, 51 |
 | ɓ, ɗ, ɠ | as above | 0 (voiced throughout) | 0 |
 | t͡s, t͡sʰ, t͡sʼ | 62 to 101 | 116 to 128, 175 to 187, 36 | 122, 181, 36 |
 | t͡ʃ, t͡ʃʰ, t͡ʃʼ | 49 to 90 | 128 to 133, 187 to 197, 36 | 131, 190, 36 |
@@ -82,9 +99,7 @@ Retroflex, palatal, and uvular stops fall in the same ranges. In affricates the 
 
 These onsets follow from timing we chose, so they do not test the model. For comparison, Vicenik ([2008](https://escholarship.org/uc/item/63t1324h)) measured five Georgian speakers: aspirated stops voiced 58 ms after release, ejectives 33 ms, and voiced stops 12 ms. Our order is the same, and our aspirated stops are longer.
 
-At release, mouth pressure in /a/ is 8.0 cm H₂O for /p/, 3.3 for /b/, −3.8 for /ɓ/, and 12.9 for /pʼ/. Next to close vowels the implosives stay slightly above zero, because the closure forms slowly. We found no measured pressures to compare.
-
- Closures are longest where the vowel is already narrow at that place, such as /ɡ/ in /ɯ/.
+At release, mouth pressure in /a/ is 8.0 cm H₂O for /p/, 3.3 for /b/, −2.6 for /ɓ/, and 21.6 for /pʼ/. Closures are longest where the vowel is already narrow at that place, such as /ɡ/ in /ɯ/.
 
 **Approximants.** Compared with Klatt ([1980](https://doi.org/10.1121/1.383940), Table III), at the target posture:
 
@@ -130,7 +145,7 @@ Speakers order them b, ɡ, d. The model puts /ɡ/ first at every time, and /b/ f
 
 ## Checks
 
-`node gl09/check.cjs` runs all 91 consonants in all 28 vowels. It covers closure, pressure, voicing, the order of plain, aspirated, ejective, and implosive stops, the pitch of the sibilants, slits, nasal order, the nose against a separate solution, steady levels around nasals, the Klatt comparison, the direction of F2 for /d/, and the slopes above, including the failed order. It also confirms that sounds without noise are unchanged from earlier versions. `python gl09/browser.py` tests the page. These are **verification**: they show the model does what we describe, not that it matches speech.
+`node gl09/check.cjs` runs all 91 consonants in all 28 vowels. It covers closure, pressure, voicing, the pressures and the order of plain, aspirated, ejective, and implosive stops, the pitch of the sibilants, slits, nasal order, the nose against a separate solution, steady levels around nasals, the Klatt comparison, the direction of F2 for /d/, and the slopes above, including the failed order. It also confirms that sounds without noise are unchanged from earlier versions. `python gl09/browser.py` tests the page. These are **verification**: they show the model does what we describe, not that it matches speech.
 
 **Validation** needs people or measurements. The first test would ask listeners to identify the consonants, with the answer choices and the analysis fixed beforehand. A second would compare tract shapes with MRI: Story et al. ([1996](https://doi.org/10.1121/1.415960)) give area functions for three nasals and three plosives from one speaker.
 
