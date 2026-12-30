@@ -60,12 +60,12 @@
 <div class="methods"><p><b>Exercise.</b> Move the tip gesture across the lip gesture. Compare overlap with the time of peak movement. Duplicate a gesture on the same track and change its target to see averaging.</p>
 <p>Each active track drives an independent critically damped response at 40 rad/s. Simultaneous targets on one track are averaged. Inactive tracks return toward zero. This model has no shared jaw controller. A track change limits the target to the new track's maximum.</p>
 <p>Sound uses the schematic vocal tract with continuous voicing at 135 Hz and a minimum acoustic area of 0.20 mm². It omits aspiration, frication, and complete acoustic closure. The patterns illustrate timing and do not synthesize specific words.</p>
-<p><b>How far can you trust this?</b> The mathematics is checked. This is a tool for trying out timing, and it has not been compared with recordings. Letting overlapping gestures on one part of the mouth blend is an idea from <a href="https://doi.org/10.1207/s15326969eco0104_2">Saltzman and Munhall (1989)</a>. Equal averaging is our choice. In recordings, two tongue tip sounds in a row overlap less across a phrase boundary (<a href="https://doi.org/10.1121/1.2912444">Byrd, Lee and Campos-Astorkiza, 2008</a>, read as an abstract). This editor has no phrases, so you would have to move the gestures apart yourself.</p>
 <p>Overlap across tracks counts the time with at least two active tracks. Overlap within a track counts the time with at least two gestures on one track. The two can coincide. The change from the opened score is a root mean square difference.</p>
 <a href="https://github.com/cormacleague/DANCE/blob/main/docs/clocks.md">Equations, sources, and file format</a></div></details>
 <div id="motion" data-embedded data-in="tract"></div>
+<details class="foot" id="evidence" data-in="details" data-lab="gl06"><summary><b class="more">How far can you trust this?</b></summary></details>
 </main>
 <footer>DANCE · Research preview · Synthetic teaching model</footer>
 <script src="../scope/data.js?v=contrast-1"></script><script src="../scope/view.js?v=contrast-2"></script><script src="../gl05/planner.js"></script><script src="../gl06/score.js"></script>
 <script src="../gl04/geometry.js"></script><script src="../scope/bridge.js"></script><script src="../audio/engine.js"></script>
-<script src="editor.js?v=2"></script><script src="app.js?v=layout-1"></script></body></html>
+<script src="editor.js?v=2"></script><script src="app.js?v=layout-1"></script><script src="../evidence.js?v=3"></script></body></html>
