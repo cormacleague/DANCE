@@ -108,9 +108,9 @@ with sync_playwright() as pw:
         assert not errors,(lab,errors)
     # Each simulation page compares itself with speakers, on phones too.
     page.set_viewport_size({'width':390,'height':850})
-    for lab in ['gl02','gl03','gl04','gl05']:
+    for lab,rows in {'gl02':6,'gl03':6,'gl04':5,'gl05':5}.items():
         page.goto((root/lab/'index.html').as_uri())
-        expect(page.locator('#evidence tbody tr')).to_have_count(5)
+        expect(page.locator('#evidence tbody tr')).to_have_count(rows)
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),lab
     for lab in ['gl02','gl03','gl04','gl05','gl06','gl07','gl08','gl09','scope']:
         page.goto((root/lab/'index.html').as_uri())
