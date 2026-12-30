@@ -1,0 +1,65 @@
+// Scores driving the GL-04 tract. Expected values come from docs/airflow.md and by hand.
+const assert=require('node:assert/strict'), fs=require('node:fs');
+const G=require('../gl04/geometry.js'), L=require('../gl04/link.js'), W=require('../gl04/words.js');
+const A=require('../audio/engine.js');
+const read=w=>JSON.parse(fs.readFileSync(__dirname+'/../engine/examples/'+w+'.json','utf8'));
+const within=(a,b,e,m)=>assert(Math.abs(a-b)<=e,m+': '+a+' vs '+b);
+// Sections shift slightly with posture, so interpolate to one place on the wall.
+const near=(p,s,n=41)=>{
+  const r=G.measure(p,n).rows, i=r.findIndex(b=>b.wall>=s), a=r[i-1], b=r[i], u=(s-a.wall)/(b.wall-a.wall);
+  return Object.fromEntries(['raw','y','ly'].map(k=>[k,a[k]+u*(b[k]-a[k])]));
+};
+// 1. The page runs the published examples, unchanged.
+for(const w of ['pie','spy'])assert.deepEqual(W[w],read(w));
+// 2. Each articulator moves the tract by hand-calculable amounts.
+const rest=L.posture({});
+within(near(rest,170).raw,10,1e-9,'lip gap at rest');
+within(near(L.posture({TB:2}),114).raw,near(rest,114).raw-2,.1,'tongue up narrows the palate');
+within(near(L.posture({TB:2}),45).raw,near(rest,45).raw,.05,'tongue up leaves the pharynx');
+within(near(L.posture({TBX:3}),45).raw,near(rest,45).raw+3,.1,'tongue forward widens the pharynx');
+within(near(L.posture({TBX:3}),114).raw,near(rest,114).raw,.1,'tongue forward leaves the palate');
+// Halfway round the bend both directions count, by cos and sin of its angle.
+within(near(L.posture({TBX:3}),81).raw,near(rest,81).raw+3*Math.cos(33/42),.1,'tongue forward at the bend');
+within(near(L.posture({TB:4}),142).raw,near(rest,142).raw,.05,'tongue body leaves the tip');
+within(near(L.posture({TT:4}),145).raw,near(rest,145).raw-4,.2,'tongue tip');
+{
+  const a=near(rest,170), u=near(L.posture({UL:3}),170), l=near(L.posture({LL:3}),170), j=near(L.posture({JAW:3}),170);
+  within(u.y-a.y,3,1e-9,'upper lip comes down');within(u.ly,a.ly,1e-9,'lower lip stays');
+  within(l.y,a.y,1e-9,'upper lip stays');within(l.ly-a.ly,-3,1e-9,'lower lip rises');
+  within(j.ly-a.ly,-3,.2,'jaw lifts the lower lip');
+  assert.deepEqual(L.posture({GLO:8}),rest);
+}
+// Jaw leverage in docs/tract-link.md. The engine assumes 1 everywhere.
+for(const [s,share] of [[165,.97],[145,.81],[120,.61],[105,.45]])
+  within(near(rest,s,800).raw-near(L.posture({JAW:1}),s,800).raw,share,.006,'jaw share at '+s);
+// 3. The tract closes when the engine's lips meet, at the times in docs/airflow.md.
+for(const [w,meet,part] of [['pie',111,166],['spy',219,277]]){
+  const r=L.run(read(w)), lips=r.score.tasks.findIndex(t=>t.id==='LC'), gap=f=>f.minima[3].raw;
+  const shut=r.frames.findIndex(f=>gap(f)<=0);
+  let open=shut;while(gap(r.frames[open])<=0)open++;
+  within(shut,meet,1,w+' lips meet');within(open,part,1,w+' lips part');
+  r.frames.forEach((f,i)=>within(f.rows.at(-1).raw,10-r.rows[i].tasks[lips].z,.1,w+' lip gap'));
+  assert(r.frames.every(f=>f.rows.length===r.sections)&&r.stretch<3);
+  // 4. The vowel moves from the /a/ side toward the /i/ side. F1 changes little, as documented.
+  const hz=t=>G.resonances(r.frames[t].areas,2), a=hz(open+45), i=hz(w==='pie'?400:460);
+  assert(i[0]<a[0]&&i[1]>a[1]+150,w+' '+a+' '+i);
+  // 5. The moving tube can be heard and falls quiet while the lips are closed.
+  const pcm=A.render(r.frames.map(f=>f.areas));
+  const rms=(x,y)=>Math.sqrt(pcm.slice(x*44.1,y*44.1).reduce((s,v)=>s+v*v,0)/((y-x)*44.1));
+  assert(rms(shut+15,open-5)<.2*rms(open+60,open+160),w+' closure level');
+}
+// 6. Saved lab runs work. Anything the tract cannot show is refused.
+// These labs start 6 mm apart and aim for 6 mm, so a long gesture closes the lips.
+{
+  const r=L.run({model:'GL-03/1',parameters:{lag:0,cost:3,duration:250}}), lips=r.score.tasks.findIndex(t=>t.id==='LC');
+  r.frames.forEach((f,i)=>within(f.rows.at(-1).raw,6-r.rows[i].tasks[lips].z,.1,'GL-03 lip gap'));
+  within(Math.min(...r.frames.map(f=>f.minima[3].raw)),0,.1,'GL-03 lips close');
+  within(near(r.rest,170).raw,6,1e-9,'GL-03 lip gap at rest');
+}
+L.run({model:'GL-03/1',parameters:{lag:50,cost:3,duration:100}});
+L.run({model:'GL-02/0.2',parameters:{alpha:.5,center:140,width:80,omega:40,cost:1,duration:80,ramp:0}});
+const change=f=>{const s=L.toScore(read('pie'));f(s);return ()=>L.run(s)};
+assert.throws(change(s=>{s.articulators.push({id:'VEL',cost:1,omega:20})}),/VEL/);
+assert.throws(change(s=>{s.duration_ms=4000}),/3 s/);
+assert.throws(change(s=>{s.gestures[2].target=-300}),/beyond/);
+console.log('PASS score to tract: articulator directions, lip contact times, vowel movement, sound and refusals');

@@ -21,6 +21,7 @@ jobs:
       - run: node gl02/check.cjs
       - run: node tests/models.cjs
       - run: node tests/acoustics.cjs
+      - run: node tests/link.cjs
       - run: node tests/engine.cjs
       - run: python tests/engine.py
       - run: python tests/saltzman.py

@@ -182,6 +182,47 @@ with sync_playwright() as pw:
     expect(page.locator('#compare')).to_have_text('■ Stop')
     page.click('#reset')
     expect(page.locator('#compare')).to_have_text('▶ Neutral')
+    # Words from the score engine move the same tract.
+    page.locator('#words button', has_text='pie').click()
+    expect(page.locator('#held')).to_be_hidden()
+    expect(page.locator('#inspect')).to_contain_text('Contact')
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    check_audio(700)
+    expect(page.locator('#now')).to_have_text('700')
+    table = trace()
+    assert len(table) == 701 and list(table[0])[0] == 'time_ms'
+    closed = [int(r['time_ms']) for r in table if float(r['lips_gap_mm']) <= 0]
+    assert abs(closed[0] - 111) <= 1 and abs(closed[-1] - 165) <= 1
+    page.locator('#time').fill('300')
+    word = json.loads(download('#save').read_text())
+    assert word['link'] == 'LINK/1' and word['time_ms'] == 300
+    page.locator('#words button', has_text='spy').click()
+    load_run(word)
+    expect(page.locator('#now')).to_have_text('300')
+    expect(page.locator('#wordTitle')).to_have_text('pie')
+    # Titles and notes follow the contents, not the name in the file.
+    spy = json.loads((ROOT / 'engine/examples/spy.json').read_text())
+    load_run(dict(word, source=spy))
+    expect(page.locator('#wordTitle')).to_have_text('spy')
+    edited = dict(word, source=dict(spy, title='changed'))
+    load_run(edited)
+    expect(page.locator('#wordTitle')).to_have_text('pie (edited)')
+    expect(page.locator('#wordNote')).to_contain_text('Opened from a file')
+    del edited['name']
+    load_run(edited)
+    expect(page.locator('#wordTitle')).to_have_text('trial')
+    load_run(word)
+    load_run(dict(word, time_ms=5000))
+    expect(page.locator('#status')).to_contain_text('Cannot run')
+    expect(page.locator('#now')).to_have_text('300')
+    load_run(spy)
+    expect(page.locator('#wordTitle')).to_have_text('spy')
+    expect(page.locator('#status')).to_be_empty()
+    load_run(saved)
+    expect(page.locator('#timeline')).to_be_hidden()
+    expect(page.locator('#presets button[aria-pressed=true]')).to_have_text('Rounded lips')
+    page.goto((ROOT / 'gl04/index.html').as_uri() + '?word=spy')
+    expect(page.locator('#wordTitle')).to_have_text('spy')
     assert not errors, errors
     browser.close()
 print('PASS browser controls, presets, export semantics and saved runs')

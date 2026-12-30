@@ -3,10 +3,15 @@ const get=id=>document.getElementById(id);
 const {MODEL,controls,presets,neutral,shape,resonances}=Geometry;
 const initialPosture=new URLSearchParams(location.search).get('start')==='neutral' ? neutral : presets['High front'];
 let p={...initialPosture}, tract=shape(p), index=tract.tightest.i;
+let word=null, time=0; // A running score, or null while a posture is held.
+const heldNote='Sustained vowel-like preview · 0.9 s · areas estimated from gaps.';
 const sound=soundPanel({
   lab:'GL04', comparison:'Neutral',
-  note:'Sustained vowel-like preview · 0.9 s · areas estimated from gaps.',
-  frames:other=>Array(901).fill((other?shape(neutral):tract).areas)
+  note:'<span id="soundNote">'+heldNote+'</span>',
+  frames:other=>word?word.frames.map(f=>other?word.rest.areas:f.areas):
+    Array(901).fill((other?shape(neutral):tract).areas),
+  seek:t=>{if(word)show(t)},
+  prepare:()=>{if(word)show(0)}
 });
 for(const [key,title,lo,hi,step] of controls){
   get('controls').insertAdjacentHTML('beforeend','<div><label for="'+key+'">'+title+
@@ -17,9 +22,10 @@ for(const [key,title,lo,hi,step] of controls){
 for(const [name,params] of Object.entries(presets)){
   const b=document.createElement('button');
   b.textContent=name;
-  b.onclick=()=>{p={...params};update()};
+  b.onclick=()=>{p={...params};hold();update()};
   get('presets').append(b);
 }
+const hertz=a=>resonances(a).map(f=>Math.round(f/10)*10).join(' · ');
 function update(track=true){
   sound.stop();
   tract=shape(p);
@@ -30,15 +36,111 @@ function update(track=true){
     get('o'+k).textContent=k==='extension'?(p[k]*Geometry.dx).toFixed(1)+' mm':p[k]+unit;
   }
   for(const b of get('presets').children)
-    b.setAttribute('aria-pressed',controls.every(([k])=>p[k]===presets[b.textContent][k]));
+    b.setAttribute('aria-pressed',!word&&controls.every(([k])=>p[k]===presets[b.textContent][k]));
   get('length').textContent=tract.rows.length+' sections · midline '+tract.length.toFixed(1)+' mm';
-  const hz=a=>resonances(a).map(f=>Math.round(f/10)*10).join(' · ');
-  get('formants').textContent='Resonances '+hz(tract.areas)+' Hz   (Neutral '+hz(shape(neutral).areas)+')';
+  get('formants').textContent='Resonances '+hertz(tract.areas)+' Hz   (Neutral '+hertz(shape(neutral).areas)+')';
   get('warning').textContent=tract.rows.some(r=>r.raw<.5)?
     'Narrowing below 0.5 mm. The acoustic tube never closes completely. See model notes.':'';
   get('station').max=tract.rows.length;
   draw();
 }
+// Words from the score engine.
+const wordNotes={
+  pie:'The lips close while the tongue is already moving toward the vowel. The sound is voiced throughout, with no burst or breath noise, so expect something closer to “buy”.',
+  spy:'The tongue tip narrows the airway first, then the lips close. There is no hiss, because the sound engine makes no noise. The narrowing is also too wide for a real /s/.'
+};
+const partNames={UL:'Upper lip down',LL:'Lower lip up',JAW:'Jaw up',TB:'Tongue body up',TBX:'Tongue body forward',TT:'Tongue tip up',GLO:'Glottis wider'};
+const taskNames={LC:'Lips',TBH:'Tongue height',TBF:'Tongue front',TTE:'Tongue tip',GLW:'Glottis'};
+for(const name of Object.keys(TractWords)){
+  const b=document.createElement('button');
+  b.textContent=name;
+  b.onclick=()=>start(name,TractWords[name]);
+  get('words').append(b);
+}
+function hold(){
+  word=null;
+  get('held').hidden=false;get('moving').hidden=get('timeline').hidden=true;
+  get('soundNote').textContent=heldNote;
+  for(const b of get('words').children)b.setAttribute('aria-pressed',false);
+}
+function start(name,source,at){
+  const run=TractLink.run(source), last=run.frames.length-1; // Throws before anything changes.
+  if(at!==undefined&&(!Number.isInteger(at)||at<0||at>last))throw RangeError('Invalid time');
+  sound.stop();
+  const rest=Geometry.measure(run.rest,run.sections), ticks=[];
+  // Describe a word only if its source is the bundled one.
+  const known=Object.keys(TractWords).find(w=>JSON.stringify(TractWords[w])===JSON.stringify(source));
+  if(known)name=known;else if(Object.hasOwn(TractWords,name))name+=' (edited)';
+  if(run.frames.some(f=>f.areas.some(a=>a>2000)))throw RangeError('The tract opens too wide');
+  for(let t=0;t<=last;t+=5){
+    const f=run.frames[t];
+    ticks.push({t,gaps:f.minima.map(m=>m.gap),f:f.rows.some(r=>r.raw<.5)?null:resonances(f.areas,2)});
+  }
+  word={...run,name,source,rest,ticks,last,peak:Math.max(...run.frames.flatMap(f=>f.rows.map(r=>r.area)))};
+  get('held').hidden=true;get('moving').hidden=get('timeline').hidden=false;
+  get('wordTitle').textContent=name;
+  get('wordNote').textContent=wordNotes[known]??'Opened from a file. The sound is voiced throughout, with no noise.';
+  get('soundNote').textContent='Voiced preview of the moving tract · '+(last/1000).toFixed(1)+' s · areas estimated from gaps.';
+  get('status').textContent=get('warning').textContent='';
+  for(const b of get('presets').children)b.setAttribute('aria-pressed',false);
+  for(const b of get('words').children)b.setAttribute('aria-pressed',b.textContent===known);
+  get('time').max=last;get('station').max=run.sections;
+  // Open at the tightest moment, so the first picture shows a constriction.
+  const tight=run.frames.reduce((b,f,i)=>f.tightest.raw<run.frames[b].tightest.raw?i:b,0);
+  index=run.frames[tight].tightest.i;
+  tracks();show(at??tight);
+}
+function show(t){
+  time=Math.max(0,Math.min(word.last,t));
+  tract=word.frames[time];p=word.postures[time];
+  get('time').value=time;get('now').textContent=time;
+  get('parts').innerHTML=word.score.articulators.map((a,i)=>
+    '<dt>'+partNames[a.id]+'</dt><dd>'+(word.rows[time].q[i]+0).toFixed(1).replace('-0.0','0.0').replace('-','−')+' mm</dd>').join('');
+  get('length').textContent=time+' ms · '+word.sections+' sections';
+  get('formants').textContent=tract.rows.some(r=>r.raw<.5)?'Resonances not shown while the airway is closed':'Resonances '+hertz(tract.areas)+' Hz';
+  get('cursor').setAttribute('transform','translate('+tx(time)+' 0)');
+  draw();
+}
+const tx=t=>84+t*(get('tracks').clientWidth-94)/word.last;
+function tracks(){
+  const {score,events,ticks,last}=word, w=get('tracks').clientWidth;
+  const lanes=score.tasks.filter(t=>score.gestures.some(g=>g.task===t.id));
+  const top=lanes.length*21+16, gapY=v=>top+96-90*v/Math.max(20,peak), peak=Math.max(...ticks.flatMap(k=>k.gaps));
+  const base=top+214, hzY=v=>base-90*v/2500;
+  let html='';
+  const step=w<450?200:100;
+  for(let t=0;t<=last;t+=step)html+='<path d="M'+tx(t)+' 0V'+base+'" stroke="#dde6e2"/>'+label(Math.min(tx(t)-8,w-28),base+16,t);
+  html+=label(0,base+16,'ms');
+  lanes.forEach((task,i)=>{
+    html+=label(0,i*21+14,taskNames[task.id]??task.id);
+    score.gestures.forEach((g,j)=>{
+      if(g.task!==task.id)return;
+      const a=tx(events[j].on_ms), b=tx(Math.min(last,events[j].off_ms));
+      const name=g.id.replace(/^[a-z]+_/i,'').replace(/_/g,' ');
+      html+='<rect x="'+a+'" y="'+(i*21+1)+'" width="'+Math.max(0,b-a)+'" height="17" rx="3" fill="#006c68" fill-opacity=".22" stroke="#006c68"/>'+
+        (b-a>name.length*6+6?label(a+5,i*21+14,name):'');
+    });
+  });
+  html+=label(0,top+10,'Gap (mm)')+label(0,base-88,'F1, F2 (Hz)');
+  for(const v of [0,10,20])html+=label(62,gapY(v)+4,v)+'<path d="M84 '+gapY(v)+'H'+(w-10)+'" stroke="#d7e2de"/>';
+  for(const v of [0,1000,2000])html+=label(54,hzY(v)+4,v)+'<path d="M84 '+hzY(v)+'H'+(w-10)+'" stroke="#d7e2de"/>';
+  const styles=[['#4c5f9e','2 4'],['#a86400','none'],['#953b61','7 4'],['#006c68','none']]; // Pharynx, body, tip, lips
+  styles.forEach(([color,dash],i)=>{html+='<polyline fill="none" stroke="'+color+'" stroke-width="2.5" stroke-dasharray="'+dash+
+    '" points="'+ticks.map(k=>tx(k.t).toFixed(1)+','+gapY(k.gaps[i]).toFixed(1)).join(' ')+'"/>'});
+  for(const i of [0,1]){
+    let d='',pen=false;
+    for(const k of ticks){if(k.f)d+=(pen?'L':'M')+tx(k.t).toFixed(1)+' '+hzY(k.f[i]).toFixed(1);pen=!!k.f}
+    html+='<path d="'+d+'" fill="none" stroke="#345658" stroke-width="2"/>';
+  }
+  get('tracks').setAttribute('height',base+22);
+  get('tracks').innerHTML=html+'<path id="cursor" d="M0 0V'+base+'" stroke="#ba6702" stroke-width="2"/>';
+}
+get('time').oninput=()=>{sound.stop();show(+get('time').value)};
+get('tracks').onpointerdown=e=>{
+  sound.stop();
+  const box=get('tracks').getBoundingClientRect();
+  show(Math.round((e.clientX-box.left-84)*word.last/(box.width-94)));
+};
 const xy=(x,y)=>[118+2.86*x,303+2.86*y];
 const outer=r=>xy(r.x,r.y), inner=r=>xy(r.lx,r.ly);
 const label=(x,y,s)=>'<text x="'+x+'" y="'+y+'">'+s+'</text>';
@@ -53,7 +155,7 @@ function profile(){
   const line=(a,b,color,width)=>'<path d="M'+a+' L'+b+'" fill="none" stroke="'+color+'" stroke-width="'+width+'"/>';
   const path=(a,attrs)=>'<path d="M'+a.join(' L')+'" '+attrs+'/>';
   const start=inner(r),end=outer(r);
-  const ref=shape({...neutral,extension:p.extension}).rows.map(inner);
+  const ref=(word?word.rest:shape({...neutral,extension:p.extension})).rows.map(inner);
   get('tract').innerHTML=
     '<path d="M118 66 Q190 12 283 22 L'+top[0]+' 22 L'+top+' L'+hi.slice(0,-1).reverse().join(' L')+' L76 300 L76 134 Q77 99 118 66" fill="#e2e7df"/>'+
     '<path d="M'+hinge+' L'+angle+' L'+chin+'" fill="none" stroke="#9a8665" stroke-width="6" stroke-linejoin="round" opacity=".3"/>'+
@@ -76,7 +178,7 @@ const named=r=>({Body:'Tongue body',Tip:'Tongue tip'}[r]??r);
 function areaPlot(){
   const svg=get('area'),w=svg.clientWidth,h=svg.clientHeight;
   const rows=tract.rows,dx=(w-45)/rows.length;
-  const max=Math.max(400,Math.ceil(Math.max(...rows.map(r=>r.area))/100)*100);
+  const max=Math.max(400,Math.ceil((word?word.peak:Math.max(...rows.map(r=>r.area)))/100)*100);
   const y=v=>h-22-(h-36)*v/max;
   let html='';
   for(const v of [0,max/2,max])html+=label(0,y(v)+4,v)+'<path d="M32 '+y(v)+'H'+(w-10)+'" stroke="#d7e2de"/>';
@@ -112,8 +214,8 @@ get('tract').onpointerdown=e=>{
   }
   draw();
 };
-window.onresize=areaPlot;
-get('reset').onclick=()=>{p={...initialPosture};sound.restore();update()};
+window.onresize=()=>{if(word){tracks();show(time)}else areaPlot()};
+get('reset').onclick=()=>{hold();p={...initialPosture};sound.restore();update()};
 function save(ext,data){
   const a=document.createElement('a');
   a.download='DANCE-GL04.'+ext;
@@ -121,25 +223,47 @@ function save(ext,data){
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 }
-get('csv').onclick=()=>save('csv',['section,region,distance_mm,wall_mm,outer_x_mm,outer_y_mm,inner_x_mm,inner_y_mm,signed_gap_mm,gap_mm,area_mm2,audio_area_mm2',
+function moving(){
+  const ids=word.score.articulators.map(a=>a.id), names=['pharynx','tongue_body','tongue_tip','lips'];
+  return [['time_ms',...ids.map(i=>i+'_mm'),'jaw_deg',...names.flatMap(n=>[n+'_gap_mm',n+'_at_mm']),'f1_hz','f2_hz'],
+    ...word.frames.map((f,t)=>[t,...word.rows[t].q,word.postures[t].jaw,...f.minima.flatMap(m=>[m.raw,m.s]),
+      ...(f.rows.some(r=>r.raw<.5)?['','']:resonances(f.areas,2))])].map(r=>r.join(',')).join('\n');
+}
+get('csv').onclick=()=>save('csv',word?moving():['section,region,distance_mm,wall_mm,outer_x_mm,outer_y_mm,inner_x_mm,inner_y_mm,signed_gap_mm,gap_mm,area_mm2,audio_area_mm2',
   ...tract.rows.map(r=>[r.i+1,r.region,r.s,r.wall,r.x,r.y,r.lx,r.ly,r.raw,r.gap,r.area,tract.areas[r.i]].join(','))].join('\n'));
-get('save').onclick=()=>save('json',JSON.stringify({model:MODEL,parameters:p,section:index+1,audio:sound.settings()},null,2));
+get('save').onclick=()=>save('json',JSON.stringify(word?{model:MODEL,link:TractLink.MODEL,name:word.name,source:word.source,time_ms:time,section:index+1,audio:sound.settings()}:{model:MODEL,parameters:p,section:index+1,audio:sound.settings()},null,2));
 get('open').onclick=()=>get('file').click();
 get('file').onchange=async()=>{
   const file=get('file').files[0];
   if(!file)return;
   try{
-    if(file.size>20000)throw Error();
-    const {model,parameters:q,section,audio}=JSON.parse(await file.text());
+    if(file.size>200000)throw Error();
+    const data=JSON.parse(await file.text());
+    if(data.link!==undefined||data.schema||/^GL-0[23]/.test(data.model))return openWord(data,file.name);
+    const {model,parameters:q,section,audio}=data;
     const old=model==='GL-04/1';
     if(old)q.root=0;
     if(!old&&model!==MODEL||!Number.isInteger(section)||section<1)throw Error();
     const size=shape(q).rows.length;
     if(section>(old?44+q.extension:size))throw Error();
     p=Object.fromEntries(controls.map(([k])=>[k,q[k]]));
-    index=Math.min(section,size)-1;sound.restore(audio);update(old);
+    index=Math.min(section,size)-1;hold();sound.restore(audio);update(old);
     if(old)get('status').textContent='Opened a GL-04/1 posture in the corrected geometry. Its gaps, areas and sound now differ.';
-  }catch{get('status').textContent='Invalid GL-04 file. Posture unchanged.'}
-  get('file').value='';
+  }catch{get('status').textContent='Invalid GL-04 file. Nothing changed.'}
+  finally{get('file').value=''}
 };
+// A saved word, or a coupling graph, score, GL-02 or GL-03 run.
+function openWord(data,file){
+  try{
+    const saved=data.link!==undefined;
+    if(saved&&(data.link!==TractLink.MODEL||data.model!==MODEL))throw RangeError('Unsupported model');
+    const {section}=data;
+    if(saved&&(!Number.isInteger(section)||section<1||section>60))throw RangeError('Invalid section');
+    const title=saved&&typeof data.name==='string'&&data.name.trim();
+    start(title||file.replace(/\.json$/i,''),saved?data.source:data,saved?data.time_ms:undefined);
+    if(saved){index=Math.min(section,word.sections)-1;sound.restore(data.audio);draw()}
+  }catch(err){get('status').textContent='Cannot run this file. '+err.message+'.'}
+}
 update();
+const asked=new URLSearchParams(location.search).get('word');
+if(Object.hasOwn(TractWords,asked??''))start(asked,TractWords[asked]);
