@@ -157,7 +157,7 @@ with sync_playwright() as pw:
     page.set_viewport_size({'width': 390, 'height': 844})
     page.goto((ROOT / 'index.html').as_uri())
     expect(page.locator('main')).to_contain_text('Dynamic Articulatory Network and Coordination Environment')
-    assert page.locator('.start a').all_inner_texts() == ['Vocal Tract', 'IPA Chart', 'Prosody Studio', 'EMA Viewer', 'Experiments']
+    assert page.locator('.start a').all_inner_texts() == ['Vocal Tract', 'IPA Chart', 'Prosody Studio', 'Languages', 'EMA Viewer', 'Experiments']
     expect(page.locator('footer #labTheme select')).to_have_count(1)
     page.click('.lab-menu')
     page.click('header a[href="#about"]')
@@ -167,7 +167,7 @@ with sync_playwright() as pw:
     mark, title = (page.locator(q).bounding_box() for q in ['.brand .mark', 'h1'])
     assert 64 <= mark['height'] <= 72 and mark['x']+mark['width'] < title['x']
     assert abs(mark['y']+mark['height']/2 - title['y']-title['height']/2) < 3
-    assert page.locator('#sources .refs li').count() == 26
+    assert page.locator('#sources .refs li').count() == 27
     for link in page.locator('header a[href^="#"]').all():
         expect(page.locator(link.get_attribute('href'))).to_have_count(1)
     expect(page.locator('#about .caveats li')).to_have_count(4)
