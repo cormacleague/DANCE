@@ -23,14 +23,14 @@ const ScoreEditor=(()=>{
   const groupOf=g=>/^(pose\d+|fri\d+_\d+)_\w+$/.exec(g.id)?.[1], isFric=g=>/^fri\d+_\d+_/.test(g.id);
   const isPose=g=>!!L.poseOf(g.id), laneOf=g=>isPose(g)?'POSE':isFric(g)?'FRIC':g.task;
   const glottal={h:8,'ɦ':2,'ʔ':-2}, blends=(L?.affricates??[]).map(c=>c.symbol), sounds=L?.sounds??[];
-  const others={l:110,'ɹ':120,j:120,w:120,'ɾ':50,r:130,'ɲ':111,'β̞':90,'ð̞':90,'ɣ̞':80,c:111,'ɟ':111,'ʎ':110,'ɥ':120,'ɴ':111,'ʔ':90}, hissing=sounds.filter(c=>!blends.includes(c)&&!L.extras.includes(c));
-  const kinds={l:'Approximant','ɹ':'Approximant',j:'Approximant',w:'Approximant','ɾ':'Tap',r:'Trill','ɲ':'Nasal','β̞':'Approximant','ð̞':'Approximant','ɣ̞':'Approximant','ʎ':'Approximant','ɥ':'Approximant','ɴ':'Nasal','ʔ':'Stop'};
+  const others={l:110,'ɹ':120,j:120,w:120,'ɾ':50,r:130,'ɲ':111,'β̞':90,'ð̞':90,'ɣ̞':80,c:111,'ɟ':111,'ʎ':110,'ɥ':120,'ɴ':111,'ʔ':90,'ʋ':90,q:111,'tˤ':111,'dˤ':111,'sˤ':150,'ðˤ':150,'lˤ':110}, hissing=sounds.filter(c=>!blends.includes(c)&&!L.extras.includes(c)&&!(c in others));
+  const kinds={l:'Approximant','ɹ':'Approximant',j:'Approximant',w:'Approximant','ɾ':'Tap',r:'Trill','ɲ':'Nasal','β̞':'Approximant','ð̞':'Approximant','ɣ̞':'Approximant','ʎ':'Approximant','ɥ':'Approximant','ɴ':'Nasal','ʔ':'Stop','ʋ':'Approximant',q:'Stop','tˤ':'Stop','dˤ':'Stop','sˤ':'Fricative','ðˤ':'Fricative','lˤ':'Approximant'};
   const kindOf=s=>blends.includes(s)?'Affricate':kinds[s]??(L.extras.includes(s)?'ŋnm'.includes(s)?'Nasal':'Stop':hissing.includes(s)?'Fricative':'Consonant');
   // The vowel whose posture this is, if any.
   const vowels=typeof Vowels==='undefined'?[]:[...Vowels.list,...Vowels.nasals];
   const vowelOf=p=>vowels.find(v=>L&&Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
   const vowelNear=p=>vowelOf(p)??vowels.find(v=>[L.REDUCE,.12].some(by=>{const r=L.reduce(v.posture,Vowels.find('ə').posture,by);return Object.keys(L.parts).every(k=>r[k]===p[k])}))??
-    [Vowels.frenchSchwa,...Vowels.japanese,...Vowels.german,...Vowels.mandarin,...Vowels.korean,...Vowels.brazilian,...Vowels.turkish,...Vowels.finnish].find(v=>Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
+    [Vowels.frenchSchwa,...Vowels.japanese,...Vowels.german,...Vowels.mandarin,...Vowels.korean,...Vowels.brazilian,...Vowels.turkish,...Vowels.finnish,...Vowels.arabic].find(v=>Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
   const $=id=>document.getElementById(id);
   const copy=x=>structuredClone(x);
   // apply(score, preview) runs a score and shows it, or throws and leaves the page unchanged.
@@ -94,6 +94,7 @@ const ScoreEditor=(()=>{
     function lanes(){
       const box=$('lanes'),end=last(),wide=box.clientWidth-94;
       const have=new Set(score.tasks.map(t=>t.id.startsWith('P_')?'POSE':/^S\d_/.test(t.id)?'FRIC':t.id));
+      if(score.gestures.some(isFric))have.add('FRIC'); // A glide has no slit of its own.
       const shown=[...Object.keys(names).filter(id=>have.has(id)),...[...have].filter(id=>!names[id])]
         .filter(id=>!locked||score.gestures.some(g=>laneOf(g)===id)).map(id=>({id}));
       box.replaceChildren(...shown.map(task=>{
@@ -227,7 +228,7 @@ const ScoreEditor=(()=>{
           if(extra==='GLW')push('GLW',8,g.on+55,111,id+'_glottis');
           if(extra==='NAS')push('NAS',10,g.on-50,211,id+'_nose');
           if(task!=='LC')L.reach(score,g,region,Math.min(last()-5,g.on+95));
-        }else if(kind==='f:'||kind==='a:'){
+        }else if(kind==='f:'||kind==='a:'||what in glottal){
           const n=1+Math.max(0,...score.gestures.map(g=>+(/^(?:fri|air)(\d+)_/.exec(g.id)?.[1]??0))),i=sounds.indexOf(what);
           if(what in glottal)g=push('GLW',glottal[what],t,200,'air'+n+'_'+i);
           else{
@@ -244,6 +245,8 @@ const ScoreEditor=(()=>{
           const all=what==='β̞'?[{...L.segment('x',what,0,long)[0],id:'con'+n+'_9'}]:L.segment('fri'+n+'_'+sounds.indexOf(what),what,0,long);
           score=L.extendWith(score,all);arrange(all,times(all),t,long);
           score.gestures.push(...all);g=all[0];
+          // The glottis opens a little for an unaspirated stop, and wide for [sˤ].
+          if(/^(q|tˤ|sˤ)$/.test(what)){const s=what==='sˤ';push('GLW',s?8:3.7,g.on,s?long:80,'air'+n+'_'+sounds.indexOf(what))}
           if(what==='ɲ'||what==='ɴ')push('NAS',10,g.on-50,long+100);
         }else if(what==='PITCH'){g=push(what,4,t,300);g.omega=L.PITCH.omega}
         else g=push(what,{LC:13,GLW:8,NAS:10}[what]??8,t,100);

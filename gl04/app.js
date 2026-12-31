@@ -137,6 +137,8 @@ const languages={
     file:'../text/mandarin.js?v=1',needs:w=>/\p{Script=Han}/u.test(w),words:()=>typeof ChineseWords==='undefined'?null:ChineseWords,look:(w,d)=>Pronounce.chineseWord(w,d)},
   pt:{name:'Portuguese',demo:'tradição',shows:'It ends in a nasal vowel that glides, [ɐ̃ũ̯], and d becomes [d͡ʒ] before i.',from:'from Portuguese spelling, in a São Paulo accent.',
     file:'../text/portuguese.js?v=1',optional:true,words:()=>typeof PortugueseVowels==='undefined'?null:PortugueseVowels,look:(w,d)=>Pronounce.portuguese(w,d)},
+  ar:{name:'Arabic',demo:'طبيعة',shows:'It means “nature.” [tˤ] is an emphatic consonant, made with the root of the tongue drawn back, and [ʕ] is made in the throat.',from:'from Arabic spelling, as Standard Arabic.',
+    file:'../text/arabic.js?v=1',optional:true,words:()=>typeof ArabicWords==='undefined'?null:ArabicWords,look:(w,d)=>Pronounce.arabic(w,d)},
   tr:{name:'Turkish',demo:'kırmızı',shows:'All three vowels are [ɯ], because vowels in a word tend to agree. The stress comes last, and pitch stays high to the end.',from:'from Turkish spelling, in an Istanbul accent.',look:w=>Pronounce.turkish(w)},
   fi:{name:'Finnish',demo:'kaappikello',shows:'Vowels and consonants are short or long. Here [ɑː], [pp], and [ll] are long, and [i], [e], and [k] are short.',from:'from Finnish spelling.',look:w=>Pronounce.finnish(w)},
   ko:{name:'Korean',demo:'떡볶이',shows:'All three syllables begin with a tense consonant, marked ͈ , with almost no breath. The k in the middle is held shut and never released.',from:'from Korean spelling, in a Seoul accent.',look:w=>Pronounce.korean(w)}

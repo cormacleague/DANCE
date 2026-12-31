@@ -4,7 +4,7 @@
 const Pronounce=(()=>{
   const fail=m=>{throw new RangeError(m)};
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
-  const consonants=['p͡f','β̞','ð̞','ɣ̞','ɰ̃','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡ɕʰ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','t͡ɕ','d͡ʑ','pʰ','tʰ','kʰ','cʰ',...'pbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟɕʑɴʔʋ'];
+  const consonants=['p͡f','β̞','ð̞','ɣ̞','ɰ̃','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡ɕʰ','tˤ','dˤ','sˤ','ðˤ','lˤ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','t͡ɕ','d͡ʑ','pʰ','tʰ','kʰ','cʰ',...'pbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟɕʑɴʔʋq'];
   // Written without a mark, these count as one vowel that glides. Any vowel can also carry the mark ̯ on its second part.
   const pairs=['aɪ','aʊ','ɔɪ','eɪ','oʊ'], GLIDE='\u032f', NASAL='\u0303', QUIET='\u0325', LONG='ː', DROP='ꜜ';
   // Tense and unreleased consonants, and consonants that serve as a vowel. Tone letters run from 1, low, to 5, high.
@@ -26,7 +26,7 @@ const Pronounce=(()=>{
     de:set('pl pʁ bl bʁ tʁ dʁ kl kʁ kn kv ɡl ɡʁ ɡn fl fʁ vʁ ʃl ʃʁ ʃm ʃn ʃv ʃp ʃt ʃpl ʃpʁ ʃtʁ t͡sv p͡fl p͡fʁ tw kw sw')
   };
   // Turkish and Finnish words keep one consonant for the next syllable. Longer beginnings come from loans, after another consonant.
-  onsets.tr=set('pl pɾ tɾ kl kɾ bl bɾ dɾ ɡl ɡɾ fl fɾ');onsets.fi=set('pl pr tr kl kr bl br dr ɡl ɡr fl fr');
+  onsets.ar=new Set;onsets.tr=set('pl pɾ tɾ kl kɾ bl bɾ dɾ ɡl ɡɾ fl fɾ');onsets.fi=set('pl pr tr kl kr bl br dr ɡl ɡr fl fr');
   const velar={c:'k','ɟ':'ɡ','ç':'x','ʝ':'ɣ','ʎ':'l','ɲ':'n',z:'s'};
   const legal=(list,lang)=>{
     // A Japanese beat starts with one consonant, or a consonant and j. What is left over closes the syllable before.
@@ -79,7 +79,7 @@ const Pronounce=(()=>{
       }
       const own=(lang==='zh'?[...hums,'ɚ']:lang==='ko'?seoul:[]).find(c=>s.startsWith(c.normalize('NFD')));
       const c=own??consonants.find(c=>s.startsWith(c.normalize('NFD')))??vowels.find(v=>s.startsWith(v));
-      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|tr|fi)$/.test(lang)?'The mark ː goes after a vowel':'Length marks work only in German, Turkish, Finnish, and Japanese for now, and pitch marks only in Japanese');
+      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|tr|fi|ar)$/.test(lang)?'The mark ː goes after a vowel':'Length marks work only in Arabic, German, Turkish, Finnish, and Japanese for now, and pitch marks only in Japanese');
       if(c==='ɰ̃'.normalize('NFC')&&lang!=='ja')fail('No gestures yet for “ɰ̃” outside Japanese');
       if(!c)fail('No gestures yet for “'+s.match(/^.\p{M}*/u)[0]+'”');
       s=s.slice(c.normalize('NFD').length);
@@ -90,7 +90,7 @@ const Pronounce=(()=>{
         if(s[0]===QUIET){t.s+=QUIET;s=s.slice(1)}
         for(;s[0]===LONG||s[0]===DROP;s=s.slice(1))t[s[0]===LONG?'long':'drop']=true;
       }
-      if(/^(de|tr|fi)$/.test(lang)&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1)}
+      if(/^(de|tr|fi|ar)$/.test(lang)&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1)}
       const next=s[0],wavy=isVowel(next??'')&&s[1]===GLIDE&&s[2]===NASAL; // A nasal glide, as in *ão*.
       if(wavy&&isVowel(c)){t.glide=next+NASAL;s=s.slice(3)}
       else if(isVowel(c)&&next&&isVowel(next)&&(!hums.includes(s.slice(0,2)))&&(s[1]===GLIDE||!t.long&&pairs.includes(c+next))){t.glide=next;s=s.slice(s[1]===GLIDE?2:1)}
@@ -249,6 +249,82 @@ const Pronounce=(()=>{
     });
     parts.slice(1).forEach(p=>{p[0].stress=2});
     return [write(parts.flat())];
+  }
+  // --- Arabic --------------------------------------------------------------------------------------------------
+  // Standard Arabic. Everyday spelling leaves out short vowels, so words without them come from the dictionary.
+  const abjad={'ب':'b','ت':'t','ث':'θ','ج':'d͡ʒ','ح':'ħ','خ':'x','د':'d','ذ':'ð','ر':'r','ز':'z','س':'s','ش':'ʃ','ص':'sˤ','ض':'dˤ','ط':'tˤ','ظ':'ðˤ','ع':'ʕ','غ':'ɣ','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'j','ء':'ʔ','أ':'ʔ','إ':'ʔ','ؤ':'ʔ','ئ':'ʔ'};
+  const FATHA='\u064e',DAMMA='\u064f',KASRA='\u0650',SHADDA='\u0651',SUKUN='\u0652',tanwin={'\u064b':'a','\u064c':'u','\u064d':'i'},short={[FATHA]:'a',[DAMMA]:'u',[KASRA]:'i'},MARKS=/[\u064b-\u0652\u0670]/g;
+  const sunny=/^([tdsðzrnlθʃ]|[tdsð]ˤ)$/;
+  // Stress on a last syllable with a long vowel and a consonant, or two consonants. Otherwise on the one before it if that is
+  // heavy, or else on the third from the end. In Cairo some words differ.
+  function arabicWrite(tokens){
+    const list=divide(tokens,'ar'),n=list.length,weight=y=>(y.long?1:0)+y.coda.length;
+    list[n===1||weight(list[n-1])>1?n-1:n===2||weight(list[n-2])?n-2:n-3].stress=1;
+    if(list[0].onset.length>1)fail('No Arabic syllable starts with two consonants');
+    // Breath after t and k before a vowel.
+    list.forEach(y=>{if(/^[tk]$/.test(y.onset[0]??''))y.onset[0]+='ʰ'});
+    return write(list);
+  }
+  // Reads spelling with its vowel marks. Returns null if a vowel is missing somewhere.
+  function pointed(w){
+    const s=w.normalize('NFC').replace(/\u0640/g,'').replace(/\u0622/g,'أ\u064eا').replace(new RegExp('(['+Object.keys(tanwin).join('')+FATHA+DAMMA+KASRA+'])'+SHADDA,'g'),SHADDA+'$1');
+    const out=[];let i=0;const mark=()=>/[\u064b-\u0652\u0670]/.test(s[i]??'')?s[i++]:'';
+    const article=/^ا\u064e?ل\u0652?(?=.)/.exec(s);
+    if(article&&!short[s[article[0].length]]){
+      i=article[0].length;const next=abjad[s[i]];out.push({s:'ʔ'},{s:'a'});
+      if(sunny.test(next??'')){if(s[i+1]!==SHADDA)out.push({s:next})}else out.push({s:'l'});
+    }else if(s[0]==='ا'){i=1;const v=short[mark()];if(!v)return null;out.push({s:'ʔ'},{s:v})}
+    while(i<s.length){
+      const c=s[i++],before=out.at(-1);
+      if(c==='ا'||c==='ى'){
+        if(before?.s==='a'){if(!before.nun)before.long=true}else if(before&&!isVowel(before.s))out.push({s:'a',long:true});else return null;
+        if(tanwin[s[i]]){delete before.long;i++;out.push({s:'n'})}
+        continue;
+      }
+      if(c==='ة'){if(before?.s!=='a')out.push({s:'a'});const m=mark();if(short[m])out.push({s:'t'},{s:short[m]});else if(tanwin[m])out.push({s:'t'},{s:tanwin[m]},{s:'n'});continue}
+      const sound=abjad[c];if(!sound)fail('“'+c+'” is not an Arabic letter');
+      let m=mark(),twice=false;if(m===SHADDA){twice=true;m=mark()}
+      // و and ي are long vowels after their own short vowel, unless they carry one themselves.
+      if((c==='و'&&before?.s==='u'||c==='ي'&&before?.s==='i')&&!twice&&!short[m]&&!tanwin[m]&&s[i]!=='ا'){before.long=true;continue}
+      out.push({s:sound});if(twice)out.push({s:sound});
+      if(short[m])out.push({s:short[m]});
+      else if(tanwin[m]){out.push({s:tanwin[m]},{s:'n'});if(s[i]==='ا'||s[i]==='ى')i++}
+      else if(m==='\u0670')out.push({s:'a',long:true});
+      else if(m!==SUKUN&&i<s.length&&s[i]!=='ا'&&s[i]!=='ى'&&s[i]!=='ة')return null;
+      if(short[m]==='a'&&s[i]==='\u0670'){out.at(-1).long=true;i++}
+    }
+    return out;
+  }
+  // Latin letters, as in *madīna*, *ṣabāḥ* or *ʿarabī*. A doubled vowel is long. 3 and 7 can stand for ʿ and ḥ.
+  const latin={th:'θ',dh:'ð',kh:'x',gh:'ɣ',sh:'ʃ','ṭ':'tˤ','ḍ':'dˤ','ṣ':'sˤ','ẓ':'ðˤ','ḥ':'ħ','7':'ħ','ʿ':'ʕ','ʕ':'ʕ','‘':'ʕ','`':'ʕ','3':'ʕ','ʾ':'ʔ','’':'ʔ',"'":'ʔ','ʔ':'ʔ','2':'ʔ',j:'d͡ʒ',y:'j',b:'b',t:'t',d:'d',r:'r',z:'z',s:'s',f:'f',q:'q',k:'k',l:'l',m:'m',n:'n',h:'h',w:'w','š':'ʃ','ġ':'ɣ','ḫ':'x','ḏ':'ð','ṯ':'θ','ǧ':'d͡ʒ'};
+  function roman(word){
+    let s=word.toLowerCase().normalize('NFC');const out=[],article=/^al-(.+)/.exec(s);
+    const next=()=>{const v=/^(aa|ii|uu|[aiuāīūâîû])/.exec(s);
+      if(v){s=s.slice(v[0].length);const b=v[0].normalize('NFD')[0];return {s:b,...((v[0].length>1||!'aiu'.includes(v[0]))&&{long:true})}}
+      const k=[s.slice(0,2),s[0]].find(k=>Object.hasOwn(latin,k));if(!k)fail('“'+s[0]+'” is not used in Arabic in Latin letters');
+      s=s.slice(k.length);return {s:latin[k]}};
+    if(article)s=article[1];
+    while(s){const t=next();if(isVowel(t.s)&&(!out.length||isVowel(out.at(-1).s))){if(out.length)fail('Put a consonant between two vowels');out.push({s:'ʔ'})}out.push(t)}
+    if(article)out.unshift({s:'ʔ'},{s:'a'},{s:sunny.test(out[0].s)?out[0].s:'l'});
+    return out;
+  }
+  // The consonants that a spelling shows, for checking the dictionary against it. Long vowels and glides are left out.
+  const arabicBones=(w,code=s=>s)=>[...w.replace(MARKS,'')].map(c=>/[اىويآة]/.test(c)?'':abjad[c]?code(abjad[c]):'?').join('');
+  function arabicWord(tokens){if(isVowel(tokens[0].s))tokens=[{s:'ʔ'},...tokens];return arabicWrite(tokens)}
+  function arabic(word,dictionary){
+    const w=word.normalize('NFC').replace(/\u0640/g,'');
+    if(!/\p{Script=Arabic}/u.test(w))return [arabicWord(roman(w))];
+    if(/[^\u0621-\u0652\u0670]/.test(w))fail('Use Arabic letters only, or only Latin ones');
+    if(MARKS.test(w)){MARKS.lastIndex=0;const t=pointed(w);if(t)return [arabicWord(t)]}
+    MARKS.lastIndex=0;
+    const bare=w.replace(MARKS,'');
+    if(!dictionary)fail('The Arabic dictionary did not load. Type the word with its vowel marks, or in Latin letters');
+    const look=w=>{const at=dictionary.text.indexOf('\n'+w+' ');return at<0?null:dictionary.text.slice(at+w.length+2,dictionary.text.indexOf('\n',at+1)).split(' ').map(c=>[...c].map(x=>dictionary.sounds[x]).map(s=>({s})).reduce((a,t)=>{if(t.s==='ː')a.at(-1).long=true;else a.push({...t});return a},[]))};
+    // Names of letters with and without hamza are often mixed at the start of a word.
+    const all=w=>look(w)??(/^[اأإ]/.test(w)?['ا','أ','إ'].map(a=>look(a+w.slice(1))).find(Boolean):null);
+    let found=all(bare);
+    if(!found&&/^ال.{2}/.test(bare))found=all(bare.slice(2))?.map(t=>{const first=isVowel(t[0].s)?'ʔ':t[0].s;return [{s:'ʔ'},{s:'a'},{s:sunny.test(first)?first:'l'},...(isVowel(t[0].s)?[{s:'ʔ'}]:[]),...t]});
+    return [...new Set((found??[]).map(arabicWord))];
   }
   // --- Brazilian Portuguese ------------------------------------------------------------------------------------
   // São Paulo: a tap at the end of a syllable, [h] for rr. Letters whose sound the spelling hides are listed by hand.
@@ -799,6 +875,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,turkish,finnish,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,turkish,finnish,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

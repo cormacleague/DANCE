@@ -1,6 +1,6 @@
 # WORD/5 · From spelling to movement
 
-Type one English, German, Spanish, French, Portuguese, Greek, Turkish, Finnish, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *tradição*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
+Type one English, German, Spanish, French, Portuguese, Greek, Arabic, Turkish, Finnish, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *tradição*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -85,6 +85,33 @@ Kana and romaji do not show where pitch falls, so the page offers every place. T
 | A short [i] breaks up stops that cannot start a syllable | *advogado* [a.d͡ʒi.voˈɡa.du] |
 
 A written accent marks stress, then a tilde. Otherwise stress falls next to last after *a e o* (with or without *s*) and *-am -em -ens*, and on the last syllable elsewhere. Without an accent, spelling does not show whether a stressed *e* or *o* is open, as in *jogo* [ˈʒo.ɡu], "game," and *jogo* [ˈʒɔ.ɡu], "I play." A word list decides, taken from Wiktionary by [WikiPron](https://github.com/CUNY-CL/wikipron) (Lee and others [2020](https://aclanthology.org/2020.lrec-1.521/)), under CC BY-SA. It has 6,937 words of this kind. We reduced it to 69 rules for endings and 749 exceptions. For words it does not have, only the rules apply. On words left out while making them, the rules were right for 87%, where "always closed" would be right for 57%. This measures agreement with Wiktionary, not with speakers. 412 words are listed in both ways, mostly a noun and a verb, and then the page offers both. *X* has several sounds, and some words with *qu* or *gu* pronounce the *u*. We list common ones by hand, so rarer ones may be wrong. We wrote these rules from general descriptions and tried them on 115 words. No Brazilian speaker has checked them.
+
+**Arabic** is Standard Arabic, typed in Arabic or Latin letters.
+
+| Rule | Example |
+| --- | --- |
+| Everyday spelling leaves out short vowels, so the word is looked up. Words that share a spelling are all offered | *كتاب* [kʰiˈtʰaːb] or [kʰutˈtʰaːb] |
+| With all its vowel marks, a word follows rules and needs no dictionary | *مُدَرِّس* [muˈdar.ris] |
+| In Latin letters, a line or a doubled letter makes a vowel long. *3* and *7* can stand for *ʿ* and *ḥ* | *ṣabāḥ*, *saba7* |
+| *l* of the article takes on the sound of *t d s z n l r sh* and their like | *الشمس* [ʔaʃˈʃams], *القمر* [ˈʔal.qa.mar] |
+| Stress is on a last syllable with a long vowel and a consonant, or two consonants. If not, it is on the one before when that is heavy, or else on the third from the end | *kitāb*, *madīna*, *madrasa* |
+| *t k* have a puff of breath before a vowel | *بيت* [bajt], *تين* [tʰiːn] |
+
+The dictionary is Wiktionary, through [WikiPron](https://github.com/CUNY-CL/wikipron), under CC BY-SA: 13,936 spellings here. We drop entries whose consonants do not match the spelling. Those are mostly dialect forms. Nouns go before past tense verbs with the same spelling, and shorter forms first (*ours*). Endings for case are not added.
+
+The stress rule follows Al-Oshari & Al-Shar'abi's ([paper](https://roa.rutgers.edu/content/article/files/1522_aloshari_1.pdf)) account of Standard Arabic as spoken in Cairo, but where they allow the second or third syllable from the end, we always take the third. So *madrasa* is [ˈmad.ra.sa], and in Cairo it is often [madˈra.sa].
+
+**Emphatic consonants**, [tˤ dˤ sˤ ðˤ lˤ], are their plain partners with the root of the tongue drawn back. The vowels of the same syllable change with them, after Norlin (1984). In speech the effect can spread further, and it does not here. [q] and [r], which also affect vowels, do not change them here beyond the movement of the tongue.
+
+| Drop in F2 at the start of the vowel, *t* and *s* averaged | Model | Measured |
+| --- | --- | --- |
+| short *a* | 470 Hz | 422 (for /æ/) |
+| long *i* | 416 Hz | 437 |
+| long *u* | 214 Hz | 268 |
+
+The measurements are from 22 Jordanian speakers (Abudalbuh [2011](https://journals.ku.edu/kwpl/article/view/17445)). One value, how strongly the consonant pulls against its vowel, was chosen to come near all three. The vowels themselves came from Norlin.
+
+No Arabic speaker has checked these rules or listened to a word.
 
 **Turkish** comes from its spelling, for an Istanbul accent.
 
@@ -200,6 +227,8 @@ The clock runs 1.52 times as fast without stress. Vowels stop 12% short, and the
 The second number is from Hoole & Mooshammer (2002), which we have not read. According to PubMed, a study of ten speakers cites it for tense vowels being about twice as long as lax ones, and only under stress ([DOI](https://doi.org/10.1177/00238309211064857)). In the model the next sound starts 350 ms after a long vowel begins and 210 ms after a short one. A group of consonants before the vowel, or one longer than a stop, adds its extra time, so that it does not cover a short vowel (*ours*). In /p͡f/ the lower lip closes against the teeth. Many speakers close both lips first. Between [m] and [p͡f], as in *Strumpf*, the mouth stays shut. Unstressed vowels are not reduced further, because the [targets](vowels.md#german-vowels) are medians over stressed and unstressed vowels.
 
 **Portuguese** uses the same clock as English and Spanish, 1.32 times as fast without stress. That lies between two measurements for vowels in Seara ([2000](https://fonapli.paginas.ufsc.br/files/2020/04/Tese_Izabel_Seara.pdf), sections read): 1.20 in her own data and 1.42 in Moraes & Wetzels (1992), as she corrects it. A stressed nasal vowel lasts about 1.5 times as long as an oral one. She measured 136 and 88 ms, and we set the model from that. She also found that the stop after a nasal vowel is shorter by about as much. Here it is only 20% shorter, or it would not close (*ours*).
+
+**Arabic** also sets each length directly. Vowels aim for Norlin's (1984) Table 3: 67, 84, and 75 ms for short *i a u*, and 131, 158, and 139 when long. The model reaches these after *t* and *s*, but a short *i* between two *d* sounds for only about 40 ms. A long consonant adds 68 ms for *m n l r*, after Issa ([2023](https://www.isca-archive.org/interspeech_2023/issa23_interspeech.html), four speakers of Libyan Arabic, 50 and 119 ms), and 100 for others (*ours*). The breath after *t* aims for 59 ms and after *tˤ* for 28 (Abudalbuh 2011). For *k* and *q* we use the same two values (*ours*). Stress does not lengthen a vowel here. In Tunisian Arabic it did not outside of focus (Bouchhioua [2016](https://doi.org/10.3989/loquens.2016.034)). Work on Jordanian Arabic that we could not read reports that it does.
 
 **Finnish and Turkish** set the length of each vowel and consonant directly, and stress does not change the clock.
 
@@ -325,7 +354,7 @@ The Korean values are from men born in the 1990s (Byun [2016](https://doi.org/10
 
 `node tests/korean.cjs` checks 171 examples from the Standard Pronunciation, 19 with hidden tense consonants, the vowels, closures, and voicing of 8 words, and the values above. `node tests/portuguese.cjs` checks 53 spellings, the vowels, 12 words from start to sound, and the length of nasal vowels. `node tests/chinese.cjs` checks 20 pinyin spellings, that Zhuyin can spell every pinyin syllable we know, the vowels, 10 words from start to sound, the order of consonant, vowel, and tone, and the shape of each tone.
 
-`node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
+`node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/arabic.cjs` checks Arabic spelling, lengths, and emphatic consonants. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
 
 ## Limits
 

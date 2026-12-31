@@ -343,7 +343,7 @@ with sync_playwright() as pw:
     expect(page.locator('#rules tbody tr')).to_have_count(5)
     assert closed() > 0
     # Each language brings up a demo word.
-    for lang, word, ipa in (('fr', 'aventure', 'a.vɑ̃.tyʁ'), ('el', 'ψυχολογία', 'psi.xo.loˈʝi.a'), ('ja', 'いらっしゃい', 'i.ɾaɕ.ɕaꜜ.i'), ('ko', '떡볶이', 't͈ʌk̚.p͈o.k͈i'), ('zh', 'xīhóngshì', 'ɕi˥.xʊŋ˧˥.ʂɻ̩˥˩'), ('pt', 'tradição', 'tɾa.d͡ʒiˈsɐ̃ũ̯'), ('de', 'Apfelstrudel', 'ˈa.p͡fəlˌʃtʁuː.dəl'), ('tr', 'kırmızı', 'kʰɯɾ.mɯˈzɯ'), ('fi', 'kaappikello', 'ˈkɑːp.piˌkel.lo'), ('es', 'pato', 'ˈpa.to')):
+    for lang, word, ipa in (('fr', 'aventure', 'a.vɑ̃.tyʁ'), ('el', 'ψυχολογία', 'psi.xo.loˈʝi.a'), ('ja', 'いらっしゃい', 'i.ɾaɕ.ɕaꜜ.i'), ('ko', '떡볶이', 't͈ʌk̚.p͈o.k͈i'), ('zh', 'xīhóngshì', 'ɕi˥.xʊŋ˧˥.ʂɻ̩˥˩'), ('pt', 'tradição', 'tɾa.d͡ʒiˈsɐ̃ũ̯'), ('de', 'Apfelstrudel', 'ˈa.p͡fəlˌʃtʁuː.dəl'), ('ar', 'طبيعة', 'tˤaˈbiː.ʕa'), ('tr', 'kırmızı', 'kʰɯɾ.mɯˈzɯ'), ('fi', 'kaappikello', 'ˈkɑːp.piˌkel.lo'), ('es', 'pato', 'ˈpa.to')):
         page.select_option('#language', lang)
         expect(page.locator('#spelling')).to_have_value(word)
         expect(page.locator('#ipa')).to_have_value(ipa, timeout=20000)
@@ -355,7 +355,7 @@ with sync_playwright() as pw:
         expect(page.locator('#ipa')).to_have_value(ipa, timeout=20000)
     expect(page.locator('#variants button')).to_have_count(2)
     page.locator('#typing summary').click()
-    expect(page.locator('#typing tbody tr')).to_have_count(11)
+    expect(page.locator('#typing tbody tr')).to_have_count(12)
     page.select_option('#language', 'en')
     page.fill('#spelling', 'tomato')
     page.click('#sayWord')
@@ -363,6 +363,18 @@ with sync_playwright() as pw:
     page.fill('#ipa', 'spɑt')
     page.click('#sayIpa')
     expect(page.locator('#rules tbody tr')).to_have_count(6)
+    page.click('#blank')
+    # Every sound in the list can be added, and shows in the score.
+    missing = page.evaluate('''() => {
+        const $ = id => document.getElementById(id), bad = [];
+        for (const {value} of [...$('gWhat').options].filter(o => /^[cfao]:/.test(o.value))) {
+            $('gWhat').value = value; $('gAdd').click();
+            if (![...document.querySelectorAll('.gesture')].some(g => g.textContent.trim() === value.slice(2))) bad.push(value);
+            if (!$('undo').disabled) $('undo').click();
+        }
+        return bad;
+    }''')
+    assert missing == [], missing
     page.click('#blank')
     expect(page.locator('#rulesPanel')).to_be_hidden()
     expect(page.locator('.gesture')).to_have_count(0)
