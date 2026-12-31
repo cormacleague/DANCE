@@ -1,6 +1,6 @@
 # WORD/5 · From spelling to movement
 
-Type one English, German, Spanish, French, Portuguese, Italian, Polish, Greek, Georgian, Arabic, Navajo, Quechua, Māori, Yoruba, Swahili, Xhosa, Turkish, Finnish, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *tradição*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
+Type one English, German, Spanish, French, Portuguese, Italian, Polish, Greek, Georgian, Arabic, Navajo, Quechua, Māori, Yoruba, Swahili, Xhosa, Turkish, Finnish, Estonian, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *tradição*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -238,7 +238,19 @@ We compared the sounds, without stress or fine detail, with 10,223 Turkish words
 
 Stress is on the first syllable. A weaker stress falls on every second syllable after it, but not on the last, and moves one further to reach a heavier syllable. A hyphen starts a new word inside a compound. Without one, the weaker stress of a long compound may land in the wrong place. The same comparison gives 94% of 159,852 words, and most of the rest differ in how Wiktionary writes *h* and *n*. The consonant that some words add at the end, as in *sade*, is left out.
 
-No Turkish or Finnish speaker has checked these rules or listened to a word.
+**Estonian** comes from its spelling, for Standard Estonian. A stressed syllable is short, long, or overlong, and linguists call these Q1, Q2, and Q3. We write [ˈsɑ.tɑ] *sada* “hundred,” [ˈsɑː.tɑ] *saada* “send!”, and [ˈsɑːː.tɑ] *saada* “to get.” The extra length can also fall on a consonant, as in [ˈkɑlː.lɑ] *kalla* “pour!”
+
+- Spelling shows all three lengths only around *p t k* after a short vowel: *kabi* is short, *kapi* long, and *kappi* overlong. Other words get two readings, long and overlong, and the page lets you choose.
+- A grave accent before the word asks for the overlong one, as in *`kooli*. Estonian dictionaries use the same mark.
+- A stressed syllable that no weak one follows is always overlong, as in *kool* [koːːl].
+- *b d g* are short and have no voice, so *sada* has [t].
+- *n* is [ŋ] before *k* and *g*. *õ* is [ɤ].
+- Stress is on the first syllable, and a weaker one falls on every second syllable after it, but not on the last (Lippus and others [2014](https://www.isca-archive.org/speechprosody_2014/lippus14_speechprosody.pdf)).
+- A long vowel later in the word marks a loan with stress there, as in *Ameerika*, or a compound, as in *välismaa*. The rule that tells them apart is *ours*, and it will be wrong at times. A hyphen settles it: *pea-aegu*.
+
+We compared the sounds with 2,742 words in Wiktionary, through [WikiPron](https://github.com/CUNY-CL/wikipron). 99.2% are the same, most of the rest foreign names. We left out length and stress, because Wiktionary marks them only at times. So those have no check but the examples in the papers. Soft consonants such as [nʲ], which spelling does not show, are left out too.
+
+No Turkish, Finnish, or Estonian speaker has checked these rules or listened to a word.
 
 **Korean** comes from Hangul, or from the Revised Romanization, as in *hangugeo*. That spelling writes sounds, so we turn it into Hangul that sounds the same. *Ng* before a vowel can be read in two ways, as in *jungang*, and the page offers both unless a hyphen shows where the syllable ends. We follow the Korean [Standard Pronunciation](https://ko.wikisource.org/wiki/표준어_규정) (Ministry of Education notice 88-2, 1988), articles 5, 8 to 14, 17 to 20, and 23 to 25, with a Seoul accent.
 
@@ -410,6 +422,22 @@ This is a fit: three numbers were set to match three. A tap needs a wider gap, o
 
 Five speakers gave a shorter 58 ms for *p t k* (Vicenik 2008), and another study 25 ms for ejectives (cited by Beguš). Longer words have shorter syllables (Borise, Table 5), which the model leaves out. Closures of *b d g* have full voice here, but are often weak in speech. The lengths of consonants, and breath in *ts* and *ch*, are *ours*.
 
+**Estonian** sets the length of each sound directly, as Finnish does. The first two syllables of a word share a pattern: the longer the first, the shorter the second. The same ten speakers read all of these words in sentences (Meister & Meister [2012](https://www.isca-archive.org/interspeech_2012/meister12_interspeech.pdf), [2013](https://www.isca-archive.org/interspeech_2013/meister13_interspeech.pdf)).
+
+| Vowel | Measured, first and second | Model, *tada* and the same with [ɑː] and [ɑːː] |
+| --- | --- | --- |
+| Short, *sada* | 82, 112 ms | 76, 112 ms |
+| Long, *saada* | 144, 85 ms | 140, 85 ms |
+| Overlong, *saada* | 174, 61 ms | 170, 61 ms |
+
+| Consonant | Measured, stop and next vowel | Model, *kade, kate, katte* | Measured, *l m n s* | Model, *n* |
+| --- | --- | --- | --- | --- |
+| Short | 75, 98 ms | 73, 112 ms | 63 ms | 63 ms |
+| Long | 134, 79 ms | 133, 85 ms | 111 ms | 112 ms |
+| Overlong | 200, 57 ms | 199, 61 ms | 147 ms | 149 ms |
+
+These are fits, not predictions. A long and an overlong vowel differ by only 30 ms, so the second vowel and the pitch carry much of the difference. A word said alone probably ends with a longer vowel than these, which come from sentences. A vowel that glides is as long as a plain one (Lippus & Asu [2019](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2019/papers/ICPhS_1188.pdf), 122 and 155 ms in free speech). The third syllable, syllables with weaker stress, and an overlong consonant before another one, as in [ˈlehː.mɑ], are *ours*.
+
 **Finnish and Turkish** set the length of each vowel and consonant directly, and stress does not change the clock.
 
 | Finnish, in *papa*, *paapa*, *pappa* and the same with *m* | Model | Measured |
@@ -540,7 +568,7 @@ The Korean values are from men born in the 1990s (Byun [2016](https://doi.org/10
 
 `node tests/korean.cjs` checks 171 examples from the Standard Pronunciation, 19 with hidden tense consonants, the vowels, closures, and voicing of 8 words, and the values above. `node tests/portuguese.cjs` checks 53 spellings, the vowels, 12 words from start to sound, and the length of nasal vowels. `node tests/chinese.cjs` checks 20 pinyin spellings, that Zhuyin can spell every pinyin syllable we know, the vowels, 10 words from start to sound, the order of consonant, vowel, and tone, and the shape of each tone.
 
-`node tests/polish.cjs`, `node tests/georgian.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
+`node tests/polish.cjs`, `node tests/georgian.cjs`, `node tests/estonian.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
 
 `node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/arabic.cjs` checks Arabic spelling, lengths, and emphatic consonants. `node tests/italian.cjs` checks Italian spelling, that a sample of the list can be planned, the vowels, lengths, and pitch. `node tests/navajo.cjs` checks Navajo spelling, vowels, lengths, ejectives, and tones. `node tests/maori-yoruba.cjs` checks spelling, vowels, lengths, double stops, and pitch in those two languages. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
 

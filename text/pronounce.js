@@ -31,7 +31,7 @@ const Pronounce=(()=>{
   onsets.it=set('pl pr tr kl kr bl br dr ɡl ɡr fl fr vr'); // As in Spanish, /s/ and a stop are split after a vowel, as in *pasta*.
   onsets.nv=set('kw hw xw t͡ʃx t͡sx tx kx sx');onsets.ar=onsets.mi=onsets.yo=new Set;onsets.sw=onsets.xh=null;onsets.ka=null;onsets.qu=set('pɾ tɾ kɾ bɾ dɾ ɡɾ fɾ pl kl bl ɡl fl');
   // Inside a Polish word, a stop or fricative with l r w j v, or with [ʐ ʂ] from rz, stays together. Other groups are split (ours).
-  onsets.pl=new Set([...['p','b','t','d','k','ɡ','f','v','x','s','z','ʂ','ʐ','ɕ','ʑ','m','ʈ͡ʂ','t͡s'].flatMap(a=>['l','r','w','j'].map(b=>a+b)),...'pf tf kf dv ɡv sf zv xf pʂ bʐ tʂ dʐ kʂ ɡʐ'.split(' ')]);onsets.tr=set('pl pɾ tɾ kl kɾ bl bɾ dɾ ɡl ɡɾ fl fɾ');onsets.fi=set('pl pr tr kl kr bl br dr ɡl ɡr fl fr');
+  onsets.pl=new Set([...['p','b','t','d','k','ɡ','f','v','x','s','z','ʂ','ʐ','ɕ','ʑ','m','ʈ͡ʂ','t͡s'].flatMap(a=>['l','r','w','j'].map(b=>a+b)),...'pf tf kf dv ɡv sf zv xf pʂ bʐ tʂ dʐ kʂ ɡʐ'.split(' ')]);onsets.tr=set('pl pɾ tɾ kl kɾ bl bɾ dɾ ɡl ɡɾ fl fɾ');onsets.fi=set('pl pr tr kl kr bl br dr ɡl ɡr fl fr');onsets.et=onsets.fi;
   const velar={c:'k','ɟ':'ɡ','ç':'x','ʝ':'ɣ','ʎ':'l','ɲ':'n',z:'s'};
   const legal=(list,lang)=>{
     // A Japanese beat starts with one consonant, or a consonant and j. What is left over closes the syllable before.
@@ -63,7 +63,7 @@ const Pronounce=(()=>{
       if(!isVowel(t.s)){waiting.push(t.s);continue}
       let cut=0;
       if(out.length){while(!legal(waiting.slice(cut),lang))cut++;out.at(-1).coda.push(...waiting.slice(0,cut))}
-      out.push({onset:waiting.slice(cut),nucleus:t.glide?[t.s,t.glide]:[t.s],coda:[],stress:t.stress??0,...(t.long&&{long:true}),...(t.drop&&{drop:true}),...(t.tone&&{tone:t.tone})});waiting=[];
+      out.push({onset:waiting.slice(cut),nucleus:t.glide?[t.s,t.glide]:[t.s],coda:[],stress:t.stress??0,...(t.long&&{long:true}),...(t.over&&{over:t.over}),...(t.drop&&{drop:true}),...(t.tone&&{tone:t.tone})});waiting=[];
     }
     if(!out.length)fail('A word needs a vowel');
     out.at(-1).coda.push(...waiting);
@@ -73,7 +73,7 @@ const Pronounce=(()=>{
   // Navajo tones: high, low, falling and rising, written over the vowel. Yoruba has high, mid and low.
   const TONED={H:'\u0301',L:'\u0300',M:'\u0304',HL:'\u0302',LH:'\u030c'}, toneMark=y=>typeof y.tone==='string'?TONED[y.tone]:'';
   const write=list=>list.map((y,i)=>(list.length>1&&mark[y.stress]||(i?'.':''))+y.onset.join('')+
-    y.nucleus[0]+toneMark(y)+(y.drop?DROP:'')+(y.long?LONG:'')+(y.nucleus[1]?(y.nucleus[1].endsWith(NASAL)?y.nucleus[1][0]+GLIDE+NASAL:y.nucleus[1]+(!y.long&&pairs.includes(y.nucleus.join(''))?'':GLIDE)):'')+y.coda.join('')+(Array.isArray(y.tone)?y.tone:[]).map(l=>LETTERS[l-1]).join('')).join('');
+    y.nucleus[0]+toneMark(y)+(y.drop?DROP:'')+(y.long?LONG:'')+(y.over===1&&!y.nucleus[1]?LONG:'')+(y.nucleus[1]?(y.nucleus[1].endsWith(NASAL)?y.nucleus[1][0]+GLIDE+NASAL:y.nucleus[1]+(!y.long&&pairs.includes(y.nucleus.join(''))?'':GLIDE)):'')+(y.over===1&&y.nucleus[1]?LONG:'')+y.coda.join('')+(y.over===2?LONG:'')+(Array.isArray(y.tone)?y.tone:[]).map(l=>LETTERS[l-1]).join('')).join('');
   // Read IPA. Dots and stress marks set the syllables. Without them the rules above do.
   const hummed=s=>/^[mnŋɲ]\u0329/.exec(s)?.[0];
   function read(text,lang='en'){
@@ -93,11 +93,18 @@ const Pronounce=(()=>{
       }
       const own=(lang==='zh'?[...hums,'ɚ']:lang==='ko'?seoul:[]).find(c=>s.startsWith(c.normalize('NFD')));
       const c=own??hummed(s)??consonants.find(c=>s.startsWith(c.normalize('NFD')))??vowels.find(v=>s.startsWith(v));
-      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|tr|fi|ar|it|nv|mi|xh)$/.test(lang)?'The mark ː goes after a vowel':'Length marks work only in Arabic, German, Italian, Māori, Navajo, Turkish, Finnish, Xhosa, and Japanese for now, and pitch marks only in Japanese');
+      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|tr|fi|ar|it|nv|mi|xh)$/.test(lang)?'The mark ː goes after a vowel':'Length marks work only in Arabic, German, Italian, Māori, Navajo, Turkish, Finnish, Estonian, Xhosa, and Japanese for now, and pitch marks only in Japanese');
       if(c==='ɰ̃'.normalize('NFC')&&lang!=='ja')fail('No gestures yet for “ɰ̃” outside Japanese');
       if(!c)fail('No gestures yet for “'+s.match(/^.\p{M}*/u)[0]+'”');
       s=s.slice(c.normalize('NFD').length);
       if(s[0]===TENSE||s[0]===HELD)fail(lang==='ko'?'“'+c+s[0]+'” is not a Korean sound':'Tense and unreleased consonants work only in Korean for now');
+      // In Estonian ː after a consonant makes it long between vowels, and ːː overlong. Before a dot, a consonant or the end, ː means overlong.
+      if(lang==='et'&&!isVowel(c)&&s[0]===LONG){
+        const n=/^ː+/.exec(s)[0].length,last=pieces.at(-1).findLast(t=>isVowel(t.s));s=s.slice(n);
+        if(n>2||!last)fail('A sound is short, long ː, or overlong ːː, and only after a vowel');
+        const between=isVowel(s[0]??'');if(between)pieces.at(-1).push({s:c});if(!between||n===2)last.over=2;
+        pieces.at(-1).push({s:c});continue;
+      }
       const t={s:c};if(isVowel(c)&&s[0]===NASAL){t.s+=NASAL;s=s.slice(1)}
       if((lang==='nv'||lang==='yo')&&isVowel(c)){
         const m=/^[\u0300-\u0304\u030c]*/.exec(s)[0],k=Object.keys(TONED).find(k=>m.includes(TONED[k]));
@@ -117,10 +124,10 @@ const Pronounce=(()=>{
         if(s[0]===QUIET){t.s+=QUIET;s=s.slice(1)}
         for(;s[0]===LONG||s[0]===DROP;s=s.slice(1))t[s[0]===LONG?'long':'drop']=true;
       }
-      if(/^(de|tr|fi|ar|it|mi|xh)$/.test(lang)&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1)}
+      if(/^(de|tr|fi|et|ar|it|mi|xh)$/.test(lang)&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1);if(lang==='et'&&s[0]===LONG){t.over=1;s=s.slice(1)}}
       const next=s[0],wavy=isVowel(next??'')&&s[1]===GLIDE&&s[2]===NASAL; // A nasal glide, as in *ão*.
       if(wavy&&isVowel(c)){t.glide=next+NASAL;s=s.slice(3)}
-      else if(isVowel(c)&&next&&isVowel(next)&&(!hums.includes(s.slice(0,2)))&&(s[1]===GLIDE||!t.long&&pairs.includes(c+next))){t.glide=next;s=s.slice(s[1]===GLIDE?2:1)}
+      else if(isVowel(c)&&next&&isVowel(next)&&(!hums.includes(s.slice(0,2)))&&(s[1]===GLIDE||!t.long&&pairs.includes(c+next))){t.glide=next;s=s.slice(s[1]===GLIDE?2:1);if(lang==='et'&&s[0]===LONG){t.over=1;s=s.slice(1)}}
       pieces.at(-1).push(t);
     }
     const out=pieces.filter(p=>p.length).flatMap((p,i)=>{const y=syllables(p,lang);y[0].stress=stress[i];if(tones[i]){if(y.length>1)fail('Put a dot between syllables. Each has its own tone');y[0].tone=tones[i]}return y});
@@ -488,6 +495,60 @@ const Pronounce=(()=>{
     });
     parts.slice(1).forEach(p=>{p[0].stress=2});
     return [write(parts.flat())];
+  }
+  // --- Estonian ------------------------------------------------------------------------------------------------
+  // A stressed syllable is short, long or overlong. Spelling shows which only around p t k, so other words get two readings. A grave
+  // accent before the word, as in Estonian dictionaries, asks for the overlong one.
+  function estonian(word){
+    const w=word.toLowerCase().normalize('NFC').replace(/[ˋ´]/g,'`'),marked=w[0]==='`',text=w.replace('`','');
+    if(!/^[a-zõäöüšž]+(-[a-zõäöüšž]+)*$/.test(text))fail('Use Estonian letters only, with ` in front for an overlong syllable');
+    const V={a:'ɑ',e:'e',i:'i',o:'o',u:'u',y:'y','ü':'y','õ':'ɤ','ä':'æ','ö':'ø'},C={b:'p',d:'t',g:'k',c:'k',q:'k',w:'v',z:'s','ž':'ʃ','š':'ʃ','Č':'t͡ʃ'},hard=/^[ptkcq]$/;
+    let choice=false;
+    const parts=text.split('-').map((part,p)=>{
+      const ch=[...part.replace(/x/g,'ks').replace(/tš|dž/g,'Č')],vowel=c=>!!V[c],tokens=[];
+      // The vowels first, because what follows a stressed one counts.
+      for(let i=0;i<ch.length;i++){
+        const c=ch[i],next=ch[i+1];
+        if(!vowel(c)){tokens.push({c});continue}
+        const t={c,s:V[c]};tokens.push(t);
+        if(next===c){t.long=true;i++}
+        else if(next&&/^(a[eiou]|e[aiou]|iu|o[aeiu]|ui|õ[aeiou]|ä[eiou]|ö[aei]|[üy]i)$/.test(c+next)&&ch[i+2]!==next&&(!tokens.some(x=>x!==t&&x.s)||/[iu]/.test(next)&&!/^(eu|iu)$/.test(c+next))){t.glide=V[next];i++}
+      }
+      const vs=tokens.filter(t=>t.s),n=vs.length;if(!n)fail('A word needs a vowel');
+      // A long vowel after the first syllable marks a loan, stressed there, as in *Ameerika*, or the second half of a compound, as in
+      // *välismaa* and *jõusaal*. A compound begins with a heavy vowel, has õ ä ö ü
+      // before its second half, or ends in a long vowel other than ee (ours).
+      const far=vs.findIndex((t,i)=>i&&t.long),joined=far>0&&(vs[0].long||vs[0].glide||vs.slice(0,far).some(t=>/[õäöü]/.test(t.c))||tokens.at(-1)===vs[far]&&vs[far].c!=='e'),main=part==='aitäh'?1:far>0&&!joined?far:0;
+      vs[main].stress=1;
+      if(joined)vs[far].stress=2;
+      if(main>1)vs[0].stress=2;
+      // A weaker stress falls on every second syllable after that, but not on the last (Lippus and others 2014).
+      for(let k=main+2;k<n-1;k+=2)if(!vs[k-1].stress&&!vs[k+1].stress)vs[k].stress??=2;
+      // Consonants. After a stressed vowel p t k are long between vowels, and pp tt kk overlong. b d g are short, and have no voice.
+      const out=[];let last=null;
+      for(let i=0;i<tokens.length;i++){
+        const t=tokens[i],{c}=t,next=tokens[i+1];
+        if(!t.s&&last)last.tail??=c;
+        if(t.s){out.push(t);last=t;continue}
+        const s=c==='n'&&/^[kgcq]$/.test(next?.c??'')?'ŋ':C[c]??c;out.push({s});
+        if(next?.c===c){i++;if(tokens[i+1]?.s){out.push({s});if(hard.test(c)&&last?.stress&&!last.long&&!last.glide)last.over=2}continue}
+        if(hard.test(c)&&last?.stress&&tokens[i-1]===last&&next?.s)out.push({s});
+      }
+      const list=divide(out,'et');
+      list.forEach((y,k)=>{y.stress=vs[k].stress??0;if(vs[k].over)y.over=vs[k].over});
+      list.forEach((y,k)=>{
+        if(!y.stress)return;
+        const heavy=y.long||y.nucleus[1]||y.coda.length,own=k===n-1||list[k+1].stress,full=y.long||y.nucleus[1],stop=hard.test(vs[k].tail??'')&&y.coda.length,kind=stop||!full?2:1;
+        // A stressed syllable that no weak one follows is always overlong.
+        if(own&&!y.over&&heavy)y.over=kind;
+        else if(!p&&k===main&&heavy&&!y.over&&!(stop&&!full&&y.coda.length===1&&list[k+1].onset[0]===y.coda[0])){choice=true;y.maybe=kind}
+      });
+      return list;
+    });
+    parts.slice(1).forEach(l=>l.forEach(y=>{if(y.stress===1)y.stress=2}));
+    const list=parts.flat(),long=write(list);if(!choice)return [long];
+    const over=write(list.map(y=>y.maybe?{...y,over:y.maybe}:y));
+    return marked?[over]:[{ipa:long,label:'Long'},{ipa:over,label:'Overlong'}];
   }
   // --- Arabic --------------------------------------------------------------------------------------------------
   // Standard Arabic. Everyday spelling leaves out short vowels, so words without them come from the dictionary.
@@ -1223,6 +1284,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

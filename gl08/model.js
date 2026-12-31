@@ -148,7 +148,10 @@ const Vowels=(()=>{
   const quechua=from('Holliday & Martin 2017',[['a',[654,1514],3,4,9,96,7,3,0],['i',[385,1874],1,-7,16,119,0,2,0],['u',[408,1041],1,-5,12,85,6,4,3],['e',[515,1670],0,8,9,98,1,0,0],['o',[539,1015],5,2,14,80,3,6,2]]);
   // Georgian vowels of one man from Tbilisi, in 30 nonsense words (Shosted & Chikovani 2006, Figure 6). The centers of the ellipses, read by
   // eye. The figure gives F1 and the distance from F1 to F2.
+  // Estonian vowels, fitted to five men reading sentences (Meister & Meister 2011, Table 2), over all three lengths.
+  const estonian=from('Meister & Meister 2011',[['i',[297,2113],1,1,16,126,0,0,0],['y',[304,1654],-2,1,11,122,3,1,2],['u',[339,693],2,2,16,86,6,9,2],['e',[443,1815],1,6,16,112,3,3,0],['ø',[416,1533],2,6,8,121,3,7,2],
+    ['ɤ',[424,1289],0,1,15,89,1,1,0],['o',[444,818],4,3,14,73,1,8,3],['æ',[595,1490],2,7,6,78,3,4,0],['ɑ',[588,1109],2,2,13,73,7,3,0]]);
   const georgian=from('Shosted & Chikovani 2006',[['i',[324,2134],1,1,16,122,0,0,0],['ɛ',[408,1948],0,1,15,110,1,0,0],['ɑ',[697,1242],6,-1,12,73,3,5,0],['ɔ',[482,899],5,8,14,73,3,9,2],['u',[442,1013],2,5,12,75,2,4,3]]);
-  return {MODEL,HOLD,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  return {MODEL,HOLD,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

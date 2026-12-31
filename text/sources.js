@@ -111,6 +111,13 @@ const LanguageSources=(()=>{
       ['Timing','[Isei-Jaakkola 2003](https://www.isca-archive.org/eurospeech_2003/iseijaakkola03_eurospeech.html), [Doty and others 2007](https://www.isca-archive.org/interspeech_2007/doty07_interspeech.html), and [Suomi 2006](https://journals.lub.lu.se/LWPL/article/view/2313).'],
       ['Pitch','The timing in [Suomi and others 2001](https://journals.lub.lu.se/LWPL/article/view/2391).']],
       ours:'The 8%, and the size of the pitch movements.'},
+    et:{voice:'Standard Estonian.',rows:[
+      ['Sounds','Spelling rules, written by us.'],
+      ['Vowels','Five men ([Meister & Meister 2011](https://www.isca-archive.org/interspeech_2011/meister11_interspeech.pdf)).'],
+      ['Three lengths','Ten speakers reading sentences. Vowels as in *sada, saada* from [Meister & Meister 2012](https://www.isca-archive.org/interspeech_2012/meister12_interspeech.pdf), and consonants as in *kade, kate, katte* from [2013](https://www.isca-archive.org/interspeech_2013/meister13_interspeech.pdf).'],
+      ['Pitch','A peak at the end of a short or long vowel, and in the first third of an overlong one ([Mihkla & Kalvik 2011](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2011/OnlineProceedings/RegularSession/Mihkla/Mihkla.pdf)).'],
+      ['Stress','On the first syllable, and a weaker one on every second syllable after it ([Lippus and others 2014](https://www.isca-archive.org/speechprosody_2014/lippus14_speechprosody.pdf)).']],
+      ours:'The third syllable, weaker syllables, an overlong consonant before another one, and which long vowels mark a loan or a compound.'},
     ja:{voice:'Tokyo.',rows:[
       ['Sounds','Readings and pitch from [Kanjium](https://github.com/mifunetoshiro/kanjium).'],
       ['Vowels','Four men ([Nishi and others 2008](https://doi.org/10.1121/1.2931949)).'],

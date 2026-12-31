@@ -310,6 +310,24 @@ The Quechua references are for five Bolivian men (Holliday & Martin [2017](https
 
 These are fits, not predictions. Swahili and Xhosa use the postures of the chart, because we found no measurements of men that we could read.
 
+## Estonian vowels
+
+These postures serve [typed words](text.md) and are not on the chart. The references are five men reading sentences (Meister & Meister [2011](https://www.isca-archive.org/interspeech_2011/meister11_interspeech.pdf), Table 2), averaged over all three lengths.
+
+| Vowel | Reference F1, F2 | Model |
+| --- | --- | --- |
+| i | 297, 2113 | 296, 2122 |
+| y, spelled ü | 304, 1654 | 304, 1653 |
+| u | 339, 693 | 339, 693 |
+| e | 443, 1815 | 444, 1811 |
+| ø, spelled ö | 416, 1533 | 416, 1533 |
+| ɤ, spelled õ | 424, 1289 | 425, 1291 |
+| o | 444, 818 | 444, 817 |
+| æ, spelled ä | 595, 1490 | 595, 1489 |
+| ɑ, spelled a | 588, 1109 | 587, 1108 |
+
+This is a fit, not a prediction. Short vowels lie a little nearer the middle than long ones, by less than 1 Bark in read speech, which the model leaves out.
+
 ## Georgian vowels
 
 These postures serve [typed words](text.md) and are not on the chart. The references are one man from Tbilisi saying 30 nonsense words (Shosted & Chikovani [2006](https://doi.org/10.1017/S0025100306002659), Figure 6). The figure shows F1 against the distance from F1 to F2, with an ellipse for each vowel. We read the centers by eye.
