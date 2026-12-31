@@ -1,0 +1,116 @@
+# Pitch
+
+A gesture can move pitch, as it can move the lips. Every typed word on the [vocal tract page](http://dance.cormacleague.com/gl04/) uses this, and you can add a pitch gesture to any score.
+
+**What this is evidence for.** The tests verify that pitch follows the equations and that the sound has the pitch asked for. The timing and size of the movements were set from published measurements, so agreement with those is a fit. No listener has judged a word.
+
+## The gesture
+
+Pitch is one more articulator in the [score engine](engine.md), called `F0`. It is measured in semitones above or below the voice frequency chosen on the page. A pitch gesture has a target and pulls F0 toward it as a critically damped spring, like every other gesture. With no gesture, F0 returns to 0.
+
+    frequency = chosen frequency × 2^(semitones / 12)
+
+This leaves out how the larynx works. The target is a pitch, not a position of a muscle or cartilage. Tilsen, Burgess & Lantz ([2013](https://zenodo.org/records/3726928/files/CWP3_2013_Tilsen1.pdf)) make the same point about tone gestures: their goal is acoustic, unlike the goals of the lips and tongue. They treat high and low tones as gestures timed with those of the mouth.
+
+**Speed.** The spring has ω = 19 rad/s. A critically damped movement of size D has a top speed of Dω/e. Lee ([2015](https://discovery.ucl.ac.uk/id/eprint/1470249/1/Submmission.pdf), sections read) found a mean fall of 9.35 semitones after an accent, and cites Xu & Sun (2002) for the fastest falls speakers make, 61 to 67 semitones per second. With 64, ω = 64e/9.35 ≈ 19. We have not read Xu & Sun.
+
+**Sound.** The [sound engine](synthesis.md) takes one frequency for each millisecond. The length of each vocal fold cycle follows it. A single frequency gives exactly the earlier sound.
+
+## Japanese
+
+A Japanese word has at most one place where pitch falls sharply, the *accent*. In IPA here, ꜜ marks it.
+
+| Part | Value | Basis |
+| --- | --- | --- |
+| Rise in a word with an accent | +4 semitones | *Ours*, so that the peak is near the 2.9 and 3.7 we read by eye from Lee's Figure 8 |
+| Rise in a word without one | +2.5 semitones, held to the end | Read by eye from the same figure |
+| Fall | To −6 semitones | *Ours*, so that the fall is near 9.35 |
+| Start of the rise | Second beat. First beat if the accent is there, or if the first syllable fills two beats | Lee, citing Beckman & Pierrehumbert, for the long first syllable |
+| Delay | Each pitch gesture starts 70 ms after its beat | *Ours*, set so that the peak comes as late as in the figure |
+
+Results for four beats, *na na me mo*, with beats counted from the first closure:
+
+| Accent on | Peak in the model | In Lee's figure, by eye | Fall |
+| --- | --- | --- | --- |
+| Beat 1 | +3.2 at 2.2 | +2.9, middle of beat 2 | 9.2 |
+| Beat 2 | +3.2 at 3.2 | +3.7, early in beat 3 | 9.2 |
+| Beat 3 | +3.9 at 4.1 | Beat 4 | 8.9 |
+
+The peak comes in the beat *after* the accent, as in Lee's speakers. The delay was set with beat 2, so the other two rows are not set. For beat 1 the model is about a quarter of a beat early.
+
+## Chinese
+
+Each syllable has its own tone. A tone is one or two pitch gestures that share one clock, and it starts after the vowel does, as described under [timing](text.md#7-chinese-and-korean-syllables). Before the first tone, pitch moves to where that tone begins (*ours*).
+
+| Tone | Starts from | Targets, in semitones |
+| --- | --- | --- |
+| ˥ | +2.5 | +2.8 |
+| ˧˥ | −0.6 | −0.5 for the first 32%, then +4.8 |
+| ˨˩˦ | −1.7 | −5.5 for the first 43%, then +1 |
+| ˨˩, before another tone | −1.7 | −5.5 |
+| ˥˩ | +4.2 | +4.1 for the first 32%, then −7.6 |
+
+We fitted these to the four curves in Figure 2 of [Xu (1997)](https://discovery.ucl.ac.uk/id/eprint/1561943/), read by eye: the syllable *ma* said alone by eight men. Zero is 111 Hz, the middle of their range. On *ma* the model's pitch stays within 0.3 semitones of the curves on average. **This is a fit, not a prediction.** A target can lie beyond the pitch that is reached, because the syllable ends first.
+
+A syllable without a tone drifts slowly toward −1. Chen & Xu ([2006](https://doi.org/10.1159/000091406), abstract read) argue that it has a weak target in the middle of the range. How weak is *ours*.
+
+## Korean
+
+Korean has no tones, but a phrase has a melody, and its start depends on the first consonant. Here a word is one phrase with a falling end.
+
+| Part | Value | Basis |
+| --- | --- | --- |
+| Start after a tense or aspirated consonant, /s/, or /h/ | +2 semitones | Order from Jun ([2014](https://linguistics.ucla.edu/people/jun/papers%20in%20pdf/JUN-JKL14-FINAL.pdf)). The 4 semitones between the two are from Choi and others ([2020](https://doi.org/10.1371/journal.pone.0240682), according to PubMed) |
+| Start after any other sound | −2 | The same |
+| Second syllable | +3.5 | High in Jun. The size is *ours* |
+| Last syllable | Falls toward −5 | Falls in Jun. The size is *ours* |
+
+So *불*, *풀*, and *뿔* differ in pitch as well as breath.
+
+## Stress
+
+In English, German, Spanish, Portuguese, Italian, Greek, and Arabic, pitch rises for the stressed syllable and then falls. A word is said alone, as a short statement. That matters: in a question or in the middle of a sentence the same syllable can have another melody, or almost none. In spontaneous English, stress hardly changed pitch in the study below.
+
+Two gestures do this, both timed with the stressed vowel. The first raises pitch. The second lowers it, so its start sets the peak.
+
+| Language | What was measured | Source | In the model |
+| --- | --- | --- | --- |
+| English | The peak comes 174 ms into the stressed syllable, 66% of its length, in 12 speakers | Grabe ([1998](https://www.phon.ox.ac.uk/files/people/grabe/thesis.html), Chapter 4, Table 1) | 178 ms. Set |
+| English | Men's stressed vowels are about 2.9 semitones above unstressed ones in word lists, by eye from Figure 1. Women's differ less | Eriksson & Heldner ([2015](https://www.isca-archive.org/interspeech_2015/eriksson15_interspeech.html)) | 2.7 in *banana*. Fitted |
+| German | The peak comes 205 ms in, 98% of the syllable | Grabe, the same table | 207 ms. Set |
+| Spanish | In words alone, men's stressed vowels are 5 semitones above the others and nearly level. At the end of a word they fall by 2.5 | Yao ([2014](https://doi.org/10.3989/loquens.2014.011)), two men | 4.7, level, and 2.5. Fitted |
+| Portuguese | The standard deviation of pitch within a stressed vowel is 1.1 semitones, or 2.0 at the end of a word | Barbosa and others ([2013](https://www.isca-archive.org/interspeech_2013/barbosa13_interspeech.html)), word lists | 1.2 and 2.0. Fitted |
+| Greek | A high accent on the stressed syllable, then low, as in English statements. No sizes | Baltazani ([2003](https://www.isca-archive.org/eurospeech_2003/baltazani03_eurospeech.html)) | The English values (*ours*) |
+
+- **German falls get cut short.** Grabe found that a short vowel leaves German speakers no time to fall, while English speakers fall faster. We did not set this. It follows from the late peak: *Schiff* falls less than 40% as far as *schief*. The English half is missing, because the model does not fall faster in a short vowel.
+- **A secondary stress before the main one** is as high as the main one, as in *information*. Eriksson & Heldner found no difference between the two overall. One after the main stress stays low (*ours*).
+- **Before the stress** pitch stays at the chosen frequency, and it starts to rise 60 ms early (*ours*). The German size is the English one (*ours*).
+- **After the stress** Portuguese vowels are too level. Barbosa and others measured a standard deviation of 1.3 semitones there, and the model gives about 0.2.
+
+**Italian** pitch peaks at the end of the stressed vowel and then falls. Gili Fivela ([2002](https://mail.sprosig.org/sp2002/pdf/gili.pdf)) measured this in plain statements from three speakers in Pisa. The peak came 2 ms after the vowel on average, and pitch was low 160 to 205 ms later. The model was set to that. The sizes, +2.5 and −3 semitones, are *ours*. In other cities statements are described with an earlier fall, inside the stressed syllable, so this is one variety and not a rule for all of Italy.
+
+**Arabic** pitch rises on the stressed syllable and falls after it. In Egyptian Arabic almost every content word has such a rise (Hellmuth [2007](https://eprints.whiterose.ac.uk/43996/)). Hellmuth ([2006](https://www.sfb632.uni-potsdam.de/downloads/publications/D2_Hellmuth%202006.pdf), Figure 4) measured the range within a word for six speakers. Read by eye, their means run from about 1.5 to 6 semitones in words under contrast, with an average near 3.7. The model gives about 3.7. That was fitted. The time of the peak, late in the stressed syllable, is *ours*.
+
+**Turkish** pitch rises on the stressed syllable. Pycha ([2006](https://linguistics.berkeley.edu/phonlab/documents/2006/Pycha_UCPLAR2006.pdf)) recorded five speakers. With stress on the last syllable, its peak was 17% above the vowel before, or 2.7 semitones, and pitch stayed nearly level to the end. With earlier stress the difference was 36%, or 5.3 semitones, and pitch then fell sharply. The model gives 2.6 and about 5. Both were fitted. Her words stood inside a sentence. A word said alone may fall at its end, and the model leaves that out.
+
+**Navajo** has a tone on every syllable. High and low are 4 semitones apart, +2 and −2. In McDonough ([2019](https://www.sas.rochester.edu/cls/assets/pdf/working/fall-19/5mcdonoughthirdpaper.pdf), Figure 2) the low syllables of *sitsilí* lie near 189 Hz and its high one near 240, read by eye, or about 4 semitones. The paper found no pitch movement that belongs to the sentence, in statements or in questions, so the model adds none. A new target starts with the vowel of each syllable whose tone differs from the one before (*ours*). Pitch drifts down over a sentence in the figure, and is slightly lower after some consonants. The model leaves both out.
+
+**Yoruba** has a high, mid, or low tone on every syllable: +2.3, 0, and −2.9 semitones. Shittu ([2022](https://al-kindipublisher.com/index.php/ijllt/article/view/4220), Table 3) measured a man and a woman, three tones on seven vowels. From mid to high was 2.5 semitones for him and 2.0 for her, and from low to mid 3.2 and 2.7. We use the means. That is a fit, not a prediction. A new target starts with its vowel, as in Navajo (*ours*), so pitch glides from one tone to the next. A very short vowel ends before its tone is reached, as in the second syllable of *oúnjẹ*. Pitch does not drift down over the word.
+
+**Māori** pitch rises on the stressed syllable and falls after it. Statements are described with a high peak on the main stress and a fall to low (Biggs, Bauer, and de Lacy, in Thompson and others [2011](https://www.isca-archive.org/interspeech_2011/thompson11_interspeech.html)). We found no measured sizes, so +2.5 and −3 semitones are *ours*. That study also found that the peak was often somewhere else in the phrase.
+
+**Finnish** pitch rises over the first beat of the word and falls over the second, whatever syllables those are. Suomi and others ([2001](https://journals.lub.lu.se/LWPL/article/view/2391)) measured this for accented words. So pitch falls in the second syllable of *tuli* but already inside the first vowel of *tuuli*. We set the timing from their text and Figures 1 and 2. The figures give changes in hertz without a starting value, so the sizes, +2 and −4.5 semitones, are *ours*.
+
+**French** has no word stress. Pitch is high on the syllable before the last and falls over the last one, the pattern that Jun & Fougeron ([2002](https://sunahjun.humspace.ucla.edu/pdf/Probus-French.pdf)) describe for the end of a statement. The sizes, +2 and −4 semitones, are *ours*.
+
+## Limits
+
+- **An accent on the last beat is not heard,** because nothing follows it. Real speakers show it on a following particle, such as *ga*.
+- **No downward drift** through a word, and no effect of consonants or vowels on pitch.
+- **Voice quality does not change** with pitch.
+- **Neighboring tones affect each other** only because pitch takes time to move. Speakers also raise a high tone before a low one.
+- **No creaky voice** in the low Chinese tone, although many speakers have it.
+- **One accent pattern for Japanese, Tokyo.** Other regions differ.
+- **One melody for stress,** that of a word said alone as a statement.
+
+`node tests/japanese.cjs`, `node tests/chinese.cjs`, `node tests/korean.cjs`, and `node tests/stress.cjs` run the checks.

@@ -13,18 +13,31 @@ const DanceAirflow=(()=>{
   // Mouth pressure by implicit Euler. Each step has one root, since net inflow
   // falls as mouth pressure rises. t may be uneven. Areas are linear in between.
   // `squeeze` (ml/s, optional) is the rate at which the air space shrinks. Negative values enlarge it.
-  function pressure(t,glottis,lips,{lung,density,wall,air},{step=.02,start=0,squeeze}={}){
-    const n=t.length,C=wall+air,out=[start];
+  // `wall` can be one value, or one for each time. Tensing a wall under pressure keeps the air it holds.
+  // `effort` (0 to 1, optional) scales the lung pressure at each time.
+  function pressure(t,glottis,lips,{lung:most,density,wall,air},{step=.02,start=0,squeeze,effort}={}){
+    const n=t.length,moving=Array.isArray(wall),C=(moving?Math.min(...wall):wall)+air,out=[start];
     for(const a of [...glottis,...lips])if(!(a>=0&&Number.isFinite(a)))throw new RangeError('Invalid area');
-    if(![lung,density,C].every(x=>x>0&&Number.isFinite(x)))throw new RangeError('Invalid constant');
+    if(![most,density,C].every(x=>x>0&&Number.isFinite(x)))throw new RangeError('Invalid constant');
+    if(moving&&!(wall.length===n&&wall.every(x=>x>=0&&Number.isFinite(x))))throw new RangeError('Invalid wall');
     if(squeeze&&!(squeeze.length===n&&squeeze.every(Number.isFinite)))throw new RangeError('Invalid volume change');
+    if(effort&&!(effort.length===n&&effort.every(x=>x>=0&&x<=1)))throw new RangeError('Invalid effort');
     let p=start;
     for(let i=1;i<n;i++){
       const m=Math.max(1,Math.ceil((t[i]-t[i-1])/step-1e-9)),h=(t[i]-t[i-1])/m/1000;
       if(!(h>0))throw new RangeError('Times must increase');
       for(let j=1;j<=m;j++){
         const g=glottis[i-1]+(glottis[i]-glottis[i-1])*j/m,l=lips[i-1]+(lips[i]-lips[i-1])*j/m;
+        const lung=effort?most*(effort[i-1]+(effort[i]-effort[i-1])*j/m):most;
         const q=squeeze?squeeze[i-1]+(squeeze[i]-squeeze[i-1])*j/m:0;
+        if(moving){
+          // The air held by the walls and the space, before and after this step.
+          const at=k=>wall[i-1]+(wall[i]-wall[i-1])*k/m+air,was=at(j-1),now=at(j),share=was/now;
+          const f=x=>share*p+h/now*(flow(g,lung-x,density)-flow(l,x,density)+q)-x;
+          let lo=Math.min(0,p,share*p)-h/now*Math.max(0,-q),hi=Math.max(lung,p,share*p)+h/now*Math.max(0,q);
+          for(let k=0;k<60&&hi-lo>1e-12;k++){const c=(lo+hi)/2;if(f(c)>0)lo=c;else hi=c}
+          p=(lo+hi)/2;continue;
+        }
         const f=x=>p+h/C*(flow(g,lung-x,density)-flow(l,x,density)+q)-x;
         let lo=Math.min(0,p)-h/C*Math.max(0,-q),hi=Math.max(lung,p)+h/C*Math.max(0,q);
         for(let k=0;k<60&&hi-lo>1e-12;k++){const c=(lo+hi)/2;if(f(c)>0)lo=c;else hi=c}

@@ -41,7 +41,18 @@ const Vowels=(()=>{
     source:sources.find(([s])=>s.includes(symbol))?.[1]??'Catford 2001',
     name:height+' '+back+(rounded===null?'':rounded?' rounded':' unrounded')+' vowel',
     posture:{jaw,root,body,place,front,tip:0,blade:145,lip,extension}}));
-  const find=symbol=>list.find(v=>v.symbol===symbol);
+  // French nasal vowels, fitted to measured differences from the oral vowels: see docs/vowels.md. They are not on the chart.
+  // Symbol, oral vowel, reference F1 and F2 with the nose shut, then jaw, root, body, place, front, lip and extension.
+  const nasals=[
+    ['ɑ\u0303','a',866,1172, 7,-8,9,76,1,5,2],
+    ['ɛ\u0303','ɛ',767,1494, 6,-5,16,101,9,4,0],
+    ['ɔ\u0303','ɔ',448,749, 4,1,14,70,11,10,2],
+    ['œ\u0303','œ',710,1492, 7,-4,4,96,0,5,3]
+  ].map(([symbol,oral,f1,f2,jaw,root,body,place,front,lip,extension])=>({symbol,oral,nasal:true,rounded:extension>0,reference:[f1,f2],
+    source:'Delvaux 2007',name:'nasal vowel',posture:{jaw,root,body,place,front,tip:0,blade:145,lip,extension}}));
+  const find=symbol=>list.find(v=>v.symbol===symbol)??nasals.find(v=>v.symbol===symbol);
+  // French schwa is rounded: halfway between /ø/ and /œ/, as in docs/setting.md.
+  const frenchSchwa={symbol:'ə',name:'French schwa',posture:Object.fromEntries(Object.entries(find('ø').posture).map(([k,x])=>[k,Math.round((x+find('œ').posture[k])/2)]))};
   function measure(geometry,v){
     const tract=geometry.shape(v.posture), formants=geometry.resonances(tract.areas,2);
     // The lips are listed separately, so describe the narrowest point behind them.
@@ -66,6 +77,68 @@ const Vowels=(()=>{
     const sections=Math.round((lengths[0]+lengths[1])/2/geometry.dx);
     return {from,to,reach,last,sections,postures,frames:postures.map(p=>geometry.measure(p,sections))};
   }
-  return {MODEL,HOLD,list,find,measure,merged,move};
+  // Japanese vowels, fitted to the long vowels of four men (Nishi et al. 2008, citation form). See docs/vowels.md.
+  const japanese=[['i',295,2243, -1,8,13,121,0,0,0],['e',443,1982, 2,8,16,108,1,0,0],['a',709,1175, 3,-8,12,80,6,5,0],['o',423,732, 4,-5,16,85,9,9,3],['ɯ',322,1139, -1,7,15,92,0,3,0]]
+    .map(([symbol,f1,f2,jaw,root,body,place,front,lip,extension])=>({symbol,name:'Japanese '+symbol,reference:[f1,f2],source:'Nishi et al. 2008',posture:{...find(symbol).posture,jaw,root,body,place,front,lip,extension}}));
+  // Pitch of a tone in semitones, one value per ms. `levels` are Chao's, from 1 (low) to 5 (high), 3 semitones apart (ours).
+  // Pitch starts at the first level and moves to each later one like a pitch gesture in a score: see docs/pitch.md.
+  const TONE=3, SPEED=19;
+  function tone(levels,ms){
+    if(!levels.length||levels.some(l=>!(l>=1&&l<=5))||!(ms>=1))throw RangeError('Invalid tone');
+    const at=l=>(l-3)*TONE,n=levels.length-1,w=SPEED/1000,out=[];let x=at(levels[0]),v=0;
+    for(let t=0;t<=ms;t++){
+      out.push(x);
+      const to=at(levels[Math.min(n,Math.floor(n*(t/ms)+.85))]),d=x-to,b=v+w*d,e=Math.exp(-w); // Exact step of a critically damped spring.
+      x=to+(d+b)*e;v=(v-w*b)*e;
+    }
+    return out;
+  }
+  // German vowels in read speech: medians of twelve recordings of men (Pätzold & Simpson 1997, Table 2b). The same search as for
+  // the Japanese ones. ː marks a long vowel. /aː/ and /a/ differ mostly in length, and so do their targets here.
+  const german=[['iː',290,1986,-1,8,14,115,0,1,0],['ɪ',343,1803,0,-8,15,121,0,0,0],['yː',310,1505,0,8,13,122,3,3,3],['ʏ',374,1431,-1,-6,12,115,2,4,1],
+    ['eː',372,1879,1,6,16,107,0,1,0],['ɛ',498,1639,-1,-3,9,108,2,2,0],['øː',375,1458,2,2,16,118,0,3,3],['œ',437,1504,3,8,-2,121,0,8,2],
+    ['aː',639,1225,1,-10,12,88,3,5,0],['a',608,1309,4,-1,16,94,7,5,0],['oː',380,907,4,5,16,95,9,10,3],['ɔ',506,1060,6,-2,12,85,12,10,3],
+    ['uː',309,961,2,7,12,86,2,8,3],['ʊ',382,1058,1,5,12,66,6,4,3],['ɐ',503,1372,4,2,16,92,1,5,0],['ə',370,1521,1,5,16,101,0,3,0]]
+    .map(([symbol,f1,f2,jaw,root,body,place,front,lip,extension])=>({symbol,reference:[f1,f2],source:'Pätzold & Simpson 1997',
+      posture:{jaw,root,body,place,front,tip:0,blade:145,lip,extension}}));
+  // Beijing vowels, fitted to ten men (Zee & Lee 2001, Table 1), and Seoul ones, fitted to eighteen (Han & Kang 2013, read by eye
+  // from a plot in Han & Kim 2014). The same search. ɹ̩ and ɻ̩ are the vowels of *si* and *shi*. For ɻ̩ and ɚ the third resonance was fitted too.
+  const from=(source,rows)=>rows.map(([symbol,reference,jaw,root,body,place,front,lip,extension,tip=0,blade=145])=>({symbol,reference,source,posture:{jaw,root,body,place,front,tip,blade,lip,extension}}));
+  const mandarin=from('Zee & Lee 2001',[['i',[300,2443],-1,8,13,122,0,0,0],['y',[310,2031],1,7,16,126,1,1,2],['ɤ',[441,1059],0,2,15,86,5,3,0],['u',[345,661],4,8,15,78,9,10,3],
+    ['a',[957,1328],9,-7,5,72,11,0,0],['ɐ',[654,1220],4,-4,10,74,0,10,0],['ɚ',[428,1435,1811],1,-10,15,106,0,4,2,10,137],
+    ['ɹ\u0329',[397,1296],-1,4,11,87,0,2,0,9,151],['ɻ\u0329',[411,1632,1962],0,-10,16,118,4,3,1,5,136]]);
+  const korean=from('Han & Kang 2013',[['i',[245,2303],-1,8,13,126,0,1,0],['e',[471,1995],2,8,13,116,0,3,0],['ɯ',[292,1250],-1,8,15,100,0,3,0],['u',[290,762],1,8,15,88,5,6,3],
+    ['o',[325,655],3,5,15,79,10,9,3],['ʌ',[487,875],1,1,14,76,12,6,0],['a',[788,1293],7,-6,10,81,2,10,0]]);
+  // São Paulo vowels, fitted to ten men (Escudero et al. 2009, Table I), and nasal vowels, fitted to five men from Florianópolis
+  // (Seara 2000, stressed means). The nose is not part of the fit. Final [ɐ] is [ɐ̃] with the nose shut (ours).
+  const brazilian=[...from('Escudero et al. 2009',[['i',[285,2198],-1,6,14,117,0,0,0],['e',[357,2028],1,8,16,110,0,0,0],['ɛ',[518,1831],0,-3,7,121,0,3,0],['a',[683,1329],4,-1,11,76,0,6,0],
+    ['ɔ',[532,927],5,-3,13,79,12,7,3],['o',[372,804],4,7,14,81,7,10,3],['u',[310,761],3,8,14,74,4,10,3]]),
+    ...from('Seara 2000',[['ɐ\u0303',[560,1321],0,-3,10,81,1,4,0],['e\u0303',[502,2038],4,8,16,108,0,0,0],['i\u0303',[277,2362],0,8,15,121,0,0,0],['o\u0303',[488,786],6,0,14,77,10,10,3],['u\u0303',[269,718],2,8,15,86,1,9,3]])];
+  // Turkish vowels, fitted to ten men (Malkoç 2009, Table 1), and Finnish long vowels, fitted to Eerola & Savela (2012, Table 3),
+  // turned from mel into Hz and lowered by 8%, because the group is not said to be men only (ours).
+  const turkish=from('Malkoç 2009',[['i',[306,2111],-1,4,14,115,0,0,0],['y',[324,1799],-1,4,11,124,0,3,1],['ɯ',[396,1500],0,3,15,95,0,0,0],['u',[379,931],4,7,16,97,6,10,3],
+    ['e',[470,1866],-1,8,7,109,0,0,0],['ø',[466,1511],2,-2,11,117,0,3,3],['o',[481,914],6,5,13,81,11,10,3],['a',[642,1128],1,-6,12,74,5,3,0]]);
+  const finnish=from('Eerola & Savela 2012',[['i',[316,2396],1,8,16,119,0,0,0],['y',[305,1686],-1,3,13,119,0,0,2],['u',[326,716],2,8,15,81,4,7,3],['e',[469,2091],3,7,16,110,0,0,0],
+    ['ø',[455,1675],2,-3,12,125,0,3,3],['o',[480,926],6,5,13,82,11,10,3],['æ',[765,1535],5,-2,6,75,0,4,0],['ɑ',[672,1175],4,-1,11,79,12,6,0]]);
+  // Arabic vowels, fitted to six Cairo speakers (Norlin 1984, Tables 1 and 2). ˤ marks those next to an emphatic consonant.
+  const arabic=from('Norlin 1984',[['iː',[288,2289],-1,7,13,123,0,0,0],['eː',[369,2135],1,3,16,113,0,0,0],['aː',[557,1710],1,-2,4,118,0,5,0],['oː',[389,856],4,1,13,76,8,10,3],['uː',[294,767],2,8,14,80,8,8,3],
+    ['i',[425,1872],2,7,16,104,0,0,0],['a',[575,1575],1,-5,9,107,2,5,0],['u',[415,1131],4,8,14,103,1,9,3],
+    ['iˤː',[315,2171],-1,8,15,118,2,0,0],['aˤː',[572,1086],1,-3,11,68,12,5,0],['uˤː',[304,761],2,7,14,76,5,8,3],['iˤ',[435,1551],-1,8,12,95,0,0,0],['aˤ',[596,1156],1,-6,10,74,10,5,0],['uˤ',[433,967],5,8,13,87,5,10,3]]);
+  // Italian vowels, fitted to five men on television news from the Rome area (Albano Leoni et al. 1995). The values are read from
+  // the chart in Kenstowicz (2010), which is in Bark, and turned back into Hz (Traunmüller 1990).
+  const italian=from('Albano Leoni et al. 1995',[['i',[247,2248],-1,8,13,126,0,2,0],['e',[352,1996],1,4,16,115,0,3,0],['ɛ',[488,1853],0,3,7,123,1,3,0],['a',[723,1458],3,-9,4,87,0,5,0],
+    ['ɔ',[536,1049],6,-7,13,86,11,10,3],['o',[394,938],4,0,13,84,8,10,3],['u',[296,832],2,8,14,87,6,10,2]]);
+  // Navajo vowels, from seven women (McDonough, Ladefoged & George 1993, as listed in Wikipedia). The model has a man's vocal tract,
+  // so each value is divided by 1.17 (ours). Nasal vowels use the same postures with the nose open.
+  const navajo=from('McDonough et al. 1993, divided by 1.17',[['iː',[269,2161],-1,6,15,119,1,1,0],['ɪ',[334,1768],0,2,16,104,0,0,0],['eː',[426,1880],2,6,16,106,0,1,0],['ɛ',[529,1724],0,1,2,121,1,3,0],
+    ['oː',[417,806],4,0,16,88,9,9,3],['o',[477,1005],6,8,13,89,10,10,3],['ɑː',[685,1093],3,-5,11,70,12,5,0],['ɑ',[691,1110],3,-6,11,73,12,5,0]]);
+  // Māori vowels, from two men born about 1885 and recorded in 1948 (Maclagan et al. 2004, Table 3, the mean of both).
+  const maori=from('Maclagan et al. 2004',[['iː',[319,2122],-1,4,13,119,0,1,0],['i',[374,1991],-1,7,16,118,5,1,0],['eː',[438,1930],1,6,13,115,0,3,0],['e',[456,1740],1,7,13,107,0,3,0],['aː',[713,1192],3,-8,11,73,0,5,0],
+    ['a',[537,1245],0,-10,8,81,10,5,0],['oː',[439,874],4,1,13,76,11,8,3],['o',[435,1009],5,4,11,71,10,10,3],['uː',[328,1142],3,4,13,104,4,10,3],['u',[364,1210],2,8,8,89,7,6,3]]);
+  // Standard Yoruba vowels, from four men (Przezdziecki 2005, Figures 4.45 to 4.48, read by eye). [u] never starts a word there, so it was
+  // not measured. Its target comes from four men who speak the Àkùrẹ́ dialect (Figures 4.1 to 4.4), adjusted by us.
+  const yoruba=from('Przezdziecki 2005',[['i',[287,1970],-1,2,15,118,1,2,0],['e',[350,1885],1,7,16,112,0,3,0],['ɛ',[457,1574],-1,5,3,92,3,3,0],['a',[603,1193],1,-7,10,79,9,5,0],
+    ['ɔ',[472,888],5,-7,13,78,12,10,3],['o',[365,783],4,8,14,79,9,10,3],['u',[309,760],3,8,14,77,4,10,3]]);
+  return {MODEL,HOLD,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

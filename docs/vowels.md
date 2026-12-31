@@ -1,6 +1,6 @@
 # GL-08 · Vowel chart
 
-[Open the chart](https://cormacleague.github.io/DANCE/gl08/). Choose **i**, then **y**. The lips round while the tongue stays high and forward. Then compare **i** with **ɯ**.
+[Open the chart](http://dance.cormacleague.com/gl08/). Choose **i**, then **y**. The lips round while the tongue stays high and forward. Then compare **i** with **ɯ**.
 
 ## What it does
 
@@ -15,6 +15,15 @@ Every setting of the tract follows one [critically damped](engine.md) response f
 - **One schedule for all parts.** Real speakers move the jaw, tongue, and lips on different schedules. The three times are choices for a demonstration, not measurements, and no pair is offered as a model of a diphthong.
 - **One tube length.** The sound engine cannot change the number of sections during a sound, so a movement uses the mean midline length of its two postures. Across the 600 pairs of the first 25 vowels this shifts F1 or F2 at the ends by up to 8.1% (for /u/) and by 2.4% at the median, compared with the held vowels.
 - In no pair does the airway close on the way. The smallest gap is 1.14 mm, from /ɔ/ to /ʊ/.
+
+## Length, tone, nose, and no voice
+
+These can be added to any vowel, and the symbol shows them.
+
+- **Length.** Extra-short, short, half-long, and long are 80, 160, 240, and 320 ms. **Hold** is 0.9 s. A long vowel here is twice as long as a short one, as in stressed [German vowels](#german-vowels). In [Japanese](text.md#6-japanese-beats) it is about three times as long. The values are *ours*.
+- **Tone.** The five level marks ˥ ˦ ˧ ˨ ˩ are 3 semitones apart, a full octave in all (*ours*). The middle is the pitch chosen on the page. A contour such as ˥˩ starts at its first level and moves to the next like a [pitch gesture](pitch.md), at the speed of the fastest falls that speakers make. Tones of particular languages are not modeled yet.
+- **Nose open** opens the same passage as in the [nasal consonants](consonants.md), 100 mm². The tongue and lips stay as they are. The table still lists the resonances of the mouth and throat alone.
+- **No voice** holds the glottis open, so only breath sounds.
 
 ## Reference formants
 
@@ -103,6 +112,226 @@ The remaining difference is partly in the target. The reference /ɑ/ has F2 at 9
 
 Tract length also sets a limit. In a lossless tube made of two uniform sections, with an area ratio of at most 20 and F1 of at least 730 Hz, the lowest possible F2 is about 1140 Hz at 175 mm and 973 Hz at 205 mm. The posture for /ɑ/ is about 171 mm long. It does better than the simple tube because its shape is more complex. The model also omits the lip end correction, which would lower both resonances. A longer pharynx, a lowered larynx, or that correction could be studied next. We did not adjust them just to match these two vowels.
 
+## Japanese vowels
+
+Five more postures serve Japanese [typed words](text.md). They are not on the chart. We fitted them to the long vowels of four men saying words alone (Nishi et al. [2008](https://doi.org/10.1121/1.2931949), according to PubMed). Short vowels in that study were nearer the middle. Here they use the same posture and may not reach it in time.
+
+| Vowel | Measured F1, F2 | Model |
+| --- | --- | --- |
+| i | 295, 2243 | 295, 2248 |
+| e | 443, 1982 | 444, 1967 |
+| a | 709, 1175 | 709, 1176 |
+| o | 423, 732 | 424, 732 |
+| ɯ | 322, 1139 | 322, 1132 |
+
+This is a fit, not a prediction. Many postures give the same two resonances. The lips of /ɯ/ are nearly neutral, which is *ours*.
+
+## German vowels
+
+Sixteen postures serve German [typed words](text.md). They are not on the chart. We fitted them to the medians of Pätzold & Simpson ([1997](https://www.ipds.uni-kiel.de/kjk/pub_exx/aipuk32/mpas.pdf), Table 2b, table read), from twelve recordings of men reading sentences and stories.
+
+| Vowel | Measured F1, F2 | Model | | Vowel | Measured F1, F2 | Model |
+| --- | --- | --- | --- | --- | --- | --- |
+| iː | 290, 1986 | 290, 1993 | | ɪ | 343, 1803 | 342, 1816 |
+| yː | 310, 1505 | 311, 1501 | | ʏ | 374, 1431 | 374, 1431 |
+| eː | 372, 1879 | 372, 1872 | | ɛ | 498, 1639 | 497, 1636 |
+| øː | 375, 1458 | 373, 1467 | | œ | 437, 1504 | 437, 1504 |
+| aː | 639, 1225 | 636, 1227 | | a | 608, 1309 | 607, 1301 |
+| oː | 380, 907 | 380, 911 | | ɔ | 506, 1060 | 507, 1060 |
+| uː | 309, 961 | 310, 961 | | ʊ | 382, 1058 | 383, 1060 |
+| ɐ | 503, 1372 | 505, 1381 | | ə | 370, 1521 | 372, 1520 |
+
+This is a fit, not a prediction, and only the resonances were matched. Some postures are unlikely in detail: for /œ/ the search kept the tongue low and narrowed the lips instead. Vowels in running speech lie nearer the middle than vowels said alone, so these are more central than the chart's. /ɛː/, as in *Bär*, uses the posture of /ɛ/. The four nasal vowels in loanwords use the French ones.
+
+## Chinese vowels
+
+Nine postures serve Chinese [typed words](text.md). They are not on the chart. We fitted them to the means of ten men in Zee & Lee ([2001](https://doi.org/10.21437/Eurospeech.2001-169)). The last three are made with the tongue tip or a curled tongue, and there we also fitted the third resonance.
+
+| Vowel | Measured | Model |
+| --- | --- | --- |
+| i | 300, 2443 | 294, 2304 |
+| y | 310, 2031 | 311, 2056 |
+| ɤ | 441, 1059 | 440, 1055 |
+| u | 345, 661 | 345, 662 |
+| a | 957, 1328 | 930, 1337 |
+| ɐ | 654, 1220 | 653, 1219 |
+| ɚ | 428, 1435, 1811 | 429, 1427, 1813 |
+| ɹ̩ | 397, 1296 | 397, 1296 |
+| ɻ̩ | 411, 1632, 1962 | 411, 1629, 1960 |
+
+This is a fit, not a prediction. The model's [i] has an F2 6% too low, the largest miss. Other vowels, such as those of *bei* and *hong*, use the postures of the chart.
+
+## Korean vowels
+
+Seven postures serve Korean typed words. We fitted them to values of male speakers from Han & Kang (2013), as plotted in Figure 4 of Han & Kim ([2014](https://doi.org/10.13064/KSSS.2014.6.1.031)). We read them by eye, so they may be off by some tens of hertz.
+
+| Vowel | Read by eye | Model |
+| --- | --- | --- |
+| i | 245, 2303 | 256, 2253 |
+| e | 471, 1995 | 469, 1999 |
+| ɯ | 292, 1250 | 298, 1267 |
+| u | 290, 762 | 291, 762 |
+| o | 325, 655 | 322, 657 |
+| ʌ | 487, 875 | 489, 872 |
+| a | 788, 1293 | 785, 1294 |
+
+This is a fit, not a prediction.
+
+## Brazilian Portuguese vowels
+
+Twelve postures serve Portuguese [typed words](text.md). They are not on the chart. The oral ones are fitted to ten men from São Paulo (Escudero and others [2009](https://doi.org/10.1121/1.3180321), Table I). The nasal ones are fitted to five men from Florianópolis (Seara [2000](https://fonapli.paginas.ufsc.br/files/2020/04/Tese_Izabel_Seara.pdf), stressed means).
+
+| Vowel | Measured F1, F2 | Model |
+| --- | --- | --- |
+| i | 285, 2198 | 285, 2188 |
+| e | 357, 2028 | 357, 2047 |
+| ɛ | 518, 1831 | 518, 1827 |
+| a | 683, 1329 | 683, 1330 |
+| ɔ | 532, 927 | 532, 929 |
+| o | 372, 804 | 372, 805 |
+| u | 310, 761 | 310, 762 |
+| ɐ̃ | 560, 1321 | 559, 1318 |
+| ẽ | 502, 2038 | 505, 2031 |
+| ĩ | 277, 2362 | 278, 2288 |
+| õ | 488, 786 | 487, 788 |
+| ũ | 269, 718 | 269, 720 |
+
+This is a fit, not a prediction. The measured nasal vowels include the effect of the open nose on F1 and F2. We fitted the mouth alone to those values, so once the nose opens the model's nasal vowels may be somewhat off. The final [ɐ] of *casa* is the posture of [ɐ̃] with the nose shut (*ours*).
+
+## Italian vowels
+
+Seven postures serve Italian [typed words](text.md). They are not on the chart. They are fitted to five men on television news from the Rome area, measured by Albano Leoni and others (1995), which we have not read. We read the values from a chart in [Kenstowicz](http://lingphil.mit.edu/papers/kenstowicz/kenstowicz-2.pdf) (26). It is in Bark, and we turned it back into hertz with the formula of Traunmüller (1990). Our readings match the four differences in F1 that he lists to within 0.01 Bark. If he used another formula, the values in hertz would shift.
+
+| Vowel | F1, F2 from the chart | Model |
+| --- | --- | --- |
+| i | 247, 2248 | 254, 2240 |
+| e | 352, 1996 | 351, 1995 |
+| ɛ | 488, 1853 | 489, 1857 |
+| a | 723, 1458 | 725, 1460 |
+| ɔ | 536, 1049 | 537, 1046 |
+| o | 394, 938 | 394, 940 |
+| u | 296, 832 | 296, 836 |
+
+This is a fit, not a prediction. The F1 of [i] is 3% too high, and the rest are within 1%. Vowels without stress use the same postures, with [e o] for all mid vowels. In the chart they lie nearer the middle, and the model leaves that out.
+
+## Arabic vowels
+
+Fourteen postures serve Arabic [typed words](text.md). They are not on the chart. They are fitted to six speakers from Cairo (Norlin [1984](https://journals.lub.lu.se/LWPL/article/view/16927), Tables 1 and 2). The paper does not say whether they were men. ˤ marks the vowels measured next to an emphatic *s*. It moves *a* most and long *u* hardly at all.
+
+| Vowel | Measured F1, F2 | Model |
+| --- | --- | --- |
+| iː | 288, 2289 | 289, 2285 |
+| eː | 369, 2135 | 369, 2150 |
+| aː | 557, 1710 | 557, 1712 |
+| oː | 389, 856 | 390, 857 |
+| uː | 294, 767 | 294, 770 |
+| i | 425, 1872 | 425, 1873 |
+| a | 575, 1575 | 576, 1578 |
+| u | 415, 1131 | 416, 1133 |
+| iˤː | 315, 2171 | 316, 2181 |
+| aˤː | 572, 1086 | 573, 1091 |
+| uˤː | 304, 761 | 303, 763 |
+| iˤ | 435, 1551 | 433, 1547 |
+| aˤ | 596, 1156 | 593, 1158 |
+| uˤ | 433, 967 | 435, 965 |
+
+This is a fit, not a prediction. The speakers used Cairo Arabic in everyday words, and we use their vowels for Standard Arabic (*ours*). [eː oː] occur only in typed IPA.
+
+## Navajo vowels
+
+Eight postures serve Navajo [typed words](text.md). They are not on the chart. The references come from seven women (McDonough, Ladefoged & George 1993), as listed in [Wikipedia](https://en.wikipedia.org/wiki/Navajo_phonology). We have not read the paper. The model has a man's vocal tract, so we divided each value by 1.17 (*ours*).
+
+| Vowel | Measured, seven women | Divided by 1.17 | Model |
+| --- | --- | --- | --- |
+| iː | 315, 2528 | 269, 2161 | 269, 2159 |
+| ɪ | 391, 2069 | 334, 1768 | 335, 1770 |
+| eː | 498, 2200 | 426, 1880 | 428, 1887 |
+| ɛ | 619, 2017 | 529, 1724 | 529, 1724 |
+| oː | 488, 943 | 417, 806 | 417, 801 |
+| o | 558, 1176 | 477, 1005 | 476, 1008 |
+| ɑː | 802, 1279 | 685, 1093 | 684, 1091 |
+| ɑ | 808, 1299 | 691, 1110 | 690, 1106 |
+
+This is a fit, not a prediction. One factor for every vowel is a rough stand-in for the difference between men and women. Nasal vowels use the same postures with the nose open, because we found no measurements of them.
+
+## Māori and Yoruba vowels
+
+These postures serve [typed words](text.md) and are not on the chart. The Māori references are the means of two men born about 1885 and recorded in 1948 (Maclagan and others [2004](https://nzlingsoc.org/wp-content/uploads/2024/01/TR47MaclaganEtAl.pdf), Table 3).
+
+| Māori vowel | Measured (F1, F2 in Hz) | Model |
+| --- | --- | --- |
+| iː | 319, 2122 | 319, 2115 |
+| i | 374, 1991 | 375, 1998 |
+| eː | 438, 1930 | 436, 1940 |
+| e | 456, 1740 | 455, 1740 |
+| aː | 713, 1192 | 715, 1192 |
+| a | 537, 1245 | 538, 1244 |
+| oː | 439, 874 | 439, 871 |
+| o | 435, 1009 | 435, 1009 |
+| uː | 328, 1142 | 327, 1144 |
+| u | 364, 1210 | 363, 1207 |
+
+The Yoruba references are the means of four men who speak Standard Yoruba (Przezdziecki [2005](https://zenodo.org/records/3967375)). We read each man's mean by eye from Figures 4.45 to 4.48. For one of them the text also gives F1 for *e ẹ o ọ*, and our readings agree.
+
+| Yoruba vowel | Measured (F1, F2 in Hz) | Model |
+| --- | --- | --- |
+| i | 287, 1970 | 287, 1974 |
+| e | 350, 1885 | 351, 1890 |
+| ɛ | 457, 1574 | 457, 1574 |
+| a | 603, 1193 | 602, 1191 |
+| ɔ | 472, 888 | 469, 893 |
+| o | 365, 783 | 364, 781 |
+| u | 309, 760 (*ours*) | 309, 761 |
+
+This is a fit, not a prediction. The study measured the first vowel of a word, and Standard Yoruba words do not start with [u]. Our target for it starts from four men who speak the Àkùrẹ́ dialect (Figures 4.1 to 4.4). Their mean, about 343 and 764 Hz, was lowered in F1 by the same factor by which their [i] lies above the Standard one. Nasal vowels use the oral postures with the nose open, because we found no measurements of them.
+
+## Turkish and Finnish vowels
+
+Eight postures serve Turkish [typed words](text.md) and eight serve Finnish ones. They are not on the chart. The Turkish ones are fitted to ten men (Malkoç [2009](https://dergipark.org.tr/en/download/article-file/780177), Table 1), in short syllables read aloud.
+
+| Vowel | Reference F1, F2 | Model |
+| --- | --- | --- |
+| i | 306, 2111 | 306, 2103 |
+| y | 324, 1799 | 323, 1797 |
+| ɯ | 396, 1500 | 395, 1495 |
+| u | 379, 931 | 379, 929 |
+| e | 470, 1866 | 470, 1870 |
+| ø | 466, 1511 | 466, 1506 |
+| o | 481, 914 | 480, 915 |
+| a | 642, 1128 | 641, 1128 |
+
+The Finnish ones are fitted to long vowels in Eerola & Savela ([2012](https://kirj.ee/public/Linguistica_Uralica/2012/issue_3/ling-2012-3-200-208.pdf), Table 3), from four to ten speakers for each vowel. The table is in mel. We turned it into hertz with the usual formula, 2595 log(1 + *f*/700), which the paper does not name. It does not say how many speakers were women, and its values are high for men, so we lowered all of them by 8% (*ours*). We found no table for men alone that we could read. Short vowels use the same postures. In the study they were nearer the middle, *u* most of all.
+
+| Vowel | Reference F1, F2 | Model |
+| --- | --- | --- |
+| i | 316, 2396 | 319, 2299 |
+| y | 305, 1686 | 305, 1679 |
+| u | 326, 716 | 325, 715 |
+| e | 469, 2091 | 466, 2084 |
+| ø | 455, 1675 | 454, 1669 |
+| o | 480, 926 | 481, 927 |
+| æ | 765, 1535 | 765, 1535 |
+| ɑ | 672, 1175 | 673, 1176 |
+
+These are fits, not predictions.
+
+## Nasal vowels
+
+Four French nasal vowels have postures of their own. They are on the chart, in [typed words](text.md), and in the score editor.
+
+[Delvaux (2007)](https://hdl.handle.net/20.500.12907/11641) compared oral and nasal vowels in two women and two men who spoke Belgian French. We took the ratio of nasal to oral F1 and F2 (Table 4, mean of the two groups in log frequency) and applied it to our oral vowels. We did the same with the lip opening and the width of the throat (Table 2). A search like the one above then looked for a posture that meets all four.
+
+| Vowel | From | Target F1, F2 | Model, nose shut | Lips (mm): oral, wanted, model | Throat (mm): oral, wanted, model |
+| --- | --- | --- | --- | --- | --- |
+| ɑ̃ | a | 866, 1172 | 791, 1205 | 18.7, 13.1, 18.8 | 5.3, 2.7, 2.7 |
+| ɛ̃ | ɛ | 767, 1494 | 769, 1496 | 12.4, 17.4, 17.6 | 10.5, 5.6, 6.6 |
+| ɔ̃ | ɔ | 448, 749 | 447, 751 | 11.7, 6.9, 7.6 | 2.5, 1.1, 1.5 |
+| œ̃ | œ | 710, 1492 | 708, 1492 | 14.4, 18.3, 18.8 | 11.5, 7.3, 7.2 |
+
+- **[ɑ̃] misses.** Its lips do not close as much as in the MRI. We made them protrude, because [Carignan (2011)](https://discovery.ucl.ac.uk/10152459/1/Carignan_ICPhS_2011.pdf) reports more protrusion in all three of his French speakers. The best fit without that rule came closer in F1 but had no rounding.
+- **The nose is left out of the fit.** The measured values come from vowels with the nose open, which also changes the peaks. Delvaux explains the shifts in F1 and F2 mainly by the tongue and lips, and we follow that.
+- **This is a fit, not a test.** The four speakers set the targets, so the match says nothing about other speakers.
+
 ## Verification and validation
 
 [gl08/check.cjs](../gl08/check.cjs) checks that the postures are valid, that the listed formants and synthesized peaks agree with the geometry, that known misses stay the same size, that movements settle, stay open, and keep to the limits above, and that the presets are unchanged. This is **verification**.
@@ -119,7 +348,7 @@ There is **no validation** yet. The formant match is built in by the search. It 
 - Only F1 and F2 were fitted. F3, bandwidths, and voice quality were not.
 - In the synthesized /ʉ/, losses lower the first peak to about 237 Hz, 10% below the tube resonance in the table.
 - /ø/, /œ/, /ɶ/, and /ɒ/ are rounded mostly by protrusion. Their lips stay more than 13 mm apart.
-- Nasal vowels are missing.
+- The chart has no nasal vowels. Four French ones are used in [typed words](text.md).
 - The tract is one schematic size, without measured anatomy.
 
 The symbols and arrangement follow the [IPA chart](https://www.internationalphoneticassociation.org/content/ipa-chart). The drawing is our own simplification and includes no IPA artwork.

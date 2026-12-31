@@ -18,16 +18,17 @@ const DanceFlow=(()=>{
   const turbulence=(drop,a)=>LOUD*Math.max(0,drop)**1.5*Math.sqrt(Math.max(0,a));
   // One value per ms. Glottis in cm^2, nose in mm^2, squeeze in ml/s.
   // `walls` replaces constants of AIR/1, such as the give of the walls when a speaker tenses them.
-  function run(tight,glottis,nose,squeeze,walls){
+  // `effort` scales the lung pressure from 0 to 1, for breath that starts and ends with a word.
+  function run(tight,glottis,nose,squeeze,walls,effort){
     // Air leaves the mouth through the constriction and through the nose.
     const area=tight.map(r=>r.area/100),out=area.map((a,t)=>a+nose[t]/100);
-    const start=B.lung*B.modal**2/(B.modal**2+out[0]**2);
-    const mouth=F.pressure(tight.map((_,t)=>t),glottis,out,walls?{...B,...walls}:B,{step:.1,start,...(squeeze?{squeeze}:{})});
-    const can=mouth.map((p,t)=>B.lung-p>B.threshold&&glottis[t]<B.limit&&glottis[t]>PRESSED*B.modal);
+    const rest=B.lung*B.modal**2/(B.modal**2+out[0]**2),start=effort?rest*effort[0]:rest,lung=t=>effort?B.lung*effort[t]:B.lung;
+    const mouth=F.pressure(tight.map((_,t)=>t),glottis,out,walls?{...B,...walls}:B,{step:.1,start,...(squeeze?{squeeze}:{}),...(effort?{effort}:{})});
+    const can=mouth.map((p,t)=>lung(t)-p>B.threshold&&glottis[t]<B.limit&&glottis[t]>PRESSED*B.modal);
     // Voicing weakens with the pressure left across the vocal folds, by the same power as the noise: our choice.
-    let level=1;const full=B.lung-mouth[0];
-    const voice=can.map((on,t)=>level+=((on?Math.min(1,(B.lung-mouth[t])/full)**1.5:0)-level)*(1-Math.exp(-1/SETTLE)));
-    const flow={voice,breath:mouth.map((p,t)=>turbulence(B.lung-p,glottis[t]-B.modal)),
+    let level=effort?0:1;const full=B.lung-rest;
+    const voice=can.map((on,t)=>level+=((on?Math.min(1,(lung(t)-mouth[t])/full)**1.5:0)-level)*(1-Math.exp(-1/SETTLE)));
+    const flow={voice,breath:mouth.map((p,t)=>turbulence(lung(t)-p,glottis[t]-B.modal)),
       hiss:mouth.map((p,t)=>turbulence(p,area[t])),at:tight.map(r=>r.i)};
     if(nose.some(a=>a>0))flow.port=nose;
     return {mouth,glottis,can,flow};

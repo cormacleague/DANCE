@@ -31,9 +31,10 @@ function chart(){
   }
   const group=(name,symbols)=>{const s=document.createElement('span');s.append(name+' ',...symbols.map(button));return s};
   const {series}=Consonants,all=k=>series[k].split(' '),stops=s=>s.length<3,rest=s=>!stops(s);
-  get('other').append(group('Affricates',Consonants.affricates.flatMap(a=>a.slice(0,2))),
+  get('other').append(group('Clicks',Consonants.clicks),group('Affricates',Consonants.affricates.flatMap(a=>a.slice(0,2))),
     group('Aspirated stops',all('aspirated').filter(stops)),group('Aspirated affricates',all('aspirated').filter(rest)),
-    group('Ejectives',all('ejective')),group('Implosives',all('implosive')),group('Labial-velar approximant',['w']));
+    group('Ejectives',all('ejective')),group('Implosives',all('implosive')),group('Breathy voiced stops',all('breathy')),
+    group('Prenasalized stops',['ᵐb','ⁿd','ᶮɟ','ᵑɡ']),group('Voiceless nasals',['m̥','n̥','ɲ̊','ŋ̊']),group('Two closures at once',['k͡p','ɡ͡b','ŋ͡m']),group('Other symbols',['ʍ','w','ɥ','ɕ','ʑ','ʡ','ɺ']));
 }
 const hz=f=>f===null?'–':Math.round(f)+' Hz';
 const signed=x=>(Math.round(x)>0?'+':Math.round(x)<0?'−':'')+Math.abs(Math.round(x))+'%';
@@ -50,16 +51,20 @@ function update(){
   show(run.shut&&!c.manner.includes('trill')?Math.round((run.shut[0]+run.shut[1])/2):run.peak);plot();
 }
 function summary(){
+  if(c.click)return 'The tongue seals off a pocket of air and sinks, which lowers the pressure there to '+String(c.drop??run.drop).replace('-','−')+' cm H₂O. '+(c.click.sides?'The sides of the tongue open first':c.make==='lip'?'The lips open first':'The front of the tongue opens first')+', '+(run.shut[1]-run.opened)+' ms before the back, and air rushes in.';
   if(c.reference){
     const e=Geometry.resonances(run.frames[run.peak].areas,3).map((f,i)=>signed(100*(f/c.reference[i]-1)));
     return 'At its height, F1, F2, and F3 differ from Klatt’s (1980) values by '+e.slice(0,2).join(', ')+', and '+e[2]+'.';
   }
   const closed=run.spans.reduce((n,[a,b])=>n+b-a,0),off=run.can.findIndex((on,t)=>t>Consonants.LEAD&&!on);
+  if(c.manner==='nasal'&&!c.voiced)return 'The mouth is closed for '+closed+' ms. Breath without voice leaves through the nose.';
   if(c.manner==='nasal')return 'The mouth is closed for '+closed+' ms. Air leaves through the nose, so voicing continues. The formants drawn are those of the mouth and throat alone.';
   if(c.manner==='trill')return 'The airway closes '+run.spans.length+' times. This rhythm is set by hand, not produced by the airflow.';
   const back=run.shut&&run.can.findIndex((on,t)=>t>=run.shut[1]&&on)-run.shut[1],peak=run.shut&&Math.max(...run.mouth.slice(...run.shut)).toFixed(1);
   if(c.larynx==='ejective')return 'The airway is closed for '+closed+' ms with the vocal folds shut. The space above them shrinks, which presses the trapped air to '+peak+' cm H₂O. Voicing starts '+back+' ms after the release.';
   if(c.larynx==='implosive')return 'The airway is closed for '+closed+' ms. The larynx moves down, so pressure in the mouth is '+run.mouth[run.shut[1]-1].toFixed(1).replace('-','−')+' cm H₂O at the release and voicing continues.';
+  if(c.prenasal)return 'The mouth is closed for '+closed+' ms. Air leaves through the nose at first. Then the nose shuts, and the sound ends as a voiced stop.';
+  if(c.larynx==='breathy')return 'The airway is closed for '+closed+' ms with voicing. After it opens, the vocal folds spread a little, so breath mixes with the voice.';
   if(c.affricate)return 'The airway is closed for '+closed+' ms, then opens '+(c.lateral?'at the sides of the tongue':'into a narrow slit')+'. '+(off<0?'The vocal folds can vibrate throughout.':'Voicing stops for '+gap(off)+' ms.');
   if(c.lateral)return (off<0?'The vocal folds can vibrate throughout. ':'Voicing stops for '+gap(off)+' ms. ')+'Air passes beside the tongue.';
   if(!run.shut)return off<0?'The vocal folds can vibrate throughout.':'Voicing stops for '+gap(off)+' ms.';
@@ -90,7 +95,7 @@ function plot(){
   html+=text(L-6,246,'Noise')+'<path d="M'+X(0)+' 256'+level.map((x,t)=>t%3?'':'L'+X(t).toFixed(1)+' '+N(x).toFixed(1)).join('')+'L'+R+' 256Z" fill="var(--gold,#a35c00)" opacity=".75"/>';
   for(let t=0;t<=run.last;t+=200)html+=text(X(t),276,t,'middle');
   html+=text(R,289,'ms');
-  get('plot').innerHTML=html+(run.shut?text(X(run.spans.at(-1)[1])+5,20,c.manner==='nasal'?'Mouth closed':'Closed','start'):'')+'<path id="cursor" d="M0 8V260" stroke="var(--ink)" stroke-width="1.5"/>';
+  get('plot').innerHTML=html+(run.shut?text(X(run.spans.at(-1)[1])+5,20,c.manner==='nasal'||c.prenasal?'Mouth closed':'Closed','start'):'')+'<path id="cursor" d="M0 8V260" stroke="var(--ink)" stroke-width="1.5"/>';
   cursor=t=>get('cursor').setAttribute('transform','translate('+X(t)+')');cursor(time);
 }
 function show(t){
@@ -100,7 +105,7 @@ function show(t){
   get('facts').tBodies[0].innerHTML=[0,1,2].map(i=>'<tr><td>F'+(i+1)+'</td><td>'+hz(track[0][i])+'</td><td>'+hz(p?.[i]??null)+'</td>'+(c.reference?'<td>'+c.reference[i]+' Hz</td>':'')+'</tr>').join('')+
     '<tr><td>Mouth pressure</td><td>'+run.mouth[0].toFixed(1)+'</td><td>'+run.mouth[time].toFixed(1)+' cm H₂O</td>'+(c.reference?'<td></td>':'')+'</tr>';
   const [tongue,lips]=[f.minima.slice(0,3).reduce((a,b)=>a.raw<=b.raw?a:b),f.minima[3]];
-  get('shape').textContent=(tongue.raw<=0?'The tongue touches the '+where(tongue.wall):'The tongue comes closest at the '+where(tongue.wall)+', with a gap of '+tongue.gap.toFixed(1)+' mm')+
+  get('shape').textContent=(tongue.raw<=0?'The tongue touches the '+where(tongue.wall):'The tongue comes closest at the '+where(tongue.wall)+', with a gap of '+tongue.gap.toFixed(1)+' mm')+(c.click&&time<run.opened&&run.thin[time]?'. The pocket is at '+run.thin[time].toFixed(0).replace('-','−')+' cm H₂O':'')+
     (c.make==='edge'&&c.place==='labiodental'&&time===run.peak?'. The lower lip meets the upper teeth.':lips.raw<=0?'. The lips are closed.':'. The lips are '+lips.gap.toFixed(1)+' mm apart.');
   tractView(get('tract'),f,run.postures[time],run.frames[0],'Dashed: the vowel',{nose:run.port[time]/Consonants.PORT,teeth:c.make==='edge'});cursor?.(time);
 }

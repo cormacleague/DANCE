@@ -18,7 +18,7 @@ For each finding, give the file and section, how to reproduce it, what you expec
 
 This is where help is needed most. No listener has judged any sound in DANCE.
 
-- Have someone play sounds from the [vowel](https://cormacleague.github.io/DANCE/gl08/) and [consonant](https://cormacleague.github.io/DANCE/gl09/) charts while you look away. Write down what you hear before you check.
+- Have someone play sounds from the [vowel](http://dance.cormacleague.com/gl08/) and [consonant](http://dance.cormacleague.com/gl09/) charts while you look away. Write down what you hear before you check.
 - Report which symbols sound wrong and what they sound like instead. Name your headphones or speakers and the languages you speak.
 - Compare your list with [how far we trust each group](docs/consonants.md). Which rating is too generous?
 - Check whether the text ever treats a formant that was fitted as if it were predicted.
@@ -54,7 +54,7 @@ This is where help is needed most. No listener has judged any sound in DANCE.
 
 ## Timing and planning
 
-- Check the [clock equation](docs/timing.md) against Byrd & Saltzman (2003). Work out the default event times yourself. Try zero strength, maximum slowing, and the instant of release.
+- Check the [clock equation](docs/timing.md) against Byrd & Saltzman (2003), p. 169, Eq. 4. Work out the default event times yourself. Try zero strength, maximum slowing, and the instant of release.
 - Derive the settled phases for *spy* by hand and compare them with `node engine/run.cjs --plan engine/examples/spy.json`.
 - Find a graph where the reported order is wrong but no error appears.
 - Check which statements about *pie* in [the planning notes](docs/planning.md) were put in by the graph.
@@ -62,7 +62,7 @@ This is where help is needed most. No listener has judged any sound in DANCE.
 ## Airflow
 
 - Check in the git history that the constants and comparisons in [the airflow notes](docs/airflow.md) were committed before any result.
-- Look up the values marked as read through a summary. Find a published limit on glottal opening for voicing that would replace the assumed one.
+- Find a published limit on glottal opening for voicing that would replace the assumed one.
 - Find a setting within the stated ranges where *spy* has a longer voice onset time than *pie*.
 
 ## Teaching and access

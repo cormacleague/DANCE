@@ -1,0 +1,422 @@
+'use strict';
+// Model WORD/5. From syllables to a coupling graph (DANCE-graph/1), which PHASE/1 turns into a score.
+// Rules, their sources, and what we chose ourselves: docs/text.md
+const WordPlan=(()=>{
+  const node=typeof module!=='undefined';
+  const L=node?require('../gl04/link.js'):TractLink, V=node?require('../gl08/model.js'):Vowels;
+  const P=node?require('../engine/planner.js'):DancePlanner;
+  const MODEL='WORD/5', HZ=2, DEG=360*HZ/1000; // Degrees per ms.
+  const SHUT=60; // The nose starts to shut this long before the next consonant (ours, ms).
+  const STRONG=10, APART=6.5; // Coupling to the vowel, and between two consonants that begin a syllable (1/s).
+  const OVERLAP=15, SYLLABLE=240, GLIDE=180, AFTER_GLIDE=300, HALF=180, JOINED=45, STOP=125;
+  // Unstressed syllables run this much faster. From syllable lengths in Zhang et al. (2008): 329 and 250 ms.
+  // Greek: unstressed vowels are 34% shorter (Christodoulidou et al. 2023, adults). French has no word stress. Its last
+  // syllable is longer, by 1.77 to 1 (Kehoe 2022, adults), which a longer last vowel and a faster start give together.
+  // German: stressed verb prefixes are 1.20 times as long as unstressed ones (Samlowski et al. 2014, Table 3).
+  // Consonants never run faster than 1.32, or stops would be too short to close.
+  const QUICK=1.32, RATE={el:1.52,fr:1.35,de:1.2}, LAST={fr:400,ja:250};
+  const rateOf=lang=>RATE[lang]??QUICK;
+  // How far a vowel without stress stops short. Greek is set so that the vowel space shrinks as in the same study. None in French,
+  // and none in German, where the targets are medians over stressed and unstressed vowels alike.
+  const SHORT={el:.12,fr:0,de:0};
+  // German: time from the start of a vowel to the next consonant or vowel (ms). Set so that a long vowel under stress sounds for
+  // about twice as long as a short one (Hoole & Mooshammer 2002, cited in Li et al. 2022).
+  // A group of consonants before the vowel adds the time by which its last one follows the vowel's start,
+  // and a consonant longer than a stop adds the difference, so that it does not cover a short vowel (ours).
+  const GAP={long:350,short:210};
+  // Japanese: every beat (mora) takes the same time. 162 ms is the slower of the two rates in Lee (2015), eight speakers.
+  // Consonants are shorter than elsewhere, so that a closure takes the measured share of its word (ours).
+  const BEAT=162, JOIN=45, pace=s=>/^[pbm]$/.test(s)?.95:/^[tkcdɡ]$/.test(s)?.8:/^([sɕɸçh])$/.test(s)?.66:.72;
+  // Pitch gestures start this long after their beat (ms). Set so that the peak comes as late as in Lee's Figure 8.
+  const LATE=70;
+  // Pitch in semitones: up to HIGH, or FLAT in a word without a fall, then down to LOW. See docs/pitch.md.
+  const HIGH=4, FLAT=2.5, LOW=-6;
+  // Chinese and Korean: how long the rest of a syllable lasts after its first consonants (ms). In the middle of a word 118 ms, and
+  // for a word alone the vowels of Xu (1997), by tone. A Chinese syllable without tone lasts .6 of a full one (reviewed in Dong et al. 2025).
+  // The last Korean syllable is twice as long as the same one inside a phrase (Jun 2014).
+  const RHYME={mid:118,zh:{5:218,35:244,214:320,51:185},weak:.6,ko:236}, CLOSED=70; // A nasal or stop at the end of a syllable adds this (ours).
+  // Breath after a release (ms): Chinese p t k with a puff, Korean stops of men born in the 1990s (Byun 2016, Table 2).
+  const PUFF={zh:100,ko:78,lax:63}, TENSE='\u0348', HELD='\u031a';
+  // Tone targets in semitones from 111 Hz, the middle of Xu's (1997) range, fitted to the four curves of his Figure 2:
+  // where pitch starts, then each target and the share of the tone at which the next one takes over.
+  const TONES={5:[2.5,[2.8,1]],35:[-.6,[-.5,.32],[4.8,1]],214:[-1.7,[-5.5,.43],[1,1]],21:[-1.7,[-5.5,1]],51:[4.2,[4.1,.32],[-7.6,1]]};
+  const toneOf=levels=>TONES[levels.join('')]??[(levels[0]-3)*2,...levels.slice(levels.length>1?1:0).map((l,i,all)=>[(l-3)*2.2,(i+1)/all.length])];
+  const WEAK={target:-1,omega:9}; // A syllable without tone drifts to the middle (Chen & Xu 2006). Its slowness is ours.
+  // Korean phrases start low, or high after a tense or breathy consonant, s or h, then rise and fall at the end (Jun 2014).
+  // Low and high are 4 semitones apart, as after Seoul stops (Choi et al. 2020). The rest is ours.
+  const SEOUL={low:-2,high:2,top:3.5,end:-5};
+  // Pitch of a stressed syllable, in semitones: up to `high`, then down to `low`. The fall starts at the share `peak` of the
+  // syllable, and at most `most` ms into it, or `last` ms if no syllable follows. `ready` is where a word that starts with
+  // stress begins. English, Spanish and Portuguese are fitted, and German and Greek borrow the English size. See docs/pitch.md.
+  const MELODY={
+    en:{high:3,low:-3,peak:.66,most:174,ready:1}, de:{high:3,low:-3,peak:.98,most:205,ready:1}, el:{high:3,low:-3,peak:.66,most:174,ready:1},
+    es:{high:2.5,low:-3,peak:1,most:400,last:240,ready:2.5}, mi:{high:2.5,low:-3,peak:1,most:400,last:240,ready:0}, pt:{high:3,low:-4.5,peak:.7,most:400,last:185,ready:2}, fr:{high:2,low:-4,peak:0,most:0,ready:2},
+    it:{high:2.5,low:-3,peak:1.2,most:400,last:240,ready:1.5}, ar:{high:2,low:-1.8,peak:1,most:400,last:240,ready:0}, tr:{high:3,low:-3,peak:1,most:400,ready:.3}, fi:{high:2,low:-4.5,ready:0}};
+  const RISE=60; // Pitch starts to rise this long before a stressed syllable inside a word (ours, ms).
+  // Turkish and Finnish: how long each vowel sounds (ms), so that length can tell words apart. Finnish: the pattern of Suomi (2006,
+  // Table 1), 1.3 times as long, which brings short and long vowels to the 80 and 180 ms of Isei-Jaakkola (2003). A short vowel is
+  // longer if it fills the second beat of the word, as in *tuli*. Turkish: 1.1 times as long with stress (Pycha 2006). The rest is ours.
+  // Before a voiceless fricative or a tap a vowel sounds shorter than planned. This makes up for it in Māori and Yoruba,
+  // and in Māori also before a closure made with the tongue.
+  const beside=y=>/^[sʃfh]$/.test(y?.onset[0]??'')?30:y?.onset[0]==='ɾ'?20:0;
+  const TIMED={
+    fi:(y,k,all)=>{const first=all[0],light=!first.long&&!first.nucleus[1]&&!first.coda.length,big=y.long||y.nucleus[1];
+      return big?k?180:194:k===0?light?75:95:k===1&&light?109:62},
+    ar:y=>({i:[67,131],a:[84,158],u:[75,139],e:[67,153],o:[75,185]}[y.nucleus[0]]??[84,158])[+!!y.long],
+    tr:y=>(y.long||y.nucleus[1]?165:90)*(y.stress===1?1.1:1),
+    nv:(y,k,all)=>{const end=k===all.length-1,big=y.long||y.nucleus[1],shut=y.coda.length&&!/^[nmlzʒɣ]/.test(y.coda[0]);
+      // A vowel sounds shorter than planned before breath or a glottal stop, whose glottis moves early. This makes up for it.
+      const after=y.coda[0]??all[k+1]?.onset[0]??'';
+      return (big?!y.coda.length?209:shut?291:313:!y.coda.length?109:96)*(end?1:big?.72:.8)+(/^[ʔhsʃɬx]$/.test(after)?30:0)},
+    // Maori: means of two men in running speech (Maclagan et al. 2004, Table 4). A vowel that glides counts as long, and the last vowel
+    // of a word said alone lasts longer (both ours).
+    mi:(y,k,all)=>({i:[75,147],e:[71,120],a:[76,145],o:[84,130],u:[69,146]}[y.nucleus[0]])[+!!(y.long||y.nucleus[1])]*(k===all.length-1?1.3:1)+beside(all[k+1])+(/^[tknŋ]$/.test(all[k+1]?.onset[0]??'')?20:0),
+    // Yoruba: the vowel that starts a word, for one man in a sentence (Przezdziecki 2005, Figure 3.9). [u] and later vowels are ours.
+    yo:(y,k,all)=>({i:48,e:66,'ɛ':71,a:83,'ɔ':66,o:61,u:48}[y.nucleus[0][0]])*(k===all.length-1?1.4:k||y.onset.length?1.3:1)+(k||y.onset.length?0:10)+beside(all[k+1]),
+    it:(y,k,all)=>y.stress!==1?k===all.length-1?115:85:k===all.length-1?125:y.long?170:y.coda.length?122:y.nucleus[1]?170:140};
+  // Navajo: the last syllable of a word is its stem, and Zhang (2001, 126) measured its vowel for 15 speakers. Syllables before it
+  // are shorter (ours).
+  // Italian: a stressed vowel lasts about 170 ms before a single consonant and 122 before a long one, and the last vowel 87 to 145
+  // (Di Benedetto & De Nardis 2020, Table XX, six speakers). Vowels without stress inside a word and stressed ones in other places are ours.
+  // Arabic: the lengths in Norlin (1984, Table 3), from words inside a sentence.
+  // How long their consonants are held, how much a long one adds, and what the last vowel gains at the end of a word (ours).
+  const HOLD=s=>s in L.twofold?140:/^[ptkc]ʰ?$/.test(s)?138:/^[bdɡɟmnŋɲ]$/.test(s)?125:s==='ɾ'?50:/^[lʋjrʎ]$/.test(s)?95:/͡/.test(s)?165:/^[szʃʒfvçxh]$/.test(s)?80:lasts(s), LASTING=1.5;
+  const plainOf=s=>s.replace('ˤ',''), TWICE=(s,lang)=>lang==='it'?/^[mnɲ]/.test(s)?121:/^[lrʎ]/.test(s)?113:/͡/.test(s)?78:/^[fvszʃ]/.test(s)?98:101:lang!=='ar'?92:/^[mnlrɾjw]/.test(s)?68:100; // Arabic: 50 and 119 ms for m n l r (Issa 2023). Others are ours.
+  // Italian: how long a single consonant is held, set so that the closures come out as measured (same table, and ours for ʎ ɲ ʃ).
+  const ITALIAN={r:75,l:85,m:145,n:115,f:120,v:120,s:120,'t͡s':193,'d͡z':193,'t͡ʃ':193,'d͡ʒ':193};
+  const heldFor=(s,lang)=>lang==='ar'?{r:75,q:138,n:105,m:105,l:85,d:95}[plainOf(s)]??HOLD(plainOf(s)):lang==='it'?ITALIAN[s]??HOLD(s):HOLD(s);
+  const EARLY=40; // Set from the measured lengths below.
+  const LEVEL=new Set(['mi','yo']); // Here a vowel right after another gets that time back, or it would be cut short.
+  const VOTS={ar:{'tʰ':59,'kʰ':59,'tˤ':28,q:28},tr:{'pʰ':41,'tʰ':50,'kʰ':69,'cʰ':69},nv:{t:6,k:45,'tʰ':130,'kʰ':154,'tʼ':108,'kʼ':94,'t͡sʼ':55,'t͡ʃʼ':55,'t͡ɬʼ':55,'t͡sʰ':50,'t͡ʃʰ':50,'t͡ɬʰ':50}};
+  // Navajo: McDonough & Ladefoged (1993, in Palakurthy), seven speakers. The affricates are ours, and count from the end of the hiss.
+  // Two tones, 4 semitones apart, as in McDonough's (2019) Figure 2.
+  // Yoruba: high, mid and low for one man and one woman, at the same places (intrinsic pitch study, Table 3). See docs/pitch.md.
+  const DINE={H:2,L:-2}, LEVELS={nv:DINE,yo:{H:2.3,M:0,L:-2.9}}; // Arabic: Abudalbuh (2011) for t and tˤ, 22 speakers.
+  // Turkish breath after a release (ms), 30 speakers (Öğüt et al. 2006, abstract).
+  const EASE=30; // The folds need about this long to part from a closed glottis and start to sound.
+  const NOSES='mnŋɲɴ';
+  const LEAD=150, FINAL=300, FADE=200;
+  // How long each constriction is held (ms).
+  const lasts=s=>{
+    const c=s.replace(/[ʰʼ\u0348\u031aˤ]/,'');
+    if(c in L.twofold)return 140;
+    if(c in L.soft)return c==='ɣ̞'?80:90; // 68 and 61 without stress. Parrell (2011) simulated 80.
+    return c.includes('͡')?190:c==='h'||c==='ɦ'?100:c==='ʔ'?90:c==='ɾ'?50:c==='r'?130:c==='l'||c==='ʎ'?110:c==='ʁ'||c==='χ'?100:'ɹjwɥ'.includes(c)?120:'ptkcq'.includes(s)?125:'pbmtdnkɡŋɲcɟɴ'.includes(c)?111:150;
+  };
+  const voiceless=s=>/^(p|t|k|c|q|k͡p|tˤ|h|t͡s|t͡ʃ|ʈ͡ʂ|t͡ɕ|t͡ɬ|p͡f)[ʰʼ\u0348\u031a]?$/.test(s)||L.fricatives.some(f=>f.symbol===plainOf(s).replace(TENSE,'')&&!f.voiced);
+  const articulators=[['UL',4,50],['LL',1,50],['JAW',3,18],['GLO',1,50],['VEL',1,50],['LUNG',1,50],['RND',1000,25],['VT',1000,25],...['BODY','PLACE','FRONT','ROOT','BLADE','EXT'].map(a=>[a,1,25])]
+    .map(([id,cost,omega])=>({id,cost,omega}));
+  const tasks=[{id:'LC',map:{UL:1,LL:1,JAW:1,RND:1}},{id:'GLW',map:{GLO:1}},{id:'NAS',map:{VEL:1}},{id:'BREATH',map:{LUNG:1}},...Object.entries(L.parts).map(([k,a])=>({id:L.taskOf(k),map:{[a]:1}}))];
+  // A vowel's posture. French has its own schwa.
+  // A nasal vowel without its own posture keeps the oral one.
+  function vowelFor(symbol,lang,long=false,back=false){
+    if(lang==='de'){
+      // Short tense vowels, as in the first syllable of *Theater*, take the posture of the long ones.
+      const own=[symbol+(long?'ː':''),symbol,symbol+'ː'].map(s=>V.german.find(v=>v.symbol===s)).find(Boolean);
+      if(own)return {posture:own.posture,nasal:false};
+    }
+    if(TIMED[lang]){const own=V[{mi:'maori',yo:'yoruba',nv:'navajo',it:'italian',ar:'arabic',tr:'turkish',fi:'finnish'}[lang]].find(v=>v.symbol===symbol.replace('\u0303','')+(lang==='ar'&&back?'ˤ':'')+(/^(ar|nv|mi)$/.test(lang)&&long?'ː':''))??(lang==='nv'?V.navajo.find(v=>v.symbol==={i:'ɪ',e:'ɛ'}[symbol[0]]):null);if(own)return {posture:own.posture,nasal:symbol.endsWith('\u0303')}}
+    if(symbol==='ə'&&lang==='fr')return {posture:V.frenchSchwa.posture,nasal:false};
+    if(lang==='zh'||lang==='ko'){const own=V[lang==='zh'?'mandarin':'korean'].find(v=>v.symbol===symbol);if(own)return {posture:own.posture,nasal:false}}
+    if(lang==='pt'){const own=V.brazilian.find(v=>v.symbol===symbol)??V.brazilian.find(v=>v.symbol===symbol+'\u0303');if(own)return {posture:own.posture,nasal:symbol.endsWith('\u0303')}}
+    if(lang==='ja'){const own=V.japanese.find(v=>v.symbol===symbol.replace('\u0325',''));if(own)return {posture:own.posture,nasal:false,quiet:symbol.endsWith('\u0325')}}
+    const nasal=symbol.endsWith('\u0303'),v=V.find(symbol)??V.find(symbol.replace('\u0303',''));
+    if(!v)throw RangeError('No vowel '+symbol);
+    return {posture:v.posture,nasal};
+  }
+  // syllables: [{onset, nucleus, coda, stress}] from Pronounce.read.
+  // Portuguese: a nasal vowel under stress lasts 1.54 times as long as an oral one, 136 and 88 ms, and the stop after it is shorter
+  // by about as much (Seara 2000). Not before a nasal consonant, where the vowel only takes on its nasality (Moraes & Wetzels 1992, in Seara).
+  const WIDE=135, BRIEF=.8; // Affricates keep their length, or they would not close (ours).
+  // `lang` sets the target of b d ɡ: Spanish ones aim just past contact.
+  function graph(syllables,title='word',lang='en'){
+    const marked=syllables.some(y=>y.stress),fast=rateOf(lang),timed=TIMED[lang],VOT=VOTS[lang]??{},quick=timed?()=>false:lang==='fr'?y=>y!==syllables.at(-1):y=>marked&&!y.stress;
+    const nodes=[],edges=[];let consonant=0,pose=0,lastSound='',tempo;
+    // `at` is where the node should land, in degrees, if every coupling were met. It only sets the starting phases.
+    const add=(id,sound,role,at,gestures,long)=>{const n={id,sound,role,at,gestures,long};nodes.push(n);return n};
+    const couple=(from,to,lag,strength,rule)=>edges.push({from:from.id,to:to.id,lag_deg:lag,strength,rule});
+    const single=(id,task,target,on,off)=>({id,task,target,omega:50,zeta:1,weight:1,on,off,ramp:Math.min(10,(off-on)/2)});
+    // `pace` shortens a consonant, `wait` holds its closure longer, and `length` sets it outright (ms).
+    function make(symbol,role,at,{final=false,hurry=false,pace=1,wait=0,length,nose=100,puff}={}){
+      const n=++consonant,index=L.sounds.indexOf(symbol.replace(/[ʰʼ\u0348\u031a]/,'')),known=L.sounds.indexOf(symbol),i=known<0?index:known,base=symbol.replace(/[ʰʼ\u0348\u031a]/,''),ejective=symbol.endsWith('ʼ'),gentle=base in L.soft||lang==='es'&&'bdɡ'.includes(base);
+      // After a nasal, or d after l, the closure simply goes on. At the start of a word it is held longer.
+      const joined=gentle&&!(base in L.soft)&&!!lastSound&&(NOSES.includes(lastSound)?'nose':base==='d'&&lastSound==='l'&&'l'),natural=gentle&&!(base in L.soft)?joined?80:180:lasts(symbol),long=(length??natural*(hurry?Math.max(1,fast/QUICK):1)*pace)+wait,lips=/^[pbm]$/.test(base)||base==='β̞';
+      const prior=lastSound;lastSound=base;
+      const glottal='hɦʔ'.includes(symbol),held={h:8,'ɦ':2,'ʔ':-2}[symbol];
+      const id=lips?'con'+n+'_'+(ejective?10:base==='β̞'?9:'pbm'.indexOf(base)):'fri'+n+'_'+i;
+      let list=glottal?[]:lips?[single(id,'LC',gentle?L.GAP+.5:13,0,long)]:L.segment(id,i===known?symbol:base,0,long,{gentle,joined,wait,...(hurry&&{beat:36*fast})});
+      const open=(target,on,off)=>list.push(single('air'+n+'_'+i,'GLW',target,on,off));
+      const stop=/^([ptkcq]|k͡p)[ʰ\u0348\u031aˤ]?$/.test(symbol),blend=symbol.includes('͡')&&!(symbol in L.twofold);
+      if(glottal)open(held,0,final&&symbol==='h'?long+FADE:long); // A last h runs on, or the voice would come back.
+      // After ɬ the sides of the tongue must close again, or no stop could form.
+      const beside=/^[ɬɮ]$/.test(prior)&&/^[td]/.test(base)&&L.fricatives.find(f=>f.symbol===prior).side;
+      if(beside)list.push({...single(id+'_beside',beside,0,0,long*.6),omega:100});
+      if(glottal);
+      else if(ejective)list.push(...L.eject('air'+n+'_'+i,0,long,(puff??80)-EASE));
+      else if(voiceless(symbol)){
+        // Breath after the release, or a small early opening without it. At the end of a word the glottis stays open.
+        if(symbol.endsWith(HELD))open(4,long*.4,long); // Held shut, so nothing is released.
+        else if(puff!=null)open(puff>30?8:3.7,puff>30?(blend?55:long-70):0,puff>30?long+puff-40:blend?long-60:long-45);
+        else if(final)open(8,blend?55:stop?40:0,long+FADE);
+        else if(symbol.endsWith('ʰ'))open(8,55,blend?long+60:166);
+        else if(stop)open(3.7,0,wait+80*pace);
+        else open(8,blend?55*pace:0,pace<1&&!blend?long-.25*(long-wait):long);
+      }
+      const o=add('C'+n,symbol,role,at,list,long);
+      // The nose opens 50 ms before the closure and closes 50 ms after it.
+      if(NOSES.includes(symbol)){
+        const open=add('N'+n,symbol,'nose',at-50*DEG,[single('nose'+n,'NAS',10,0,long+nose)],long+nose);
+        couple(o,open,-50*DEG,STRONG,'Nose opens 50 ms before the mouth closes');
+      }
+      return o;
+    }
+    if(lang==='ja')beats();
+    if(lang==='zh'||lang==='ko')blocks();
+    let before=null,ready=0; // The vowel before, and the end of the last sound.
+    let lastC=null,twin=0; // `twin` is what a long consonant adds before its syllable.
+    if(!['ja','zh','ko'].includes(lang))for(const [k,y] of syllables.entries()){
+      // After a consonant and a tap, as in *truena*, the glide follows the tap instead of joining the cluster.
+      // In French a glide follows /l/ or /ʁ/ in the same way, as in *trois*.
+      const tail=y.onset.length===3&&y.onset[1]==='ɾ'||lang==='fr'&&y.onset.length>2&&/[lʁχ]/.test(y.onset.at(-2))&&/[jwɥ]/.test(y.onset.at(-1)),count=y.onset.length-(+tail);
+      if(count>3)throw RangeError('No timing yet for four consonants at the start of a syllable');
+      // Where the consonants should settle around the vowel.
+      // A tap needs a wider gap, or it would merge with the closure before it.
+      const push=y.onset[1]==='ɾ'?STRONG:APART,spread=count===2?Math.acos(STRONG/(2*push))*180/Math.PI:75,places=[[],[0],[-spread,spread],[-spread,0,spread]][count],lead=Math.min(0,...places);
+      const [first,second]=y.nucleus;
+      const at=twin*DEG+(!before?0:lastC?ready-OVERLAP*DEG-lead:Math.max(before.at+(before.glide?before.slide?Math.min(before.slide+before.after-lead,359):AFTER_GLIDE:before.gap?Math.min(before.gap-lead,359):SYLLABLE),0));
+      const v=add('V'+(k+1),first,'vowel',at,[],0);v.syllable=k;v.long2=lang==='de'&&!!y.long;
+      if(lang==='de'){
+        const late=Math.max(0,places.at(-1)??0)+(count?Math.max(0,lasts(y.onset[count-1])-STOP)*DEG:0);
+        v.gap=GAP[y.long?'long':'short']*DEG+late;
+        // A glide follows half a cycle after the vowel, or near the end of a long one, as in *Pferd* (ours).
+        v.slide=(y.long?(GAP.long-60)*DEG:GLIDE)+late;v.after=y.long?80:120;
+      }
+      if(timed){
+        // The next consonant forms when this vowel has sounded for its time. EARLY makes up for the closing and opening movements.
+        const done=(places.at(-1)??0)/DEG+(count?heldFor(y.onset[count-1],lang)+(lang!=='nv'&&/^(t͡s|t͡ʃ)$/.test(y.onset[count-1])?35:lang==='ar'&&y.onset[count-1]==='ʔ'?45:lang==='nv'&&y.onset[count-1]==='ʔ'?25:/^[sʃfçxhħθɬ]ˤ?$/.test(y.onset[count-1])?25:(VOT[y.onset[count-1]]??0)):k?LEVEL.has(lang)?EARLY:0:110),heard=timed(y,k,syllables);
+        v.done=done;v.heard=heard;v.gap=Math.min(359,(done+heard-EARLY)*DEG);
+        if(second){v.slide=(done+heard*.4)*DEG;v.after=v.gap-v.slide}
+        v.hold=done+(lang==='nv'?heard-15:heard*LASTING);
+      }
+      const wide=y=>lang==='pt'&&!!y&&y.nucleus.length===1&&y.nucleus[0].endsWith('\u0303'),nosy=NOSES.includes(y.onset[0]??'-');
+      if(wide(y)&&!NOSES.includes(syllables[k+1]?.onset[0]??'-'))v.gap=SYLLABLE+WIDE*DEG;
+      if(before){
+        if(lastC)couple(lastC,v,at-lastC.at,STRONG,'Next syllable follows the last consonant');
+        else couple(before,v,at-before.at,STRONG,'Next syllable '+Math.round((at-before.at)/DEG)+' ms after the vowel before');
+      }
+      const cs=y.onset.slice(0,count).map((s,i)=>{const c=make(s,'onset',at+places[i]-(i?0:twin*DEG),{hurry:quick(y),...(timed&&{length:heldFor(s,lang),wait:i?0:twin,puff:VOT[s]&&VOT[s]+12}),pace:!i&&!nosy&&wide(syllables[k-1])&&/^[ptkbdɡ]$/.test(s)?BRIEF:1});c.syllable=k;couple(v,c,i||!twin?0:-twin*DEG,STRONG,twin&&!i?'A long consonant starts before its vowel':'Starts with its vowel');return c});twin=0;
+      for(let i=1;i<count;i++)couple(cs[i-1],cs[i],count===3?150:HALF,count===3?STRONG:push,count===3?'Kept apart from its neighbor (our value)':'Half a cycle from its neighbor');
+      if(tail){const c=cs.at(-1),by=c.long*DEG,g=make(y.onset.at(-1),'onset',c.at+by,{hurry:quick(y)});g.syllable=k;couple(c,g,by,STRONG,'Follows the '+(c.sound==='ɾ'?'tap':'consonant before it')+' (our value)')}
+      lastSound='';
+      let end=at+(v.gap??HALF),link=v,lag=v.gap??HALF,rule=v.gap?'Follows its '+(y.long?'long':'short')+' vowel':'Half a cycle after its vowel';
+      if(second){
+        const slide=v.slide??GLIDE,g=add('G'+(k+1),second,'glide',at+slide,[],0);g.syllable=k;v.glide=g;couple(v,g,slide,STRONG,v.slide?'Near the end of its vowel (our value)':'Half a cycle after its vowel');
+        link=g;lag=v.after??120;rule=v.slide?'Follows the glide (our value)':'A third of a cycle after the glide (our value)';end=at+slide+lag;
+      }
+      lastC=null;
+      y.coda.forEach((s,i)=>{
+        const last=k===syllables.length-1&&i===y.coda.length-1;
+        // A long consonant is one closure, made by the next syllable and held longer.
+        if(timed&&i===y.coda.length-1&&!last&&(syllables[k+1].onset[0]??'').replace('ʰ','').startsWith(s)){twin=TWICE(lang==='it'?syllables[k+1].onset[0]:s,lang);return}
+        const c=make(s,'coda',end,{final:k===syllables.length-1&&y.coda.slice(i).every(voiceless),hurry:quick(y),...(timed&&{length:heldFor(s,lang)})});c.syllable=k;
+        couple(link,c,lag,STRONG,rule);link=lastC=c;const next=y.coda[i+1]??(last?'':syllables[k+1]?.onset[0]),sooner=s==='m'&&next==='p͡f'?JOINED*DEG:0; // The lips do not part between m and p͡f.
+        lag=c.long*DEG-OVERLAP*DEG-sooner;rule='Follows the consonant before it (our value)';
+        ready=end+c.long*DEG-sooner;end+=lag;
+      });
+      before=v;
+    }
+    if(MELODY[lang])melody();
+    // Navajo. A new pitch target starts with each syllable whose tone differs from the one before. A long vowel can hold two. The second
+    // starts early in the vowel, because pitch takes over 100 ms to get there (ours).
+    if(LEVELS[lang]){const own=LEVELS[lang];let now='';syllables.forEach((y,k)=>{
+      const tone=y.tone??(own.M===0?'M':'L'),v=nodes.find(x=>x.role==='vowel'&&x.syllable===k);if(tone===now)return;now=tone.at(-1);
+      const t=add('T'+(k+1),tone,'tone',v.at,[],0);t.syllable=k;t.levels=[...tone];t.own=[own[tone[0]],...[...tone].map((x,i)=>[own[x],(v.done+v.heard*(i+1===tone.length?1:.15))/(v.done+v.heard)])];
+      couple(v,t,0,STRONG,'Tone starts with its vowel');
+    })}
+    // One rise and fall, on the main stress. French has no word stress, so its fall comes with the last syllable.
+    function melody(){
+      if(lang==='fi')return beat();
+      const {high,low,peak,most,last=most,ready}=MELODY[lang],n=syllables.length,levels=syllables.map(y=>y.stress);
+      const main=lang==='fr'?n-1:n===1?0:levels.includes(1)?levels.indexOf(1):levels.findIndex(Boolean);
+      if(main<0)return; // A Greek word without an accent mark stays flat.
+      // A secondary stress before the main one is as high (Eriksson & Heldner 2015). In French the rise comes on the syllable before the last.
+      const first=lang==='fr'?Math.max(0,main-1):n===1?0:levels.findIndex(Boolean),vowel=k=>nodes.find(x=>x.role==='vowel'&&x.syllable===k);
+      const begin=k=>Math.min(...nodes.filter(x=>x.syllable===k&&(x.role==='onset'||x.role==='vowel')).map(x=>x.at));
+      const put=(id,name,target,v,at,rule)=>{const t=add(id,name,'tone',at,[],0);t.syllable=v.syllable;t.target=target;couple(v,t,at-v.at,STRONG,rule);return t};
+      const a=vowel(first),b=vowel(main),from=begin(main),long=(main<n-1?begin(main+1):b.at+(b.slide??0)*DEG+(LAST[lang]??FINAL)*DEG)-from;
+      const up=put('T1','H',high,a,first?begin(first)-RISE*DEG:a.at,lang==='fr'?'Pitch rises before the last syllable':'Pitch rises for the stress');
+      if(!first)up.ready=ready;
+      // With stress on the last syllable, pitch in Turkish stays level to the end (Pycha 2006, Figure 10b).
+      if(lang==='tr'&&main===n-1)return;
+      put('T2','L',low,b,Math.max(up.at+20*DEG,from+Math.min(peak*long,(main<n-1?most:last)*DEG)),lang==='fr'?'Pitch falls over the last syllable':'Pitch falls from its peak in the stressed syllable');
+    }
+    // Finnish: pitch rises over the first beat of the word and falls over the second, whatever syllables they fall in (Suomi et al. 2001).
+    function beat(){
+      const v=nodes.find(x=>x.role==='vowel'),big=syllables[0].long||syllables[0].nucleus[1],lag=(v.done+v.heard*(big?.5:1))*DEG;
+      const put=(id,name,target,at,rule)=>{const t=add(id,name,'tone',at,[],0);t.syllable=0;t.target=target;couple(v,t,at-v.at,STRONG,rule);return t};
+      put('T1','H',MELODY.fi.high,v.at,'Pitch rises over the first beat').ready=MELODY.fi.ready;
+      put('T2','L',MELODY.fi.low,v.at+lag,'Pitch falls over the second beat');
+    }
+    // Japanese. Vowels follow each other by whole beats. ん, っ and a long vowel each fill a beat of their own.
+    function beats(){
+      const one=BEAT*DEG,many=n=>n===1?'one beat':n===2?'two beats':n+' beats',V1=[];let m=0,gone=0,held='';
+      syllables.forEach((y,k)=>{
+        const at=m*one,v=add('V'+(k+1),y.nucleus[0],'vowel',at,[],0);v.syllable=k;v.long2=!!y.long;V1.push(v);
+        if(k)couple(V1[k-1],v,gone*one,STRONG,'Starts '+many(gone)+' after the vowel before');
+        if(y.onset.length>2||y.nucleus.length>1)throw RangeError('No Japanese timing for this syllable. Write one vowel for each beat');
+        const [first,glide]=y.onset;
+        if(held&&!(first===held||first?.startsWith(held+'͡')))throw RangeError('In Japanese only a nasal or a long consonant can close a syllable');
+        if(first){
+          const c=make(first,'onset',at-(held?one:0),{pace:pace(first),wait:held?BEAT:0});c.syllable=k;
+          couple(v,c,held?-one:0,STRONG,held?'A long consonant starts one beat before its vowel':'Starts with its vowel');
+          if(glide){const g=make(glide,'onset',at+JOIN*DEG,{pace:pace(glide)});g.syllable=k;couple(v,g,JOIN*DEG,STRONG,'Overlaps the consonant before it (our value)')}
+        }
+        lastSound='';held='';gone=1+(+!!y.long);
+        for(const s of y.coda){
+          const place=(m+gone)*one,last=k===syllables.length-1;
+          if(NOSES.includes(s)||s==='ɰ̃'){
+            const c=s==='ɰ̃'?add('C'+(++consonant),s,'coda',place,[single('nose'+consonant,'NAS',10,0,BEAT)],BEAT):make(s,'coda',place,{length:last?BEAT+140:BEAT+15,nose:last?100:20});
+            c.tail=last&&s!=='ɰ̃'?80:0; // A last nasal stays shut until the voice has stopped.
+            c.syllable=k;couple(v,c,gone*one,STRONG,'Fills '+(gone>1?'the beat after the long vowel':'the beat after its vowel'));
+          }else held=s;
+          lastSound='';gone++;
+        }
+        m+=gone;
+      });
+      if(held)throw RangeError('In Japanese only a nasal or a long consonant can close a syllable');
+      // Pitch rises with the second beat, or with the first if it falls right after it or if the first syllable fills two beats.
+      const fall=syllables.findIndex(y=>y.drop),early=fall===0||syllables[0].long||syllables[0].coda.length||!V1[1],from=V1[early?0:1];
+      const late=LATE*DEG,up=add('T1','H','tone',from.at+late,[],0);up.syllable=from.syllable;couple(from,up,late,STRONG,early?'Pitch rises with the first beat':'Pitch rises with the second beat');
+      up.target=fall<0?FLAT:HIGH;
+      // A fall after the last beat has nothing to fall on, so it is not heard in a word alone.
+      const end=V1[fall],more=fall>=0&&(fall<syllables.length-1||end.long2||syllables[fall].coda.length);
+      if(more){const down=add('T2','L','tone',end.at+one+late,[],0);down.syllable=end.syllable;down.target=LOW;couple(end,down,one+late,STRONG,'Pitch falls after the marked beat')}
+    }
+    // Chinese and Korean. Every syllable is a consonant, a glide, a vowel, and a nasal, l or a held stop, each of them optional.
+    // A Chinese tone is timed like a second consonant: tone and consonant both start with the vowel but push each other apart,
+    // so the vowel starts halfway between them (Gao 2008, in Yi 2014).
+    function blocks(){
+      const zh=lang==='zh',apart=Math.acos(STRONG/(2*APART))*180/Math.PI;let V0=null,span=0,held='';
+      syllables.forEach((y,k)=>{
+        const end=k===syllables.length-1,[first,glide]=/^[jwɥ]$/.test(y.onset[0]??'')?[undefined,y.onset[0]]:y.onset,lead=first??glide,tone=zh&&y.tone;
+        const push=lead&&tone?apart:0,at=V0?V0.at+span+push:0,v=add('V'+(k+1),y.nucleus[0],'vowel',at,[],0);v.syllable=k;v.shift=push;
+        if(V0)couple(V0,v,at-V0.at,STRONG,'Follows the vowel before by the length of its syllable');
+        let c=null,done=lead?0:k?30:110; // Without a consonant the first vowel forms before the voice starts.
+        // `done` is when the beginning of the syllable is over, in ms from the vowel's start.
+        if(first){
+          const bare=first.replace(/[ʰ\u0348]/,''),noisy=/͡/.test(bare),stop=/^[ptk]$/.test(bare)||noisy,puff=!stop?undefined:first.endsWith('ʰ')?zh?PUFF.zh:PUFF.ko:zh||first.endsWith(TENSE)||voicelessBefore(k)?15:PUFF.lax;
+          // Tense consonants are held longer inside a word (ours).
+          const wait=first.endsWith(TENSE)&&k?held?25:55:0;
+          c=make(first,'onset',at-push,{puff,wait,pace:noisy?.85:zh||!/^[bdɡ]$|^d͡ʑ$/.test(first)?1:.8});
+          c.syllable=k;couple(v,c,0,STRONG,'Starts with its vowel');
+          done=-push/DEG+c.long+(puff>30?(puff-15)*.6:0);
+        }
+        if(glide){
+          const lag=first?Math.max(30,c.long-55):0,g=make(glide,'onset',first?c.at+lag*DEG:at-push,{length:first?105:115});g.syllable=k;
+          if(first)couple(c,g,lag*DEG,STRONG,'Overlaps the consonant before it (our value)');else{couple(v,g,0,STRONG,'Starts with its vowel');c=g}
+          done=Math.max(done,(g.at-at)/DEG+g.long-20);
+        }
+        if(zh){
+          const t=add('T'+(k+1),y.tone?y.tone.join(''):'0','tone',at+push,[],0);t.syllable=k;t.levels=y.tone??[];
+          couple(v,t,0,STRONG,'Tone starts with its vowel');
+          if(push)couple(c,t,180,APART,'Tone and consonant push each other apart, so the vowel starts halfway between');
+        }
+        const [tail]=y.coda,second=y.nucleus[1],weak=zh&&!y.tone?RHYME.weak:1;
+        if(y.coda.length>1||tail&&!(zh?/^[nŋ]$/:/^([nmŋl]|[ptk]\u031a)$/).test(tail))throw RangeError(zh?'A Chinese syllable can end only in n or ŋ':'A Korean syllable can end only in m n ŋ l, or p̚ t̚ k̚');
+        const body=zh?end?RHYME.zh[y.tone?.join('')]??RHYME.zh[5]:RHYME.mid*(y.tone?1:1/RHYME.weak*.75):end?RHYME.ko:RHYME.mid,rest=body*weak*(end&&k===0&&!zh?1.1:1)+(tail&&!end?CLOSED:0)+(second?25:0);
+        if(second){const slide=(done+rest*.47)*DEG,g=add('G'+(k+1),second,'glide',at+slide,[],0);g.syllable=k;couple(v,g,Math.min(slide,359),STRONG,'Late in its vowel (our value)')}
+        held='';
+        if(tail){
+          const stop=tail.endsWith(HELD),length=end?stop?110+FADE:Math.max(110,rest*.5)+(stop?0:80):stop?125:115;
+          const from=done+(end?stop?rest*.7:rest-(length-80):rest-length+15),d=make(tail,'coda',at+from*DEG,{length,nose:end?100:20});
+          d.syllable=k;d.tail=end?stop?FADE+90:80:0;couple(v,d,Math.min(from*DEG,359),STRONG,'Late in its syllable (our value)');if(stop)held=tail;
+        }
+        lastSound=''; // Contact always starts anew.
+        V0=v;span=(done+rest-(held?40:tail?OVERLAP:0))*DEG; // A held stop opens only after the next closure has formed.
+        v.until=done+rest;v.begun=done;
+        if(!end&&span+apart>359)span=359-apart;
+      });
+      if(!zh){
+        // One phrase tone where the word begins, a peak on the second syllable, and a fall over the last.
+        const y=syllables[0],high=/[ʰ\u0348]|^[sɕhç]/.test(y.onset[0]??''),vs=nodes.filter(n=>n.role==='vowel'),on=vs[0],n=vs.length;
+        const t=add('T1',high?'H':'L','tone',on.at,[],0);t.syllable=0;t.target=high?SEOUL.high:SEOUL.low;t.ready=t.target;couple(on,t,0,STRONG,high?'Pitch starts high after this consonant':'Pitch starts low');
+        const put=(id,name,target,v,lag,why)=>{const x=add(id,name,'tone',v.at+lag*DEG,[],0);x.syllable=v.syllable;x.target=target;couple(v,x,lag*DEG,STRONG,why)};
+        if(n>1)put('T2','H',SEOUL.top,vs[1],-20,'Pitch rises on the second syllable');
+        put('T3','L',SEOUL.end,vs[n-1],vs[n-1].begun+(n===1?80:n===2?40:-10),'Pitch falls over the last syllable');
+      }
+    }
+    // A plain Korean stop after a held one has no breath of its own.
+    function voicelessBefore(k){return k>0&&!!syllables[k-1].coda[0]?.endsWith(HELD)}
+    const wrap=x=>x-360*Math.round(x/360);
+    const data=(list,duration)=>({schema:P.SCHEMA,model:P.MODEL,title,lead_ms:LEAD,duration_ms:duration,...(tempo?.length&&{tempo}),articulators:[...articulators,...(sung()?[{...L.PITCH.articulator}]:[]),...(raised()?[{...L.LARYNX.articulator}]:[]),...slits(list).map(id=>({id,cost:1,omega:50}))],
+      tasks:[...tasks,...(sung()?[structuredClone(L.PITCH.task)]:[]),...(raised()?[structuredClone(L.LARYNX.task)]:[]),...slits(list).map(id=>({id,map:{[id]:1}}))].filter(t=>t.id!=='NAS'||nodes.some(n=>n.gestures.some(g=>g.task==='NAS'))),
+      oscillators:nodes.map(n=>({id:n.id,hz:HZ,start_lag_deg:Math.round(1e4*wrap(n.at))/1e4,
+        gestures:n.gestures.map(({on,off,...g})=>({...g,on_deg:on*DEG,off_deg:off*DEG}))})),
+      couplings:edges.map(({rule,...e})=>({...e,lag_deg:Math.round(1e6*e.lag_deg)/1e6}))});
+    const raised=()=>nodes.some(n=>n.gestures.some(g=>g.task==='LARYNX'));
+    const sung=()=>nodes.some(n=>n.role==='tone'&&n.gestures.length);
+    const slits=list=>[...new Set(list.flatMap(n=>n.gestures.map(g=>g.task)))].filter(t=>/^S\d_/.test(t));
+    // Settle once to learn when each vowel starts. A vowel lasts until the next one takes over.
+    const settled=P.settle(data(nodes,1000)),ms=i=>settled.lag_deg[i]/DEG,when=new Map(nodes.map((n,i)=>[n,ms(i)]));
+    const poses=nodes.filter(n=>n.role==='vowel'||n.role==='glide').sort((a,b)=>when.get(a)-when.get(b));
+    const held=nodes.filter(n=>n.role==='onset'||n.role==='coda'),final=poses.at(-1);
+    // The last vowel lasts at least 170 ms after the consonants before it, as in *μάτια* (ours).
+    const blocky=lang==='zh'||lang==='ko';
+    const extra=final.long2&&lang==='ja'?BEAT:0; // A long last vowel fills one more beat.
+    const last=nodes.find(n=>n.id==='V'+(final.syllable+1));
+    const lastEnd=Math.max(...(timed?[when.get(last)+(syllables.at(-1).coda.length?last.done+60:last.hold)]:blocky?[when.get(final.role==='glide'?nodes.find(n=>n.id==='V'+(final.syllable+1)):final)+nodes.find(n=>n.id==='V'+(final.syllable+1)).until]:[when.get(final)+extra+(LAST[lang]??FINAL),...held.filter(n=>n.role==='onset'&&n.syllable===final.syllable).map(n=>when.get(n)+n.long+extra+170)]),...held.map(n=>when.get(n)+n.long-(n.tail??0)+(n.role==='coda'&&voiceless(n.sound)?70:0)));
+    const total=Math.ceil(lastEnd+FADE);
+    poses.forEach((n,i)=>{
+      const from=when.get(n),to=i+1<poses.length?when.get(poses[i+1])+20:total;
+      const {posture,nasal,quiet}=vowelFor(lang==='de'&&n.role==='glide'&&n.sound==='ɪ'&&syllables[n.syllable].nucleus[0]==='ɔ'?'ʏ':n.sound,lang,n.role==='vowel'&&!!syllables[n.syllable].long,[...syllables[n.syllable].onset,...syllables[n.syllable].coda].some(s=>s.endsWith('ˤ'))),hurry=quick(syllables[n.syllable]),short=SHORT[lang];
+      n.gestures=L.pose(++pose,hurry?L.reduce(posture,V.find('ə').posture,short):posture,0,to-from);n.long=to-from;
+      if(blocky&&posture.tip){
+        // The raised tip of ɻ̩ and ɹ̩ is let go as the next consonant starts, or both together would close the airway (ours).
+        const next=Math.min(...held.map(c=>when.get(c)-from).filter(t=>t>60)),tip=n.gestures.find(g=>g.task==='P_tip');
+        if(next<tip.off)tip.off=next;
+      }
+      if(quiet){
+        // The vocal folds stay apart until the next consonant takes over.
+        const next=held.filter(c=>c.syllable!==n.syllable).map(c=>when.get(c)-from).filter(t=>t>0);
+        n.gestures.push(single('voiceless'+(n.syllable+1),'GLW',8,0,Math.min(...next)+30));
+      }
+      if(nasal){
+        // The nose opens once the consonant before is over, so that *bon* does not start like *mon*. It shuts in time for the next one.
+        const own=held.filter(c=>c.syllable===n.syllable&&c.role==='onset'),m=own.at(-1),after=held.filter(c=>when.get(c)>from+60&&!own.includes(c)).sort((a,b)=>when.get(a)-when.get(b))[0];
+        const isNose=c=>!!c&&NOSES.includes(c.sound),open=m&&!isNose(m)?Math.max(0,when.get(m)+m.long-from):0;
+        const shut=isNose(after)?when.get(after)+50:after?Math.min(to,when.get(after)-SHUT*(hurry?fast:1)):to;
+        n.gestures.push({...single('nose'+(n.syllable+1)+(n.role==='glide'?'g':'v'),'NAS',10,open,Math.max(open+40,shut-from))});
+      }
+    });
+    const root=n=>nodes.find(v=>v.id==='V'+(n.syllable+1));
+    const tones=nodes.filter(n=>n.role==='tone').sort((a,b)=>when.get(a)-when.get(b));
+    tones.forEach((n,i)=>{
+      const from=when.get(n),to=tones[i+1]?when.get(tones[i+1]):total;
+      n.long=to-from;
+      if(n.levels){
+        // A tone with two targets is two gestures of one clock. Its length is what sounds, so the last one runs on.
+        const heard=Math.min(to,lastEnd)-from,[,...targets]=n.own??(n.levels.length?toneOf(n.levels):[0,[WEAK.target,1]]);let on=0;
+        n.gestures=targets.map(([target,share],j)=>{const off=j===targets.length-1?to-from:share*(n.own?root(n).done+root(n).heard:heard),g={...single('pitch'+(i+1)+'_'+(j+1),'PITCH',target,on,off),omega:n.levels.length?L.PITCH.omega:WEAK.omega};on=off;return g});
+      }else n.gestures=[{...single('pitch'+(i+1)+'_'+n.sound,'PITCH',n.target,0,to-from),omega:L.PITCH.omega}];
+      // Speakers set their pitch before they start (ours). This gesture belongs to the clock that starts first.
+      if(!i&&(blocky||n.own||n.ready!=null)){
+        const early=[...when].reduce((a,b)=>b[1]<a[1]?b:a)[0],ready=n.own?n.own[0]:n.levels?n.levels.length?toneOf(n.levels)[0]:WEAK.target:n.ready;
+        early.gestures=[...early.gestures,{...single('pitch0_ready','PITCH',ready,0,Math.max(60,from-when.get(early))),omega:40}];
+      }
+    });
+    // Breath starts as the first consonant forms, or once the first vowel has formed, and stops with the last sound.
+    const start=nodes.find((n,i)=>ms(i)===Math.min(...nodes.map((_,j)=>ms(j)))),firstVowel=syllables[0].onset.length===0;
+    const from=firstVowel?Math.max(0,when.get(poses[0])-when.get(start)+100):Math.max(0,Math.min(...held.map(n=>when.get(n)))-when.get(start))+(L.fricatives.some(f=>f.symbol===syllables[0].onset[0])||/^[hɦ]/.test(syllables[0].onset[0])?30:60);
+    start.gestures=[...start.gestures,{...single('breath','BREATH',1,from,lastEnd-when.get(start)),ramp:10}];
+    // Stress slows the clock, so an unstressed syllable passes faster. A syllable starts with its first consonant.
+    const begins=syllables.map((_,k)=>k?Math.min(...nodes.filter(n=>n.syllable===k&&n.role!=='tone').map(n=>when.get(n))):0).concat(lastEnd);
+    tempo=syllables.flatMap((y,k)=>quick(y)?[{from_deg:Math.round(1e4*begins[k]*DEG)/1e4,to_deg:Math.round(1e4*begins[k+1]*DEG)/1e4,rate:fast}]:[]);
+    const real=t=>P.warp(tempo,t*DEG)/DEG,duration=Math.ceil(LEAD+real(total));
+    if(duration>3000)throw RangeError('This word would last '+(duration/1000).toFixed(1)+' s. The limit is 3 s');
+    const out=data(nodes,duration);
+    return {graph:out,nodes:nodes.map(n=>({id:n.id,sound:n.sound,role:n.role,syllable:n.syllable,stress:timed?!!syllables[n.syllable]?.stress:!quick(syllables[n.syllable]??{stress:1}),on:LEAD+real(when.get(n)),long:real(when.get(n)+n.long)-real(when.get(n))})),
+      rules:edges.map((e,i)=>({...e,settled_deg:settled.couplings[i].settled_deg}))};
+  }
+  return {MODEL,MELODY,TIMED,VOTS,TONES,DINE,LEVELS,toneOf,RHYME,PUFF,SEOUL,HZ,QUICK,RATE,LEAD,BEAT,HIGH,FLAT,LOW,vowelFor,lasts,voiceless,graph};
+})();
+if(typeof module!=='undefined')module.exports=WordPlan;

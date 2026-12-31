@@ -3,6 +3,7 @@ const get=id=>document.getElementById(id);
 const {MODEL,controls,presets,neutral,shape,resonances}=Geometry;
 const initialPosture=new URLSearchParams(location.search).get('start')==='neutral' ? neutral : presets['High front'];
 let p={...initialPosture}, tract=shape(p), index=tract.tightest.i;
+let heldPosture=p; // What Back to posture returns to. A running score overwrites p.
 let word=null, time=0; // A running score, or null while a posture is held.
 const editor=ScoreEditor.attach({apply,message:s=>{get('status').textContent=s}});
 const heldNote='Sustained vowel-like preview · 0.9 s · areas estimated from gaps.';
@@ -12,6 +13,8 @@ const sound=soundPanel({
   flow:other=>!word?undefined:!other?word.air.flow:editor.edited()?original().air.flow:undefined,
   frames:other=>word?(other&&editor.edited()?original():word).frames.map(f=>other&&!editor.edited()?word.rest.areas:f.areas):
     Array(901).fill((other?shape(neutral):tract).areas),
+  // The neutral comparison keeps a flat voice.
+  melody:other=>!word?null:!other?TractLink.melody(word):editor.edited()?TractLink.melody(original()):null,
   seek:t=>{if(word)show(t)},
   prepare:()=>{if(word)show(0)}
 });
@@ -20,12 +23,6 @@ for(const [key,title,lo,hi,step] of controls){
     '<output id="o'+key+'"></output></label><input type="range" id="'+key+
     '" min="'+lo+'" max="'+hi+'" step="'+step+'"></div>');
   get(key).oninput=()=>{p[key]=+get(key).value;update()};
-}
-for(const [name,params] of Object.entries(presets)){
-  const b=document.createElement('button');
-  b.textContent=name;
-  b.onclick=()=>{p={...params};hold();update()};
-  get('presets').append(b);
 }
 const hertz=a=>resonances(a).map(f=>Math.round(f/10)*10).join(' · ');
 function update(track=true){
@@ -37,8 +34,6 @@ function update(track=true){
     get(k).value=p[k];
     get('o'+k).textContent=k==='extension'?(p[k]*Geometry.dx).toFixed(1)+' mm':p[k]+unit;
   }
-  for(const b of get('presets').children)
-    b.setAttribute('aria-pressed',!word&&controls.every(([k])=>p[k]===presets[b.textContent][k]));
   get('length').textContent=tract.rows.length+' sections · midline '+tract.length.toFixed(1)+' mm';
   get('formants').textContent=hertz(tract.areas)+' Hz (Neutral '+hertz(shape(neutral).areas)+')';
   get('warning').textContent=tract.rows.some(r=>r.raw<.5)?
@@ -47,29 +42,20 @@ function update(track=true){
   postureView.held(tract,p,()=>sound.stop());
   draw();
 }
-// Words from the score engine.
+// Words from the score engine. Links such as ?word=pie open them.
 const wordNotes={
   pie:'The lips close while the tongue is already moving toward the vowel. The vocal folds spread, so voicing stops and breath follows the release.',
   spy:'The tongue tip narrows the airway first, then the lips close. The narrowing is too wide for a real /s/, so there is little hiss. For a real one, add the fricative s.'
 };
-const partNames={UL:'Upper lip down',LL:'Lower lip up',JAW:'Jaw up',TB:'Tongue body up',TBX:'Tongue body forward',TT:'Tongue tip up',GLO:'Glottis wider',VEL:'Nose open'};
-for(const name of Object.keys(TractWords)){
-  const b=document.createElement('button');
-  b.textContent=name;
-  b.onclick=()=>start(name,TractWords[name]);
-  get('words').append(b);
-}
-{
-  const b=document.createElement('button');
-  b.textContent='Blank score';b.id='blank';
-  b.onclick=()=>start('Blank score',ScoreEditor.blank(TractLink.toScore(TractWords.pie)),0);
-  get('words').append(b);
-}
+const partNames={UL:'Upper lip down',LL:'Lower lip up',JAW:'Jaw up',TB:'Tongue body up',TBX:'Tongue body forward',TT:'Tongue tip up',GLO:'Glottis wider',VEL:'Nose open',LAR:'Larynx up',F0:'Pitch'};
+let spoken=null; // The typed word on show: its graph, its rules, and a note.
+get('blank').onclick=()=>start('Blank score',ScoreEditor.blank(TractLink.toScore(TractWords.pie)),0);
+// Leaves the score and returns to the posture that was held before it.
+get('unscore').onclick=()=>{hold();p={...heldPosture};update();get('blank').focus()};
 function hold(){
-  word=null;
-  get('held').hidden=get('toScore').hidden=false;get('moving').hidden=get('timeline').hidden=true;
+  word=null;spoken=null;showRules();
+  get('held').hidden=get('useScore').hidden=false;get('moving').hidden=get('timeline').hidden=get('unscore').hidden=true;
   get('soundNote').textContent=heldNote;
-  for(const b of get('words').children)b.setAttribute('aria-pressed',false);
 }
 // Run a source and check it. Throws before anything changes.
 function build(source,every=1){
@@ -82,37 +68,128 @@ function build(source,every=1){
 }
 const frameAt=(list,t)=>list[Math.min(list.length-1,Math.round(t/word.every))];
 function start(name,source,at,from=source){
+  if(spoken&&spoken.graph!==source)spoken=null;
   const run=build(source), {last}=run, base=TractLink.toScore(from);
   if(from!==source)build(from,5);
   if(at!==undefined&&(!Number.isInteger(at)||at<0||at>last))throw RangeError('Invalid time');
   sound.stop();
+  if(!word)heldPosture=p;
   // Describe a word only if its source is the bundled one.
   const known=Object.keys(TractWords).find(w=>JSON.stringify(TractWords[w])===JSON.stringify(from));
   if(known)name=known;else if(Object.hasOwn(TractWords,name))name+=' (edited)';
   word={...run,name,from,known};first=null;
-  get('held').hidden=get('toScore').hidden=true;get('moving').hidden=get('timeline').hidden=false;
+  get('held').hidden=get('useScore').hidden=true;get('moving').hidden=get('timeline').hidden=get('unscore').hidden=false;
   get('wordTitle').textContent=name;
   get('status').textContent=get('warning').textContent='';
-  for(const b of get('presets').children)b.setAttribute('aria-pressed',false);
   // Open at the tightest moment, so the first picture shows a constriction.
   const tight=run.frames.reduce((b,f,i)=>f.tightest.raw<run.frames[b].tightest.raw?i:b,0);
   index=run.frames[tight].tightest.i;time=at??tight;
   editor.open(run.score,base,TractLink.isLab(source)?'This run belongs to another experiment. Edit it there.':
     run.score.clock.length?'This score slows its clock, so its gestures cannot be edited here.':'');
-  refresh();
+  showRules();refresh();
 }
 // Show the current run, after opening it or after an edit.
 function refresh(){
   const changed=editor.edited(), {last,known}=word;
   get('wordNote').textContent=changed?'Edited.':
     word.source.model==='GL-03/2'?'Opened the always-controlled trial. The released comparison is available in Sharing the jaw.':
-    wordNotes[known]??(word.name==='Blank score'?'Use Add to place a vowel, a consonant, or a gesture at the time cursor.':
+    spoken?.note??wordNotes[known]??(word.name==='Blank score'?'Use Add to place a vowel, a consonant, or a gesture at the time cursor.':
       word.name==='New score'?'Your posture is now a gesture. Drag it, or add others around it.':'Opened from a file.');
   get('soundNote').textContent='Moving tract · '+(last/1000).toFixed(1)+' s · voicing and noise follow estimated air pressure.';
-  for(const b of get('words').children)b.setAttribute('aria-pressed',b.id==='blank'?word.name==='Blank score':b.textContent===known);
   sound.stop();
   postureView.moving(word,show,()=>sound.stop());
   scale();show(time);
+}
+// A typed word: spelling, then IPA, then a coupling graph, then the same path as *pie*.
+// Each language opens with a word that shows something the others here lack.
+const languages={
+  en:{name:'English',demo:'computer',shows:'Puffs of breath after [kʰ pʰ], a tap for t, the English r, and a weak [ə].',from:'from the CMU dictionary, in General American.',
+    file:'../text/cmudict.js?v=1',words:()=>typeof CMUDict==='undefined'?null:CMUDict,look:(w,d)=>Pronounce.english(w,d)},
+  es:{name:'Spanish',demo:'barriga',shows:'A trilled rr, and a g that softens between vowels.',from:'from Spanish spelling, in a general Latin American accent.',look:w=>Pronounce.spanish(w)},
+  fr:{name:'French',demo:'aventure',shows:'A nasal vowel [ɑ̃], the rounded front vowel [y], and an r made at the back. The last syllable is the longest.',from:'from the Lexique dictionary.',
+    file:'../text/lexique.js?v=1',words:()=>typeof Lexique==='undefined'?null:Lexique,look:(w,d)=>Pronounce.french(w,d)},
+  // The rounded end of [ɔɪ] and the dictionary's own notation are explained in docs/text.md.
+  de:{name:'German',demo:'Apfelstrudel',shows:'The sound [p͡f], a syllable that begins with three consonants, [ʃtʁ], and a long [uː] next to short vowels.',from:'from the German Wiktionary.',
+    file:'../text/german.js?v=1',words:()=>typeof GermanWords==='undefined'?null:GermanWords,look:(w,d)=>Pronounce.german(w,d)},
+  el:{name:'Greek',demo:'ψυχολογία',shows:'It starts with [ps], both sounds spoken, and γ becomes [ʝ] before i.',from:'from Greek spelling.',look:w=>Pronounce.greek(w)},
+  ja:{name:'Japanese',demo:'いらっしゃい',shows:'Every beat lasts equally long, and [ɕɕ] fills a beat of its own. The pitch rises, then falls after [ɕa].',from:'from Japanese spelling, with pitch from the Kanjium dictionary.',
+    // Without the dictionary, kana and romaji still work.
+    file:'../text/japanese.js?v=1',optional:true,words:()=>typeof JapaneseWords==='undefined'?null:JapaneseWords,look:(w,d)=>Pronounce.japaneseWord(w,d)},
+  zh:{name:'Chinese',demo:'xīhóngshì',shows:'Its three tones are high, rising, and falling. The vowel of shì is made with the tongue tip.',from:'from its spelling.',
+    file:'../text/mandarin.js?v=1',needs:w=>/\p{Script=Han}/u.test(w),words:()=>typeof ChineseWords==='undefined'?null:ChineseWords,look:(w,d)=>Pronounce.chineseWord(w,d)},
+  pt:{name:'Portuguese',demo:'tradição',shows:'It ends in a nasal vowel that glides, [ɐ̃ũ̯], and d becomes [d͡ʒ] before i.',from:'from Portuguese spelling, in a São Paulo accent.',
+    file:'../text/portuguese.js?v=1',optional:true,words:()=>typeof PortugueseVowels==='undefined'?null:PortugueseVowels,look:(w,d)=>Pronounce.portuguese(w,d)},
+  it:{name:'Italian',demo:'cappuccino',shows:'Two consonants are long, [pp] and [tt͡ʃ]. In the second, only the closure is longer, not the hiss. The stressed [iː] is long because nothing closes its syllable.',from:'from Italian spelling.',
+    file:'../text/italian.js?v=1',optional:true,words:()=>typeof ItalianWords==='undefined'?null:ItalianWords,look:(w,d)=>Pronounce.italian(w,d)},
+  ar:{name:'Arabic',demo:'طبيعة',shows:'It means “nature.” [tˤ] is an emphatic consonant, made with the root of the tongue drawn back, and [ʕ] is made in the throat.',from:'from Arabic spelling, as Standard Arabic.',
+    file:'../text/arabic.js?v=1',optional:true,words:()=>typeof ArabicWords==='undefined'?null:ArabicWords,look:(w,d)=>Pronounce.arabic(w,d)},
+  tr:{name:'Turkish',demo:'kırmızı',shows:'All three vowels are [ɯ], because vowels in a word tend to agree. The stress comes last, and pitch stays high to the end.',from:'from Turkish spelling, in an Istanbul accent.',look:w=>Pronounce.turkish(w)},
+  fi:{name:'Finnish',demo:'kaappikello',shows:'Vowels and consonants are short or long. Here [ɑː], [pp], and [ll] are long, and [i], [e], and [k] are short.',from:'from Finnish spelling.',look:w=>Pronounce.finnish(w)},
+  nv:{name:'Navajo',demo:'yáʼátʼééh',shows:'It is a greeting. [tʼ] is an ejective. The vocal folds shut and the larynx rises, which squeezes the air behind the tongue. Every syllable has a high tone.',from:'from Navajo (Diné Bizaad) spelling.',look:w=>Pronounce.navajo(w)},
+  mi:{name:'Māori',demo:'whanaungatanga',shows:'It means “kinship.” Every syllable ends in a vowel, and [ŋ] starts two of them. The stressed vowel glides, [au̯].',from:'from Māori spelling.',look:w=>Pronounce.maori(w)},
+  yo:{name:'Yoruba',demo:'ìgbàgbọ́',shows:'It means “belief.” In [ɡ͡b] the lips and the back of the tongue close at the same time. The tones are low, low, and high.',from:'from Yoruba spelling.',look:w=>Pronounce.yoruba(w)},
+  ko:{name:'Korean',demo:'떡볶이',shows:'All three syllables begin with a tense consonant, marked ͈ , with almost no breath. The k in the middle is held shut and never released.',from:'from Korean spelling, in a Seoul accent.',look:w=>Pronounce.korean(w)}
+};
+const typedWords={}; // The last word typed in each language.
+const waits={};
+function loadDictionary(lang){
+  const {file,words,name}=languages[lang];
+  if(!file||words())return Promise.resolve();
+  return waits[lang]??=new Promise((done,fail)=>{
+    const s=document.createElement('script');s.src=file;
+    s.onload=done;s.onerror=()=>{delete waits[lang];s.remove();fail(Error('The '+name+' dictionary did not load'))};
+    document.head.append(s);
+  });
+}
+function speak(ipa,name,from,play){
+  const lang=get('language').value,list=Pronounce.read(ipa,lang),text=Pronounce.write(list);
+  const {graph,nodes,rules}=WordPlan.graph(list,name,lang);
+  const was=spoken;spoken={graph,nodes,rules,note:'['+text+'] '+from};
+  try{start(name,graph,0)}catch(e){spoken=was;throw e}
+  get('ipa').value=text;
+  if(play)get('hear').click();
+}
+async function say(play=true){
+  const lang=get('language').value,w=get('spelling').value.trim(),language=languages[lang];
+  const status=s=>{get('status').textContent=s};
+  try{
+    if(!w)throw RangeError('Type a word first');
+    if(/\s/.test(w)&&lang!=='zh')throw RangeError('One word at a time for now'); // Pinyin and Zhuyin are often written with spaces.
+    if(language.file&&!language.words()&&(!language.needs||language.needs(w))){
+      status('Loading the '+language.name+' dictionary…');await loadDictionary(lang).catch(e=>{if(!language.optional)throw e});status('');
+      if(get('language').value!==lang||get('spelling').value.trim()!==w)return; // The choice changed while it loaded.
+    }
+    const all=language.look(w,language.words?.()).map(x=>typeof x==='string'?{ipa:x}:x),found=all.map(x=>x.ipa);
+    if(!found.length)throw RangeError('“'+w+'” is not in the '+language.name+' dictionary. Type its IPA instead');
+    const from=language.from+(w===language.demo?' '+language.shows:lang==='el'&&/\./.test(found[0])&&!found[0].includes('ˈ')?' It has no accent mark, so no syllable is stressed.':lang==='ja'&&found.length>1?all.some(x=>x.label)?' This word has several readings. Choose below, where ꜜ marks a fall in pitch.':all[0].known?' The falls in pitch that the dictionary lists come first. Choose below, where ꜜ marks the fall.':/\p{Script=Han}/u.test(w)?' The dictionary lists more than one pitch. Choose below, where ꜜ marks the fall.':' Kana do not show where the pitch falls. Choose below, where ꜜ marks the fall.':found.length>1&&lang==='ko'?' In some words a consonant after n, m, ng, or l turns tense, and the spelling does not show it. Choose below.':found.length>1&&lang==='tr'?' With a capital letter it is read as the name of a place, where the stress often comes earlier. Choose below.':found.length>1&&lang==='pt'?' Two words can share this spelling, one with an open e or o and one with a closed one. Choose below.':lang==='zh'&&all[0].joined?' The dictionary does not list it as one word, so it is put together from shorter ones.':found.length>1&&lang==='zh'&&/\p{Script=Han}/u.test(w)?' The dictionary lists more than one reading. Choose below.':found.length>1&&lang==='zh'?' Three low tones in a row change in a way that depends on how the words group. Choose below.':'');
+    get('variants').replaceChildren(...(found.length>1?found:[]).map((ipa,i)=>{
+      const b=document.createElement('button'),{label}=all[i];b.type='button';b.textContent=(label?label+' ':'')+ipa;b.dataset.ipa=ipa;
+      b.onclick=()=>{try{speak(ipa,w,from,true)}catch(e){status(e.message+'.')}mark()};return b;
+    }));
+    speak(found[0],w,from,play);mark();
+  }catch(e){status(e.message+'.')}
+}
+const mark=()=>{for(const b of get('variants').children)b.setAttribute('aria-pressed',b.dataset.ipa===get('ipa').value)};
+function sayIpa(){
+  try{const ipa=get('ipa').value.trim();get('variants').replaceChildren();speak(ipa,get('spelling').value.trim()||ipa,'typed as IPA.',true)}
+  catch(e){get('status').textContent=e.message+'.'}
+}
+get('typed').onsubmit=e=>{e.preventDefault();say()};
+get('sayIpa').onclick=sayIpa;
+get('ipa').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sayIpa()}};
+get('spelling').oninput=()=>{typedWords[get('language').value]=get('spelling').value};
+// Choosing a language brings up its demo word, or the last word typed in it, without playing it.
+get('language').onchange=()=>{
+  const lang=get('language').value;
+  get('spelling').value=typedWords[lang]?.trim()||languages[lang].demo;get('spelling').lang=lang;
+  get('ipa').value='';get('variants').replaceChildren();say(false);
+};
+get('spelling').lang=get('language').value;get('spelling').value=languages[get('language').value].demo;
+function showRules(){
+  const box=get('rulesPanel');box.hidden=!spoken;if(!spoken)return;
+  const {nodes,rules}=spoken,find=id=>nodes.find(n=>n.id===id),name=n=>n.role==='tone'?/[HL]/.test(n.sound)?'Pitch '+(n.sound==='H'?'up':'down'):n.sound==='0'?'Weak tone':'Tone '+[...n.sound].map(l=>'˩˨˧˦˥'[l-1]).join(''):(n.role==='nose'?'Nose for ':'')+'/'+n.sound+'/',cells=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+  const cycle=d=>Math.round(d/.72)+' ms';
+  get('rules').tBodies[0].innerHTML=rules.map(r=>cells([name(find(r.to)),name(find(r.from)),cycle(r.lag_deg),cycle(r.settled_deg),r.rule])).join('');
 }
 let first=null; // The unedited run, for listening. Made only when asked for.
 function original(){return first??=build(word.from)}
@@ -133,7 +210,7 @@ function show(t){
   if(word.every===1)Motion.follow(time);
   get('time').value=time;get('now').textContent=time;
   get('parts').innerHTML=word.score.articulators.map((a,i)=>!partNames[a.id]?'':
-    '<dt>'+partNames[a.id]+'</dt><dd>'+(word.rows[time].q[i]+0).toFixed(1).replace('-0.0','0.0').replace('-','−')+' mm</dd>').join('');
+    '<dt>'+partNames[a.id]+'</dt><dd>'+(word.rows[time].q[i]+0).toFixed(1).replace('-0.0','0.0').replace('-','−')+(a.id==='F0'?' semitones':' mm')+'</dd>').join('');
   get('length').textContent=time+' ms · '+word.sections+' sections';
   get('formants').textContent=tract.rows.some(r=>r.raw<.5)?'Not shown while the airway is closed':hertz(tract.areas)+' Hz';
   // The same scale as tx, but in CSS, so the line stays inside the page while it resizes.
@@ -159,6 +236,15 @@ function tracks(){
     can.forEach((on,t)=>{if(on)runs.at(-1)?.[1]===t?runs.at(-1)[1]++:runs.push([t,t+1])});
     const row=get('voicing').lastChild;
     row.innerHTML=runs.map(([a,b])=>'<i style="left:'+100*a/(last+1)+'%;width:'+100*(b-a)/(last+1)+'%"></i>').join('');
+    // The pitch that results, as a line. Sounds without voice leave gaps.
+    const tune=TractLink.melody(word),lane=get('melody');lane.hidden=!tune;
+    if(tune){
+      const top=Math.max(4,...tune),low=Math.min(-4,...tune),y=v=>(3+30*(top-v)/(top-low)).toFixed(1);let d='',pen=false;
+      can.forEach((on,t)=>{if(t%5&&t!==last)return;if(on)d+=(pen?'L':'M')+(1000*t/last).toFixed(1)+' '+y(tune[t]);pen=on});
+      const said=tune.filter((_,t)=>can[t]),say=v=>(v<0?'−':'+')+Math.abs(v).toFixed(1);
+      lane.lastChild.innerHTML='<svg viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true"><path class="zero" d="M0 '+y(0)+'H1000"/><path d="'+d+'"/></svg>';
+      lane.lastChild.setAttribute('aria-label',said.length?'Pitch from '+say(Math.min(...said))+' to '+say(Math.max(...said))+' semitones':'No voicing');
+    }
     row.setAttribute('aria-label','Voicing possible: '+(runs.map(([a,b])=>a+' to '+(b-1)+' ms').join(', ')||'never'));
   }
   if(!get('plotPanel').open)return;
@@ -354,7 +440,7 @@ function save(ext,data){
 }
 function moving(){
   const ids=word.score.articulators.map(a=>a.id), names=['pharynx','tongue_body','tongue_tip','lips'];
-  return [['time_ms',...ids.map(i=>i+(/^S[01]_side$/.test(i)?'_open':/^S[01]_/.test(i)?'_slit':'_mm')),'jaw_deg','mouth_pressure_cmH2O','voicing_possible',...names.flatMap(n=>[n+'_gap_mm',n+'_at_mm']),'f1_hz','f2_hz'],
+  return [['time_ms',...ids.map(i=>i+(/^S[01]_side$/.test(i)?'_open':/^S2_/.test(i)?'_reach':/^S[01]_/.test(i)?'_slit':i==='F0'?'_semitones':'_mm')),'jaw_deg','mouth_pressure_cmH2O','voicing_possible',...names.flatMap(n=>[n+'_gap_mm',n+'_at_mm']),'f1_hz','f2_hz'],
     ...word.frames.map((f,t)=>[t,...word.rows[t].q,word.postures[t].jaw,word.air.mouth[t].toFixed(4),+word.air.can[t],...f.minima.flatMap(m=>[m.raw,m.s]),
       ...(f.rows.some(r=>r.raw<.5)?['','']:resonances(f.areas,2))])].map(r=>r.join(',')).join('\n');
 }
@@ -409,7 +495,8 @@ function openWord(data,file){
   }
 }
 update();
-const asked=new URLSearchParams(location.search).get('word');
+const query=new URLSearchParams(location.search),asked=query.get('word');
+if(query.get('say')){const lang=query.get('lang');if(Object.hasOwn(languages,lang??''))get('language').value=lang;get('spelling').lang=get('language').value;get('spelling').value=query.get('say').slice(0,40);say(false)}
 if(Object.hasOwn(TractWords,asked??''))start(asked,TractWords[asked]);
 const vowel=Vowels.find(new URLSearchParams(location.search).get('vowel'));
 if(vowel&&!word){p={...vowel.posture};update();get('status').textContent='Posture for /'+vowel.symbol+'/ from the vowel chart.'}

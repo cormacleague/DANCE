@@ -1,6 +1,6 @@
-# LINK/4 · From score to vocal tract
+# LINK/5 · From score to vocal tract
 
-[Open *pie*](https://cormacleague.github.io/DANCE/gl04/?word=pie). A coupling graph becomes a [score](planning.md), the score becomes [movement](engine.md), and the movement shapes the [GL-04 tract](geometry.md) every millisecond. The moving tract can be [heard](synthesis.md).
+[Open *pie*](http://dance.cormacleague.com/gl04/?word=pie). A coupling graph becomes a [score](planning.md), the score becomes [movement](engine.md), and the movement shapes the [GL-04 tract](geometry.md) every millisecond. The moving tract can be [heard](synthesis.md).
 
 **Status.** Synthetic. The link was written after the scores, and no score was changed to suit it. No recording was used.
 
@@ -16,6 +16,7 @@ Engine coordinates are displacements from rest in mm. Wall distance s, normals n
 | `TB`, `TBX` | Shift the tongue body as a whole, up and forward. The gap changes by the shift projected on n, weighted by B((s−10)/30) × B((140−s)/25). |
 | `TT` | Raises the tongue tip around s = 145, like the GL-04 slider |
 | `GLO` | Spreads the glottis. No effect on the picture. 8 mm gives 0.30 cm², the peak in the [airflow notes](airflow.md) |
+| `F0` | Pitch, in semitones instead of mm. No effect on the picture. See [Pitch](pitch.md) |
 | `VEL` | Opens the nose, 10 mm² for each mm. No effect on the picture |
 | `RND` `VT` `BODY` `PLACE` `FRONT` `ROOT` `BLADE` `EXT` | The [held tract's sliders](geometry.md) for lips, tongue tip, and so on, as distances from neutral |
 
@@ -60,7 +61,13 @@ These times are the chart's, and they are our choices. The glottis opens 55 ms a
 
 - **Against the chart.** In /a/ and /i/, the closure lasts within 20 ms of the chart's (65 to 95 ms), and the hiss is within 4 dB. The two share their places, openings, and times, so this checks the connection and is not evidence about speech.
 - **Voicing pauses in voiced affricates** for about 30 ms as the closure opens. The chart does the same next to /i/, but not next to /a/ for most of them.
-- **Ejective affricates and stops are not included.** They need the larynx movement of the chart.
+- **Ejectives** came with Navajo. The glottis shuts with the closure (−2 mm) and the larynx rises 10 mm, which squeezes out 5 ml, as in the chart. The walls of the throat tense as it rises, from 0.68 to 0.20 ml/cm H₂O. In Navajo words this gives 18 to 26 cm H₂O, against 20 to 30 in general and 26 and 31 in two speakers ([consonant notes](consonants.md)). In Hausa the larynx rises only about 5 mm, so part of our 10 mm stands in for a throat that also narrows. All these settings are *ours*. **Larynx** is a lane of its own, and a negative value lowers it. The tube does not get shorter as the larynx rises.
+
+**/k͡p ɡ͡b/** came with Yoruba. They are a /k/ or /ɡ/ and a lip closure at the same time. The tongue is planned to close and open 20 ms before the lips (*ours*). In the model it leads by 4 to 18 ms at the start and 6 to 9 at the end. [Wikipedia](https://en.wikipedia.org/wiki/Labial%E2%80%93velar_consonant) describes this order, with 90% of the closures shared. In some languages the space between the two closures grows and draws air in. The model leaves that out.
+
+**/p͡f/ and /ʔ/** came with German. /p͡f/ closes at the slit of /f/, between the lower lip and the teeth. /ʔ/ presses the vocal folds shut (−2 mm).
+
+**Whole words.** [Typed words](text.md) also use /l ɹ j w ɾ r ɲ c ɟ ʎ ɥ/, French nasal vowels, and a breath gesture. **Add** places the consonants too. They take the postures of the consonant chart, and the slit makes their contacts.
 
 ## Dragging the tract
 
@@ -126,6 +133,6 @@ So the tongue body target that the controller believes it has reached is missed 
 
 ## Files
 
-**Open run** accepts a saved word, a coupling graph, a score, or a saved GL-02 or GL-03 run of up to 3 s. Scores may use only the articulators above. **Save run** keeps the full source, the time, and the section. Files saved by LINK/1 and LINK/2 still open. **Export CSV** gives articulator positions, mouth pressure, voicing, regional gaps, and two resonances for every millisecond. Gaps below 0.5 mm leave the resonances blank.
+**Open run** accepts a saved word, a coupling graph, a score, or a saved GL-02 or GL-03 run of up to 3 s. Scores may use only the articulators above. **Save run** keeps the full source, the time, and the section. Files saved by LINK/1 to LINK/4 still open. **Export CSV** gives articulator positions, mouth pressure, voicing, regional gaps, and two resonances for every millisecond. Gaps below 0.5 mm leave the resonances blank.
 
 `node tests/link.cjs` checks each articulator by hand calculation, the lip times above, the direction of the vowel, the sound level during closure, postures as gestures in 28 vowels, closures in six vowels, 20 fricatives in five vowel settings, and voicing with the glottis or nose open.

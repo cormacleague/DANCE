@@ -171,7 +171,7 @@ with sync_playwright() as pw:
     mark, title = (page.locator(q).bounding_box() for q in ['.brand .mark', 'h1'])
     assert 64 <= mark['height'] <= 72 and mark['x']+mark['width'] < title['x']
     assert abs(mark['y']+mark['height']/2 - title['y']-title['height']/2) < 3
-    assert page.locator('#sources .refs li').count() == 24
+    assert page.locator('#sources .refs li').count() == 26
     for link in page.locator('header a[href^="#"]').all():
         expect(page.locator(link.get_attribute('href'))).to_have_count(1)
     expect(page.locator('#about .caveats li')).to_have_count(4)
@@ -190,8 +190,11 @@ with sync_playwright() as pw:
         'Alpine Slate', 'Aqua Splash', 'Coastal Dune', 'Desert Sage', 'Red Earth', 'Spectral Reef', '-', 'High Contrast Light', 'High Contrast Dark']
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     open_lab('gl04')
+    # Named postures and bundled words have no buttons. Tests set them directly.
+    hold = lambda name: page.evaluate('name => { p = {...presets[name]}; hold(); update() }', name)
+    run_word = lambda name: page.evaluate('name => start(name, TractWords[name])', name)
     check_audio(900)
-    page.get_by_role('button', name='Rounded lips').click()
+    hold('Rounded lips')
     page.select_option('#pitch', '200')
     # Panels start closed, except the narrowest points, and stay as they were left.
     expect(page.locator('#sites')).to_be_visible()
@@ -240,7 +243,7 @@ with sync_playwright() as pw:
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
     page.set_viewport_size({'width': 390, 'height': 844})
     # Words from the score engine move the same tract.
-    page.locator('#words button', has_text='pie').click()
+    run_word('pie')
     expect(page.locator('#held')).to_be_hidden()
     expect(page.locator('#inspect')).to_contain_text('Contact')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -259,13 +262,13 @@ with sync_playwright() as pw:
     assert len(left) == 2 and abs(left[0]-left[1]) < .5, left
     page.locator('#time').fill('300')
     word = json.loads(download('#save').read_text())
-    assert word['link'] == 'LINK/4' and word['time_ms'] == 300
-    page.locator('#words button', has_text='spy').click()
-    for link in ['LINK/1', 'LINK/2', 'LINK/3']:
-        page.locator('#words button', has_text='spy').click()
+    assert word['link'] == 'LINK/5' and word['time_ms'] == 300
+    run_word('spy')
+    for link in ['LINK/1', 'LINK/2', 'LINK/3', 'LINK/4']:
+        run_word('spy')
         load_run(dict(word, link=link))
         expect(page.locator('#wordTitle')).to_have_text('pie')
-    page.locator('#words button', has_text='spy').click()
+    run_word('spy')
     load_run(word)
     expect(page.locator('#now')).to_have_text('300')
     expect(page.locator('#wordTitle')).to_have_text('pie')
@@ -289,10 +292,10 @@ with sync_playwright() as pw:
     expect(page.locator('#status')).to_be_empty()
     load_run(saved)
     expect(page.locator('#timeline')).to_be_hidden()
-    expect(page.locator('#presets button[aria-pressed=true]')).to_have_text('Rounded lips')
+    assert page.evaluate("controls.every(([k]) => p[k] === presets['Rounded lips'][k])")
     # Edit the score. The movement, sound comparison and saved file follow the edit.
     page.set_viewport_size({'width': 1280, 'height': 800})
-    page.locator('#words button', has_text='pie').click()
+    run_word('pie')
     closed = lambda: sum(float(r['lips_gap_mm']) <= 0 for r in trace())
     before = closed()
     expect(page.locator('#undo')).to_be_disabled()
@@ -334,9 +337,63 @@ with sync_playwright() as pw:
     count = page.locator('.gesture').count()
     page.locator('.gesture.picked').press('Delete')
     expect(page.locator('.gesture')).to_have_count(count-1)
+    # A typed word becomes a score, and can be corrected in IPA.
+    page.select_option('#language', 'es')
+    page.fill('#spelling', 'pato')
+    page.click('#sayWord')
+    expect(page.locator('#ipa')).to_have_value('ˈpa.to')
+    expect(page.locator('#wordTitle')).to_have_text('pato')
+    expect(page.locator('#rules tbody tr')).to_have_count(5)
+    assert closed() > 0
+    # Each language brings up a demo word.
+    for lang, word, ipa in (('fr', 'aventure', 'a.vɑ̃.tyʁ'), ('it', 'cappuccino', 'kap.putˈt͡ʃiː.no'), ('el', 'ψυχολογία', 'psi.xo.loˈʝi.a'), ('ja', 'いらっしゃい', 'i.ɾaɕ.ɕaꜜ.i'), ('ko', '떡볶이', 't͈ʌk̚.p͈o.k͈i'), ('zh', 'xīhóngshì', 'ɕi˥.xʊŋ˧˥.ʂɻ̩˥˩'), ('pt', 'tradição', 'tɾa.d͡ʒiˈsɐ̃ũ̯'), ('de', 'Apfelstrudel', 'ˈa.p͡fəlˌʃtʁuː.dəl'), ('ar', 'طبيعة', 'tˤaˈbiː.ʕa'), ('nv', 'yáʼátʼééh', 'jɑ́.ʔɑ́.tʼéːh'), ('mi', 'whanaungatanga', 'faˈnau̯.ŋa.ta.ŋa'), ('yo', 'ìgbàgbọ́', 'ì.ɡ͡bà.ɡ͡bɔ́'), ('tr', 'kırmızı', 'kʰɯɾ.mɯˈzɯ'), ('fi', 'kaappikello', 'ˈkɑːp.piˌkel.lo'), ('es', 'pato', 'ˈpa.to')):
+        page.select_option('#language', lang)
+        expect(page.locator('#spelling')).to_have_value(word)
+        expect(page.locator('#ipa')).to_have_value(ipa, timeout=20000)
+    # Characters are looked up. A kanji with two readings offers both.
+    for lang, word, ipa in (('zh', '西紅柿', 'ɕi˥.xʊŋ˧˥.ʂɻ̩˥˩'), ('ko', 'hangugeo', 'han.ɡu.ɡʌ'), ('ja', '橋', 'ha.ɕiꜜ')):
+        page.select_option('#language', lang)
+        page.fill('#spelling', word)
+        page.click('#sayWord')
+        expect(page.locator('#ipa')).to_have_value(ipa, timeout=20000)
+    expect(page.locator('#variants button')).to_have_count(2)
+    page.locator('#typing summary').click()
+    expect(page.locator('#typing tbody tr')).to_have_count(16)
+    page.select_option('#language', 'en')
+    page.fill('#spelling', 'tomato')
+    page.click('#sayWord')
+    expect(page.locator('#variants button')).to_have_count(2)
+    page.fill('#ipa', 'spɑt')
+    page.click('#sayIpa')
+    expect(page.locator('#rules tbody tr')).to_have_count(6)
+    # A score gives way to the posture that was held before it.
+    hold('Rounded lips')
+    posed = page.evaluate('JSON.stringify(p)')
+    page.click('#useScore')
+    page.locator('#time').fill('0')
+    expect(page.locator('#useScore')).to_be_hidden()
+    run_word('pie')
+    page.click('#unscore')
+    expect(page.locator('#timeline')).to_be_hidden()
+    expect(page.locator('#unscore')).to_be_hidden()
+    expect(page.locator('#useScore')).to_be_visible()
+    assert page.evaluate('JSON.stringify(p)') == posed
     page.click('#blank')
+    # Every sound in the list can be added, and shows in the score.
+    missing = page.evaluate('''() => {
+        const $ = id => document.getElementById(id), bad = [];
+        for (const {value} of [...$('gWhat').options].filter(o => /^[cfao]:/.test(o.value))) {
+            $('gWhat').value = value; $('gAdd').click();
+            if (![...document.querySelectorAll('.gesture')].some(g => g.textContent.trim() === value.slice(2))) bad.push(value);
+            if (!$('undo').disabled) $('undo').click();
+        }
+        return bad;
+    }''')
+    assert missing == [], missing
+    page.click('#blank')
+    expect(page.locator('#rulesPanel')).to_be_hidden()
     expect(page.locator('.gesture')).to_have_count(0)
-    expect(page.locator('#lanes .lane')).to_have_count(7)
+    expect(page.locator('#lanes .lane')).to_have_count(8)
     page.locator('#time').fill('200')
     page.select_option('#gWhat', 'c:p')
     page.click('#gAdd')
@@ -353,7 +410,7 @@ with sync_playwright() as pw:
         page.mouse.down()
         page.mouse.move(x+dx, y+dy, steps=5)
         page.mouse.up()
-    page.get_by_role('button', name='Neutral', exact=True).click()
+    hold('Neutral')
     expect(page.locator('#handles circle')).to_have_count(5)
     expect(page.locator('#body')).to_have_value('0')
     drag('body', 0, -25)

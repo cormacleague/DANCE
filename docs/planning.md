@@ -78,11 +78,14 @@ This is a rough check. Their sequences start from another vowel, and *pie* start
 
 **Glottal timing.** Saltzman & Munhall ([1989](https://doi.org/10.1207/s15326969eco0104_2), p. 369) summarize transillumination studies of English, Swedish, and Icelandic. In word-initial /p/ the glottis is widest at or slightly before release. In /s/ + stop it is widest in the middle of the /s/. *Pie* here peaks 30 ms **after** release, so it disagrees. A [retimed version](airflow.md#5-results) needs a lag of 11°. *Spy* peaks 137 ms before release, during the first consonant, in line with that pattern.
 
+**Tempo.** A graph can carry a `tempo`: stretches of phase that run faster or slower than the clock. It is applied after the phases settle, so it changes times and not coordination. [Typed words](text.md#3-stress) use it for stress. *Pie* and *spy* have none.
+
 ## Limits
 
 - **Contact and sound.** In the tables above the lips pass through each other. [Lip contact and airflow](airflow.md) are a separate step on the same movements. This page has no sound. *Pie* on the [vocal tract page](tract-link.md#airflow-and-sound) has breath and burst noise.
 - **Tongue.** Two straight-line displacements stand in for tongue shape. They now [move the GL-04 tract](tract-link.md), where the vowel turns out to be too small.
 - **Jaw.** The equal leverage of lips and tongue on the jaw had [no demonstrated advantage](validation.md#results-on-pb2007) in the first empirical test. The vowel's use of the jaw is untested.
+- **Speaking rate.** A fixed angle between clocks means that every gap stretches in proportion as speech slows, without limit. A linked consonant and vowel start together at any rate, so their gap stays at zero. The evidence is mixed. [Masapollo et al. (2025)](https://doi.org/10.1044/2025_JSLHR-24-00535) describe studies in which closings kept a stable place between two vowels at different rates, which fits. In [Tilsen & Hermes (2020)](https://hal.science/hal-03510889) three speakers of Tashlhiyt, Japanese, and Italian said /ima/ and /imma/ at many rates. The gap from the start of /m/ to the start of the next vowel hardly changed, except in the Tashlhiyt speaker's /m/. That steadiness fits, but the gap was mostly tens of milliseconds, not zero. The time from closing to opening grew steadily for /mm/ and leveled off for /m/ in two speakers, which our clocks cannot do. The authors show that coupled clocks predict the leveling if their frequency has a lower bound. For /mm/ they propose a different mechanism, based on feedback.
 - **Prosody.** Clock slowing still acts on the finished score. The oscillators themselves are not slowed.
 
 ## A test that could fail

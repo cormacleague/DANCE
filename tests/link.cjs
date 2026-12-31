@@ -111,7 +111,7 @@ assert.throws(change(s=>{s.gestures[2].target=-300}),/beyond/);
       ...L.fricative('fri1_0',symbol,250,450),...(f.voiced?[]:[spread(250,450)])];
     return s;
   };
-  assert.equal(L.fricatives.length,22);
+  assert.equal(L.fricatives.length,24);
   for(const f of L.fricatives.filter(f=>!f.side))for(const vowels of ['aa','ii','uu','ai','iu']){
     const s=make(f.symbol,...vowels), r=L.run(s,{every:5}), what=vowels[0]+f.symbol+vowels[1], want=f.voiced?5:10;
     for(let t=400;t<=440;t+=5){
@@ -162,7 +162,7 @@ assert.throws(change(s=>{s.gestures[2].target=-300}),/beyond/);
     assert(top.s>top['ʃ']+500&&top['ʃ']>=top['ʂ'],v+' order of s, ʃ, ʂ: '+Object.values(top));
   }
   // An affricate closes once, about as long as in the consonant chart, then hisses like it. Nothing here was heard by anyone.
-  assert.equal(L.affricates.length,12);
+  assert.equal(L.affricates.length,16);
   const quick=structuredClone(empty);quick.articulators.find(a=>a.id==='GLO').omega=50; // As in a blank score on the page.
   for(const c of L.affricates)for(const v of ['a','i']){
     const s=L.extendFor({...quick,duration_ms:700},c.symbol),what=v+c.symbol+v;

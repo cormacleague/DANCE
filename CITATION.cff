@@ -5,6 +5,7 @@ authors:
   - family-names: "League"
     given-names: "Cormac"
 repository-code: "https://github.com/cormacleague/DANCE"
+url: "http://dance.cormacleague.com/"
 license: GPL-3.0-only
 type: software
 version: "0.3.0-rc.1"

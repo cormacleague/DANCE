@@ -72,13 +72,25 @@ near(fisher(4,4,4,4),.0286,1e-4);near(fisher(3,3,5,4),.1429,1e-4);
 const {lean,...older}=p;assert.equal(lean,0);assert.deepEqual(S.run(older),S.run(p));
 {const r=S.run({...p,lean:50,pause:1500,lead:0});near(r.rows[1500+S.BEFORE].setting_tip_mm-r.rest[0],3,1e-6);near(r.rows[1500+S.BEFORE].setting_lip_mm-r.rest[1],1.5,1e-6)}
 // What the lip estimate depends on.
-const base=S.lips(I);near(base.shift,mean.protrusion.en-mean.protrusion.fr);near(base.even,.782,.001);
-near(S.lips(I,{french:base.even}).shift,0);assert(Math.abs(S.lips(I,{carry:false}).shift)<.06);
-assert(S.lips(I,{r:0}).shift<base.shift);near(S.lips(I,{r:1,french:.5}).fr,base.fr/2);
-const count=S.rounded(I);[[7.6,9.7,15.6],[13.4,15.6,15.6]].forEach((v,j)=>v.forEach((x,i)=>near(count[['en','fr'][j]][i],x,.06)));
-// Wioland's totals, and what rounding French schwa would do.
+const base=S.lips(I);near(base.shift,mean.protrusion.en-mean.protrusion.fr);near(base.even,.638,.001);
+near(S.lips(I,{french:base.even}).shift,0);near(S.lips(I,{carry:false}).shift,-.379,.001);
+assert(S.lips(I,{r:0}).shift<base.shift);
+// Every setting of the controls fits on the page's scale, from -3 to 3 mm.
+for(const french of [.5,1.3])for(const r of [0,1])for(const carry of [true,false])assert(Math.abs(S.lips(I,{french,r,carry}).shift)<3);
+near(S.lips(I,{r:1,french:.5}).fr,base.fr/2);
+const count=S.rounded(I);[[7.6,9.7,15.6],[16.6,18.8,18.8]].forEach((v,j)=>v.forEach((x,i)=>near(count[['en','fr'][j]][i],x,.06)));
+// Wioland's totals, and what other postures for French schwa would do.
 {const total=v=>I.fr.filter(s=>+(s[2]&&s[0]!=='ɥ')===v).reduce((a,s)=>a+s[1],0);near(total(1),43.45,1e-9);near(total(0),56.55,1e-9)}
-{const Q=require('./inventory.cjs'),d=Q.roundedSchwa();near(d.fr.reduce((a,s)=>a+s.share,0),100,1e-9);near(Q.mix(d.en).protrusion-Q.mix(d.fr).protrusion,-1.41,.005)}
+{const Q=require('./inventory.cjs'),shift=d=>Q.mix(d.en).protrusion-Q.mix(d.fr).protrusion;
+for(const [v,x] of [['ə',-.63],['ø',-1.41],['œ',-1.15]])near(shift(Q.withSchwa(v)),x,.005);near(shift(Q.build()),(shift(Q.withSchwa('ø'))+shift(Q.withSchwa('œ')))/2,.01);
+// English schwa keeps neutral lips.
+assert.equal(Q.build().en.find(s=>s.symbol==='ə').values.protrusion,0)}
 // Without consonants the average tongue tip is 5 to 6 mm lower.
 {const Q=require('./inventory.cjs'),d=Q.build();for(const l of ['en','fr']){const drop=Q.mix(d[l]).tip-Q.mix(d[l],s=>s.vowel).tip;assert(drop>5&&drop<6,l+' '+drop)}}
+// Linker (1982): our reading of the appendix gives the published means (Table 2), and the rebuilt lips fit every distance.
+{const K=require('./linker.cjs'),col=(l,v,n)=>K.mean(K.rows[l][v].map(r=>+r.split(' ')[n]/100));
+for(const [l,v,upper,lower] of [['en','i',7.94,8.02],['en','u',8.20,7.88],['fr','i',7.56,10.18],['fr','u',9.44,10.37]]){near(col(l,v,0),upper,.0051);near(col(l,v,2),lower,.0051)}
+for(const l of ['en','fr'])assert(K.lips[l].misfit<.2);
+for(const [l,part,x] of [['en','upper',.87],['fr','upper',2.44],['en','lower',2.22],['fr','lower',1.99]])near(K.mean(K.lips[l][part]),x,.006);
+near(K.permute(K.lips.en.upper,K.lips.fr.upper),.053,.001);near(K.permute(K.lips.en.lower,K.lips.fr.lower),.675,.001)}
 console.log('PASS published values, one-pause guess, pause movement, CSV, limits, the average of sounds, twelve measures, and lip assumptions');

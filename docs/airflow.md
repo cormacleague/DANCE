@@ -45,19 +45,21 @@ Left out: vocal fold vibration itself, viscous loss, air and wall inertia, chang
 
 | Constant | Base | Range | Source |
 | --- | ---: | --- | --- |
-| Lung pressure P_s | 8 cm H₂O | 5 to 12 | "Typical for an adult speaker" in the HLsyn [patent](https://patents.google.com/patent/US5748838A/en) (Stevens and colleagues)ᵃ. One speaker near 8 in [Rothenberg (1968)](https://www.rothenberg.org/Breath-Stream/3.htm), §3.4. One speaker at 11 to 12 in [Koenig et al. (2008)](https://doi.org/10.1016/j.jvoice.2007.04.001), Table 2 |
-| Air density ρ | 0.00114 g/cm³ | | HLsyn patentᵃ |
-| Wall compliance | 0.68 ml/cm H₂O | 0.20 to 0.68 | Rothenberg (1968), [Table 7.2](https://www.rothenberg.org/Breath-Stream/7.htm), bilabial with tense cheeks and lips, SD 0.12. Lower value from the HLsyn patentᵃ |
+| Lung pressure P_s | 8 cm H₂O | 5 to 12 | "Typical for an adult speaker" in the HLsyn [patent](https://patents.google.com/patent/US5748838A/en) (Stevens and colleagues). One speaker near 8 in [Rothenberg (1968)](https://www.rothenberg.org/Breath-Stream/3.htm), §3.4. One speaker at 11 to 12 in [Koenig et al. (2008)](https://doi.org/10.1016/j.jvoice.2007.04.001), Table 2 |
+| Air density ρ | 0.00114 g/cm³ | | HLsyn patent |
+| Wall compliance | 0.68 ml/cm H₂O | 0.20 to 0.68 | Rothenberg (1968), [Table 7.2](https://www.rothenberg.org/Breath-Stream/7.htm), bilabial with tense cheeks and lips, SD 0.12. Lower value from the HLsyn patent |
 | Air compliance | 0.05 ml/cm H₂O | | Rothenberg (1968), §7.1, for 50 ml |
 | Modal glottal area | 0.04 cm² | | HLsyn patent, Table 1: 0.03 to 0.05 |
-| Peak glottal area in *pie* | 0.30 cm² | 0.20 to 0.40 | HLsyn patentᵃ, for an aspirated stop. Its Table 1 allows up to 0.4 |
+| Peak glottal area in *pie* | 0.30 cm² | 0.20 to 0.40 | HLsyn patent, for an aspirated stop. Its Table 1 allows up to 0.4 |
 | Pressure threshold | 3.0 cm H₂O | 3.0 to 4.8 | HLsyn patent, "about 3". Upper value: mean onset in excised human larynges, [Mau et al. (2011)](https://doi.org/10.1002/lary.21880), Table 2 |
 | **Area limit for voicing** | 0.12 cm² | 0.054 to 0.27 | Rothenberg (1968), [§6.1](https://www.rothenberg.org/Breath-Stream/6.htm): breathy voicing at 8 to 40 cm H₂O/(l/s). Converted with the equation above at 8 cm H₂O. Base is the geometric mean |
 | Lip opening width | 30 mm | 15 to 45 | **Assumption** |
 | Lip gap at rest | 10 mm | | **Assumption**, from the *pie* notes |
 | Contact stiffness ω_c, damping ζ_c | 150 rad/s, 1 | 100 to 300 | **Assumption** |
 
-ᵃ Read through an automated summary of the patent page, not verbatim. Check before publication.
+**Walls that change.** The wall compliance can also change over time, as in ejectives in typed words. The air held by the walls is kept, so tensing them under pressure raises it. With one value, results are exactly as before.
+
+The patent values were checked against its text on 30 December 2026. Its wall compliance, 2 × 10⁻⁴ cm⁵/dyne, equals 0.20 ml/cm H₂O.
 
 **The weak point is the area limit.** Mau et al. held excised larynges open by up to 3 mm and found no significant effect on threshold pressure. Lucero & Koenig ([2005](https://doi.org/10.1121/1.1853235)) could reproduce devoicing in speech only by combining abduction, lower pressure, and vocal fold tension. A single area limit is a stand-in for that interaction.
 
