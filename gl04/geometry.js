@@ -49,6 +49,19 @@ const Geometry=(()=>{
     a+=u*(Math.PI/4*d*Math.max(.5,2+1.5*(d-protrusion/10))-a);
     return 100*a;
   }
+  // Width in mm at depth t below the wall, for a tract that is `gap` deep. Its integral
+  // from 0 to gap is areaAt. Ellipses have a width already. The other formulas fit a flat
+  // tongue under a fixed roof, so the width is how fast area grows with gap.
+  // Only the 3D view uses this. See docs/movement.md.
+  function widthAt(s,gap,t,protrusion=0){
+    const d=t/10,u=gap?t/gap:0,oval=2*Math.sqrt(Math.max(0,u*(1-u))),root=Math.sqrt(d);
+    const join=at=>blend((s-at)/fade+.5);
+    let w=oval*(1.5+1.5*blend(s/67.7));
+    w+=join(67.7)*(3*root-w);w+=join(87.6)*(2.4*root-w);
+    w+=join(142)*((d<.5?1.5:d<2?3:5)-w);
+    w+=join(157)*(oval*Math.max(.5,2+1.5*(gap-protrusion)/10)-w);
+    return 10*w;
+  }
   // What the wall contributes at s, whatever the posture.
   function station(s,o={}){
     const bend=Math.max(0,Math.min(Math.PI/2,(s-48)/42)),nx=Math.cos(bend),ny=Math.sin(bend);
@@ -156,6 +169,6 @@ const Geometry=(()=>{
     }
     return found;
   }
-  return {MODEL,controls,neutral,presets,gauss,line,station,rawAt,midline,shape,measure,resonances,areaAt,dx,hinge,rotate};
+  return {MODEL,controls,neutral,presets,gauss,line,station,rawAt,midline,shape,measure,resonances,areaAt,widthAt,dx,hinge,rotate};
 })();
 if(typeof module!=='undefined')module.exports=Geometry;

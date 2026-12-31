@@ -79,6 +79,46 @@ with sync_playwright() as pw:
         if lab!='gl07':
             page.select_option('#metric','speed')
             expect(page.locator('#motionRead')).to_contain_text('mm/s')
+        # The 3D view is offered only where the tract has a width.
+        expect(page.locator('#mode option[value=solid]')).to_have_count(1 if lab in ['gl04','gl05','gl06'] else 0)
+        if lab in ['gl04','gl05','gl06']:
+            solid=page.locator('#solid')
+            picture=lambda: solid.evaluate('c => c.toDataURL()')
+            page.select_option('#mode','solid')
+            expect(solid).to_be_visible()
+            expect(page.locator('#scene')).to_be_hidden()
+            views={}
+            for name in ['Side','Front','Top','Angled']:
+                button=page.locator('#angles').get_by_role('button',name=name,exact=True)
+                button.click()
+                expect(button).to_have_attribute('aria-pressed','true')
+                views[name]=picture()
+            assert len(set(views.values()))==4,lab
+            solid.scroll_into_view_if_needed()
+            box=solid.bounding_box()
+            page.mouse.move(box['x']+100,box['y']+100)
+            page.mouse.down()
+            page.mouse.move(box['x']+160,box['y']+120)
+            page.mouse.up()
+            dragged=picture()
+            assert dragged!=views['Angled'],lab
+            expect(page.locator('#angles [aria-pressed=true]')).to_have_count(0)
+            solid.press('ArrowLeft')
+            assert picture()!=dragged,lab
+            read=page.locator('#cutRead')
+            expect(read).to_contain_text('Hard palate')
+            page.locator('#cut').fill('40')
+            expect(read).to_contain_text('Pharynx')
+            before_theme=picture()
+            picker.select_option('dark')
+            assert picture()!=before_theme,lab
+            picker.select_option('default')
+            for width in [390,1200]:
+                page.set_viewport_size({'width':width,'height':850})
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),lab
+            page.select_option('#mode','anatomy')
+            expect(page.locator('#scene')).to_be_visible()
+            expect(solid).to_be_hidden()
         if lab not in ['gl07','scope']:
             page.select_option('#mode','audio')
             expect(page.locator('#heat')).to_be_visible()

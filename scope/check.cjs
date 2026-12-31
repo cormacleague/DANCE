@@ -15,12 +15,32 @@ for(const p of Object.values(G.presets)){
   assert(Object.values(f.points).flat().every(Number.isFinite));
   near(f.points.UL[1]-f.points.LL[1],f.tasks.aperture);
 }
+// The 3D view: each cross section must have the area the sound model uses, however open the tract and in every region.
+const V=require('./solid');
+const enclosed=p=>Math.abs(p.reduce((a,[x,y],i)=>{const [u,v]=p[(i+1)%p.length];return a+x*v-y*u},0))/2;
+for(let s=4;s<=184;s+=2)for(const gap of [0,.4,3,5,9,20,31])for(const protrusion of [0,2*G.dx]){
+  const exact=G.areaAt(s,gap,protrusion);
+  near(enclosed(V.ring(s,gap,protrusion,4000)),exact,.002*exact+1e-9);
+  near(enclosed(V.ring(s,gap,protrusion)),exact,.06*exact+1e-9); // The tube is drawn more coarsely.
+}
+for(const p of Object.values(G.presets)){
+  const tract=G.shape(p),{outline}=M.posture(G,tract,p).frames[0];
+  for(const r of tract.rows){
+    const cut=V.sectionAt(outline,r.wall);
+    near(cut.wall,r.wall);near(cut.gap,r.gap);near(cut.area,r.area,1e-6);
+  }
+  assert(V.faces(outline).every(f=>f.points.flat().every(Number.isFinite)&&f.floor>=0&&f.floor<=1));
+}
+// The side view is the profile. From the front the speaker's right is on the reader's left. From above the lips point right.
+const seen=(view,p)=>V.camera(...V.views[view].slice(1))(...p);
+for(const [view,x,y] of [['side',10,20],['front',-5,20],['top',10,-5]]){const q=seen(view,[10,20,5]);near(q[0],x);near(q[1],y)}
 const run=require('../gl05/planner');
 const rows=S.sample(S.fromPlan(run.plan(run.defaults)));
 const score=M.score(rows,rows,B,S.tract(B),'demo');
 for(const f of score.frames){
   const outline=score.outline(f);
   near(outline.upper.at(-1)[1]-outline.lower.at(-1)[1],f.tasks.aperture);
+  assert.equal(outline.wall.length,outline.lower.length);
 }
 const setting=require('../gl07/model');
 const bilingual=M.setting(setting.run(setting.defaults),setting.people);
@@ -65,6 +85,7 @@ for(const input of [W.pie,W.spy,{model:'GL-03/2',parameters:{lag:50,cost:3,durat
   for(const [i,f] of view.frames.entries()){
     assert(Object.values(f.points).flat().every(Number.isFinite));
     near(f.points.UL[1]-f.points.LL[1],run.frames[i].rows.at(-1).gap);
+    if(i%20===0)for(const r of run.frames[i].rows)near(V.sectionAt(f.outline,r.wall).area,r.area,1e-6);
   }
 }
-console.log('PASS moving word landmarks, GL-03/2 import and neutral lip gap');
+console.log('PASS moving word landmarks, GL-03/2 import and neutral lip gap, 3D cross sections and areas');
