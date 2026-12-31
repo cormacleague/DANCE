@@ -20,7 +20,7 @@ with sync_playwright() as pw:
     picker=page.locator('#labTheme select')
     page.goto((root/'index.html').as_uri())
     picker.select_option('warm')
-    page.get_by_role('link',name='Open the vocal tract').click()
+    page.get_by_role('link',name='Vocal Tract').last.click()
     assert 'start=neutral' in page.url
     expect(picker).to_have_value('warm')
     page.reload()
@@ -38,17 +38,7 @@ with sync_playwright() as pw:
         expect(page.locator('#motion #theme')).to_have_count(0)
         for width in [390,1200]:
             page.set_viewport_size({'width':width,'height':850})
-            trigger=page.locator('.lab-switch summary')
-            trigger.click()
-            expect(page.locator('.lab-switch nav a')).to_have_count(8)
-            expect(page.locator('.lab-switch a[aria-current]')).to_have_attribute('href',f'../{lab}/index.html')
-            box=page.locator('.lab-switch nav').bounding_box()
-            assert box and box['x']>=0 and box['x']+box['width']<=width,lab
-            expect(page.locator('.lab-ipa')).to_have_attribute('href','../gl08/index.html')
             expect(page.locator('footer #labTheme')).to_have_count(1)
-            page.keyboard.press('Escape')
-            expect(trigger).to_be_focused()
-            expect(page.locator('.lab-switch nav')).to_be_hidden()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),lab
         before=page.input_value('#scrub')
         print('Checking',lab,'at sample',before,flush=True)

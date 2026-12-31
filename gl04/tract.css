@@ -1,7 +1,6 @@
 /* Vocal tract workspace: settings, tract, readings. */
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
-header.lab-bar{padding:3px 20px}
 main{background:var(--surface)}
 a{color:var(--accent)}p{margin:6px 0 12px}
 h1{font-size:22px;font-weight:650;letter-spacing:-.02em;line-height:1.2;margin:0}h2{font-size:14px;font-weight:650;margin:0}
@@ -50,7 +49,7 @@ body .site-foot{padding:0 20px 30px}
   #sites{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:760px){
-  header.lab-bar,.title,.choices,section,#motion,main>details,body .site-foot{padding-inline:14px}
+  .title,.choices,section,#motion,main>details,body .site-foot{padding-inline:14px}
   .choose{display:block}.choose>b{display:block;margin-bottom:5px}
   .work{display:flex;flex-direction:column}
   .view{order:-2}.set{order:-1;border:0;border-top:1px solid var(--grid)}

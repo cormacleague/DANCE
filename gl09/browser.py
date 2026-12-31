@@ -12,7 +12,7 @@ with sync_playwright() as pw:
     page.goto((root/'gl08/index.html').as_uri())
     page.locator('.kinds').get_by_role('link', name='Consonants').click()
     expect(page.locator('h1')).to_have_text('Consonant chart')
-    expect(page.locator('.lab-ipa')).to_have_attribute('aria-current', 'page')
+    expect(page.locator('.lab-links a[href="../gl08/index.html"]')).to_have_attribute('aria-current', 'page')
     buttons = page.locator('#table button, #other button')
     expect(buttons).to_have_count(131)
     expect(page.locator('#symbol')).to_have_text('aba')

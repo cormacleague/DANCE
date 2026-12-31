@@ -1,4 +1,4 @@
-@import url("contrast.css?v=1");
+@import url("contrast.css?v=2");
 :root {
   color-scheme: light;
   --logo-wall:var(--accent); --logo-tongue:var(--rose,#b5502f); --logo-dot:#c07729;
@@ -100,61 +100,61 @@ header svg.logo {
 #labTheme select:hover {border-color:var(--accent)}
 :focus-visible {outline:2px solid var(--accent,#006e63); outline-offset:3px}
 
+/* The navigation bar. It spans the window and has one height and one inset on every page, whatever the page's own width.
+   100vw includes a scroll bar, so html clips the few extra pixels. Selectors name .lab-bar to win over page styles. */
+html {overflow-x:clip}
 header.lab-bar {
-  display:flex; align-items:center; justify-content:flex-start; gap:clamp(8px,2vw,28px);
-  padding-block:14px; border-bottom:1px solid var(--grid,#d4ded8);
-  position:relative; z-index:5;
+  box-sizing:border-box; display:flex; flex-wrap:nowrap; align-items:center; justify-content:flex-start; gap:0;
+  max-width:none; height:47px; margin:0 calc(50% - 50vw); padding:0 20px;
+  border-bottom:1px solid var(--grid); font:600 14px/40px system-ui; position:relative; z-index:5;
 }
 .lab-bar .lab-home {
-  color:inherit; text-decoration:none; font:800 22px/40px system-ui;
-  letter-spacing:-.05em; transition:color .15s;
+  margin-right:clamp(12px,2.4vw,32px); padding:0; color:inherit; text-decoration:none; font:800 22px/40px system-ui;
+  letter-spacing:-.05em; white-space:nowrap; transition:color .15s;
 }
-.lab-bar .lab-home:is(:hover,:focus-visible) {color:var(--accent,#006e63)}
-.lab-bar .lab-switch {
-  margin:0; padding:0; background:transparent; border:0; position:relative;
-  font:600 14px system-ui; color:inherit; min-width:0;
+.lab-bar .lab-home:is(:hover,:focus-visible) {color:var(--accent)}
+.lab-bar .lab-links {display:flex; flex-wrap:nowrap; align-items:center; gap:4px; margin:0; max-width:none}
+.lab-bar .lab-links a {
+  padding:0 10px; border-radius:6px; background:none; color:inherit; text-decoration:none;
+  font:600 14px/40px system-ui; white-space:nowrap;
 }
-.lab-bar summary {
-  display:flex; align-items:center; gap:9px; cursor:pointer; list-style:none;
-  font:inherit; color:inherit; padding:0 9px; min-height:40px; border-radius:8px;
+.lab-bar .lab-links a:hover {background:var(--hover)}
+.lab-bar .lab-links a[aria-current] {border-radius:0; color:var(--accent); box-shadow:inset 0 -2px var(--accent)}
+.lab-bar .lab-rule {display:block; width:1px; height:20px; margin:0 10px; background:var(--mute); opacity:.5}
+.lab-bar .lab-rule ~ a {font-weight:500}
+/* The tract at the far right. It is a drawing, so it takes no part in the page's reading order. */
+.lab-bar svg.signature {
+  flex:none; width:39px; height:34px; margin:0 0 0 auto; padding:0; background:none; border:0; cursor:default; overflow:visible;
 }
-.lab-bar summary::-webkit-details-marker {display:none}
-.lab-bar summary::after {
-  content:""; width:6px; height:6px; border:solid currentColor;
-  border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg);
+.lab-bar .lab-menu {
+  display:none; order:1; flex:none; width:40px; height:40px; min-height:0; margin:0 -8px 0 10px; padding:0;
+  align-items:center; justify-content:center; background:none; border:0; border-radius:6px; color:inherit; cursor:pointer;
 }
-.lab-bar [open] summary::after {transform:translateY(2px) rotate(225deg)}
-.lab-bar summary:hover,.lab-bar [open] summary,.lab-bar nav a:hover,
-.lab-bar nav a:focus-visible {background:var(--hover,#e5f0eb)}
-.lab-bar .lab-switch nav {
-  box-sizing:border-box; position:absolute; top:calc(100% + 6px); left:0;
-  display:grid; grid-template-columns:1fr; width:min(260px,90vw); max-width:none;
-  gap:2px; margin:0; padding:6px; max-height:70vh; overflow:auto;
-  background:var(--surface,#fffefa); border:1px solid var(--grid,#d4ded8);
-  border-radius:12px; box-shadow:0 10px 30px #091b1e20;
+.lab-bar .lab-menu:hover,.lab-bar.open .lab-menu {background:var(--hover)}
+.lab-menu i {position:relative; width:18px; height:2px; background:currentColor}
+.lab-menu i::before,.lab-menu i::after {content:""; position:absolute; left:0; width:18px; height:2px; background:currentColor; top:-6px}
+.lab-menu i::after {top:6px}
+.open .lab-menu i {background:none}
+.open .lab-menu i::before {top:0; transform:rotate(45deg)}
+.open .lab-menu i::after {top:0; transform:rotate(-45deg)}
+/* In em, so that larger text also brings the menu before the links crowd. */
+@media(max-width:52em) {
+  header.lab-bar {padding:0 16px}
+  .lab-bar .lab-menu {display:flex}
+  .lab-bar .lab-links {
+    display:none; box-sizing:border-box; position:absolute; top:100%; left:0; right:0; flex-direction:column; align-items:stretch; gap:0;
+    padding:8px 6px; max-height:calc(100vh - 60px); overflow:auto; background:var(--surface);
+    border-bottom:1px solid var(--grid); box-shadow:0 10px 30px #091b1e20;
+  }
+  .lab-bar.open .lab-links {display:flex}
+  .lab-bar .lab-links a {line-height:44px; font-size:16px}
+  .lab-bar .lab-links a[aria-current] {box-shadow:inset 3px 0 var(--accent)}
+  .lab-bar .lab-rule {width:auto; height:1px; margin:8px 10px; flex:none}
 }
-.lab-bar nav a {
-  display:flex; justify-content:space-between; align-items:center; border-radius:7px;
-  padding:11px; text-decoration:none; color:inherit; font:500 14px/1.35 system-ui;
-}
-.lab-bar nav a[aria-current] {color:var(--accent,#006e63);font-weight:700}
-.lab-bar nav a[aria-current]::after {content:"✓"}
-.lab-bar nav a:last-child {border-top:1px solid var(--grid,#d4ded8)}
-.lab-bar .lab-ipa {
-  color:inherit; text-decoration:none; font:600 14px/40px system-ui; white-space:nowrap;
-}
-.lab-bar .lab-ipa:is(:hover,:focus-visible) {text-decoration:underline; text-underline-offset:4px}
-.lab-bar .lab-ipa[aria-current] {box-shadow:inset 0 -2px var(--accent)}
 body .site-foot {
   display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px;
   font:13px/1.5 system-ui; color:var(--mute); margin-top:20px;
 }
 .site-foot #labTheme select {margin:0}
 .run-actions small {margin-right:auto}
-@media(max-width:560px) {
-  .lab-bar .lab-switch {position:static}
-  .lab-bar .lab-switch nav {left:50%; transform:translateX(-50%); top:calc(100% - 6px)}
-  .lab-bar .lab-home {font-size:19px}
-  .lab-bar .lab-ipa {font-size:13px}
-  .lab-bar summary {padding:0 4px;font-size:13px;gap:6px}
-}
+@media(max-width:17em) {.lab-bar svg.signature {display:none}.lab-bar .lab-menu {margin-left:auto}}
