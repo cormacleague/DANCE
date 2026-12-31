@@ -23,7 +23,7 @@ const words={
   computer:['en','english','cmudict'],barriga:['es','spanish'],aventure:['fr','french','lexique'],
   Apfelstrudel:['de','german','german'],'ψυχολογία':['el','greek'],'tōkyō':['ja','japaneseWord','japanese'],
   'いらっしゃい':['ja','japaneseWord','japanese'],'xīhóngshì':['zh','chineseWord'],'tradição':['pt','portuguese','portuguese'],
-  cappuccino:['it','italian','italian'],'طبيعة':['ar','arabic','arabic'],'kırmızı':['tr','turkish'],kaappikello:['fi','finnish'],saada:['et','estonian'],
+  cappuccino:['it','italian','italian'],'طبيعة':['ar','arabic','arabic'],'kırmızı':['tr','turkish'],kaappikello:['fi','finnish'],saada:['et','estonian'],'สวัสดี':['th','thai','thai'],
   'yáʼátʼééh':['nv','navajo'],whanaungatanga:['mi','maori'],'ìgbàgbọ́':['yo','yoruba'],'떡볶이':['ko','korean'],
   'chrząszcz':['pl','polish'],'მწვრთნელი':['ka','georgian'],kidogo:['sw','swahili'],isiXhosa:['xh','xhosa'],"q'uñi":['qu','quechua']
 };

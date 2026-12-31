@@ -40,7 +40,7 @@ The peak comes in the beat *after* the accent, as in Lee's speakers. The delay w
 
 ## Chinese
 
-Each syllable has its own tone. A tone is one or two pitch gestures that share one clock, and it starts after the vowel does, as described under [timing](text.md#7-chinese-and-korean-syllables). Before the first tone, pitch moves to where that tone begins (*ours*).
+Each syllable has its own tone. A tone is one or two pitch gestures that share one clock, and it starts after the vowel does, as described under [timing](text.md#7-chinese-korean-and-thai-syllables). Before the first tone, pitch moves to where that tone begins (*ours*).
 
 | Tone | Starts from | Targets, in semitones |
 | --- | --- | --- |
@@ -53,6 +53,20 @@ Each syllable has its own tone. A tone is one or two pitch gestures that share o
 We fitted these to the four curves in Figure 2 of [Xu (1997)](https://discovery.ucl.ac.uk/id/eprint/1561943/), read by eye: the syllable *ma* said alone by eight men. Zero is 111 Hz, the middle of their range. On *ma* the model's pitch stays within 0.3 semitones of the curves on average. **This is a fit, not a prediction.** A target can lie beyond the pitch that is reached, because the syllable ends first.
 
 A syllable without a tone drifts slowly toward −1. Chen & Xu ([2006](https://doi.org/10.1159/000091406), abstract read) argue that it has a weak target in the middle of the range. How weak is *ours*.
+
+## Thai
+
+Each syllable has one of five tones, in semitones from the mid tone. The tone starts 50 ms after the vowel (see [timing](text.md#7-chinese-korean-and-thai-syllables)). The last column is the pitch that a long [maː] reaches at its end.
+
+| Tone | Start | Targets | Turn, share of the rhyme | End |
+| --- | --- | --- | --- | --- |
+| Mid ˧ | 0 | 0 | | 0 |
+| Low ˨˩ | −1 | −2.7 | | −2.7 |
+| Falling ˥˩ | +2 | +3.4, then −6 | .67 | −2.8 |
+| High ˦˥ | +.5 | +.5, then +3.5 | .37 | +3.2 |
+| Rising ˩˩˦ | −1 | −3.3, then +3.4 | .59 | +1.8 |
+
+The turns are those of one man in Mixdorff and others ([2002](https://www.isca-archive.org/icslp_2002/mixdorff02_icslp.pdf), Table 2). The sizes lie between two studies, because they differ. In Mixdorff the falling tone rises by about 3.3 semitones and returns to the middle. In Prom-on & Xu ([2012](https://www.isca-archive.org/tal_2012/promon12_tal.pdf), Table 3, three men and two women) it only falls, to about −4. Their targets, run through their own equation after a mid tone, end at −2.6, −4.1, +3.6, and +2.8 for the low, falling, high, and rising tone, if a syllable lasts 250 ms (*ours*). The high tone follows both. The rising tone of the model dips lower than theirs first, as in Mixdorff. **These are choices, not predictions.** A tone does not change before another one here, and each word is a flat statement.
 
 ## Korean
 
