@@ -40,6 +40,8 @@ with sync_playwright() as pw:
             page.set_viewport_size({'width':width,'height':850})
             expect(page.locator('footer #labTheme')).to_have_count(1)
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),lab
+        # The viewer draws just after it opens. Until then the slider shows its default, 50.
+        expect(page.locator('#stamp')).not_to_be_empty()
         before=page.input_value('#scrub')
         print('Checking',lab,'at sample',before,flush=True)
         for theme,background,surface in [
