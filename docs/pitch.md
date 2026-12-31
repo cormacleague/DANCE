@@ -117,6 +117,10 @@ Two gestures do this, both timed with the stressed vowel. The first raises pitch
 
 **Polish** pitch rises on the stressed syllable and then falls. Studies reviewed by Oliver & Grice ([2003](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2003/papers/p15_2027.pdf)) agree that pitch marks the main stress. The sizes, +3 and −3 semitones, and the time of the peak are *ours*. In a word that begins with four consonants the peak is timed from the vowel.
 
+**Hindi** pitch starts low, rises toward the last syllable, and falls in its vowel. Genzel & Kügler ([2010](https://www.isca-archive.org/speechprosody_2010/genzel10_speechprosody.pdf)) found that most phrases in Hindi start low and rise to a high near their right edge, and that a statement ends low. A word said alone is one phrase here. The paper gives no sizes for single words, so they are *ours*: 1.5 semitones below the middle at the start, 3 above it at the top, and 4 below at the end. Hindi has word stress, but it is weak and studies disagree on its place, so the model leaves it out.
+
+**Hawaiian** uses the pitch of Māori, a relative, with the peak on the main stress (*ours*). We found no measurements of Hawaiian pitch.
+
 **Russian** pitch rises to the stressed syllable and falls from it. Makarova ([2007](https://cla-acl.artsci.utoronto.ca/pdfs/actes-2007/Makarova.pdf)) recorded five women saying 22 words of three syllables, each with its stress on the second, alone and as statements. The model says six such words, as *малина*. All pitches are semitones below the peak.
 
 | | Measured | Model |

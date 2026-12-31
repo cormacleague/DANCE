@@ -126,8 +126,21 @@ put in a new order, and each sound is stored as one letter.
 
 By the contributors to Wiktionary.
 
-License: Creative Commons Attribution-ShareAlike, https://creativecommons.org/licenses/by-sa/4.0/. Both files
+`text/thai.js`, `text/hindi.js`, and part of `text/russian.js` come from the same place (tha_thai_broad.tsv,
+hin_deva_broad.tsv, and the Russian list), taken on 31 December 2026, by `text/build-th.cjs`, `text/build-hi.cjs`,
+and `text/build-ru.cjs`. DANCE changes: only Hindi words that the spelling rules get wrong are kept, and only the
+place of the stress and hard consonants in Russian ones.
+
+License: Creative Commons Attribution-ShareAlike, https://creativecommons.org/licenses/by-sa/4.0/. These files
 keep this license. They are provided as is, without warranties. The contributors do not endorse DANCE.
+
+# OpenRussian
+
+`text/russian.js` is made mostly from https://github.com/Badestrand/russian-dictionary, the data of
+https://en.openrussian.org, by `text/build-ru.cjs`. DANCE changes: only the place of the stress in each form is kept.
+
+License: Creative Commons Attribution-ShareAlike 4.0, https://creativecommons.org/licenses/by-sa/4.0/.
+`text/russian.js` keeps this license. It is provided as is, without warranties.
 
 # Wiktionary, through Wiktextract
 

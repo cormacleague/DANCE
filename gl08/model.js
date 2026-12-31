@@ -152,6 +152,12 @@ const Vowels=(()=>{
   const russian=from('Padgett & Tabain 2005',[['i',[289,2020],0,3,16,113,0,1,0],['ɨ',[325,1606],0,4,16,100,0,0,0],['u',[329,949],1,-6,13,84,7,6,3],['ʉ',[343,1201],1,-7,9,84,3,6,3],['o',[451,996],1,0,13,80,0,2,3],['ɵ',[490,1211],1,3,10,86,5,0,3],
     ['ɛ',[520,1530],2,-1,16,97,3,0,0],['e',[434,1739],1,-8,14,126,0,0,0],['a',[641,1144],5,2,13,77,11,4,0],['æ',[626,1446],4,4,12,90,2,5,0],['ɐ',[602,1123],3,0,13,70,1,6,0],['ə',[539,1177],2,2,14,74,4,0,0],
     ['ʊ',[366,1109],2,-5,10,79,7,9,2],['ʊ̟',[350,1436],1,3,9,117,2,5,3],['ɪ',[385,1681],0,8,15,104,1,1,0],['ə̟',[426,1626],0,3,16,103,3,0,0],['ɨ̞',[372,1381],2,8,16,88,0,1,0]]);
+  // Hindi vowels, fitted to five men from Delhi aged 15 to 20 (Yadav, five-man means). Nasal ones use the same postures with the nose open.
+  const hindi=from('Yadav, Acoustic Space of Hindi Vowels',[['iː',[289,2235],1,6,16,125,0,1,0],['ɪ',[395,1763],0,-3,16,107,1,1,0],['eː',[410,2217],1,5,14,120,0,1,0],['ɛː',[586,1784],2,8,2,116,0,3,0],['ə',[639,1481],2,-3,8,92,3,5,0],
+    ['aː',[816,1179],6,-6,9,66,10,3,0],['ɔː',[573,1120],4,-1,14,87,3,1,3],['oː',[432,928],2,-4,13,80,12,7,2],['uː',[334,862],1,2,13,75,10,5,3],['ʊ',[389,1163],1,6,9,84,10,3,3]]);
+  // Hawaiian short vowels of one man reading a passage (Parker Jones 2018, Figure 2): the middle of each cloud, read by eye. The clouds are wide.
+  // Long a is lower than short a there, by an amount the paper does not print, so its target is ours. Other long vowels share the short postures.
+  const hawaiian=from('Parker Jones 2018, by eye',[['i',[380,2100],1,0,16,121,1,1,0],['e',[440,1950],0,-2,16,114,3,1,0],['a',[560,1130],1,2,14,69,4,0,0],['aː',[700,1150],4,0,12,66,8,5,0],['o',[480,820],3,-1,14,75,7,7,2],['u',[370,830],0,1,15,88,7,4,2]]);
   // Thai vowels. All nine long ones in two men (Jitwiriyanont 2019, Figures 3 and 8, read by eye), averaged for i u e o a with the long vowels
   // of a third (Abramson & Ren 1990, Table I). Short vowels share these postures. [i] is as far forward as this tract goes: its second resonance is 4% low.
   const thai=from('Jitwiriyanont 2019; Abramson & Ren 1990',[['i',[312,2389],1,8,16,120,0,0,0],['ɯ',[365,1484],0,2,16,97,1,0,0],['u',[368,821],0,7,15,75,2,0,3],['e',[446,2283],3,8,16,120,0,0,0],['ɤ',[488,1477],2,7,16,103,4,5,0],
@@ -162,6 +168,6 @@ const Vowels=(()=>{
   // Georgian vowels of one man from Tbilisi, in 30 nonsense words (Shosted & Chikovani 2006, Figure 6). The centers of the ellipses, read by
   // eye. The figure gives F1 and the distance from F1 to F2.
   const georgian=from('Shosted & Chikovani 2006',[['i',[324,2134],1,1,16,122,0,0,0],['ɛ',[408,1948],0,1,15,110,1,0,0],['ɑ',[697,1242],6,-1,12,73,3,5,0],['ɔ',[482,899],5,8,14,73,3,9,2],['u',[442,1013],2,5,12,75,2,4,3]]);
-  return {MODEL,HOLD,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  return {MODEL,HOLD,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

@@ -1,6 +1,6 @@
 # WORD/5 · From spelling to movement
 
-Type one English, German, Spanish, French, Portuguese, Italian, Polish, Russian, Greek, Georgian, Arabic, Navajo, Quechua, Māori, Yoruba, Swahili, Xhosa, Turkish, Finnish, Estonian, Thai, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *tradição*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
+Type one Arabic, Chinese, English, Estonian, Finnish, French, Georgian, German, Greek, Hawaiian, Hindi, Italian, Japanese, Korean, Māori, Navajo, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Thai, Turkish, Xhosa, or Yoruba word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *tradição*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -235,6 +235,37 @@ We compared the rules with the 277,093 words that both lists have, given the str
 
 No Russian speaker has checked these rules or listened to a word.
 
+**Hindi** uses spelling rules and a short list. Devanagari shows every sound but one: a consonant without a vowel sign has a short *a* [ə] after it, and that vowel is often silent.
+
+| Rule | Example |
+| --- | --- |
+| The short *a* is silent at the end of a word, except after most groups that end in *y v r l m n* | *घर* [ɡʱəɾ], *राष्ट्र* [ɾaːʃ.ʈɾə] |
+| Inside a word it is silent between two single consonants with a vowel on each side. We go from the end to the start | *लड़का* [ləɽ.kaː], *समझना* [sə.məd͡ʒʱ.naː] |
+| It stays before a last syllable with short *i* or *u*, and those two are long at the end of a word | *शक्ति* [ʃək.t̪iː] |
+| It is [ɛ] before *h* if no other vowel follows | *पहला* [pɛɦ.laː], *शहर* [ʃɛ.ɦɛɾ] |
+| The dot (anusvara) is a nasal made where the next stop is. Before other sounds, and after a long front or *o* vowel before a voiceless stop, the vowel is nasal | *ठंडा* [ʈʰəɳ.ɖaː], *मैं* [mɛ̃ː] |
+| *ज्ञ* is [ɡj], *ष* is [ʃ], and *ऋ* is [ɾɪ] | *ज्ञान* [ɡjaːn] |
+| *ज़ फ़* are [z f]. *क़ ख़ ग़* are read as plain [k kʰ ɡ] | *ज़मीन* [zə.miːn] |
+
+- The sounds follow Ohala ([1994](https://doi.org/10.1017/S0025100300004990)). The rule for the silent vowel is hers, and the exceptions to it are *ours*.
+- Compared with 30,348 spellings in [WikiPron](https://github.com/CUNY-CL/wikipron), a list made from Wiktionary, the rules give a listed pronunciation for 95.2%. We wrote the exceptions with the same list, so this is not an independent test. The other 1,469 words are taken from it, under CC BY-SA. `node text/build-hi.cjs` makes the file.
+- Most of these are words made of two parts, such as *लोकसभा*, where the vowel at the seam is silent, and forms in *-ओं*. A compound that is not in the list can come out wrong.
+- In fast speech *यह* and *वह* are [jeː] and [ʋoː]. Type the IPA for those.
+
+**Hawaiian** comes from its spelling, which shows every sound.
+
+| Rule | Example |
+| --- | --- |
+| The ʻokina is [ʔ], and a line over a vowel makes it long | *ʻōlelo* [ˌʔoːˈle.lo] |
+| *w* is [w] after *o* and *u*, and [v] elsewhere. Speakers vary | *Hawaiʻi* [haˈvai̯.ʔi] |
+| *ai ae ao au ei eu iu oi ou* are one syllable. So are *āi āe āo āu ēi ōu* | *ʻāina* [ˈʔaːi̯.na] |
+| The main stress falls on the syllable that holds the second beat from the end. A long vowel, or one that glides, has two beats | *aloha* [aˈlo.ha], *auwē* [ˌau̯ˈweː] |
+
+- The rules follow Parker Jones ([2018](https://doi.org/10.1017/S0025100316000438)). In longer words spelling does not show the weaker stresses, as in *ʻelemakule*, so we mark only those on long and gliding vowels, and on the first of two short ones right before the main stress.
+- Of 2,067 words in WikiPron, 2,062 have the same sounds, stress aside. Names with *r*, *s*, or *d* are refused.
+
+No speaker of Hindi or Hawaiian has checked these rules or listened to a word.
+
 **Turkish** comes from its spelling, for an Istanbul accent.
 
 | Rule | Example |
@@ -429,6 +460,24 @@ This is a fit too. Vowels later in the word are planned 1.3 times as long, and t
 | The same with breath | 74, 79, and 87 ms | 77, 82, and 77 |
 
 Everything else is *ours*: all lengths in Swahili, the other vowels of Xhosa and Quechua, most consonants, and the breath after *p t k* in Polish and Quechua. Plain [k͡ǁ] has more breath here than it should. In Zanzibar some Swahili stops have a puff of breath that the spelling does not show, and the model leaves it out. Jessen ([2002](https://doi.org/10.1159/000066068), abstract read) also reports long breath in Xhosa stops and clicks. A study of Polish that we know of could not be opened.
+
+**Hindi** has more measured lengths than most. All are from three men (Ohala & Ohala [1992](https://www.isca-archive.org/icslp_1992/ohala92_icslp.pdf)). Apart from the means in its text, we read them by eye from its plots.
+
+| Value (ms) | Measured | Model |
+| --- | --- | --- |
+| Long and short vowels in a word of one syllable | 182, 75 | 196, 89 |
+| First of two syllables: long, short, short before a long consonant | 120, 65, 53 | 137, 77, 65 |
+| Closure of *p t̪ ʈ k t͡ʃ* between vowels | 95, 80, 88, 83, 70 | 95, 79, 88, 83, 77 |
+| The same, long | 165, 166, 165, 148, 141 | 172, 155, 164, 160, 154 |
+| Closure of *t̪ʰ ʈʰ d̪ d͡ʒ n* | 67, 62, 69, 46, 79 | 66, 61, 68, 44, 79 |
+| The same, long | 142, 133, 136, 119, 145 | 142, 138, 146, 123, 156 |
+| Release to voice, *p t̪ ʈ k* | 17, 17, 9, 36 | 5, 11, 16, 35 |
+| The same with breath | 80, 78, 81, 98 | 80, 74, 83, 100 |
+| Vowel after a breathy stop, breath included | 225 to 243 | 225 |
+
+These are fits. The model keeps *p* shorter in breath than *ʈ*, which is the wrong order. In a breathy stop [bʱ d̪ʱ ɖʱ ɡʱ] the folds part by 2.5 mm from just before the release until 95 ms after it (*ours*). In [ʈ ɖ ɳ] the tip closes where it does in the [consonant chart](consonants.md)'s retroflex fricatives, and [ɽ] is a tap there. Last vowels, [b ɖ ɡ m ɳ] and the breathy stops have lengths of our choice. Stops at the end of a word are released here, but Ohala (1994) says that they often are not.
+
+**Hawaiian** *p* and *k* have 38 and 52 ms of breath in one speaker (Parker Jones 2018), and 37 and 50 in the model. In interviews with eight elders, stressed *ai au ei ou* in ordinary words last 125 to 155 ms (Kettig [2023](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2023/full_papers/798.pdf), Figure 4, by eye). In the model a word alone is slower, at 181. All other lengths are *ours*.
 
 **Russian** sets each length directly, and more of it is measured.
 
@@ -630,7 +679,7 @@ These are *ours*: syllables before the last are .7 as long, an open long vowel i
 
 `node tests/korean.cjs` checks 171 examples from the Standard Pronunciation, 19 with hidden tense consonants, the vowels, closures, and voicing of 8 words, and the values above. `node tests/portuguese.cjs` checks 53 spellings, the vowels, 12 words from start to sound, and the length of nasal vowels. `node tests/chinese.cjs` checks 20 pinyin spellings, that Zhuyin can spell every pinyin syllable we know, the vowels, 10 words from start to sound, the order of consonant, vowel, and tone, and the shape of each tone.
 
-`node tests/polish.cjs`, `node tests/russian.cjs`, `node tests/georgian.cjs`, `node tests/estonian.cjs`, `node tests/thai.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
+`node tests/polish.cjs`, `node tests/hindi.cjs`, `node tests/hawaiian.cjs`, `node tests/russian.cjs`, `node tests/georgian.cjs`, `node tests/estonian.cjs`, `node tests/thai.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
 
 `node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/arabic.cjs` checks Arabic spelling, lengths, and emphatic consonants. `node tests/italian.cjs` checks Italian spelling, that a sample of the list can be planned, the vowels, lengths, and pitch. `node tests/navajo.cjs` checks Navajo spelling, vowels, lengths, ejectives, and tones. `node tests/maori-yoruba.cjs` checks spelling, vowels, lengths, double stops, and pitch in those two languages. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
 
