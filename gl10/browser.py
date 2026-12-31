@@ -1,4 +1,4 @@
-"""Use the prosody lab as a person would: examples, focus, boundaries, typing, sound and the beat."""
+"""Use Prosody Studio as a person would: examples, focus, boundaries, typing, sound and the beat."""
 import wave
 from pathlib import Path
 
@@ -107,4 +107,4 @@ with sync_playwright() as pw:
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
     assert not errors, errors
     browser.close()
-print('PASS prosody lab: examples, focus, boundaries, typing, sound and the beat')
+print('PASS Prosody Studio: examples, focus, boundaries, typing, sound and the beat')

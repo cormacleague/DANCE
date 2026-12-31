@@ -1,4 +1,4 @@
-# Prosody lab
+# Prosody Studio
 
 GL-10. How speakers group words into phrases and put one word in focus, in Korean, French, English, and Spanish. The words of one language can take the prosody of another. It also has a demonstration of speech rhythm. Code: `text/phrase.js` (PHRASE/2), `gl10/rhythm.js` (RHYTHM/1), `gl10/`.
 

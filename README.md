@@ -22,7 +22,7 @@ Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue ca
 | [Gestural score editor](http://dance.cormacleague.com/gl06/) (GL-06) | Drag gestures along a timeline and compare the movements | [Clocks and scores](docs/clocks.md) |
 | [Gestural coordination](http://dance.cormacleague.com/gl05/) (GL-05) | Couple rhythmic clocks and see when each gesture begins | [Clocks and scores](docs/clocks.md) |
 | [Phrase boundaries](http://dance.cormacleague.com/gl02/) (GL-02) | Slow the speech clock near a phrase boundary | [Timing](docs/timing.md) |
-| [Prosody lab](http://dance.cormacleague.com/gl10/) (GL-10) | Group the words of a Korean, French, English, or Spanish sentence, put one in focus, give it the prosody of another language, and hear what equal stresses or syllables would sound like | [Prosody](docs/prosody.md) |
+| [Prosody Studio](http://dance.cormacleague.com/gl10/) (GL-10) | Group the words of a Korean, French, English, or Spanish sentence, put one in focus, give it the prosody of another language, and hear what equal stresses or syllables would sound like | [Prosody](docs/prosody.md) |
 | [Sharing the jaw](http://dance.cormacleague.com/gl03/) (GL-03) | See how the jaw serves the lips and the tongue tip at once, or push it | [Jaw sharing](docs/sharing.md) |
 | [Articulatory setting](http://dance.cormacleague.com/gl07/) (GL-07) | See measured French and English resting postures, simulate a pause, and test an explanation | [Setting](docs/setting.md) |
 | [EMA recording viewer](http://dance.cormacleague.com/scope/) | Explore your own articulography file. It stays on your device | [Measuring](docs/measuring.md) |
@@ -85,7 +85,8 @@ DANCE is independent of TaDA and Haskins Laboratories. It contains no TaDA code 
 
 | Folder | Contents |
 | --- | --- |
-| `gl01` to `gl09`, `scope` | One folder per experiment, plus the recording viewer. Checks sit beside the code |
+| `gl01` to `gl10`, `scope` | One folder per tool or experiment, plus the recording viewer. Checks sit beside the code |
+| `nav.js`, `experiments` | The [navigation bar](docs/design.md#navigation) and the list of experiments |
 | `engine`, `core` | Score engine, oscillator planner, airflow model, and example files |
 | `text` | Spelling to IPA, the English dictionary, and the timing rules for words |
 | `audio` | Sound synthesis, and the rules that turn air pressure into noise and voicing |
