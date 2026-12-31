@@ -285,6 +285,63 @@ The Yoruba references are the means of four men who speak Standard Yoruba (Przez
 
 This is a fit, not a prediction. The study measured the first vowel of a word, and Standard Yoruba words do not start with [u]. Our target for it starts from four men who speak the Àkùrẹ́ dialect (Figures 4.1 to 4.4). Their mean, about 343 and 764 Hz, was lowered in F1 by the same factor by which their [i] lies above the Standard one. Nasal vowels use the oral postures with the nose open, because we found no measurements of them.
 
+## Polish and Quechua vowels
+
+These postures serve [typed words](text.md) and are not on the chart. The Polish references are for men. All but [ɔ] are quoted in Balas ([2009](https://doi.org/10.2478/v10015-009-0009-2), section 3.4), which does not name the study there and says that it had few speakers. It gives no usable value for a rounded [ɔ], so that one is from Wierzchowska (1980), as listed in Cęcelewski & Gendrot ([2025](https://doi.org/10.21437/HSCR.2025-10), Table 3). We have not read Wierzchowska.
+
+| Vowel | Reference F1, F2 | Model |
+| --- | --- | --- |
+| i | 261, 2280 | 261, 2283 |
+| ɨ | 389, 1984 | 389, 1986 |
+| ɛ | 537, 1862 | 537, 1862 |
+| a | 726, 1346 | 726, 1347 |
+| ɔ | 500, 1000 | 500, 999 |
+| u | 360, 787 | 359, 787 |
+
+The Quechua references are for five Bolivian men (Holliday & Martin [2017](https://doi.org/10.1017/S0025100317000512)). The paper gives a statistical model, not a table of means, so we added up its terms for men after plain stops (Tables 4 and 5). [e] and [o] are *i* and *u* next to a uvular consonant. *a* also changes there, by about 40 Hz in F1 and 110 in F2, and we leave that out.
+
+| Vowel | Reference F1, F2 | Model |
+| --- | --- | --- |
+| a | 654, 1514 | 653, 1514 |
+| i | 385, 1874 | 385, 1872 |
+| u | 408, 1041 | 408, 1041 |
+| e | 515, 1670 | 515, 1668 |
+| o | 539, 1015 | 540, 1015 |
+
+These are fits, not predictions. Swahili and Xhosa use the postures of the chart, because we found no measurements of men that we could read.
+
+## Estonian vowels
+
+These postures serve [typed words](text.md) and are not on the chart. The references are five men reading sentences (Meister & Meister [2011](https://www.isca-archive.org/interspeech_2011/meister11_interspeech.pdf), Table 2), averaged over all three lengths.
+
+| Vowel | Reference F1, F2 | Model |
+| --- | --- | --- |
+| i | 297, 2113 | 296, 2122 |
+| y, spelled ü | 304, 1654 | 304, 1653 |
+| u | 339, 693 | 339, 693 |
+| e | 443, 1815 | 444, 1811 |
+| ø, spelled ö | 416, 1533 | 416, 1533 |
+| ɤ, spelled õ | 424, 1289 | 425, 1291 |
+| o | 444, 818 | 444, 817 |
+| æ, spelled ä | 595, 1490 | 595, 1489 |
+| ɑ, spelled a | 588, 1109 | 587, 1108 |
+
+This is a fit, not a prediction. Short vowels lie a little nearer the middle than long ones, by less than 1 Bark in read speech, which the model leaves out.
+
+## Georgian vowels
+
+These postures serve [typed words](text.md) and are not on the chart. The references are one man from Tbilisi saying 30 nonsense words (Shosted & Chikovani [2006](https://doi.org/10.1017/S0025100306002659), Figure 6). The figure shows F1 against the distance from F1 to F2, with an ellipse for each vowel. We read the centers by eye.
+
+| Vowel | Reference F1, F2 | Model |
+| --- | --- | --- |
+| i | 324, 2134 | 324, 2133 |
+| ɛ | 408, 1948 | 409, 1946 |
+| ɑ | 697, 1242 | 697, 1244 |
+| ɔ | 482, 899 | 481, 900 |
+| u | 442, 1013 | 442, 1013 |
+
+This is a fit, not a prediction. For this man [ɔ] and [u] overlap, and one speaker cannot stand for a language.
+
 ## Turkish and Finnish vowels
 
 Eight postures serve Turkish [typed words](text.md) and eight serve Finnish ones. They are not on the chart. The Turkish ones are fitted to ten men (Malkoç [2009](https://dergipark.org.tr/en/download/article-file/780177), Table 1), in short syllables read aloud.

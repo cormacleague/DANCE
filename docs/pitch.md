@@ -99,6 +99,26 @@ Two gestures do this, both timed with the stressed vowel. The first raises pitch
 
 **Māori** pitch rises on the stressed syllable and falls after it. Statements are described with a high peak on the main stress and a fall to low (Biggs, Bauer, and de Lacy, in Thompson and others [2011](https://www.isca-archive.org/interspeech_2011/thompson11_interspeech.html)). We found no measured sizes, so +2.5 and −3 semitones are *ours*. That study also found that the peak was often somewhere else in the phrase.
 
+**Quechua** pitch rises on the stressed syllable and falls after it. O'Rourke ([2009](https://doi.org/10.1017/S0025100309990144)) recorded four men from Cuzco reading statements. We use the last word of the sentence. Its peak always came inside the stressed syllable, 50 to 85 ms before the syllable ended, 69 on average. The rise was 1.9 to 4.1 semitones, 2.7 on average, and the fall to the end 2.9 to 8.6, 5.8 on average, read by eye from Figure 21. The model gives 69 ms, 2.5, and 5.5 over six words. That is a fit. We have read the pages with these results, not the whole paper.
+
+**Polish** pitch rises on the stressed syllable and then falls. Studies reviewed by Oliver & Grice ([2003](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2003/papers/p15_2027.pdf)) agree that pitch marks the main stress. The sizes, +3 and −3 semitones, and the time of the peak are *ours*. In a word that begins with four consonants the peak is timed from the vowel.
+
+**Georgian** pitch rises on the first syllable and falls to the end. In words said alone, one speaker had a peak there, 2.64 semitones up on average (Selmer 1935, as cited by Borise [2019](https://lnborise.github.io/assets/Borise_PDA_GeorgianStress.pdf)). The model gives 2.62 over six words, which is a fit. The last fall is low in statements (Vicenik & Jun 2014, as cited by Borise), and its size, −3, is *ours*. Inside a sentence Georgian sounds different: most words start low and end high. The model does not do sentences in Georgian.
+
+**Swahili** pitch rises on the last syllable but one and then falls. The sizes, +2.5 and −3 semitones, are *ours*.
+
+**Xhosa** has high and low tones, 4 semitones apart as in Navajo (*ours*), and falling ones. They sound only if you type them, because the spelling leaves them out. Without them pitch falls from the long vowel to the end by about 4 semitones (*ours*). A consonant with slack voice, such as *bh*, makes its syllable start 1.5 semitones lower. That such consonants lower pitch is well known. The size is *ours*.
+
+**Estonian** pitch helps to tell long from overlong. In short and long words it rises through the stressed vowel, peaks near its end, and falls after it. In overlong words the peak comes in the first third (Mihkla & Kalvik [2011](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2011/OnlineProceedings/RegularSession/Mihkla/Mihkla.pdf)). The model peaks at 81%, 80%, and 31% of the first vowel in *tada* and the same with [ɑː] and [ɑːː].
+
+| Fall inside an overlong vowel | Semitones |
+| --- | --- |
+| Measured in fluent speech (Mihkla & Kalvik) | 3.1 |
+| Contour made for a listening test (Meister & Meister [2012](https://www.isca-archive.org/interspeech_2012/meister12_interspeech.pdf)) | 3.6 |
+| Model | 2.8 |
+
+The rise of about 3.5 and the end 4.5 below the start also follow that contour, from 130 to 160 to 100 Hz. The model was set to match these. In a word such as *katte*, where the consonant is overlong, the fall begins inside the short vowel and goes on through the closure (*ours*).
+
 **Finnish** pitch rises over the first beat of the word and falls over the second, whatever syllables those are. Suomi and others ([2001](https://journals.lub.lu.se/LWPL/article/view/2391)) measured this for accented words. So pitch falls in the second syllable of *tuli* but already inside the first vowel of *tuuli*. We set the timing from their text and Figures 1 and 2. The figures give changes in hertz without a starting value, so the sizes, +2 and −4.5 semitones, are *ours*.
 
 **French** has no word stress. Pitch is high on the syllable before the last and falls over the last one, the pattern that Jun & Fougeron ([2002](https://sunahjun.humspace.ucla.edu/pdf/Probus-French.pdf)) describe for the end of a statement. The sizes, +2 and −4 semitones, are *ours*.

@@ -34,7 +34,7 @@ const TractRun=(()=>{
       if(f.tightest.raw<frames[tight].tightest.raw)tight=t;
     });
     rows.forEach((r,t)=>q.set(r.q,t*m));
-    const {air}=run,flat=o=>Object.fromEntries(Object.entries(o).map(([k,x])=>[k,Array.isArray(x)?Float64Array.from(x):x]));
+    const {air}=run,flat=o=>Object.fromEntries(Object.entries(o).map(([k,x])=>[k,Array.isArray(x)&&typeof x[0]!=='object'?Float64Array.from(x):x]));
     return {score:run.score,every:run.every,sections:n,gap:run.gap,rest:run.rest,last:run.last,peak:run.peak,ticks:run.ticks,tight,count,
       cell,kind,mark,pose,slits:Float64Array.from(slits),from,q,tune:run.air?tuneOf(run):null,
       ...(air&&{air:{can:air.can,mouth:Float64Array.from(air.mouth),flow:flat(air.flow)}})};

@@ -66,6 +66,7 @@ body .site-foot{padding:0 20px 30px}
 /* Panels: readings that open as needed. */
 .panel{border-top:1px solid var(--grid)}.panel>summary{padding:8px 0;font-size:14px;font-weight:650}.panel[open]>summary{padding-bottom:4px}
 .view .panel{margin-top:2px}.read .panel{margin:0 0 10px;border-bottom:1px solid var(--grid)}#moving .panel{margin-top:12px}
+#sources{font-size:13px;line-height:1.45;overflow-wrap:anywhere}#sources p{margin:0 0 8px}#sources dl{display:block;margin:0 0 8px}#sources dt{font-weight:650;color:var(--ink);text-align:left}#sources dd{margin:0 0 7px;text-align:left;color:inherit;font-weight:400}
 .panel>summary:hover{color:var(--accent)}
 .axis{position:relative}#lanes{user-select:none}#ticks{height:22px;font-size:12px}
 .lane{display:grid;grid-template-columns:84px minmax(0,1fr) 10px;border-bottom:1px solid var(--grid)}.lane>span{font-size:12px;align-self:center}

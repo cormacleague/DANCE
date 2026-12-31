@@ -1,0 +1,140 @@
+'use strict';
+// What the model of each language is based on, for the panel beside the tract. Links are written as [text](address).
+// The full account, with every number, is in docs/text.md, docs/vowels.md and docs/pitch.md. "Ours" means a value we chose.
+const LanguageSources=(()=>{
+  const chart='The postures of the [vowel chart](../gl08/index.html), set from reference values for a man’s voice (Catford 2001, as listed in [Wikipedia](https://en.wikipedia.org/wiki/Formant)). They are not measurements of this language.';
+  return {
+    en:{voice:'General American.',rows:[
+      ['Sounds','[CMU Pronouncing Dictionary](https://github.com/cmusphinx/cmudict).'],
+      ['Vowels','American men for *bit*, *bat*, and *book* ([Peterson & Barney 1952](https://doi.org/10.1121/1.1906875)). The rest are from the [vowel chart](../gl08/index.html).'],
+      ['Timing','Stressed and unstressed syllables of ten Americans ([Zhang, Nissen & Francis 2008](https://doi.org/10.1121/1.2902165)).'],
+      ['Pitch','Time of the peak from [Grabe 1998](https://www.phon.ox.ac.uk/files/people/grabe/thesis.html), size from [Eriksson & Heldner 2015](https://www.isca-archive.org/interspeech_2015/eriksson15_interspeech.html).']],
+      ours:'How far apart consonants in a cluster start, and how long most consonants last.'},
+    de:{voice:'Standard German.',rows:[
+      ['Sounds','[German Wiktionary](https://de.wiktionary.org).'],
+      ['Vowels','Twelve recordings of men reading ([Pätzold & Simpson 1997](https://www.ipds.uni-kiel.de/kjk/pub_exx/aipuk32/mpas.pdf)).'],
+      ['Timing','Stress from [Samlowski, Möbius & Wagner 2014](https://www.coli.uni-saarland.de/~moebius/documents/samlowski_etal_2014_fpsyg-05-00500.pdf). Long and short vowels from Hoole & Mooshammer 2002, known only through later work.'],
+      ['Pitch','Time of the peak from [Grabe 1998](https://www.phon.ox.ac.uk/files/people/grabe/thesis.html).']],
+      ours:'The size of the pitch rise, which is the English one.'},
+    es:{voice:'A general Latin American accent.',rows:[
+      ['Sounds','Spelling rules, written by us.'],['Vowels',chart],
+      ['Timing','English stress ratio ([Zhang, Nissen & Francis 2008](https://doi.org/10.1121/1.2902165)). Weaker vowels without stress from ten speakers ([Bland 2016](https://vtechworks.lib.vt.edu/server/api/core/bitstreams/8a24097a-96a8-415b-bf81-66d24f3bed52/content)).'],
+      ['b d g','One target just past contact ([Parrell 2011](https://doi.org/10.1515/labphon.2011.016)).'],
+      ['Pitch','Two men saying single words ([Yao 2014](https://doi.org/10.3989/loquens.2014.011)).']],
+      ours:'Using English timing for Spanish, and extending the account of *b* to *d* and *g*.'},
+    fr:{voice:'Standard French.',rows:[
+      ['Sounds','[Lexique](http://www.lexique.org) dictionary.'],['Vowels',chart],
+      ['Nasal vowels','MRI and sound from four Belgian speakers ([Delvaux 2007](https://hdl.handle.net/20.500.12907/11641)).'],
+      ['Timing','The long last syllable from [Kehoe 2022](https://doi.org/10.1177/00238309211030312).'],
+      ['Pitch','The pattern of [Jun & Fougeron 2002](https://sunahjun.humspace.ucla.edu/pdf/Probus-French.pdf).']],
+      ours:'The size of the pitch movements.'},
+    pt:{voice:'São Paulo, Brazil.',rows:[
+      ['Sounds','Spelling rules, with open and close *e o* from Wiktionary, through [WikiPron](https://github.com/CUNY-CL/wikipron).'],
+      ['Vowels','Ten men from São Paulo ([Escudero and others 2009](https://doi.org/10.1121/1.3180321)). Nasal ones from five men from Florianópolis ([Seara 2000](https://fonapli.paginas.ufsc.br/files/2020/04/Tese_Izabel_Seara.pdf)).'],
+      ['Timing','Longer nasal vowels from Seara. Stress as in English, which lies between two Brazilian measurements she gives.'],
+      ['Pitch','Word lists in [Barbosa and others 2013](https://www.isca-archive.org/interspeech_2013/barbosa13_interspeech.html).']],
+      ours:'When the nose opens and closes.'},
+    it:{voice:'Standard Italian.',rows:[
+      ['Sounds','Spelling rules, with stress and open vowels from [Wiktionary](https://kaikki.org/dictionary/Italian/).'],
+      ['Vowels','Five men on television news (Albano Leoni and others 1995), read from a chart in [Kenstowicz](http://lingphil.mit.edu/papers/kenstowicz/kenstowicz-2.pdf).'],
+      ['Timing','Single and long consonants of six speakers ([Di Benedetto & De Nardis 2020](https://arxiv.org/abs/2005.06959)).'],
+      ['Pitch','Time of the peak from three speakers in Pisa ([Gili Fivela 2002](https://mail.sprosig.org/sp2002/pdf/gili.pdf)).']],
+      ours:'The size of the pitch movements, and vowels without stress.'},
+    pl:{voice:'Standard Polish.',rows:[
+      ['Sounds','Spelling rules, written by us from general descriptions such as [Polish phonology](https://en.wikipedia.org/wiki/Polish_phonology).'],
+      ['Vowels','Men’s values quoted by [Balas 2009](https://doi.org/10.2478/v10015-009-0009-2). [ɔ] is from Wierzchowska 1980, quoted by [Cęcelewski & Gendrot 2025](https://doi.org/10.21437/HSCR.2025-10).'],
+      ['Timing','Stressed vowels are 1.2 times as long (Nowak 2006, seen only in search results).'],
+      ['Pitch','Studies agree that pitch marks the main stress, as reviewed by [Oliver & Grice 2003](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2003/papers/p15_2027.pdf).']],
+      ours:'The size and time of the pitch movements, breath after *p t k*, and how four consonants in a row are timed.'},
+    el:{voice:'Standard Modern Greek.',rows:[
+      ['Sounds','Spelling rules, written by us.'],['Vowels',chart],
+      ['Timing','Length and size of vowels without stress ([Christodoulidou, Nicolaidis & Stamovlasis 2023](https://doi.org/10.21437/Interspeech.2023-995)).'],
+      ['Pitch','The pattern of [Baltazani 2003](https://www.isca-archive.org/eurospeech_2003/baltazani03_eurospeech.html).']],
+      ours:'The size of the pitch movements, which is the English one.'},
+    ar:{voice:'Standard Arabic, with vowels from Cairo.',rows:[
+      ['Sounds','Spelling rules, and Wiktionary for words without vowel marks, through [WikiPron](https://github.com/CUNY-CL/wikipron).'],
+      ['Vowels','Six speakers from Cairo ([Norlin 1984](https://journals.lub.lu.se/LWPL/article/view/16927)).'],
+      ['Timing','Vowels from Norlin. Long consonants from four Libyan speakers ([Issa 2023](https://www.isca-archive.org/interspeech_2023/issa23_interspeech.html)). Breath after *t* and *ṭ* from [Abudalbuh 2011](https://journals.ku.edu/kwpl/article/view/17445).'],
+      ['Pitch','Egyptian Arabic ([Hellmuth 2006](https://www.sfb632.uni-potsdam.de/downloads/publications/D2_Hellmuth%202006.pdf), [2007](https://eprints.whiterose.ac.uk/43996/)).']],
+      ours:'Mixing several countries in one voice, and the time of the pitch peak.'},
+    nv:{voice:'Navajo (Diné Bizaad).',rows:[
+      ['Sounds','Spelling rules. The spelling shows every sound, tone, and length.'],
+      ['Vowels','Seven women (McDonough, Ladefoged & George 1993, as listed in [Wikipedia](https://en.wikipedia.org/wiki/Navajo_phonology)), lowered to a man’s range.'],
+      ['Timing','Vowels of 15 speakers ([Zhang 2001](https://roa.rutgers.edu/files/452-0701/452-0701-ZHANG-0-0.PDF)). Breath and ejectives from McDonough & Ladefoged 1993, as listed by [Palakurthy](https://par.nsf.gov/servlets/purl/10090186).'],
+      ['Tones','[McDonough 2019](https://www.sas.rochester.edu/cls/assets/pdf/working/fall-19/5mcdonoughthirdpaper.pdf), read by eye.']],
+      ours:'The lengths of closures, and how much women’s vowels were lowered.'},
+    ka:{voice:'Standard Georgian.',rows:[
+      ['Sounds','Spelling rules, written by us from [Shosted & Chikovani 2006](https://doi.org/10.1017/S0025100306002659) and [Wikipedia](https://en.wikipedia.org/wiki/Georgian_language).'],
+      ['Vowels','One man from Tbilisi (Shosted & Chikovani), read by eye.'],
+      ['Groups of consonants','Three speakers, with sensors on the tongue and lips ([Crouch and others 2023](https://doi.org/10.1017/S0025100323000026)). Each consonant lets go before the next one forms. The vowel is linked only to the last one, as in their [study of 2022](https://doi.org/10.21437/SpeechProsody.2022-44).'],
+      ['Breath','*p t k* in twelve speakers ([Beguš 2020](https://gbegus.github.io/assets/pdf/BegusCaucasian.pdf)). Ejectives in five ([Vicenik 2008](https://escholarship.org/uc/item/63t1324h)).'],
+      ['Vowel length','The first vowel in words said alone ([Crouch and others 2023](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2023/full_papers/613.pdf)), and the pattern of the rest from [Borise 2019](https://lnborise.github.io/assets/Borise_PDA_GeorgianStress.pdf).'],
+      ['Pitch','A peak on the first syllable, 2.6 semitones up, in one speaker (Selmer 1935, as cited by Borise).']],
+      ours:'The lengths of consonants, the size of the last fall, breath in *ts* and *ch*, and how groups inside a word are split.'},
+    qu:{voice:'Based on Bolivian and Cuzco Quechua: sounds and vowels from Bolivia, pitch from Cuzco, Peru.',rows:[
+      ['Sounds','Spelling rules, written by us. *q* follows eight Bolivian speakers ([Gallagher 2022](https://doi.org/10.1017/S0025100322000135)): often a voiced [ʁ] between vowels.'],
+      ['Vowels','Five Bolivian men ([Holliday & Martin 2017](https://doi.org/10.1017/S0025100317000512)). *i* and *u* are lower next to *q*, as in their study.'],
+      ['Ejectives','Twelve speakers from Cochabamba, Bolivia (Gallagher & Whang, manuscript, 2013), read by eye.'],
+      ['Pitch','Four men from Cuzco ([O’Rourke 2009](https://doi.org/10.1017/S0025100309990144)). Sizes are read by eye.']],
+      ours:'Breath after plain and aspirated stops, the lengths of most sounds, and combining two countries in one voice.'},
+    mi:{voice:'Two men born about 1885, except that *wh* is today’s [f].',rows:[
+      ['Sounds','Spelling rules. Stress as described in [Thompson and others 2011](https://www.isca-archive.org/interspeech_2011/thompson11_interspeech.html).'],
+      ['Vowels and timing','The same two men ([Maclagan and others 2004](https://nzlingsoc.org/wp-content/uploads/2024/01/TR47MaclaganEtAl.pdf)).'],
+      ['Pitch','A high peak on the stress, then a fall (Thompson and others).']],
+      ours:'The size of the pitch movements, and which vowels glide together.'},
+    yo:{voice:'Standard Yoruba.',rows:[
+      ['Sounds','Spelling rules. The spelling shows every sound and tone.'],
+      ['Vowels','Four men ([Przezdziecki 2005](https://zenodo.org/records/3967375)), read by eye. [u] is adjusted from another dialect.'],
+      ['Timing','The first vowel of a word, for one man in the same study.'],
+      ['Tones','A man and a woman ([Shittu 2022](https://al-kindipublisher.com/index.php/ijllt/article/view/4220)).']],
+      ours:'The lengths of all later vowels and of the consonants.'},
+    sw:{voice:'Standard Swahili, as spoken in Tanzania and Kenya.',rows:[
+      ['Sounds','Spelling rules, written by us from general descriptions such as [Swahili](https://en.wikipedia.org/wiki/Swahili_language). *b d j g* are implosives except after a nasal, as in four of five speakers ([study of 2019](https://doi.org/10.1121/1.5102013), abstract read).'],
+      ['Vowels',chart],
+      ['Breath','After *p t k*, men from Mombasa, Nairobi, and Iringa ([Alsamaani 2021](https://ucalgary.scholaris.ca/server/api/core/bitstreams/2ad6082d-6ba6-4634-89a3-2aa50012a9ee/content)).']],
+      ours:'All lengths, and the size of the pitch rise on the last syllable but one.'},
+    xh:{voice:'Standard Xhosa of South Africa.',rows:[
+      ['Sounds','Spelling rules, written by us from the table in [Wikipedia](https://en.wikipedia.org/wiki/Xhosa_language). Tones are not in the spelling, but you can type them.'],
+      ['Vowels',chart],
+      ['Clicks','The [consonant chart](../gl09/index.html) model. The closures last as long as in Zulu, a close relative ([Thomas-Vilakati 2010](https://www.ucpress.edu/flyer/books/coproduction-and-coarticulation-in-isizulu-clicks/paper), seen only in search results).'],
+      ['Breath','After stops and clicks, one speaker of Zulu ([Midtlyng 2011](https://www.lingref.com/cpp/acal/40/paper2569.pdf)). For Xhosa itself, [Jessen 2002](https://doi.org/10.1159/000066068) also reports long breath, abstract read.'],
+      ['Timing','A long vowel before the last syllable (Bloom Ström 2022, cited in a [later study](https://doi.org/10.1515/zfs-2023-2013)).']],
+      ours:'The sizes of the tones, how much slack voice lowers pitch, and the pressure in a click, which is set and not computed.'},
+    tr:{voice:'Istanbul.',rows:[
+      ['Sounds','Spelling rules, written by us.'],
+      ['Vowels','Ten men ([Malkoç 2009](https://dergipark.org.tr/en/download/article-file/780177)).'],
+      ['Timing and pitch','Five speakers ([Pycha 2006](https://linguistics.berkeley.edu/phonlab/documents/2006/Pycha_UCPLAR2006.pdf)). Breath after *p t k* from 30 speakers ([Öğüt and others 2006](https://acikerisim.ege.edu.tr/items/d795c70a-15f2-4c36-8241-a781c44596a0/full), abstract read).']],
+      ours:'The lengths of consonants, and a pitch that stays high to the end.'},
+    fi:{voice:'Standard Finnish.',rows:[
+      ['Sounds','Spelling rules, written by us.'],
+      ['Vowels','Four to ten speakers for each vowel ([Eerola & Savela 2012](https://kirj.ee/public/Linguistica_Uralica/2012/issue_3/ling-2012-3-200-208.pdf)), lowered by 8%.'],
+      ['Timing','[Isei-Jaakkola 2003](https://www.isca-archive.org/eurospeech_2003/iseijaakkola03_eurospeech.html), [Doty and others 2007](https://www.isca-archive.org/interspeech_2007/doty07_interspeech.html), and [Suomi 2006](https://journals.lub.lu.se/LWPL/article/view/2313).'],
+      ['Pitch','The timing in [Suomi and others 2001](https://journals.lub.lu.se/LWPL/article/view/2391).']],
+      ours:'The 8%, and the size of the pitch movements.'},
+    et:{voice:'Standard Estonian.',rows:[
+      ['Sounds','Spelling rules, written by us.'],
+      ['Vowels','Five men ([Meister & Meister 2011](https://www.isca-archive.org/interspeech_2011/meister11_interspeech.pdf)).'],
+      ['Three lengths','Ten speakers reading sentences. Vowels as in *sada, saada* from [Meister & Meister 2012](https://www.isca-archive.org/interspeech_2012/meister12_interspeech.pdf), and consonants as in *kade, kate, katte* from [2013](https://www.isca-archive.org/interspeech_2013/meister13_interspeech.pdf).'],
+      ['Pitch','A peak at the end of a short or long vowel, and in the first third of an overlong one ([Mihkla & Kalvik 2011](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2011/OnlineProceedings/RegularSession/Mihkla/Mihkla.pdf)).'],
+      ['Stress','On the first syllable, and a weaker one on every second syllable after it ([Lippus and others 2014](https://www.isca-archive.org/speechprosody_2014/lippus14_speechprosody.pdf)).']],
+      ours:'The third syllable, weaker syllables, an overlong consonant before another one, and which long vowels mark a loan or a compound.'},
+    ja:{voice:'Tokyo.',rows:[
+      ['Sounds','Readings and pitch from [Kanjium](https://github.com/mifunetoshiro/kanjium).'],
+      ['Vowels','Four men ([Nishi and others 2008](https://doi.org/10.1121/1.2931949)).'],
+      ['Timing','The length of a beat from [Lee 2015](https://discovery.ucl.ac.uk/id/eprint/1470249/1/Submmission.pdf), closures from [Hirata & Amano 2010](https://www.isca-archive.org/interspeech_2010/hirata10_interspeech.pdf).'],
+      ['Pitch','The size and speed of the fall from Lee.']],
+      ours:'The length of the last vowel, and how much consonants shorten.'},
+    ko:{voice:'Seoul.',rows:[
+      ['Sounds','The rules of the [Standard Pronunciation](https://ko.wikisource.org/wiki/표준어_규정) of 1988.'],
+      ['Vowels','Male speakers, read by eye from [Han & Kim 2014](https://doi.org/10.13064/KSSS.2014.6.1.031).'],
+      ['Timing','Breath in men born in the 1990s ([Byun 2016](https://doi.org/10.13064/KSSS.2016.8.1.025)). Last vowels from [Jun 2014](https://linguistics.ucla.edu/people/jun/papers%20in%20pdf/JUN-JKL14-FINAL.pdf).'],
+      ['Pitch','The pattern of Jun, with a size from [Choi and others 2020](https://doi.org/10.1371/journal.pone.0240682).']],
+      ours:'The size of the pitch movements after the first syllable.'},
+    zh:{voice:'Standard Chinese.',rows:[
+      ['Sounds','[CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict) for characters. Pinyin shows the rest.'],
+      ['Vowels','Ten men ([Zee & Lee 2001](https://doi.org/10.21437/Eurospeech.2001-169)).'],
+      ['Tones and timing','Eight men saying *ma* ([Xu 1997](https://discovery.ucl.ac.uk/id/eprint/1561943/)). The order of consonant, vowel, and tone follows Gao 2008, as reviewed by [Yi 2014](https://zenodo.org/records/3726818).']],
+      ours:'The pitch of syllables without a tone, and the length of endings.'}
+  };
+})();
+if(typeof module!=='undefined')module.exports=LanguageSources;
