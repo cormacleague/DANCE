@@ -136,7 +136,7 @@ const TractLink=(()=>{
   // around them. Gliding sounds take the whole postures of the consonant chart (docs/consonants.md).
   const CHANNEL=30, HOLD=1000, SWIFT=80, BEAT=36;
   // Spanish /b d ɡ/ aim 0.5 mm past contact (Parrell 2011). Held long, they close. Between vowels they are too short to.
-  const SOFT=.5, SOFT_PARTS={S2_dental:'dental',S2_velar:'velar'}, soft={'β̞':'b','ð̞':'d','ɣ̞':'ɡ'}, FIRM=Object.fromEntries(['alveolar','velar'].map(k=>{
+  const NEAR=.6, SOFT=.5, SOFT_PARTS={S2_dental:'dental',S2_velar:'velar'}, soft={'β̞':'b','ð̞':'d','ɣ̞':'ɡ'}, FIRM=Object.fromEntries(['alveolar','velar'].map(k=>{
     const open=gapFor(places[k].at,VOICED,0);return [k,1+(open+SOFT)/(open-LIGHT)]})); // The same target for the parts of a full stop.
   const stops={t:'alveolar',d:'alveolar',n:'alveolar',k:'velar','ɡ':'velar','ŋ':'velar','ɲ':'palatal',c:'palatal','ɟ':'palatal','ɴ':'uvular'};
   const glides={
@@ -173,6 +173,8 @@ const TractLink=(()=>{
       return [...Array.from({length:2*n},(_,i)=>({...part(id,(i%2?'open':'close')+(1+(i>>1)),'S1_lateral',i%2?-.6:3,on+i*long/(2*n),on+(i+1)*long/(2*n),1,150),ramp:2})),...pulls(id,{place:'alveolar'},on,off)];
     }
     if(f)return fricative(id,symbol,on,off);
+    // The lip nears the teeth as for /v/, but stops short of the narrow gap that makes noise (ours).
+    if(symbol==='ʋ')return fricative(id,'v',on,off).map(g=>g.task==='S1_labiodental'?{...g,target:NEAR}:g);
     if(!c)throw RangeError('No gestures yet for /'+symbol+'/');
     // An affricate, squeezed to fit. Both halves shorten alike.
     // `wait` holds the closure longer first, as in a long consonant.
@@ -180,7 +182,7 @@ const TractLink=(()=>{
     return affricate(id,symbol,0).map(g=>({...g,on:at(g.on),off:at(g.off)}));
   }
   // Every sound a score can hold. Saved files name a sound by its place in this list, so new ones go at the end.
-  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol),'ʔ'];
+  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol),'ʔ','ʋ'];
   // Add pitch to a score that has none.
   function withPitch(score){
     const s=structuredClone(score);

@@ -87,6 +87,10 @@ Two gestures do this, both timed with the stressed vowel. The first raises pitch
 - **Before the stress** pitch stays at the chosen frequency, and it starts to rise 60 ms early (*ours*). The German size is the English one (*ours*).
 - **After the stress** Portuguese vowels are too level. Barbosa and others measured a standard deviation of 1.3 semitones there, and the model gives about 0.2.
 
+**Turkish** pitch rises on the stressed syllable. Pycha ([2006](https://linguistics.berkeley.edu/phonlab/documents/2006/Pycha_UCPLAR2006.pdf)) recorded five speakers. With stress on the last syllable, its peak was 17% above the vowel before, or 2.7 semitones, and pitch stayed nearly level to the end. With earlier stress the difference was 36%, or 5.3 semitones, and pitch then fell sharply. The model gives 2.6 and about 5. Both were fitted. Her words stood inside a sentence. A word said alone may fall at its end, and the model leaves that out.
+
+**Finnish** pitch rises over the first beat of the word and falls over the second, whatever syllables those are. Suomi and others ([2001](https://journals.lub.lu.se/LWPL/article/view/2391)) measured this for accented words. So pitch falls in the second syllable of *tuli* but already inside the first vowel of *tuuli*. We set the timing from their text and Figures 1 and 2. The figures give changes in hertz without a starting value, so the sizes, +2 and −4.5 semitones, are *ours*.
+
 **French** has no word stress. Pitch is high on the syllable before the last and falls over the last one, the pattern that Jun & Fougeron ([2002](https://sunahjun.humspace.ucla.edu/pdf/Probus-French.pdf)) describe for the end of a statement. The sizes, +2 and −4 semitones, are *ours*.
 
 ## Limits

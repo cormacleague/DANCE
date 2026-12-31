@@ -114,6 +114,12 @@ const Vowels=(()=>{
   const brazilian=[...from('Escudero et al. 2009',[['i',[285,2198],-1,6,14,117,0,0,0],['e',[357,2028],1,8,16,110,0,0,0],['ɛ',[518,1831],0,-3,7,121,0,3,0],['a',[683,1329],4,-1,11,76,0,6,0],
     ['ɔ',[532,927],5,-3,13,79,12,7,3],['o',[372,804],4,7,14,81,7,10,3],['u',[310,761],3,8,14,74,4,10,3]]),
     ...from('Seara 2000',[['ɐ\u0303',[560,1321],0,-3,10,81,1,4,0],['e\u0303',[502,2038],4,8,16,108,0,0,0],['i\u0303',[277,2362],0,8,15,121,0,0,0],['o\u0303',[488,786],6,0,14,77,10,10,3],['u\u0303',[269,718],2,8,15,86,1,9,3]])];
-  return {MODEL,HOLD,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  // Turkish vowels, fitted to ten men (Malkoç 2009, Table 1), and Finnish long vowels, fitted to Eerola & Savela (2012, Table 3),
+  // turned from mel into Hz and lowered by 8%, because the group is not said to be men only (ours).
+  const turkish=from('Malkoç 2009',[['i',[306,2111],-1,4,14,115,0,0,0],['y',[324,1799],-1,4,11,124,0,3,1],['ɯ',[396,1500],0,3,15,95,0,0,0],['u',[379,931],4,7,16,97,6,10,3],
+    ['e',[470,1866],-1,8,7,109,0,0,0],['ø',[466,1511],2,-2,11,117,0,3,3],['o',[481,914],6,5,13,81,11,10,3],['a',[642,1128],1,-6,12,74,5,3,0]]);
+  const finnish=from('Eerola & Savela 2012',[['i',[316,2396],1,8,16,119,0,0,0],['y',[305,1686],-1,3,13,119,0,0,2],['u',[326,716],2,8,15,81,4,7,3],['e',[469,2091],3,7,16,110,0,0,0],
+    ['ø',[455,1675],2,-3,12,125,0,3,3],['o',[480,926],6,5,13,82,11,10,3],['æ',[765,1535],5,-2,6,75,0,4,0],['ɑ',[672,1175],4,-1,11,79,12,6,0]]);
+  return {MODEL,HOLD,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;
