@@ -6,7 +6,8 @@ from playwright.sync_api import sync_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ['Vocal Tract', 'IPA Chart', 'Prosody Studio']
 EXPERIMENTS = ['gl02', 'gl03', 'gl05', 'gl06', 'gl07']
-CURRENT = {'gl04': 'Vocal Tract', 'gl08': 'IPA Chart', 'gl09': 'IPA Chart', 'gl10': 'Prosody Studio',
+CURRENT = {'gl04': 'Vocal Tract', 'gl08': 'IPA Chart', 'gl09': 'IPA Chart', 'charts': 'IPA Chart', 'gl10': 'Prosody Studio',
+           'languages': 'Vocal Tract',
            'experiments': 'Experiments', **{e: 'Experiments' for e in EXPERIMENTS}}
 PAGES = ['', *CURRENT, 'scope']
 THEMES = ['default', 'aqua', 'warm', 'sage', 'earth', 'dark', 'contrast', 'contrast-dark']
@@ -102,7 +103,7 @@ with sync_playwright() as pw:
     # Each area has its own symbol: the same drawing beside its entry on the home page and in the bar on its pages.
     drawn = lambda s: page.locator(s).evaluate('e => [...e.querySelectorAll("path,circle")].map(p => p.getAttribute("d") || p.getAttribute("cx")).join()')
     page.goto(url(''))
-    area = {k: drawn(f'#{k} h2 .symbol') for k in ['prosody', 'ema', 'experiments']}
+    area = {k: drawn(f'#{k} h2 .symbol') for k in ['prosody', 'languages', 'ema', 'experiments']}
     # The vocal tract and the vowel space are large on the home page, and only the vocal tract moves.
     assert all(page.locator(s).bounding_box()['width'] > 300 for s in ['.intro .art svg', '#ipa .art svg'])
     assert page.locator('animate').count() == page.locator('.intro .art animate').count() == 1
@@ -110,8 +111,8 @@ with sync_playwright() as pw:
     area['tract'] = drawn('.signature')
     page.goto(url('gl08'))
     area['ipa'] = drawn('.signature')
-    assert len(set(area.values())) == 5
-    for name, key in {'gl08': 'ipa', 'gl09': 'ipa', 'gl10': 'prosody', 'scope': 'ema', 'experiments': 'experiments', **{e: 'experiments' for e in EXPERIMENTS}}.items():
+    assert len(set(area.values())) == 6
+    for name, key in {'gl08': 'ipa', 'gl09': 'ipa', 'charts': 'ipa', 'gl10': 'prosody', 'languages': 'languages', 'scope': 'ema', 'experiments': 'experiments', **{e: 'experiments' for e in EXPERIMENTS}}.items():
         page.goto(url(name))
         assert drawn('.signature') == area[key], (name, key)
 

@@ -1,0 +1,52 @@
+# Languages
+
+The [languages page](../languages/index.html) shows where the 26 languages of the vocal tract page are from and how they are related. A globe, a family tree, and a card share one choice.
+
+## Sources
+
+| Part | From |
+| --- | --- |
+| Family, and every level under it | [Glottolog](https://glottolog.org) 5.1 (Hammarström, Forkel, Haspelmath & Bank 2024) |
+| Place of each dot | The same. One point for each language |
+| Counts for the world | The same. The 7,667 languages it marks as spoken and learned as a first language, in 422 families. A language without relatives counts as a family |
+| Coastlines | [Natural Earth](https://www.naturalearthdata.com), at 1:110 million |
+| The one branch shown between a family and a language | Our choice from Glottolog’s levels |
+
+Glottolog’s groups are one careful reading of the evidence. Other linguists draw some of them differently.
+
+## What the dots leave out
+
+A dot is not a map of where a language is spoken. It gives no idea of how far the language reaches or how many people speak it. The dots of English, Spanish, and Portuguese are in Europe, although their models follow accents of the Americas. Quechua has the dot of South Bolivian Quechua, and part of its model comes from Cuzco. Chinese has the dot of Mandarin.
+
+## How the sample leans
+
+19 of the 26 languages are from Eurasia, 73 percent, while Eurasia has 23 percent of the world’s languages. 10 are Indo-European, 38 percent against 8. We chose languages with published measurements of their speakers, and those are not spread evenly. No language of Australia or of New Guinea is here yet.
+
+The comparison counts languages, not speakers.
+
+## Charts by language
+
+[Chart by language](../charts/index.html) lays out the sounds of one language at a time as an IPA chart: vowels by height and position, consonants by place and manner, then gliding vowels, nasal vowels, and tones.
+
+Nobody typed in the lists of sounds. `charts/build.cjs` runs the spelling rules and dictionaries of `text/pronounce.js` on everyday words and on the words to try, and collects what comes out. Each sound keeps one word that has it, preferably a short one with the sound at the start or under stress. So a chart shows the sounds that DANCE uses:
+
+- It is close to a phonetic transcription. A sound can be listed that speakers do not count as separate, such as [ɣ̞] in Spanish *agua*.
+- A sound that occurs only in rare or borrowed words can be missing.
+- Long vowels share a button with the short ones when both occur. Three lengths are listed for Estonian. Gliding vowels are listed with the lengths found.
+
+A vowel is played alone, except for the whispered vowels of Japanese, which need voiceless consonants around them and are played in [k_ta]. A consonant is played between two open vowels of the language, or after one if it only ends syllables. The tone of these syllables, middle or low, is our choice. All of it passes through the same planner as whole words, so the timing is that of the language.
+
+A vowel's card says whether its posture was fitted to speakers of the language or borrowed from the general vowel chart. A vowel's place on the chart follows its symbol. Shapes of consonants are mostly shared by all languages.
+
+## Adding a language
+
+1. Add a line to `LANGUAGES` in `languages/build.cjs`: the code and name used on the vocal tract page, the Glottocode, and the branch to show.
+2. Run the script on the three files that it names.
+
+The globe, tree, card, counts, and text on the page follow from that. `tests/languages.cjs` fails when a language is in the menu of the vocal tract page and not here.
+
+For its chart, add everyday words to `WORDS` in `charts/build.cjs` and run it. `tests/charts.cjs` fails when the chart is missing or out of date.
+
+## The globe
+
+It is drawn as if seen from far away (an orthographic projection), without a library. Where land passes behind the globe, its shape is closed along the edge. The test asks for land or sea at 19 known places, seen from many sides.

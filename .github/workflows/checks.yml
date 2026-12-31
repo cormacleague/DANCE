@@ -68,7 +68,13 @@ jobs:
       - run: node tests/italian.cjs
       - run: node tests/navajo.cjs
       - run: node tests/maori-yoruba.cjs
+      - run: node tests/languages.cjs
+      - run: node tests/charts.cjs
+      - run: node tests/demos.cjs
       - run: node tests/polish.cjs
+      - run: node tests/russian.cjs
+      - run: node tests/hindi.cjs
+      - run: node tests/hawaiian.cjs
       - run: node tests/quechua.cjs
       - run: node tests/georgian.cjs
       - run: node tests/estonian.cjs
@@ -98,6 +104,8 @@ jobs:
       - run: python gl05/browser.py
       - run: python gl06/browser.py
       - run: python gl08/browser.py
+      - run: python languages/browser.py
+      - run: python charts/browser.py
       - run: python gl09/browser.py
       - run: python gl10/browser.py
       - run: python scope/browser.py

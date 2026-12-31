@@ -157,7 +157,7 @@ with sync_playwright() as pw:
     page.set_viewport_size({'width': 390, 'height': 844})
     page.goto((ROOT / 'index.html').as_uri())
     expect(page.locator('main')).to_contain_text('Dynamic Articulatory Network and Coordination Environment')
-    assert page.locator('.start a').all_inner_texts() == ['Vocal Tract', 'IPA Chart', 'Prosody Studio', 'EMA Viewer', 'Experiments']
+    assert page.locator('.start a').all_inner_texts() == ['Vocal Tract', 'IPA Chart', 'Prosody Studio', 'Languages', 'EMA Viewer', 'Experiments']
     expect(page.locator('footer #labTheme select')).to_have_count(1)
     page.click('.lab-menu')
     page.click('header a[href="#about"]')
@@ -167,7 +167,7 @@ with sync_playwright() as pw:
     mark, title = (page.locator(q).bounding_box() for q in ['.brand .mark', 'h1'])
     assert 64 <= mark['height'] <= 72 and mark['x']+mark['width'] < title['x']
     assert abs(mark['y']+mark['height']/2 - title['y']-title['height']/2) < 3
-    assert page.locator('#sources .refs li').count() == 26
+    assert page.locator('#sources .refs li').count() == 27
     for link in page.locator('header a[href^="#"]').all():
         expect(page.locator(link.get_attribute('href'))).to_have_count(1)
     expect(page.locator('#about .caveats li')).to_have_count(4)
@@ -342,7 +342,7 @@ with sync_playwright() as pw:
     expect(page.locator('#rules tbody tr')).to_have_count(5)
     assert closed() > 0
     # Each language brings up a demo word.
-    for lang, word, ipa in (('fr', 'aventure', 'a.vɑ̃.tyʁ'), ('it', 'cappuccino', 'kap.putˈt͡ʃiː.no'), ('el', 'ψυχολογία', 'psi.xo.loˈʝi.a'), ('ja', 'いらっしゃい', 'i.ɾaɕ.ɕaꜜ.i'), ('ko', '떡볶이', 't͈ʌk̚.p͈o.k͈i'), ('th', 'สวัสดี', 'sa˨˩.wat̚˨˩.diː˧'), ('zh', 'xīhóngshì', 'ɕi˥.xʊŋ˧˥.ʂɻ̩˥˩'), ('pt', 'tradição', 'tɾa.d͡ʒiˈsɐ̃ũ̯'), ('de', 'Apfelstrudel', 'ˈa.p͡fəlˌʃtʁuː.dəl'), ('ar', 'طبيعة', 'tˤaˈbiː.ʕa'), ('nv', 'yáʼátʼééh', 'jɑ́.ʔɑ́.tʼéːh'), ('mi', 'whanaungatanga', 'faˈnau̯.ŋa.ta.ŋa'), ('yo', 'ìgbàgbọ́', 'ì.ɡ͡bà.ɡ͡bɔ́'), ('tr', 'kırmızı', 'kʰɯɾ.mɯˈzɯ'), ('et', 'saada', 'ˈsɑː.tɑ'), ('ka', 'მწვრთნელი', 'ˈmt͡sʼfɾtʰnɛ.li'), ('pl', 'szczęście', 'ˈʂʈ͡ʂɛĩ̯ɕ.t͡ɕɛ'), ('qu', "q'uñi", 'ˈqʼo.ɲi'), ('sw', 'kidogo', 'kiˈɗɔ.ɠɔ'), ('xh', 'isiXhosa', 'i.si.k͡ǁʰɔː.sa'), ('fi', 'kaappikello', 'ˈkɑːp.piˌkel.lo'), ('es', 'pato', 'ˈpa.to')):
+    for lang, word, ipa in (('fr', 'aventure', 'a.vɑ̃.tyʁ'), ('hi', 'घोड़ा', 'ɡʱoː.ɽaː'), ('haw', 'ʻāina', 'ˈʔaːi̯.na'), ('it', 'cappuccino', 'kap.putˈt͡ʃiː.no'), ('el', 'ψυχολογία', 'psi.xo.loˈʝi.a'), ('ja', 'いらっしゃい', 'i.ɾaɕ.ɕaꜜ.i'), ('ko', '떡볶이', 't͈ʌk̚.p͈o.k͈i'), ('th', 'สวัสดี', 'sa˨˩.wat̚˨˩.diː˧'), ('zh', 'xīhóngshì', 'ɕi˥.xʊŋ˧˥.ʂɻ̩˥˩'), ('pt', 'tradição', 'tɾa.d͡ʒiˈsɐ̃ũ̯'), ('de', 'Apfelstrudel', 'ˈa.p͡fəlˌʃtʁuː.dəl'), ('ar', 'طبيعة', 'tˤaˈbiː.ʕa'), ('nv', 'yáʼátʼééh', 'jɑ́.ʔɑ́.tʼéːh'), ('mi', 'whanaungatanga', 'faˈnau̯.ŋa.ta.ŋa'), ('yo', 'ìgbàgbọ́', 'ì.ɡ͡bà.ɡ͡bɔ́'), ('tr', 'kırmızı', 'kʰɯɾ.mɯˈzɯ'), ('et', 'saada', 'ˈsɑː.tɑ'), ('ka', 'მწვრთნელი', 'ˈmt͡sʼfɾtʰnɛ.li'), ('ru', 'здравствуйте', 'ˈzdras.tvʊj.tʲɪ'), ('pl', 'szczęście', 'ˈʂʈ͡ʂɛĩ̯ɕ.t͡ɕɛ'), ('qu', "q'uñi", 'ˈqʼo.ɲi'), ('sw', 'kidogo', 'kiˈɗɔ.ɠɔ'), ('xh', 'isiXhosa', 'i.si.k͡ǁʰɔː.sa'), ('fi', 'kaappikello', 'ˈkɑːp.piˌkel.lo'), ('es', 'pato', 'ˈpa.to')):
         page.select_option('#language', lang)
         expect(page.locator('#spelling')).to_have_value(word)
         expect(page.locator('#ipa')).to_have_value(ipa, timeout=20000)
@@ -350,6 +350,19 @@ with sync_playwright() as pw:
         name = page.locator('#language option:checked').inner_text()
         expect(page.locator('#sourceName')).to_have_text('About the ' + name + ' model')
         expect(page.locator('#sources dd a').first).to_be_visible()
+    # Words to try belong to the chosen language. Two of them can share a spelling.
+    page.select_option('#language', 'et')
+    tries, tried = page.locator('#demos button'), page.locator('#demos [aria-pressed=true]')
+    expect(tried).to_contain_text('saada')
+    for i, ipa in ((2, 'ˈlin.nɑ'), (3, 'ˈlinː.nɑ')):
+        tries.nth(i).click()
+        expect(page.locator('#ipa')).to_have_value(ipa)
+        expect(tried).to_have_count(1)
+        expect(tries.nth(i)).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('#wordNote')).to_contain_text('to town')
+    page.fill('#spelling', 'tere')
+    page.click('#sayWord')
+    expect(tried).to_have_count(0)
     # Characters are looked up. A kanji with two readings offers both.
     for lang, word, ipa in (('zh', '西紅柿', 'ɕi˥.xʊŋ˧˥.ʂɻ̩˥˩'), ('ko', 'hangugeo', 'han.ɡu.ɡʌ'), ('ja', '橋', 'ha.ɕiꜜ')):
         page.select_option('#language', lang)
@@ -358,7 +371,7 @@ with sync_playwright() as pw:
         expect(page.locator('#ipa')).to_have_value(ipa, timeout=20000)
     expect(page.locator('#variants button')).to_have_count(2)
     page.locator('#typing summary').click()
-    expect(page.locator('#typing tbody tr')).to_have_count(23)
+    expect(page.locator('#typing tbody tr')).to_have_count(26)
     page.select_option('#language', 'en')
     page.fill('#spelling', 'tomato')
     page.click('#sayWord')

@@ -126,8 +126,48 @@ put in a new order, and each sound is stored as one letter.
 
 By the contributors to Wiktionary.
 
-License: Creative Commons Attribution-ShareAlike, https://creativecommons.org/licenses/by-sa/4.0/. Both files
+`text/thai.js`, `text/hindi.js`, and part of `text/russian.js` come from the same place (tha_thai_broad.tsv,
+hin_deva_broad.tsv, and the Russian list), taken on 31 December 2026, by `text/build-th.cjs`, `text/build-hi.cjs`,
+and `text/build-ru.cjs`. DANCE changes: only Hindi words that the spelling rules get wrong are kept, and only the
+place of the stress and hard consonants in Russian ones.
+
+License: Creative Commons Attribution-ShareAlike, https://creativecommons.org/licenses/by-sa/4.0/. These files
 keep this license. They are provided as is, without warranties. The contributors do not endorse DANCE.
+
+# Glottolog
+
+`languages/data.js` is made from Glottolog 5.1 by Harald Hammarström, Robert Forkel, Martin Haspelmath, and
+Sebastian Bank (2024), Max Planck Institute for Evolutionary Anthropology, https://glottolog.org, in the form of
+https://github.com/glottolog/glottolog-cldf (v5.1), by `languages/build.cjs`. DANCE changes: only the languages of
+the vocal tract page are kept, with their places and family lines, and the rest are reduced to counts.
+
+License: Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/. It is provided as is,
+without warranties. Its authors do not endorse DANCE.
+
+# Natural Earth, through world-atlas
+
+The coastlines in `languages/data.js` are from Natural Earth, https://www.naturalearthdata.com, which is in the
+public domain. They come through the npm package world-atlas 2.0.2, copyright 2013-2019 Michael Bostock. DANCE changes:
+coordinates are rounded to a tenth of a degree. The license of world-atlas:
+
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby
+granted, provided that the above copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+# OpenRussian
+
+`text/russian.js` is made mostly from https://github.com/Badestrand/russian-dictionary, the data of
+https://en.openrussian.org, by `text/build-ru.cjs`. DANCE changes: only the place of the stress in each form is kept.
+
+License: Creative Commons Attribution-ShareAlike 4.0, https://creativecommons.org/licenses/by-sa/4.0/.
+`text/russian.js` keeps this license. It is provided as is, without warranties.
 
 # Wiktionary, through Wiktextract
 

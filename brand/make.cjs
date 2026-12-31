@@ -92,6 +92,8 @@ const symbols=(()=>{
   return {
     ipa:vowels({lines:4,thin:2.6,bold:8,wall:8,dot:8,letters:false}),
     prosody:g([.15,.45,.75].map(k=>p(pitch(k),'dot',2.6)).join('')+p('M7 91H49M64 91H106','wall',8)+p(pitch(1),'tongue',8)),
+    // A globe with one language chosen.
+    languages:g(p('M56 7C36 24 36 76 56 93M56 7C76 24 76 76 56 93M14 50H98','dot',2.6)+'<circle cx="56" cy="50" r="43" stroke="var(--logo-wall)" stroke-width="8"/>')+dot(41,38,10,'tongue'),
     // Three sensors on a rising tongue. The amber lines are its earlier positions.
     ema:g([.4,.6,.8].map(k=>p(rise(k),'dot',2.6)).join('')+p(rise(1),'wall',8))+[[24,43],[55,17],[89,33]].map(([x,y])=>dot(x,y,10,'tongue')).join(''),
     // A gestural score: overlapping gestures on their tiers.

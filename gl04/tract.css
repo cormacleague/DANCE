@@ -13,7 +13,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--accent)}
 .choices{display:flex;flex-wrap:wrap;gap:8px 28px;padding:0 20px 10px;border-bottom:1px solid var(--grid)}
 .choose{display:flex;align-items:center;gap:10px}.choose>b{flex:none;font-size:13px;font-weight:600;color:var(--mute)}
 .presets{display:flex;flex-wrap:wrap;gap:6px}
-#typed{flex-basis:100%}.typed{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#typed,.tries{flex-basis:100%}.choose>b{min-width:76px}#wordTitle{overflow-wrap:anywhere}#demos button{display:inline-flex;align-items:center;gap:6px;padding:3px 9px}#demos small{font-size:12px;font-weight:400;color:var(--mute)}#demos [aria-pressed=true] small{color:inherit}.typed{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .typed input,.typed select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--grid);border-radius:6px;padding:4px 8px;min-height:30px;min-width:0}
 .typed #spelling{width:150px}.typed #ipa{width:190px}.typed label{margin-left:8px}
 #rulesPanel .scroll{overflow-x:auto}#rules{width:100%;border-collapse:collapse;font-size:13px}#rules th,#rules td{text-align:left;padding:4px 10px 4px 0;border-top:1px solid var(--grid)}
@@ -26,7 +26,7 @@ label{display:block;font-weight:550;font-size:13px}#controls output{float:right;
 .actions{display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--grid);padding-top:12px;margin-top:10px}.actions button{padding:5px 8px}
 svg{width:100%;display:block;font:14px system-ui;fill:var(--mute);cursor:crosshair;touch-action:pan-y}
 .view{display:flex;flex-direction:column;gap:6px}
-#tract{height:clamp(250px,calc(100vh - 345px),500px);background:var(--soft);border-radius:8px}
+#tract{height:clamp(250px,calc(100vh - 384px),500px);background:var(--soft);border-radius:8px}
 #area{height:136px;font-size:12px}
 #station{margin-left:26px;width:calc(100% - 32px)}
 #inspect{margin:6px 0 16px;padding:8px 10px;background:var(--highlight);color:var(--gold);font-weight:550;font-size:13px;border-radius:6px}
@@ -60,8 +60,8 @@ body .site-foot{padding:0 20px 30px}
 }
 /* Gestural score. Lanes, plot and cursor share one scale: 84 px on the left, 10 px on the right. */
 @media(min-width:761px){
-  .view:has(#areaPanel[open]) #tract{height:clamp(240px,calc(100vh - 445px),460px)}
-  .view:has(#timeline:not([hidden])) #tract{height:clamp(230px,calc(100vh - 540px),460px)}
+  .view:has(#areaPanel[open]) #tract{height:clamp(240px,calc(100vh - 484px),460px)}
+  .view:has(#timeline:not([hidden])) #tract{height:clamp(230px,calc(100vh - 579px),460px)}
 }
 /* Panels: readings that open as needed. */
 .panel{border-top:1px solid var(--grid)}.panel>summary{padding:8px 0;font-size:14px;font-weight:650}.panel[open]>summary{padding-bottom:4px}

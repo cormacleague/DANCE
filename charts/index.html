@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DANCE · Chart by language</title>
+<link rel="icon" type="image/svg+xml" href="../brand/icon.svg"><link rel="stylesheet" href="../theme.css?v=nav-7"><script src="../theme.js?v=nav-1"></script>
+<link rel="stylesheet" href="../audio/panel.css?v=voice-1"><link rel="stylesheet" href="../gl08/chart.css?v=tone-1"><link rel="stylesheet" href="charts.css?v=1">
+</head><body>
+<header class="lab-bar" data-page="charts"><a class="lab-home" href="../index.html" aria-label="DANCE home">DANCE</a></header><script src="../nav.js?v=8"></script>
+<main>
+<nav class="kinds" aria-label="IPA chart"><a href="../gl08/index.html">Vowels</a><a href="../gl09/index.html">Consonants</a><a href="index.html" aria-current="page">By language</a></nav>
+<div class="tag">SCHEMATIC MODEL</div>
+<h1>Chart by language</h1>
+<p>Only the sounds that one language has here, each with a word to hear it in. Choose a sound to play it as the model says it in that language.</p>
+<div class="pick"><label for="language">Language</label><select id="language"></select><span id="voice"></span></div>
+<div class="grid">
+<section>
+<h2>Vowels</h2>
+<div id="chart" role="group" aria-label="Vowels by tongue height and position"></div>
+<div id="more"></div>
+</section>
+<section aria-labelledby="name" id="card">
+<div class="title"><b id="symbol"></b><h2 id="name"></h2></div>
+<div id="lengths" role="group" aria-label="Length"></div>
+<svg id="tract" role="img" aria-label="Side view of the model vocal tract, facing right" viewBox="70 0 380 325"></svg>
+<p id="word"></p>
+<p id="origin"></p>
+<div id="sound"></div>
+</section>
+</div>
+<section>
+<h2>Consonants</h2>
+<div class="scroll"><table id="table"></table></div>
+<small>Voiceless sounds come first in each box. Rows and columns that the language does not use are left out.</small>
+</section>
+<details class="about"><summary id="basisTitle"></summary><dl id="basis"></dl><p><a id="numbers" href="https://github.com/cormacleague/DANCE/blob/main/docs/text.md">All numbers and sources</a></p></details>
+<details class="about"><summary>About these charts</summary>
+<p>The sounds are those that DANCE uses to say words in each language, found by running its spelling rules or dictionaries on everyday words. They are close to a phonetic transcription, so a chart can list a sound that speakers do not count as separate, such as the soft <i>g</i> of Spanish <i>agua</i>. Sounds that occur only in rare or borrowed words can be missing.</p>
+<p>A vowel is played alone, except for the whispered vowels of Japanese, which are played in a short made-up word. A consonant is played between two open vowels of the language, or after one if it only ends syllables. In languages with tones these syllables have a middle or low tone. The word shows the sound where it belongs.</p>
+<p>Most vowels were fitted to published measurements of speakers of the language. Where we found none, the posture is that of the <a href="../gl08/index.html">general vowel chart</a>, and the card says so. The place of a vowel on the chart follows its symbol, not its measurements. The shapes of consonants come from the <a href="../gl09/index.html">consonant chart</a> and are mostly the same in every language. Their timing is not.</p>
+<p>No listener has judged these sounds. <a href="https://github.com/cormacleague/DANCE/blob/main/docs/languages.md#charts-by-language">More about the charts</a></p>
+</details>
+</main>
+<script src="../audio/engine.js?v=long-2"></script><script src="../audio/panel.js?v=voice-1"></script>
+<script src="../engine/airflow.js?v=wall-1"></script><script src="../audio/flow.js?v=4"></script><script src="../engine/planner.js?v=long-1"></script><script src="../engine/dynamics.js?v=quick-1"></script>
+<script src="../gl04/geometry.js?v=solid-1"></script><script src="../gl04/link.js?v=21"></script><script src="../gl04/run.js?v=3"></script><script src="../gl08/model.js?v=tone-12"></script><script src="../text/pronounce.js?v=18"></script><script src="../text/sources.js?v=4"></script><script src="../text/plan.js?v=19"></script>
+<script src="../gl09/model.js?v=clicks-1"></script><script src="../gl08/view.js?v=3"></script><script src="data.js?v=1"></script><script src="sounds.js?v=1"></script><script src="app.js?v=1"></script>
+</body></html>

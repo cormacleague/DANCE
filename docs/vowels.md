@@ -285,6 +285,54 @@ The Yoruba references are the means of four men who speak Standard Yoruba (Przez
 
 This is a fit, not a prediction. The study measured the first vowel of a word, and Standard Yoruba words do not start with [u]. Our target for it starts from four men who speak the Àkùrẹ́ dialect (Figures 4.1 to 4.4). Their mean, about 343 and 764 Hz, was lowered in F1 by the same factor by which their [i] lies above the Standard one. Nasal vowels use the oral postures with the nose open, because we found no measurements of them.
 
+## Hindi and Hawaiian vowels
+
+These postures serve [typed words](text.md) and are not on the chart. The Hindi references are means of five men from Delhi, aged 15 to 20 (Yadav, [Acoustic Space of Hindi Vowels](https://linguistics.uok.edu.in/Files/f6ec3740-422d-4ac1-9f52-ddfe2cffcb28/Journal/16d6b669-eaba-40fe-ac1c-7a6ebf7824e6.pdf)). Nasal vowels use the same postures with the nose open. [ɛ], which *a* becomes beside *h*, shares the posture of [ɛː].
+
+| Hindi vowel | Reference F1, F2 | Model |
+| --- | --- | --- |
+| iː | 289, 2235 | 289, 2232 |
+| ɪ | 395, 1763 | 397, 1769 |
+| eː | 410, 2217 | 410, 2213 |
+| ɛː | 586, 1784 | 586, 1785 |
+| ə | 639, 1481 | 638, 1479 |
+| aː | 816, 1179 | 817, 1179 |
+| ɔː | 573, 1120 | 574, 1121 |
+| oː | 432, 928 | 432, 928 |
+| uː | 334, 862 | 334, 862 |
+| ʊ | 389, 1163 | 389, 1163 |
+
+The Hawaiian references are for one man, a native speaker who reads a short story (Parker Jones [2018](https://doi.org/10.1017/S0025100316000438), Figure 2). They are the middle of each cloud of points, read by eye. The clouds are wide, so these values are rough. In the paper long *a* has a higher F1 than short *a*, but no numbers are given. Our target for it is 1.25 times as high (*ours*). The other long vowels share the short postures, because the paper had too few of them to measure. A study of eight elders (Kettig 2021) has measured over 19,000 Hawaiian vowels. We could not open it.
+
+| Hawaiian vowel | Reference F1, F2 | Model |
+| --- | --- | --- |
+| i | 380, 2100 | 381, 2099 |
+| e | 440, 1950 | 440, 1947 |
+| a | 560, 1130 | 560, 1128 |
+| aː | 700, 1150 | 699, 1151 |
+| o | 480, 820 | 480, 821 |
+| u | 370, 830 | 370, 830 |
+
+These are fits, not predictions.
+
+## Russian vowels
+
+These postures serve [typed words](text.md) and are not on the chart. The references are for one man of 19 from Moscow, the only man among the nine speakers of Padgett & Tabain ([2005](https://doi.org/10.1159/000087223)). They are the middle of each vowel in the paper's Figure 2, read from where its labels stand and turned from ERB into Hz. A Russian vowel depends on the consonant before it, so most have two postures.
+
+| Vowel | After a hard consonant, F1, F2 | Model | After a soft one | Model |
+| --- | --- | --- | --- | --- |
+| *и ы* with stress | ɨ 325, 1606 | 325, 1604 | i 289, 2020 | 291, 2022 |
+| *э е* | ɛ 520, 1530 | 520, 1530 | e 434, 1739 | 434, 1737 |
+| *а я* | a 641, 1144 | 641, 1144 | æ 626, 1446 | 626, 1445 |
+| *о ё* | o 451, 996 | 452, 996 | ɵ 490, 1211 | 490, 1212 |
+| *у ю* | u 329, 949 | 329, 949 | ʉ 343, 1201 | 343, 1200 |
+| Right before the stress | ɐ 602, 1123 | 602, 1125 | | |
+| *а о* elsewhere without stress | ə 539, 1177 | 539, 1177 | ə̟ 426, 1626 | 426, 1636 |
+| *у* without stress | ʊ 366, 1109 | 366, 1109 | ʊ̟ 350, 1436 | 350, 1436 |
+| *и е я* without stress | ɨ̞ 372, 1381 | 371, 1384 | ɪ 385, 1681 | 385, 1680 |
+
+These are fits, not predictions. The first name in each cell is the posture, and typed words may show a plainer sign: *мясо* is written [ˈmʲa.sə] but uses the posture of [æ]. [ɪ] averages three of his vowels without stress, and [ʊ̟] averages two. In his speech the vowel in the middle of a word without stress lies closer to the center than one right before the stress, and the table keeps that only for *а о*.
+
 ## Polish and Quechua vowels
 
 These postures serve [typed words](text.md) and are not on the chart. The Polish references are for men. All but [ɔ] are quoted in Balas ([2009](https://doi.org/10.2478/v10015-009-0009-2), section 3.4), which does not name the study there and says that it had few speakers. It gives no usable value for a rounded [ɔ], so that one is from Wierzchowska (1980), as listed in Cęcelewski & Gendrot ([2025](https://doi.org/10.21437/HSCR.2025-10), Table 3). We have not read Wierzchowska.

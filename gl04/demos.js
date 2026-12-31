@@ -1,0 +1,140 @@
+'use strict';
+// The words to try in each language. To add one, add a line: the word, a label of a word or three, what it shows, and, where the
+// spelling allows several readings, the IPA of the one meant. The first line is the word that a language opens with.
+// Keep it to about five. *Italics* name words. tests/demos.cjs checks that sounds in [brackets] are in the word.
+const Demos={
+  en:[
+    ['computer','Puffs of breath','Puffs of breath after [kʰ pʰ], a tap for t, the English r, and a weak [ə].'],
+    ['strengths','Crowded ending','One syllable with three consonants before the vowel and three after it, [ŋkθs].'],
+    ['little','Tap','The two letters t are one quick tap, [ɾ], and the last vowel is weak.'],
+    ['choice','Gliding vowel','The vowel [ɔɪ] moves from one posture to another. It begins after [t͡ʃ], a stop that opens into a hiss.']],
+  es:[
+    ['barriga','Trilled rr','A trilled rr, and a g that softens between vowels.'],
+    ['pero','But','It means “but,” with a single tap, [ɾ]. Compare *perro*.'],
+    ['perro','Dog','It means “dog,” with a trill, [r], where *pero* has a tap.'],
+    ['niño','Child','It means “child.” For [ɲ] the middle of the tongue presses against the palate.']],
+  fr:[
+    ['aventure','Nasal and rounded vowels','A nasal vowel [ɑ̃], the rounded front vowel [y], and an r made at the back. The last syllable is the longest.'],
+    ['vin','Wine','It means “wine.” Its nasal vowel is [ɛ̃]. Compare *vent* and *vont*.'],
+    ['vent','Wind','It means “wind.” Its nasal vowel is [ɑ̃], and the t is silent. Compare *vin* and *vont*.'],
+    ['vont','They go','It means “(they) go.” Its nasal vowel is [ɔ̃], with rounded lips. Compare *vin* and *vent*.']],
+  de:[
+    ['Apfelstrudel','Big clusters','The sound [p͡f], a syllable that begins with three consonants, [ʃtʁ], and a long [uː] next to short vowels.'],
+    ['ich','Front ch','It means “I.” After a front vowel, ch is [ç], made at the palate. Compare *Buch*.'],
+    ['Buch','Back ch','It means “book.” After a back vowel, ch is [x], made further back. Compare *ich*.'],
+    ['schön','Rounded vowel','It means “beautiful.” In [øː] the tongue is forward and the lips are rounded.']],
+  el:[
+    ['ψυχολογία','Starts with ps','It starts with [ps], both sounds spoken, and γ becomes [ʝ] before i.'],
+    ['θάλασσα','Sea','It means “sea.” It begins with [θ], the tongue tip at the teeth.'],
+    ['γάλα','Milk','It means “milk.” Before a, γ is [ɣ], a soft friction at the back of the mouth.'],
+    ['χέρι','Hand','It means “hand.” Before e, χ is [ç], made at the palate.']],
+  ja:[
+    ['いらっしゃい','Equal beats','Every beat lasts equally long, and [ɕɕ] fills a beat of its own. The pitch rises, then falls after [ɕa].'],
+    ['箸','Chopsticks','It means “chopsticks.” The pitch falls after the first beat, [haꜜ]. Compare 橋.'],
+    ['橋','Bridge','It means “bridge.” The pitch rises on the second beat and would fall after it, [ɕiꜜ]. Compare 箸.','ha.ɕiꜜ'],
+    ['きって','Stamp','It means “postage stamp.” The first half of [tt] fills a beat, and the vowel before it, [i̥], is whispered.']],
+  zh:[
+    ['xīhóngshì','Three tones','Its three tones are high, rising, and falling. The vowel of shì is made with the tongue tip.'],
+    ['mā','High','It means “mother.” The tone stays high, [˥]. Compare the other three.'],
+    ['má','Rising','It means “hemp.” The tone rises, [˧˥]. Compare the other three.'],
+    ['mǎ','Low','It means “horse.” The tone dips low, [˨˩˦]. Compare the other three.'],
+    ['mà','Falling','It means “to scold.” The tone falls, [˥˩]. Compare the other three.']],
+  pt:[
+    ['tradição','Nasal glide','It ends in a nasal vowel that glides, [ɐ̃ũ̯], and d becomes [d͡ʒ] before i.'],
+    ['avó','Grandmother','It means “grandmother.” The last vowel is open, [ɔ]. Compare *avô*.'],
+    ['avô','Grandfather','It means “grandfather.” The last vowel is closer, [o]. Only this vowel sets it apart from *avó*.'],
+    ['trabalho','Work','It means “work.” In [ʎ] the middle of the tongue touches the palate and air passes at the sides.']],
+  it:[
+    ['cappuccino','Long consonants','Two consonants are long, [pp] and [tt͡ʃ]. In the second, only the closure is longer, not the hiss. The stressed [iː] is long because nothing closes its syllable.'],
+    ['pala','Shovel','It means “shovel.” The consonant is short, so the vowel before it is long, [aː]. Compare *palla*.'],
+    ['palla','Ball','It means “ball.” The consonant is long, [ll], and the vowel before it is short. Compare *pala*.'],
+    ['gnocchi','Dumplings','It begins with [ɲ], made at the palate, and has a long [kk].']],
+  ar:[
+    ['طبيعة','Emphatic t','It means “nature.” [tˤ] is an emphatic consonant, made with the root of the tongue drawn back, and [ʕ] is made in the throat.'],
+    ['قلب','Heart','It means “heart.” It begins with [q], made far back in the mouth. Compare كلب.'],
+    ['كلب','Dog','It means “dog.” It begins with [kʰ], further forward, with a puff of breath. Compare قلب.']],
+  hi:[
+    ['घोड़ा','Breathy voice','It means “horse.” [ɡʱ] has a breathy voice: the vocal folds part a little as the tongue lets go. In [ɽ] the tip of the tongue taps the roof of the mouth, behind the teeth ridge.'],
+    ['पल','Moment','It means “moment.” In [p] the voice starts as the lips open. Compare फल and बल.'],
+    ['फल','Fruit','It means “fruit.” In [pʰ] a puff of breath comes before the voice. Compare पल and बल.'],
+    ['बल','Strength','It means “strength.” In [b] the voice goes on while the lips are shut. Compare पल and फल.'],
+    ['भालू','Bear','It means “bear.” [bʱ] is voiced and then breathy, the fourth kind of stop beside [p], [pʰ], and [b].']],
+  ru:[
+    ['здравствуйте','Soft consonants','It means “hello.” The first в is written but not said. [tʲ] is soft: the tongue rises toward the palate while it is made. Only the first vowel has stress, and it is the longest.'],
+    ['мат','Checkmate','It means “checkmate.” The last consonant is hard, [t]. Compare *мать*.'],
+    ['мать','Mother','It means “mother.” The last consonant is soft, [tʲ]: the tongue rises toward the palate while it is made. Compare *мат*.'],
+    ['молоко','Milk','It means “milk.” All three vowels are written o. Only the last, with the stress, is said [o].']],
+  pl:[
+    ['szczęście','Two kinds of hiss','It means “happiness.” It begins with two hisses made at the teeth ridge, [ʂʈ͡ʂ], and later has two softer ones, [ɕ] and [t͡ɕ].'],
+    ['kasa','Cash desk','It means “cash desk,” with a plain [s]. Compare *kasza* and *Kasia*.'],
+    ['kasza','Groats','It means “groats.” For [ʂ] the tongue tip is further back. Compare *kasa* and *Kasia*.'],
+    ['Kasia','A name','A short form of Katarzyna. For [ɕ] the middle of the tongue rises toward the palate. Compare *kasa* and *kasza*.']],
+  tr:[
+    ['kırmızı','Vowel harmony','All three vowels are [ɯ], because vowels in a word tend to agree. The stress comes last, and pitch stays high to the end.'],
+    ['göz','Eye','It means “eye.” In [ø] the tongue is forward and the lips are rounded, and g before it is [ɟ], made at the palate.'],
+    ['dağ','Mountain','It means “mountain.” The ğ has no sound of its own. It makes the vowel long, [aː].'],
+    ['çiçek','Flower','It means “flower.” Two [t͡ʃ], and a k that is [c], made at the palate, after a front vowel.']],
+  fi:[
+    ['kaappikello','Short and long','Vowels and consonants are short or long. Here [ɑː], [pp], and [ll] are long, and [i], [e], and [k] are short.'],
+    ['tuli','Fire','It means “fire.” Every sound is short. Compare *tuuli* and *tulli*.'],
+    ['tuuli','Wind','It means “wind.” The vowel is long, [uː]. Compare *tuli* and *tulli*.'],
+    ['tulli','Customs','It means “customs.” The consonant is long, [ll]. Compare *tuli* and *tuuli*.']],
+  et:[
+    ['saada','Overlong vowel','The spelling hides one of three lengths. With a long vowel it means “send!”, and with an overlong one, [ɑːː], “to get.” Choose one next to the IPA. The second vowel is shorter after an overlong one, and pitch falls sooner.'],
+    ['lina','Short','It means “linen.” The [n] is short. Compare *linna*, long and overlong.'],
+    ['linna','Long','It means “of the town,” with a long consonant, [nn]. Written the same, but overlong, it means “to town.”','ˈlin.nɑ'],
+    ['linna','Overlong','It means “to town,” with an overlong consonant, [nː]. Written the same, but only long, it means “of the town.”','ˈlinː.nɑ'],
+    ['õun','Apple','It means “apple.” In [ɤ] the tongue is back, as for o, but the lips are not rounded.']],
+  nv:[
+    ['yáʼátʼééh','Ejective','It is a greeting. [tʼ] is an ejective. The vocal folds shut and the larynx rises, which squeezes the air behind the tongue. Every syllable has a high tone.'],
+    ['shimá','My mother','It means “my mother.” The tone is low, then high, [mɑ́].'],
+    ['łóóʼ','Fish','It means “fish.” In [ɬ] the air hisses past the sides of the tongue. The vocal folds shut at the end, [ʔ].'],
+    ['tłʼízí','Goat','It means “goat.” [t͡ɬʼ] is an ejective that opens at the sides of the tongue.']],
+  ka:[
+    ['მწვრთნელი','Six consonants','It means “trainer.” It begins with six consonants, which form one after another. [t͡sʼ] is an ejective. In Latin letters, type mts\'vrtneli.'],
+    ['დარი','Weather','It means “good weather.” It begins with [d]. Compare თარი and ტარი. In Latin letters, type dari.'],
+    ['თარი','Lute','It is a kind of lute. It begins with [tʰ], with a puff of breath. Compare დარი and ტარი. In Latin letters, type tari.'],
+    ['ტარი','Handle','It means “handle.” It begins with [tʼ], an ejective. Compare დარი and თარი. In Latin letters, type t\'ari.']],
+  qu:[
+    ['q\'uñi','Ejective q','It means “warm.” [qʼ] is an ejective made far back in the mouth. Next to it u is lowered to [o].'],
+    ['tanta','Together','It means “together.” It begins with a plain [t]. Compare *thanta* and *t\'anta*.'],
+    ['thanta','Worn out','It means “worn out.” It begins with [tʰ], with a puff of breath. Compare *tanta* and *t\'anta*.'],
+    ['t\'anta','Bread','It means “bread.” It begins with [tʼ], an ejective. Compare *tanta* and *thanta*.']],
+  haw:[
+    ['ʻāina','Glottal stop','It means “land.” The ʻ is a consonant of its own, [ʔ], made by shutting the vocal folds. The stressed vowel is long and glides, [aːi̯].'],
+    ['aloha','A greeting','Three open syllables, with the stress on the second. The [h] is only breath.'],
+    ['pau','Finished','It means “finished.” One syllable, with a gliding vowel, [au̯]. Compare *paʻu*.'],
+    ['paʻu','Soot','It means “soot.” The ʻ is a consonant, [ʔ], and splits the vowels into two syllables. Compare *pau*.'],
+    ['humuhumunukunukuāpuaʻa','A fish','A triggerfish, the state fish of Hawaiʻi. Twelve open syllables, with one long vowel, [aː].']],
+  mi:[
+    ['whanaungatanga','Open syllables','It means “kinship.” Every syllable ends in a vowel, and [ŋ] starts two of them. The stressed vowel glides, [au̯].'],
+    ['kaka','Garment','It means “garment.” Both vowels are short. Compare *kākā*.'],
+    ['kākā','Parrot','It is a kind of parrot. Both vowels are long, [aː]. Compare *kaka*.'],
+    ['whare','House','It means “house.” Written wh, said [f], and the r is a tap, [ɾ].']],
+  yo:[
+    ['ìgbàgbọ́','Two closures at once','It means “belief.” In [ɡ͡b] the lips and the back of the tongue close at the same time. The tones are low, low, and high.'],
+    ['ọkọ','Husband','It means “husband.” Both tones are mid, [ɔ̄]. Compare *ọkọ́* and *ọkọ̀*.'],
+    ['ọkọ́','Hoe','It means “hoe.” The second tone is high, [ɔ́]. Compare *ọkọ* and *ọkọ̀*.'],
+    ['ọkọ̀','Vehicle','It means “vehicle.” The second tone is low, [ɔ̀]. Compare *ọkọ* and *ọkọ́*.']],
+  sw:[
+    ['kidogo','Implosives','It means “a little.” In [ɗ] and [ɠ] the larynx moves down while the mouth is shut, so the voice stays strong.'],
+    ['ng\'ombe','Cow','It means “cow.” It begins with [ŋ], which English has only later in a word. In [ᵐb] the nose closes just before the lips open.'],
+    ['mtu','Person','It means “person.” The [m̩] is a syllable with no vowel, and it carries the stress.'],
+    ['nyumba','House','It means “house.” It begins with [ɲ], made at the palate.']],
+  xh:[
+    ['isiXhosa','Side click','It is the name of the language. The click [ǁ] is made at the side of the tongue, with a puff of breath after it. The vowel after it is long.'],
+    ['ucango','Front click','It means “door.” The click [ǀ] is made at the teeth, with a hiss.'],
+    ['iqanda','Sharp click','It means “egg.” The click [ǃ] is made behind the teeth ridge and pops, without a hiss.'],
+    ['uxolo','Side click','It means “peace.” The click [ǁ] opens at the side of the tongue. Here it has no puff of breath, unlike in *isiXhosa*.']],
+  th:[
+    ['สวัสดี','Tones','It means “hello.” The tones are low, low, and mid. The [t̚] in the middle is held shut and never released. The last vowel is long.'],
+    ['มา','Come','It means “come.” The tone is mid, [˧]. Compare ม้า and หมา.'],
+    ['ม้า','Horse','It means “horse.” The tone is high, [˦˥]. Compare มา and หมา.'],
+    ['หมา','Dog','It means “dog.” The tone falls a little and then rises, [˩˩˦]. Compare มา and ม้า.']],
+  ko:[
+    ['떡볶이','Tense consonants','All three syllables begin with a tense consonant, marked ͈ , with almost no breath. The k in the middle is held shut and never released.'],
+    ['달','Moon','It means “moon.” It begins with a plain [t]. Compare 탈 and 딸.'],
+    ['탈','Mask','It means “mask.” It begins with [tʰ], with a strong puff of breath. Compare 달 and 딸.'],
+    ['딸','Daughter','It means “daughter.” It begins with a tense consonant, [t͈], with almost no breath. Compare 달 and 탈.']]
+};
+if(typeof module!=='undefined')module.exports=Demos;

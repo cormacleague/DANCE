@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DANCE · Languages</title>
+<link rel="icon" type="image/svg+xml" href="../brand/icon.svg"><link rel="stylesheet" href="../theme.css?v=nav-7"><script src="../theme.js?v=nav-1"></script>
+<link rel="stylesheet" href="languages.css?v=3">
+</head><body>
+<header class="lab-bar" data-page="languages"><a class="lab-home" href="../index.html" aria-label="DANCE home">DANCE</a></header><script src="../nav.js?v=8"></script>
+<main>
+<h1>Languages</h1>
+<p class="lead">The <a href="../gl04/index.html">Vocal Tract</a> page can say words in <span id="many"></span> languages. Choose one on the globe or in the tree to see where it is from, what it is related to, and what its model is based on.</p>
+<div class="grid">
+<section aria-label="Globe">
+<div class="stage"><canvas id="globe" tabindex="0" role="img" aria-label="A globe with a dot for each language. Drag it, or use the arrow keys, to turn it. The tree lists the same languages."></canvas>
+<div class="zoom"><button id="closer" aria-label="Zoom in">+</button><button id="further" aria-label="Zoom out">−</button></div></div>
+<p class="legend" aria-hidden="true"><span class="chosen">Chosen</span><span class="kin">Same family</span><span class="other">Other languages</span></p>
+<div id="card" role="status"></div>
+</section>
+<section aria-labelledby="treeTitle">
+<h2 id="treeTitle">Families</h2>
+<div id="tree"></div>
+<small>Families stand apart because no common ancestor of theirs has been shown. The tree leaves out most levels between a family and a language. The card lists them all.</small>
+</section>
+</div>
+<section aria-labelledby="leanTitle">
+<h2 id="leanTitle">How the sample leans</h2>
+<p id="lean"></p>
+<p class="key" aria-hidden="true"><span class="here">These languages</span><span class="world">All languages</span></p>
+<div class="pair"><table id="areas"><caption>By part of the world</caption></table><table id="families"><caption>By family</caption></table></div>
+<small id="counted"></small>
+</section>
+<details class="about"><summary>About this page</summary>
+<p>The families, the levels in between, the places and the counts are those of <a href="https://glottolog.org">Glottolog</a> 5.1 (Hammarström, Forkel, Haspelmath &amp; Bank 2024), under the <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> license. Linguists do not agree on every group. Which level to show in the tree is our choice.</p>
+<p>Each language is one dot, at the place that Glottolog gives. It does not show how far a language reaches or how many people speak it. The dot of a language that spread over the world, such as English, Spanish, or Portuguese, lies in Europe, even where the model follows an accent from elsewhere. Swahili and Arabic are spoken in many countries too.</p>
+<p>The counts include languages that people learn as a first language, living or not. They leave out sign languages, pidgins, and artificial languages. Papunesia is Glottolog’s name for the islands between Sumatra and the Americas, without Australia.</p>
+<p>The coastlines are from <a href="https://www.naturalearthdata.com">Natural Earth</a>, in the public domain.</p>
+</details>
+</main>
+<script src="data.js?v=1"></script><script src="../text/sources.js?v=4"></script><script src="globe.js?v=1"></script><script src="app.js?v=2"></script>
+</body></html>

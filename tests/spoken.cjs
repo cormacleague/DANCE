@@ -22,13 +22,14 @@ function vowels(name){
   }
 }
 // Stops close, vowels have voice, and a link that nothing competes with settles where it was asked to.
-function words(list,lang){
+// A vowel can sound for up to `late` ms after the next consonant starts to form. That matters only where vowels are very short.
+function words(list,lang,late=0){
   for(const ipa of list){
     const {nodes,rules,air}=make(ipa,lang);
     for(const r of rules)if(!/cluster|competing|together/i.test(r.rule)&&!nodes.some(n=>n.role==='onset'&&[r.to,r.from].includes(n.id)))assert(Math.abs(r.settled_deg-r.lag_deg)<1,ipa+' '+r.rule);
     for(const n of nodes){
-      if(n.role==='vowel'&&n.long>60)assert(air.can.slice(Math.round(n.on)+20,Math.round(n.on+n.long)).filter(Boolean).length>20,ipa+' '+n.sound+' has voice');
-      if(/^[ᵐⁿᶮᵑ]?([ptkcqbdɡɟmnɲŋɴɓɗʄɠ]|.͡.)[ʰʼʱ]?$/.test(n.sound)&&n.role!=='nose')assert(air.spans.some(([a,b])=>a<n.on+n.long+60&&b>n.on),ipa+' '+n.sound+' closes');
+      if(n.role==='vowel'&&n.long>60)assert(air.can.slice(Math.round(n.on)+20,Math.round(n.on+n.long)+late).filter(Boolean).length>20,ipa+' '+n.sound+' has voice');
+      if(/^[ᵐⁿᶮᵑ]?([ptkcqbdɡɟmnɲŋɴɓɗʄɠ]|.͡.)[ʰʼʱʲ]?$/.test(n.sound)&&n.role!=='nose')assert(air.spans.some(([a,b])=>a<n.on+n.long+60&&b>n.on),ipa+' '+n.sound+' closes');
     }
     assert(!air.can.slice(0,150).some(Boolean)&&!air.can.slice(-60).some(Boolean),ipa+' is silent at both ends');
   }
