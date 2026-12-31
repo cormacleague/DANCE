@@ -69,7 +69,7 @@ So *불*, *풀*, and *뿔* differ in pitch as well as breath.
 
 ## Stress
 
-In English, German, Spanish, Portuguese, Greek, and Arabic, pitch rises for the stressed syllable and then falls. A word is said alone, as a short statement. That matters: in a question or in the middle of a sentence the same syllable can have another melody, or almost none. In spontaneous English, stress hardly changed pitch in the study below.
+In English, German, Spanish, Portuguese, Italian, Greek, and Arabic, pitch rises for the stressed syllable and then falls. A word is said alone, as a short statement. That matters: in a question or in the middle of a sentence the same syllable can have another melody, or almost none. In spontaneous English, stress hardly changed pitch in the study below.
 
 Two gestures do this, both timed with the stressed vowel. The first raises pitch. The second lowers it, so its start sets the peak.
 
@@ -86,6 +86,8 @@ Two gestures do this, both timed with the stressed vowel. The first raises pitch
 - **A secondary stress before the main one** is as high as the main one, as in *information*. Eriksson & Heldner found no difference between the two overall. One after the main stress stays low (*ours*).
 - **Before the stress** pitch stays at the chosen frequency, and it starts to rise 60 ms early (*ours*). The German size is the English one (*ours*).
 - **After the stress** Portuguese vowels are too level. Barbosa and others measured a standard deviation of 1.3 semitones there, and the model gives about 0.2.
+
+**Italian** pitch peaks at the end of the stressed vowel and then falls. Gili Fivela ([2002](https://mail.sprosig.org/sp2002/pdf/gili.pdf)) measured this in plain statements from three speakers in Pisa. The peak came 2 ms after the vowel on average, and pitch was low 160 to 205 ms later. The model was set to that. The sizes, +2.5 and −3 semitones, are *ours*. In other cities statements are described with an earlier fall, inside the stressed syllable, so this is one variety and not a rule for all of Italy.
 
 **Arabic** pitch rises on the stressed syllable and falls after it. In Egyptian Arabic almost every content word has such a rise (Hellmuth [2007](https://eprints.whiterose.ac.uk/43996/)). Hellmuth ([2006](https://www.sfb632.uni-potsdam.de/downloads/publications/D2_Hellmuth%202006.pdf), Figure 4) measured the range within a word for six speakers. Read by eye, their means run from about 1.5 to 6 semitones in words under contrast, with an average near 3.7. The model gives about 3.7. That was fitted. The time of the peak, late in the stressed syllable, is *ours*.
 

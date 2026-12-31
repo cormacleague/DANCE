@@ -128,3 +128,17 @@ By the contributors to Wiktionary.
 
 License: Creative Commons Attribution-ShareAlike, https://creativecommons.org/licenses/by-sa/4.0/. Both files
 keep this license. They are provided as is, without warranties. The contributors do not endorse DANCE.
+
+# Wiktionary, through Wiktextract
+
+`text/italian.js` is made from https://kaikki.org/dictionary/Italian/, taken on 30 December 2026, by
+`text/build-it.cjs`. That file holds the Italian entries of the English Wiktionary, https://en.wiktionary.org,
+as read by Wiktextract (Tatu Ylonen, 2022). DANCE changes: the pronunciations are reduced to rules for
+endings, and to codes for words that do not follow them, which give the stress, open or closed e and o, and
+the sounds of s and z. Meanings and all else are left out.
+
+By the contributors to Wiktionary.
+
+License: Creative Commons Attribution-ShareAlike, https://creativecommons.org/licenses/by-sa/4.0/.
+`text/italian.js` keeps this license. It is provided as is, without warranties. The contributors do not
+endorse DANCE.

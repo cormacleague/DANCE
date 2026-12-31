@@ -63,6 +63,7 @@ jobs:
       - run: node tests/stress.cjs
       - run: node tests/turkish-finnish.cjs
       - run: node tests/arabic.cjs
+      - run: node tests/italian.cjs
   pages:
     runs-on: ubuntu-latest
     timeout-minutes: 15

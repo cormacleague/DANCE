@@ -1,6 +1,6 @@
 # WORD/5 · From spelling to movement
 
-Type one English, German, Spanish, French, Portuguese, Greek, Arabic, Turkish, Finnish, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *tradição*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
+Type one English, German, Spanish, French, Portuguese, Italian, Greek, Arabic, Turkish, Finnish, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *tradição*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -85,6 +85,19 @@ Kana and romaji do not show where pitch falls, so the page offers every place. T
 | A short [i] breaks up stops that cannot start a syllable | *advogado* [a.d͡ʒi.voˈɡa.du] |
 
 A written accent marks stress, then a tilde. Otherwise stress falls next to last after *a e o* (with or without *s*) and *-am -em -ens*, and on the last syllable elsewhere. Without an accent, spelling does not show whether a stressed *e* or *o* is open, as in *jogo* [ˈʒo.ɡu], "game," and *jogo* [ˈʒɔ.ɡu], "I play." A word list decides, taken from Wiktionary by [WikiPron](https://github.com/CUNY-CL/wikipron) (Lee and others [2020](https://aclanthology.org/2020.lrec-1.521/)), under CC BY-SA. It has 6,937 words of this kind. We reduced it to 69 rules for endings and 749 exceptions. For words it does not have, only the rules apply. On words left out while making them, the rules were right for 87%, where "always closed" would be right for 57%. This measures agreement with Wiktionary, not with speakers. 412 words are listed in both ways, mostly a noun and a verb, and then the page offers both. *X* has several sounds, and some words with *qu* or *gu* pronounce the *u*. We list common ones by hand, so rarer ones may be wrong. We wrote these rules from general descriptions and tried them on 115 words. No Brazilian speaker has checked them.
+
+**Italian** comes from its spelling, in the standard variety.
+
+- *c* and *g* are [t͡ʃ d͡ʒ] before *e i*, and *ch gh* are [k ɡ]. An *i* that only marks this is silent, as in *ghiaccio* [ˈɡjat.t͡ʃo]. *gli*, *gn*, and *sc(i)* are [ʎ ɲ ʃ], and long between vowels. So is *z*, as in *azione*.
+- Double letters are long consonants. [p t k] have no breath, *n* is [ŋ] before [k ɡ], and *s* is [z] before a voiced consonant.
+- *i* and *u* beside another vowel become glides unless they carry the stress.
+- A stressed vowel at the end of the next-to-last syllable is long, as in [ˈkaː.sa] (Bertinetto & Loporcaro [2005](https://doi.org/10.1017/S0025100305002148)). They find no such length in the last syllable, and little of it earlier in the word.
+
+The spelling hides four things: the stress, unless it is on the last vowel; whether a stressed *e* or *o* is open; and whether *s* between vowels and *z* have voice. For these we use the Italian entries of the English Wiktionary, read by [Wiktextract](https://kaikki.org/dictionary/Italian/), under CC BY-SA. `text/build-it.cjs` learns rules for endings from 82,880 words, and stores the 16,395 words that do not follow them or have two readings, such as *pesca*, "peach" or "fishing". Another 2,679 entries do not fit our spelling rules, mostly loanwords, and are left out.
+
+Words outside the list follow the rules alone. We tested this by leaving out a tenth of the words at a time, with related words kept together. The stress was right for 93.5% and every sound for 86.9%. So a rare word may have the wrong stress, and the page does not warn you.
+
+Italians differ by region in open and closed *e o* and in *s* and *z*. The list follows the standard. Lengthening at the start of a word after some other words, as in *a casa*, is left out, because DANCE says one word at a time. No Italian speaker has checked these rules or listened to a word.
 
 **Arabic** is Standard Arabic, typed in Arabic or Latin letters.
 
@@ -228,6 +241,17 @@ The second number is from Hoole & Mooshammer (2002), which we have not read. Acc
 
 **Portuguese** uses the same clock as English and Spanish, 1.32 times as fast without stress. That lies between two measurements for vowels in Seara ([2000](https://fonapli.paginas.ufsc.br/files/2020/04/Tese_Izabel_Seara.pdf), sections read): 1.20 in her own data and 1.42 in Moraes & Wetzels (1992), as she corrects it. A stressed nasal vowel lasts about 1.5 times as long as an oral one. She measured 136 and 88 ms, and we set the model from that. She also found that the stop after a nasal vowel is shorter by about as much. Here it is only 20% shorter, or it would not close (*ours*).
 
+**Italian** sets each length directly too, from six speakers who read words like *papa* and *pappa* (Di Benedetto & De Nardis [2020](https://arxiv.org/abs/2005.06959), Table XX, which includes the earlier results for stops, nasals, and liquids).
+
+| Consonant | Single, measured | Model | Long, measured | Model |
+| --- | --- | --- | --- | --- |
+| Stops | 91 | 79 (*p*) | 182 | 180 (*p*) |
+| Nasals | 91 | 93 (*n*) | 212 | 215 (*n*) |
+| Fricatives | 135 | 135 (*f*) | 233 | 233 (*f*) |
+| Affricates | 177 | 177 (*t͡ʃ*) | 255 | 255 (*t͡ʃ*) |
+
+A stressed vowel aims for 170 ms before a single consonant and 122 before a long one. They measured 150 to 184 and 111 to 127. The model gives 150 to 183 and 102 to 135. This is a fit, not a prediction. *l* and *r* are set from the same table, but we cannot measure them in the model in the same way. Vowels without stress last about 85 ms (*ours*). The last vowel sounds for about 190 ms, longer than the 88 to 145 they measured.
+
 **Arabic** also sets each length directly. Vowels aim for Norlin's (1984) Table 3: 67, 84, and 75 ms for short *i a u*, and 131, 158, and 139 when long. The model reaches these after *t* and *s*, but a short *i* between two *d* sounds for only about 40 ms. A long consonant adds 68 ms for *m n l r*, after Issa ([2023](https://www.isca-archive.org/interspeech_2023/issa23_interspeech.html), four speakers of Libyan Arabic, 50 and 119 ms), and 100 for others (*ours*). The breath after *t* aims for 59 ms and after *tˤ* for 28 (Abudalbuh 2011). For *k* and *q* we use the same two values (*ours*). Stress does not lengthen a vowel here. In Tunisian Arabic it did not outside of focus (Bouchhioua [2016](https://doi.org/10.3989/loquens.2016.034)). Work on Jordanian Arabic that we could not read reports that it does.
 
 **Finnish and Turkish** set the length of each vowel and consonant directly, and stress does not change the clock.
@@ -354,7 +378,7 @@ The Korean values are from men born in the 1990s (Byun [2016](https://doi.org/10
 
 `node tests/korean.cjs` checks 171 examples from the Standard Pronunciation, 19 with hidden tense consonants, the vowels, closures, and voicing of 8 words, and the values above. `node tests/portuguese.cjs` checks 53 spellings, the vowels, 12 words from start to sound, and the length of nasal vowels. `node tests/chinese.cjs` checks 20 pinyin spellings, that Zhuyin can spell every pinyin syllable we know, the vowels, 10 words from start to sound, the order of consonant, vowel, and tone, and the shape of each tone.
 
-`node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/arabic.cjs` checks Arabic spelling, lengths, and emphatic consonants. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
+`node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/arabic.cjs` checks Arabic spelling, lengths, and emphatic consonants. `node tests/italian.cjs` checks Italian spelling, that a sample of the list can be planned, the vowels, lengths, and pitch. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
 
 ## Limits
 

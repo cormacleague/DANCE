@@ -198,6 +198,22 @@ Twelve postures serve Portuguese [typed words](text.md). They are not on the cha
 
 This is a fit, not a prediction. The measured nasal vowels include the effect of the open nose on F1 and F2. We fitted the mouth alone to those values, so once the nose opens the model's nasal vowels may be somewhat off. The final [ɐ] of *casa* is the posture of [ɐ̃] with the nose shut (*ours*).
 
+## Italian vowels
+
+Seven postures serve Italian [typed words](text.md). They are not on the chart. They are fitted to five men on television news from the Rome area, measured by Albano Leoni and others (1995), which we have not read. We read the values from a chart in [Kenstowicz](http://lingphil.mit.edu/papers/kenstowicz/kenstowicz-2.pdf) (26). It is in Bark, and we turned it back into hertz with the formula of Traunmüller (1990). Our readings match the four differences in F1 that he lists to within 0.01 Bark. If he used another formula, the values in hertz would shift.
+
+| Vowel | F1, F2 from the chart | Model |
+| --- | --- | --- |
+| i | 247, 2248 | 254, 2240 |
+| e | 352, 1996 | 351, 1995 |
+| ɛ | 488, 1853 | 489, 1857 |
+| a | 723, 1458 | 725, 1460 |
+| ɔ | 536, 1049 | 537, 1046 |
+| o | 394, 938 | 394, 940 |
+| u | 296, 832 | 296, 836 |
+
+This is a fit, not a prediction. The F1 of [i] is 3% too high, and the rest are within 1%. Vowels without stress use the same postures, with [e o] for all mid vowels. In the chart they lie nearer the middle, and the model leaves that out.
+
 ## Arabic vowels
 
 Fourteen postures serve Arabic [typed words](text.md). They are not on the chart. They are fitted to six speakers from Cairo (Norlin [1984](https://journals.lub.lu.se/LWPL/article/view/16927), Tables 1 and 2). The paper does not say whether they were men. ˤ marks the vowels measured next to an emphatic *s*. It moves *a* most and long *u* hardly at all.
