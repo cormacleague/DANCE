@@ -14,6 +14,7 @@ Each page gives the equations or method, the assumptions, the sources, and the l
 - [Languages](languages.md). Where the languages come from, how they are related, how to add one to the globe and tree, and where their IPA charts come from
 - [Pitch](pitch.md). Pitch as a gesture, stress, Japanese accent, Chinese tones, and Korean phrases
 - [Sound](synthesis.md). The adapted Pink Trombone engine, noise, and voicing
+- [The VocalTractLab voice](vocaltractlab.md). The same tract through a second acoustic engine, and how the two compare
 - [Airflow](airflow.md). Lip contact, air pressure, and voice onset time
 
 ## Timing and movement

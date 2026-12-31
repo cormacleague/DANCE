@@ -341,7 +341,9 @@ const TractLink=(()=>{
     const jets=run.postures.map((p,t)=>{const c=p.slits?.filter(c=>c.teeth&&c.on>.5).sort((a,b)=>b.on-a.on)[0];return c?S.teeth(run.frames[t].rows,c.exact):0});
     if(jets.some(i=>i>0))out.flow.teeth=jets.map(i=>Math.max(0,i));
     const popped=rushes(run,out.flow);
-    return {...out,spans,...(popped.length&&{clicks:popped})};
+    // What the other voice needs to do the same with its own air (gl04/voice.js).
+    const drive={glottis,...(voiced.length||raised?{squeeze}:{}),...(walls?{wall:walls.wall}:{}),...(breath?{effort:breath}:{})};
+    return {...out,spans,drive,...(popped.length&&{clicks:popped})};
   }
   // Clicks. The air between the two closures thins as the tongue sinks. When the front opens, air rushes in.
   // The loudness of the burst is that of the consonant chart.

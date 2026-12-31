@@ -37,11 +37,11 @@ const TractRun=(()=>{
     const {air}=run,flat=o=>Object.fromEntries(Object.entries(o).map(([k,x])=>[k,Array.isArray(x)&&typeof x[0]!=='object'?Float64Array.from(x):x]));
     return {score:run.score,every:run.every,sections:n,gap:run.gap,rest:run.rest,last:run.last,peak:run.peak,ticks:run.ticks,tight,count,
       cell,kind,mark,pose,slits:Float64Array.from(slits),from,q,tune:run.air?tuneOf(run):null,
-      ...(air&&{air:{can:air.can,mouth:Float64Array.from(air.mouth),flow:flat(air.flow)}})};
+      ...(air&&{air:{can:air.can,mouth:Float64Array.from(air.mouth),flow:flat(air.flow),drive:flat(air.drive),spans:air.spans,...(air.clicks&&{clicks:air.clicks})}})};
   }
   const tuneOf=run=>{const t=L.melody(run);return t&&Float64Array.from(t)};
   // The buffers of a packed run, to transfer.
-  const buffers=x=>[...new Set([x.cell,x.kind,x.mark,x.pose,x.slits,x.from,x.q,x.tune,x.air?.mouth,...Object.values(x.air?.flow??{})].filter(ArrayBuffer.isView).map(a=>a.buffer))];
+  const buffers=x=>[...new Set([x.cell,x.kind,x.mark,x.pose,x.slits,x.from,x.q,x.tune,x.air?.mouth,...Object.values(x.air?.flow??{}),...Object.values(x.air?.drive??{})].filter(ArrayBuffer.isView).map(a=>a.buffer))];
   function open(x,source){
     const {cell,kind,mark,pose,q,sections:n}=x,m=x.score.articulators.length,at=t=>Math.min(x.count-1,Math.round(t/x.every));
     function frame(i){
