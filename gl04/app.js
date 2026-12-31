@@ -214,7 +214,7 @@ function showRules(){
 // What the model of this language rests on. *Italics* and [text](address) are the only marks in the text.
 function showSources(){
   const box=get('sourcePanel'),lang=spoken?.lang,x=LanguageSources[lang];box.hidden=!x;if(!x||box.dataset.lang===lang)return;
-  box.dataset.lang=lang;get('sourceName').textContent='About the '+languages[lang].name+' model';
+  box.dataset.lang=lang;get('onGlobe').href='../languages/index.html#'+lang;get('sourceName').textContent='About the '+languages[lang].name+' model';
   const rich=(tag,text)=>{
     const out=document.createElement(tag);
     for(const part of text.split(/(\[[^\]]+\]\([^)\s]+\)|\*[^*]+\*)/)){
@@ -534,7 +534,8 @@ function openWord(data,file){
 }
 update();
 const query=new URLSearchParams(location.search),asked=query.get('word');
-if(query.get('say')){const lang=query.get('lang');if(Object.hasOwn(languages,lang??''))get('language').value=lang;get('spelling').lang=get('language').value;get('spelling').value=query.get('say').slice(0,40);say(false)}
+// A link can name a language and a word in it. A language alone brings up its demo word.
+if(query.get('say')||Object.hasOwn(languages,query.get('lang')??'')){const lang=query.get('lang');if(Object.hasOwn(languages,lang??''))get('language').value=lang;get('spelling').lang=get('language').value;get('spelling').value=(query.get('say')||languages[get('language').value].demo).slice(0,40);say(false)}
 if(Object.hasOwn(TractWords,asked??''))start(asked,TractWords[asked]);
 const vowel=Vowels.find(new URLSearchParams(location.search).get('vowel'));
 if(vowel&&!word){p={...vowel.posture};update();get('status').textContent='Posture for /'+vowel.symbol+'/ from the vowel chart.'}
