@@ -49,23 +49,25 @@ const DancePlanner=(()=>{
     const edges=check(graph),n=graph.oscillators.length;
     const omega=graph.oscillators.map(o=>2*Math.PI*o.hz),mean=omega.reduce((a,b)=>a+b)/n;
     let lag=graph.oscillators.map(o=>(o.start_lag_deg??0)*RAD);
-    const rate=x=>{
-      const v=omega.map(w=>mean-w);
-      for(const {from,to,target,k} of edges){
-        const pull=k*Math.sin(x[to]-x[from]-target);
+    const free=omega.map(w=>mean-w),room=()=>new Float64Array(n),R1=room(),R2=room(),R3=room(),R4=room(),X=room();
+    const rate=(x,v)=>{
+      for(let i=0;i<n;i++)v[i]=free[i];
+      for(let i=0;i<edges.length;i++){
+        const {from,to,target,k}=edges[i],pull=k*Math.sin(x[to]-x[from]-target);
         v[to]-=pull;v[from]+=pull;
       }
       return v;
     };
-    const add=(x,y,c)=>x.map((e,i)=>e+c*y[i]);
+    const add=(x,y,c)=>{for(let i=0;i<n;i++)X[i]=x[i]+c*y[i];return X};
     // Keep a fast coupling resolved regardless of its strength.
     const total=edges.reduce((s,e)=>s+e.k,0),h=Math.min(step/1000,.1/Math.max(1,total));
     let t=0;
     for(;;){
-      const a=rate(lag);
-      if(Math.max(...a.map(Math.abs))<1e-11)break;
+      const a=rate(lag,R1);
+      let most=0;for(let i=0;i<n;i++)most=Math.max(most,Math.abs(a[i]));
+      if(most<1e-11)break;
       if(t>limit)fail('Oscillators did not lock within '+limit+' s');
-      const b=rate(add(lag,a,h/2)),c=rate(add(lag,b,h/2)),d=rate(add(lag,c,h));
+      const b=rate(add(lag,a,h/2),R2),c=rate(add(lag,b,h/2),R3),d=rate(add(lag,c,h),R4);
       lag=lag.map((x,i)=>x+h/6*(a[i]+2*b[i]+2*c[i]+d[i]));
       t+=h;
     }

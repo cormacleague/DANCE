@@ -136,16 +136,21 @@ const DanceEngine=(()=>{
     const size=J.map(row=>Math.sqrt(inner(row,row)));
     const corr=J.map((a,i)=>J.map((b,j)=>inner(a,b)/(size[i]*size[j])));
     const byTask=score.tasks.map(t=>score.gestures.filter(g=>g.task===t.id));
+    // The articulators that each task moves. Most tasks move only one or two.
+    const uses=J.map(row=>row.flatMap((x,j)=>x?[j]:[])),shares=J.map(row=>row.map((x,j)=>x/A[j].cost));
+    // Gestures that are on, task by task. This is fixed between two events, so callers ask once.
+    const live=isOn=>byTask.map(gs=>gs.filter(isOn));
+    const idle=Object.freeze({gain:0,k:0,b:0,kx:0});
     // Blend active gestures. gain in [0,1] says how strongly a task binds.
-    function tasksAt(s,isOn){
-      return byTask.map(gs=>{
+    function tasksAt(s,on){
+      return on.map(gs=>{
         let total=0,strength=0,k=0,b=0,kx=0;
-        for(const g of gs)if(isOn(g)){
+        for(const g of gs){
           const a=envelope(g,s),p=a*g.weight;
           total+=a;strength+=p;
           k+=p*g.omega**2;b+=p*2*g.zeta*g.omega;kx+=p*g.omega**2*g.target;
         }
-        return strength>0?{gain:Math.min(1,total),k:k/strength,b:b/strength,kx:kx/strength}:{gain:0,k:0,b:0,kx:0};
+        return strength>0?{gain:Math.min(1,total),k:k/strength,b:b/strength,kx:kx/strength}:idle;
       });
     }
     // Score times where overlapping ramps saturate the gain. The cap has a kink.
@@ -174,38 +179,47 @@ const DanceEngine=(()=>{
     }
     // Minimize |a-u|^2_W + sum gain/(1-gain) * |task error|^2 in task units.
     // Unit gain is an exact constraint. Zero gain removes the row.
-    function acceleration(q,v,control){
-      const u=A.map((a,i)=>-a.omega*a.omega*q[i]-2*a.omega*v[i]);
-      const on=control.map((c,i)=>i).filter(i=>control[i].gain>0);
-      const m=on.length,L=[],y=[];
-      let pivot=1;
+    // The same few arrays serve every call, except the result.
+    const T=J.length,on=new Int32Array(T),L=new Float64Array(T*T),y=new Float64Array(T),root=new Float64Array(T);
+    const stiff=A.map(a=>-a.omega*a.omega),drag=A.map(a=>2*a.omega);
+    // A factor holds while the same tasks bind with the same gains, as between two ramps.
+    const gains=new Float64Array(T).fill(-1);
+    let pivot=1;
+    function acceleration(q,v,control,u=new Float64Array(n)){
+      for(let i=0;i<n;i++)u[i]=stiff[i]*q[i]-drag[i]*v[i];
+      let m=0;
+      let kept=true;
+      for(let i=0;i<T;i++){const g=control[i].gain;if(g>0)on[m++]=i;if(g!==gains[i]){gains[i]=g;kept=false}}
+      if(!kept){gains[0]=-1;pivot=1}
       for(let i=0;i<m;i++){
-        const c=control[on[i]],row=J[on[i]],s=Math.sqrt(c.gain);
+        const e=on[i],c=control[e],row=J[e],use=uses[e],s=kept?root[i]:root[i]=Math.sqrt(c.gain),at=i*T;
         let z=0,zd=0,free=0;
-        for(let j=0;j<n;j++){z+=row[j]*q[j];zd+=row[j]*v[j];free+=row[j]*u[j]}
-        y[i]=s*(c.kx-c.k*z-c.b*zd-free)/size[on[i]];
-        L[i]=[];
-        for(let j=0;j<=i;j++){
-          let x=i===j?1:s*Math.sqrt(control[on[j]].gain)*corr[on[i]][on[j]];
-          for(let k=0;k<j;k++)x-=L[i][k]*L[j][k];
+        for(let k=0;k<use.length;k++){const j=use[k],w=row[j];z+=w*q[j];zd+=w*v[j];free+=w*u[j]}
+        let r=s*(c.kx-c.k*z-c.b*zd-free)/size[e];
+        if(!kept)for(let j=0;j<=i;j++){
+          let x=i===j?1:s*root[j]*corr[e][on[j]];
+          const to=j*T;
+          for(let k=0;k<j;k++)x-=L[at+k]*L[to+k];
           if(i===j){
             pivot=Math.min(pivot,x);
-            if(!(x>1e-9))fail('Dependent active tasks: '+on.map(k=>score.tasks[k].id).join(', '));
-            L[i][i]=Math.sqrt(x);
-          }else L[i][j]=x/L[j][j];
+            if(!(x>1e-9))fail('Dependent active tasks: '+[...on.subarray(0,m)].map(k=>score.tasks[k].id).join(', '));
+            L[at+i]=Math.sqrt(x);
+          }else L[at+j]=x/L[to+j];
         }
-        for(let k=0;k<i;k++)y[i]-=L[i][k]*y[k];
-        y[i]/=L[i][i];
+        for(let k=0;k<i;k++)r-=L[at+k]*y[k];
+        y[i]=r/L[at+i];
       }
+      gains[0]=control[0].gain; // Now the factor is complete.
       for(let i=m-1;i>=0;i--){
-        for(let k=i+1;k<m;k++)y[i]-=L[k][i]*y[k];
-        y[i]/=L[i][i];
+        let r=y[i];
+        for(let k=i+1;k<m;k++)r-=L[k*T+i]*y[k];
+        y[i]=r/L[i*T+i];
       }
       for(let i=0;i<m;i++){
-        const f=Math.sqrt(control[on[i]].gain)*y[i]/size[on[i]];
-        for(let j=0;j<n;j++)u[j]+=J[on[i]][j]/A[j].cost*f;
+        const e=on[i],f=root[i]*y[i]/size[e],use=uses[e],share=shares[e];
+        for(let k=0;k<use.length;k++)u[use[k]]+=share[use[k]]*f;
       }
-      return {a:u,pivot};
+      return u;
     }
     // Unit task acceleration spread by cost. Contact pushes and never pulls.
     const contacts=(score.contacts??[]).map(c=>{
@@ -217,11 +231,11 @@ const DanceEngine=(()=>{
       };
       return {push,spread:A.map((a,j)=>row[j]/a.cost/size[i]**2)};
     });
-    return {score,J,tasksAt,saturations,acceleration,contacts,clock:makeClock(score.clock)};
+    return {score,J,uses,live,tasksAt,saturations,acceleration,pivot:()=>pivot,contacts,clock:makeClock(score.clock)};
   }
   function run(input,{step=.25,sample=1}={}){
     finite(step,1e-3,1,'step');finite(sample,.01,1000,'sample');
-    const model=compile(input),{score,J,clock}=model,end=score.duration_ms;
+    const model=compile(input),{score,J,uses,clock}=model,end=score.duration_ms;
     const n=score.articulators.length;
     // Split at activation edges, ramp corners, gain saturation and clock windows.
     const edges=score.gestures.flatMap(g=>[g.on,g.on+g.ramp,g.off-g.ramp,g.off])
@@ -229,49 +243,56 @@ const DanceEngine=(()=>{
     const count=Math.floor(end/sample+1e-9);
     const samples=Array.from({length:count+1},(_,i)=>i*sample);
     const marks=[...new Set([...edges.filter(t=>t>0&&t<end),...samples])].sort((a,b)=>a-b);
-    let q=score.articulators.map(a=>score.initial.q[a.id]);
-    let v=score.articulators.map(a=>score.initial.v[a.id]);
+    let q=Float64Array.from(score.articulators,a=>score.initial.q[a.id]);
+    let v=Float64Array.from(score.articulators,a=>score.initial.v[a.id]);
     let minPivot=1;
     const rows=[];
     // Half-open membership from physical event times, right-continuous rows.
     const span=new Map(score.gestures.map(g=>[g,[clock.physical(g.on),clock.physical(g.off)]]));
     const active=t=>g=>{const [a,b]=span.get(g);return t>=a&&t<b};
     function record(t){
-      const s=clock.score(t),control=model.tasksAt(s,active(t));
-      const {a}=model.acceleration(q,v,control);
-      const dot=(row,x)=>row.reduce((sum,c,i)=>sum+c*x[i],0);
+      const s=clock.score(t),control=model.tasksAt(s,model.live(active(t))),a=model.acceleration(q,v,control);
       const push=model.contacts.map(c=>c.push(q,v));
       model.contacts.forEach((c,i)=>{for(let e=0;e<n;e++)a[e]-=c.spread[e]*push[i]});
       rows.push({t,s,rate:clock.rate(s),q:[...q],v:[...v],...(push.length&&{push}),
-        tasks:control.map((c,i)=>({gain:c.gain,z:dot(J[i],q),v:dot(J[i],v),
+        tasks:control.map((c,i)=>{
+          const row=J[i];let z=0,zd=0,real=0;
+          for(const j of uses[i]){z+=row[j]*q[j];zd+=row[j]*v[j];real+=row[j]*a[j]}
           // Requested minus realized acceleration in mm/s^2, null when released.
-          residual:c.gain?c.kx-c.k*dot(J[i],q)-c.b*dot(J[i],v)-dot(J[i],a):null}))});
+          return {gain:c.gain,z,v:zd,residual:c.gain?c.kx-c.k*z-c.b*zd-real:null};
+        })});
     }
+    const room=()=>new Float64Array(n),A1=room(),A2=room(),A3=room(),A4=room(),V2=room(),V3=room(),V4=room(),X=room(); // The stages of a step.
     let next=1;
     record(0);
     for(let i=1;i<marks.length;i++){
-      const from=marks[i-1],to=marks[i],isOn=active((from+to)/2);
+      const from=marks[i-1],to=marks[i],on=model.live(active((from+to)/2));
       const steps=Math.max(1,Math.ceil((to-from)/step-1e-9)),h=(to-from)/steps,k=h/1000;
+      // Two of the four stages of a step share one moment, so its task forces are kept.
+      let last=NaN,control;
+      const controlAt=t=>{if(t!==last){control=model.tasksAt(clock.score(t),on);last=t}return control};
       // Fixed contact mode inside a step. A push below zero belongs to the event search.
-      const f=(x,y,t,touch)=>{
-        const r=model.acceleration(x,y,model.tasksAt(clock.score(t),isOn));
-        minPivot=Math.min(minPivot,r.pivot);
-        model.contacts.forEach((c,i)=>{
-          if(!touch[i])return;
-          const p=c.push(x,y);
-          for(let e=0;e<n;e++)r.a[e]-=c.spread[e]*p;
-        });
-        return r.a;
+      const f=(x,y,t,touch,out)=>{
+        const a=model.acceleration(x,y,controlAt(t),out);
+        minPivot=Math.min(minPivot,model.pivot());
+        for(let i=0;i<touch.length;i++){
+          if(!touch[i])continue;
+          const c=model.contacts[i],p=c.push(x,y);
+          for(let e=0;e<n;e++)a[e]-=c.spread[e]*p;
+        }
+        return a;
       };
-      const add=(x,y,c)=>x.map((e,j)=>e+c*y[j]);
+      const add=(x,y,c,z)=>{for(let e=0;e<n;e++)z[e]=x[e]+c*y[e];return z};
       const advance=(t,h,k,touch)=>{
-        const a1=f(q,v,t,touch);
-        const v2=add(v,a1,k/2),a2=f(add(q,v,k/2),v2,t+h/2,touch);
-        const v3=add(v,a2,k/2),a3=f(add(q,v2,k/2),v3,t+h/2,touch);
-        const v4=add(v,a3,k),a4=f(add(q,v3,k),v4,t+h,touch);
-        const x=q.map((q,e)=>q+k/6*(v[e]+2*v2[e]+2*v3[e]+v4[e]));
-        const y=v.map((v,e)=>v+k/6*(a1[e]+2*a2[e]+2*a3[e]+a4[e]));
-        for(let e=0;e<n;e++)if(!Number.isFinite(x[e])||!Number.isFinite(y[e]))fail('Unstable integration. Reduce step');
+        const a1=f(q,v,t,touch,A1);
+        const v2=add(v,a1,k/2,V2),a2=f(add(q,v,k/2,X),v2,t+h/2,touch,A2);
+        const v3=add(v,a2,k/2,V3),a3=f(add(q,v2,k/2,X),v3,t+h/2,touch,A3);
+        const v4=add(v,a3,k,V4),a4=f(add(q,v3,k,X),v4,t+h,touch,A4);
+        const x=new Float64Array(n),y=new Float64Array(n);
+        for(let e=0;e<n;e++){
+          x[e]=q[e]+k/6*(v[e]+2*v2[e]+2*v3[e]+v4[e]);y[e]=v[e]+k/6*(a1[e]+2*a2[e]+2*a3[e]+a4[e]);
+          if(!Number.isFinite(x[e])||!Number.isFinite(y[e]))fail('Unstable integration. Reduce step');
+        }
         return [x,y];
       };
       const mode=(x,y)=>model.contacts.map(c=>c.push(x,y)>0);
