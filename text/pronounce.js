@@ -750,14 +750,20 @@ const Pronounce=(()=>{
     const at=dictionary.text.indexOf('\n'+word+' ');if(at<0)return [];
     return dictionary.text.slice(at+word.length+2,dictionary.text.indexOf('\n',at+1)).split(' ').map(x=>{const [,r,f]=/^(\D*)(.*)$/.exec(x);return {reading:r||word,falls:f.split(',').map(Number)}});
   }
-  const byKana=new WeakMap(); // Falls by reading, from every word that has it.
+  // Falls of every word with this reading. Only lines that can hold it are read: where the spelling of a long vowel is open,
+  // any sign may stand, and `sameLength` then decides.
   function falls(w,dictionary){
-    let all=byKana.get(dictionary);
-    if(!all){
-      byKana.set(dictionary,all=new Map());
-      for(const line of dictionary.text.split('\n')){if(!line)continue;const [word,...list]=line.split(' ');for(const x of list){const [,r,f]=/^(\D*)(.*)$/.exec(x),k=sameLength(r||word);let m=all.get(k);if(!m)all.set(k,m=new Set());for(const n of f.split(','))m.add(+n)}}
+    const key=sameLength(w),{text}=dictionary,found=new Set();
+    const like=[...key].map(c=>c==='ー'?'[^ \\d\\n]':c.replace(/[\\^$.*+?()[\]{}|\/-]/,'\\$&')).join('');
+    const find=new RegExp('[\\n ]'+like+'(?=[ \\d\\n])','g');
+    while(find.exec(text)){
+      const at=text.lastIndexOf('\n',find.lastIndex-1)+1,end=text.indexOf('\n',at);
+      const [word,...list]=text.slice(at,end<0?undefined:end).split(' ');
+      for(const x of list){const [,r,f]=/^(\D*)(.*)$/.exec(x);if(sameLength(r||word)===key)for(const n of f.split(','))found.add(+n)}
+      if(end<0)break;
+      find.lastIndex=end;
     }
-    return [...all.get(sameLength(w))??[]];
+    return [...found];
   }
   // Every pronunciation as {ipa, label}. The label is the reading of a word in kanji.
   function japaneseWord(word,dictionary){

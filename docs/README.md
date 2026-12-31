@@ -36,5 +36,6 @@ Each page gives the equations or method, the assumptions, the sources, and the l
 
 - [Research roadmap](design.md). Plan, sources, and the evidence each claim would need
 - [TaDA coverage](tada.md). What exists and what is missing
+- [Performance](performance.md). How the vocal tract page stays quick, and how its numbers are kept the same
 - [Themes](themes.md). Names, high-contrast options, and color checks
 - [Review guide](../REVIEW.md). How to look for mistakes

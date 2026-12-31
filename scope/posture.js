@@ -8,8 +8,8 @@ const postureView=(()=>{
       audio:()=>render(Array(901).fill(tract.areas))});
   }
   function moving(word,seek,stop){
-    Motion.set({...MotionData.movingWord(Geometry,word),seek,stop,
-      audio:()=>render(word.frames.map(f=>f.areas),word.air?.flow)});
+    Motion.defer(word.name,()=>({...MotionData.movingWord(Geometry,{...word,frames:word.frames(),postures:word.postures()}),seek,stop,
+      audio:()=>render(word.areas(),word.air?.flow)}));
   }
   return {held,moving};
 })();

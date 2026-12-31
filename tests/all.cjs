@@ -5,7 +5,7 @@
 const fs=require('node:fs'), os=require('node:os'), path=require('node:path'), {spawn}=require('node:child_process');
 const root=path.join(__dirname,'..'), browser=process.argv.includes('--browser');
 const list=[...fs.readFileSync(path.join(root,'.github/workflows/checks.yml'),'utf8').matchAll(/^\s*- run: ((?:node|python) \S+\.(?:cjs|py).*)$/gm)]
-  .map(m => m[1].trim()).filter(c => browser || !c.includes('browser.py'));
+  .map(m => m[1].trim()).filter(c => browser || !/browser\.py|worker\.py/.test(c));
 if(!list.length) throw Error('No checks found in checks.yml');
 const queue=[...list], failed=[];
 function next(){

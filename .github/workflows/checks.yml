@@ -53,6 +53,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: node tests/link.cjs
+      - run: node tests/run.cjs
       - run: node tests/text.cjs
       - run: node tests/japanese.cjs
       - run: node tests/german.cjs
@@ -83,8 +84,10 @@ jobs:
       - run: python -m pip install numpy scipy playwright
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser.py
+      - run: python tests/worker.py
       - run: python gl05/browser.py
       - run: python gl06/browser.py
       - run: python gl08/browser.py
       - run: python gl09/browser.py
+      - run: python gl10/browser.py
       - run: python scope/browser.py
