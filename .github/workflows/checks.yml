@@ -67,6 +67,12 @@ jobs:
       - run: node tests/italian.cjs
       - run: node tests/navajo.cjs
       - run: node tests/maori-yoruba.cjs
+      - run: node tests/polish.cjs
+      - run: node tests/quechua.cjs
+      - run: node tests/georgian.cjs
+      - run: node tests/estonian.cjs
+      - run: node tests/swahili-xhosa.cjs
+      - run: node tests/sources.cjs
       - run: node tests/prosody.cjs
   pages:
     runs-on: ubuntu-latest

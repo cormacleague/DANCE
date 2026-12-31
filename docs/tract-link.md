@@ -84,6 +84,21 @@ For a single gesture, the page runs the score once more to see how far a change 
 
 Scores use the airflow model of the [consonant chart](consonants.md#how-it-works). Air pressure decides when the vocal folds can vibrate and sets the breath, burst, and hiss. While the airway is closed with the glottis and nose at rest, the space behind it grows by 9 ml, as for /b/ in the chart. In *pie*, voicing stops at 129 ms and can start again at 290 ms, 124 ms after the lips part. The [airflow notes](airflow.md) give 126 ms for the same gestures. This checks the connection and is not new evidence. A held posture is always voiced.
 
+## Clicks
+
+The clicks [ǀ ǃ ǁ] can stand in a word or be added to a score. The other two clicks of the [consonant chart](consonants.md) are not used yet.
+
+1. The back of the tongue closes at the soft palate for 175 ms.
+2. The front closes later, behind the teeth, at the ridge, or with one side down. It stays shut for 105 ms in [ǀ] and 80 ms in the others.
+3. The tongue between them sinks by 3 mm, and the air there thins.
+4. The front opens 30 ms before the back. The pop and the hiss begin at that moment, with the loudness and length of the consonant chart.
+
+The times in 1 and 2 are for Zulu, a close relative of Xhosa (Thomas-Vilakati [2010](https://www.ucpress.edu/flyer/books/coproduction-and-coarticulation-in-isizulu-clicks/paper)). We saw them only in search results and have not read the book. The 30 ms is *ours*.
+
+**The pressure is set, not computed.** The chart derives −120 cm H₂O from the change in volume. In a moving score that change is smaller than the tract's steps, so here the pressure follows how far the tongue has sunk, down to the same −120. It reaches −36 to −113 in the vowels we tried, least next to [ɔ].
+
+A voiced, nasal, breathy, or ejective click is the same movement with other gestures of the nose and the vocal folds.
+
 ## Editing the score
 
 The page turns the word's coupling graph into a score, and edits change that score. Drag a gesture to move it, or drag its right edge to resize it. Both snap to 5 ms. The arrow keys move the selected gesture by 5 ms, and Shift with an arrow key resizes it. Target and stiffness are typed in. Every edit runs the full engine again, so blending and jaw sharing apply as they do in the original word.
@@ -98,6 +113,8 @@ The page turns the word's coupling graph into a score, and edits change that sco
 An edited score shows what this model predicts. It is not evidence about speech.
 
 ## Panels
+
+**About the … model**, on the left, appears with every typed word. It says what the model of that language is based on, with links, and what we chose ourselves. Its text is in `text/sources.js`.
 
 The tract, the score, the controls and the sound always show. Four readings and the movement viewer are panels: **Narrowest points**, **Area along the airway**, **Gaps and resonances over time**, and **Articulators**. Only Narrowest points starts open. The browser remembers which panels are open, and saved runs do not include them. Closing a panel hides a reading and changes nothing in the model or the exported files.
 

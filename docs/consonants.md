@@ -181,7 +181,7 @@ Speakers order them b, ɡ, d. The model puts /ɡ/ first at every time, and /b/ f
 - **Trills driven by air.** They need moving tissue in the model.
 - **Dental and postalveolar stops, nasals, and laterals.** The IPA gives /t d n l/ one cell each across three places. We model the alveolar version only.
 - **/ɧ/.** The IPA describes it as [ʃ] and [x] at once, and that description is disputed. **/ʜ ʢ/.** This tract cannot tell them from /ħ ʕ/.
-- **Ejective fricatives, and clicks with voice, breath, or a nasal.**
+- **Ejective fricatives, and clicks with voice, breath, or a nasal.** Such clicks exist in typed [Xhosa words](text.md), but not on the chart.
 
 **Next:** listen to every symbol and rank the worst ones. Then a finer tongue tip.
 
