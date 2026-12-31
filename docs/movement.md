@@ -14,6 +14,20 @@ X increases anteriorly and Y superiorly. Values are in mm. Trails cover up to 10
 
 The spectrum uses a 1,024-sample periodic Hann window at 44.1 kHz, zero padding at the ends and a linear frequency scale through approximately 5 kHz. Color maps bin amplitude from −75 to 0 dBFS with sinusoidal amplitude normalization. This is a view of the generated waveform. It does not estimate formants from recorded speech.
 
+## Airway in 3D
+
+Choose **Airway in 3D** in the list at the top left. It is offered for the vocal tract, the generated score, and the score editor. Drag the picture to turn it, or select it and use the arrow keys. On a touch screen, start with a sideways drag, since an upward one scrolls the page. **Side**, **Front**, **Top**, and **Angled** are fixed views. **Slice** moves the outlined cross section along the wall and draws it below at true proportions. The view follows playback like the others.
+
+The model has no measured widths. It has a gap and an area at each place, from the [published formulas](geometry.md#from-gap-to-area), and the view draws a cross section with exactly that area.
+
+- **Pharynx and lips.** The formulas are ellipses, so they state the width.
+- **Palate and behind the teeth.** The formulas fit a flat tongue under a fixed roof. The width at each depth is then how fast the area grows with the gap. An area of 1.6 g^1.5 gives an arch 2.4 √t wide at depth t (cm). Behind the teeth the formula has three straight pieces, which gives a stepped roof.
+- **Between regions.** Widths blend over the same 8 mm as the areas.
+
+This reading of the formulas is ours. Other shapes have the same areas. Both sides are equal and the tongue has no groove. In sounds such as /l/, air passes beside the tongue. The sound model keeps that opening, but the view draws the tongue as closed. The picture shows the air space, not the tongue, teeth, or head. Dots, trails, and comparison rings lie on the midline and show through the surface. The slice keeps a fixed wall position between two sections, so its numbers can differ slightly from the nearest section in the main drawing.
+
+`node scope/check.cjs` compares the drawn areas with the model in every region. The other experiments and the recording viewer have no areas, so they do not offer the view.
+
 ## Integration
 
-MotionData builds arrays of uniformly sampled frames. Motion.set accepts a trial, optional comparison, timing, seek and stop callbacks and an optional mono PCM provider. Motion.follow mirrors the underlying lab playhead. The GL-04 attachment is isolated in scope/posture.js and loaded from gl04/index.html. The attachment handles both held postures and the score engine’s moving geometry. Keep generated points, measured coordinates and schematic guides explicitly labeled.
+MotionData builds arrays of uniformly sampled frames. Motion.set accepts a trial, optional comparison, timing, seek and stop callbacks and an optional mono PCM provider. Motion.follow mirrors the underlying lab playhead. The GL-04 attachment is isolated in scope/posture.js and loaded from gl04/index.html. The attachment handles both held postures and the score engine’s moving geometry. scope/solid.js draws the 3D view and is loaded only on pages whose outlines carry wall positions. Keep generated points, measured coordinates and schematic guides explicitly labeled.
