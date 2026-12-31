@@ -1,0 +1,52 @@
+# The VocalTractLab voice · VTL-2.4.2/1
+
+[The vocal tract page](http://dance.cormacleague.com/gl04/) has two voices. **Pink Trombone** is the [adapted engine](synthesis.md) that every page uses, and the first choice because it is lighter. **VocalTractLab** sends the same tract through the acoustic core of [VocalTractLab](https://www.vocaltractlab.de) by Peter Birkholz.
+
+The shapes and their timing stay DANCE's. Only what turns them into sound changes, so a difference that you hear comes from the acoustic model.
+
+**Status.** Synthetic. No listener has judged either voice. This is not VocalTractLab's own speech: its speaker, its tongue and its gestures are not used.
+
+## What is used
+
+- `vtl/src` holds the tube, the time-domain simulation and the geometric model of the vocal folds from the [backend](https://github.com/TUD-STKS/VocalTractLabBackend-dev), API 2.4.2, under GPL-3.0. See the [notices](../THIRD_PARTY_NOTICES.md).
+- `vtl/dance.cpp` runs them, one frame per ms. `vtl/build.sh` makes `vtl/core.js`, WebAssembly held as text.
+- **No speaker file is included or needed.** The areas come from DANCE, and the settings of the vocal folds below are ours.
+- One line of VocalTractLab is changed. It lets a jet strike the teeth only from within 2 cm. DANCE's ʃ, ɕ and ʂ form farther back, so for sibilants the distance no longer matters.
+
+## Mapping
+
+| DANCE | VocalTractLab |
+| --- | --- |
+| 36 to 52 sections of 3.97 mm | 16 sections of throat and 24 of mouth. Neighbours that stay wide for the whole sound are joined in pairs. Of a pair, the narrower counts for more (harmonic mean). A short tract has wide sections cut in two |
+| Contact | A closed tube, 0.01 mm² |
+| Nose opening, after 17 sections | The same area, after its 16th section. Its nose and sinuses are its own |
+| Glottis area | Distance between the folds, 0.1 mm at rest. They swing less as they part, and stop at the limit of the [airflow notes](airflow.md) or when pressed shut |
+| Lung pressure, 8 cm H₂O | The same. Below about 3 cm H₂O the folds stop swinging |
+| Pitch | The same, with no flutter |
+| Hiss, breath, voicing levels | Not passed. It computes them from its own airflow |
+| Volume change in voiced stops and implosives | The same flow, entering just above the glottis |
+| Place of the teeth | 169 mm along the wall for sibilants, as in our own voice, and 163 mm otherwise |
+
+Two sounds need help, because the pressure is set and not computed:
+
+- **Ejectives.** Behind the closure, the air is held at the pressure of our own air model until the release. Its walls give more than ours, so the same squeeze would press the air less.
+- **Clicks.** The pocket is held at the pressure of the [score](tract-link.md) until its front opens. VocalTractLab also slows fast changes of narrow areas. A click is exempt.
+
+One fixed gain serves every sound, followed by the same soft limiter and 10 ms edges as in the other voice. The first shape is held for 60 ms before the sound starts, so that pressure can build.
+
+## What we measured
+
+`node tests/voice.cjs` repeats these.
+
+- **Vowels.** For the six example postures, the first resonance is within 10% of the lossless tube. The second is up to 16% lower, because here the lips radiate and the walls give.
+- **Air pressure.** Behind [tʰ], [pʰ] and French [k], the two air models agree within 0.8 cm H₂O. They share the areas and the lung pressure, but no code.
+- **Sibilants.** They are 6 to 10 dB weaker than the vowel. [s] is the brightest (mean of 1 to 12 kHz near 4900 Hz), then [ɕ], [ʂ] and [ʃ] (near 3200 Hz). In our own voice [s] is brighter still.
+- **[f]** is much weaker, about 28 dB below the vowel. In VocalTractLab with its own speaker it was 21 dB below.
+- **Bursts** of stops and ejectives are weaker than in our own voice, and those of clicks much duller. A click makes no hiss, because VocalTractLab makes noise only for air that flows out.
+
+## Limits
+
+- Only the vocal tract page has this voice. The movement viewer on that page, and all other pages, use Pink Trombone.
+- It takes about half as long as the sound lasts on the machine used for development. Phones have not been measured. A page opened from a folder has no worker, so it stands still meanwhile.
+- Neither voice is evidence for the other. They share the areas, the timing and the pressure of the lungs.
+- Where a score leaves a fricative too wide, this voice makes little hiss, because it follows the area strictly.

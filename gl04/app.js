@@ -12,13 +12,16 @@ const sound=soundPanel({
   lab:'GL04', comparison:()=>word&&editor.edited()?'Original':'Neutral',
   note:'<span id="soundNote">'+heldNote+'</span>',
   ready:other=>editor.idle()??(other&&word&&editor.edited()?TractJobs.ready(word.from):null),
-  render(other,hz){
-    const held=t=>TractJobs.render(t,hz,()=>[Array(901).fill(t.areas),hz]);
+  voices:true,
+  render(other,hz,voice){
+    const vtl=voice==='vtl',held=t=>vtl?TractJobs.render(t,hz,()=>TractVoice.held(t,901,hz),voice):TractJobs.render(t,hz,()=>[Array(901).fill(t.areas),hz]);
     if(!word)return held(other?rested:tract);
     // The neutral comparison of a score keeps a flat voice.
-    if(other&&!editor.edited())return TractJobs.render(word.rest,hz,()=>[Array(word.last+1).fill(word.rest.areas),hz]);
+    if(other&&!editor.edited())return vtl?TractJobs.render(word.rest,hz,()=>TractVoice.held(word.rest,word.last+1,hz),voice):TractJobs.render(word.rest,hz,()=>[Array(word.last+1).fill(word.rest.areas),hz]);
     const run=other?original():word.run;
-    return TractJobs.render(run,hz,()=>[run.areas(),run.tune?Array.from(run.tune,st=>hz*2**(st/12)):hz,run.air.flow]);
+    const tune=()=>run.tune?Array.from(run.tune,st=>hz*2**(st/12)):hz;
+    if(vtl)return TractJobs.render(run,hz,()=>TractVoice.moving(run,tune()),voice);
+    return TractJobs.render(run,hz,()=>[run.areas(),tune(),run.air.flow]);
   },
   seek:t=>{if(word)show(t)},
   prepare:()=>{if(word)show(0)}

@@ -142,3 +142,41 @@ By the contributors to Wiktionary.
 License: Creative Commons Attribution-ShareAlike, https://creativecommons.org/licenses/by-sa/4.0/.
 `text/italian.js` keeps this license. It is provided as is, without warranties. The contributors do not
 endorse DANCE.
+
+# VocalTractLab
+
+`vtl/src` holds part of the VocalTractLab backend, API 2.4.2, from
+https://github.com/TUD-STKS/VocalTractLabBackend-dev, as packed in vocaltractlab-cython 0.0.17
+(https://pypi.org/project/vocaltractlab-cython/). `vtl/core.js` is built from it and from `vtl/dance.cpp` by `vtl/build.sh`.
+DANCE changes, December 2026: only the acoustic core and one model of the vocal folds are kept, a new program runs them on
+areas from DANCE, and in `TdsModel.cpp` the jet of a sibilant strikes the teeth from any distance. No speaker file is included.
+
+Copyright (C) 2020 Peter Birkholz, Dresden, Germany. www.vocaltractlab.de
+
+License: GNU General Public License, version 3 or later. The text is in [LICENSE](LICENSE). It comes without any warranty.
+The author does not endorse DANCE.
+
+# Emscripten
+
+`vtl/core.js` contains support code from Emscripten 4.0.9, https://emscripten.org, and from the libraries it links:
+musl (MIT), and libc++ and compiler-rt (Apache License 2.0 with LLVM Exceptions).
+
+Copyright (c) 2010-2014 Emscripten authors, see its AUTHORS file. musl is copyright 2005-2020 Rich Felker and others.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
