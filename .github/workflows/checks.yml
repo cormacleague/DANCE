@@ -90,6 +90,7 @@ jobs:
       - run: python -m pip install numpy scipy playwright
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser.py
+      - run: python tests/navigation.py
       - run: python tests/worker.py
       - run: python gl05/browser.py
       - run: python gl06/browser.py
