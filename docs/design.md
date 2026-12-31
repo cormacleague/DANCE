@@ -183,7 +183,7 @@ A methods article can report software verification and clearly bounded benchmark
 | Design | Role | Where |
 | --- | --- | --- |
 | Tract D, `brand/logo.svg` and `brand/icon.svg` | Identity | Beside the home page title, navigation bar, tab icon, README |
-| Tongue in motion, `brand/tongue.svg` | Articulation | Right end of the navigation bar, small, with fewer and heavier lines |
+| Tongue in motion, `brand/tongue.svg` | Articulation | Right end of the navigation bar on wider screens, small, with fewer and heavier lines |
 | Falling into step, `brand/settling.svg` | Dynamics | Bottom of the home page |
 
 `node brand/make.cjs` draws all of them. On the site their colors follow the theme.
@@ -194,6 +194,6 @@ A methods article can report software verification and clearly bounded benchmark
 
 ## Navigation
 
-`nav.js` draws the bar on every page: the three main tools, then **Experiments**. On the home page, **About**, **Sources** and **GitHub** take the place of **Experiments**. Below 52 em the links become a menu.
+`nav.js` draws the bar on every page: the three main tools, then **Experiments**. On the home page, **About**, **Sources** and **GitHub** take the place of **Experiments**. Below 58 em the bar shows only DANCE, which opens and closes a menu that starts with **Home**.
 
 `experiments/index.html` is the only list of experiments. To add one, copy a card there and add the page's folder to `experiments` in `nav.js`, which marks **Experiments** as current on that page. The home page does not change.

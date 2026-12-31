@@ -121,27 +121,24 @@ header.lab-bar {
 .lab-bar .lab-links a:hover {background:var(--hover)}
 .lab-bar .lab-links a[aria-current] {border-radius:0; color:var(--accent); box-shadow:inset 0 -2px var(--accent)}
 /* What follows the three tools is lighter and set slightly apart. */
-.lab-bar .lab-links a:nth-child(n+4) {font-weight:500}
-.lab-bar .lab-links a:nth-child(4) {margin-left:12px}
+.lab-bar .lab-links a:nth-child(n+5) {font-weight:500}
+.lab-bar .lab-links a:nth-child(5) {margin-left:12px}
 /* The tract at the far right. It is a drawing, so it takes no part in the page's reading order. */
 .lab-bar svg.signature {
   flex:none; width:39px; height:34px; margin:0 0 0 auto; padding:0; background:none; border:0; cursor:default; overflow:visible;
 }
 .lab-bar .lab-menu {
-  display:none; order:1; flex:none; width:40px; height:40px; min-height:0; margin:0 -8px 0 10px; padding:0;
-  align-items:center; justify-content:center; background:none; border:0; border-radius:6px; color:inherit; cursor:pointer;
+  display:none; align-items:center; min-height:0; height:40px; margin:0 0 0 -8px; padding:0 8px; background:none; border:0; border-radius:6px;
+  color:inherit; font:800 22px/40px system-ui; letter-spacing:-.05em; cursor:pointer;
 }
 .lab-bar .lab-menu:hover,.lab-bar.open .lab-menu {background:var(--hover)}
-.lab-menu i {position:relative; width:18px; height:2px; background:currentColor}
-.lab-menu i::before,.lab-menu i::after {content:""; position:absolute; left:0; width:18px; height:2px; background:currentColor; top:-6px}
-.lab-menu i::after {top:6px}
-.open .lab-menu i {background:none}
-.open .lab-menu i::before {top:0; transform:rotate(45deg)}
-.open .lab-menu i::after {top:0; transform:rotate(-45deg)}
-/* In em, so that larger text also brings the menu before the links crowd. */
-@media(max-width:52em) {
+.lab-bar .lab-links .lab-start {display:none}
+/* In em, so that larger text also brings the menu before the links crowd. System fonts differ in width, so there is room to spare. */
+@media(max-width:58em) {
   header.lab-bar {padding:0 16px}
   .lab-bar .lab-menu {display:flex}
+  .lab-bar .lab-home,.lab-bar svg.signature {display:none}
+  .lab-bar .lab-links .lab-start {display:block}
   .lab-bar .lab-links {
     display:none; box-sizing:border-box; position:absolute; top:100%; left:0; right:0; flex-direction:column; align-items:stretch; gap:0;
     padding:8px 6px; max-height:calc(100vh - 60px); overflow:auto; background:var(--surface);
@@ -150,7 +147,7 @@ header.lab-bar {
   .lab-bar.open .lab-links {display:flex}
   .lab-bar .lab-links a {line-height:44px; font-size:16px}
   .lab-bar .lab-links a[aria-current] {box-shadow:inset 3px 0 var(--accent)}
-  .lab-bar .lab-links a:nth-child(4) {margin:8px 0 0}
+  .lab-bar .lab-links a:nth-child(5) {margin:8px 0 0}
 }
 body .site-foot {
   display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px;
@@ -158,4 +155,3 @@ body .site-foot {
 }
 .site-foot #labTheme select {margin:0}
 .run-actions small {margin-right:auto}
-@media(max-width:17em) {.lab-bar svg.signature {display:none}.lab-bar .lab-menu {margin-left:auto}}

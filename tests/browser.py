@@ -32,10 +32,10 @@ def trace():
 def open_lab(name):
     page.goto((ROOT / name / 'index.html').as_uri())
     page.wait_for_selector('#inspect:not(:empty)' if name == 'gl04' else '#read:not(:empty)')
-    expect(page.get_by_role('link', name='DANCE home')).to_have_attribute('href','../index.html')
+    expect(page.locator('.lab-home')).to_have_attribute('href','../index.html')
     expect(page.locator('.lab-links a').last).to_have_text('Experiments')
-    # The logo and name together link home, at the same size on every page.
-    logo = page.locator('header a.lab-home .logo').bounding_box()
+    # The logo is the same size on every page.
+    logo = page.locator('header .logo:visible').bounding_box()
     assert 30 <= logo['height'] <= 32 and logo['width'] > 25, (name, logo)
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
 

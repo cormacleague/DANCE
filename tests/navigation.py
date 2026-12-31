@@ -27,37 +27,45 @@ with sync_playwright() as pw:
     for name in PAGES:
         page.set_viewport_size({'width': 1280, 'height': 800})
         page.goto(url(name))
-        assert links.all_inner_texts() == TOOLS + (['Experiments'] if name else ['About', 'Sources', 'GitHub ↗']), name
-        marked = page.locator('.lab-links a[aria-current]').all_inner_texts()
+        assert [a.inner_text() for a in links.all() if a.is_visible()] == TOOLS + (['Experiments'] if name else ['About', 'Sources', 'GitHub ↗']), name
+        marked = [a.inner_text() for a in page.locator('.lab-links a[aria-current]').all() if a.is_visible()]
         assert marked == ([CURRENT[name]] if name in CURRENT else []), (name, marked)
         expect(page.locator('footer #labTheme select')).to_have_count(1)
         # Same bar on every page. The links fit on one line down to the width where the menu takes over.
-        for width in [1440, 1024, 840]:
+        for width in [1440, 1024, 940]:
             page.set_viewport_size({'width': width, 'height': 800})
             assert page.evaluate(BAR) == [0, 0, width, 47, 20, width-20, 34], (name, width, page.evaluate(BAR))
-            assert len({round(a.bounding_box()['y']) for a in links.all()}) == 1, (name, width)
+            assert len({round(a.bounding_box()['y']) for a in links.all() if a.is_visible()}) == 1, (name, width)
             assert links.last.bounding_box()['x']+links.last.bounding_box()['width'] < width-80, (name, width)
             expect(page.locator('.lab-menu')).to_be_hidden()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (name, width)
-        for width in [320, 390, 820]:
+        for width in [320, 390, 900]:
             page.set_viewport_size({'width': width, 'height': 800})
-            x, y, w, h, home, sign, tall = page.evaluate(BAR)
-            menu = page.locator('.lab-menu').bounding_box()
-            assert (x, y, w, h, home, tall) == (0, 0, width, 47, 16, 34) and sign <= menu['x'] and menu['width'] == 40, (name, width)
+            assert page.evaluate(BAR)[:4] == [0, 0, width, 47], (name, width)
+            # Only DANCE shows, and it is the menu button.
+            assert page.locator('.lab-bar').inner_text().strip() == 'DANCE', (name, width)
+            expect(page.locator('.lab-home')).to_be_hidden()
+            expect(page.locator('.signature')).to_be_hidden()
             expect(links.first).to_be_hidden()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (name, width)
         # The menu: open, move with the keyboard, close with Escape, close on leaving.
         page.set_viewport_size({'width': 390, 'height': 700})
-        menu = page.get_by_role('button', name='Menu', exact=True)
+        menu = page.get_by_role('button', name='DANCE menu', exact=True)
         menu.press('Enter')
         expect(menu).to_have_attribute('aria-expanded', 'true')
         page.keyboard.press('Tab')
         expect(links.first).to_be_focused()
+        assert links.first.inner_text() == 'Home' and links.first.get_attribute('href').endswith('/index.html')
+        assert (links.first.get_attribute('aria-current') == 'page') == (name == ''), name
         for a in links.all():
             box = a.bounding_box()
             assert box['height'] >= 44 and box['x'] >= 0 and box['x']+box['width'] <= 390 and box['y']+box['height'] <= 700, name
         page.keyboard.press('Escape')
         expect(menu).to_be_focused()
+        expect(links.first).to_be_hidden()
+        menu.click()
+        expect(links.first).to_be_visible()
+        menu.click()
         expect(links.first).to_be_hidden()
         menu.click()
         page.mouse.click(200, 690)
@@ -73,8 +81,15 @@ with sync_playwright() as pw:
             page.evaluate('scrollTo(0,0)')
             assert page.locator('.signature path').last.evaluate('e => getComputedStyle(e).stroke').startswith(('rgb', 'color')), (name, theme)
             assert page.evaluate(BAR) == [0, 0, 1280, 47, 20, 1260, 34], (name, theme)
-            assert links.first.evaluate('e => getComputedStyle(e).fontSize') == '14px', (name, theme)
+            assert links.nth(1).evaluate('e => getComputedStyle(e).fontSize') == '14px', (name, theme)
         assert not errors, (name, errors)
+
+    # A wide font still leaves the links on one line, clear of the drawing.
+    page.goto(url(''))
+    page.set_viewport_size({'width': 940, 'height': 800})
+    page.add_style_tag(content='.lab-bar *{font-family:"DejaVu Sans",Verdana,sans-serif!important}')
+    assert links.last.bounding_box()['x']+links.last.bounding_box()['width'] < page.locator('.signature').bounding_box()['x']-10
+    page.set_viewport_size({'width': 1280, 'height': 800})
 
     # The catalog lists each experiment once, and nothing else. Every link in it and on the home page opens a page.
     page.goto(url('experiments'))

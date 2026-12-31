@@ -167,7 +167,8 @@ with sync_playwright() as pw:
     page.select_option('#metric','speed')
     expect(page.locator('#motionRead')).to_have_text('1000.00 mm/s')
     assert not errors,errors
-    page.get_by_role('link',name='DANCE home').click()
+    page.get_by_role('button',name='DANCE menu').click()
+    page.get_by_role('link',name='Home',exact=True).click()
     expect(page.locator('h1')).to_have_text('DANCE')
     browser.close()
 print('PASS viewer controls, layout and recording import')
