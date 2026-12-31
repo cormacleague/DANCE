@@ -2,7 +2,7 @@
 
 When people repeat *top cop* quickly, they often raise the tongue tip for /t/ and the tongue body for /k/ at the same time. This experiment simulates that and measures it as the articulography studies did. It runs from the command line and has no page yet.
 
-**Status.** The equations and the measurements are checked. Neither model is validated. Two explanations are compared: clocks that slip (LOCK/1), and two consonants partly active at once (GRAD/1). **Both have failed two rounds of tests set in advance.** Both can be made to resemble *top cop*. Neither predicts that speakers make fewer errors when only one consonant alternates, as in *top op*.
+**Status.** The equations and the measurements are checked. No model here is validated. Two explanations are compared: clocks that slip (LOCK/1), and two consonants partly active at once (GRAD/1, redesigned as GRAD/2). **All of them failed tests set in advance, over three rounds.** They can be made to resemble *top cop*. Each has then failed on a phrase it was not set on.
 
 The page follows the order of the work. Tables before "Second round" use the first settings.
 
@@ -11,6 +11,7 @@ The page follows the order of the work. Tables before "Second round" use the fir
     node gl10/batch.cjs --trial top_cop 120 1 # movement of one trial, as CSV
     node gl10/batch.cjs --rival 20            # measured errors for the rival model
     node gl10/test.cjs lock                   # the tests, for lock or grad
+    node gl10/test-compete.cjs new            # the test of the redesign, new or seen
     node gl10/test.cjs lock-first             # the first round again, for lock-first or grad-first
 
 ## Clocks (LOCK/1)
@@ -259,15 +260,30 @@ Each mark must hold with the split rule and in the plan, over 85, 100, and 115 p
 
 **We expect all three to fail.** The published numbers were known when this was written. In GRAD/2 a shared consonant is what makes traces strong, and *pop tot* has none. Nothing makes the end of a word weaker. We did not add a rule for either, because a rule made to fit this one result would not be tested by it.
 
+**Result: all three marks fail, as expected, and two of them in the wrong direction by a wide margin.** Values are shares of intended consonants.
+
+| Mark | Split rule | In the plan | Speakers |
+| --- | --- | --- | --- |
+| 10. Last consonants, *pop tot* minus *pop pot* | **Fail**, −.22 [−.23, −.21] | **Fail**, −.15 [−.16, −.14] | About +.09 |
+| 11. Both places, *pop tot* minus the other two | **Fail**, −.21 [−.22, −.20] | **Fail**, −.15 [−.16, −.14] | More when both alternate, β = 0.80 |
+| 12. *pop tot*, last minus first | **Fail**, −.00 [−.01, −.00] | **Fail**, −.00 [−.01, .00] | About +.14 |
+
+- **The model has the difficulty backwards.** *pop tot*, one of the hardest pairs for speakers, is almost free of errors. *top pop* and *pop pot* become far too hard: up to 62% of words get an added gesture in the plan, and with the split rule most trials at the faster rates pass 50% errors and are left out.
+- **The cause is the shared consonant.** All three models treat it as what drives errors. That matches *top cop* against *taa kaa*, and contradicts *pop tot*. Something else must differ, such as whether the word has a final consonant at all, or how the lips and tongue are timed to each other. Mooshammer et al. suggest the second.
+- **Traces that belong to a consonant make it worse.** An extra /p/ in *top pop* strengthens the wrong /p/. The published data show no such penalty, though that study did not report these pairs separately.
+
+**On phrases already seen,** GRAD/2 passes mark 8 with both rules and in the plan, which was partly used to set it. It passes mark 9 only with the split rule, and 10 of the 15 comparisons in marks 1 to 6, as LOCK/1 does now. Added gestures in *top cop* are held for 40 ms at both rates. They are 4.5 mm lower at 120, which passes mark 7, and 7.2 mm lower at 80, which does not.
+
 ## Checks
 
 - `gl10/check-detect.cjs` uses movements with known errors on both sides of every threshold, and closed forms for starts and holds.
 - `gl10/check.cjs` tests the clocks with no pull and with a strong pull against theory, the spread that noise causes, the wandering pull, and repeatability. It also compares measured errors with clock slips, using full-length added gestures and fixed control values. They agree on all 192 words, 41 of which contain a slip.
 - `gl10/check-rival.cjs` compares traces with geometric series, and measured movement with activations. All 172 clear cases are named correctly.
+- `gl10/check-compete.cjs` compares GRAD/2's traces with sums of fading copies, and its activations with GRAD/1's where the two should agree. All 949 clear cases are measured as planned.
 - `gl10/check.py` solves the clocks again with SciPy, and recomputes the rival's activations as explicit sums over earlier words, both without noise.
 
 ## Limits
 
-- **Next step.** Searching for better settings is unlikely to fix this. A new version should make errors depend on competition between two consonants, and its search should include the size of added gestures. It would need another unseen phrase, such as *pop tot*. Real recordings would be a stronger test.
+- **Next step.** We recommend stopping the simulation here and looking at recordings. Published averages have been enough to reject these models, and too few to show what should replace them. Tiede et al. (2019) say their data are available to qualified researchers on request.
 - **Sources.** Pouplier & Goldstein (2010) was read directly. The other papers were read through automatic summaries of their full text. Check a number against the paper before reusing it.
 - The model has no speakers, no words, no monitoring or repair, and no sound.
