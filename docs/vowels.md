@@ -310,6 +310,20 @@ The Quechua references are for five Bolivian men (Holliday & Martin [2017](https
 
 These are fits, not predictions. Swahili and Xhosa use the postures of the chart, because we found no measurements of men that we could read.
 
+## Georgian vowels
+
+These postures serve [typed words](text.md) and are not on the chart. The references are one man from Tbilisi saying 30 nonsense words (Shosted & Chikovani [2006](https://doi.org/10.1017/S0025100306002659), Figure 6). The figure shows F1 against the distance from F1 to F2, with an ellipse for each vowel. We read the centers by eye.
+
+| Vowel | Reference F1, F2 | Model |
+| --- | --- | --- |
+| i | 324, 2134 | 324, 2133 |
+| ɛ | 408, 1948 | 409, 1946 |
+| ɑ | 697, 1242 | 697, 1244 |
+| ɔ | 482, 899 | 481, 900 |
+| u | 442, 1013 | 442, 1013 |
+
+This is a fit, not a prediction. For this man [ɔ] and [u] overlap, and one speaker cannot stand for a language.
+
 ## Turkish and Finnish vowels
 
 Eight postures serve Turkish [typed words](text.md) and eight serve Finnish ones. They are not on the chart. The Turkish ones are fitted to ten men (Malkoç [2009](https://dergipark.org.tr/en/download/article-file/780177), Table 1), in short syllables read aloud.

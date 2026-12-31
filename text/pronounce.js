@@ -1,6 +1,6 @@
 'use strict';
 // From spelling to IPA with syllables, for one word. Rules, sources and limits: docs/text.md
-// General American English comes from the CMU dictionary, French from Lexique, and German from Wiktionary. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul, Brazilian Portuguese, Italian, Polish, Turkish, Finnish, Navajo, Quechua, Māori, Yoruba, Swahili and Xhosa come from spelling rules, with word lists for what spelling hides.
+// General American English comes from the CMU dictionary, French from Lexique, and German from Wiktionary. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul, Brazilian Portuguese, Italian, Polish, Georgian, Turkish, Finnish, Navajo, Quechua, Māori, Yoruba, Swahili and Xhosa come from spelling rules, with word lists for what spelling hides.
 const Pronounce=(()=>{
   const fail=m=>{throw new RangeError(m)};
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
@@ -29,7 +29,7 @@ const Pronounce=(()=>{
   };
   // Turkish and Finnish words keep one consonant for the next syllable. Longer beginnings come from loans, after another consonant.
   onsets.it=set('pl pr tr kl kr bl br dr ɡl ɡr fl fr vr'); // As in Spanish, /s/ and a stop are split after a vowel, as in *pasta*.
-  onsets.nv=set('kw hw xw t͡ʃx t͡sx tx kx sx');onsets.ar=onsets.mi=onsets.yo=new Set;onsets.sw=onsets.xh=null;onsets.qu=set('pɾ tɾ kɾ bɾ dɾ ɡɾ fɾ pl kl bl ɡl fl');
+  onsets.nv=set('kw hw xw t͡ʃx t͡sx tx kx sx');onsets.ar=onsets.mi=onsets.yo=new Set;onsets.sw=onsets.xh=null;onsets.ka=null;onsets.qu=set('pɾ tɾ kɾ bɾ dɾ ɡɾ fɾ pl kl bl ɡl fl');
   // Inside a Polish word, a stop or fricative with l r w j v, or with [ʐ ʂ] from rz, stays together. Other groups are split (ours).
   onsets.pl=new Set([...['p','b','t','d','k','ɡ','f','v','x','s','z','ʂ','ʐ','ɕ','ʑ','m','ʈ͡ʂ','t͡s'].flatMap(a=>['l','r','w','j'].map(b=>a+b)),...'pf tf kf dv ɡv sf zv xf pʂ bʐ tʂ dʐ kʂ ɡʐ'.split(' ')]);onsets.tr=set('pl pɾ tɾ kl kɾ bl bɾ dɾ ɡl ɡɾ fl fɾ');onsets.fi=set('pl pr tr kl kr bl br dr ɡl ɡr fl fr');
   const velar={c:'k','ɟ':'ɡ','ç':'x','ʝ':'ɣ','ʎ':'l','ɲ':'n',z:'s'};
@@ -40,6 +40,10 @@ const Pronounce=(()=>{
     let s=list.map(bare);
     // In Swahili and Xhosa a syllable begins with one consonant, or a consonant and w or j. Swahili loans can add l, r or a stop after s.
     if(lang==='sw'||lang==='xh')return !s.length||s.length===1||s.length===2&&(/^[wj]$/.test(s[1])||s[0]==='s'&&s[1]==='t'||lang==='sw'&&(/^[lɾ]$/.test(s[1])&&/^([ptkɓɗɠfs]|[bdɡ])$/.test(s[0])||s[0]==='s'&&/^[ptkm]$/.test(s[1])));
+    // Any group can begin a Georgian word. Inside a word we keep together a consonant with v r l after it, and a stop with a velar or
+    // uvular of its own kind, as in *tʼqʼ* (ours). Other groups are split before their last such pair.
+    if(lang==='ka'){const pair=(a,b,x,y)=>/^[lɾvf]$/.test(b)&&!/^[lɾvfmn]$/.test(a)||/^([ptbd]|[td]͡.)$/.test(a)&&/^[kɡqxɣ]$/.test(b)&&(/ʼ$/.test(x)?/ʼ$/.test(y):/^[bd]/.test(a)?/^[ɡɣ]$/.test(b):!/ʼ$/.test(y)&&!/^[ɡɣ]$/.test(b));
+      return s.slice(1).every((b,i)=>pair(s[i],b,list[i],list[i+1]))}
     if(lang==='fr')s=s.map(c=>c==='χ'?'ʁ':c);
     if(lang==='el'&&s.length>1){
       // A palatal that comes from i, as in [matça], can follow any beginning.
@@ -361,6 +365,28 @@ const Pronounce=(()=>{
     if(all.some(y=>y.tone))for(const y of all)y.tone??='L';
     // tsh is spelled the same with a puff of breath and as an ejective. Breath comes first, as in most words of Wiktionary.
     const ipa=write(all);return /(?<!ⁿ)t͡ʃʼ/.test(ipa)?[ipa.replace(/(?<!ⁿ)t͡ʃʼ/g,'t͡ʃʰ'),ipa]:[ipa];
+  }
+  // --- Georgian -------------------------------------------------------------------------------------------------
+  const MKHEDRULI={'ა':'ɑ','ბ':'b','გ':'ɡ','დ':'d','ე':'ɛ','ვ':'v','ზ':'z','თ':'tʰ','ი':'i','კ':'kʼ','ლ':'l','მ':'m','ნ':'n','ო':'ɔ','პ':'pʼ','ჟ':'ʒ','რ':'ɾ','ს':'s','ტ':'tʼ','უ':'u','ფ':'pʰ','ქ':'kʰ','ღ':'ɣ','ყ':'qʼ','შ':'ʃ','ჩ':'t͡ʃʰ','ც':'t͡sʰ','ძ':'d͡z','წ':'t͡sʼ','ჭ':'t͡ʃʼ','ხ':'x','ჯ':'d͡ʒ','ჰ':'h'};
+  // The national romanization. An apostrophe marks an ejective.
+  const LATIN_KA={a:'ა',b:'ბ',g:'გ',d:'დ',e:'ე',v:'ვ',z:'ზ',t:'თ',i:'ი',"k'":'კ',l:'ლ',m:'მ',n:'ნ',o:'ო',"p'":'პ',zh:'ჟ',r:'რ',s:'ს',"t'":'ტ',u:'უ',p:'ფ',k:'ქ',gh:'ღ',"q'":'ყ',sh:'შ',ch:'ჩ',ts:'ც',dz:'ძ',"ts'":'წ',"ch'":'ჭ',kh:'ხ',j:'ჯ',h:'ჰ'};
+  function georgian(word){
+    let w=word.toLowerCase().normalize('NFC').replace(/[’ʼ‘`]/g,"'").replace(/-/g,'');
+    if(!w)fail('Type a word');
+    const out=[];
+    if(/[a-z]/.test(w)&&/\p{Script=Georgian}/u.test(w))fail('Use Georgian letters or Latin letters, not both');
+    while(w){
+      const k=MKHEDRULI[w[0]]?w[0]:[3,2,1].map(n=>w.slice(0,n)).find(k=>Object.hasOwn(LATIN_KA,k));
+      if(!k)fail(w[0]==='q'?'Write ყ as q\'':'“'+w.match(/^.\p{M}*/u)[0]+'” is not a letter of Georgian spelling');
+      out.push({s:MKHEDRULI[LATIN_KA[k]??k]});w=w.slice(k.length);
+    }
+    // v loses its voice next to a voiceless consonant.
+    const quiet=s=>/^(.*[ʰʼ]|[sʃxhf])$/.test(s??'');
+    out.forEach((t,i)=>{if(t.s==='v'&&(quiet(out[i-1]?.s)||quiet(out[i+1]?.s)))t.s='f'});
+    // b d g at the end of a word are voiceless, with a puff of breath.
+    const last=out.at(-1);last.s={b:'pʰ',d:'tʰ','ɡ':'kʰ'}[last.s]??last.s;
+    const all=syllables(out,'ka');all[0].stress=1;
+    return [write(all)];
   }
   // --- Quechua -------------------------------------------------------------------------------------------------
   function quechua(word){
@@ -1197,6 +1223,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

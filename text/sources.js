@@ -63,6 +63,14 @@ const LanguageSources=(()=>{
       ['Timing','Vowels of 15 speakers ([Zhang 2001](https://roa.rutgers.edu/files/452-0701/452-0701-ZHANG-0-0.PDF)). Breath and ejectives from McDonough & Ladefoged 1993, as listed by [Palakurthy](https://par.nsf.gov/servlets/purl/10090186).'],
       ['Tones','[McDonough 2019](https://www.sas.rochester.edu/cls/assets/pdf/working/fall-19/5mcdonoughthirdpaper.pdf), read by eye.']],
       ours:'The lengths of closures, and how much women’s vowels were lowered.'},
+    ka:{voice:'Standard Georgian.',rows:[
+      ['Sounds','Spelling rules, written by us from [Shosted & Chikovani 2006](https://doi.org/10.1017/S0025100306002659) and [Wikipedia](https://en.wikipedia.org/wiki/Georgian_language).'],
+      ['Vowels','One man from Tbilisi (Shosted & Chikovani), read by eye.'],
+      ['Groups of consonants','Three speakers, with sensors on the tongue and lips ([Crouch and others 2023](https://doi.org/10.1017/S0025100323000026)). Each consonant lets go before the next one forms. The vowel is linked only to the last one, as in their [study of 2022](https://doi.org/10.21437/SpeechProsody.2022-44).'],
+      ['Breath','*p t k* in twelve speakers ([Beguš 2020](https://gbegus.github.io/assets/pdf/BegusCaucasian.pdf)). Ejectives in five ([Vicenik 2008](https://escholarship.org/uc/item/63t1324h)).'],
+      ['Vowel length','The first vowel in words said alone ([Crouch and others 2023](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2023/full_papers/613.pdf)), and the pattern of the rest from [Borise 2019](https://lnborise.github.io/assets/Borise_PDA_GeorgianStress.pdf).'],
+      ['Pitch','A peak on the first syllable, 2.6 semitones up, in one speaker (Selmer 1935, as cited by Borise).']],
+      ours:'The lengths of consonants, the size of the last fall, breath in *ts* and *ch*, and how groups inside a word are split.'},
     qu:{voice:'Based on Bolivian and Cuzco Quechua: sounds and vowels from Bolivia, pitch from Cuzco, Peru.',rows:[
       ['Sounds','Spelling rules, written by us. *q* follows eight Bolivian speakers ([Gallagher 2022](https://doi.org/10.1017/S0025100322000135)): often a voiced [ʁ] between vowels.'],
       ['Vowels','Five Bolivian men ([Holliday & Martin 2017](https://doi.org/10.1017/S0025100317000512)). *i* and *u* are lower next to *q*, as in their study.'],

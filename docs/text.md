@@ -1,6 +1,6 @@
 # WORD/5 · From spelling to movement
 
-Type one English, German, Spanish, French, Portuguese, Italian, Polish, Greek, Arabic, Navajo, Quechua, Māori, Yoruba, Swahili, Xhosa, Turkish, Finnish, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *tradição*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
+Type one English, German, Spanish, French, Portuguese, Italian, Polish, Greek, Georgian, Arabic, Navajo, Quechua, Māori, Yoruba, Swahili, Xhosa, Turkish, Finnish, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *tradição*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -167,6 +167,17 @@ No Māori or Yoruba speaker has checked these rules or listened to a word.
 
 We compared the sounds, without stress and small differences in notation, with 148,662 words in Wiktionary, through [WikiPron](https://github.com/CUNY-CL/wikipron). 98% are the same. Many of the others are loans, such as *business*, or words in *-nia* that keep a [j], such as *harmonia*. We corrected some rules after an earlier comparison with the same words, so this is not an independent test.
 
+**Georgian** comes from its spelling, in Georgian letters or in the national system of Latin letters. One letter is one sound, so there are few rules. They follow Shosted & Chikovani ([2006](https://doi.org/10.1017/S0025100306002659)) and [Wikipedia](https://en.wikipedia.org/wiki/Georgian_language).
+
+- *p t k ts ch* have a puff of breath, and *p' t' k' q' ts' ch'* are ejectives.
+- *v* is [f] next to a voiceless consonant. After one, some describe it as rounded lips instead, [ʷ].
+- *b d g* at the end of a word are [pʰ tʰ kʰ]. Descriptions say this can happen. In Wiktionary it does in nearly every word.
+- *q'* is a stop here, [qʼ]. Speakers also say it as a fricative or as [ʔ].
+- Stress is on the first syllable. A light one, and not every linguist hears it (Borise [2019](https://lnborise.github.io/assets/Borise_PDA_GeorgianStress.pdf)).
+- Any group of consonants can begin a word. Inside a word we split groups ourselves (*ours*). It changes the timing only a little.
+
+We compared the sounds with 20,839 entries in Wiktionary, through [WikiPron](https://github.com/CUNY-CL/wikipron). 99.8% are the same. We counted [f], [v] and [ʷ] as one sound, and [x χ] and [qʼ χʼ] too, because Wiktionary writes *v*, *kh* and *q'* differently. We added the rule for the last *b d g* after a first comparison, which agreed in 92%, so this is not an independent test. Of 6,936 words that we tried, every one could be planned.
+
 **Quechua** comes from its spelling. The model is called Quechua and is based on two southern varieties: sounds and vowels from Bolivia, and pitch from Cuzco, Peru. They are close relatives, but no single speaker sounds like this mix.
 
 - *p t ch k q* come plain, with a puff of breath (*ph*), and as ejectives (*p'*). Spelling with three vowels (*sunqu*) and with five (*sonqo*) gives the same result.
@@ -201,7 +212,7 @@ Of 305 words in Wiktionary, 93% have the same sounds. Nearly all the others writ
 
 Of 859 words in Wiktionary 96% have the same sounds, tone and voice quality aside. Most of the others are *nkc nkq nkx*, which Wiktionary writes as nasals with a glottal stop, and *mv* and *mf*. As for Polish, we corrected some rules after an earlier comparison.
 
-No speaker of Polish, Quechua, Swahili, or Xhosa has checked these rules or listened to a word.
+No speaker of Polish, Georgian, Quechua, Swahili, or Xhosa has checked these rules or listened to a word.
 
 **Turkish** comes from its spelling, for an Istanbul accent.
 
@@ -376,7 +387,28 @@ This is a fit too. Vowels later in the word are planned 1.3 times as long, and t
 
 Everything else is *ours*: all lengths in Swahili, the other vowels of Xhosa and Quechua, most consonants, and the breath after *p t k* in Polish and Quechua. Plain [k͡ǁ] has more breath here than it should. In Zanzibar some Swahili stops have a puff of breath that the spelling does not show, and the model leaves it out. Jessen ([2002](https://doi.org/10.1159/000066068), abstract read) also reports long breath in Xhosa stops and clicks. A study of Polish that we know of could not be opened.
 
-**Four consonants in a row**, as in Polish *pstrąg*, had no timing before. The last three follow the rule for three. The first starts 95 ms before the second and is not linked to the vowel (*ours*). Other languages still stop at three.
+**Four consonants in a row**, as in Polish *pstrąg*, had no timing before. The last three follow the rule for three. The first starts 95 ms before the second and is not linked to the vowel (*ours*). Other languages still stop at three, except Georgian, below.
+
+**Georgian** groups of consonants have a rule of their own. In English the consonants before a vowel share it, and each one more pushes the last one later. Crouch, Katsika & Chitoran ([2022](https://doi.org/10.21437/SpeechProsody.2022-44)) tracked the tongue and lips of three speakers and found no such push in Georgian. So only the last consonant is linked to the vowel. The one before it is linked to that one, and so on, for as many as there are. After a vowel, the first consonant of the group is timed from that vowel.
+
+The same speakers let go of one consonant before the next one was in place ([2023](https://doi.org/10.1017/S0025100323000026)). The gap was longest when the second consonant was more open than the first, as in *bneda*. We measured our words in the same way: the gap, as a share of the time from the first target to the second release, with targets and releases where the speed falls below 20% of its peak.
+
+| Second consonant | Measured (Table 7) | Model, 22 of their words |
+| --- | --- | --- |
+| More open, as in *bneda* | 0.52 | 0.53 |
+| Alike, as in *bgera* | 0.34 | 0.36 |
+| Less open, as in *mtaze* | 0.30 | 0.35 |
+
+This is a fit: three numbers were set to match three. A tap needs a wider gap, or it would be lost, so words such as *rgeba* have more than they should (*ours*). What follows was not set. In *bneda* the voice goes on through the gap, so a short vowel sounds there. The speakers have one too, 37 ms long on average, near 500 and 1500 Hz ([2023](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2023/full_papers/613.pdf)). Ours lasts 50 ms, near 380 and 1700 Hz. They have it in 56% of such words, and our model in every one.
+
+| | Source | Model |
+| --- | --- | --- |
+| *p t k*, from release to voice | 70, 73, and 83 ms, twelve speakers (Beguš [2020](https://gbegus.github.io/assets/pdf/BegusCaucasian.pdf)) | 71, 71, and 84 |
+| Ejectives | 33 ms over all places, five speakers (Vicenik [2008](https://escholarship.org/uc/item/63t1324h)) | 34, 31, 34, and 33 for *p' t' k' q'* |
+| First vowel, word said alone | About 127 ms (Crouch and others [2023](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2023/full_papers/613.pdf), Figure 2, read by eye) | 126 |
+| Middle and last vowel | The middle one is shortest and the last like the first (Selmer 1935, one speaker, as cited by Borise [2019](https://lnborise.github.io/assets/Borise_PDA_GeorgianStress.pdf)). We take the size from Borise's first and second vowels, 105 and 96 ms | 116 and 131 |
+
+Five speakers gave a shorter 58 ms for *p t k* (Vicenik 2008), and another study 25 ms for ejectives (cited by Beguš). Longer words have shorter syllables (Borise, Table 5), which the model leaves out. Closures of *b d g* have full voice here, but are often weak in speech. The lengths of consonants, and breath in *ts* and *ch*, are *ours*.
 
 **Finnish and Turkish** set the length of each vowel and consonant directly, and stress does not change the clock.
 
@@ -508,7 +540,7 @@ The Korean values are from men born in the 1990s (Byun [2016](https://doi.org/10
 
 `node tests/korean.cjs` checks 171 examples from the Standard Pronunciation, 19 with hidden tense consonants, the vowels, closures, and voicing of 8 words, and the values above. `node tests/portuguese.cjs` checks 53 spellings, the vowels, 12 words from start to sound, and the length of nasal vowels. `node tests/chinese.cjs` checks 20 pinyin spellings, that Zhuyin can spell every pinyin syllable we know, the vowels, 10 words from start to sound, the order of consonant, vowel, and tone, and the shape of each tone.
 
-`node tests/polish.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
+`node tests/polish.cjs`, `node tests/georgian.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
 
 `node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/arabic.cjs` checks Arabic spelling, lengths, and emphatic consonants. `node tests/italian.cjs` checks Italian spelling, that a sample of the list can be planned, the vowels, lengths, and pitch. `node tests/navajo.cjs` checks Navajo spelling, vowels, lengths, ejectives, and tones. `node tests/maori-yoruba.cjs` checks spelling, vowels, lengths, double stops, and pitch in those two languages. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
 
@@ -522,5 +554,5 @@ The Korean values are from men born in the 1990s (Byun [2016](https://doi.org/10
 - **Greek /i u/ keep their voice** without stress, although speakers often lose it.
 - **Slow and careful.** Two cycles per second is slower than conversation. It leaves room for vowels in closed syllables.
 - **No blending rule between sounds.** English /l/ is the same at both ends of a word, and nasals do not spread beyond their own 50 ms.
-- **One word at a time.** Four consonants cannot begin a syllable, except in Polish.
+- **One word at a time.** Four consonants cannot begin a syllable, except in Polish and Georgian. A Georgian word without a vowel is refused.
 - **Not compared with TaDA** or with recordings. See the [coverage list](tada.md).

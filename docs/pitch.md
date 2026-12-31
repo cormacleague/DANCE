@@ -101,7 +101,9 @@ Two gestures do this, both timed with the stressed vowel. The first raises pitch
 
 **Quechua** pitch rises on the stressed syllable and falls after it. O'Rourke ([2009](https://doi.org/10.1017/S0025100309990144)) recorded four men from Cuzco reading statements. We use the last word of the sentence. Its peak always came inside the stressed syllable, 50 to 85 ms before the syllable ended, 69 on average. The rise was 1.9 to 4.1 semitones, 2.7 on average, and the fall to the end 2.9 to 8.6, 5.8 on average, read by eye from Figure 21. The model gives 69 ms, 2.5, and 5.5 over six words. That is a fit. We have read the pages with these results, not the whole paper.
 
-**Polish** pitch rises on the stressed syllable and then falls. Studies reviewed by Oliver & Grice ([2003](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2003/papers/p15_2027.pdf)) agree that pitch marks the main stress. The sizes, +3 and −3 semitones, and the time of the peak are *ours*.
+**Polish** pitch rises on the stressed syllable and then falls. Studies reviewed by Oliver & Grice ([2003](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2003/papers/p15_2027.pdf)) agree that pitch marks the main stress. The sizes, +3 and −3 semitones, and the time of the peak are *ours*. In a word that begins with four consonants the peak is timed from the vowel.
+
+**Georgian** pitch rises on the first syllable and falls to the end. In words said alone, one speaker had a peak there, 2.64 semitones up on average (Selmer 1935, as cited by Borise [2019](https://lnborise.github.io/assets/Borise_PDA_GeorgianStress.pdf)). The model gives 2.62 over six words, which is a fit. The last fall is low in statements (Vicenik & Jun 2014, as cited by Borise), and its size, −3, is *ours*. Inside a sentence Georgian sounds different: most words start low and end high. The model does not do sentences in Georgian.
 
 **Swahili** pitch rises on the last syllable but one and then falls. The sizes, +2.5 and −3 semitones, are *ours*.
 
