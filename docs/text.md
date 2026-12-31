@@ -1,6 +1,6 @@
 # WORD/5 · From spelling to movement
 
-Type one English, German, Spanish, French, Portuguese, Italian, Greek, Arabic, Navajo, Turkish, Finnish, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *tradição*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
+Type one English, German, Spanish, French, Portuguese, Italian, Greek, Arabic, Navajo, Māori, Yoruba, Turkish, Finnish, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *tradição*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -136,6 +136,24 @@ No Arabic speaker has checked these rules or listened to a word.
 We compared the rules with 989 words in Wiktionary, through WikiPron. The rules read 945 of them, and 92.5% have the same sounds and tones once differences of notation are set aside. Several others are slips in Wiktionary. An *n* that is a syllable of its own, as in *ńdaʼ*, is refused, because it has no gestures yet.
 
 The rules leave out some known details. The breath of [tʰ kʰ] is rough, close to [x], and *gh* and *h* change with the vowel after them. No Navajo speaker has checked these rules or listened to a word.
+
+**Māori** comes from its spelling, which shows every sound. A long vowel has a macron, or is written twice.
+
+- *wh* is [f], *ng* is [ŋ], and *r* is [ɾ]. *p t k* have no breath. The model follows two men born about 1885. In a recording of a man born in that year, 6% of these stops had breath, against 88% for one born in 1972 (Harlow 2006, in [Wikipedia](https://en.wikipedia.org/wiki/M%C4%81ori_phonology)). For *wh* such early speakers also used other sounds, and [f] is today's.
+- Two vowels share a syllable if the second is higher: *ai ae ao au ei eu oi ou*, also after a long vowel, as in *kāinga*. Researchers disagree on this list, so it is *ours*. Any other two vowels are two syllables.
+- Stress looks at the last four beats of the word, where a long vowel or a gliding one has two. It takes the first long vowel, or else the first gliding one, or else the first short one, after Biggs and Bauer as described in Thompson and others ([2011](https://www.isca-archive.org/interspeech_2011/thompson11_interspeech.html)) and Harlow (2006). The prefix *whaka-* has no stress of its own.
+
+Other prefixes, compounds, repeated words, and loans can have a different stress, and the rules do not know about them. We compared the sounds with 1,005 words in Wiktionary, through WikiPron. The rules read 992, and all but one agree once [f] and [ɸ] count as the same and *aa* as [aː]. That is a check of the spelling only, because Wiktionary marks no stress there.
+
+**Yoruba** comes from its standard spelling, with all its marks.
+
+- *p* is [k͡p] and *gb* is [ɡ͡b], with the lips and the back of the tongue closed at once. *ṣ* is [ʃ], *j* is [d͡ʒ], *y* is [j], and *ẹ ọ* are [ɛ ɔ].
+- An *n* that ends a syllable makes its vowel nasal and is not sounded itself. After *m* and *n*, all vowels but *e* and *o* are nasal too.
+- An accent marks a high tone, [á], a grave accent a low one, [à], and no mark the middle one, [ā]. Everyday writing often leaves the marks out. Then every tone comes out as mid.
+
+We compared the sounds, without tones, with 3,825 words in Wiktionary, leaving out entries with sounds from other dialects. Wiktionary lists them without tone marks, so tones could not be compared. The rules read 3,683, and 92% agree. Many of the others are loans, or have an *n* that is a syllable of its own. That kind of *n* or *m*, as in *ǹjẹ́*, has no gestures yet, and is refused if it carries a tone mark.
+
+No Māori or Yoruba speaker has checked these rules or listened to a word.
 
 **Turkish** comes from its spelling, for an Istanbul accent.
 
@@ -277,6 +295,24 @@ A stressed vowel aims for 170 ms before a single consonant and 122 before a long
 
 This is a fit, not a prediction. In the newer recordings of Palakurthy *k* has less breath, about 103 ms between vowels, most of all for younger speakers. Vowels before the last syllable are 20 to 28% shorter, and the lengths of affricates and closures are *ours*. Navajo has no word stress in the model. A consonant cannot start more than one cycle, 500 ms, after its vowel, so a long vowel between [tʰ] or [kʰ] and *n* comes out near 260 ms instead of 313.
 
+**Māori** sets each length directly, from running speech of two men born about 1885 (Maclagan, Harlow, King, Keegan & Watson [2004](https://nzlingsoc.org/wp-content/uploads/2024/01/TR47MaclaganEtAl.pdf), Table 4). We use the mean of both.
+
+| Vowel (ms), short and long | a | e | i | o | u |
+| --- | --- | --- | --- | --- | --- |
+| Measured | 76, 145 | 71, 120 | 75, 147 | 84, 130 | 69, 146 |
+| Model, between two *n* | 76, 147 | 70, 122 | 74, 149 | 88, 135 | 71, 152 |
+
+This is a fit, not a prediction. For the two younger speakers in the study, born in the 1970s, long and short vowels were less distinct. A gliding vowel counts as long, the last vowel of the word is planned 1.3 times as long, and consonants keep the lengths of other languages (*ours*). Stress does not change a length.
+
+**Yoruba** also sets each length directly. We found only one set of measurements, the vowel that starts a word, for one man in a sentence (Przezdziecki [2005](https://zenodo.org/records/3967375), Figure 3.9).
+
+| First vowel (ms) | i | e | ɛ | a | ɔ | o |
+| --- | --- | --- | --- | --- | --- | --- |
+| Measured | 48 | 66 | 71 | 83 | 66 | 61 |
+| Model, before *b* | 46 | 72 | 64 | 83 | 73 | 64 |
+
+This is a fit too. Vowels later in the word are planned 1.3 times as long, and the last one 1.4 times (*ours*). [u] borrows the length of [i].
+
 **Finnish and Turkish** set the length of each vowel and consonant directly, and stress does not change the clock.
 
 | Finnish, in *papa*, *paapa*, *pappa* and the same with *m* | Model | Measured |
@@ -401,7 +437,7 @@ The Korean values are from men born in the 1990s (Byun [2016](https://doi.org/10
 
 `node tests/korean.cjs` checks 171 examples from the Standard Pronunciation, 19 with hidden tense consonants, the vowels, closures, and voicing of 8 words, and the values above. `node tests/portuguese.cjs` checks 53 spellings, the vowels, 12 words from start to sound, and the length of nasal vowels. `node tests/chinese.cjs` checks 20 pinyin spellings, that Zhuyin can spell every pinyin syllable we know, the vowels, 10 words from start to sound, the order of consonant, vowel, and tone, and the shape of each tone.
 
-`node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/arabic.cjs` checks Arabic spelling, lengths, and emphatic consonants. `node tests/italian.cjs` checks Italian spelling, that a sample of the list can be planned, the vowels, lengths, and pitch. `node tests/navajo.cjs` checks Navajo spelling, vowels, lengths, ejectives, and tones. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
+`node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/arabic.cjs` checks Arabic spelling, lengths, and emphatic consonants. `node tests/italian.cjs` checks Italian spelling, that a sample of the list can be planned, the vowels, lengths, and pitch. `node tests/navajo.cjs` checks Navajo spelling, vowels, lengths, ejectives, and tones. `node tests/maori-yoruba.cjs` checks spelling, vowels, lengths, double stops, and pitch in those two languages. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
 
 ## Limits
 

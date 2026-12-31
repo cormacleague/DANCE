@@ -143,6 +143,7 @@ const TractLink=(()=>{
   const NEAR=.6, SOFT=.5, SOFT_PARTS={S2_dental:'dental',S2_velar:'velar'}, soft={'β̞':'b','ð̞':'d','ɣ̞':'ɡ'}, FIRM=Object.fromEntries(['alveolar','velar'].map(k=>{
     const open=gapFor(places[k].at,VOICED,0);return [k,1+(open+SOFT)/(open-LIGHT)]})); // The same target for the parts of a full stop.
   const stops={t:'alveolar',d:'alveolar',n:'alveolar',k:'velar','ɡ':'velar','ŋ':'velar','ɲ':'palatal',c:'palatal','ɟ':'palatal','ɴ':'uvular',q:'uvular'};
+  const twofold={'k͡p':'k','ɡ͡b':'ɡ'}, AHEAD=20; // The 20 ms is ours.
   const glides={
     'ɹ':{jaw:0,root:-10,body:10,place:72,front:0,tip:14,blade:136,lip:4,extension:3},
     'j':{jaw:0,root:1,body:15,place:126,front:0,tip:0,blade:137,lip:0,extension:0},
@@ -172,6 +173,8 @@ const TractLink=(()=>{
     }
     const off=on+long,f=fricatives.find(f=>f.symbol===symbol),c=affricates.find(c=>c.symbol===symbol);
     if('pbm'.includes(symbol))return [part(id,'close','LC',gentle?GAP+SOFT:13,on,off)];
+    // Two closures at once, of the tongue at the soft palate and of the lips. The tongue closes and opens a little before the lips.
+    if(symbol in twofold)return [...segment(id,twofold[symbol],on,long-AHEAD),part(id,'lips','LC',13,on+AHEAD,off)];
     if(symbol in stops){
       const place=stops[symbol],voiced=!'tkcq'.includes(symbol);
       // After l, the tip stays where it is and the sides close.
@@ -201,7 +204,7 @@ const TractLink=(()=>{
   const EJECT='\u02bc', AFTER=70, eject=(id,on,long,after=AFTER)=>[part(id,'','GLW',-2,on,on+long+after),part(id,'larynx','LARYNX',LARYNX.raise,on+40,on+long+after,1,LARYNX.omega)]
     .map((g,i)=>i?{...g,id:id+'_larynx'}:{...g,id});
   // Every sound a score can hold. Saved files name a sound by its place in this list, so new ones go at the end.
-  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol),'ʔ','ʋ','q','tˤ','dˤ','sˤ','ðˤ','lˤ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡sʼ','t͡ʃʼ','t͡ɬʼ'];
+  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol),'ʔ','ʋ','q','tˤ','dˤ','sˤ','ðˤ','lˤ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡sʼ','t͡ʃʼ','t͡ɬʼ','k͡p','ɡ͡b'];
   // Add pitch to a score that has none.
   function withPitch(score){
     const s=structuredClone(score);
@@ -314,6 +317,6 @@ const TractLink=(()=>{
     g.target=Math.round(10*lo)/10;
   }
   const isLab=data=>!!labs[data?.model];
-  return {MODEL,OLD,GAP,PITCH,withPitch,LARYNX,withLarynx,eject,melody,isLab,lever,angle,posture,toScore,run,parts,toPart,taskOf,poseOf,extend,extendFor,pose,fricative,fricatives,affricate,affricates,extras,soft,stops,glides,sounds,segment,extendWith,reduce,REDUCE,readPose,breathe,reach};
+  return {MODEL,OLD,GAP,PITCH,withPitch,LARYNX,withLarynx,eject,melody,isLab,lever,angle,posture,toScore,run,parts,toPart,taskOf,poseOf,extend,extendFor,pose,fricative,fricatives,affricate,affricates,extras,soft,twofold,stops,glides,sounds,segment,extendWith,reduce,REDUCE,readPose,breathe,reach};
 })();
 if(typeof module!=='undefined')module.exports=TractLink;

@@ -63,6 +63,8 @@ These times are the chart's, and they are our choices. The glottis opens 55 ms a
 - **Voicing pauses in voiced affricates** for about 30 ms as the closure opens. The chart does the same next to /i/, but not next to /a/ for most of them.
 - **Ejectives** came with Navajo. The glottis shuts with the closure (−2 mm) and the larynx rises 10 mm, which squeezes out 5 ml, as in the chart. The walls of the throat tense as it rises, from 0.68 to 0.20 ml/cm H₂O. In Navajo words this gives 18 to 26 cm H₂O, against 20 to 30 in general and 26 and 31 in two speakers ([consonant notes](consonants.md)). In Hausa the larynx rises only about 5 mm, so part of our 10 mm stands in for a throat that also narrows. All these settings are *ours*. **Larynx** is a lane of its own, and a negative value lowers it. The tube does not get shorter as the larynx rises.
 
+**/k͡p ɡ͡b/** came with Yoruba. They are a /k/ or /ɡ/ and a lip closure at the same time. The tongue is planned to close and open 20 ms before the lips (*ours*). In the model it leads by 4 to 18 ms at the start and 6 to 9 at the end. [Wikipedia](https://en.wikipedia.org/wiki/Labial%E2%80%93velar_consonant) describes this order, with 90% of the closures shared. In some languages the space between the two closures grows and draws air in. The model leaves that out.
+
 **/p͡f/ and /ʔ/** came with German. /p͡f/ closes at the slit of /f/, between the lower lip and the teeth. /ʔ/ presses the vocal folds shut (−2 mm).
 
 **Whole words.** [Typed words](text.md) also use /l ɹ j w ɾ r ɲ c ɟ ʎ ɥ/, French nasal vowels, and a breath gesture. **Add** places the consonants too. They take the postures of the consonant chart, and the slit makes their contacts.
