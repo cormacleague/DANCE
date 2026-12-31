@@ -2,7 +2,7 @@
 // Checks phrases, focus and the rhythm demonstration. Sources are in docs/prosody.md.
 // The lengths were set from studies, so this verifies the setting. It says nothing about speakers or listeners.
 const assert=require('node:assert/strict');
-const F=require('../text/phrase.js'),L=require('../gl04/link.js'),P=require('../text/pronounce.js'),W=require('../text/plan.js'),R=require('../gl10/rhythm.js');
+const F=require('../text/phrase.js'),L=require('../gl04/link.js'),P=require('../text/pronounce.js'),W=require('../text/plan.js'),R=require('../gl10/rhythm.js'),A=require('../audio/engine.js');
 const near=(a,b,by,m)=>assert(Math.abs(a-b)<=by,(m??'')+' '+a+' vs '+b);
 const lens=p=>p.starts.slice(1).map((t,k)=>t-p.starts[k]);
 const of=(lang,i,more={})=>F.plan({lang,...structuredClone(F.EXAMPLES[lang][i]),...more});
@@ -20,6 +20,12 @@ for(const lang of ['fr','ko'])F.EXAMPLES[lang].forEach((x,i)=>{
     assert.equal(p.tones.at(-1).name,more.question?'H%':'L%',name);
   }
 });
+// The sound engine makes every example, and accepts the longest phrase the planner allows.
+{let longest=0;
+  for(const lang of ['fr','ko'])F.EXAMPLES[lang].forEach((x,i)=>{for(const more of [{},{focus:0}]){const {run,air,tune}=hear(of(lang,i,more));longest=Math.max(longest,run.frames.length);
+    const y=A.render(run.frames.map(f=>f.areas),tune.map(s=>135*2**(s/12)),air.flow);let top=0;for(const v of y){assert(Number.isFinite(v));top=Math.max(top,Math.abs(v))}assert(top>.05,lang+i+' is silent')}});
+  assert(longest>3001,'an example should pass 3 s');
+  const tube=Array(44).fill(300),held=n=>A.render(Array(n).fill(tube),135);assert.equal(held(F.LONGEST+1).length,Math.round(F.LONGEST*A.rate/1000));assert.throws(()=>held(F.LONGEST+2),RangeError)}
 // 2. French lengths. Syllables of one vowel and one consonant, so the ratios show directly.
 {const d=lens(of('fr',0)),plain=d[0];near(d[1]/plain,1.35,.03,'AP end');near(d[9]/plain,2.08,.03,'IP end');near(d[2]/plain,1,.01);
   const f=lens(of('fr',0,{focus:1}));for(const k of [2,3])near(f[k]/d[k],1.34,.01,'focus');near(f[1]/d[1],1.2,.01,'before focus');for(const k of [5,6,8,9])near(f[k]/d[k],1,.01,'after focus')}
