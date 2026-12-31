@@ -52,9 +52,9 @@ with sync_playwright() as pw:
         seen.add(mark.inner_text())
     assert seen == {'·', '|', '‖'}, seen
     # A typed sentence, and one that cannot be read.
-    page.fill('#sentence', 'Anne arrive demain ?')
+    page.fill('#sentence', 'Le chat arrive demain ?')
     page.click('#typed button')
-    page.wait_for_function("document.querySelectorAll('#words .word').length === 3")
+    page.wait_for_function("document.querySelectorAll('#words .word').length === 4")
     ready()
     expect(page.locator('#kind')).to_have_value('1')
     page.fill('#sentence', 'xqzt')

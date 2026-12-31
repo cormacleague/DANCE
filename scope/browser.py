@@ -40,7 +40,7 @@ with sync_playwright() as pw:
             page.set_viewport_size({'width':width,'height':850})
             trigger=page.locator('.lab-switch summary')
             trigger.click()
-            expect(page.locator('.lab-switch nav a')).to_have_count(7)
+            expect(page.locator('.lab-switch nav a')).to_have_count(8)
             expect(page.locator('.lab-switch a[aria-current]')).to_have_attribute('href',f'../{lab}/index.html')
             box=page.locator('.lab-switch nav').bounding_box()
             assert box and box['x']>=0 and box['x']+box['width']<=width,lab
@@ -112,7 +112,7 @@ with sync_playwright() as pw:
         page.goto((root/lab/'index.html').as_uri())
         expect(page.locator('#evidence tbody tr')).to_have_count(rows)
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),lab
-    for lab in ['gl02','gl03','gl04','gl05','gl06','gl07','gl08','gl09','scope']:
+    for lab in ['gl02','gl03','gl04','gl05','gl06','gl07','gl08','gl09','gl10','scope']:
         page.goto((root/lab/'index.html').as_uri())
         if lab=='gl06':
             page.click('#views button[data-show=details]')
