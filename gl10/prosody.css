@@ -7,11 +7,12 @@ section,.about{margin-top:18px;padding:20px 22px;background:var(--surface);borde
 .about{padding:14px 22px}.about ul{padding-left:20px;color:var(--mute)}.about li{margin:5px 0}
 summary{cursor:pointer;font-weight:650}
 .row,.top,.key{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.row{margin:12px 0}.top{justify-content:space-between}#real{margin:0;gap:8px}
-label{font-size:14px;font-weight:650}
+label{font-size:14px;font-weight:650;min-width:0;max-width:100%}
 button,select,input:not([type=range]){font:600 14px system-ui;color:inherit;background:var(--surface);border:1px solid var(--grid);border-radius:8px;padding:8px 10px;max-width:100%}
 input:not([type=range]){font-weight:500}button,select{cursor:pointer}button:hover{background:var(--hover)}button:disabled{cursor:default;opacity:.55}
 button[aria-pressed=true],.primary,.primary:hover{background:var(--action);border-color:var(--action);color:var(--on-action)}
 .wide{flex:1 1 260px;display:flex;align-items:center;gap:8px;white-space:nowrap}.wide input{flex:1;min-width:0}
+.model{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:flex-start;margin:12px 0;padding:12px 14px;background:var(--soft);border-radius:10px}.model label{padding-top:2px}.model div{flex:1 1 340px;min-width:0}.model p{margin:0 0 4px;font-size:14px}.model .mix{color:var(--ink)}
 .hint{margin-bottom:6px}
 #words{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}#words .word{font-size:17px;padding:9px 13px}#words .mark{min-width:36px;font-size:18px;line-height:1;padding:9px 6px;border-style:dashed;color:var(--mute)}
 #status{font-size:14px;color:var(--rose)}

@@ -74,6 +74,7 @@ jobs:
       - run: node tests/swahili-xhosa.cjs
       - run: node tests/sources.cjs
       - run: node tests/prosody.cjs
+      - run: node tests/mixes.cjs
   pages:
     runs-on: ubuntu-latest
     timeout-minutes: 15

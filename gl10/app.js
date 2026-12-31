@@ -1,10 +1,19 @@
 'use strict';
 const get=id=>document.getElementById(id), esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'), signed=v=>(v<-.05?'−':v>.05?'+':'')+Math.abs(v).toFixed(1);
-const MARKS=['·','|','‖'], KINDS=['no boundary','accentual phrase','intonational phrase'];
+const MARKS=['·','|','‖'], NAME={ko:'Korean',fr:'French',en:'English',es:'Spanish'};
+const tuneOf=s=>Phrases.tuneOf(s.lang,s.prosody),smallOf=s=>Phrases.PROSODY[tuneOf(s)].small,kindOf=(s,n)=>['no boundary',smallOf(s),'intonational phrase'][n];
+// What each prosodic model does, in short. Sources are in the table further down.
+const ABOUT={
+  en:'Stressed syllables are about one and a half times as long as the others, and pitch peaks on them. Focus raises the peak of its word, and pitch then stays low.',
+  es:'Stressed syllables are only about a fifth longer than the others. Before the last stressed word, pitch peaks after the stressed syllable. In focus the peak moves into that syllable, and pitch then stays low.',
+  fr:'Words join into small phrases. Pitch rises at the end of each one, and its last syllable is longer. A focused word is higher and longer, and pitch then stays low.',
+  ko:'Words join into small phrases that go low, high, low, high. Length changes only at a big boundary and in focus.',
+  even:'Every syllable lasts equally long. This is syllable timing in the strict sense, which measurements do not support.',
+  beats:'Every stretch from one stressed syllable to the next lasts equally long. This is stress timing in the strict sense, which measurements do not support.'};
 // The sentence as the person set it. The plan may add a boundary before the focus.
 let state,shown,plain,cursor=0,ticket=0;
 const sentences={}; // The last sentence of each language.
-const pick=(lang,i)=>({lang,...structuredClone(Phrases.EXAMPLES[lang][i]),example:i,focus:null,question:false,after:'join'});
+const pick=(lang,i)=>({lang,prosody:lang,...structuredClone(Phrases.EXAMPLES[lang][i]),example:i,focus:null,question:false,after:'join'});
 function solve(s){
   const plan=Phrases.plan(s),run=TractLink.run(plan.graph,{longest:Phrases.LONGEST}),air=TractLink.breathe(run),tune=TractLink.melody(run);
   // What each syllable ends up with: its length and the range of its voiced pitch.
@@ -15,7 +24,7 @@ function solve(s){
   });
   return {plan,run,air,tune,cells};
 }
-const sound=soundPanel({lab:'GL10',comparison:()=>shown&&shown.plan.focus!==null?'Without focus':'Flat pitch',
+const sound=soundPanel({lab:'GL10',comparison:()=>!plain?'Flat pitch':state.focus!==null?'Without focus':NAME[state.lang]+' prosody',
   note:'No listener has judged this voice.',
   flow:other=>(other&&plain?plain:shown).air.flow,frames:other=>(other&&plain?plain:shown).run.frames.map(f=>f.areas),
   melody:other=>other&&!plain?null:(other?plain:shown).tune,seek:t=>{cursor=t;needle()}});
@@ -26,17 +35,24 @@ async function update(next=state){
   const mine=++ticket;sound.stop();say('Working…');await rest();if(mine!==ticket)return;
   try{
     const now=solve(next);await rest();if(mine!==ticket)return;
-    const bare=next.focus===null?null:solve({...next,focus:null});if(mine!==ticket)return;
+    // Compare with the sentence without focus, or with the prosody of its own language.
+    const bare=next.focus!==null?solve({...next,focus:null}):next.prosody!==next.lang?solve(shaped(next,next.lang)):null;if(mine!==ticket)return;
     state=next;shown=now;plain=bare;sentences[state.lang]=state;cursor=0;say('');sound.stop();
   }catch(e){if(mine!==ticket)return;say(e.message+'.');if(!shown)return}
   controls();draw();
 }
 function controls(){
   const {words}=state,{breaks,focus}=shown.plan,L=Phrases.EXAMPLES[state.lang];
-  get('language').value=state.lang;get('sentence').lang=state.lang;
+  get('language').value=state.lang;
+  get('prosody').replaceChildren(...[['Measured',k=>!Phrases.PROSODY[k].strict],['Strict timing',k=>Phrases.PROSODY[k].strict]].map(([label,test])=>{const g=document.createElement('optgroup');g.label=label;
+    g.append(...Object.keys(Phrases.PROSODY).filter(test).map(k=>{const o=new Option(Phrases.PROSODY[k].name,k);if(!Phrases.allowed(state.lang,k)){o.disabled=true;o.text+=' (needs stress)'}return o}));return g}));
+  get('prosody').value=state.prosody;const own=state.prosody===state.lang,strict=Phrases.PROSODY[state.prosody].strict;
+  get('about').innerHTML=ABOUT[state.prosody]+(own?'':' <span class="mix"><b>A demonstration:</b> '+NAME[state.lang]+' words with '+(strict?'their own melody and strict timing.':Phrases.PROSODY[state.prosody].name+' prosody. It does not model an accent.')+'</span>');
+  get('small').textContent=smallOf(state);get('small').parentElement.title=smallOf(state);
+get('sentence').lang=state.lang;
   get('example').replaceChildren(...L.map((x,i)=>new Option(x.words.join(' '),i)),...(state.example===null?[new Option('Your sentence','own')]:[]));
   get('example').value=state.example??'own';get('kind').value=state.question?'1':'';get('after').value=state.after;
-  get('afterRow').hidden=state.lang!=='ko';get('after').disabled=focus===null;
+  get('afterRow').hidden=tuneOf(state)!=='ko';get('after').disabled=focus===null;
   const active=document.activeElement?.dataset.key,box=get('words');box.lang=state.lang;
   box.replaceChildren(...words.flatMap((w,i)=>{
     const b=document.createElement('button');b.type='button';b.className='word';b.textContent=w;b.dataset.key='w'+i;b.setAttribute('aria-pressed',focus===i);
@@ -44,8 +60,8 @@ function controls(){
     b.onclick=()=>update({...state,focus:focus===i?null:i});
     if(i===words.length-1)return [b];
     const m=document.createElement('button'),own=state.breaks[i],real=breaks[i];m.type='button';m.className='mark';m.textContent=MARKS[real];m.dataset.key='m'+i;
-    m.disabled=own!==real;m.title=own===real?KINDS[real][0].toUpperCase()+KINDS[real].slice(1)+'. Select to change':'Set by the focus';
-    m.setAttribute('aria-label','Between '+w+' and '+words[i+1]+': '+KINDS[real]+(own===real?'. Select to change':', set by the focus'));
+    m.disabled=own!==real;m.title=own===real?kindOf(state,real)[0].toUpperCase()+kindOf(state,real).slice(1)+'. Select to change':'Set by the focus';
+    m.setAttribute('aria-label','Between '+w+' and '+words[i+1]+': '+kindOf(state,real)+(own===real?'. Select to change':', set by the focus'));
     m.onclick=()=>update({...state,breaks:state.breaks.map((x,j)=>j===i?(x+1)%3:x)});
     return [b,m];
   }));
@@ -77,42 +93,59 @@ function draw(){
   plan.phrases.forEach(p=>{const a=x(cells[p.from].from)+3,b=x(cells[p.to].to)-3,v=box.row+62;h+='<path d="M'+a+' '+(v-6)+'V'+v+'H'+b+'V'+(v-6)+(p.end===2?'M'+(b-5)+' '+(v-12)+'V'+(v+5)+'M'+b+' '+(v-12)+'V'+(v+5):'')+'" fill="none" stroke="var(--mute)" stroke-width="1.6"/>'});
   svg.innerHTML=h+'<path id="needle" stroke="var(--gold)" stroke-width="2"/>';needle();
   svg.setAttribute('aria-label',cells.map(c=>c.ipa+' '+Math.round(c.to-c.from)+' ms').join(', '));
-  get('wasKey').hidden=!plain;
+  const other=state.focus!==null?'without focus':'with '+NAME[state.lang]+' prosody';
+  get('wasKey').hidden=!plain;get('wasKey').textContent='The same sentence '+other+', stretched to line up';get('wasHead').textContent=other[0].toUpperCase()+other.slice(1)+' (ms)';
   get('said').innerHTML=summary();
   get('table').tBodies[0].innerHTML=cells.map((c,k)=>'<tr><td>'+c.ipa+'</td><td>'+Math.round(c.to-c.from)+'</td><td>'+(plain?Math.round(plain.cells[k].to-plain.cells[k].from):'–')+'</td><td>'+(c.voiced?signed(c.low)+' to '+signed(c.high):'no voice')+'</td></tr>').join('');
 }
 function needle(){const n=get('needle');if(n&&shown){const t=Math.max(shown.cells[0].from,Math.min(shown.cells.at(-1).to,cursor));n.setAttribute('d',cursor?'M'+scale(t)+' '+box.top+'V'+(box.top+box.plot):'')}}
 function summary(){
-  const {plan,cells}=shown,means=state.example===null?'':'It means “'+esc(Phrases.EXAMPLES[state.lang][state.example].means)+'.” ',count=n=>['no','one','two','three','four','five','six','seven'][n]??n;
+  const {plan,cells}=shown,text=state.example===null?'':Phrases.EXAMPLES[state.lang][state.example].means,means=text?'It means “'+esc(text)+'.” ':'',count=n=>['no','one','two','three','four','five','six','seven'][n]??n;
   const small=plan.phrases.length,big=plan.phrases.filter(p=>p.end===2).length;
-  let s=means+'The sentence has '+count(small)+' accentual phrase'+(small===1?'':'s')+(big>1?' in '+count(big)+' intonational phrases':'')+'. ';
-  if(plan.focus===null)return s+(plan.question?'Pitch rises at the end, as in a question.':'Pitch falls at the end.');
+  let s=means+'The sentence has '+count(small)+' '+smallOf(state)+(small===1?'':'s')+(big>1?' in '+count(big)+' intonational phrases':'')+'. ';
+  if(plan.focus===null){
+    s+=plan.question?'Pitch rises at the end, as in a question.':'Pitch falls at the end.';
+    if(!plan.heavy.some(Boolean)||plan.lang==='ko')return s;
+    // How much longer the stressed syllables are, without the last syllable of the sentence.
+    const ratio=x=>{const m=x.cells.length-1,mean=v=>{const l=x.cells.filter((c,k)=>k<m&&x.plan.heavy[k]===v).map(c=>c.to-c.from);return l.reduce((a,c)=>a+c,0)/l.length};return mean(true)/mean(false)},a=ratio(shown),b=plain&&ratio(plain);
+    return Number.isFinite(a)?s+' Before the last syllable, stressed syllables, with the main one, are '+a.toFixed(2)+' times as long as the others on average'+(b?', and '+b.toFixed(2)+' times with '+NAME[plan.lang]+' prosody':'')+'.':s;
+  }
   const mine=cells.map((c,k)=>k).filter(k=>cells[k].word===plan.focus),span=list=>list.reduce((a,c)=>a+c.to-c.from,0),top=x=>Phrases.peak(x.plan,plan.focus,x.tune,x.air.can);
   const now=mine.map(k=>cells[k]),was=mine.map(k=>plain.cells[k]),grow=Math.round(100*(span(now)/span(was)-1)),lift=top(shown)-top(plain),name='<b lang="'+plan.lang+'">'+esc(plan.words[plan.focus])+'</b>';
   s+='In focus, '+name+' is '+grow+'% longer, and its highest pitch is '+(Math.abs(lift)<.15?'about the same':Math.abs(lift).toFixed(1)+' semitones '+(lift<0?'lower':'higher'))+'. ';
-  if(plan.focus<plan.words.length-1)s+=plan.lang==='ko'&&plan.after==='keep'?'The words after it keep their own rises.':plan.question&&plan.lang==='fr'?'After it, pitch stays high and nearly flat.':'After it, pitch stays low and nearly flat.';
+  if(plan.focus<plan.words.length-1)s+=tuneOf(state)==='ko'&&plan.after==='keep'?'The words after it keep their own rises.':plan.question&&/fr|en/.test(tuneOf(state))?'After it, pitch stays high and nearly flat.':'After it, pitch stays low and nearly flat.';
   return s;
 }
-get('language').onchange=()=>{const lang=get('language').value;get('sentence').value='';update(sentences[lang]??pick(lang,0))};
-get('example').onchange=()=>{const v=get('example').value;if(v!=='own'){get('sentence').value='';update(pick(state.lang,+v))}};
+get('language').onchange=()=>{const lang=get('language').value;get('sentence').value='';update(follow(sentences[lang]??pick(lang,0)))};
+// The same sentence with another prosody. Boundaries start afresh where the models group words differently.
+function shaped(s,prosody){
+  const kind=p=>!!Phrases.PROSODY[Phrases.tuneOf(s.lang,p)].stress;if(kind(prosody)===kind(s.prosody))return {...s,prosody};
+  return {...s,prosody,breaks:prosody===s.lang&&s.example!==null?[...Phrases.EXAMPLES[s.lang][s.example].breaks]:Phrases.guess(s.words,s.lang,prosody)};
+}
+// New words keep a prosody that was chosen apart from the old ones, if they can take it.
+const follow=s=>{const p=state.prosody===state.lang||!Phrases.allowed(s.lang,state.prosody)?s.lang:state.prosody;return shaped(s,p)};
+get('prosody').onchange=()=>update(shaped(state,get('prosody').value));
+get('example').onchange=()=>{const v=get('example').value;if(v!=='own'){get('sentence').value='';update(shaped(pick(state.lang,+v),state.prosody))}};
 get('kind').onchange=()=>update({...state,question:!!get('kind').value});
 get('after').onchange=()=>update({...state,after:get('after').value});
 get('plot').onclick=e=>{sound.stop();const r=get('plot').getBoundingClientRect(),c=shown.cells,w=+get('plot').getAttribute('viewBox').split(' ')[2],px=(e.clientX-r.left)*w/r.width;cursor=c[0].from+(px-box.left)*(c.at(-1).to-c[0].from)/(w-box.left-box.right);needle()};
-let dictionary;
-const lexique=()=>dictionary??=typeof Lexique!=='undefined'?Promise.resolve():new Promise((done,fail)=>{
-  const s=document.createElement('script');s.src='../text/lexique.js?v=1';s.onload=done;s.onerror=()=>{dictionary=null;s.remove();fail(RangeError('The French dictionary did not load'))};document.head.append(s)});
+const loaded={},BOOKS={fr:{file:'../text/lexique.js?v=1',get:()=>typeof Lexique==='undefined'?null:Lexique},en:{file:'../text/cmudict.js?v=1',get:()=>typeof CMUDict==='undefined'?null:CMUDict}};
+const load=lang=>loaded[lang]??=BOOKS[lang].get()?Promise.resolve():new Promise((done,fail)=>{
+  const s=document.createElement('script');s.src=BOOKS[lang].file;s.onload=done;s.onerror=()=>{loaded[lang]=null;s.remove();fail(RangeError('The '+NAME[lang]+' dictionary did not load'))};document.head.append(s)});
 get('typed').onsubmit=async e=>{
   e.preventDefault();const lang=get('language').value,text=get('sentence').value,{words,question}=Phrases.split(text);
   try{
     if(!words.length)throw RangeError('Type a sentence first');
-    let sounds;
-    if(lang==='fr'){say('Loading the French dictionary…');await lexique();if(get('language').value!==lang||get('sentence').value!==text)return;sounds=Phrases.frenchSounds(words,Lexique)}
-    update({lang,words,sounds,breaks:Phrases.guess(words,lang),example:null,focus:null,question,after:'join'});
+    if(BOOKS[lang]){say('Loading the '+NAME[lang]+' dictionary…');await load(lang);if(get('language').value!==lang||get('sentence').value!==text)return}
+    const sounds=Phrases.sounds(words,lang,BOOKS[lang]?.get()),prosody=state.prosody;
+    update({lang,prosody,words,sounds,breaks:Phrases.guess(words,lang,prosody),example:null,focus:null,question,after:'join'});
   }catch(e){say(e.message+'.')}
 };
 // What studies measured, and what the lab does.
 const link=(url,text)=>'<a href="'+url+'">'+text+'</a>',FR=link('https://sunahjun.humspace.ucla.edu/pdf/Jun_Fougeron%20in%20Botinis.pdf','Jun and Fougeron, 2000'),DL=link('https://doi.org/10.21437/Interspeech.2004-296','Dohen and Lœvenbruck, 2004'),
   JL=link('https://www.isca-archive.org/icslp_1998/jun98_icslp.pdf','Jun and Lee, 1998'),JN=link('https://clok.uclan.ac.uk/15765/7/LP092_ms_revised6_upload.pdf','Jeon and Nolan, 2017'),KT=link('https://linguistics.ucla.edu/people/jun/ktobi/k-tobi.html','Jun, 2000');
+const PR=link('https://doi.org/10.21437/SpeechProsody.2010-44','Prieto and others, 2010'),GS=link('https://doi.org/10.3389/fpsyg.2021.648478','Greif and Skopeteas, 2021'),AR=link('https://doi.org/10.1121/10.0003594','Arnhold, 2021'),GH=link('https://doi.org/10.5565/rev/isogloss.404','Gabriel and Heidinger, 2025'),
+  FP=link('https://doi.org/10.5334/jpl.147','Face and Prieto, 2007'),RM=link('https://doi.org/10.1177/1367006912456103','van Rijswijk and Muntendam, 2014'),MU=link('https://doi.org/10.3390/languages4040084','Martínez García and Uth, 2019');
 const STUDIES=[['Korean'],
   ['How does a phrase sound?','A small phrase goes low, high, low, high. It starts high after a tense or aspirated consonant, s, or h',KT,'The same pattern. Sizes are ours'],
   ['Is its end longer?','Only at a big boundary, where the last vowel lasts about twice as long',KT+'; '+link('https://linguistics.ucla.edu/people/jun/papers%20in%20pdf/JUN-JKL14-FINAL.pdf','Jun, 2014'),'Set to that'],
@@ -125,6 +158,18 @@ const STUDIES=[['Korean'],
   ['What does focus do to pitch?','The peak is 20% higher, about 3.2 semitones. Peaks before it are 17% lower. One speaker. The peak falls on the first syllable of the word, the last, or both',DL+'; '+FR,'2.3 semitones higher in the first example, because the usual peak is already high there. Always on the first syllable, or the last in a question'],
   ['And to length?','The word is 34% longer, and the syllable before it 20%. One speaker',DL,'Set to that'],
   ['What happens after the focus?','Pitch stays low and flat, or high in a question. The words keep their length, and so do phrase ends',FR+'; '+DL,'The same']];
+STUDIES.push(['English'],
+  ['Are stressed syllables longer?','Stressed ones 1.55 times as long as unstressed ones, and the one with the main stress 1.92 times. Eight speakers of Southern British English, our reading of a figure',PR,'Set to that, on average in each sentence'],
+  ['Is the end longer?','The last syllable of a small phrase 1.75 times as long as others, of a big one 1.93 times',PR,'Set to that. At the very end the main stress counts as ordinary stress (our choice)'],
+  ['What does focus do to pitch?','Pitch rises more steeply in the stressed syllable, to a peak about 1.5 semitones higher in our reading of a figure. In another study the peak came earlier but was hardly higher',GS+'; '+AR,'1.5 semitones higher in the first two examples. Set. The peak does not move'],
+  ['And to length?','A focused subject of three syllables was 6% longer. 28 Canadian speakers, our reading of a figure',AR,'<i>Melanie</i> is 6% longer. Set. Only the stressed syllable stretches'],
+  ['What happens after the focus?','Pitch stays low and nearly flat, and words are 2 to 4% shorter',GS+'; '+AR,'Low and flat, 4% shorter'],
+  ['Spanish'],
+  ['Are stressed syllables longer?','Stressed ones 1.18 times as long, and the one with the main stress 1.54 times. Eight speakers from the Madrid area, our reading of a figure. Other work reports no reliable difference',PR+'; '+GH,'Set to the first study'],
+  ['Is the end longer?','The last syllable of a small phrase 1.72 times as long as others, of a big one 1.54 times',PR,'Set to that'],
+  ['Where is the peak?','In a neutral sentence, after the stressed syllable. In the last stressed word and in focus, inside it',FP+'; '+RM,'The same'],
+  ['What does focus do to length?','Stressed syllables 6% longer (204 and 216 ms) in adjectives, in Cuzco. In Yucatán 4% longer, too little to be sure. Studies of Madrid and Mexico City that we know only from reviews found more',RM+'; '+MU,'6% longer. Set. Probably too little for Madrid'],
+  ['What happens after the focus?','A smaller range of pitch, sometimes with no peaks',FP,'No peaks']);
 get('studies').innerHTML=STUDIES.map(([q,found,who,here])=>found?'<tr><td>'+q+'</td><td>'+found+'<small>'+who+'</small></td><td>'+here+'</td></tr>':'<tr class="lang"><td colspan="3">'+q+'</td></tr>').join('');
 // --- Does speech keep a beat? ----------------------------------------------------------------------------------
 const GROUPS=[1,3,2,4];

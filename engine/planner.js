@@ -43,6 +43,25 @@ const DancePlanner=(()=>{
     });
     return edges;
   }
+  // In a long chain the last small errors fade slowly. Once lags are close to locking, find the state they approach by Newton's
+  // method, with the first oscillator held. Gives nothing back if that state is not near or not stable.
+  function finish(lag,edges,rate){
+    const n=lag.length,x=lag.slice(),v=new Float64Array(n);
+    for(let round=0;round<20;round++){
+      rate(x,v);if(v.every(r=>Math.abs(r)<1e-11))return x;
+      const A=Array.from({length:n},(_,i)=>{const row=new Float64Array(n+1);row[n]=v[i];return row});
+      for(const {from,to,target,k} of edges){const c=k*Math.cos(x[to]-x[from]-target);A[to][to]+=c;A[from][from]+=c;A[to][from]-=c;A[from][to]-=c}
+      A[0].fill(0);for(const row of A)row[0]=0;A[0][0]=1;
+      for(let i=0;i<n;i++){
+        if(A[i][i]<1e-9)return null; // The state is stable only if every pivot is positive.
+        for(let r=i+1;r<n;r++){const f=A[r][i]/A[i][i];if(f)for(let c=i;c<=n;c++)A[r][c]-=f*A[i][c]}
+      }
+      const d=new Float64Array(n);
+      for(let i=n-1;i>=0;i--){let sum=A[i][n];for(let c=i+1;c<n;c++)sum-=A[i][c]*d[c];d[i]=sum/A[i][i];if(Math.abs(d[i])>.5)return null}
+      for(let i=0;i<n;i++)x[i]+=d[i];
+    }
+    return null;
+  }
   // Integrate lags in a frame turning at the mean frequency until they lock.
   function settle(graph,{step=.5,limit=60}={}){
     finite(step,.01,5,'step');finite(limit,.1,600,'limit');
@@ -61,11 +80,12 @@ const DancePlanner=(()=>{
     const add=(x,y,c)=>{for(let i=0;i<n;i++)X[i]=x[i]+c*y[i];return X};
     // Keep a fast coupling resolved regardless of its strength.
     const total=edges.reduce((s,e)=>s+e.k,0),h=Math.min(step/1000,.1/Math.max(1,total));
-    let t=0;
+    let t=0,tried=false;
     for(;;){
       const a=rate(lag,R1);
       let most=0;for(let i=0;i<n;i++)most=Math.max(most,Math.abs(a[i]));
       if(most<1e-11)break;
+      if(!tried&&t>10&&most<1e-2){tried=true;const end=finish(lag,edges,rate);if(end){lag=end;break}}
       if(t>limit)fail('Oscillators did not lock within '+limit+' s');
       const b=rate(add(lag,a,h/2),R2),c=rate(add(lag,b,h/2),R3),d=rate(add(lag,c,h),R4);
       lag=lag.map((x,i)=>x+h/6*(a[i]+2*b[i]+2*c[i]+d[i]));

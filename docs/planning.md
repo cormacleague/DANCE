@@ -22,6 +22,8 @@ plus each oscillator's difference from the mean frequency. This is the phase-onl
 
 The run stops with an error if the oscillators drift, rest at an unstable phase, form a disconnected graph, or settle in an order that contradicts the targets around a loop. The last case catches mirror-image solutions. It never reorders gestures to fit the word.
 
+In a long chain, as in a sentence, the last small errors can take minutes of model time to fade. After 10 s, if every speed is already below 0.01 rad/s, the planner solves for the resting state directly (Newton's method). It accepts the answer only if the state is stable and close by. Everything shorter is integrated to the end as before.
+
 ## Assumptions and where they come from
 
 | Choice | Origin |

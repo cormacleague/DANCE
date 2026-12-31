@@ -21,7 +21,7 @@ Each page gives the equations or method, the assumptions, the sources, and the l
 - [Planner](planning.md). Coupled oscillators and the timing of *pie* and *spy*
 - [Clocks and scores](clocks.md). Classroom steps, equations, and file format (GL-05, GL-06)
 - [Phrase boundaries](timing.md). Slowing the speech clock (GL-02)
-- [Prosody](prosody.md). Phrases and focus in Korean and French, with a table of studies, and a demonstration of speech rhythm (GL-10)
+- [Prosody](prosody.md). Phrases and focus in Korean, French, English, and Spanish, with a table of studies, and a demonstration of speech rhythm (GL-10)
 - [Jaw sharing](sharing.md). Two gestures that use one jaw (GL-03)
 - [Articulatory setting](setting.md). Measured resting postures, a simulated pause, and a test of one explanation (GL-07)
 
