@@ -47,7 +47,7 @@ const wordNotes={
   pie:'The lips close while the tongue is already moving toward the vowel. The vocal folds spread, so voicing stops and breath follows the release.',
   spy:'The tongue tip narrows the airway first, then the lips close. The narrowing is too wide for a real /s/, so there is little hiss. For a real one, add the fricative s.'
 };
-const partNames={UL:'Upper lip down',LL:'Lower lip up',JAW:'Jaw up',TB:'Tongue body up',TBX:'Tongue body forward',TT:'Tongue tip up',GLO:'Glottis wider',VEL:'Nose open',F0:'Pitch'};
+const partNames={UL:'Upper lip down',LL:'Lower lip up',JAW:'Jaw up',TB:'Tongue body up',TBX:'Tongue body forward',TT:'Tongue tip up',GLO:'Glottis wider',VEL:'Nose open',LAR:'Larynx up',F0:'Pitch'};
 let spoken=null; // The typed word on show: its graph, its rules, and a note.
 get('blank').onclick=()=>start('Blank score',ScoreEditor.blank(TractLink.toScore(TractWords.pie)),0);
 // Leaves the score and returns to the posture that was held before it.
@@ -125,6 +125,7 @@ const languages={
     file:'../text/arabic.js?v=1',optional:true,words:()=>typeof ArabicWords==='undefined'?null:ArabicWords,look:(w,d)=>Pronounce.arabic(w,d)},
   tr:{name:'Turkish',demo:'kırmızı',shows:'All three vowels are [ɯ], because vowels in a word tend to agree. The stress comes last, and pitch stays high to the end.',from:'from Turkish spelling, in an Istanbul accent.',look:w=>Pronounce.turkish(w)},
   fi:{name:'Finnish',demo:'kaappikello',shows:'Vowels and consonants are short or long. Here [ɑː], [pp], and [ll] are long, and [i], [e], and [k] are short.',from:'from Finnish spelling.',look:w=>Pronounce.finnish(w)},
+  nv:{name:'Navajo',demo:'yáʼátʼééh',shows:'It is a greeting. [tʼ] is an ejective. The vocal folds shut and the larynx rises, which squeezes the air behind the tongue. Every syllable has a high tone.',from:'from Navajo (Diné Bizaad) spelling.',look:w=>Pronounce.navajo(w)},
   ko:{name:'Korean',demo:'떡볶이',shows:'All three syllables begin with a tense consonant, marked ͈ , with almost no breath. The k in the middle is held shut and never released.',from:'from Korean spelling, in a Seoul accent.',look:w=>Pronounce.korean(w)}
 };
 const typedWords={}; // The last word typed in each language.

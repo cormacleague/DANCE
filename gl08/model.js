@@ -128,6 +128,10 @@ const Vowels=(()=>{
   // the chart in Kenstowicz (2010), which is in Bark, and turned back into Hz (Traunmüller 1990).
   const italian=from('Albano Leoni et al. 1995',[['i',[247,2248],-1,8,13,126,0,2,0],['e',[352,1996],1,4,16,115,0,3,0],['ɛ',[488,1853],0,3,7,123,1,3,0],['a',[723,1458],3,-9,4,87,0,5,0],
     ['ɔ',[536,1049],6,-7,13,86,11,10,3],['o',[394,938],4,0,13,84,8,10,3],['u',[296,832],2,8,14,87,6,10,2]]);
-  return {MODEL,HOLD,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  // Navajo vowels, from seven women (McDonough, Ladefoged & George 1993, as listed in Wikipedia). The model has a man's vocal tract,
+  // so each value is divided by 1.17 (ours). Nasal vowels use the same postures with the nose open.
+  const navajo=from('McDonough et al. 1993, divided by 1.17',[['iː',[269,2161],-1,6,15,119,1,1,0],['ɪ',[334,1768],0,2,16,104,0,0,0],['eː',[426,1880],2,6,16,106,0,1,0],['ɛ',[529,1724],0,1,2,121,1,3,0],
+    ['oː',[417,806],4,0,16,88,9,9,3],['o',[477,1005],6,8,13,89,10,10,3],['ɑː',[685,1093],3,-5,11,70,12,5,0],['ɑ',[691,1110],3,-6,11,73,12,5,0]]);
+  return {MODEL,HOLD,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

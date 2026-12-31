@@ -4,14 +4,14 @@
 const Pronounce=(()=>{
   const fail=m=>{throw new RangeError(m)};
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
-  const consonants=['p͡f','β̞','ð̞','ɣ̞','ɰ̃','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡ɕʰ','tˤ','dˤ','sˤ','ðˤ','lˤ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','t͡ɕ','d͡ʑ','pʰ','tʰ','kʰ','cʰ',...'pbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟɕʑɴʔʋq'];
+  const consonants=['p͡f','t͡sʼ','t͡ʃʼ','t͡ɬʼ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡ɬʰ','t͡ɬ','d͡ɮ','β̞','ð̞','ɣ̞','ɰ̃','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡ɕʰ','tˤ','dˤ','sˤ','ðˤ','lˤ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','t͡ɕ','d͡ʑ','pʰ','tʰ','kʰ','cʰ',...'pbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟɕʑɴʔʋqɬɮ'];
   // Written without a mark, these count as one vowel that glides. Any vowel can also carry the mark ̯ on its second part.
   const pairs=['aɪ','aʊ','ɔɪ','eɪ','oʊ'], GLIDE='\u032f', NASAL='\u0303', QUIET='\u0325', LONG='ː', DROP='ꜜ';
   // Tense and unreleased consonants, and consonants that serve as a vowel. Tone letters run from 1, low, to 5, high.
   const TENSE='\u0348', HELD='\u031a', hums=['ɹ\u0329','ɻ\u0329'], LETTERS='˩˨˧˦˥';
   const seoul=[...['t͡ɕ','p','t','k','s','ɕ'].map(s=>s+TENSE),...['p','t','k'].map(s=>s+HELD)];
   const isVowel=s=>s==='ɚ'||hums.includes(s)||vowels.includes(s.replace(/[\u0303\u0325]/,'')), soft={b:'β̞',d:'ð̞','ɡ':'ɣ̞'},
-    bare=s=>Object.keys(soft).find(k=>soft[k]===s)??s.replace('ʰ','');
+    bare=s=>Object.keys(soft).find(k=>soft[k]===s)??s.replace(/[ʰʼ]/,'');
   // Consonants that may begin a syllable. A longer legal beginning wins.
   const set=text=>new Set(text.split(' '));
   const onsets={
@@ -27,7 +27,7 @@ const Pronounce=(()=>{
   };
   // Turkish and Finnish words keep one consonant for the next syllable. Longer beginnings come from loans, after another consonant.
   onsets.it=set('pl pr tr kl kr bl br dr ɡl ɡr fl fr vr'); // As in Spanish, /s/ and a stop are split after a vowel, as in *pasta*.
-  onsets.ar=new Set;onsets.tr=set('pl pɾ tɾ kl kɾ bl bɾ dɾ ɡl ɡɾ fl fɾ');onsets.fi=set('pl pr tr kl kr bl br dr ɡl ɡr fl fr');
+  onsets.nv=set('kw hw xw t͡ʃx t͡sx tx kx sx');onsets.ar=new Set;onsets.tr=set('pl pɾ tɾ kl kɾ bl bɾ dɾ ɡl ɡɾ fl fɾ');onsets.fi=set('pl pr tr kl kr bl br dr ɡl ɡr fl fr');
   const velar={c:'k','ɟ':'ɡ','ç':'x','ʝ':'ɣ','ʎ':'l','ɲ':'n',z:'s'};
   const legal=(list,lang)=>{
     // A Japanese beat starts with one consonant, or a consonant and j. What is left over closes the syllable before.
@@ -53,15 +53,17 @@ const Pronounce=(()=>{
       if(!isVowel(t.s)){waiting.push(t.s);continue}
       let cut=0;
       if(out.length){while(!legal(waiting.slice(cut),lang))cut++;out.at(-1).coda.push(...waiting.slice(0,cut))}
-      out.push({onset:waiting.slice(cut),nucleus:t.glide?[t.s,t.glide]:[t.s],coda:[],stress:t.stress??0,...(t.long&&{long:true}),...(t.drop&&{drop:true})});waiting=[];
+      out.push({onset:waiting.slice(cut),nucleus:t.glide?[t.s,t.glide]:[t.s],coda:[],stress:t.stress??0,...(t.long&&{long:true}),...(t.drop&&{drop:true}),...(t.tone&&{tone:t.tone})});waiting=[];
     }
     if(!out.length)fail('A word needs a vowel');
     out.at(-1).coda.push(...waiting);
     return out;
   }
   const mark=['','ˈ','ˌ'];
+  // Navajo tones: high, low, falling and rising, written over the vowel.
+  const TONED={H:'\u0301',L:'\u0300',HL:'\u0302',LH:'\u030c'}, toneMark=y=>typeof y.tone==='string'?TONED[y.tone]:'';
   const write=list=>list.map((y,i)=>(list.length>1&&mark[y.stress]||(i?'.':''))+y.onset.join('')+
-    y.nucleus[0]+(y.drop?DROP:'')+(y.long?LONG:'')+(y.nucleus[1]?(y.nucleus[1].endsWith(NASAL)?y.nucleus[1][0]+GLIDE+NASAL:y.nucleus[1]+(!y.long&&pairs.includes(y.nucleus.join(''))?'':GLIDE)):'')+y.coda.join('')+(y.tone??[]).map(l=>LETTERS[l-1]).join('')).join('');
+    y.nucleus[0]+toneMark(y)+(y.drop?DROP:'')+(y.long?LONG:'')+(y.nucleus[1]?(y.nucleus[1].endsWith(NASAL)?y.nucleus[1][0]+GLIDE+NASAL:y.nucleus[1]+(!y.long&&pairs.includes(y.nucleus.join(''))?'':GLIDE)):'')+y.coda.join('')+(Array.isArray(y.tone)?y.tone:[]).map(l=>LETTERS[l-1]).join('')).join('');
   // Read IPA. Dots and stress marks set the syllables. Without them the rules above do.
   function read(text,lang='en'){
     let s=text.normalize('NFD').trim().replace(/^[[/]|[\]/]$/g,'').replace(/g/g,'ɡ').replace(/['’]/g,'ˈ').replace(/↓/g,DROP)
@@ -80,12 +82,19 @@ const Pronounce=(()=>{
       }
       const own=(lang==='zh'?[...hums,'ɚ']:lang==='ko'?seoul:[]).find(c=>s.startsWith(c.normalize('NFD')));
       const c=own??consonants.find(c=>s.startsWith(c.normalize('NFD')))??vowels.find(v=>s.startsWith(v));
-      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|tr|fi|ar|it)$/.test(lang)?'The mark ː goes after a vowel':'Length marks work only in Arabic, German, Italian, Turkish, Finnish, and Japanese for now, and pitch marks only in Japanese');
+      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|tr|fi|ar|it|nv)$/.test(lang)?'The mark ː goes after a vowel':'Length marks work only in Arabic, German, Italian, Navajo, Turkish, Finnish, and Japanese for now, and pitch marks only in Japanese');
       if(c==='ɰ̃'.normalize('NFC')&&lang!=='ja')fail('No gestures yet for “ɰ̃” outside Japanese');
       if(!c)fail('No gestures yet for “'+s.match(/^.\p{M}*/u)[0]+'”');
       s=s.slice(c.normalize('NFD').length);
       if(s[0]===TENSE||s[0]===HELD)fail(lang==='ko'?'“'+c+s[0]+'” is not a Korean sound':'Tense and unreleased consonants work only in Korean for now');
       const t={s:c};if(isVowel(c)&&s[0]===NASAL){t.s+=NASAL;s=s.slice(1)}
+      if(lang==='nv'&&isVowel(c)){
+        const m=/^[\u0300-\u0304\u030c]*/.exec(s)[0],k=Object.keys(TONED).find(k=>m.includes(TONED[k]));
+        if(!t.s.endsWith(NASAL)&&m.includes(NASAL))t.s+=NASAL;
+        t.tone=k??'L';s=s.slice(m.length);
+        if(s[0]===LONG){t.long=true;s=s.slice(1)}
+        if(!t.long&&t.tone.length>1&&s[1]!==GLIDE)fail('Only a long vowel can rise or fall in Navajo');
+      }
       // In Japanese a vowel can be voiceless or long, and pitch can fall after its first beat.
       if(lang==='ja'&&isVowel(c)){
         if(s[0]===QUIET){t.s+=QUIET;s=s.slice(1)}
@@ -421,6 +430,34 @@ const Pronounce=(()=>{
   // says them, as in `2osz`: vowel letters after the stressed one, then o for open, s for a voiceless s between vowels, z for a voiced
   // z, and h if i or u keeps a syllable of its own. The dictionary has codes for words that do not follow the rules for endings.
   const ITALIAN='aeiouàèéìíòóùú';
+  // --- Navajo --------------------------------------------------------------------------------------------------
+  // The standard spelling shows every sound, tone and length. A hook marks a nasal vowel, and an accent a high tone.
+  const DINE=Object.entries({'tsʼ':'t͡sʼ','chʼ':'t͡ʃʼ','tłʼ':'t͡ɬʼ','tʼ':'tʼ','kʼ':'kʼ',ts:'t͡sʰ',ch:'t͡ʃʰ','tł':'t͡ɬʰ',dz:'t͡s',dl:'t͡ɬ',zh:'ʒ',sh:'ʃ',gh:'ɣ',hw:'h w',kw:'kʰ w',
+    b:'p',d:'t',g:'k',j:'t͡ʃ',t:'tʰ',k:'kʰ','ʼ':'ʔ',h:'h',x:'x',s:'s',z:'z','ł':'ɬ',l:'l',m:'m',n:'n',y:'j',w:'w'});
+  function navajo(word){
+    let s=word.toLowerCase().replace(/['’‘`]/g,'ʼ').replace(/-/g,'').normalize('NFD').replace(/\u0301\u0328/g,'\u0328\u0301');const out=[];
+    const LONGS={i:'i',e:'e',o:'o',a:'ɑ'}, SHORTS={i:'ɪ',e:'ɛ',o:'o',a:'ɑ'};
+    if(!s)fail('Type a word');
+    while(s){
+      const v=/^(?:[aeio]\u0328?\u0301?)+/.exec(s);
+      if(v){
+        if(!out.length)out.push({s:'ʔ'});
+        const list=v[0].match(/[aeio]\u0328?\u0301?/g).map(x=>({v:x[0],nose:x.includes('\u0328')?NASAL:'',tone:x.includes('\u0301')?'H':'L'}));
+        for(let i=0;i<list.length;){
+          const a=list[i],b=list[i+1],twice=b&&b.v===a.v,tone=b&&b.tone!==a.tone?a.tone+b.tone:a.tone;
+          if(twice){out.push({s:LONGS[a.v]+(a.nose||b.nose),long:true,tone});i+=2}
+          // Two different vowels glide, as in *ai*. Next to a long vowel, each keeps its own syllable.
+          else if(b&&list.length===2&&/^(ai|ei|oi|ao)$/.test(a.v+b.v)){out.push({s:SHORTS[a.v]+(a.nose||b.nose),glide:SHORTS[b.v]+(a.nose||b.nose),tone});i+=2}
+          else{out.push({s:(a.nose?LONGS:SHORTS)[a.v]+a.nose,tone:a.tone});i++}
+        }
+        s=s.slice(v[0].length);continue;
+      }
+      if(/^n\u0301/.test(s)||/^n[^aeioʼyw\p{M}]/u.test(s)&&!out.length)fail('No gestures yet for an n that is its own syllable. Many such words can also be written with ni');
+      const [k,ipa]=DINE.find(([k])=>s.startsWith(k))??fail('“'+s.match(/^.\p{M}*/u)[0].normalize('NFC')+'” is not a Navajo letter');
+      out.push(...ipa.split(' ').map(s=>({s})));s=s.slice(k.length);
+    }
+    return [write(syllables(out,'nv'))];
+  }
   function italianBuild(w,code,plain=false){
     const ch=[...w],V=c=>!!c&&ITALIAN.includes(c),spots=ch.flatMap((c,i)=>V(c)?[i]:[]),main=spots.at(-1-parseInt(code)),open=code.includes('o'),apart=code.includes('h');
     const base={'à':'a','è':'ɛ','é':'e','ì':'i','í':'i','ò':'ɔ','ó':'o','ù':'u','ú':'u'},tokens=[],soft=c=>/[eièéìí]/.test(c??'');
@@ -951,6 +988,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

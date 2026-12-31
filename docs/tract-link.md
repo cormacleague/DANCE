@@ -61,7 +61,7 @@ These times are the chart's, and they are our choices. The glottis opens 55 ms a
 
 - **Against the chart.** In /a/ and /i/, the closure lasts within 20 ms of the chart's (65 to 95 ms), and the hiss is within 4 dB. The two share their places, openings, and times, so this checks the connection and is not evidence about speech.
 - **Voicing pauses in voiced affricates** for about 30 ms as the closure opens. The chart does the same next to /i/, but not next to /a/ for most of them.
-- **Ejective affricates and stops are not included.** They need the larynx movement of the chart.
+- **Ejectives** came with Navajo. The glottis shuts with the closure (−2 mm) and the larynx rises 10 mm, which squeezes out 5 ml, as in the chart. The walls of the throat tense as it rises, from 0.68 to 0.20 ml/cm H₂O. In Navajo words this gives 18 to 26 cm H₂O, against 20 to 30 in general and 26 and 31 in two speakers ([consonant notes](consonants.md)). In Hausa the larynx rises only about 5 mm, so part of our 10 mm stands in for a throat that also narrows. All these settings are *ours*. **Larynx** is a lane of its own, and a negative value lowers it. The tube does not get shorter as the larynx rises.
 
 **/p͡f/ and /ʔ/** came with German. /p͡f/ closes at the slit of /f/, between the lower lip and the teeth. /ʔ/ presses the vocal folds shut (−2 mm).
 

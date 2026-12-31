@@ -237,6 +237,23 @@ Fourteen postures serve Arabic [typed words](text.md). They are not on the chart
 
 This is a fit, not a prediction. The speakers used Cairo Arabic in everyday words, and we use their vowels for Standard Arabic (*ours*). [eː oː] occur only in typed IPA.
 
+## Navajo vowels
+
+Eight postures serve Navajo [typed words](text.md). They are not on the chart. The references come from seven women (McDonough, Ladefoged & George 1993), as listed in [Wikipedia](https://en.wikipedia.org/wiki/Navajo_phonology). We have not read the paper. The model has a man's vocal tract, so we divided each value by 1.17 (*ours*).
+
+| Vowel | Measured, seven women | Divided by 1.17 | Model |
+| --- | --- | --- | --- |
+| iː | 315, 2528 | 269, 2161 | 269, 2159 |
+| ɪ | 391, 2069 | 334, 1768 | 335, 1770 |
+| eː | 498, 2200 | 426, 1880 | 428, 1887 |
+| ɛ | 619, 2017 | 529, 1724 | 529, 1724 |
+| oː | 488, 943 | 417, 806 | 417, 801 |
+| o | 558, 1176 | 477, 1005 | 476, 1008 |
+| ɑː | 802, 1279 | 685, 1093 | 684, 1091 |
+| ɑ | 808, 1299 | 691, 1110 | 690, 1106 |
+
+This is a fit, not a prediction. One factor for every vowel is a rough stand-in for the difference between men and women. Nasal vowels use the same postures with the nose open, because we found no measurements of them.
+
 ## Turkish and Finnish vowels
 
 Eight postures serve Turkish [typed words](text.md) and eight serve Finnish ones. They are not on the chart. The Turkish ones are fitted to ten men (Malkoç [2009](https://dergipark.org.tr/en/download/article-file/780177), Table 1), in short syllables read aloud.
