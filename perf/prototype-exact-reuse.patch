@@ -1,0 +1,192 @@
+diff --git a/engine/dynamics.js b/engine/dynamics.js
+index d5310e1..059d566 100644
+--- a/engine/dynamics.js
++++ b/engine/dynamics.js
+@@ -131,16 +131,18 @@ const DanceEngine=(()=>{
+     const score=normalize(input);
+     const A=score.articulators,n=A.length;
+     const J=score.tasks.map(t=>A.map(a=>t.map[a.id]??0));
++    const uses=J.map(row=>row.flatMap((x,j)=>x?[j]:[]));
+     // Task inertia under unit forces, J W^-1 J^T, scaled to unit diagonal.
+     const inner=(a,b)=>a.reduce((x,v,i)=>x+v*b[i]/A[i].cost,0);
+     const size=J.map(row=>Math.sqrt(inner(row,row)));
+     const corr=J.map((a,i)=>J.map((b,j)=>inner(a,b)/(size[i]*size[j])));
+     const byTask=score.tasks.map(t=>score.gestures.filter(g=>g.task===t.id));
+     // Blend active gestures. gain in [0,1] says how strongly a task binds.
+-    function tasksAt(s,isOn){
+-      return byTask.map(gs=>{
++    const live=isOn=>byTask.map(gs=>gs.filter(isOn));
++    function tasksAt(s,on){
++      return on.map(gs=>{
+         let total=0,strength=0,k=0,b=0,kx=0;
+-        for(const g of gs)if(isOn(g)){
++        for(const g of gs){
+           const a=envelope(g,s),p=a*g.weight;
+           total+=a;strength+=p;
+           k+=p*g.omega**2;b+=p*2*g.zeta*g.omega;kx+=p*g.omega**2*g.target;
+@@ -182,7 +184,7 @@ const DanceEngine=(()=>{
+       for(let i=0;i<m;i++){
+         const c=control[on[i]],row=J[on[i]],s=Math.sqrt(c.gain);
+         let z=0,zd=0,free=0;
+-        for(let j=0;j<n;j++){z+=row[j]*q[j];zd+=row[j]*v[j];free+=row[j]*u[j]}
++        for(const j of uses[on[i]]){z+=row[j]*q[j];zd+=row[j]*v[j];free+=row[j]*u[j]}
+         y[i]=s*(c.kx-c.k*z-c.b*zd-free)/size[on[i]];
+         L[i]=[];
+         for(let j=0;j<=i;j++){
+@@ -203,7 +205,7 @@ const DanceEngine=(()=>{
+       }
+       for(let i=0;i<m;i++){
+         const f=Math.sqrt(control[on[i]].gain)*y[i]/size[on[i]];
+-        for(let j=0;j<n;j++)u[j]+=J[on[i]][j]/A[j].cost*f;
++        for(const j of uses[on[i]])u[j]+=J[on[i]][j]/A[j].cost*f;
+       }
+       return {a:u,pivot};
+     }
+@@ -217,7 +219,7 @@ const DanceEngine=(()=>{
+       };
+       return {push,spread:A.map((a,j)=>row[j]/a.cost/size[i]**2)};
+     });
+-    return {score,J,tasksAt,saturations,acceleration,contacts,clock:makeClock(score.clock)};
++    return {score,J,live,tasksAt,saturations,acceleration,contacts,clock:makeClock(score.clock)};
+   }
+   function run(input,{step=.25,sample=1}={}){
+     finite(step,1e-3,1,'step');finite(sample,.01,1000,'sample');
+@@ -237,7 +239,7 @@ const DanceEngine=(()=>{
+     const span=new Map(score.gestures.map(g=>[g,[clock.physical(g.on),clock.physical(g.off)]]));
+     const active=t=>g=>{const [a,b]=span.get(g);return t>=a&&t<b};
+     function record(t){
+-      const s=clock.score(t),control=model.tasksAt(s,active(t));
++      const s=clock.score(t),control=model.tasksAt(s,model.live(active(t)));
+       const {a}=model.acceleration(q,v,control);
+       const dot=(row,x)=>row.reduce((sum,c,i)=>sum+c*x[i],0);
+       const push=model.contacts.map(c=>c.push(q,v));
+@@ -250,7 +252,7 @@ const DanceEngine=(()=>{
+     let next=1;
+     record(0);
+     for(let i=1;i<marks.length;i++){
+-      const from=marks[i-1],to=marks[i],isOn=active((from+to)/2);
++      const from=marks[i-1],to=marks[i],isOn=model.live(active((from+to)/2));
+       const steps=Math.max(1,Math.ceil((to-from)/step-1e-9)),h=(to-from)/steps,k=h/1000;
+       // Fixed contact mode inside a step. A push below zero belongs to the event search.
+       const f=(x,y,t,touch)=>{
+diff --git a/gl04/app.js b/gl04/app.js
+index 01e0cbf..bfd1a6c 100644
+--- a/gl04/app.js
++++ b/gl04/app.js
+@@ -64,7 +64,7 @@ function build(source,every=1){
+   const thin=run.frames.filter((f,i)=>i*every%5===0);
+   return {...run,source,...(every===1&&{air:TractLink.breathe(run)}),rest:Geometry.measure(run.rest,run.sections),last:run.rows.length-1,
+     ticks:thin.map((f,i)=>({t:5*i,gaps:f.minima.map(m=>m.gap),f:f.rows.some(r=>r.raw<.5)?null:resonances(f.areas,2)})),
+-    peak:Math.max(...run.frames.flatMap(f=>f.rows.map(r=>r.area)))};
++    peak:run.frames.reduce((m,f)=>f.rows.reduce((m,r)=>Math.max(m,r.area),m),-Infinity)};
+ }
+ const frameAt=(list,t)=>list[Math.min(list.length-1,Math.round(t/word.every))];
+ function start(name,source,at,from=source){
+diff --git a/gl04/geometry.js b/gl04/geometry.js
+index 623d2f4..0a08249 100644
+--- a/gl04/geometry.js
++++ b/gl04/geometry.js
+@@ -52,7 +52,8 @@ const Geometry=(()=>{
+   // body as a whole, forward and up, and the upper lip down. See docs/tract-link.md.
+   // `edge` raises the lower lip or the tongue tip at the upper teeth. See docs/consonants.md.
+   // `slits` narrow the tract at chosen places. See docs/tract-link.md.
+-  function line(p,s){
++  function line(p,s){const r=bare(p,s);r.area=areaAt(s,r.gap,p.extension*dx);return r}
++  function bare(p,s){
+     const {x,y,nx,ny}=wall(s), mouth=blend((s-153)/12);
+     const rest=(1-mouth)*(7+8*blend(s/48)+3*gauss(s,105,23)-2*gauss(s,146,10))+mouth*9;
+     const rx=x+nx*rest, ry=y+ny*rest, q=rotate(rx,ry,p.jaw);
+@@ -62,8 +63,7 @@ const Geometry=(()=>{
+     const raw=rest+jaw-(1-mouth)*tongue-mouth*p.lip-(p.edge?p.edge*gauss(s,p.edgeAt,4):0)
+       -(p.slits??[]).reduce((x,c)=>x+c.by*gauss(s,c.at,c.width),0), gap=Math.max(0,raw);
+     const top=y+mouth*(p.upper??0); // A lowered upper lip carries its side of the gap.
+-    return {wall:s,x,y:top,lx:x+nx*gap,ly:top+ny*gap,mx:x+nx*gap/2,my:top+ny*gap/2,raw,gap,
+-      area:areaAt(s,gap,p.extension*dx)};
++    return {wall:s,x,y:top,lx:x+nx*gap,ly:top+ny*gap,mx:x+nx*gap/2,my:top+ny*gap/2,raw,gap};
+   }
+   const regionOf=s=>s<20?'Larynx':s<71?'Pharynx':s<131?'Body':s<155?'Tip':'Lips';
+   function shape(p){
+@@ -71,15 +71,19 @@ const Geometry=(()=>{
+       if(!Number.isInteger(p[k])||p[k]<lo||p[k]>hi)throw RangeError('Invalid '+k);
+     return measure(p);
+   }
+-  // Any real-valued posture. A moving tract needs one section count throughout.
+-  function measure(p,sections){
+-    // Length runs along the midline of the airway, so it depends on posture.
++  // Length runs along the midline of the airway, so it depends on posture.
++  function midline(p){
+     const count=Math.round((44+p.extension)*dx/STEP), h=(44+p.extension)*dx/count;
+-    const along=[0];let last=line(p,0);const fine=[last];
++    const along=[0];let last=bare(p,0);const fine=[last];
+     for(let i=1;i<=count;i++){
+-      const next=line(p,i*h);
++      const next=bare(p,i*h);
+       along.push(along[i-1]+Math.hypot(next.mx-last.mx,next.my-last.my));last=next;fine.push(next);
+     }
++    return {count,h,along,fine,length:along[count]};
++  }
++  // Any real-valued posture. A moving tract needs one section count throughout.
++  function measure(p,sections,traced=midline(p)){
++    const {count,h,along,fine}=traced;
+     const length=along[count], n=sections??Math.round(length/dx);
+     // The tube has whole sections. Its ends match the midline within half a section.
+     let j=0;
+@@ -98,7 +102,7 @@ const Geometry=(()=>{
+       const to=fine[Math.min(count,k+1)].wall,r=fine[best];
+       if(rows.some(q=>q.raw<=0&&q.wall>=from&&q.wall<=to))continue;
+       const i=Math.min(n-1,Math.floor(along[best]*n/length));
+-      rows[i]={i,s:rows[i].s,...r,region:regionOf(r.wall)};
++      rows[i]={i,s:rows[i].s,...r,area:areaAt(r.wall,r.gap,p.extension*dx),region:regionOf(r.wall)};
+     }
+     // If multiple sections touch, select the most negative unconstrained gap.
+     const min=list=>list.reduce((a,b)=>a.raw<=b.raw?a:b);
+@@ -126,6 +130,6 @@ const Geometry=(()=>{
+     }
+     return found;
+   }
+-  return {MODEL,controls,neutral,presets,gauss,line,shape,measure,resonances,areaAt,dx,hinge,rotate};
++  return {MODEL,controls,neutral,presets,gauss,line,bare,midline,shape,measure,resonances,areaAt,dx,hinge,rotate};
+ })();
+ if(typeof module!=='undefined')module.exports=Geometry;
+diff --git a/gl04/link.js b/gl04/link.js
+index 237d6f5..c17e83c 100644
+--- a/gl04/link.js
++++ b/gl04/link.js
+@@ -52,7 +52,14 @@ const TractLink=(()=>{
+     .map(([symbol,like])=>{const f=fricatives.find(f=>f.symbol===like);return {symbol,like,voiced:f.voiced,length:SHUT+HISS,
+       glottis:f.voiced?null:[55,symbol.endsWith('ʰ')?236:176]}}); // Start and length of the glottal opening, in ms.
+   // Smallest gap that leaves an area open at s. The area rises with the gap.
++  let gaps=new Map(),gapsAt;
+   function gapFor(s,area,protrusion){
++    if(protrusion!==gapsAt){gaps=new Map();gapsAt=protrusion}
++    const key=s*1000+area;let gap=gaps.get(key);
++    if(gap===undefined)gaps.set(key,gap=solveGap(s,area,protrusion));
++    return gap;
++  }
++  function solveGap(s,area,protrusion){
+     let lo=0,hi=30;
+     for(let i=0;i<30;i++){const m=(lo+hi)/2;if(G.areaAt(s,m,protrusion)<area)lo=m;else hi=m}
+     return hi;
+@@ -64,7 +71,7 @@ const TractLink=(()=>{
+       let by=Infinity,where=at;
+       for(let s=at-width;s<=at+width+1e-9;s+=.5){
+         if(s<20)continue;
+-        const need=(G.line(p,s).raw-gap(s))/G.gauss(s,at,width);
++        const need=(G.bare(p,s).raw-gap(s))/G.gauss(s,at,width);
+         if(need<by){by=need;where=s}
+       }
+       return [Math.max(0,by),where];
+@@ -288,10 +295,10 @@ const TractLink=(()=>{
+       return posture(Object.fromEntries(names.map((n,i)=>[n,r.q[i]])),gap);
+     });
+     // The waveguide keeps one section count, so use the average midline length.
+-    const lengths=postures.map(p=>G.measure(p).length);
++    const traced=postures.map(p=>G.midline(p)),lengths=traced.map(t=>t.length);
+     const sections=Math.round(lengths.reduce((a,b)=>a+b)/lengths.length/G.dx);
+-    const frames=postures.map(p=>{
+-      const f=G.measure(p,sections);
++    const frames=postures.map((p,i)=>{
++      const f=G.measure(p,sections,traced[i]);
+       // A slit can fall between two sections. Give the nearest one the slit's own opening.
+       for(const c of p.slits??[])if(c.on>.3){
+         const q=G.line(p,c.where),r=f.rows.reduce((a,b)=>Math.abs(a.wall-c.where)<=Math.abs(b.wall-c.where)?a:b);
