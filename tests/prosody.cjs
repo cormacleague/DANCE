@@ -11,7 +11,7 @@ const hear=p=>{const key=JSON.stringify(p.graph);if(!heard.has(key))heard.set(ke
 const solve=p=>{const run=L.run(p.graph,{longest:F.LONGEST}),air=L.breathe(run),tune=L.melody(run);
   return {run,air,tune,top:k=>{let m=-99;for(let t=Math.round(p.starts[k]);t<p.starts[k+1];t++)if(air.can[t])m=Math.max(m,tune[t]);return m}}};
 // 1. Every example runs, with and without focus, as a statement and a question.
-for(const lang of ['fr','ko'])F.EXAMPLES[lang].forEach((x,i)=>{
+for(const lang of ['fr','ko','en','es'])F.EXAMPLES[lang].forEach((x,i)=>{
   for(const more of [{},{focus:0},{focus:x.words.length-1,question:true}]){
     const p=of(lang,i,more),h=hear(p),name=lang+i+JSON.stringify(more);
     assert(p.starts.every((t,k)=>!k||t>p.starts[k-1]),name);
@@ -22,7 +22,7 @@ for(const lang of ['fr','ko'])F.EXAMPLES[lang].forEach((x,i)=>{
 });
 // The sound engine makes every example, and accepts the longest phrase the planner allows.
 {let longest=0;
-  for(const lang of ['fr','ko'])F.EXAMPLES[lang].forEach((x,i)=>{for(const more of [{},{focus:0}]){const {run,air,tune}=hear(of(lang,i,more));longest=Math.max(longest,run.frames.length);
+  for(const lang of ['fr','ko','en','es'])F.EXAMPLES[lang].forEach((x,i)=>{for(const more of [{},{focus:0}]){const {run,air,tune}=hear(of(lang,i,more));longest=Math.max(longest,run.frames.length);
     const y=A.render(run.frames.map(f=>f.areas),tune.map(s=>135*2**(s/12)),air.flow);let top=0;for(const v of y){assert(Number.isFinite(v));top=Math.max(top,Math.abs(v))}assert(top>.05,lang+i+' is silent')}});
   assert(longest>3001,'an example should pass 3 s');
   const tube=Array(44).fill(300),held=n=>A.render(Array(n).fill(tube),135);assert.equal(held(F.LONGEST+1).length,Math.round(F.LONGEST*A.rate/1000));assert.throws(()=>held(F.LONGEST+2),RangeError)}
@@ -55,7 +55,7 @@ assert.equal(of('ko',2).tones[0].name,'H');assert.equal(of('ko',0).tones[0].name
 // 6. Typing.
 assert.deepEqual(F.split(' 민수가 가요? '),{question:true,words:['민수가','가요']});assert.equal(F.split('Bonjour.').question,false);
 assert.deepEqual(F.guess(['Les','loups','suivaient'],'fr'),[0,1]);
-for(const bad of [{lang:'en',words:['a']},{lang:'ko',words:[]},{lang:'ko',words:['abc']},{lang:'ko',words:['가','나'],breaks:[3]},{lang:'ko',words:['가'],focus:1},{lang:'ko',words:['가나다라마바사아','가나다라마바사아']}])assert.throws(()=>F.plan(bad),RangeError,JSON.stringify(bad));
+for(const bad of [{lang:'de',words:['a']},{lang:'ko',words:[]},{lang:'ko',words:['abc']},{lang:'ko',words:['가','나'],breaks:[3]},{lang:'ko',words:['가'],focus:1},{lang:'ko',words:['가나다라마바사아','가나다라마바사아']}])assert.throws(()=>F.plan(bad),RangeError,JSON.stringify(bad));
 // 7. The two clocks settle on the published lines, for every language and size, and from the middle of the slider.
 for(const [name,l] of [...Object.entries(R.MEASURED),['middle',R.line(.5)]])for(let n=1;n<5;n++)near(R.simulate(l,n),R.period(l,n),.5,name+n);
 {const [a,b]=R.line(0),[c,d]=R.line(1);assert.equal(a,0);assert.equal(d,0);near(R.period([a,b],4)/R.period([a,b],1),4,1e-9);near(R.period([c,d],4),R.period([c,d],1),1e-9);

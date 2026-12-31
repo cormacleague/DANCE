@@ -18,7 +18,7 @@ with sync_playwright() as pw:
     ready()
     # Every example plays, with and without focus. The first French one lasts more than 3 seconds.
     longest = 0
-    for lang in ['ko', 'fr']:
+    for lang in ['ko', 'fr', 'en', 'es']:
         page.select_option('#language', lang)
         ready()
         for example in range(3):
@@ -41,6 +41,37 @@ with sync_playwright() as pw:
             with wave.open(str(event.value.path())) as sound:
                 longest = max(longest, sound.getnframes() / sound.getframerate())
     assert 3 < longest <= 6, longest
+    # Words and prosody are separate choices. A mix is compared with the words' own prosody.
+    page.select_option('#language', 'en')
+    ready()
+    page.select_option('#prosody', 'es')
+    ready()
+    expect(page.locator('#about')).to_contain_text('A demonstration')
+    page.select_option('#example', '1')
+    ready()
+    expect(page.locator('#prosody')).to_have_value('es')
+    page.click('#compare')
+    page.wait_for_timeout(700)
+    expect(page.locator('#compare')).to_have_text('■ Stop')
+    page.click('#compare')
+    expect(page.locator('#compare')).to_have_text('▶ English prosody')
+    page.select_option('#prosody', 'even')
+    ready()
+    lengths = page.evaluate("[...document.querySelectorAll('#table tbody tr')].map(r => +r.cells[1].textContent)")
+    assert max(lengths) - min(lengths) <= 2, lengths
+    page.select_option('#prosody', 'es')
+    ready()
+    page.fill('#sentence', 'My brother wants a new guitar')
+    page.click('#typed button')
+    page.wait_for_function("document.querySelectorAll('#words .word').length === 6")
+    ready()
+    # Korean words have no stress, so they go back to Korean prosody.
+    page.select_option('#language', 'ko')
+    ready()
+    expect(page.locator('#prosody')).to_have_value('ko')
+    assert page.locator('#prosody option[value=en]').is_disabled()
+    page.select_option('#language', 'fr')
+    ready()
     # A boundary mark goes round its three kinds.
     page.select_option('#example', '0')
     ready()
