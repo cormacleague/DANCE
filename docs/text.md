@@ -1,6 +1,6 @@
 # WORD/5 · From spelling to movement
 
-Type one English, German, Spanish, French, Portuguese, Italian, Greek, Arabic, Turkish, Finnish, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *tradição*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
+Type one English, German, Spanish, French, Portuguese, Italian, Greek, Arabic, Navajo, Turkish, Finnish, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *tradição*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -125,6 +125,17 @@ The stress rule follows Al-Oshari & Al-Shar'abi's ([paper](https://roa.rutgers.e
 The measurements are from 22 Jordanian speakers (Abudalbuh [2011](https://journals.ku.edu/kwpl/article/view/17445)). One value, how strongly the consonant pulls against its vowel, was chosen to come near all three. The vowels themselves came from Norlin.
 
 No Arabic speaker has checked these rules or listened to a word.
+
+**Navajo** (Diné Bizaad) comes from its standard spelling, which shows every sound, tone, and length.
+
+- *b d g* are [p t k] without breath, *t k* are [tʰ kʰ], and *tʼ kʼ* are the ejectives [tʼ kʼ]. In the same way *dz j dl*, *ts ch tł*, and *tsʼ chʼ tłʼ* are [t͡s t͡ʃ t͡ɬ], [t͡sʰ t͡ʃʰ t͡ɬʰ], and [t͡sʼ t͡ʃʼ t͡ɬʼ].
+- *ł* is [ɬ], *sh zh gh* are [ʃ ʒ ɣ], and *ʼ* is [ʔ]. A word that starts with a vowel in writing starts with [ʔ].
+- Double vowels are long. Short *i* and *e* are [ɪ ɛ]. *ai ei oi ao* glide. A hook marks a nasal vowel.
+- An accent marks a high tone, written [ɑ́], and no accent a low one, [ɑ̀]. A long vowel can fall, [ɑ̂ː], or rise, [ɑ̌ː].
+
+We compared the rules with 989 words in Wiktionary, through WikiPron. The rules read 945 of them, and 92.5% have the same sounds and tones once differences of notation are set aside. Several others are slips in Wiktionary. An *n* that is a syllable of its own, as in *ńdaʼ*, is refused, because it has no gestures yet.
+
+The rules leave out some known details. The breath of [tʰ kʰ] is rough, close to [x], and *gh* and *h* change with the vowel after them. No Navajo speaker has checked these rules or listened to a word.
 
 **Turkish** comes from its spelling, for an Istanbul accent.
 
@@ -254,6 +265,18 @@ A stressed vowel aims for 170 ms before a single consonant and 122 before a long
 
 **Arabic** also sets each length directly. Vowels aim for Norlin's (1984) Table 3: 67, 84, and 75 ms for short *i a u*, and 131, 158, and 139 when long. The model reaches these after *t* and *s*, but a short *i* between two *d* sounds for only about 40 ms. A long consonant adds 68 ms for *m n l r*, after Issa ([2023](https://www.isca-archive.org/interspeech_2023/issa23_interspeech.html), four speakers of Libyan Arabic, 50 and 119 ms), and 100 for others (*ours*). The breath after *t* aims for 59 ms and after *tˤ* for 28 (Abudalbuh 2011). For *k* and *q* we use the same two values (*ours*). Stress does not lengthen a vowel here. In Tunisian Arabic it did not outside of focus (Bouchhioua [2016](https://doi.org/10.3989/loquens.2016.034)). Work on Jordanian Arabic that we could not read reports that it does.
 
+**Navajo** sets each length directly. The last syllable of a word is its stem, and Zhang ([2001](https://roa.rutgers.edu/files/452-0701/452-0701-ZHANG-0-0.PDF), (126)) measured its vowel for 15 speakers recorded by McDonough. Breath and ejectives follow McDonough & Ladefoged (1993), seven speakers, as listed by Palakurthy ([paper](https://par.nsf.gov/servlets/purl/10090186), Table 1).
+
+| Length (ms) | Measured | Model |
+| --- | --- | --- |
+| Short vowel at the end, before a stop or ʔ, before *n* | 109, 96, 95 | 106, 91, 86 |
+| Long vowel in the same places | 209, 291, 313 | 204, 286, 293 |
+| From release to voice, *d g* | 6, 45 | 11, 45 |
+| *t k* | 130, 154 | 126, 156 |
+| *tʼ kʼ* | 108, 94 | 114, 106 |
+
+This is a fit, not a prediction. In the newer recordings of Palakurthy *k* has less breath, about 103 ms between vowels, most of all for younger speakers. Vowels before the last syllable are 20 to 28% shorter, and the lengths of affricates and closures are *ours*. Navajo has no word stress in the model. A consonant cannot start more than one cycle, 500 ms, after its vowel, so a long vowel between [tʰ] or [kʰ] and *n* comes out near 260 ms instead of 313.
+
 **Finnish and Turkish** set the length of each vowel and consonant directly, and stress does not change the clock.
 
 | Finnish, in *papa*, *paapa*, *pappa* and the same with *m* | Model | Measured |
@@ -378,7 +401,7 @@ The Korean values are from men born in the 1990s (Byun [2016](https://doi.org/10
 
 `node tests/korean.cjs` checks 171 examples from the Standard Pronunciation, 19 with hidden tense consonants, the vowels, closures, and voicing of 8 words, and the values above. `node tests/portuguese.cjs` checks 53 spellings, the vowels, 12 words from start to sound, and the length of nasal vowels. `node tests/chinese.cjs` checks 20 pinyin spellings, that Zhuyin can spell every pinyin syllable we know, the vowels, 10 words from start to sound, the order of consonant, vowel, and tone, and the shape of each tone.
 
-`node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/arabic.cjs` checks Arabic spelling, lengths, and emphatic consonants. `node tests/italian.cjs` checks Italian spelling, that a sample of the list can be planned, the vowels, lengths, and pitch. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
+`node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/arabic.cjs` checks Arabic spelling, lengths, and emphatic consonants. `node tests/italian.cjs` checks Italian spelling, that a sample of the list can be planned, the vowels, lengths, and pitch. `node tests/navajo.cjs` checks Navajo spelling, vowels, lengths, ejectives, and tones. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
 
 ## Limits
 

@@ -10,9 +10,12 @@ const TractLink=(()=>{
   // LINK/2 added postures, the nose and airflow. LINK/3 added fricatives. LINK/4 adds affricates and
   // lateral fricatives. LINK/5 adds /l ɹ j w ɾ r ɲ/, stops made with the slit, and breath. Older files still open.
   const MODEL='LINK/5', OLD=['LINK/1','LINK/2','LINK/3','LINK/4'], GAP=10, LAB_GAP=6, LIMIT=40, MAX_MS=3000;
-  const known=['UL','LL','JAW','TB','TBX','TT','GLO','VEL','RND','VT','BODY','PLACE','FRONT','ROOT','BLADE','EXT','LUNG','F0'];
+  const known=['UL','LL','JAW','TB','TBX','TT','GLO','VEL','RND','VT','BODY','PLACE','FRONT','ROOT','BLADE','EXT','LUNG','F0','LAR'];
   // Pitch is one more thing a gesture can move: `F0`, in semitones from the voice chosen on the page. With no gesture it returns to 0.
   // Its speed comes from the fastest falls that speakers make. See docs/pitch.md.
+  // Height of the larynx in mm. In an ejective it rises behind two closures, one in the mouth and one at the glottis, and squeezes
+  // the air between them. 10 mm moves the 5 ml of the consonant chart, and the walls tense as it rises. All ours. See docs/airflow.md.
+  const LARYNX={articulator:{id:'LAR',cost:1,omega:50},task:{id:'LARYNX',map:{LAR:1}},raise:10,ml:.5,tense:.2,omega:80};
   const PITCH={articulator:{id:'F0',cost:1,omega:10},task:{id:'PITCH',map:{F0:1}},omega:19};
   // A posture is one gesture for each control of the held tract. Each has its own task.
   // The jaw is shared with the other tasks. The lips and tip have separate parts, so a consonant can add to them.
@@ -160,6 +163,13 @@ const TractLink=(()=>{
       const moved=Object.keys(BACK).map(taskOf);
       return [...segment(id,symbol[0],on,long,{joined,beat,wait}).filter(g=>!moved.includes(g.task)),...Object.entries(BACK).map(([k,x])=>part(id,k,taskOf(k),toPart(k,x),on,on+long,SHARE,40))];
     }
+    // An ejective is its plain partner in the mouth. An affricate keeps its hiss short. The larynx is separate, as in `eject`.
+    if(symbol.endsWith(EJECT)){
+      const plain=symbol.slice(0,-1),c=affricates.find(c=>c.symbol===plain);
+      if(!c)return segment(id,plain,on,long,{wait});
+      const mid=long-Math.min(55,.35*(long-wait)),at=t=>on+(t<=0?0:t<=SHUT?t/SHUT*mid:mid+(t-SHUT)/(c.length-SHUT)*(long-mid));
+      return affricate(id,plain,0).map(g=>({...g,on:at(g.on),off:at(g.off)}));
+    }
     const off=on+long,f=fricatives.find(f=>f.symbol===symbol),c=affricates.find(c=>c.symbol===symbol);
     if('pbm'.includes(symbol))return [part(id,'close','LC',gentle?GAP+SOFT:13,on,off)];
     if(symbol in stops){
@@ -187,13 +197,22 @@ const TractLink=(()=>{
     const at=t=>on+(t>0?wait:0)+t*(long-wait)/c.length;
     return affricate(id,symbol,0).map(g=>({...g,on:at(g.on),off:at(g.off)}));
   }
+  // The larynx of an ejective: shut from the closure until `after` ms past its end, and raised meanwhile.
+  const EJECT='\u02bc', AFTER=70, eject=(id,on,long,after=AFTER)=>[part(id,'','GLW',-2,on,on+long+after),part(id,'larynx','LARYNX',LARYNX.raise,on+40,on+long+after,1,LARYNX.omega)]
+    .map((g,i)=>i?{...g,id:id+'_larynx'}:{...g,id});
   // Every sound a score can hold. Saved files name a sound by its place in this list, so new ones go at the end.
-  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol),'ʔ','ʋ','q','tˤ','dˤ','sˤ','ðˤ','lˤ'];
+  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol),'ʔ','ʋ','q','tˤ','dˤ','sˤ','ðˤ','lˤ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡sʼ','t͡ʃʼ','t͡ɬʼ'];
   // Add pitch to a score that has none.
   function withPitch(score){
     const s=structuredClone(score);
     if(!s.articulators.some(a=>a.id==='F0'))s.articulators.push({...PITCH.articulator});
     if(!s.tasks.some(t=>t.id==='PITCH'))s.tasks.push(structuredClone(PITCH.task));
+    return E.normalize(s);
+  }
+  function withLarynx(score){
+    const s=structuredClone(score);
+    if(!s.articulators.some(a=>a.id==='LAR'))s.articulators.push({...LARYNX.articulator});
+    if(!s.tasks.some(t=>t.id==='LARYNX'))s.tasks.push(structuredClone(LARYNX.task));
     return E.normalize(s);
   }
   // Pitch of each frame in semitones, or null when nothing moves it.
@@ -230,8 +249,12 @@ const TractLink=(()=>{
     // While the airway is shut and the glottis stays together, the space behind grows, as in /b/.
     const voiced=spans.filter(([a,b])=>Math.max(...spread.slice(a,b).map(Math.abs))<.8&&Math.max(...nose.slice(a,b))<5);
     const squeeze=run.rows.map((_,t)=>voiced.reduce((x,[a,b])=>x-VOLUME*1000*(S.ease(t+.5,a-40,b)-S.ease(t-.5,a-40,b)),0));
+    // A larynx that moves changes the space above it, and tenses the walls as it rises.
+    const raised=run.score.articulators.some(a=>a.id==='LAR')?at('LAR'):null,up=raised?.map(x=>Math.max(0,Math.min(1,x/LARYNX.raise)));
+    raised?.forEach((x,t)=>{squeeze[t]+=500*LARYNX.ml*((raised[t+1]??x)-(raised[t-1]??x))});
+    const walls=raised?{wall:up.map(u=>S.BASE.wall+(LARYNX.tense-S.BASE.wall)*u)}:undefined;
     const breath=run.score.articulators.some(a=>a.id==='LUNG')?at('LUNG').map(x=>Math.max(0,Math.min(1,x))):undefined;
-    const out=S.run(tight,glottis,nose,voiced.length?squeeze:undefined,undefined,breath);
+    const out=S.run(tight,glottis,nose,voiced.length||raised?squeeze:undefined,walls,breath);
     if(voiced.length)out.flow.walls=run.rows.map((_,t)=>BAR*voiced.reduce((x,[a,b])=>x+S.ease(t,a-10,a)-S.ease(t,b-5,b),0));
     // The jet of a sibilant strikes the teeth.
     const jets=run.postures.map((p,t)=>{const c=p.slits?.filter(c=>c.teeth&&c.on>.5).sort((a,b)=>b.on-a.on)[0];return c?S.teeth(run.frames[t].rows,c.exact):0});
@@ -291,6 +314,6 @@ const TractLink=(()=>{
     g.target=Math.round(10*lo)/10;
   }
   const isLab=data=>!!labs[data?.model];
-  return {MODEL,OLD,GAP,PITCH,withPitch,melody,isLab,lever,angle,posture,toScore,run,parts,toPart,taskOf,poseOf,extend,extendFor,pose,fricative,fricatives,affricate,affricates,extras,soft,stops,glides,sounds,segment,extendWith,reduce,REDUCE,readPose,breathe,reach};
+  return {MODEL,OLD,GAP,PITCH,withPitch,LARYNX,withLarynx,eject,melody,isLab,lever,angle,posture,toScore,run,parts,toPart,taskOf,poseOf,extend,extendFor,pose,fricative,fricatives,affricate,affricates,extras,soft,stops,glides,sounds,segment,extendWith,reduce,REDUCE,readPose,breathe,reach};
 })();
 if(typeof module!=='undefined')module.exports=TractLink;

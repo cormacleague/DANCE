@@ -57,6 +57,8 @@ Left out: vocal fold vibration itself, viscous loss, air and wall inertia, chang
 | Lip gap at rest | 10 mm | | **Assumption**, from the *pie* notes |
 | Contact stiffness ω_c, damping ζ_c | 150 rad/s, 1 | 100 to 300 | **Assumption** |
 
+**Walls that change.** The wall compliance can also change over time, as in ejectives in typed words. The air held by the walls is kept, so tensing them under pressure raises it. With one value, results are exactly as before.
+
 The patent values were checked against its text on 30 December 2026. Its wall compliance, 2 × 10⁻⁴ cm⁵/dyne, equals 0.20 ml/cm H₂O.
 
 **The weak point is the area limit.** Mau et al. held excised larynges open by up to 3 mm and found no significant effect on threshold pressure. Lucero & Koenig ([2005](https://doi.org/10.1121/1.1853235)) could reproduce devoicing in speech only by combining abduction, lower pressure, and vocal fold tension. A single area limit is a stand-in for that interaction.
