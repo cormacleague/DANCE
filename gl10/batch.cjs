@@ -8,7 +8,7 @@ const M=require('./model.js'),G=require('./rival.js'),D=require('./detect.js'),E
 const RATES=[80,104,120], mean=x=>x.reduce((a,b)=>a+b,0)/x.length;
 const median=x=>{const s=[...x].sort((a,b)=>a-b),i=s.length>>1;return s.length%2?s[i]:(s[i-1]+s[i])/2};
 function norms(phrase,settings,trials=4,model=M){
-  const [,,common,final]=M.phrases[phrase],pair=final?['top top (final)','tock tock']:common?['top top','cop cop']:['taa taa','kaa kaa'];
+  const [,,common,final]=M.phrases[phrase],pair=phrase==='top op'?['top top','op op (tip)']:phrase==='cop op'?['cop cop','op op (body)']:final?['top top (final)','tock tock']:common?['top top','cop cop']:['taa taa','kaa kaa'];
   return D.norms(pair.flatMap((c,j)=>Array.from({length:trials},(_,i)=>model.simulate({...settings,phrase:c,seed:9000+100*j+i},E,{step:1}).trial)));
 }
 function condition(phrase,rate,trials,settings={},first=1,model=M){

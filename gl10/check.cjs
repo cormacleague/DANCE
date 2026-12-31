@@ -1,6 +1,6 @@
 // LOCK/1: known limits of the clocks, then agreement between clock slips and measured movement.
 const assert=require('assert/strict'),M=require('./model.js'),D=require('./detect.js'),E=require('../engine/dynamics.js'),{slips,RATES}=require('./batch.cjs');
-const quiet={noise:0,spread:0,vary:0,scatter:0},wrong=t=>t.filter(x=>x.added||x.missing).length;
+const quiet={noise:0,spread:0,vary:0,scatter:0,apart:0},wrong=t=>t.filter(x=>x.added||x.missing).length;
 
 // With no pull toward every word, the clocks keep their learned places exactly.
 for(const rate of RATES){
@@ -29,7 +29,7 @@ assert.deepEqual(a,b);assert.notDeepEqual(a.phases,c.phases);
 console.log('PASS control phrases never slip, and a seed always gives the same trial');
 
 // Noise: with no pulls, the spread of a clock after T seconds is noise * sqrt(T).
-{const T=5,x=Array.from({length:400},(_,i)=>{const r=M.clocks({learned:0,shared:0,vowel:0,noise:1,scatter:0,rate:120,repetitions:10,seed:i+1},5),w=r.phases.at(-1);return w[1]-Math.PI*2*w[0]/r.period/2});
+{const T=5,x=Array.from({length:400},(_,i)=>{const r=M.clocks({learned:0,shared:0,vowel:0,apart:0,noise:1,scatter:0,rate:120,repetitions:10,seed:i+1},5),w=r.phases.at(-1);return w[1]-Math.PI*2*w[0]/r.period/2});
 const m=x.reduce((p,v)=>p+v,0)/x.length,sd=Math.sqrt(x.reduce((p,v)=>p+(v-m)**2,0)/(x.length-1));
 assert(Math.abs(sd/Math.sqrt(T)-1)<.12&&Math.abs(m)<.35)}
 console.log('PASS noise spreads a free clock by the expected amount');

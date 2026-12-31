@@ -182,6 +182,19 @@ Three of these need care:
 
 **What this suggests.** For *top cop*, partial activation gives the rate effect, the build-up, and at the fast rate the short hold and lower height from one idea. LOCK/1 needs a separate assumption for each. This favors the rival but does not settle it: seven settings were chosen on about a dozen numbers, most errors in the model are small, and it fails on the new phrase.
 
+## Second round, with new settings
+
+**New settings.** Both models were searched again, now on *top cop* and *taa kaa* together. The share of the pull or trace that needs a shared consonant is no longer fixed. *taa kaa* should have .14 times the errors of *top cop*, the ratio of the means in Pouplier (2008). Settings that lose more than 5% of fast trials are penalized, because Mooshammer et al. (2018) lost only 2 of 280. The clocks may now also repel each other.
+
+**Pass marks, written before either model ran the new phrases.** The new phrases are *top op* and *cop op*, where every second word has no first consonant. Mooshammer et al. (2018) recorded these, with similar gaps at the end of words, in five speakers. Counted per chance, both added gestures (β = −0.80, SE 0.20) and missing ones (β = −1.91, SE 0.50) were rarer than when two consonants alternate, both p < .001. An added gesture has a chance in *op* only, and a missing one in *top* or *cop* only.
+
+8. Added gestures, with or without a missing one, are rarer per chance in *top op* and *cop op* together than in *top cop*, averaged over the three rates.
+9. Missing gestures without an added one are rarer per chance in the same comparison.
+
+Each mark must hold with the control rule, with the split rule, **and in the model's own plan before any movement**. The last condition is there because the rival passed mark 4 only through the movement of our synthetic lips. Both comparisons use the same two articulators.
+
+We expect both models to fail mark 8. In LOCK/1 a consonant that alternates with nothing has a clock of its own and loses the push from the other clock. In GRAD/1 the trace of /t/ is about as strong in *op* as in *cop*. We expect GRAD/1 to pass mark 9, because nothing competes with the consonant. Marks 1 to 7 are run again and reported, but every phrase in them has been seen.
+
 ## Checks
 
 - `gl10/check-detect.cjs` uses movements with known errors on both sides of every threshold, and closed forms for starts and holds.

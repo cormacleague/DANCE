@@ -7,11 +7,15 @@ const LockModel=(()=>{
   // [first alternating consonant, second, do the words share a consonant, do the final consonants alternate, a third word's].
   const phrases={'top cop':['t','k',1],'cop top':['k','t',1],'top top':['t','t',1],'cop cop':['k','k',1],
     'taa kaa':['t','k',0],'kaa taa':['k','t',0],'taa taa':['t','t',0],'kaa kaa':['k','k',0],'taa kaa taa':['t','k',0,0,'t'],'kaa taa kaa':['k','t',0,0,'k'],
-    'top tock':['p','k',1,1],'tock top':['k','p',1,1],'top top (final)':['p','p',1,1],'tock tock':['k','k',1,1]};
+    'top tock':['p','k',1,1],'tock top':['k','p',1,1],'top top (final)':['p','p',1,1],'tock tock':['k','k',1,1],
+    // '-' is a word without the consonant. Its controls differ only in which articulator is watched.
+    'top op':['t','-',1],'cop op':['k','-',1],'op op (tip)':['-','-',1],'op op (body)':['-','-',1]};
   // [default, lowest, highest]. Pulls in 1/s, noise in rad/sqrt(s), build and wander in s, rate in phrases per minute,
   // scatter in rad, added in ms, lower and spread in mm.
-  const ranges={rate:[120,40,160],repetitions:[12,3,40],learned:[4,0,40],shared:[2.6,0,40],vowel:[0.65,0,40],apart:[0,0,40],
-    growth:[3,0,4],build:[4.4,0,20],start:[0.25,0,1],vary:[0.65,0,2],wander:[1.8,.05,100],scatter:[0.45,0,2],noise:[0.55,0,10],added:[104,20,200],lower:[4,0,12],spread:[1,0,5],seed:[1,0,4294967295]};
+  const ranges={rate:[120,40,160],repetitions:[12,3,40],learned:[7.8,0,40],shared:[8.4,0,40],vowel:[3.9,0,40],apart:[3,0,40],
+    growth:[2,0,4],build:[7,0,20],start:[0.12,0,1],vary:[0.5,0,2],wander:[0.86,.05,100],scatter:[0.14,0,2],noise:[1.2,0,10],added:[104,20,200],lower:[4,0,12],spread:[1,0,5],seed:[1,0,4294967295]};
+  // Settings used before taa kaa was added to the search. Kept so that earlier results can be repeated.
+  const first={learned:4,shared:2.6,vowel:0.65,apart:0,growth:3,build:4.4,start:0.25,vary:0.65,wander:1.8,scatter:0.45,noise:0.55};
   const defaults={phrase:'top cop',...Object.fromEntries(Object.entries(ranges).map(([k,[d]])=>[k,d]))};
   function validate(input={}){
     for(const k of Object.keys(input))if(!(k in defaults))fail('Unknown setting '+k);
@@ -36,7 +40,8 @@ const LockModel=(()=>{
     const p=validate(input),[first,second,common,final,third]=phrases[p.phrase],alternating=first!==second;
     const words=2*p.repetitions,f=2*p.rate/60,w=TAU*f,period=1000/f;
     // One clock per word of the phrase, each turning once per phrase. Words that never change need only one.
-    const names=third?[first,second,third]:alternating?[first,second]:[first],share=names.length;
+    const slots=third?[first,second,third]:alternating?[first,second]:[first],share=slots.length;
+    const place=slots.map((_,i)=>i).filter(i=>slots[i]!=='-'),names=place.map(i=>slots[i]);
     const drift=normal(p.seed^0x5BD1E995);
     let z=p.vary?drift():0;
     const strength=(p.shared*common+p.vowel)*(p.rate/REFERENCE)**p.growth;
@@ -46,7 +51,7 @@ const LockModel=(()=>{
       +(alternating?p.apart*x.reduce((a,o,j)=>j===i?a:a+Math.sin(v-o),0):0));
     // Trials start near the learned pattern, `scatter` away from it. A clock already past zero has just started its gesture.
     const begin=normal(p.seed^0x3C6EF372);
-    let x=names.map((_,i)=>i?-TAU*i/share:0).map(v=>p.scatter?v+p.scatter*begin():v);
+    let x=place.map(i=>i?-TAU*i/share:0).map(v=>p.scatter?v+p.scatter*begin():v);
     const top=x.map(v=>Math.floor(v/TAU)),events=x.flatMap((v,i)=>v>=0?[{clock:names[i],time:-1000*v/(w/share)}]:[]),phases=[[0,...x]],factors=[Math.exp(p.vary*z)];
     for(let j=0;j<words*n;j++){
       const t=j*h,add=(v,c)=>x.map((e,i)=>e+c*v[i]);
@@ -61,7 +66,7 @@ const LockModel=(()=>{
       if(p.vary)z=keep*z+fresh*drift();
       x=y;factors.push(Math.exp(p.vary*z));phases.push([1000*(t+h),...x]);
     }
-    const plan=Array.from({length:words},(_,i)=>share>1?names[i%share]:first);
+    const plan=Array.from({length:words},(_,i)=>slots[i%share]);
     const placed=events.map(e=>({...e,word:Math.round(e.time/period)})).filter(e=>e.word>=0&&e.word<words)
       .map(e=>({...e,intended:plan[e.word]===e.clock})).sort((a,b)=>a.time-b.time);
     return {p,factors,names,plan,period,common:!!common,final:!!final,events:placed,phases};
@@ -69,7 +74,7 @@ const LockModel=(()=>{
   // Counts from the clocks alone, before any movement.
   function tally({plan,events}){
     const has=(i,c)=>events.some(e=>e.word===i&&e.clock===c);
-    return plan.map((c,i)=>({word:i,added:events.some(e=>e.word===i&&!e.intended),missing:!has(i,c)}));
+    return plan.map((c,i)=>({word:i,added:events.some(e=>e.word===i&&!e.intended),missing:c!=='-'&&!has(i,c)}));
   }
   const articulators=[['UL',1,24],['LL',1,24],['JAW',3,18],['TB',1,18],['TBX',1,18],['TT',1,24]].map(([id,cost,omega])=>({id,cost,omega}));
   const tasks=[{id:'LC',map:{UL:1,LL:1,JAW:1}},{id:'TBH',map:{TB:1,JAW:1}},{id:'TBF',map:{TBX:1}},{id:'TTE',map:{TT:1,JAW:1}}];
@@ -101,7 +106,7 @@ const LockModel=(()=>{
   // that starts up to a third of a word late still peaks inside it.
   // Starts are looked for from `begin`, a quarter of a word before the beat.
   function trial(run,rows,dt=2){
-    const at={t:'TT',k:'TD',p:'LC'},index=run.final?{LC:0,TD:1}:{TT:3,TD:1},shift=run.final?.5:0;
+    const at={t:'TT',k:'TD',p:'LC','-':run.names.includes('k')||run.p.phrase.includes('body')?'TT':'TD'},index=run.final?{LC:0,TD:1}:{TT:3,TD:1},shift=run.final?.5:0;
     return {start:0,dt,channels:Object.fromEntries(Object.entries(index).map(([k,i])=>[k,rows.map(r=>r.tasks[i].z)])),
       tokens:run.plan.map((c,i)=>({target:at[c],begin:LEAD+(i+shift-.25)*run.period,from:LEAD+(i+shift+.05)*run.period,to:LEAD+(i+shift+1)*run.period}))};
   }
@@ -109,6 +114,6 @@ const LockModel=(()=>{
     const run=clocks(input),s=score(run),out=engine.run(s,{step,sample:dt});
     return {...run,score:s,rows:out.rows,trial:trial(run,out.rows,dt)};
   }
-  return {MODEL,LEAD,phrases,ranges,defaults,validate,normal,clocks,tally,score,trial,simulate};
+  return {MODEL,LEAD,first,phrases,ranges,defaults,validate,normal,clocks,tally,score,trial,simulate};
 })();
 if(typeof module!=='undefined')module.exports=LockModel;
