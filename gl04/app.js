@@ -130,12 +130,14 @@ const languages={
   de:{name:'German',demo:'Apfelstrudel',shows:'The sound [p͡f], a syllable that begins with three consonants, [ʃtʁ], and a long [uː] next to short vowels.',from:'from the German Wiktionary.',
     file:'../text/german.js?v=1',words:()=>typeof GermanWords==='undefined'?null:GermanWords,look:(w,d)=>Pronounce.german(w,d)},
   el:{name:'Greek',demo:'ψυχολογία',shows:'It starts with [ps], both sounds spoken, and γ becomes [ʝ] before i.',from:'from Greek spelling.',look:w=>Pronounce.greek(w)},
-  // Kana do not show the pitch. For the demo word it is known, so that version comes first.
-  ja:{name:'Japanese',demo:'いらっしゃい',shows:'Every beat lasts equally long, and [ɕɕ] fills a beat of its own. The pitch rises, then falls after [ɕa].',from:'from kana.',
-    look:w=>[...new Set([...(w==='いらっしゃい'?Pronounce.japanese('いらっしゃ＼い'):[]),...Pronounce.japanese(w)])]},
-  zh:{name:'Chinese',demo:'xīhóngshì',shows:'Its three tones are high, rising, and falling. The vowel of shì is made with the tongue tip.',from:'from its spelling.',look:w=>Pronounce.chinese(w)},
-  pt:{name:'Portuguese',demo:'tradição',shows:'It ends in a nasal vowel that glides, [ɐ̃ũ̯], and d becomes [d͡ʒ] before i.',from:'from Portuguese spelling, in a São Paulo accent.',look:w=>Pronounce.portuguese(w)},
-  ko:{name:'Korean',demo:'떡볶이',shows:'All three syllables begin with a tense consonant, marked ͈ , with almost no breath. The k in the middle is held shut and never released.',from:'from Hangul, in a Seoul accent.',look:w=>Pronounce.korean(w)}
+  ja:{name:'Japanese',demo:'いらっしゃい',shows:'Every beat lasts equally long, and [ɕɕ] fills a beat of its own. The pitch rises, then falls after [ɕa].',from:'from Japanese spelling, with pitch from the Kanjium dictionary.',
+    // Without the dictionary, kana and romaji still work.
+    file:'../text/japanese.js?v=1',optional:true,words:()=>typeof JapaneseWords==='undefined'?null:JapaneseWords,look:(w,d)=>Pronounce.japaneseWord(w,d)},
+  zh:{name:'Chinese',demo:'xīhóngshì',shows:'Its three tones are high, rising, and falling. The vowel of shì is made with the tongue tip.',from:'from its spelling.',
+    file:'../text/mandarin.js?v=1',needs:w=>/\p{Script=Han}/u.test(w),words:()=>typeof ChineseWords==='undefined'?null:ChineseWords,look:(w,d)=>Pronounce.chineseWord(w,d)},
+  pt:{name:'Portuguese',demo:'tradição',shows:'It ends in a nasal vowel that glides, [ɐ̃ũ̯], and d becomes [d͡ʒ] before i.',from:'from Portuguese spelling, in a São Paulo accent.',
+    file:'../text/portuguese.js?v=1',optional:true,words:()=>typeof PortugueseVowels==='undefined'?null:PortugueseVowels,look:(w,d)=>Pronounce.portuguese(w,d)},
+  ko:{name:'Korean',demo:'떡볶이',shows:'All three syllables begin with a tense consonant, marked ͈ , with almost no breath. The k in the middle is held shut and never released.',from:'from Korean spelling, in a Seoul accent.',look:w=>Pronounce.korean(w)}
 };
 const typedWords={}; // The last word typed in each language.
 const waits={};
@@ -162,21 +164,21 @@ async function say(play=true){
   try{
     if(!w)throw RangeError('Type a word first');
     if(/\s/.test(w)&&lang!=='zh')throw RangeError('One word at a time for now'); // Pinyin and Zhuyin are often written with spaces.
-    if(language.file&&!language.words()){
-      status('Loading the '+language.name+' dictionary…');await loadDictionary(lang);status('');
+    if(language.file&&!language.words()&&(!language.needs||language.needs(w))){
+      status('Loading the '+language.name+' dictionary…');await loadDictionary(lang).catch(e=>{if(!language.optional)throw e});status('');
       if(get('language').value!==lang||get('spelling').value.trim()!==w)return; // The choice changed while it loaded.
     }
-    const found=language.look(w,language.words?.());
+    const all=language.look(w,language.words?.()).map(x=>typeof x==='string'?{ipa:x}:x),found=all.map(x=>x.ipa);
     if(!found.length)throw RangeError('“'+w+'” is not in the '+language.name+' dictionary. Type its IPA instead');
-    const from=language.from+(w===language.demo?' '+language.shows:lang==='el'&&/\./.test(found[0])&&!found[0].includes('ˈ')?' It has no accent mark, so no syllable is stressed.':lang==='ja'&&found.length>1?' Kana do not show where the pitch falls. Choose below, where ꜜ marks the fall.':found.length>1&&lang==='ko'?' In some words a consonant after n, m, ng, or l turns tense, and Hangul does not show it. Choose below.':found.length>1&&lang==='pt'?' The spelling does not show whether this e or o is open. Choose below.':found.length>1&&lang==='zh'?' Three low tones in a row change in a way that depends on how the words group. Choose below.':'');
-    get('variants').replaceChildren(...(found.length>1?found:[]).map(ipa=>{
-      const b=document.createElement('button');b.type='button';b.textContent=ipa;
+    const from=language.from+(w===language.demo?' '+language.shows:lang==='el'&&/\./.test(found[0])&&!found[0].includes('ˈ')?' It has no accent mark, so no syllable is stressed.':lang==='ja'&&found.length>1?all.some(x=>x.label)?' This word has several readings. Choose below, where ꜜ marks a fall in pitch.':all[0].known?' The falls in pitch that the dictionary lists come first. Choose below, where ꜜ marks the fall.':/\p{Script=Han}/u.test(w)?' The dictionary lists more than one pitch. Choose below, where ꜜ marks the fall.':' Kana do not show where the pitch falls. Choose below, where ꜜ marks the fall.':found.length>1&&lang==='ko'?' In some words a consonant after n, m, ng, or l turns tense, and the spelling does not show it. Choose below.':found.length>1&&lang==='pt'?' Two words can share this spelling, one with an open e or o and one with a closed one. Choose below.':lang==='zh'&&all[0].joined?' The dictionary does not list it as one word, so it is put together from shorter ones.':found.length>1&&lang==='zh'&&/\p{Script=Han}/u.test(w)?' The dictionary lists more than one reading. Choose below.':found.length>1&&lang==='zh'?' Three low tones in a row change in a way that depends on how the words group. Choose below.':'');
+    get('variants').replaceChildren(...(found.length>1?found:[]).map((ipa,i)=>{
+      const b=document.createElement('button'),{label}=all[i];b.type='button';b.textContent=(label?label+' ':'')+ipa;b.dataset.ipa=ipa;
       b.onclick=()=>{try{speak(ipa,w,from,true)}catch(e){status(e.message+'.')}mark()};return b;
     }));
     speak(found[0],w,from,play);mark();
   }catch(e){status(e.message+'.')}
 }
-const mark=()=>{for(const b of get('variants').children)b.setAttribute('aria-pressed',b.textContent===get('ipa').value)};
+const mark=()=>{for(const b of get('variants').children)b.setAttribute('aria-pressed',b.dataset.ipa===get('ipa').value)};
 function sayIpa(){
   try{const ipa=get('ipa').value.trim();get('variants').replaceChildren();speak(ipa,get('spelling').value.trim()||ipa,'typed as IPA.',true)}
   catch(e){get('status').textContent=e.message+'.'}

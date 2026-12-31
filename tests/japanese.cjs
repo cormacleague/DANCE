@@ -68,11 +68,11 @@ for(const ipa of ['i.ɾaɕ.ɕaꜜ.i','sɯ̥.ɕi','ɕiŋ.kaꜜɰ̃.seŋ','d͡ʑi.
   for(const p of [first,second])assert(Math.abs(p.fall-9.35)<.5&&p.speed>55&&p.speed<72,'fall '+p.fall+' '+p.speed);
   assert(flat.top<second.top&&flat.fall<.1);assert(last.fall<.1); // With nothing after it, a fall on the last beat is not heard.
 }
-// 7. The editor's empty score can hold pitch. Other languages stay flat.
+// 7. The editor's empty score can hold pitch. A Greek word without an accent mark stays flat.
 {
   const blank=S.blank(L.toScore(require('../engine/examples/pie.json')));assert(blank.tasks.some(t=>t.id==='PITCH')&&L.melody(L.run(blank))===null);
   blank.gestures.push({id:'added1',task:'PITCH',target:5,omega:19,zeta:1,weight:1,on:100,off:500,ramp:10});
   const tune=L.melody(L.run(blank));assert(Math.max(...tune)>4.8&&Math.max(...tune)<=5&&tune[0]===0&&tune.at(-1)<2);
-  assert.equal(L.melody(L.run(W.graph(P.read('ˈpa.to','es'),'x','es').graph)),null);
+  assert.equal(L.melody(L.run(W.graph(P.read('pa.to','el'),'x','el').graph)),null);
 }
 console.log('PASS Japanese: '+Object.keys(words).length+' kana spellings, vowels, beats, long sounds, and pitch height, timing and speed');

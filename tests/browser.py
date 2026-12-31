@@ -340,20 +340,29 @@ with sync_playwright() as pw:
     page.click('#sayWord')
     expect(page.locator('#ipa')).to_have_value('ˈpa.to')
     expect(page.locator('#wordTitle')).to_have_text('pato')
-    expect(page.locator('#rules tbody tr')).to_have_count(3)
+    expect(page.locator('#rules tbody tr')).to_have_count(5)
     assert closed() > 0
     # Each language brings up a demo word.
     for lang, word, ipa in (('fr', 'aventure', 'a.vɑ̃.tyʁ'), ('el', 'ψυχολογία', 'psi.xo.loˈʝi.a'), ('ja', 'いらっしゃい', 'i.ɾaɕ.ɕaꜜ.i'), ('ko', '떡볶이', 't͈ʌk̚.p͈o.k͈i'), ('zh', 'xīhóngshì', 'ɕi˥.xʊŋ˧˥.ʂɻ̩˥˩'), ('pt', 'tradição', 'tɾa.d͡ʒiˈsɐ̃ũ̯'), ('de', 'Apfelstrudel', 'ˈa.p͡fəlˌʃtʁuː.dəl'), ('es', 'pato', 'ˈpa.to')):
         page.select_option('#language', lang)
         expect(page.locator('#spelling')).to_have_value(word)
         expect(page.locator('#ipa')).to_have_value(ipa, timeout=20000)
+    # Characters are looked up. A kanji with two readings offers both.
+    for lang, word, ipa in (('zh', '西紅柿', 'ɕi˥.xʊŋ˧˥.ʂɻ̩˥˩'), ('ko', 'hangugeo', 'han.ɡu.ɡʌ'), ('ja', '橋', 'ha.ɕiꜜ')):
+        page.select_option('#language', lang)
+        page.fill('#spelling', word)
+        page.click('#sayWord')
+        expect(page.locator('#ipa')).to_have_value(ipa, timeout=20000)
+    expect(page.locator('#variants button')).to_have_count(2)
+    page.locator('#typing summary').click()
+    expect(page.locator('#typing tbody tr')).to_have_count(9)
     page.select_option('#language', 'en')
     page.fill('#spelling', 'tomato')
     page.click('#sayWord')
     expect(page.locator('#variants button')).to_have_count(2)
     page.fill('#ipa', 'spɑt')
     page.click('#sayIpa')
-    expect(page.locator('#rules tbody tr')).to_have_count(4)
+    expect(page.locator('#rules tbody tr')).to_have_count(6)
     page.click('#blank')
     expect(page.locator('#rulesPanel')).to_be_hidden()
     expect(page.locator('.gesture')).to_have_count(0)
