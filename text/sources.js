@@ -82,14 +82,16 @@ const LanguageSources=(()=>{
       ours:'The lengths of all later vowels and of the consonants.'},
     sw:{voice:'Standard Swahili, as spoken in Tanzania and Kenya.',rows:[
       ['Sounds','Spelling rules, written by us from general descriptions such as [Swahili](https://en.wikipedia.org/wiki/Swahili_language). *b d j g* are implosives except after a nasal, as in four of five speakers ([study of 2019](https://doi.org/10.1121/1.5102013), abstract read).'],
-      ['Vowels',chart]],
-      ours:'All lengths, breath after *p t k*, and the size of the pitch rise on the last syllable but one. We found no measurements we could read.'},
+      ['Vowels',chart],
+      ['Breath','After *p t k*, men from Mombasa, Nairobi, and Iringa ([Alsamaani 2021](https://ucalgary.scholaris.ca/server/api/core/bitstreams/2ad6082d-6ba6-4634-89a3-2aa50012a9ee/content)).']],
+      ours:'All lengths, and the size of the pitch rise on the last syllable but one.'},
     xh:{voice:'Standard Xhosa of South Africa.',rows:[
       ['Sounds','Spelling rules, written by us from the table in [Wikipedia](https://en.wikipedia.org/wiki/Xhosa_language). Tones are not in the spelling, but you can type them.'],
       ['Vowels',chart],
-      ['Clicks','The [consonant chart](../gl09/index.html) model. The closures last as long as in Zulu, a close relative ([Thomas-Vilakati 2010](https://www.ucpress.edu/flyer/books/coproduction-and-coarticulation-in-isizulu-clicks/paper), seen only in search results). Long breath in aspirated ones follows [Jessen 2002](https://doi.org/10.1159/000066068), abstract read.'],
+      ['Clicks','The [consonant chart](../gl09/index.html) model. The closures last as long as in Zulu, a close relative ([Thomas-Vilakati 2010](https://www.ucpress.edu/flyer/books/coproduction-and-coarticulation-in-isizulu-clicks/paper), seen only in search results).'],
+      ['Breath','After stops and clicks, one speaker of Zulu ([Midtlyng 2011](https://www.lingref.com/cpp/acal/40/paper2569.pdf)). For Xhosa itself, [Jessen 2002](https://doi.org/10.1159/000066068) also reports long breath, abstract read.'],
       ['Timing','A long vowel before the last syllable (Bloom Ström 2022, cited in a [later study](https://doi.org/10.1515/zfs-2023-2013)).']],
-      ours:'The sizes of the tones, how much slack voice lowers pitch, all breath lengths, and the pressure in a click, which is set and not computed.'},
+      ours:'The sizes of the tones, how much slack voice lowers pitch, and the pressure in a click, which is set and not computed.'},
     tr:{voice:'Istanbul.',rows:[
       ['Sounds','Spelling rules, written by us.'],
       ['Vowels','Ten men ([Malkoç 2009](https://dergipark.org.tr/en/download/article-file/780177)).'],

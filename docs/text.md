@@ -369,9 +369,12 @@ This is a fit too. Vowels later in the word are planned 1.3 times as long, and t
 | Quechua ejectives, from release to voice | About 84 ms inside a word and 95 at its start (Gallagher & Whang, manuscript, 2013, twelve speakers from Cochabamba, read by eye from Figure 10) | 91 to 92 |
 | Quechua plain *q* | 20 ms (Gallagher 2022, median) | 18 |
 | Xhosa vowel before the last syllable | 217 ms in statements (Bloom Ström 2022, as cited in a [later study](https://doi.org/10.1515/zfs-2023-2013), seen only in search results) | 197 to 212 |
-| Xhosa clicks with breath | Longer breath than in other languages (Jessen [2002](https://doi.org/10.1159/000066068), abstract read) | 79 ms, against 18 without |
+| Swahili *p t k*, from release to voice | 25, 32, and 50 ms for men, averaged over Mombasa, Nairobi, and Iringa (Alsamaani [2021](https://ucalgary.scholaris.ca/server/api/core/bitstreams/2ad6082d-6ba6-4634-89a3-2aa50012a9ee/content), Tables 3-5, 3-9, and 3-13, which give a statistical model) | 29, 34, 50 |
+| Xhosa *ph th kh*, and *p t k* | 51, 76, 85, and 31, 43, 59 ms for one woman who speaks Zulu, a close relative (Midtlyng [2011](https://www.lingref.com/cpp/acal/40/paper2569.pdf), Table 4, words alone) | 51, 75, 86, and 32, 41, 60 |
+| Xhosa clicks *c q x*, plain | 55, 56, and 29 ms, the same speaker (Table 5) | 48, 53, and 48, from the pop |
+| The same with breath | 74, 79, and 87 ms | 77, 82, and 77 |
 
-Everything else is *ours*: all lengths in Swahili, the other vowels of Xhosa and Quechua, most consonants, and the breath after *p t k*. We found measurements of breath for Polish and Swahili but could not open them.
+Everything else is *ours*: all lengths in Swahili, the other vowels of Xhosa and Quechua, most consonants, and the breath after *p t k* in Polish and Quechua. Plain [k͡ǁ] has more breath here than it should. In Zanzibar some Swahili stops have a puff of breath that the spelling does not show, and the model leaves it out. Jessen ([2002](https://doi.org/10.1159/000066068), abstract read) also reports long breath in Xhosa stops and clicks. A study of Polish that we know of could not be opened.
 
 **Four consonants in a row**, as in Polish *pstrąg*, had no timing before. The last three follow the rule for three. The first starts 95 ms before the second and is not linked to the vowel (*ours*). Other languages still stop at three.
 
