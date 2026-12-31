@@ -3,7 +3,6 @@
 [hidden]{display:none!important}
 :root{--mark:var(--gold,#9a5700);--markfill:var(--highlight,#fff1d6)}
 body{margin:0;background:var(--paper,#f4f5ef);color:var(--ink,#173b3b);font:14px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
-header.lab-bar{padding:3px 20px}
 main{background:var(--surface,#fff)}
 h1{font-size:22px;font-weight:650;letter-spacing:-.02em;line-height:1.2;margin:0}
 h2{font-size:15px;font-weight:650;margin:0}
@@ -119,7 +118,7 @@ footer{padding:14px 20px 30px}
 @media(min-width:821px) and (max-width:1080px){.try{display:none}.more{margin-left:auto}}
 @media(max-width:820px){
   body{padding-bottom:64px}
-  header.lab-bar,.title{padding-inline:14px}
+  .title{padding-inline:14px}
   .title{flex-wrap:wrap;gap:6px 8px}
   h1{font-size:19px}
   #origin{order:5;flex:1;font-size:13px;overflow-wrap:anywhere}

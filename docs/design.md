@@ -182,12 +182,18 @@ A methods article can report software verification and clearly bounded benchmark
 
 | Design | Role | Where |
 | --- | --- | --- |
-| Tract D, `brand/logo.svg` and `brand/icon.svg` | Identity | Beside the home page title, page headers, tab icon, README |
-| Tongue in motion, `brand/tongue.svg` | Articulation | Top of the home page |
-| Falling into step, `brand/settling.svg` | Dynamics | Bottom of the home page |
+| Tract D, `brand/logo.svg` and `brand/icon.svg` | Identity | Beside the home page title, navigation bar, tab icon, README |
+| Tongue in motion, `brand/tongue.svg` | Articulation | Top of the home page. Small, with fewer and heavier lines, at the right end of the bar on other pages |
+| Falling into step, `brand/settling.svg` | Dynamics | Bottom of the home page. Small at the foot of other pages |
 
 `node brand/make.cjs` draws all of them. On the site their colors follow the theme.
 
 - **Tract D** is a drawing, not model output. Its gaps are transparent. It has three sets of proportions, for about 70, 31 and 16 px. The smaller ones have heavier lines and a larger dot.
-- **Tongue in motion** joins two GL-04 postures, Low back and High front. The lines between them are blends, not simulated movement.
+- **Tongue in motion** joins two GL-04 postures, Low back and High front. The lines between them are blends, not simulated movement. In the bar the tongue travels through the same blends once when a page opens, and again under the pointer. It stays still if the reader prefers reduced motion. Narrow screens leave it out.
 - **Falling into step** solves dψ/dθ = −K sin ψ with K = 0.27, starting at ψ = 168°. In phase is the only stable state of this equation. With other coupling, anti-phase can also be stable, so do not describe the picture as what coupled oscillators always do.
+
+## Navigation
+
+`nav.js` draws the bar on every page: the three main tools, then **Experiments**. On the home page, **About**, **Sources** and **GitHub** take the place of **Experiments**. Below 58 em the bar shows only DANCE, which opens and closes a menu that starts with **Home**.
+
+`experiments/index.html` is the only list of experiments. To add one, copy a card there and add the page's folder to `experiments` in `nav.js`, which marks **Experiments** as current on that page. The home page does not change.
