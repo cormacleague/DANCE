@@ -24,7 +24,7 @@ It was done by the same AI assistant that helped write DANCE. It is not peer rev
 | [GL-07](setting.md) Articulatory setting | Checked | Built on measurements. The tested explanation fits the tongue direction and is undecided for the lips | Very few speakers in the literature |
 | [GL-08](vowels.md) Vowels | Checked | Fitted to published resonances | Fit is not evidence. No listeners |
 | [GL-09](consonants.md) Consonants | Checked | Partly fitted to published values | Trills are imposed. No listeners |
-| [GL-10](errors.md) Speech errors | Checked | Two models, and both failed tests set in advance. Settings chosen from published averages | Neither explains phrases without a shared consonant |
+| [GL-10](errors.md) Speech errors | Checked | Two models, and both failed two rounds of tests set in advance. Settings chosen from published averages | Neither predicts fewer errors when only one consonant alternates |
 | [Recording viewer](measuring.md) | Checked on synthetic signals | Does not apply | No smoothing, so noisy data give false peaks |
 
 ## Problems found, most serious first

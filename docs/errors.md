@@ -2,13 +2,16 @@
 
 When people repeat *top cop* quickly, they often raise the tongue tip for /t/ and the tongue body for /k/ at the same time. This experiment simulates that and measures it as the articulography studies did. It runs from the command line and has no page yet.
 
-**Status.** The equations and the measurements are checked. Neither model is validated. Two explanations are compared: clocks that slip (LOCK/1), and two consonants partly active at once (GRAD/1). **Both failed the tests set in advance.** The rival fits *top cop* much better and with fewer assumptions. Neither explains the results for *taa kaa taa*.
+**Status.** The equations and the measurements are checked. Neither model is validated. Two explanations are compared: clocks that slip (LOCK/1), and two consonants partly active at once (GRAD/1). **Both have failed two rounds of tests set in advance.** Both can be made to resemble *top cop*. Neither predicts that speakers make fewer errors when only one consonant alternates, as in *top op*.
+
+The page follows the order of the work. Tables before "Second round" use the first settings.
 
     node gl10/batch.cjs 20                    # measured errors by phrase and rate, about a minute
     node gl10/batch.cjs --clocks 200          # clock slips alone, with parts of the model removed
     node gl10/batch.cjs --trial top_cop 120 1 # movement of one trial, as CSV
     node gl10/batch.cjs --rival 20            # measured errors for the rival model
-    node gl10/test.cjs lock                   # the tests, for either model: lock or grad
+    node gl10/test.cjs lock                   # the tests, for lock or grad
+    node gl10/test.cjs lock-first             # the first round again, for lock-first or grad-first
 
 ## Clocks (LOCK/1)
 
@@ -21,11 +24,11 @@ One clock L turns once per word. Each alternating consonant has a clock x, which
 - **a** holds the learned pattern, one gesture every second word.
 - **B** draws each clock toward one gesture in every word. This is the frequency locking that [Goldstein et al. (2007)](https://doi.org/10.1016/j.cognition.2006.05.010) proposed. The part b_s is there only if the words share a consonant.
 - **z** wanders at random with mean 0 and standard deviation 1, and forgets its past over about w seconds. It lets errors come and go within a trial.
-- **c** keeps the two consonants apart. It is 0 by default.
+- **c** keeps the two consonants apart. It is 0 at first.
 - Each clock starts a trial slightly off the learned pattern.
 - A gesture starts when its clock completes a turn. An extra turn is an added gesture.
 
-| Setting | Default | Origin |
+| Setting | First value | Origin |
 | --- | --- | --- |
 | Rate | 120 phrases per minute, two words each | Goldstein et al. used about 80, 104, and 120 beats per minute. One beat per phrase is our reading |
 | a, b_s, b_v | 4, 2.6, 0.65 per second | Search, see below. b_s is fixed at four times b_v, which builds in most of the effect of the shared consonant |
@@ -55,7 +58,7 @@ Each consonant k leaves a trace R of its recent activations. In a word that need
 
 Activation scales both the rise of a gesture from the vowel posture and its length. Both consonants start on the beat, so equal starts are built in. A gesture below 10% activation is left out.
 
-| Setting | Default | Meaning |
+| Setting | First value | Meaning |
 | --- | --- | --- |
 | m | 0.32 s | How long a trace lasts |
 | b_s, b_v | 8.8, 2.2 | Effect of a trace with and without a shared consonant. The ratio is fixed at four, as in LOCK/1 |
@@ -195,6 +198,41 @@ Each mark must hold with the control rule, with the split rule, **and in the mod
 
 We expect both models to fail mark 8. In LOCK/1 a consonant that alternates with nothing has a clock of its own and loses the push from the other clock. In GRAD/1 the trace of /t/ is about as strong in *op* as in *cop*. We expect GRAD/1 to pass mark 9, because nothing competes with the consonant. Marks 1 to 7 are run again and reported, but every phrase in them has been seen.
 
+| Setting | First | Now |
+| --- | --- | --- |
+| LOCK/1: a, b_s, b_v, c | 4, 2.6, 0.65, 0 | 7.8, 8.4, 3.9, 3 |
+| LOCK/1: g, s, τ | 3, 0.25, 4.4 s | 2, 0.12, 7 s |
+| LOCK/1: v, w, starting spread, noise | 0.65, 1.8 s, 0.45, 0.55 | 0.5, 0.86 s, 0.14, 1.2 |
+| GRAD/1: m, b_s, b_v | 0.32 s, 8.8, 2.2 | 0.36 s, 2.9, 1.6 |
+| GRAD/1: θ, h, q | 8.1, 7.2, 3.2 | 4.5, 8.2, 8.8 |
+| GRAD/1: noise, first trace | 3, 0.1 | 1.5, 0.3 |
+
+**Result: both models fail both marks.** Values are *top cop* minus *top op* and *cop op*, so speakers would give positive numbers.
+
+| | LOCK/1 | GRAD/1 |
+| --- | --- | --- |
+| 8. Added gestures, control rule | **Fail**, −.15 [−.19, −.11] | **Fail**, −.05 [−.08, −.03] |
+| 8. Split rule | **Fail**, −.15 [−.18, −.13] | **Fail**, .01 [−.00, .02] |
+| 8. In the plan | **Fail**, −.15 [−.19, −.11] | **Fail**, −.01 [−.03, .01] |
+| 9. Missing gestures, control rule | **Fail**, −.15 [−.17, −.13] | **Fail**, −.01 [−.02, −.01] |
+| 9. Split rule | **Fail**, −.10 [−.12, −.09] | Pass, .002 [.001, .004] |
+| 9. In the plan | **Fail**, −.14 [−.16, −.12] | **Fail**, none in either phrase |
+
+- **LOCK/1 goes the wrong way.** It makes more errors in *top op*, because the push between the two clocks, which the new settings use, is gone.
+- **GRAD/1 is nearly indifferent.** We expected it to pass mark 9. We were wrong: at these settings, its plan has no missing gesture without an added one, so there was nothing to reduce.
+- **What both lack.** In each model a consonant slips almost on its own. The data suggest that errors need two consonants competing for the same place. Mooshammer et al. give a similar reading: *top op* has one 1:2 relation and *top cop* has two.
+
+**Did the new settings help?** Partly.
+
+- LOCK/1 now makes more of the added gestures in *top cop* that it should (.13, .24, .29 against published .13, .28, .37), and loses 3 of 40 fast trials instead of 12. Yet it still fails mark 1 with the split rule and mark 6, and *taa kaa* still has almost no slips in the clocks.
+- GRAD/1 got worse. Most of its added gestures are now tiny, held for 4 to 5 ms and 10 to 11 mm too low, so it fails mark 7 at both rates. It also fails mark 3 with both rules, where it had passed with one. The search counted errors in the plan and did not look at their size. That was a mistake in our method.
+
+| Seen phrases, comparisons passed | LOCK/1 first | LOCK/1 now | GRAD/1 first | GRAD/1 now |
+| --- | --- | --- | --- | --- |
+| Marks 1 to 6, of 15 | 9 | 10 | 10 | 9 |
+
+**A further problem for both.** Mooshammer et al. also recorded pairs such as *pop tot*, where both consonants change and only the vowel is shared. Tiede et al. ([2019](https://doi.org/10.3389/fpsyg.2019.02459)) left similar pairs out of their analysis because they had too many errors. A shared consonant is what drives errors in both of our models, so they would predict few.
+
 ## Checks
 
 - `gl10/check-detect.cjs` uses movements with known errors on both sides of every threshold, and closed forms for starts and holds.
@@ -204,6 +242,6 @@ We expect both models to fail mark 8. In LOCK/1 a consonant that alternates with
 
 ## Limits
 
-- **Next step.** Real recordings would now tell us more than another model. If the work stays in simulation, the effect of a shared consonant should be set from *top cop* and *taa kaa* together, and both models then need another new phrase.
+- **Next step.** Searching for better settings is unlikely to fix this. A new version should make errors depend on competition between two consonants, and its search should include the size of added gestures. It would need another unseen phrase, such as *pop tot*. Real recordings would be a stronger test.
 - **Sources.** Pouplier & Goldstein (2010) was read directly. The other papers were read through automatic summaries of their full text. Check a number against the paper before reusing it.
 - The model has no speakers, no words, no monitoring or repair, and no sound.
