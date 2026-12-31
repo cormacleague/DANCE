@@ -1,6 +1,6 @@
 # WORD/5 · From spelling to movement
 
-Type one English, German, Spanish, French, Portuguese, Italian, Greek, Arabic, Navajo, Māori, Yoruba, Turkish, Finnish, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *tradição*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
+Type one English, German, Spanish, French, Portuguese, Italian, Polish, Greek, Arabic, Navajo, Quechua, Māori, Yoruba, Swahili, Xhosa, Turkish, Finnish, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *tradição*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -154,6 +154,54 @@ Other prefixes, compounds, repeated words, and loans can have a different stress
 We compared the sounds, without tones, with 3,825 words in Wiktionary, leaving out entries with sounds from other dialects. Wiktionary lists them without tone marks, so tones could not be compared. The rules read 3,683, and 92% agree. Many of the others are loans, or have an *n* that is a syllable of its own. That kind of *n* or *m*, as in *ǹjẹ́*, has no gestures yet, and is refused if it carries a tone mark.
 
 No Māori or Yoruba speaker has checked these rules or listened to a word.
+
+**Polish** comes from its spelling. We wrote the rules from general descriptions, mainly [Wikipedia](https://en.wikipedia.org/wiki/Polish_phonology).
+
+| Rule | Example |
+| --- | --- |
+| *sz ż rz cz dż* are [ʂ ʐ ʐ ʈ͡ʂ ɖ͡ʐ], and *ś ź ć dź* are the softer [ɕ ʑ t͡ɕ d͡ʑ]. An *i* after *s z c dz n* makes them soft too | *siostra* [ˈɕɔs.tra] |
+| In a run of stops and fricatives the last one decides the voice, and at the end of a word all lose it. *w* and *rz* follow the sound before them instead | *także* [ˈta.ɡʐɛ], *krzak* [kʂak] |
+| *ą ę* are [ɔ ɛ] with a nasal before a stop, with a nasal glide before a fricative, and without a nasal before *l ł*. A last *ę* is [ɛ] | *gęba* [ˈɡɛm.ba], *szczęście* [ˈʂʈ͡ʂɛĩ̯ɕ.t͡ɕɛ] |
+| *ł* is [w], and silent between consonants | *jabłko* [ˈjap.kɔ] |
+| Stress is on the last syllable but one. It is one earlier in forms such as *robiliśmy*, and in a short list of words from Greek and Latin | *muzyka* [ˈmu.zɨ.ka] |
+
+We compared the sounds, without stress and small differences in notation, with 148,662 words in Wiktionary, through [WikiPron](https://github.com/CUNY-CL/wikipron). 98% are the same. Many of the others are loans, such as *business*, or words in *-nia* that keep a [j], such as *harmonia*. We corrected some rules after an earlier comparison with the same words, so this is not an independent test.
+
+**Quechua** comes from its spelling. The model is called Quechua and is based on two southern varieties: sounds and vowels from Bolivia, and pitch from Cuzco, Peru. They are close relatives, but no single speaker sounds like this mix.
+
+- *p t ch k q* come plain, with a puff of breath (*ph*), and as ejectives (*p'*). Spelling with three vowels (*sunqu*) and with five (*sonqo*) gives the same result.
+- *i* and *u* are lowered to [e] and [o] next to *q qh q'*, also with *n r l s* or *y* in between.
+- Plain *q* is a voiced [ʁ] after a vowel, *r*, or *l*, and a stop at the start of a word or after a nasal. Gallagher ([2022](https://doi.org/10.1017/S0025100322000135)) recorded eight speakers of South Bolivian Quechua. In her word list 60% of cases after a vowel were like [ʁ], 49% after a pause were stops, and 91% after a nasal were stops. Those last ones often have a voice, which we leave out.
+- A stop that ends a syllable is a fricative, [x] or [χ], as in *llaqta* [ˈʎaχ.ta]. This rule, and [ʃ] for *ch* in *qhichwa*, are from general descriptions.
+- Stress is on the last syllable but one, unless an accent shows another, as in *arí*.
+
+We found no word list to compare with.
+
+**Swahili** comes from its spelling, from general descriptions such as [Wikipedia](https://en.wikipedia.org/wiki/Swahili_language).
+
+- *b d j g* are the implosives [ɓ ɗ ʄ ɠ], except in *mb nd nj ng*. In a study of five speakers from Tanzania and Kenya, four did this ([2019](https://doi.org/10.1121/1.5102013), abstract read).
+- *mb nd nj ng nz mv* are one sound each, with a nasal start. *Ng'* is [ŋ].
+- *m* before most other consonants is a syllable of its own, as in *mtoto* [m̩ˈtɔ.tɔ], and so is *n* in *nchi*. In *mbwa* it is too, because the word would otherwise have one syllable.
+- Two vowels are two syllables, and stress is on the last syllable but one.
+
+Of 305 words in Wiktionary, 93% have the same sounds. Nearly all the others write *aa* as one long vowel.
+
+**Xhosa** comes from its spelling, from the table in [Wikipedia](https://en.wikipedia.org/wiki/Xhosa_language).
+
+| Spelling | Sound |
+| --- | --- |
+| *c q x* | Clicks behind the teeth [k͡ǀ], at the ridge [k͡ǃ], and at the side [k͡ǁ] |
+| *ch gc nc ngc nkc*, and the same with *q* and *x* | A click with breath [k͡ǀʰ], slack voice [ɡ͡ǀʱ], nasal [ŋ͡ǀ], nasal with slack voice [ŋ͡ǀʱ], and an ejective with a nasal start [ᵑk͡ǀʼ] |
+| *p t k ts*, and *ph th kh ths* | Ejectives, and stops with breath |
+| *bh d g dy*, and *b* | Slack voice [bʱ dʱ ɡʱ ɟʱ], and the implosive [ɓ] |
+| *hl dl* | [ɬ ɮ] |
+| *m* before most consonants | A syllable of its own, as in *umntu* [u.m̩.ⁿtʼu] |
+
+*Tsh* can have breath or be an ejective, and the page offers both. The vowel before the last syllable is long. Spelling leaves out the tones. You can add them: *á* high, *à* low, *â* falling. Without them the word gets the plain melody of a statement, which is not how a speaker would say it. *Kr* has no gestures yet, and loans that end in a consonant are refused.
+
+Of 859 words in Wiktionary 96% have the same sounds, tone and voice quality aside. Most of the others are *nkc nkq nkx*, which Wiktionary writes as nasals with a glottal stop, and *mv* and *mf*. As for Polish, we corrected some rules after an earlier comparison.
+
+No speaker of Polish, Quechua, Swahili, or Xhosa has checked these rules or listened to a word.
 
 **Turkish** comes from its spelling, for an Istanbul accent.
 
@@ -313,6 +361,20 @@ This is a fit, not a prediction. For the two younger speakers in the study, born
 
 This is a fit too. Vowels later in the word are planned 1.3 times as long, and the last one 1.4 times (*ours*). [u] borrows the length of [i].
 
+**Polish, Quechua, Swahili, and Xhosa** set each length directly too, but little of it is measured.
+
+| | Source | Model |
+| --- | --- | --- |
+| Polish, stressed over unstressed vowel | 65 and 53 ms, or 1.2 (Nowak 2006, seen only in search results) | 1.2 |
+| Quechua ejectives, from release to voice | About 84 ms inside a word and 95 at its start (Gallagher & Whang, manuscript, 2013, twelve speakers from Cochabamba, read by eye from Figure 10) | 91 to 92 |
+| Quechua plain *q* | 20 ms (Gallagher 2022, median) | 18 |
+| Xhosa vowel before the last syllable | 217 ms in statements (Bloom Ström 2022, as cited in a [later study](https://doi.org/10.1515/zfs-2023-2013), seen only in search results) | 197 to 212 |
+| Xhosa clicks with breath | Longer breath than in other languages (Jessen [2002](https://doi.org/10.1159/000066068), abstract read) | 79 ms, against 18 without |
+
+Everything else is *ours*: all lengths in Swahili, the other vowels of Xhosa and Quechua, most consonants, and the breath after *p t k*. We found measurements of breath for Polish and Swahili but could not open them.
+
+**Four consonants in a row**, as in Polish *pstrąg*, had no timing before. The last three follow the rule for three. The first starts 95 ms before the second and is not linked to the vowel (*ours*). Other languages still stop at three.
+
 **Finnish and Turkish** set the length of each vowel and consonant directly, and stress does not change the clock.
 
 | Finnish, in *papa*, *paapa*, *pappa* and the same with *m* | Model | Measured |
@@ -417,6 +479,12 @@ The Korean values are from men born in the 1990s (Byun [2016](https://doi.org/10
 - **Glottis.** Aspirated stops open it 55 ms after the closure begins. Plain ones open it 3.7 mm for the first 70 ms, so voicing can start soon after release (*ours*).
 - **Breath.** Lung pressure rises as the first sound forms and falls after the last. Without this the model voices the resting tract, which sounds like an extra vowel. Older scores have no breath gesture and keep constant pressure, so *pie* and *spy* are unchanged.
 
+- **Implosives.** A voiced stop whose larynx moves down by 14 mm while the folds are pressed together. The mouth's pressure is then near or below zero at the release, and the voice never stops. The size is *ours*, set to match the [consonant chart](consonants.md).
+- **[ᵐb] and its like** are one closure. The nose is open at first and shuts before the mouth opens. When it shuts is *ours*. In [ᵐpʼ] the folds shut after the nose does.
+- **Slack voice**, written [ʱ], parts the folds by 2.5 mm as the closure opens (*ours*), and lowers [pitch](pitch.md).
+- **A nasal that is a syllable** is a long closure in the posture of the next vowel.
+- **Clicks** are described on the [tract page](tract-link.md#clicks).
+
 ## 9. What we checked
 
 `node tests/text.cjs` checks:
@@ -437,6 +505,8 @@ The Korean values are from men born in the 1990s (Byun [2016](https://doi.org/10
 
 `node tests/korean.cjs` checks 171 examples from the Standard Pronunciation, 19 with hidden tense consonants, the vowels, closures, and voicing of 8 words, and the values above. `node tests/portuguese.cjs` checks 53 spellings, the vowels, 12 words from start to sound, and the length of nasal vowels. `node tests/chinese.cjs` checks 20 pinyin spellings, that Zhuyin can spell every pinyin syllable we know, the vowels, 10 words from start to sound, the order of consonant, vowel, and tone, and the shape of each tone.
 
+`node tests/polish.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
+
 `node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/arabic.cjs` checks Arabic spelling, lengths, and emphatic consonants. `node tests/italian.cjs` checks Italian spelling, that a sample of the list can be planned, the vowels, lengths, and pitch. `node tests/navajo.cjs` checks Navajo spelling, vowels, lengths, ejectives, and tones. `node tests/maori-yoruba.cjs` checks spelling, vowels, lengths, double stops, and pitch in those two languages. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
 
 ## Limits
@@ -449,5 +519,5 @@ The Korean values are from men born in the 1990s (Byun [2016](https://doi.org/10
 - **Greek /i u/ keep their voice** without stress, although speakers often lose it.
 - **Slow and careful.** Two cycles per second is slower than conversation. It leaves room for vowels in closed syllables.
 - **No blending rule between sounds.** English /l/ is the same at both ends of a word, and nasals do not spread beyond their own 50 ms.
-- **One word at a time.** Four consonants cannot begin a syllable.
+- **One word at a time.** Four consonants cannot begin a syllable, except in Polish.
 - **Not compared with TaDA** or with recordings. See the [coverage list](tada.md).

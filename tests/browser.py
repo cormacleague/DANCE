@@ -346,10 +346,14 @@ with sync_playwright() as pw:
     expect(page.locator('#rules tbody tr')).to_have_count(5)
     assert closed() > 0
     # Each language brings up a demo word.
-    for lang, word, ipa in (('fr', 'aventure', 'a.vɑ̃.tyʁ'), ('it', 'cappuccino', 'kap.putˈt͡ʃiː.no'), ('el', 'ψυχολογία', 'psi.xo.loˈʝi.a'), ('ja', 'いらっしゃい', 'i.ɾaɕ.ɕaꜜ.i'), ('ko', '떡볶이', 't͈ʌk̚.p͈o.k͈i'), ('zh', 'xīhóngshì', 'ɕi˥.xʊŋ˧˥.ʂɻ̩˥˩'), ('pt', 'tradição', 'tɾa.d͡ʒiˈsɐ̃ũ̯'), ('de', 'Apfelstrudel', 'ˈa.p͡fəlˌʃtʁuː.dəl'), ('ar', 'طبيعة', 'tˤaˈbiː.ʕa'), ('nv', 'yáʼátʼééh', 'jɑ́.ʔɑ́.tʼéːh'), ('mi', 'whanaungatanga', 'faˈnau̯.ŋa.ta.ŋa'), ('yo', 'ìgbàgbọ́', 'ì.ɡ͡bà.ɡ͡bɔ́'), ('tr', 'kırmızı', 'kʰɯɾ.mɯˈzɯ'), ('fi', 'kaappikello', 'ˈkɑːp.piˌkel.lo'), ('es', 'pato', 'ˈpa.to')):
+    for lang, word, ipa in (('fr', 'aventure', 'a.vɑ̃.tyʁ'), ('it', 'cappuccino', 'kap.putˈt͡ʃiː.no'), ('el', 'ψυχολογία', 'psi.xo.loˈʝi.a'), ('ja', 'いらっしゃい', 'i.ɾaɕ.ɕaꜜ.i'), ('ko', '떡볶이', 't͈ʌk̚.p͈o.k͈i'), ('zh', 'xīhóngshì', 'ɕi˥.xʊŋ˧˥.ʂɻ̩˥˩'), ('pt', 'tradição', 'tɾa.d͡ʒiˈsɐ̃ũ̯'), ('de', 'Apfelstrudel', 'ˈa.p͡fəlˌʃtʁuː.dəl'), ('ar', 'طبيعة', 'tˤaˈbiː.ʕa'), ('nv', 'yáʼátʼééh', 'jɑ́.ʔɑ́.tʼéːh'), ('mi', 'whanaungatanga', 'faˈnau̯.ŋa.ta.ŋa'), ('yo', 'ìgbàgbọ́', 'ì.ɡ͡bà.ɡ͡bɔ́'), ('tr', 'kırmızı', 'kʰɯɾ.mɯˈzɯ'), ('pl', 'szczęście', 'ˈʂʈ͡ʂɛĩ̯ɕ.t͡ɕɛ'), ('qu', "q'uñi", 'ˈqʼo.ɲi'), ('sw', 'kidogo', 'kiˈɗɔ.ɠɔ'), ('xh', 'isiXhosa', 'i.si.k͡ǁʰɔː.sa'), ('fi', 'kaappikello', 'ˈkɑːp.piˌkel.lo'), ('es', 'pato', 'ˈpa.to')):
         page.select_option('#language', lang)
         expect(page.locator('#spelling')).to_have_value(word)
         expect(page.locator('#ipa')).to_have_value(ipa, timeout=20000)
+        # The panel on the left says what the model of this language rests on.
+        name = page.locator('#language option:checked').inner_text()
+        expect(page.locator('#sourceName')).to_have_text('About the ' + name + ' model')
+        expect(page.locator('#sources dd a').first).to_be_visible()
     # Characters are looked up. A kanji with two readings offers both.
     for lang, word, ipa in (('zh', '西紅柿', 'ɕi˥.xʊŋ˧˥.ʂɻ̩˥˩'), ('ko', 'hangugeo', 'han.ɡu.ɡʌ'), ('ja', '橋', 'ha.ɕiꜜ')):
         page.select_option('#language', lang)
@@ -358,7 +362,7 @@ with sync_playwright() as pw:
         expect(page.locator('#ipa')).to_have_value(ipa, timeout=20000)
     expect(page.locator('#variants button')).to_have_count(2)
     page.locator('#typing summary').click()
-    expect(page.locator('#typing tbody tr')).to_have_count(16)
+    expect(page.locator('#typing tbody tr')).to_have_count(20)
     page.select_option('#language', 'en')
     page.fill('#spelling', 'tomato')
     page.click('#sayWord')

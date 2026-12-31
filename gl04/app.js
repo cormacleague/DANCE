@@ -119,11 +119,15 @@ const languages={
     file:'../text/italian.js?v=1',optional:true,words:()=>typeof ItalianWords==='undefined'?null:ItalianWords,look:(w,d)=>Pronounce.italian(w,d)},
   ar:{name:'Arabic',demo:'طبيعة',shows:'It means “nature.” [tˤ] is an emphatic consonant, made with the root of the tongue drawn back, and [ʕ] is made in the throat.',from:'from Arabic spelling, as Standard Arabic.',
     file:'../text/arabic.js?v=1',optional:true,words:()=>typeof ArabicWords==='undefined'?null:ArabicWords,look:(w,d)=>Pronounce.arabic(w,d)},
+  pl:{name:'Polish',demo:'szczęście',shows:'It means “happiness.” It begins with two hisses made at the teeth ridge, [ʂʈ͡ʂ], and later has two softer ones, [ɕ] and [t͡ɕ].',from:'from Polish spelling.',look:w=>Pronounce.polish(w)},
   tr:{name:'Turkish',demo:'kırmızı',shows:'All three vowels are [ɯ], because vowels in a word tend to agree. The stress comes last, and pitch stays high to the end.',from:'from Turkish spelling, in an Istanbul accent.',look:w=>Pronounce.turkish(w)},
   fi:{name:'Finnish',demo:'kaappikello',shows:'Vowels and consonants are short or long. Here [ɑː], [pp], and [ll] are long, and [i], [e], and [k] are short.',from:'from Finnish spelling.',look:w=>Pronounce.finnish(w)},
   nv:{name:'Navajo',demo:'yáʼátʼééh',shows:'It is a greeting. [tʼ] is an ejective. The vocal folds shut and the larynx rises, which squeezes the air behind the tongue. Every syllable has a high tone.',from:'from Navajo (Diné Bizaad) spelling.',look:w=>Pronounce.navajo(w)},
+  qu:{name:'Quechua',demo:"q'uñi",shows:'It means “warm.” [qʼ] is an ejective made far back in the mouth. Next to it u is lowered to [o].',from:'from Quechua spelling, based on Bolivian and Cuzco Quechua.',look:w=>Pronounce.quechua(w)},
   mi:{name:'Māori',demo:'whanaungatanga',shows:'It means “kinship.” Every syllable ends in a vowel, and [ŋ] starts two of them. The stressed vowel glides, [au̯].',from:'from Māori spelling.',look:w=>Pronounce.maori(w)},
   yo:{name:'Yoruba',demo:'ìgbàgbọ́',shows:'It means “belief.” In [ɡ͡b] the lips and the back of the tongue close at the same time. The tones are low, low, and high.',from:'from Yoruba spelling.',look:w=>Pronounce.yoruba(w)},
+  sw:{name:'Swahili',demo:'kidogo',shows:'It means “a little.” In [ɗ] and [ɠ] the larynx moves down while the mouth is shut, so the voice stays strong.',from:'from Swahili spelling.',look:w=>Pronounce.swahili(w)},
+  xh:{name:'Xhosa',demo:'isiXhosa',shows:'It is the name of the language. The click [ǁ] is made at the side of the tongue, with a puff of breath after it. The vowel after it is long.',from:'from Xhosa spelling, which leaves out the tones.',look:w=>Pronounce.xhosa(w)},
   ko:{name:'Korean',demo:'떡볶이',shows:'All three syllables begin with a tense consonant, marked ͈ , with almost no breath. The k in the middle is held shut and never released.',from:'from Korean spelling, in a Seoul accent.',look:w=>Pronounce.korean(w)}
 };
 const typedWords={}; // The last word typed in each language.
@@ -148,7 +152,7 @@ async function speak(ipa,name,from,play){
     try{await wait}finally{clearTimeout(late)}
     if(mine!==turn)return;
   }
-  const was=spoken;spoken={graph,nodes,rules,note:'['+text+'] '+from};
+  const was=spoken;spoken={graph,nodes,rules,lang,note:'['+text+'] '+from};
   try{start(name,graph,0)}catch(e){spoken=was;throw e}
   get('ipa').value=text;
   if(play)get('hear').click();
@@ -192,10 +196,29 @@ get('language').onchange=()=>{
 };
 get('spelling').lang=get('language').value;get('spelling').value=languages[get('language').value].demo;
 function showRules(){
+  showSources();
   const box=get('rulesPanel');box.hidden=!spoken;if(!spoken)return;
   const {nodes,rules}=spoken,find=id=>nodes.find(n=>n.id===id),name=n=>n.role==='tone'?/[HL]/.test(n.sound)?'Pitch '+(n.sound==='H'?'up':'down'):n.sound==='0'?'Weak tone':'Tone '+[...n.sound].map(l=>'˩˨˧˦˥'[l-1]).join(''):(n.role==='nose'?'Nose for ':'')+'/'+n.sound+'/',cells=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
   const cycle=d=>Math.round(d/.72)+' ms';
   get('rules').tBodies[0].innerHTML=rules.map(r=>cells([name(find(r.to)),name(find(r.from)),cycle(r.lag_deg),cycle(r.settled_deg),r.rule])).join('');
+}
+// What the model of this language rests on. *Italics* and [text](address) are the only marks in the text.
+function showSources(){
+  const box=get('sourcePanel'),lang=spoken?.lang,x=LanguageSources[lang];box.hidden=!x;if(!x||box.dataset.lang===lang)return;
+  box.dataset.lang=lang;get('sourceName').textContent='About the '+languages[lang].name+' model';
+  const rich=(tag,text)=>{
+    const out=document.createElement(tag);
+    for(const part of text.split(/(\[[^\]]+\]\([^)\s]+\)|\*[^*]+\*)/)){
+      const link=/^\[([^\]]+)\]\((\S+)\)$/.exec(part),soft=/^\*(.+)\*$/.exec(part);
+      if(link){const a=document.createElement('a');a.href=link[2];a.textContent=link[1];out.append(a)}
+      else if(soft){const i=document.createElement('i');i.textContent=soft[1];out.append(i)}
+      else out.append(part);
+    }
+    return out;
+  };
+  get('sources').replaceChildren(rich('p',x.voice),document.createElement('dl'));
+  for(const [name,text] of [...x.rows,['Our own choices',x.ours]])get('sources').lastChild.append(rich('dt',name),rich('dd',text));
+  get('sources').append(rich('p','No listener has judged these words. [All numbers and sources](https://github.com/cormacleague/DANCE/blob/main/docs/text.md)'));
 }
 const original=()=>build(word.from); // The unedited run, for listening.
 // From the editor. A preview has fewer frames and leaves the movement viewer alone.

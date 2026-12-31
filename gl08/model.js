@@ -139,6 +139,13 @@ const Vowels=(()=>{
   // not measured. Its target comes from four men who speak the Àkùrẹ́ dialect (Figures 4.1 to 4.4), adjusted by us.
   const yoruba=from('Przezdziecki 2005',[['i',[287,1970],-1,2,15,118,1,2,0],['e',[350,1885],1,7,16,112,0,3,0],['ɛ',[457,1574],-1,5,3,92,3,3,0],['a',[603,1193],1,-7,10,79,9,5,0],
     ['ɔ',[472,888],5,-7,13,78,12,10,3],['o',[365,783],4,8,14,79,9,10,3],['u',[309,760],3,8,14,77,4,10,3]]);
-  return {MODEL,HOLD,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  // Polish vowels, from men. All but [ɔ] are quoted in Balas (2009, section 3.4), which does not name the study. [ɔ] is a rounded value
+  // from Wierzchowska (1980), as given in Cęcelewski & Gendrot (2025, Table 3).
+  const polish=from('Balas 2009; Wierzchowska 1980',[['i',[261,2280],0,7,15,124,0,0,0],['ɨ',[389,1984],0,8,15,114,2,1,0],['ɛ',[537,1862],4,5,16,109,1,4,0],['a',[726,1346],4,-3,7,72,12,5,0],
+    ['ɔ',[500,1000],4,7,13,78,3,7,2],['u',[360,787],1,0,14,76,3,5,3]]);
+  // Quechua vowels of five Bolivian men, from the statistical models of Holliday & Martin (2017, Tables 4 and 5), after plain stops.
+  // [e] and [o] are i and u next to a uvular consonant.
+  const quechua=from('Holliday & Martin 2017',[['a',[654,1514],3,4,9,96,7,3,0],['i',[385,1874],1,-7,16,119,0,2,0],['u',[408,1041],1,-5,12,85,6,4,3],['e',[515,1670],0,8,9,98,1,0,0],['o',[539,1015],5,2,14,80,3,6,2]]);
+  return {MODEL,HOLD,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

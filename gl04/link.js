@@ -17,6 +17,19 @@ const TractLink=(()=>{
   // the air between them. 10 mm moves the 5 ml of the consonant chart, and the walls tense as it rises. All ours. See docs/airflow.md.
   const LARYNX={articulator:{id:'LAR',cost:1,omega:50},task:{id:'LARYNX',map:{LAR:1}},raise:10,ml:.5,tense:.2,omega:80};
   const PITCH={articulator:{id:'F0',cost:1,omega:10},task:{id:'PITCH',map:{F0:1}},omega:19};
+  // An implosive is a voiced stop whose larynx moves down instead, with the folds pressed to 60% of the usual opening. Together with
+  // the growth of every voiced stop here, 14 mm keeps the mouth below or near zero at the release, as in the consonant chart.
+  const DROP=-14, PRESSED=-.5, implosives={'ɓ':'b','ɗ':'d','ʄ':'ɟ','ɠ':'ɡ'};
+  // Clicks, as in the consonant chart: where the front closes, how fast it opens (rad/s), how long the burst lasts (ms), and the size
+  // and length (ms) of the pop. The back closes first, and the front stays shut for `shut` ms: 105 for a dental click and 80 for
+  // the others in Zulu, with the back shut for about 175 (Thomas-Vilakati 2010, as summarized by a search engine; not read).
+  // Meanwhile the front of the tongue sinks by SINK mm. That thins the air in the pocket to -120 cm H2O, as in the chart. The link
+  // between the two is set and not computed, because the change in volume is smaller than this tract can resolve.
+  const SINK=3, CLICK=175, BEFORE=30, clicks={
+    'ǀ':{part:'S2_edge',at:158,width:4,speed:80,burst:28,pop:.6,wide:.3,shut:105},
+    'ǃ':{part:'S2_tip',at:141,width:6,speed:160,burst:6,pop:.3,wide:1.4,shut:80},
+    'ǁ':{part:'S2_side',at:145,width:4,speed:80,burst:28,pop:.4,wide:.5,shut:80,sides:true}};
+  const TONGUE={jaw:0,root:0,body:16,place:100,front:0,tip:0}, FORM=35; // The front takes about this long to close (ms).
   // A posture is one gesture for each control of the held tract. Each has its own task.
   // The jaw is shared with the other tasks. The lips and tip have separate parts, so a consonant can add to them.
   const parts={jaw:'JAW',lip:'RND',tip:'VT',body:'BODY',place:'PLACE',front:'FRONT',root:'ROOT',blade:'BLADE',extension:'EXT'};
@@ -44,7 +57,7 @@ const TractLink=(()=>{
   // In a lateral fricative the tongue tip stays in contact, and a second part opens the sides of the tongue.
   for(const [i,symbol] of [...'ɬɮ'].entries())fricatives.push({symbol,place:'lateral',voiced:!!i,part:'S'+i+'_lateral',side:'S'+i+'_side'});
   for(const [i,symbol] of [...'ɕʑ'].entries())fricatives.push({symbol,place:'alveolopalatal',voiced:!!i,part:'S'+i+'_alveolopalatal'});
-  const own=f=>[f.part,...(f.side?[f.side]:[])], BESIDE='S1_beside', noisy=new Set([...fricatives.flatMap(own),BESIDE,'S2_dental','S2_velar']);
+  const own=f=>[f.part,...(f.side?[f.side]:[])], BESIDE='S1_beside', noisy=new Set([...fricatives.flatMap(own),...Object.values(clicks).map(c=>c.part),BESIDE,'S2_dental','S2_velar']);
   // An affricate closes at the place of its fricative, then opens into it. Times are those of the consonant chart.
   const SHUT=111, HISS=120, LIGHT=-1.5, SIDES=14;
   // /p͡f/ closes at its slit, between the lower lip and the teeth. Speakers often close both lips first.
@@ -122,6 +135,10 @@ const TractLink=(()=>{
       const on=q[id]??0,{at,width}=places[place];
       if(on>.001)p.slits=[...(p.slits??[]),{...slit(p,{at,width},0,0),by:on*reachTo(p,places[place],-SOFT),on:0}];
     }
+    for(const c of Object.values(clicks)){
+      const on=q[c.part]??0;
+      if(on>.001)p.slits=[...(p.slits??[]),{...slit(p,c,0,0),by:on*reachTo(p,c,LIGHT),on:0}];
+    }
     // Channels beside the tongue in /l/, as wide as in the consonant chart.
     // They shut below a small strength, so that a stop can follow, as in *caldo*.
     if(q[BESIDE]>.15)p.side=Math.max(p.side??0,CHANNEL*Math.min(1,(q[BESIDE]-.15)/.85));
@@ -195,6 +212,15 @@ const TractLink=(()=>{
       const mid=long-Math.min(55,.35*(long-wait)),at=t=>on+(t<=0?0:t<=SHUT?t/SHUT*mid:mid+(t-SHUT)/(c.length-SHUT)*(long-mid));
       return affricate(id,plain,0).map(g=>({...g,on:at(g.on),off:at(g.off)}));
     }
+    if(symbol in implosives)return segment(id,implosives[symbol],on,long,{wait});
+    // A click closes the back of the tongue, then the front. The tongue between them sinks, the front opens, and then the back.
+    if(symbol in clicks){
+      const c=clicks[symbol],end=on+long-BEFORE,shut=Math.max(on+FORM,end-c.shut),hold=(k,x,a,b,name=k)=>part(id,name,taskOf(k),toPart(k,x),a,b,HOLD,50);
+      return [part(id,'back','S0_velar',2,on,on+long),part(id,'close',c.part,1.2,shut-FORM,c.sides?on+long:end,1,100),
+        ...(c.sides?[part(id,'side',BESIDE,1,end,on+long,1,c.speed)]:[part(id,'open',c.part,0,end,on+long+20,1,c.speed)]),
+        ...Object.entries({...TONGUE,blade:c.at}).filter(([k])=>k!=='front').map(([k,x])=>hold(k,x,on,on+long)),
+        hold('front',TONGUE.front,on,shut+15),hold('front',SINK,shut+15,on+long,'sink')];
+    }
     const off=on+long,f=fricatives.find(f=>f.symbol===symbol),c=affricates.find(c=>c.symbol===symbol);
     if('pbm'.includes(symbol))return [part(id,'close','LC',gentle?GAP+SOFT:13,on,off)];
     // Two closures at once, of the tongue at the soft palate and of the lips. The tongue closes and opens a little before the lips.
@@ -227,8 +253,10 @@ const TractLink=(()=>{
   // The larynx of an ejective: shut from the closure until `after` ms past its end, and raised meanwhile.
   const EJECT='\u02bc', AFTER=70, eject=(id,on,long,after=AFTER)=>[part(id,'','GLW',-2,on,on+long+after),part(id,'larynx','LARYNX',LARYNX.raise,on+40,on+long+after,1,LARYNX.omega)]
     .map((g,i)=>i?{...g,id:id+'_larynx'}:{...g,id});
+  // The larynx of an implosive: pressed folds, and a drop that starts late, as in the consonant chart.
+  const implode=(id,on,long)=>[{...part(id,'','GLW',PRESSED,on,on+long),id},{...part(id,'larynx','LARYNX',DROP,on+20,on+long+20,1,25)}];
   // Every sound a score can hold. Saved files name a sound by its place in this list, so new ones go at the end.
-  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol),'ʔ','ʋ','q','tˤ','dˤ','sˤ','ðˤ','lˤ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡sʼ','t͡ʃʼ','t͡ɬʼ','k͡p','ɡ͡b'];
+  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol),'ʔ','ʋ','q','tˤ','dˤ','sˤ','ðˤ','lˤ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡sʼ','t͡ʃʼ','t͡ɬʼ','k͡p','ɡ͡b','ɓ','ɗ','ʄ','ɠ','ǀ','ǃ','ǁ'];
   // Add pitch to a score that has none.
   function withPitch(score){
     const s=structuredClone(score);
@@ -286,7 +314,33 @@ const TractLink=(()=>{
     // The jet of a sibilant strikes the teeth.
     const jets=run.postures.map((p,t)=>{const c=p.slits?.filter(c=>c.teeth&&c.on>.5).sort((a,b)=>b.on-a.on)[0];return c?S.teeth(run.frames[t].rows,c.exact):0});
     if(jets.some(i=>i>0))out.flow.teeth=jets.map(i=>Math.max(0,i));
-    return {...out,spans};
+    const popped=rushes(run,out.flow);
+    return {...out,spans,...(popped.length&&{clicks:popped})};
+  }
+  // Clicks. The air between the two closures thins as the tongue sinks. When the front opens, air rushes in.
+  // The loudness of the burst is that of the consonant chart.
+  const THIN=-120, RUSH=.012, POP=.012;
+  function rushes(run,flow){
+    const names=run.score.articulators.map(a=>a.id),out=[];
+    for(const [symbol,c] of Object.entries(clicks)){
+      const k=names.indexOf(c.part),tongue=names.indexOf('FRONT');if(k<0)continue;
+      let high=Infinity,drop=0,at=0,shut=false;
+      run.frames.forEach((f,t)=>{
+        const rows=f.rows,front=rows.findIndex(r=>Math.abs(r.wall-c.at)<=9&&r.area<=0),back=rows.findLastIndex(r=>r.wall>=72&&r.wall<=c.at-14&&r.area<=0),q=run.rows[t].q;
+        if(q[k]>.5&&front>back+1&&back>=0){
+          if(!shut){shut=true;high=Infinity}
+          high=Math.min(high,q[tongue]);drop=THIN*Math.min(1,(q[tongue]-high)/SINK);at=front;
+        }else if(shut&&front<0){
+          shut=false;out.push({symbol,ms:t,at,drop});
+          (flow.pops??=[]).push({ms:t,at,level:c.pop*POP*Math.sqrt(-drop),width:c.wide});
+          for(let i=t;i<Math.min(flow.hiss.length,t+4*c.burst);i++){
+            const level=RUSH*Math.sqrt(-drop)*Math.exp(-(i-t)/(c.burst/3))*Math.min(1,(i-t+1)/3);
+            if(level>flow.hiss[i]){flow.hiss[i]=level;flow.at[i]=at}
+          }
+        }
+      });
+    }
+    return out;
   }
   // Accepts a coupling graph, a score, or a saved GL-02 or GL-03 run.
   // Lip contact is added to a planned graph, as in docs/airflow.md.
@@ -342,6 +396,6 @@ const TractLink=(()=>{
     g.target=Math.round(10*lo)/10;
   }
   const isLab=data=>!!labs[data?.model];
-  return {MODEL,OLD,GAP,PITCH,withPitch,LARYNX,withLarynx,eject,melody,isLab,lever,angle,posture,toScore,run,parts,toPart,taskOf,poseOf,extend,extendFor,pose,fricative,fricatives,affricate,affricates,extras,soft,twofold,stops,glides,sounds,segment,extendWith,reduce,REDUCE,readPose,breathe,reach};
+  return {MODEL,OLD,GAP,PITCH,withPitch,LARYNX,withLarynx,eject,implode,implosives,clicks,CLICK,melody,isLab,lever,angle,posture,toScore,run,parts,toPart,taskOf,poseOf,extend,extendFor,pose,fricative,fricatives,affricate,affricates,extras,soft,twofold,stops,glides,sounds,segment,extendWith,reduce,REDUCE,readPose,breathe,reach};
 })();
 if(typeof module!=='undefined')module.exports=TractLink;

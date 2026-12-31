@@ -24,7 +24,8 @@ const words={
   Apfelstrudel:['de','german','german'],'ψυχολογία':['el','greek'],'tōkyō':['ja','japaneseWord','japanese'],
   'いらっしゃい':['ja','japaneseWord','japanese'],'xīhóngshì':['zh','chineseWord'],'tradição':['pt','portuguese','portuguese'],
   cappuccino:['it','italian','italian'],'طبيعة':['ar','arabic','arabic'],'kırmızı':['tr','turkish'],kaappikello:['fi','finnish'],
-  'yáʼátʼééh':['nv','navajo'],whanaungatanga:['mi','maori'],'ìgbàgbọ́':['yo','yoruba'],'떡볶이':['ko','korean']
+  'yáʼátʼééh':['nv','navajo'],whanaungatanga:['mi','maori'],'ìgbàgbọ́':['yo','yoruba'],'떡볶이':['ko','korean'],
+  'chrząszcz':['pl','polish'],kidogo:['sw','swahili'],isiXhosa:['xh','xhosa'],"q'uñi":['qu','quechua']
 };
 const lookup=(m,w)=>{const [,f,d]=words[w],x=m.text[f](w,d&&m.dict(d))[0];return typeof x==='string'?x:x.ipa};
 const graph=(m,w,ipa=lookup(m,w))=>{const lang=words[w][0];return m.plan.graph(m.text.read(ipa,lang),w,lang).graph};
