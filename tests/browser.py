@@ -350,6 +350,19 @@ with sync_playwright() as pw:
         name = page.locator('#language option:checked').inner_text()
         expect(page.locator('#sourceName')).to_have_text('About the ' + name + ' model')
         expect(page.locator('#sources dd a').first).to_be_visible()
+    # Words to try belong to the chosen language. Two of them can share a spelling.
+    page.select_option('#language', 'et')
+    tries, tried = page.locator('#demos button'), page.locator('#demos [aria-pressed=true]')
+    expect(tried).to_contain_text('saada')
+    for i, ipa in ((2, 'ˈlin.nɑ'), (3, 'ˈlinː.nɑ')):
+        tries.nth(i).click()
+        expect(page.locator('#ipa')).to_have_value(ipa)
+        expect(tried).to_have_count(1)
+        expect(tries.nth(i)).to_have_attribute('aria-pressed', 'true')
+    expect(page.locator('#wordNote')).to_contain_text('to town')
+    page.fill('#spelling', 'tere')
+    page.click('#sayWord')
+    expect(tried).to_have_count(0)
     # Characters are looked up. A kanji with two readings offers both.
     for lang, word, ipa in (('zh', '西紅柿', 'ɕi˥.xʊŋ˧˥.ʂɻ̩˥˩'), ('ko', 'hangugeo', 'han.ɡu.ɡʌ'), ('ja', '橋', 'ha.ɕiꜜ')):
         page.select_option('#language', lang)

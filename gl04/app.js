@@ -97,47 +97,47 @@ function refresh(){
   scale();show(time);
 }
 // A typed word: spelling, then IPA, then a coupling graph, then the same path as *pie*.
-// Each language opens with a word that shows something the others here lack.
+// Words to try in each language are in demos.js.
 const languages={
-  en:{name:'English',demo:'computer',shows:'Puffs of breath after [kʰ pʰ], a tap for t, the English r, and a weak [ə].',from:'from the CMU dictionary, in General American.',
+  en:{name:'English',from:'from the CMU dictionary, in General American.',
     file:'../text/cmudict.js?v=1',words:()=>typeof CMUDict==='undefined'?null:CMUDict,look:(w,d)=>Pronounce.english(w,d)},
-  es:{name:'Spanish',demo:'barriga',shows:'A trilled rr, and a g that softens between vowels.',from:'from Spanish spelling, in a general Latin American accent.',look:w=>Pronounce.spanish(w)},
-  fr:{name:'French',demo:'aventure',shows:'A nasal vowel [ɑ̃], the rounded front vowel [y], and an r made at the back. The last syllable is the longest.',from:'from the Lexique dictionary.',
+  es:{name:'Spanish',from:'from Spanish spelling, in a general Latin American accent.',look:w=>Pronounce.spanish(w)},
+  fr:{name:'French',from:'from the Lexique dictionary.',
     file:'../text/lexique.js?v=1',words:()=>typeof Lexique==='undefined'?null:Lexique,look:(w,d)=>Pronounce.french(w,d)},
   // The rounded end of [ɔɪ] and the dictionary's own notation are explained in docs/text.md.
-  de:{name:'German',demo:'Apfelstrudel',shows:'The sound [p͡f], a syllable that begins with three consonants, [ʃtʁ], and a long [uː] next to short vowels.',from:'from the German Wiktionary.',
+  de:{name:'German',from:'from the German Wiktionary.',
     file:'../text/german.js?v=1',words:()=>typeof GermanWords==='undefined'?null:GermanWords,look:(w,d)=>Pronounce.german(w,d)},
-  el:{name:'Greek',demo:'ψυχολογία',shows:'It starts with [ps], both sounds spoken, and γ becomes [ʝ] before i.',from:'from Greek spelling.',look:w=>Pronounce.greek(w)},
-  ja:{name:'Japanese',demo:'いらっしゃい',shows:'Every beat lasts equally long, and [ɕɕ] fills a beat of its own. The pitch rises, then falls after [ɕa].',from:'from Japanese spelling, with pitch from the Kanjium dictionary.',
+  el:{name:'Greek',from:'from Greek spelling.',look:w=>Pronounce.greek(w)},
+  ja:{name:'Japanese',from:'from Japanese spelling, with pitch from the Kanjium dictionary.',
     // Without the dictionary, kana and romaji still work.
     file:'../text/japanese.js?v=1',optional:true,words:()=>typeof JapaneseWords==='undefined'?null:JapaneseWords,look:(w,d)=>Pronounce.japaneseWord(w,d)},
-  zh:{name:'Chinese',demo:'xīhóngshì',shows:'Its three tones are high, rising, and falling. The vowel of shì is made with the tongue tip.',from:'from its spelling.',
+  zh:{name:'Chinese',from:'from its spelling.',
     file:'../text/mandarin.js?v=1',needs:w=>/\p{Script=Han}/u.test(w),words:()=>typeof ChineseWords==='undefined'?null:ChineseWords,look:(w,d)=>Pronounce.chineseWord(w,d)},
-  pt:{name:'Portuguese',demo:'tradição',shows:'It ends in a nasal vowel that glides, [ɐ̃ũ̯], and d becomes [d͡ʒ] before i.',from:'from Portuguese spelling, in a São Paulo accent.',
+  pt:{name:'Portuguese',from:'from Portuguese spelling, in a São Paulo accent.',
     file:'../text/portuguese.js?v=1',optional:true,words:()=>typeof PortugueseVowels==='undefined'?null:PortugueseVowels,look:(w,d)=>Pronounce.portuguese(w,d)},
-  it:{name:'Italian',demo:'cappuccino',shows:'Two consonants are long, [pp] and [tt͡ʃ]. In the second, only the closure is longer, not the hiss. The stressed [iː] is long because nothing closes its syllable.',from:'from Italian spelling.',
+  it:{name:'Italian',from:'from Italian spelling.',
     file:'../text/italian.js?v=1',optional:true,words:()=>typeof ItalianWords==='undefined'?null:ItalianWords,look:(w,d)=>Pronounce.italian(w,d)},
-  ar:{name:'Arabic',demo:'طبيعة',shows:'It means “nature.” [tˤ] is an emphatic consonant, made with the root of the tongue drawn back, and [ʕ] is made in the throat.',from:'from Arabic spelling, as Standard Arabic.',
+  ar:{name:'Arabic',from:'from Arabic spelling, as Standard Arabic.',
     file:'../text/arabic.js?v=1',optional:true,words:()=>typeof ArabicWords==='undefined'?null:ArabicWords,look:(w,d)=>Pronounce.arabic(w,d)},
-  hi:{name:'Hindi',demo:'घोड़ा',shows:'It means “horse.” [ɡʱ] has a breathy voice: the vocal folds part a little as the tongue lets go. In [ɽ] the tip of the tongue taps the roof of the mouth, behind the teeth ridge.',from:'from Hindi spelling, with exceptions from Wiktionary.',
+  hi:{name:'Hindi',from:'from Hindi spelling, with exceptions from Wiktionary.',
     file:'../text/hindi.js?v=1',optional:true,words:()=>typeof HindiWords==='undefined'?null:HindiWords,look:(w,d)=>Pronounce.hindi(w,d)},
-  ru:{name:'Russian',demo:'здравствуйте',shows:'It means “hello.” The first в is written but not said. [tʲ] is soft: the tongue rises toward the palate while it is made. Only the first vowel has stress, and it is the longest.',from:'from Russian spelling, with its stress from OpenRussian and Wiktionary.',
+  ru:{name:'Russian',from:'from Russian spelling, with its stress from OpenRussian and Wiktionary.',
     file:'../text/russian.js?v=1',words:()=>typeof RussianWords==='undefined'?null:RussianWords,look:(w,d)=>Pronounce.russian(w,d)},
-  pl:{name:'Polish',demo:'szczęście',shows:'It means “happiness.” It begins with two hisses made at the teeth ridge, [ʂʈ͡ʂ], and later has two softer ones, [ɕ] and [t͡ɕ].',from:'from Polish spelling.',look:w=>Pronounce.polish(w)},
-  tr:{name:'Turkish',demo:'kırmızı',shows:'All three vowels are [ɯ], because vowels in a word tend to agree. The stress comes last, and pitch stays high to the end.',from:'from Turkish spelling, in an Istanbul accent.',look:w=>Pronounce.turkish(w)},
-  fi:{name:'Finnish',demo:'kaappikello',shows:'Vowels and consonants are short or long. Here [ɑː], [pp], and [ll] are long, and [i], [e], and [k] are short.',from:'from Finnish spelling.',look:w=>Pronounce.finnish(w)},
-  et:{name:'Estonian',demo:'saada',shows:'The spelling hides one of three lengths. With a long vowel it means “send!”, and with an overlong one, [ɑːː], “to get.” Choose one next to the IPA. The second vowel is shorter after an overlong one, and pitch falls sooner.',from:'from Estonian spelling.',look:w=>Pronounce.estonian(w)},
-  nv:{name:'Navajo',demo:'yáʼátʼééh',shows:'It is a greeting. [tʼ] is an ejective. The vocal folds shut and the larynx rises, which squeezes the air behind the tongue. Every syllable has a high tone.',from:'from Navajo (Diné Bizaad) spelling.',look:w=>Pronounce.navajo(w)},
-  ka:{name:'Georgian',demo:'მწვრთნელი',shows:'It means “trainer.” It begins with six consonants, which form one after another. [t͡sʼ] is an ejective. In Latin letters, type mts\'vrtneli.',from:'from Georgian spelling.',look:w=>Pronounce.georgian(w)},
-  qu:{name:'Quechua',demo:"q'uñi",shows:'It means “warm.” [qʼ] is an ejective made far back in the mouth. Next to it u is lowered to [o].',from:'from Quechua spelling, based on Bolivian and Cuzco Quechua.',look:w=>Pronounce.quechua(w)},
-  haw:{name:'Hawaiian',demo:'ʻāina',shows:'It means “land.” The ʻ is a consonant of its own, [ʔ], made by shutting the vocal folds. The stressed vowel is long and glides, [aːi̯].',from:'from Hawaiian spelling.',look:w=>Pronounce.hawaiian(w)},
-  mi:{name:'Māori',demo:'whanaungatanga',shows:'It means “kinship.” Every syllable ends in a vowel, and [ŋ] starts two of them. The stressed vowel glides, [au̯].',from:'from Māori spelling.',look:w=>Pronounce.maori(w)},
-  yo:{name:'Yoruba',demo:'ìgbàgbọ́',shows:'It means “belief.” In [ɡ͡b] the lips and the back of the tongue close at the same time. The tones are low, low, and high.',from:'from Yoruba spelling.',look:w=>Pronounce.yoruba(w)},
-  sw:{name:'Swahili',demo:'kidogo',shows:'It means “a little.” In [ɗ] and [ɠ] the larynx moves down while the mouth is shut, so the voice stays strong.',from:'from Swahili spelling.',look:w=>Pronounce.swahili(w)},
-  xh:{name:'Xhosa',demo:'isiXhosa',shows:'It is the name of the language. The click [ǁ] is made at the side of the tongue, with a puff of breath after it. The vowel after it is long.',from:'from Xhosa spelling, which leaves out the tones.',look:w=>Pronounce.xhosa(w)},
-  th:{name:'Thai',demo:'สวัสดี',shows:'It means “hello.” The tones are low, low, and mid. The [t̚] in the middle is held shut and never released. The last vowel is long.',from:'from Wiktionary, in Standard Thai.',
+  pl:{name:'Polish',from:'from Polish spelling.',look:w=>Pronounce.polish(w)},
+  tr:{name:'Turkish',from:'from Turkish spelling, in an Istanbul accent.',look:w=>Pronounce.turkish(w)},
+  fi:{name:'Finnish',from:'from Finnish spelling.',look:w=>Pronounce.finnish(w)},
+  et:{name:'Estonian',from:'from Estonian spelling.',look:w=>Pronounce.estonian(w)},
+  nv:{name:'Navajo',from:'from Navajo (Diné Bizaad) spelling.',look:w=>Pronounce.navajo(w)},
+  ka:{name:'Georgian',from:'from Georgian spelling.',look:w=>Pronounce.georgian(w)},
+  qu:{name:'Quechua',from:'from Quechua spelling, based on Bolivian and Cuzco Quechua.',look:w=>Pronounce.quechua(w)},
+  haw:{name:'Hawaiian',from:'from Hawaiian spelling.',look:w=>Pronounce.hawaiian(w)},
+  mi:{name:'Māori',from:'from Māori spelling.',look:w=>Pronounce.maori(w)},
+  yo:{name:'Yoruba',from:'from Yoruba spelling.',look:w=>Pronounce.yoruba(w)},
+  sw:{name:'Swahili',from:'from Swahili spelling.',look:w=>Pronounce.swahili(w)},
+  xh:{name:'Xhosa',from:'from Xhosa spelling, which leaves out the tones.',look:w=>Pronounce.xhosa(w)},
+  th:{name:'Thai',from:'from Wiktionary, in Standard Thai.',
     file:'../text/thai.js?v=1',words:()=>typeof ThaiWords==='undefined'?null:ThaiWords,look:(w,d)=>Pronounce.thai(w,d)},
-  ko:{name:'Korean',demo:'떡볶이',shows:'All three syllables begin with a tense consonant, marked ͈ , with almost no breath. The k in the middle is held shut and never released.',from:'from Korean spelling, in a Seoul accent.',look:w=>Pronounce.korean(w)}
+  ko:{name:'Korean',from:'from Korean spelling, in a Seoul accent.',look:w=>Pronounce.korean(w)}
 };
 const typedWords={}; // The last word typed in each language.
 const waits={};
@@ -163,10 +163,11 @@ async function speak(ipa,name,from,play){
   }
   const was=spoken;spoken={graph,nodes,rules,lang,note:'['+text+'] '+from};
   try{start(name,graph,0)}catch(e){spoken=was;throw e}
-  get('ipa').value=text;
+  get('ipa').value=text;mark();
   if(play)get('hear').click();
 }
-async function say(play=true){
+const plain=s=>s.replace(/\*/g,'');
+async function say(play=true,want){
   const lang=get('language').value,w=get('spelling').value.trim(),language=languages[lang],mine=++turn;
   if(play)sound.wake(); // Phones allow sound only from the tap itself, not after a wait.
   const status=s=>{get('status').textContent=s};
@@ -179,15 +180,28 @@ async function say(play=true){
     }
     const all=language.look(w,language.words?.()).map(x=>typeof x==='string'?{ipa:x}:x),found=all.map(x=>x.ipa);
     if(!found.length)throw RangeError('“'+w+'” is not in the '+language.name+' dictionary. Type its IPA instead');
-    const from=language.from+(w===language.demo?' '+language.shows:lang==='et'&&found.length>1?' The spelling does not show whether it is long or overlong. Choose one next to the IPA.':lang==='el'&&/\./.test(found[0])&&!found[0].includes('ˈ')?' It has no accent mark, so no syllable is stressed.':lang==='ja'&&found.length>1?all.some(x=>x.label)?' This word has several readings. Choose below, where ꜜ marks a fall in pitch.':all[0].known?' The falls in pitch that the dictionary lists come first. Choose below, where ꜜ marks the fall.':/\p{Script=Han}/u.test(w)?' The dictionary lists more than one pitch. Choose below, where ꜜ marks the fall.':' Kana do not show where the pitch falls. Choose below, where ꜜ marks the fall.':found.length>1&&lang==='ko'?' In some words a consonant after n, m, ng, or l turns tense, and the spelling does not show it. Choose below.':found.length>1&&lang==='tr'?' With a capital letter it is read as the name of a place, where the stress often comes earlier. Choose below.':found.length>1&&lang==='ru'?all[0].guess?' It is not in the list, so its stress is a guess. Choose below, or put \' after the stressed vowel.':' This spelling has more than one reading. Choose below.':found.length>1&&lang==='pt'?' Two words can share this spelling, one with an open e or o and one with a closed one. Choose below.':(lang==='zh'||lang==='th')&&all[0].joined?' The dictionary does not list it as one word, so it is put together from shorter ones.':found.length>1&&(lang==='th'||lang==='zh'&&/\p{Script=Han}/u.test(w))?' The dictionary lists more than one reading. Choose below.':found.length>1&&lang==='zh'?' Three low tones in a row change in a way that depends on how the words group. Choose below.':'');
+    const tries=Demos[lang].filter(d=>d[0]===w),pick=[want,tries[0]?.[3]].find(x=>found.includes(x))??found[0];
+    // What a demo says holds for one reading: the one it names, or the first.
+    const about=ipa=>{const demo=tries.find(d=>(d[3]??found[0])===ipa);return language.from+(demo?' '+plain(demo[2]):lang==='et'&&found.length>1?' The spelling does not show whether it is long or overlong. Choose one next to the IPA.':lang==='el'&&/\./.test(found[0])&&!found[0].includes('ˈ')?' It has no accent mark, so no syllable is stressed.':lang==='ja'&&found.length>1?all.some(x=>x.label)?' This word has several readings. Choose below, where ꜜ marks a fall in pitch.':all[0].known?' The falls in pitch that the dictionary lists come first. Choose below, where ꜜ marks the fall.':/\p{Script=Han}/u.test(w)?' The dictionary lists more than one pitch. Choose below, where ꜜ marks the fall.':' Kana do not show where the pitch falls. Choose below, where ꜜ marks the fall.':found.length>1&&lang==='ko'?' In some words a consonant after n, m, ng, or l turns tense, and the spelling does not show it. Choose below.':found.length>1&&lang==='tr'?' With a capital letter it is read as the name of a place, where the stress often comes earlier. Choose below.':found.length>1&&lang==='ru'?all[0].guess?' It is not in the list, so its stress is a guess. Choose below, or put \' after the stressed vowel.':' This spelling has more than one reading. Choose below.':found.length>1&&lang==='pt'?' Two words can share this spelling, one with an open e or o and one with a closed one. Choose below.':(lang==='zh'||lang==='th')&&all[0].joined?' The dictionary does not list it as one word, so it is put together from shorter ones.':found.length>1&&(lang==='th'||lang==='zh'&&/\p{Script=Han}/u.test(w))?' The dictionary lists more than one reading. Choose below.':found.length>1&&lang==='zh'?' Three low tones in a row change in a way that depends on how the words group. Choose below.':'')};
     get('variants').replaceChildren(...(found.length>1?found:[]).map((ipa,i)=>{
       const b=document.createElement('button'),{label}=all[i];b.type='button';b.textContent=(label?label+' ':'')+ipa;b.dataset.ipa=ipa;
-      b.onclick=async()=>{sound.wake();try{await speak(ipa,w,from,true)}catch(e){status(e.message+'.')}mark()};return b;
+      b.onclick=async()=>{sound.wake();try{await speak(ipa,w,about(ipa),true)}catch(e){status(e.message+'.')}};return b;
     }));
-    await speak(found[0],w,from,play);mark();
+    await speak(pick,w,about(pick),play);
   }catch(e){status(e.message+'.')}
 }
-const mark=()=>{for(const b of get('variants').children)b.setAttribute('aria-pressed',b.dataset.ipa===get('ipa').value)};
+// The words to try in the chosen language, as buttons under the word.
+function showDemos(){
+  const lang=get('language').value,box=get('demos');if(box.dataset.lang===lang)return;box.dataset.lang=lang;
+  box.replaceChildren(...Demos[lang].map(([word,label,shows,ipa])=>{
+    const b=document.createElement('button'),w=document.createElement('span'),l=document.createElement('small');b.type='button';b.title=plain(shows);
+    w.textContent=word;w.lang=lang;l.textContent=label;b.append(w,' ',l);b.dataset.word=word;if(ipa)b.dataset.ipa=ipa;
+    b.onclick=()=>{get('spelling').value=typedWords[lang]=word;say(true,ipa)};return b;
+  }));
+}
+const mark=()=>{
+  for(const b of get('demos').children)b.setAttribute('aria-pressed',!!spoken&&word?.name===b.dataset.word&&(b.dataset.ipa??get('ipa').value)===get('ipa').value);
+  for(const b of get('variants').children)b.setAttribute('aria-pressed',b.dataset.ipa===get('ipa').value)};
 async function sayIpa(){
   sound.wake();
   try{const ipa=get('ipa').value.trim();get('variants').replaceChildren();await speak(ipa,get('spelling').value.trim()||ipa,'typed as IPA.',true)}
@@ -200,12 +214,12 @@ get('spelling').oninput=()=>{typedWords[get('language').value]=get('spelling').v
 // Choosing a language brings up its demo word, or the last word typed in it, without playing it.
 get('language').onchange=()=>{
   const lang=get('language').value;
-  get('spelling').value=typedWords[lang]?.trim()||languages[lang].demo;get('spelling').lang=lang;
-  get('ipa').value='';get('variants').replaceChildren();say(false);
+  get('spelling').value=typedWords[lang]?.trim()||Demos[lang][0][0];get('spelling').lang=lang;
+  get('ipa').value='';get('variants').replaceChildren();showDemos();say(false);
 };
-get('spelling').lang=get('language').value;get('spelling').value=languages[get('language').value].demo;
+get('spelling').lang=get('language').value;get('spelling').value=Demos[get('language').value][0][0];showDemos();
 function showRules(){
-  showSources();
+  showSources();mark();
   const box=get('rulesPanel');box.hidden=!spoken;if(!spoken)return;
   const {nodes,rules}=spoken,find=id=>nodes.find(n=>n.id===id),name=n=>n.role==='tone'?/[HL]/.test(n.sound)?'Pitch '+(n.sound==='H'?'up':'down'):n.sound==='0'?'Weak tone':'Tone '+[...n.sound].map(l=>'˩˨˧˦˥'[l-1]).join(''):(n.role==='nose'?'Nose for ':'')+'/'+n.sound+'/',cells=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
   const cycle=d=>Math.round(d/.72)+' ms';
@@ -535,7 +549,7 @@ function openWord(data,file){
 update();
 const query=new URLSearchParams(location.search),asked=query.get('word');
 // A link can name a language and a word in it. A language alone brings up its demo word.
-if(query.get('say')||Object.hasOwn(languages,query.get('lang')??'')){const lang=query.get('lang');if(Object.hasOwn(languages,lang??''))get('language').value=lang;get('spelling').lang=get('language').value;get('spelling').value=(query.get('say')||languages[get('language').value].demo).slice(0,40);say(false)}
+if(query.get('say')||Object.hasOwn(languages,query.get('lang')??'')){const lang=query.get('lang');if(Object.hasOwn(languages,lang??''))get('language').value=lang;get('spelling').lang=get('language').value;showDemos();get('spelling').value=(query.get('say')||Demos[get('language').value][0][0]).slice(0,40);say(false)}
 if(Object.hasOwn(TractWords,asked??''))start(asked,TractWords[asked]);
 const vowel=Vowels.find(new URLSearchParams(location.search).get('vowel'));
 if(vowel&&!word){p={...vowel.posture};update();get('status').textContent='Posture for /'+vowel.symbol+'/ from the vowel chart.'}

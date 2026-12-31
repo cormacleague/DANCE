@@ -13,7 +13,7 @@ input[type=range]{width:100%;margin:0;accent-color:var(--accent)}
 .choices{display:flex;flex-wrap:wrap;gap:8px 28px;padding:0 20px 10px;border-bottom:1px solid var(--grid)}
 .choose{display:flex;align-items:center;gap:10px}.choose>b{flex:none;font-size:13px;font-weight:600;color:var(--mute)}
 .presets{display:flex;flex-wrap:wrap;gap:6px}
-#typed{flex-basis:100%}.typed{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#typed,.tries{flex-basis:100%}.choose>b{min-width:76px}#wordTitle{overflow-wrap:anywhere}#demos button{display:inline-flex;align-items:center;gap:6px;padding:3px 9px}#demos small{font-size:12px;font-weight:400;color:var(--mute)}#demos [aria-pressed=true] small{color:inherit}.typed{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .typed input,.typed select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--grid);border-radius:6px;padding:4px 8px;min-height:30px;min-width:0}
 .typed #spelling{width:150px}.typed #ipa{width:190px}.typed label{margin-left:8px}
 #rulesPanel .scroll{overflow-x:auto}#rules{width:100%;border-collapse:collapse;font-size:13px}#rules th,#rules td{text-align:left;padding:4px 10px 4px 0;border-top:1px solid var(--grid)}
