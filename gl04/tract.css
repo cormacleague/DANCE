@@ -87,9 +87,9 @@ body .site-foot{padding:0 20px 30px}
 #handles circle{fill:var(--surface);stroke:var(--action,var(--accent));stroke-width:3;cursor:grab;touch-action:none}#handles circle:hover{fill:var(--highlight)}
 #tract.dragging,#tract.dragging circle{cursor:grabbing}
 .check{display:flex;align-items:center;gap:6px;font-weight:500;color:var(--mute)}.check input{margin:0;accent-color:var(--accent)}
-#toScore{border-top:1px solid var(--grid);padding-top:10px;margin-top:4px;flex-wrap:nowrap}#toScore button{flex:none}
+#scores{margin-top:8px}
 .edit select{font:550 13px/1.4 system-ui;color:inherit;background:var(--surface);border:1px solid var(--grid);border-radius:6px;padding:5px 6px;min-height:30px;width:120px}.add{display:flex;gap:4px;margin-right:6px}
 .result{min-height:18px}.result i{position:absolute;top:5px;height:8px;border-radius:3px;background:var(--rose,#953b61)}
-@media(max-width:760px){#toScore{flex-wrap:wrap}.edit select{font-size:16px;min-height:36px}}
+@media(max-width:760px){.edit select{font-size:16px;min-height:36px}}
 #melody svg{display:block;width:100%;height:36px}#melody path{fill:none;stroke:var(--violet,#7a4a9a);stroke-width:2.5;vector-effect:non-scaling-stroke}#melody .zero{stroke:var(--grid);stroke-width:1}#melody[hidden]{display:none}
 #typing table{border-collapse:collapse;font-size:13px}#typing th,#typing td{text-align:left;vertical-align:top;font-weight:400;padding:6px 16px 6px 0;border-top:1px solid var(--grid)}#typing thead th{border-top:0;font-weight:600}#typing tbody th{font-weight:600}#typing .scroll{max-width:100ch;overflow-x:auto}

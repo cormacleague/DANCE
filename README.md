@@ -18,7 +18,7 @@ Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue ca
 | --- | --- | --- |
 | [Vowel chart](http://dance.cormacleague.com/gl08/) (GL-08) | Hear and see 28 IPA vowels, and glide from one to another | [Vowels](docs/vowels.md) |
 | [Consonant chart](http://dance.cormacleague.com/gl09/) (GL-09) | Hear and see 131 consonants, clicks included, between two vowels. Early version | [Consonants](docs/consonants.md) |
-| [Vocal tract shape](http://dance.cormacleague.com/gl04/) (GL-04) | Drag the tongue, lips, and jaw, build a gestural score, or type a word in English, German, Spanish, French, Portuguese, Greek, Turkish, Finnish, Japanese, Korean, or Chinese, and listen | [Geometry](docs/geometry.md), [scores](docs/tract-link.md), [typed words](docs/text.md), [pitch](docs/pitch.md) |
+| [Vocal tract shape](http://dance.cormacleague.com/gl04/) (GL-04) | Drag the tongue, lips, and jaw, build a gestural score, or type a word in English, German, Spanish, French, Portuguese, Greek, Arabic, Turkish, Finnish, Japanese, Korean, or Chinese, and listen | [Geometry](docs/geometry.md), [scores](docs/tract-link.md), [typed words](docs/text.md), [pitch](docs/pitch.md) |
 | [Gestural score editor](http://dance.cormacleague.com/gl06/) (GL-06) | Drag gestures along a timeline and compare the movements | [Clocks and scores](docs/clocks.md) |
 | [Gestural coordination](http://dance.cormacleague.com/gl05/) (GL-05) | Couple rhythmic clocks and see when each gesture begins | [Clocks and scores](docs/clocks.md) |
 | [Phrase boundaries](http://dance.cormacleague.com/gl02/) (GL-02) | Slow the speech clock near a phrase boundary | [Timing](docs/timing.md) |
@@ -32,9 +32,9 @@ GL-01 has no page. It is a [small C++ experiment](docs/design.md#4-executable-re
 
 ## Start here
 
-1. **Hear a shape.** Open [Vocal tract shape](http://dance.cormacleague.com/gl04/), choose **High front**, and select **Play trial**. Then try **Low back**, which narrows the pharynx instead of the mouth.
-2. **Change a word.** On the same page choose **pie**. Drag the right edge of the lip **close** gesture to make the closure longer, then compare **Play trial** with **Original**.
-3. **Build your own.** Choose **Blank score**, then use **Add** to put a vowel, a consonant, or a single gesture at the time cursor.
+1. **Hear a shape.** Open [Vocal tract shape](http://dance.cormacleague.com/gl04/), drag the tongue up and forward, and select **Play trial**. Then drag it down and back, which narrows the pharynx instead of the mouth.
+2. **Change a word.** Type *pie* on the same page, or [open it here](http://dance.cormacleague.com/gl04/?word=pie). Drag the right edge of the lip **close** gesture to make the closure longer, then compare **Play trial** with **Original**.
+3. **Build your own.** Choose **Blank score** under the diagram, then use **Add** to put a vowel, a consonant, or a single gesture at the time cursor.
 
 **A question for class.** Can you tell how much the jaw moved just by watching the lips close? In [Phrase boundaries](http://dance.cormacleague.com/gl02/), choose **Higher jaw cost only**. Compare the closure curves first, then the jaw curves.
 

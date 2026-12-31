@@ -190,8 +190,11 @@ with sync_playwright() as pw:
         'Alpine Slate', 'Aqua Splash', 'Coastal Dune', 'Desert Sage', 'Red Earth', 'Spectral Reef', '-', 'High Contrast Light', 'High Contrast Dark']
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     open_lab('gl04')
+    # Named postures and bundled words have no buttons. Tests set them directly.
+    hold = lambda name: page.evaluate('name => { p = {...presets[name]}; hold(); update() }', name)
+    run_word = lambda name: page.evaluate('name => start(name, TractWords[name])', name)
     check_audio(900)
-    page.get_by_role('button', name='Rounded lips').click()
+    hold('Rounded lips')
     page.select_option('#pitch', '200')
     # Panels start closed, except the narrowest points, and stay as they were left.
     expect(page.locator('#sites')).to_be_visible()
@@ -240,7 +243,7 @@ with sync_playwright() as pw:
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
     page.set_viewport_size({'width': 390, 'height': 844})
     # Words from the score engine move the same tract.
-    page.locator('#words button', has_text='pie').click()
+    run_word('pie')
     expect(page.locator('#held')).to_be_hidden()
     expect(page.locator('#inspect')).to_contain_text('Contact')
     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -260,12 +263,12 @@ with sync_playwright() as pw:
     page.locator('#time').fill('300')
     word = json.loads(download('#save').read_text())
     assert word['link'] == 'LINK/5' and word['time_ms'] == 300
-    page.locator('#words button', has_text='spy').click()
+    run_word('spy')
     for link in ['LINK/1', 'LINK/2', 'LINK/3', 'LINK/4']:
-        page.locator('#words button', has_text='spy').click()
+        run_word('spy')
         load_run(dict(word, link=link))
         expect(page.locator('#wordTitle')).to_have_text('pie')
-    page.locator('#words button', has_text='spy').click()
+    run_word('spy')
     load_run(word)
     expect(page.locator('#now')).to_have_text('300')
     expect(page.locator('#wordTitle')).to_have_text('pie')
@@ -289,10 +292,10 @@ with sync_playwright() as pw:
     expect(page.locator('#status')).to_be_empty()
     load_run(saved)
     expect(page.locator('#timeline')).to_be_hidden()
-    expect(page.locator('#presets button[aria-pressed=true]')).to_have_text('Rounded lips')
+    assert page.evaluate("controls.every(([k]) => p[k] === presets['Rounded lips'][k])")
     # Edit the score. The movement, sound comparison and saved file follow the edit.
     page.set_viewport_size({'width': 1280, 'height': 800})
-    page.locator('#words button', has_text='pie').click()
+    run_word('pie')
     closed = lambda: sum(float(r['lips_gap_mm']) <= 0 for r in trace())
     before = closed()
     expect(page.locator('#undo')).to_be_disabled()
@@ -343,7 +346,7 @@ with sync_playwright() as pw:
     expect(page.locator('#rules tbody tr')).to_have_count(5)
     assert closed() > 0
     # Each language brings up a demo word.
-    for lang, word, ipa in (('fr', 'aventure', 'a.vɑ̃.tyʁ'), ('el', 'ψυχολογία', 'psi.xo.loˈʝi.a'), ('ja', 'いらっしゃい', 'i.ɾaɕ.ɕaꜜ.i'), ('ko', '떡볶이', 't͈ʌk̚.p͈o.k͈i'), ('zh', 'xīhóngshì', 'ɕi˥.xʊŋ˧˥.ʂɻ̩˥˩'), ('pt', 'tradição', 'tɾa.d͡ʒiˈsɐ̃ũ̯'), ('de', 'Apfelstrudel', 'ˈa.p͡fəlˌʃtʁuː.dəl'), ('tr', 'kırmızı', 'kʰɯɾ.mɯˈzɯ'), ('fi', 'kaappikello', 'ˈkɑːp.piˌkel.lo'), ('es', 'pato', 'ˈpa.to')):
+    for lang, word, ipa in (('fr', 'aventure', 'a.vɑ̃.tyʁ'), ('el', 'ψυχολογία', 'psi.xo.loˈʝi.a'), ('ja', 'いらっしゃい', 'i.ɾaɕ.ɕaꜜ.i'), ('ko', '떡볶이', 't͈ʌk̚.p͈o.k͈i'), ('zh', 'xīhóngshì', 'ɕi˥.xʊŋ˧˥.ʂɻ̩˥˩'), ('pt', 'tradição', 'tɾa.d͡ʒiˈsɐ̃ũ̯'), ('de', 'Apfelstrudel', 'ˈa.p͡fəlˌʃtʁuː.dəl'), ('ar', 'طبيعة', 'tˤaˈbiː.ʕa'), ('tr', 'kırmızı', 'kʰɯɾ.mɯˈzɯ'), ('fi', 'kaappikello', 'ˈkɑːp.piˌkel.lo'), ('es', 'pato', 'ˈpa.to')):
         page.select_option('#language', lang)
         expect(page.locator('#spelling')).to_have_value(word)
         expect(page.locator('#ipa')).to_have_value(ipa, timeout=20000)
@@ -355,7 +358,7 @@ with sync_playwright() as pw:
         expect(page.locator('#ipa')).to_have_value(ipa, timeout=20000)
     expect(page.locator('#variants button')).to_have_count(2)
     page.locator('#typing summary').click()
-    expect(page.locator('#typing tbody tr')).to_have_count(11)
+    expect(page.locator('#typing tbody tr')).to_have_count(12)
     page.select_option('#language', 'en')
     page.fill('#spelling', 'tomato')
     page.click('#sayWord')
@@ -363,6 +366,30 @@ with sync_playwright() as pw:
     page.fill('#ipa', 'spɑt')
     page.click('#sayIpa')
     expect(page.locator('#rules tbody tr')).to_have_count(6)
+    # A score gives way to the posture that was held before it.
+    hold('Rounded lips')
+    posed = page.evaluate('JSON.stringify(p)')
+    page.click('#useScore')
+    page.locator('#time').fill('0')
+    expect(page.locator('#useScore')).to_be_hidden()
+    run_word('pie')
+    page.click('#unscore')
+    expect(page.locator('#timeline')).to_be_hidden()
+    expect(page.locator('#unscore')).to_be_hidden()
+    expect(page.locator('#useScore')).to_be_visible()
+    assert page.evaluate('JSON.stringify(p)') == posed
+    page.click('#blank')
+    # Every sound in the list can be added, and shows in the score.
+    missing = page.evaluate('''() => {
+        const $ = id => document.getElementById(id), bad = [];
+        for (const {value} of [...$('gWhat').options].filter(o => /^[cfao]:/.test(o.value))) {
+            $('gWhat').value = value; $('gAdd').click();
+            if (![...document.querySelectorAll('.gesture')].some(g => g.textContent.trim() === value.slice(2))) bad.push(value);
+            if (!$('undo').disabled) $('undo').click();
+        }
+        return bad;
+    }''')
+    assert missing == [], missing
     page.click('#blank')
     expect(page.locator('#rulesPanel')).to_be_hidden()
     expect(page.locator('.gesture')).to_have_count(0)
@@ -383,7 +410,7 @@ with sync_playwright() as pw:
         page.mouse.down()
         page.mouse.move(x+dx, y+dy, steps=5)
         page.mouse.up()
-    page.get_by_role('button', name='Neutral', exact=True).click()
+    hold('Neutral')
     expect(page.locator('#handles circle')).to_have_count(5)
     expect(page.locator('#body')).to_have_value('0')
     drag('body', 0, -25)

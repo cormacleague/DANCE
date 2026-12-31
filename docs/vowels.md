@@ -198,6 +198,29 @@ Twelve postures serve Portuguese [typed words](text.md). They are not on the cha
 
 This is a fit, not a prediction. The measured nasal vowels include the effect of the open nose on F1 and F2. We fitted the mouth alone to those values, so once the nose opens the model's nasal vowels may be somewhat off. The final [ɐ] of *casa* is the posture of [ɐ̃] with the nose shut (*ours*).
 
+## Arabic vowels
+
+Fourteen postures serve Arabic [typed words](text.md). They are not on the chart. They are fitted to six speakers from Cairo (Norlin [1984](https://journals.lub.lu.se/LWPL/article/view/16927), Tables 1 and 2). The paper does not say whether they were men. ˤ marks the vowels measured next to an emphatic *s*. It moves *a* most and long *u* hardly at all.
+
+| Vowel | Measured F1, F2 | Model |
+| --- | --- | --- |
+| iː | 288, 2289 | 289, 2285 |
+| eː | 369, 2135 | 369, 2150 |
+| aː | 557, 1710 | 557, 1712 |
+| oː | 389, 856 | 390, 857 |
+| uː | 294, 767 | 294, 770 |
+| i | 425, 1872 | 425, 1873 |
+| a | 575, 1575 | 576, 1578 |
+| u | 415, 1131 | 416, 1133 |
+| iˤː | 315, 2171 | 316, 2181 |
+| aˤː | 572, 1086 | 573, 1091 |
+| uˤː | 304, 761 | 303, 763 |
+| iˤ | 435, 1551 | 433, 1547 |
+| aˤ | 596, 1156 | 593, 1158 |
+| uˤ | 433, 967 | 435, 965 |
+
+This is a fit, not a prediction. The speakers used Cairo Arabic in everyday words, and we use their vowels for Standard Arabic (*ours*). [eː oː] occur only in typed IPA.
+
 ## Turkish and Finnish vowels
 
 Eight postures serve Turkish [typed words](text.md) and eight serve Finnish ones. They are not on the chart. The Turkish ones are fitted to ten men (Malkoç [2009](https://dergipark.org.tr/en/download/article-file/780177), Table 1), in short syllables read aloud.

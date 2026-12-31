@@ -93,3 +93,38 @@ By the contributors to the German Wiktionary.
 License: Creative Commons Attribution-ShareAlike, https://creativecommons.org/licenses/by-sa/4.0/.
 `text/german.js` keeps this license. It is provided as is, without warranties. The contributors do not
 endorse DANCE.
+
+# Kanjium
+
+`text/japanese.js` is made from https://github.com/mifunetoshiro/kanjium, by Uros O., by `text/build-ja.cjs`.
+Its words and readings come from EDICT and KANJIDIC, https://www.edrdg.org, property of the Electronic
+Dictionary Research and Development Group, and are used in conformance with the Group's licence. DANCE changes:
+words of more than ten beats or with other signs are left out, katakana is written as hiragana, and readings
+are put in a new order.
+
+License: Creative Commons Attribution-ShareAlike 4.0, https://creativecommons.org/licenses/by-sa/4.0/.
+`text/japanese.js` keeps this license. It is provided as is, without warranties.
+
+# CC-CEDICT
+
+`text/mandarin.js` is made from CC-CEDICT, https://cc-cedict.org, published by MDBG, https://www.mdbg.net, by
+`text/build-zh.cjs`. CEDICT is copyright 1997, 1998 Paul Andrew Denisowski, and has grown since through its
+contributors. DANCE changes: meanings, words of more than six syllables, and words with anything but characters
+are left out, and readings are put in a new order.
+
+License: Creative Commons Attribution-ShareAlike 4.0, https://creativecommons.org/licenses/by-sa/4.0/.
+`text/mandarin.js` keeps this license. It is provided as is, without warranties.
+
+# Wiktionary, through WikiPron
+
+`text/portuguese.js` and `text/arabic.js` are made from https://github.com/CUNY-CL/wikipron
+(por_latn_bz_broad.tsv and ara_arab_broad.tsv), taken on 30 December 2026, by `text/build-pt.cjs` and
+`text/build-ar.cjs`. WikiPron takes its pronunciations from the English Wiktionary,
+https://en.wiktionary.org. DANCE changes: the Portuguese list is reduced to rules and exceptions for open and
+closed vowels. In the Arabic list, entries whose consonants do not match their spelling are left out, forms are
+put in a new order, and each sound is stored as one letter.
+
+By the contributors to Wiktionary.
+
+License: Creative Commons Attribution-ShareAlike, https://creativecommons.org/licenses/by-sa/4.0/. Both files
+keep this license. They are provided as is, without warranties. The contributors do not endorse DANCE.

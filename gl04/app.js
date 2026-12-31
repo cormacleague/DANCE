@@ -3,6 +3,7 @@ const get=id=>document.getElementById(id);
 const {MODEL,controls,presets,neutral,shape,resonances}=Geometry;
 const initialPosture=new URLSearchParams(location.search).get('start')==='neutral' ? neutral : presets['High front'];
 let p={...initialPosture}, tract=shape(p), index=tract.tightest.i;
+let heldPosture=p; // What Back to posture returns to. A running score overwrites p.
 let word=null, time=0; // A running score, or null while a posture is held.
 const editor=ScoreEditor.attach({apply,message:s=>{get('status').textContent=s}});
 const heldNote='Sustained vowel-like preview · 0.9 s · areas estimated from gaps.';
@@ -23,12 +24,6 @@ for(const [key,title,lo,hi,step] of controls){
     '" min="'+lo+'" max="'+hi+'" step="'+step+'"></div>');
   get(key).oninput=()=>{p[key]=+get(key).value;update()};
 }
-for(const [name,params] of Object.entries(presets)){
-  const b=document.createElement('button');
-  b.textContent=name;
-  b.onclick=()=>{p={...params};hold();update()};
-  get('presets').append(b);
-}
 const hertz=a=>resonances(a).map(f=>Math.round(f/10)*10).join(' · ');
 function update(track=true){
   sound.stop();
@@ -39,8 +34,6 @@ function update(track=true){
     get(k).value=p[k];
     get('o'+k).textContent=k==='extension'?(p[k]*Geometry.dx).toFixed(1)+' mm':p[k]+unit;
   }
-  for(const b of get('presets').children)
-    b.setAttribute('aria-pressed',!word&&controls.every(([k])=>p[k]===presets[b.textContent][k]));
   get('length').textContent=tract.rows.length+' sections · midline '+tract.length.toFixed(1)+' mm';
   get('formants').textContent=hertz(tract.areas)+' Hz (Neutral '+hertz(shape(neutral).areas)+')';
   get('warning').textContent=tract.rows.some(r=>r.raw<.5)?
@@ -49,30 +42,20 @@ function update(track=true){
   postureView.held(tract,p,()=>sound.stop());
   draw();
 }
-// Words from the score engine.
+// Words from the score engine. Links such as ?word=pie open them.
 const wordNotes={
   pie:'The lips close while the tongue is already moving toward the vowel. The vocal folds spread, so voicing stops and breath follows the release.',
   spy:'The tongue tip narrows the airway first, then the lips close. The narrowing is too wide for a real /s/, so there is little hiss. For a real one, add the fricative s.'
 };
 const partNames={UL:'Upper lip down',LL:'Lower lip up',JAW:'Jaw up',TB:'Tongue body up',TBX:'Tongue body forward',TT:'Tongue tip up',GLO:'Glottis wider',VEL:'Nose open',F0:'Pitch'};
 let spoken=null; // The typed word on show: its graph, its rules, and a note.
-for(const name of Object.keys(TractWords)){
-  const b=document.createElement('button');
-  b.textContent=name;
-  b.onclick=()=>start(name,TractWords[name]);
-  get('words').append(b);
-}
-{
-  const b=document.createElement('button');
-  b.textContent='Blank score';b.id='blank';
-  b.onclick=()=>start('Blank score',ScoreEditor.blank(TractLink.toScore(TractWords.pie)),0);
-  get('words').append(b);
-}
+get('blank').onclick=()=>start('Blank score',ScoreEditor.blank(TractLink.toScore(TractWords.pie)),0);
+// Leaves the score and returns to the posture that was held before it.
+get('unscore').onclick=()=>{hold();p={...heldPosture};update();get('blank').focus()};
 function hold(){
   word=null;spoken=null;showRules();
-  get('held').hidden=get('toScore').hidden=false;get('moving').hidden=get('timeline').hidden=true;
+  get('held').hidden=get('useScore').hidden=false;get('moving').hidden=get('timeline').hidden=get('unscore').hidden=true;
   get('soundNote').textContent=heldNote;
-  for(const b of get('words').children)b.setAttribute('aria-pressed',false);
 }
 // Run a source and check it. Throws before anything changes.
 function build(source,every=1){
@@ -90,14 +73,14 @@ function start(name,source,at,from=source){
   if(from!==source)build(from,5);
   if(at!==undefined&&(!Number.isInteger(at)||at<0||at>last))throw RangeError('Invalid time');
   sound.stop();
+  if(!word)heldPosture=p;
   // Describe a word only if its source is the bundled one.
   const known=Object.keys(TractWords).find(w=>JSON.stringify(TractWords[w])===JSON.stringify(from));
   if(known)name=known;else if(Object.hasOwn(TractWords,name))name+=' (edited)';
   word={...run,name,from,known};first=null;
-  get('held').hidden=get('toScore').hidden=true;get('moving').hidden=get('timeline').hidden=false;
+  get('held').hidden=get('useScore').hidden=true;get('moving').hidden=get('timeline').hidden=get('unscore').hidden=false;
   get('wordTitle').textContent=name;
   get('status').textContent=get('warning').textContent='';
-  for(const b of get('presets').children)b.setAttribute('aria-pressed',false);
   // Open at the tightest moment, so the first picture shows a constriction.
   const tight=run.frames.reduce((b,f,i)=>f.tightest.raw<run.frames[b].tightest.raw?i:b,0);
   index=run.frames[tight].tightest.i;time=at??tight;
@@ -113,7 +96,6 @@ function refresh(){
     spoken?.note??wordNotes[known]??(word.name==='Blank score'?'Use Add to place a vowel, a consonant, or a gesture at the time cursor.':
       word.name==='New score'?'Your posture is now a gesture. Drag it, or add others around it.':'Opened from a file.');
   get('soundNote').textContent='Moving tract · '+(last/1000).toFixed(1)+' s · voicing and noise follow estimated air pressure.';
-  for(const b of get('words').children)b.setAttribute('aria-pressed',b.id==='blank'?word.name==='Blank score':b.textContent===known);
   sound.stop();
   postureView.moving(word,show,()=>sound.stop());
   scale();show(time);
@@ -137,6 +119,8 @@ const languages={
     file:'../text/mandarin.js?v=1',needs:w=>/\p{Script=Han}/u.test(w),words:()=>typeof ChineseWords==='undefined'?null:ChineseWords,look:(w,d)=>Pronounce.chineseWord(w,d)},
   pt:{name:'Portuguese',demo:'tradição',shows:'It ends in a nasal vowel that glides, [ɐ̃ũ̯], and d becomes [d͡ʒ] before i.',from:'from Portuguese spelling, in a São Paulo accent.',
     file:'../text/portuguese.js?v=1',optional:true,words:()=>typeof PortugueseVowels==='undefined'?null:PortugueseVowels,look:(w,d)=>Pronounce.portuguese(w,d)},
+  ar:{name:'Arabic',demo:'طبيعة',shows:'It means “nature.” [tˤ] is an emphatic consonant, made with the root of the tongue drawn back, and [ʕ] is made in the throat.',from:'from Arabic spelling, as Standard Arabic.',
+    file:'../text/arabic.js?v=1',optional:true,words:()=>typeof ArabicWords==='undefined'?null:ArabicWords,look:(w,d)=>Pronounce.arabic(w,d)},
   tr:{name:'Turkish',demo:'kırmızı',shows:'All three vowels are [ɯ], because vowels in a word tend to agree. The stress comes last, and pitch stays high to the end.',from:'from Turkish spelling, in an Istanbul accent.',look:w=>Pronounce.turkish(w)},
   fi:{name:'Finnish',demo:'kaappikello',shows:'Vowels and consonants are short or long. Here [ɑː], [pp], and [ll] are long, and [i], [e], and [k] are short.',from:'from Finnish spelling.',look:w=>Pronounce.finnish(w)},
   ko:{name:'Korean',demo:'떡볶이',shows:'All three syllables begin with a tense consonant, marked ͈ , with almost no breath. The k in the middle is held shut and never released.',from:'from Korean spelling, in a Seoul accent.',look:w=>Pronounce.korean(w)}

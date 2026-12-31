@@ -120,6 +120,10 @@ const Vowels=(()=>{
     ['e',[470,1866],-1,8,7,109,0,0,0],['ø',[466,1511],2,-2,11,117,0,3,3],['o',[481,914],6,5,13,81,11,10,3],['a',[642,1128],1,-6,12,74,5,3,0]]);
   const finnish=from('Eerola & Savela 2012',[['i',[316,2396],1,8,16,119,0,0,0],['y',[305,1686],-1,3,13,119,0,0,2],['u',[326,716],2,8,15,81,4,7,3],['e',[469,2091],3,7,16,110,0,0,0],
     ['ø',[455,1675],2,-3,12,125,0,3,3],['o',[480,926],6,5,13,82,11,10,3],['æ',[765,1535],5,-2,6,75,0,4,0],['ɑ',[672,1175],4,-1,11,79,12,6,0]]);
-  return {MODEL,HOLD,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  // Arabic vowels, fitted to six Cairo speakers (Norlin 1984, Tables 1 and 2). ˤ marks those next to an emphatic consonant.
+  const arabic=from('Norlin 1984',[['iː',[288,2289],-1,7,13,123,0,0,0],['eː',[369,2135],1,3,16,113,0,0,0],['aː',[557,1710],1,-2,4,118,0,5,0],['oː',[389,856],4,1,13,76,8,10,3],['uː',[294,767],2,8,14,80,8,8,3],
+    ['i',[425,1872],2,7,16,104,0,0,0],['a',[575,1575],1,-5,9,107,2,5,0],['u',[415,1131],4,8,14,103,1,9,3],
+    ['iˤː',[315,2171],-1,8,15,118,2,0,0],['aˤː',[572,1086],1,-3,11,68,12,5,0],['uˤː',[304,761],2,7,14,76,5,8,3],['iˤ',[435,1551],-1,8,12,95,0,0,0],['aˤ',[596,1156],1,-6,10,74,10,5,0],['uˤ',[433,967],5,8,13,87,5,10,3]]);
+  return {MODEL,HOLD,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

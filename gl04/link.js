@@ -136,9 +136,10 @@ const TractLink=(()=>{
   // around them. Gliding sounds take the whole postures of the consonant chart (docs/consonants.md).
   const CHANNEL=30, HOLD=1000, SWIFT=80, BEAT=36;
   // Spanish /b d ɡ/ aim 0.5 mm past contact (Parrell 2011). Held long, they close. Between vowels they are too short to.
+  const SHARE=.25, BACK={root:-6,body:10,place:74,front:10};
   const NEAR=.6, SOFT=.5, SOFT_PARTS={S2_dental:'dental',S2_velar:'velar'}, soft={'β̞':'b','ð̞':'d','ɣ̞':'ɡ'}, FIRM=Object.fromEntries(['alveolar','velar'].map(k=>{
     const open=gapFor(places[k].at,VOICED,0);return [k,1+(open+SOFT)/(open-LIGHT)]})); // The same target for the parts of a full stop.
-  const stops={t:'alveolar',d:'alveolar',n:'alveolar',k:'velar','ɡ':'velar','ŋ':'velar','ɲ':'palatal',c:'palatal','ɟ':'palatal','ɴ':'uvular'};
+  const stops={t:'alveolar',d:'alveolar',n:'alveolar',k:'velar','ɡ':'velar','ŋ':'velar','ɲ':'palatal',c:'palatal','ɟ':'palatal','ɴ':'uvular',q:'uvular'};
   const glides={
     'ɹ':{jaw:0,root:-10,body:10,place:72,front:0,tip:14,blade:136,lip:4,extension:3},
     'j':{jaw:0,root:1,body:15,place:126,front:0,tip:0,blade:137,lip:0,extension:0},
@@ -154,10 +155,15 @@ const TractLink=(()=>{
   // `gentle` gives b d ɡ the soft target. `joined` is for one that goes on from a closure, as after a nasal.
   function segment(id,symbol,on,long,{gentle=symbol in soft,joined=false,beat=BEAT,wait=0}={}){
     symbol=soft[symbol]??symbol;
+    // An emphatic consonant is its plain partner with the root of the tongue drawn back, as in the Arabic vowels beside it.
+    if(symbol.endsWith('ˤ')){
+      const moved=Object.keys(BACK).map(taskOf);
+      return [...segment(id,symbol[0],on,long,{joined,beat,wait}).filter(g=>!moved.includes(g.task)),...Object.entries(BACK).map(([k,x])=>part(id,k,taskOf(k),toPart(k,x),on,on+long,SHARE,40))];
+    }
     const off=on+long,f=fricatives.find(f=>f.symbol===symbol),c=affricates.find(c=>c.symbol===symbol);
     if('pbm'.includes(symbol))return [part(id,'close','LC',gentle?GAP+SOFT:13,on,off)];
     if(symbol in stops){
-      const place=stops[symbol],voiced=!'tkc'.includes(symbol);
+      const place=stops[symbol],voiced=!'tkcq'.includes(symbol);
       // After l, the tip stays where it is and the sides close.
       if(gentle&&joined==='l')return [part(id,'close','S1_lateral',FIRM.alveolar,on,off),part(id,'side',BESIDE,0,on,off,1,100),...pulls(id,{place},on,off)];
       if(gentle&&joined)return [part(id,'close','S1_'+place,FIRM[place],on,off),...pulls(id,{place},on,off)];
@@ -182,7 +188,7 @@ const TractLink=(()=>{
     return affricate(id,symbol,0).map(g=>({...g,on:at(g.on),off:at(g.off)}));
   }
   // Every sound a score can hold. Saved files name a sound by its place in this list, so new ones go at the end.
-  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol),'ʔ','ʋ'];
+  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol),'ʔ','ʋ','q','tˤ','dˤ','sˤ','ðˤ','lˤ'];
   // Add pitch to a score that has none.
   function withPitch(score){
     const s=structuredClone(score);

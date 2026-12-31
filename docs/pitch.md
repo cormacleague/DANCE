@@ -69,7 +69,7 @@ So *불*, *풀*, and *뿔* differ in pitch as well as breath.
 
 ## Stress
 
-In English, German, Spanish, Portuguese, and Greek, pitch rises for the stressed syllable and then falls. A word is said alone, as a short statement. That matters: in a question or in the middle of a sentence the same syllable can have another melody, or almost none. In spontaneous English, stress hardly changed pitch in the study below.
+In English, German, Spanish, Portuguese, Greek, and Arabic, pitch rises for the stressed syllable and then falls. A word is said alone, as a short statement. That matters: in a question or in the middle of a sentence the same syllable can have another melody, or almost none. In spontaneous English, stress hardly changed pitch in the study below.
 
 Two gestures do this, both timed with the stressed vowel. The first raises pitch. The second lowers it, so its start sets the peak.
 
@@ -86,6 +86,8 @@ Two gestures do this, both timed with the stressed vowel. The first raises pitch
 - **A secondary stress before the main one** is as high as the main one, as in *information*. Eriksson & Heldner found no difference between the two overall. One after the main stress stays low (*ours*).
 - **Before the stress** pitch stays at the chosen frequency, and it starts to rise 60 ms early (*ours*). The German size is the English one (*ours*).
 - **After the stress** Portuguese vowels are too level. Barbosa and others measured a standard deviation of 1.3 semitones there, and the model gives about 0.2.
+
+**Arabic** pitch rises on the stressed syllable and falls after it. In Egyptian Arabic almost every content word has such a rise (Hellmuth [2007](https://eprints.whiterose.ac.uk/43996/)). Hellmuth ([2006](https://www.sfb632.uni-potsdam.de/downloads/publications/D2_Hellmuth%202006.pdf), Figure 4) measured the range within a word for six speakers. Read by eye, their means run from about 1.5 to 6 semitones in words under contrast, with an average near 3.7. The model gives about 3.7. That was fitted. The time of the peak, late in the stressed syllable, is *ours*.
 
 **Turkish** pitch rises on the stressed syllable. Pycha ([2006](https://linguistics.berkeley.edu/phonlab/documents/2006/Pycha_UCPLAR2006.pdf)) recorded five speakers. With stress on the last syllable, its peak was 17% above the vowel before, or 2.7 semitones, and pitch stayed nearly level to the end. With earlier stress the difference was 36%, or 5.3 semitones, and pitch then fell sharply. The model gives 2.6 and about 5. Both were fitted. Her words stood inside a sentence. A word said alone may fall at its end, and the model leaves that out.
 
