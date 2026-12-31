@@ -45,8 +45,9 @@ const LanguageSources=(()=>{
       ['Stress','[OpenRussian](https://github.com/Badestrand/russian-dictionary), which marks it on every form of a word. WikiPron adds words that it lacks.'],
       ['Vowels','One man of 19, the only man of nine speakers, read from plots ([Padgett & Tabain 2005](https://doi.org/10.1159/000087223)). How long they last is the mean of all nine.'],
       ['Soft consonants','The tongue starts to rise about 20 ms after the lips start to close: four speakers, with sensors on the tongue ([Oh and others 2024](https://doi.org/10.16995/labphon.10185), read by eye from a plot).'],
-      ['Stops','How long they stay shut, and their voice: 14 speakers from St. Petersburg ([Ringen & Kulikov 2012](https://ojs.ung.si/index.php/JSL/article/view/238)).']],
-      ours:'The size and timing of the pitch movement, how far the back of the tongue rises in hard consonants, the hiss of soft *t* and *d*, and the lengths of all consonants but the stops.'},
+      ['Stops','How long they stay shut, and their voice: 14 speakers from St. Petersburg ([Ringen & Kulikov 2012](https://ojs.ung.si/index.php/JSL/article/view/238)).'],
+      ['Pitch','Five women saying words alone as statements ([Makarova 2007](https://cla-acl.artsci.utoronto.ca/pdfs/actes-2007/Makarova.pdf)), partly read by eye from a plot.']],
+      ours:'How far the back of the tongue rises in hard consonants, the hiss of soft *t* and *d*, and the lengths of all consonants but the stops.'},
     pl:{voice:'Standard Polish.',rows:[
       ['Sounds','Spelling rules, written by us from general descriptions such as [Polish phonology](https://en.wikipedia.org/wiki/Polish_phonology).'],
       ['Vowels','Men’s values quoted by [Balas 2009](https://doi.org/10.2478/v10015-009-0009-2). [ɔ] is from Wierzchowska 1980, quoted by [Cęcelewski & Gendrot 2025](https://doi.org/10.21437/HSCR.2025-10).'],

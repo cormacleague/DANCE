@@ -35,7 +35,11 @@ for(const c of ['p','b','m','f','v','t','d','n','s','z','k','x','ɫ'])assert(f2(
 for(const c of ['pʲ','mʲ','tʲ','sʲ']){const g=make('ˈ'+c+'a.tə','ru').run.score.gestures.filter(g=>g.id.startsWith('fri1_')),rise=g.find(g=>g.id.endsWith('_place')),close=g.find(g=>/_close$|_slit$/.test(g.id));near(rise.on-close.on,20,1,c+' rises')}
 // 6. Pitch peaks as the stressed vowel begins, and ends low.
 const peaks=['молоко','матрёшка','сегодня','дом','хорошо','большого'].map(w=>{const y=P.read(say(w)[0],'ru'),k=Math.max(0,y.findIndex(y=>y.stress===1)),{nodes,air,tune}=make(say(w)[0],'ru'),c=nodes.filter(n=>n.role==='onset'&&n.syllable===k).at(-1);
-  let on=Math.round(c.on+c.long);while(!air.can[on])on++;assert(tune[air.can.lastIndexOf(true)]<-2.8,w);return tune.indexOf(Math.max(...tune))-on});
+  let on=Math.round(c.on+c.long);while(!air.can[on])on++;assert(tune[air.can.lastIndexOf(true)]<-4.5,w);return tune.indexOf(Math.max(...tune))-on});
 assert(peaks.every(p=>p>-100&&p<40),'peaks '+peaks);
+// Words of three syllables with stress on the second, against Makarova (2007): where the peak comes in the stressed vowel, then semitones below it.
+const shape=['малина','корова','погода','минута','солома','могила'].map(w=>{const {nodes,air,tune}=make(say(w)[0],'ru'),[c2,c3]=['C2','C3'].map(id=>nodes.find(n=>n.id===id)),top=tune.indexOf(Math.max(...tune));let on=Math.round(c2.on+c2.long);while(!air.can[on])on++;
+  const off=air.spans.find(s=>s[0]>on+20)?.[0]??Math.round(c3.on+30);return [(top-on)/(off-on),...[air.can.indexOf(true),Math.round(c2.on)+20,on,off,Math.round(c3.on+c3.long),air.can.lastIndexOf(true)].map(t=>tune[t]-tune[top])]});
+[.34,-4.3,-1.93,-1,-5.26,-7.45,-9.24].forEach((x,i)=>near(mean(shape.map(s=>s[i])),x,i?.7:.12,'pitch '+i));
 const r=l=>l.map(Math.round).join('/');
 console.log('PASS Russian: '+Object.keys(list).length+' spellings, '+n+' more planned, vowels '+r(hard)+' and '+r(soft)+' ms, closures '+r(shut)+' ms, voice '+r(late)+' ms after and '+r(early)+' before the release, soft consonants, peaks '+r(peaks)+' ms from the vowel');

@@ -117,7 +117,19 @@ Two gestures do this, both timed with the stressed vowel. The first raises pitch
 
 **Polish** pitch rises on the stressed syllable and then falls. Studies reviewed by Oliver & Grice ([2003](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2003/papers/p15_2027.pdf)) agree that pitch marks the main stress. The sizes, +3 and −3 semitones, and the time of the peak are *ours*. In a word that begins with four consonants the peak is timed from the vowel.
 
-**Russian** statements rise to the stressed syllable and fall in it. In a listening test, summarized by its authors, a slow rise with its peak near the start of the stressed vowel sounded like a statement, and a late peak like a question ([University of Konstanz](https://kops.uni-konstanz.de/entities/publication/a817cd9a-3cdd-4a61-8b17-7031d967414e/full), seen only in search results). The model peaks between 82 ms before that vowel sounds and its first moment, over seven words. The sizes, +3 and −3.5 semitones, are *ours*. We found measurements in Hz only, in papers that we could not open.
+**Russian** pitch rises to the stressed syllable and falls from it. Makarova ([2007](https://cla-acl.artsci.utoronto.ca/pdfs/actes-2007/Makarova.pdf)) recorded five women saying 22 words of three syllables, each with its stress on the second, alone and as statements. The model says six such words, as *малина*. All pitches are semitones below the peak.
+
+| | Measured | Model |
+| --- | --- | --- |
+| Where the peak comes in the stressed vowel (0 is its start, 1 its end) | 0.34 | 0.28 |
+| Start of the word | −4.3 | −4.4 |
+| Start of the second consonant | −1.9 | −2.3 |
+| Start of the stressed vowel | −1.0 | −0.4 |
+| End of the stressed vowel | −5.3 | −4.7 |
+| Start of the last vowel | −7.5 | −7.4 |
+| End of the word | −9.2 | −9.7 |
+
+This is a fit, not a prediction. The peak (266 Hz) and the two values from the end of the stressed vowel to the start of the last are given in the text. The others are read by eye from Figure 2. The highest and lowest targets are +5.5 and −5.5 semitones. The peak also moved from speaker to speaker, from before the stressed syllable to halfway through its vowel. Questions peak near the end of that vowel, and exclamations go higher. The model says statements only. In a word of one syllable, or with the stress on the first, less of the rise can be heard (*ours*).
 
 **Georgian** pitch rises on the first syllable and falls to the end. In words said alone, one speaker had a peak there, 2.64 semitones up on average (Selmer 1935, as cited by Borise [2019](https://lnborise.github.io/assets/Borise_PDA_GeorgianStress.pdf)). The model gives 2.62 over six words, which is a fit. The last fall is low in statements (Vicenik & Jun 2014, as cited by Borise), and its size, −3, is *ours*. Inside a sentence Georgian sounds different: most words start low and end high. The model does not do sentences in Georgian.
 
