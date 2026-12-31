@@ -6,7 +6,7 @@ const Pronounce=(()=>{
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
   // Prenasalized stops, stops with slack voice, implosives and clicks. ᵐb is one closure whose first part is nasal.
   const clicks=['ǀ','ǃ','ǁ'].flatMap(c=>['ᵑk͡'+c+'ʼ','k͡'+c+'ʰ','k͡'+c,'ɡ͡'+c+'ʱ','ŋ͡'+c+'ʱ','ŋ͡'+c,c]);
-  const consonants=[...clicks,'ᵐpʼ','ᵐb','ⁿt͡sʼ','ⁿt͡ʃʼ','ⁿt͡ɬʼ','ⁿtʼ','ⁿd͡ʒ','ⁿd͡ɮ','ⁿd','ⁿz','ᶮcʼ','ᶮɟ','ᵑkʼ','ᵑɡ','ᶬv','d͡ʒʱ','bʱ','dʱ','ɡʱ','ɟʱ','qʰ','p͡f','k͡p','ɡ͡b','t͡sʼ','t͡ʃʼ','t͡ɬʼ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡ɬʰ','t͡ɬ','d͡ɮ','β̞','ð̞','ɣ̞','ɰ̃','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡ɕʰ','tˤ','dˤ','sˤ','ðˤ','lˤ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','t͡ɕ','d͡ʑ','pʰ','tʰ','kʰ','cʰ',...'ɓɗʄɠpbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟɕʑɴʔʋqɬɮ'];
+  const consonants=[...clicks,'ɕː','ɫ',...['p','b','t','d','k','ɡ','m','n','f','v','s','z','x','ɣ','l','r'].map(c=>c+'ʲ'),'ᵐpʼ','ᵐb','ⁿt͡sʼ','ⁿt͡ʃʼ','ⁿt͡ɬʼ','ⁿtʼ','ⁿd͡ʒ','ⁿd͡ɮ','ⁿd','ⁿz','ᶮcʼ','ᶮɟ','ᵑkʼ','ᵑɡ','ᶬv','d͡ʒʱ','bʱ','dʱ','ɡʱ','ɟʱ','qʰ','p͡f','k͡p','ɡ͡b','t͡sʼ','t͡ʃʼ','t͡ɬʼ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡ɬʰ','t͡ɬ','d͡ɮ','β̞','ð̞','ɣ̞','ɰ̃','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡ɕʰ','tˤ','dˤ','sˤ','ðˤ','lˤ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','t͡ɕ','d͡ʑ','pʰ','tʰ','kʰ','cʰ',...'ɓɗʄɠpbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟɕʑɴʔʋqɬɮ'];
   // Written without a mark, these count as one vowel that glides. Any vowel can also carry the mark ̯ on its second part.
   const pairs=['aɪ','aʊ','ɔɪ','eɪ','oʊ'], GLIDE='\u032f', NASAL='\u0303', QUIET='\u0325', LONG='ː', DROP='ꜜ';
   // Tense and unreleased consonants, and consonants that serve as a vowel. Tone letters run from 1, low, to 5, high.
@@ -47,6 +47,9 @@ const Pronounce=(()=>{
     // uvular of its own kind, as in *tʼqʼ* (ours). Other groups are split before their last such pair.
     if(lang==='ka'){const pair=(a,b,x,y)=>/^[lɾvf]$/.test(b)&&!/^[lɾvfmn]$/.test(a)||/^([ptbd]|[td]͡.)$/.test(a)&&/^[kɡqxɣ]$/.test(b)&&(/ʼ$/.test(x)?/ʼ$/.test(y):/^[bd]/.test(a)?/^[ɡɣ]$/.test(b):!/ʼ$/.test(y)&&!/^[ɡɣ]$/.test(b));
       return s.slice(1).every((b,i)=>pair(s[i],b,list[i],list[i+1]))}
+    // Russian syllables prefer to be open. A pair inside a word stays together if it grows more open, or begins with s, z or their like (ours).
+    if(lang==='ru'){const open=c=>/^j/.test(c)?4:/^[lɫr]/.test(c)?3:/^[mn]/.test(c)?2:/^v/.test(c)?1.5:1;
+      return s.length<3&&s.every((c,i)=>!i||c!==s[i-1]&&!(s[i-1]==='t'&&/^t͡/.test(c))&&(open(c)>open(s[i-1])||open(c)===1&&/^[szʂʐɕfx]/.test(s[i-1])&&open(s[i-1])===1))}
     if(lang==='fr')s=s.map(c=>c==='χ'?'ʁ':c);
     if(lang==='el'&&s.length>1){
       // A palatal that comes from i, as in [matça], can follow any beginning.
@@ -97,7 +100,7 @@ const Pronounce=(()=>{
       }
       const own=(lang==='zh'?[...hums,'ɚ']:lang==='ko'?seoul:lang==='th'?siam:[]).find(c=>s.startsWith(c.normalize('NFD')));
       const c=own??hummed(s)??consonants.find(c=>s.startsWith(c.normalize('NFD')))??vowels.find(v=>s.startsWith(v));
-      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|tr|fi|ar|it|nv|mi|xh|th)$/.test(lang)?'The mark ː goes after a vowel':'Length marks work only in Arabic, German, Italian, Māori, Navajo, Turkish, Finnish, Estonian, Thai, Xhosa, and Japanese for now, and pitch marks only in Japanese');
+      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|tr|fi|ar|it|nv|mi|xh|th)$/.test(lang)?'The mark ː goes after a vowel':lang==='ru'?'Russian has one long consonant, ɕː. Write others twice':'Length marks work only in Arabic, German, Italian, Māori, Navajo, Turkish, Finnish, Estonian, Thai, Xhosa, and Japanese for now, and pitch marks only in Japanese');
       if(c==='ɰ̃'.normalize('NFC')&&lang!=='ja')fail('No gestures yet for “ɰ̃” outside Japanese');
       if(!c)fail('No gestures yet for “'+s.match(/^.\p{M}*/u)[0]+'”');
       s=s.slice(c.normalize('NFD').length);
@@ -1262,6 +1265,141 @@ const Pronounce=(()=>{
     }
     return list.map(t=>({ipa:write(read(say(t),'th')),label:'',joined}));
   }
+  // --- Russian -------------------------------------------------------------------------------------------------
+  // The spelling shows every sound except stress, ё written as е, and consonants that stay hard before е in loans. Those come from a list.
+  const RUSSIAN={б:'b',в:'v',г:'ɡ',д:'d',ж:'ʐ',з:'z',й:'j',к:'k',л:'l',м:'m',н:'n',п:'p',р:'r',с:'s',т:'t',ф:'f',х:'x',ц:'t͡s',ч:'t͡ɕ',ш:'ʂ',щ:'ɕː'},
+    YER='ь', PAL='ʲ', RUS_PAIRS=[['b','p'],['d','t'],['ɡ','k'],['v','f'],['z','s'],['ʐ','ʂ'],['ɣ','x'],['d͡z','t͡s'],['d͡ʑ','t͡ɕ'],['ɖ͡ʐ','ʈ͡ʂ']],
+    softens=s=>/^[bvɡdzklmnprstfxɣ]$/.test(s),
+    deaf=s=>RUS_PAIRS.find(p=>p[0]===s)?.[1]??s, loudRu=s=>RUS_PAIRS.find(p=>p[1]===s)?.[0]??s,
+    noise=s=>s==='ɕː'||RUS_PAIRS.some(p=>p.includes(s));
+  // `main` is the number of the stressed vowel from 0, and `hard` those е that leave the consonant before them hard.
+  function russianIpa(word,main,hard=[]){
+    // Spellings that say something else.
+    let w=word;
+    const swap=(a,b)=>{w=w.replace(a,b)};
+    swap(/^(ни|кое-)?что(?=$|бы$|б$|-)/,(m,p)=>(p??'')+'што'+m.slice((p??'').length+3));
+    swap(/(коне|ску|наро|яи|скворе|пустя|пра|горчи)ч(?=н)/,(m,p)=>/^(пра|пустя)$/.test(p)&&!/^(праче|пустячн)/.test(m+w.slice(w.indexOf(m)+m.length))?m:p+'ш');
+    if(!/(^|[^а-я])(мно|стро|доро|убо|поло|отло|стро|немно|недоро|пого|лого|пологого)го$|^(мно|немно|стро|доро|недоро|убо|поло|отло|нестро|задоро|втридоро|настро|ого|лого|эго|танго|манго|динго|фламинго|инкогнито|сого|того)го$|^(ого|лего|эго|лого|альтер-эго|сиего|индиго|карго|эмбарго|арго|танго|манго|динго|бинго|фламинго|гринго|его-го|чикаго|сантьяго|диего|лумбаго|вертиго|виго|того-сего)$/.test(w))swap(/([оеё])го(ся)?$/,'$1во$2');
+    swap(/^(сегодня|сегодняшн|итого)/,m=>m.replace('г','в'));
+    swap(/(лё|ле|мя)г(?=к|ч)/,'$1х');
+    swap(/^(бог)$/,'бох');
+    swap(/ст(?=н|л(?!ь?[еёа]?т?ь?$)л)/,'с');swap(/стн/,'сн');swap(/здн/,'зн');swap(/рдц/,'рц');swap(/рдч/,'рч');swap(/лнц/,'нц');swap(/([ну])вств/,'$1ств');swap(/равств/,'раств');swap(/нтск/,'нск');swap(/ндск/,'нск');swap(/стск/,'сск');swap(/(нт|нд)г/,'нг');swap(/стл(?=ив|ат)/,'сл');swap(/счаст/,'щаст');
+    swap(/ться$/,'цца');swap(/тся$/,'цца');swap(/лся$/,'лса');
+    // Letters to sounds. Vowels keep what comes before them: soft, hard or [j].
+    const out=[];let v=-1;
+    const HARD_V={а:'a',о:'o',у:'u',ы:'ɨ',э:'ɛ',и:'i',е:'e',ё:'o',ю:'u',я:'a'};
+    for(let i=0;i<w.length;i++){
+      const c=w[i],last=out.at(-1);
+      if(c==='-')continue;
+      if(c===YER){if(last&&softens(last.s)&&!(/^[bpvfm]$/.test(last.s)&&w[i+1]))last.soft=true;if(last)last.yer=true;continue}
+      if(c==='ъ'){if(last)last.yer=true;continue}
+      if(!(c in HARD_V)){out.push({s:RUSSIAN[c]??fail('“'+c+'” is not a Russian letter')});continue}
+      v++;let q=HARD_V[c];
+      const open=!last||last.v||last.yer||w[i-1]==='-';
+      if(/[еёюя]/.test(c)){
+        if(open)out.push({s:'j'});
+        else if(softens(last.s)&&!(c==='е'&&hard.includes(v)))last.soft=true;
+        else if(c==='е'&&!/^(t͡ɕ|ɕː|j)$/.test(last.s))q='ɛ';
+      }else if(c==='и'){
+        if(last&&last.yer&&w[i-1]===YER)out.push({s:'j'});
+        else if(last&&!last.v&&!last.yer&&softens(last.s))last.soft=true;
+        else if(last&&/^(ʐ|ʂ|t͡s)$/.test(last.s)||last?.yer)q='ɨ';
+      }else if(c==='о'&&last?.yer)out.push({s:'j'});
+      out.push({v:true,q,n:v,letter:c});
+    }
+    if(v<0)fail('A word needs a vowel');
+    main=Math.min(main,v);
+    // Neighbours. Repeated passes from the end, since each consonant follows the next one.
+    const cons=i=>out[i]&&!out[i].v?out[i]:null;
+    const merge=(i,s,twice)=>out.splice(i,2,...(twice?[{s},{s}]:[{s}]));
+    for(let i=out.length-2;i>=0;i--){
+      const a=cons(i),b=cons(i+1);if(!a||!b)continue;
+      if(/^[szʂʐ]$/.test(a.s)&&!a.soft&&(b.s==='t͡ɕ'||b.s==='ɕː'))merge(i,'ɕː');
+      else if(/^[sz]$/.test(a.s)&&/^[ʂʐ]$/.test(b.s))a.s=b.s;
+      else if(/^[td]$/.test(a.s)&&b.s==='t͡ɕ')a.s='t',a.soft=false;
+      else if(/^[td]$/.test(a.s)&&!a.yer&&b.s==='s'&&!b.soft)merge(i,'t͡s');
+      else if(/^(t|d|t͡ɕ)$/.test(a.s)&&b.s==='ʂ'||/^[td]$/.test(a.s)&&b.s==='ʐ')merge(i,b.s==='ʂ'?'ʈ͡ʂ':'ɖ͡ʐ');
+      else if(/^[td]$/.test(a.s)&&b.s==='t͡s')a.s='t',a.soft=false;
+      else if(a.s==='t͡s'&&b.s==='t͡s')a.s='t';
+    }
+    // A long consonant is short beside another one and at the end of a word (Yanushevskaya & Bunčić 2015 for the first).
+    for(let i=out.length-2;i>=0;i--){const a=cons(i),b=cons(i+1);if(a&&b&&a.s===b.s&&(!out[i+2]||cons(i+2)||cons(i-1))){b.soft||=a.soft;out.splice(i,1)}}
+    // Voice: the last stop or fricative of a run decides, except v, which follows without deciding. The end of a word has none.
+    for(let i=out.length-1;i>=0;i--){
+      const a=cons(i);if(!a||!noise(a.s))continue;
+      const b=cons(i+1);
+      if(!out[i+1])a.s=deaf(a.s);
+      else if(b&&noise(b.s)&&(b.s!=='v'))a.s=b.s===deaf(b.s)||b.s==='ɕː'?deaf(a.s):loudRu(a.s);
+      else if(b&&b.s==='v'&&cons(i+2)&&noise(cons(i+2).s)&&cons(i+2).s===deaf(cons(i+2).s))a.s=deaf(a.s);
+    }
+    // Softness spreads back among consonants made with the tip of the tongue.
+    for(let i=out.length-2;i>=0;i--){
+      const a=cons(i),b=cons(i+1);if(!a||!b||a.soft)continue;
+      if(/^[sz]$/.test(a.s)&&b.soft&&/^[tdnsz]$/.test(b.s)||a.s==='n'&&b.soft&&/^[tdn]$/.test(b.s)||/^[td]$/.test(a.s)&&b.soft&&/^[ntd]$/.test(b.s)||a.s==='n'&&/^(t͡ɕ|ɕː)$/.test(b.s))a.soft=true;
+      else if(b.soft&&a.s===b.s&&softens(a.s))a.soft=true;
+    }
+    // Vowels. Without stress only [ɪ ɨ ʊ ɐ ə] are left. [ɐ] stands right before the stress, at the start of a word and before another vowel.
+    const soft=t=>!!t&&(t.soft||/^(j|t͡ɕ|ɕː|d͡ʑ)$/.test(t.s));
+    const tokens=out.map((t,i)=>{
+      if(!t.v)return {s:t.s==='l'&&!t.soft?'ɫ':t.s+(t.soft?PAL:'')};
+      const before=cons(i-1),after=cons(i+1),near=soft(before),between=near&&soft(after);let s=t.q;
+      if(t.n===main||t.letter==='ё'){
+        if(near)s=s==='o'?'ɵ':between?{a:'æ',u:'ʉ'}[s]??s:s;
+        if(s==='e'&&!near&&before||s==='e'&&!before)s='ɛ';
+        return {s,stress:t.n===main?1:2};
+      }
+      const end=!out[i+1],late=t.n>main,dark=x=>!!x?.v&&/^[ao]$/.test(x.q)&&x.n!==main;
+      if(s==='u')s=between?'ʉ':'ʊ';
+      // The endings -я, -ям, -ями, -ях and -ят keep a vowel like [ə] after a soft consonant.
+      else if(near)s=late&&(/[ая]/.test(t.letter)&&(end||t.n===v&&/^[mxt]$/.test(after?.s??'')&&!after.soft||/[ая](ми|цца)$/.test(w)&&t.n===v-1))||t.letter==='о'?'ə':'ɪ';
+      else if(s==='a'||s==='o')s=t.n===main-1||!i||!late&&(dark(out[i+1])||dark(out[i-1]))?'ɐ':/цат/.test(w)&&before?.s==='t͡s'?'ɨ':'ə';
+      else if(s==='ɛ'||s==='e')s=!before?'ɪ':end&&/([лн]н|рд|н)це$/.test(word)?'ə':'ɨ';
+      else if(s==='i')s='ɪ';
+      return {s};
+    });
+    return write(syllables(tokens,'ru'));
+  }
+  // The list holds sorted words in blocks, one to a line. Each word gives how many letters it shares with the one before, the rest of
+  // its letters, the numbers of the vowels that can be stressed, and after ! those of any е that leaves its consonant hard.
+  const RU_SMALL='абвгдеёжзийклмнопрстуфхцчшщъыьэюя-', RU_CODE='abcdefghijklmnopqrstuvwxyzABCDEFG-', RU_FIRST=72;
+  function russianEntry(word,dictionary){
+    const blocks=dictionary.blocks??=dictionary.text.split('\n'),key=[...word].map(c=>RU_CODE[RU_SMALL.indexOf(c)]).join('');
+    const headOf=b=>/^.([a-zA-G-]+)/.exec(b)[1];
+    let lo=0,hi=blocks.length-1;
+    while(lo<hi){const m=(lo+hi+1)>>1;if(headOf(blocks[m])<=key)lo=m;else hi=m-1}
+    let last='';
+    for(const [,n,rest,main,hard] of blocks[lo].matchAll(/([H-~])([a-zA-G-]*)([0-?]+)(?:!([0-?]+))?/g)){
+      last=last.slice(0,n.charCodeAt(0)-RU_FIRST)+rest;
+      if(last===key){const numbers=x=>[...x??''].map(c=>c.charCodeAt(0)-48);return {main:numbers(main),hard:numbers(hard)}}
+    }
+    return null;
+  }
+  // Every reading as {ipa, label}. The label is the spelling with its stress marked. `guess` says that the list lacks the word.
+  function russian(word,dictionary){
+    let w=word.trim().toLowerCase().normalize('NFC').replace(/[\u00b4\u02c8’]/g,"'").replace(/\u0301/g,"'");
+    const marked=w.indexOf("'");
+    if(marked>=0){if(w.indexOf("'",marked+1)>=0||!/[аеёиоуыэюя]/.test(w[marked-1]??''))fail('Put one stress mark, right after a vowel');w=w.replace("'",'')}
+    if(!/^[а-яё]+(-[а-яё]+)*$/.test(w))fail('Use Russian letters only');
+    if(/^[ьъ]/.test(w))fail('A word cannot begin with ь or ъ');
+    const vowelsIn=x=>(x.match(/[аеёиоуыэюя]/g)??[]).length,total=vowelsIn(w);
+    if(!total)fail('A word needs a vowel');
+    if(!dictionary&&total>1&&marked<0&&!w.includes('ё'))fail('The Russian dictionary did not load. Put ’ after the stressed vowel');
+    // ё is often printed as е, so those spellings are looked up too.
+    const found=[],try1=x=>{const e=dictionary&&russianEntry(x,dictionary);if(e)found.push({w:x,...e})};
+    try1(w);for(let i=0;i<w.length;i++)if(w[i]==='е')try1(w.slice(0,i)+'ё'+w.slice(i+1));
+    const label=(x,n)=>{let k=-1;return total>1?[...x].map(c=>/[аеёиоуыэюя]/.test(c)&&++k===n&&c!=='ё'?c+'\u0301':c).join(''):x!==w?x:''};
+    const all=[],put=(x,n,hard,guess)=>{const ipa=russianIpa(x,n,hard);if(!all.some(o=>o.ipa===ipa))all.push({ipa,label:label(x,n),...(guess&&{guess:true})})};
+    if(marked>=0){const n=vowelsIn(w.slice(0,marked))-1;put(w,n,found.find(f=>f.w===w)?.hard)}
+    else if(total===1&&!found.some(f=>f.w===w))put(w,0,[]);
+    if(marked<0)for(const f of found)for(const n of f.main)put(f.w,n,f.hard);
+    if(!all.length){
+      // Not listed. ё has the stress. Otherwise every vowel could, and the one before the last comes first.
+      const yo=w.split('').filter(c=>/[аеёиоуыэюя]/.test(c)).lastIndexOf('ё');
+      if(yo>=0)put(w,yo,[]);else for(const n of [total-2,...Array(total).keys()])put(w,n,[],true);
+    }
+    return all;
+  }
+  // --- End of Russian
   function korean(word){
     if(/[a-z]/i.test(word))return [...new Set(hangul(word).flatMap(korean))];
     const w=word.normalize('NFC').replace(/[\s-]+/g,'');
@@ -1319,6 +1457,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

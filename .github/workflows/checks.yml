@@ -68,6 +68,7 @@ jobs:
       - run: node tests/navajo.cjs
       - run: node tests/maori-yoruba.cjs
       - run: node tests/polish.cjs
+      - run: node tests/russian.cjs
       - run: node tests/quechua.cjs
       - run: node tests/georgian.cjs
       - run: node tests/estonian.cjs

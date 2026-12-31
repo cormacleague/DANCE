@@ -181,6 +181,11 @@ const TractLink=(()=>{
   const CHANNEL=30, HOLD=1000, SWIFT=80, BEAT=36;
   // Spanish /b d ɡ/ aim 0.5 mm past contact (Parrell 2011). Held long, they close. Between vowels they are too short to.
   const SHARE=.25, BACK={root:-6,body:10,place:74,front:10};
+  // Russian. A soft consonant is its plain partner with the body of the tongue raised toward the palate, as for [j]. That movement starts
+  // about 20 ms after the closure does, however long the closure is (Oh et al. 2024, four speakers, Figure 8 by eye), and runs on past the release (ours).
+  // A hard one is its plain partner with the back of the tongue raised (ours, after the descriptions). See docs/text.md.
+  const SOFT_SIGN='ʲ', RISE={root:1,body:15,place:126,front:0}, LATE=20, ON_PAST=25, HARD={root:0,body:13,place:88,front:3};
+  const HISSES={tʲ:['t͡s',45],dʲ:['d͡z',25]}; // The release of soft t and d hisses (Yanushevskaya & Bunčić 2015). The lengths are ours, in ms.
   const NEAR=.6, SOFT=.5, SOFT_PARTS={S2_dental:'dental',S2_velar:'velar'}, soft={'β̞':'b','ð̞':'d','ɣ̞':'ɡ'}, FIRM=Object.fromEntries(['alveolar','velar'].map(k=>{
     const open=gapFor(places[k].at,VOICED,0);return [k,1+(open+SOFT)/(open-LIGHT)]})); // The same target for the parts of a full stop.
   const stops={t:'alveolar',d:'alveolar',n:'alveolar',k:'velar','ɡ':'velar','ŋ':'velar','ɲ':'palatal',c:'palatal','ɟ':'palatal','ɴ':'uvular',q:'uvular'};
@@ -193,13 +198,31 @@ const TractLink=(()=>{
     'w':{jaw:0,root:-10,body:16,place:92,front:0,tip:0,blade:136,lip:7,extension:2},
     // The tongue of /j/ with the lips of a close rounded vowel, and the tongue of /j/ in contact behind the teeth ridge.
     'ɥ':{jaw:0,root:1,body:15,place:126,front:0,tip:0,blade:137,lip:5,extension:3},
-    'ʎ':{root:1,body:14,place:122,front:0,extension:0}
+    'ʎ':{root:1,body:14,place:122,front:0,extension:0},
+    // Russian hard and soft l. Both close at the teeth ridge (ours).
+    'ɫ':{root:-4,body:13,place:80,front:8,extension:0},
+    'lʲ':{root:1,body:14,place:122,front:0,extension:0}
   };
   const extras=['p','b','m','t','d','n','k','ɡ','ŋ','ɲ','l','ɹ','j','w','ɾ','r',...Object.keys(soft),'c','ɟ','ʎ','ɥ','ɴ'];
   // The gestures that make one sound's constriction, from `on` for `long` ms. The nose and glottis are separate.
   // `gentle` gives b d ɡ the soft target. `joined` is for one that goes on from a closure, as after a nasal.
-  function segment(id,symbol,on,long,{gentle=symbol in soft,joined=false,beat=BEAT,wait=0}={}){
+  function segment(id,symbol,on,long,{gentle=symbol in soft,joined=false,beat=BEAT,wait=0,hard=false}={}){
     symbol=soft[symbol]??symbol;
+    if(symbol.endsWith(SOFT_SIGN)&&!(symbol in glides)){
+      const plain=symbol.slice(0,-1);
+      // Soft k ɡ x are made further forward, at the palate.
+      if('kɡx'.includes(plain))return segment(id,{k:'c','ɡ':'ɟ',x:'ç'}[plain],on,long,{joined,wait});
+      const moved=Object.keys(RISE).map(taskOf),[like,hiss]=HISSES[symbol]??[];
+      let list;
+      if(like){const c=affricates.find(c=>c.symbol===like),at=t=>on+(t<=SHUT?t/SHUT*(long-hiss):long-hiss+(t-SHUT)/(c.length-SHUT)*hiss);list=affricate(id,like,0).map(g=>({...g,on:at(g.on),off:at(g.off)}))}
+      else list=segment(id,plain==='r'?'ɾ':plain,on,long,{joined,beat,wait});
+      const from=on+Math.min(LATE,long/2);
+      return [...list.filter(g=>!moved.includes(g.task)),...Object.entries(RISE).map(([k,x])=>part(id,k,taskOf(k),toPart(k,x),from,on+long+ON_PAST,HOLD,40))];
+    }
+    if(hard){
+      const moved=Object.keys(HARD).map(taskOf);
+      return [...segment(id,symbol,on,long,{joined,beat,wait}).filter(g=>!moved.includes(g.task)),...Object.entries(HARD).map(([k,x])=>part(id,k,taskOf(k),toPart(k,x),on,on+long,SHARE,40))];
+    }
     // An emphatic consonant is its plain partner with the root of the tongue drawn back, as in the Arabic vowels beside it.
     if(symbol.endsWith('ˤ')){
       const moved=Object.keys(BACK).map(taskOf);
@@ -234,7 +257,7 @@ const TractLink=(()=>{
       return [part(id,'close','S'+(+voiced)+'_'+place,2,on,off),...pulls(id,{place},on,off)];
     }
     if(symbol in glides)return [...Object.entries(glides[symbol]).map(([k,x])=>part(id,k,taskOf(k),toPart(k,x),on,off,HOLD,40)),
-      ...(symbol==='l'||symbol==='ʎ'?[part(id,'close',symbol==='l'?'S1_lateral':'S1_postalveolar',2,on,off),part(id,'side',BESIDE,1,on,off,1,100)]:[])];
+      ...(/^[lɫʎ]/.test(symbol)?[part(id,'close',symbol==='ʎ'?'S1_postalveolar':'S1_lateral',2,on,off),part(id,'side',BESIDE,1,on,off,1,100)]:[])];
     if(symbol==='ɾ')return [part(id,'close','S1_lateral',2.4,on,off,1,SWIFT)];
     // A trill is a run of light contacts. As in the chart, the beat is imposed and not caused by air.
     if(symbol==='r'){
@@ -256,7 +279,7 @@ const TractLink=(()=>{
   // The larynx of an implosive: pressed folds, and a drop that starts late, as in the consonant chart.
   const implode=(id,on,long)=>[{...part(id,'','GLW',PRESSED,on,on+long),id},{...part(id,'larynx','LARYNX',DROP,on+20,on+long+20,1,25)}];
   // Every sound a score can hold. Saved files name a sound by its place in this list, so new ones go at the end.
-  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol),'ʔ','ʋ','q','tˤ','dˤ','sˤ','ðˤ','lˤ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡sʼ','t͡ʃʼ','t͡ɬʼ','k͡p','ɡ͡b','ɓ','ɗ','ʄ','ɠ','ǀ','ǃ','ǁ'];
+  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol),'ʔ','ʋ','q','tˤ','dˤ','sˤ','ðˤ','lˤ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡sʼ','t͡ʃʼ','t͡ɬʼ','k͡p','ɡ͡b','ɓ','ɗ','ʄ','ɠ','ǀ','ǃ','ǁ','ɫ',...[...'pbmfvtdnszrlkɡx'].map(s=>s+SOFT_SIGN)];
   // Add pitch to a score that has none.
   function withPitch(score){
     const s=structuredClone(score);

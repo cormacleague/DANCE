@@ -146,6 +146,12 @@ const Vowels=(()=>{
   // Quechua vowels of five Bolivian men, from the statistical models of Holliday & Martin (2017, Tables 4 and 5), after plain stops.
   // [e] and [o] are i and u next to a uvular consonant.
   const quechua=from('Holliday & Martin 2017',[['a',[654,1514],3,4,9,96,7,3,0],['i',[385,1874],1,-7,16,119,0,2,0],['u',[408,1041],1,-5,12,85,6,4,3],['e',[515,1670],0,8,9,98,1,0,0],['o',[539,1015],5,2,14,80,3,6,2]]);
+  // Russian vowels of speaker AC, the only man of nine in Padgett & Tabain (2005, Figure 2, read from the drawing). After hard consonants
+  // [ɨ u o ɛ a] with stress, [ɐ] right before it, and [ə ʊ ɨ̞] elsewhere. After soft ones [i ʉ ɵ e æ] with stress, and [ə̟ ʊ̟] without.
+  // [ɪ] averages the e o a of syllables without stress. [ʊ̟] averages both kinds of syllable without stress.
+  const russian=from('Padgett & Tabain 2005',[['i',[289,2020],0,3,16,113,0,1,0],['ɨ',[325,1606],0,4,16,100,0,0,0],['u',[329,949],1,-6,13,84,7,6,3],['ʉ',[343,1201],1,-7,9,84,3,6,3],['o',[451,996],1,0,13,80,0,2,3],['ɵ',[490,1211],1,3,10,86,5,0,3],
+    ['ɛ',[520,1530],2,-1,16,97,3,0,0],['e',[434,1739],1,-8,14,126,0,0,0],['a',[641,1144],5,2,13,77,11,4,0],['æ',[626,1446],4,4,12,90,2,5,0],['ɐ',[602,1123],3,0,13,70,1,6,0],['ə',[539,1177],2,2,14,74,4,0,0],
+    ['ʊ',[366,1109],2,-5,10,79,7,9,2],['ʊ̟',[350,1436],1,3,9,117,2,5,3],['ɪ',[385,1681],0,8,15,104,1,1,0],['ə̟',[426,1626],0,3,16,103,3,0,0],['ɨ̞',[372,1381],2,8,16,88,0,1,0]]);
   // Thai vowels. All nine long ones in two men (Jitwiriyanont 2019, Figures 3 and 8, read by eye), averaged for i u e o a with the long vowels
   // of a third (Abramson & Ren 1990, Table I). Short vowels share these postures. [i] is as far forward as this tract goes: its second resonance is 4% low.
   const thai=from('Jitwiriyanont 2019; Abramson & Ren 1990',[['i',[312,2389],1,8,16,120,0,0,0],['ɯ',[365,1484],0,2,16,97,1,0,0],['u',[368,821],0,7,15,75,2,0,3],['e',[446,2283],3,8,16,120,0,0,0],['ɤ',[488,1477],2,7,16,103,4,5,0],
@@ -156,6 +162,6 @@ const Vowels=(()=>{
   // Georgian vowels of one man from Tbilisi, in 30 nonsense words (Shosted & Chikovani 2006, Figure 6). The centers of the ellipses, read by
   // eye. The figure gives F1 and the distance from F1 to F2.
   const georgian=from('Shosted & Chikovani 2006',[['i',[324,2134],1,1,16,122,0,0,0],['ɛ',[408,1948],0,1,15,110,1,0,0],['ɑ',[697,1242],6,-1,12,73,3,5,0],['ɔ',[482,899],5,8,14,73,3,9,2],['u',[442,1013],2,5,12,75,2,4,3]]);
-  return {MODEL,HOLD,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  return {MODEL,HOLD,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

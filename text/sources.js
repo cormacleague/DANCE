@@ -40,6 +40,13 @@ const LanguageSources=(()=>{
       ['Timing','Single and long consonants of six speakers ([Di Benedetto & De Nardis 2020](https://arxiv.org/abs/2005.06959)).'],
       ['Pitch','Time of the peak from three speakers in Pisa ([Gili Fivela 2002](https://mail.sprosig.org/sp2002/pdf/gili.pdf)).']],
       ours:'The size of the pitch movements, and vowels without stress.'},
+    ru:{voice:'Standard Russian. The vowels are those of a man from Moscow.',rows:[
+      ['Sounds','Spelling rules, written by us after [Yanushevskaya & Bunčić 2015](https://doi.org/10.1017/S0025100314000395) and compared with [WikiPron](https://github.com/CUNY-CL/wikipron), a list made from Wiktionary.'],
+      ['Stress','[OpenRussian](https://github.com/Badestrand/russian-dictionary), which marks it on every form of a word. WikiPron adds words that it lacks.'],
+      ['Vowels','One man of 19, the only man of nine speakers, read from plots ([Padgett & Tabain 2005](https://doi.org/10.1159/000087223)). How long they last is the mean of all nine.'],
+      ['Soft consonants','The tongue starts to rise about 20 ms after the lips start to close: four speakers, with sensors on the tongue ([Oh and others 2024](https://doi.org/10.16995/labphon.10185), read by eye from a plot).'],
+      ['Stops','How long they stay shut, and their voice: 14 speakers from St. Petersburg ([Ringen & Kulikov 2012](https://ojs.ung.si/index.php/JSL/article/view/238)).']],
+      ours:'The size and timing of the pitch movement, how far the back of the tongue rises in hard consonants, the hiss of soft *t* and *d*, and the lengths of all consonants but the stops.'},
     pl:{voice:'Standard Polish.',rows:[
       ['Sounds','Spelling rules, written by us from general descriptions such as [Polish phonology](https://en.wikipedia.org/wiki/Polish_phonology).'],
       ['Vowels','Men’s values quoted by [Balas 2009](https://doi.org/10.2478/v10015-009-0009-2). [ɔ] is from Wierzchowska 1980, quoted by [Cęcelewski & Gendrot 2025](https://doi.org/10.21437/HSCR.2025-10).'],
