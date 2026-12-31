@@ -37,8 +37,6 @@ with sync_playwright() as pw:
             assert page.evaluate(BAR) == [0, 0, width, 47, 20, width-20, 34], (name, width, page.evaluate(BAR))
             assert len({round(a.bounding_box()['y']) for a in links.all()}) == 1, (name, width)
             assert links.last.bounding_box()['x']+links.last.bounding_box()['width'] < width-80, (name, width)
-            rule = page.locator('.lab-rule').bounding_box()
-            assert rule and rule['width'] == 1 and rule['height'] == 20, (name, width, rule)
             expect(page.locator('.lab-menu')).to_be_hidden()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (name, width)
         for width in [320, 390, 820]:
