@@ -8,8 +8,8 @@ function soundPanel({lab,comparison,frames,flow,melody,seek,prepare,note,render,
   const choice=!voices?'':`<fieldset class="voices"><legend>Voice</legend>
     <label><input type="radio" name="voice" value="pt" checked><span>Pink Trombone</span></label>
     <label><input type="radio" name="voice" value="vtl"><span>VocalTractLab</span></label></fieldset>`;
-  panel.innerHTML=choice+`<div class="soundrow"><b>Listen</b>
-    <button type="button" id="hear">▶ Play trial</button>
+  panel.innerHTML=`<div class="soundrow"><b>Listen</b>
+    <button type="button" id="hear">▶ Play trial</button>${choice}
     <button type="button" id="compare"></button>
     <label for="pitch">F0</label><select id="pitch" aria-label="Source frequency">
     <option value="100">100 Hz</option><option selected value="135">135 Hz</option><option value="200">200 Hz</option></select>
