@@ -254,6 +254,37 @@ Eight postures serve Navajo [typed words](text.md). They are not on the chart. T
 
 This is a fit, not a prediction. One factor for every vowel is a rough stand-in for the difference between men and women. Nasal vowels use the same postures with the nose open, because we found no measurements of them.
 
+## Māori and Yoruba vowels
+
+These postures serve [typed words](text.md) and are not on the chart. The Māori references are the means of two men born about 1885 and recorded in 1948 (Maclagan and others [2004](https://nzlingsoc.org/wp-content/uploads/2024/01/TR47MaclaganEtAl.pdf), Table 3).
+
+| Māori vowel | Measured (F1, F2 in Hz) | Model |
+| --- | --- | --- |
+| iː | 319, 2122 | 319, 2115 |
+| i | 374, 1991 | 375, 1998 |
+| eː | 438, 1930 | 436, 1940 |
+| e | 456, 1740 | 455, 1740 |
+| aː | 713, 1192 | 715, 1192 |
+| a | 537, 1245 | 538, 1244 |
+| oː | 439, 874 | 439, 871 |
+| o | 435, 1009 | 435, 1009 |
+| uː | 328, 1142 | 327, 1144 |
+| u | 364, 1210 | 363, 1207 |
+
+The Yoruba references are the means of four men who speak Standard Yoruba (Przezdziecki [2005](https://zenodo.org/records/3967375)). We read each man's mean by eye from Figures 4.45 to 4.48. For one of them the text also gives F1 for *e ẹ o ọ*, and our readings agree.
+
+| Yoruba vowel | Measured (F1, F2 in Hz) | Model |
+| --- | --- | --- |
+| i | 287, 1970 | 287, 1974 |
+| e | 350, 1885 | 351, 1890 |
+| ɛ | 457, 1574 | 457, 1574 |
+| a | 603, 1193 | 602, 1191 |
+| ɔ | 472, 888 | 469, 893 |
+| o | 365, 783 | 364, 781 |
+| u | 309, 760 (*ours*) | 309, 761 |
+
+This is a fit, not a prediction. The study measured the first vowel of a word, and Standard Yoruba words do not start with [u]. Our target for it starts from four men who speak the Àkùrẹ́ dialect (Figures 4.1 to 4.4). Their mean, about 343 and 764 Hz, was lowered in F1 by the same factor by which their [i] lies above the Standard one. Nasal vowels use the oral postures with the nose open, because we found no measurements of them.
+
 ## Turkish and Finnish vowels
 
 Eight postures serve Turkish [typed words](text.md) and eight serve Finnish ones. They are not on the chart. The Turkish ones are fitted to ten men (Malkoç [2009](https://dergipark.org.tr/en/download/article-file/780177), Table 1), in short syllables read aloud.

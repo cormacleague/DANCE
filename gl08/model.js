@@ -132,6 +132,13 @@ const Vowels=(()=>{
   // so each value is divided by 1.17 (ours). Nasal vowels use the same postures with the nose open.
   const navajo=from('McDonough et al. 1993, divided by 1.17',[['iː',[269,2161],-1,6,15,119,1,1,0],['ɪ',[334,1768],0,2,16,104,0,0,0],['eː',[426,1880],2,6,16,106,0,1,0],['ɛ',[529,1724],0,1,2,121,1,3,0],
     ['oː',[417,806],4,0,16,88,9,9,3],['o',[477,1005],6,8,13,89,10,10,3],['ɑː',[685,1093],3,-5,11,70,12,5,0],['ɑ',[691,1110],3,-6,11,73,12,5,0]]);
-  return {MODEL,HOLD,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  // Māori vowels, from two men born about 1885 and recorded in 1948 (Maclagan et al. 2004, Table 3, the mean of both).
+  const maori=from('Maclagan et al. 2004',[['iː',[319,2122],-1,4,13,119,0,1,0],['i',[374,1991],-1,7,16,118,5,1,0],['eː',[438,1930],1,6,13,115,0,3,0],['e',[456,1740],1,7,13,107,0,3,0],['aː',[713,1192],3,-8,11,73,0,5,0],
+    ['a',[537,1245],0,-10,8,81,10,5,0],['oː',[439,874],4,1,13,76,11,8,3],['o',[435,1009],5,4,11,71,10,10,3],['uː',[328,1142],3,4,13,104,4,10,3],['u',[364,1210],2,8,8,89,7,6,3]]);
+  // Standard Yoruba vowels, from four men (Przezdziecki 2005, Figures 4.45 to 4.48, read by eye). [u] never starts a word there, so it was
+  // not measured. Its target comes from four men who speak the Àkùrẹ́ dialect (Figures 4.1 to 4.4), adjusted by us.
+  const yoruba=from('Przezdziecki 2005',[['i',[287,1970],-1,2,15,118,1,2,0],['e',[350,1885],1,7,16,112,0,3,0],['ɛ',[457,1574],-1,5,3,92,3,3,0],['a',[603,1193],1,-7,10,79,9,5,0],
+    ['ɔ',[472,888],5,-7,13,78,12,10,3],['o',[365,783],4,8,14,79,9,10,3],['u',[309,760],3,8,14,77,4,10,3]]);
+  return {MODEL,HOLD,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

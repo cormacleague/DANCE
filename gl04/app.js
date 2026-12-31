@@ -126,6 +126,8 @@ const languages={
   tr:{name:'Turkish',demo:'kırmızı',shows:'All three vowels are [ɯ], because vowels in a word tend to agree. The stress comes last, and pitch stays high to the end.',from:'from Turkish spelling, in an Istanbul accent.',look:w=>Pronounce.turkish(w)},
   fi:{name:'Finnish',demo:'kaappikello',shows:'Vowels and consonants are short or long. Here [ɑː], [pp], and [ll] are long, and [i], [e], and [k] are short.',from:'from Finnish spelling.',look:w=>Pronounce.finnish(w)},
   nv:{name:'Navajo',demo:'yáʼátʼééh',shows:'It is a greeting. [tʼ] is an ejective. The vocal folds shut and the larynx rises, which squeezes the air behind the tongue. Every syllable has a high tone.',from:'from Navajo (Diné Bizaad) spelling.',look:w=>Pronounce.navajo(w)},
+  mi:{name:'Māori',demo:'whanaungatanga',shows:'It means “kinship.” Every syllable ends in a vowel, and [ŋ] starts two of them. The stressed vowel glides, [au̯].',from:'from Māori spelling.',look:w=>Pronounce.maori(w)},
+  yo:{name:'Yoruba',demo:'ìgbàgbọ́',shows:'It means “belief.” In [ɡ͡b] the lips and the back of the tongue close at the same time. The tones are low, low, and high.',from:'from Yoruba spelling.',look:w=>Pronounce.yoruba(w)},
   ko:{name:'Korean',demo:'떡볶이',shows:'All three syllables begin with a tense consonant, marked ͈ , with almost no breath. The k in the middle is held shut and never released.',from:'from Korean spelling, in a Seoul accent.',look:w=>Pronounce.korean(w)}
 };
 const typedWords={}; // The last word typed in each language.
