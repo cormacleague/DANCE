@@ -20,6 +20,8 @@ const Motion=(()=>{
   #scene{max-height:310px}#screen{position:relative;cursor:crosshair;touch-action:pan-y}
   #screen svg,#heat{width:100%;height:auto}
   #needle{position:absolute;top:0;bottom:0;border-left:2px solid var(--ink);pointer-events:none}
+  #solid{display:block;width:100%;max-width:440px;margin:auto;cursor:grab;touch-action:pan-y;border-radius:8px}#solid:active{cursor:grabbing}
+  #solid:focus-visible{outline:3px solid var(--accent);outline-offset:2px}#slice{max-width:440px;margin:auto}#cutRead{font-weight:650}
   #motionRead{color:var(--accent);font-weight:700;font-size:19px}
   #scopeLegend button{font-size:12px;padding:5px 8px}i{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%}
   #scopeLegend{margin:4px 0;gap:5px}.end{margin-left:auto}
@@ -35,6 +37,10 @@ const Motion=(()=>{
   </div>
   <div class="dual">
   <div class="box"><svg id="scene" viewBox="0 0 400 282" role="img" aria-label="Articulator positions"></svg>
+  <div id="space" hidden><div class="row" id="angles" role="group" aria-label="View from"></div>
+  <canvas id="solid" width="800" height="564" tabindex="0" role="application" aria-label="Airway in 3D. Drag it, or use the arrow keys, to turn it."></canvas>
+  <div class="row"><label for="cut">Slice</label><input type="range" id="cut" step="1" aria-label="Slice position along the wall in millimeters"></div>
+  <svg id="slice" viewBox="0 0 400 128" role="img"></svg><small id="cutRead"></small></div>
   <small id="scale"></small></div>
   <div class="box"><div class="row"><select id="sensor" aria-label="Channel"></select><select id="metric" aria-label="Quantity"></select></div>
   <div id="motionRead"></div><div id="screen"><svg id="motionTrace" viewBox="0 0 540 166" role="img" aria-label="Kinematic trace"></svg><canvas id="heat" width="540" height="166" hidden></canvas><div id="needle"></div></div>
@@ -50,7 +56,7 @@ const Motion=(()=>{
   // Page styles stop at the shadow root, so the high-contrast rules are loaded again here.
   const strong=()=>panel.classList.toggle('contrast',!!document.documentElement.dataset.theme?.startsWith('contrast'));
   root.prepend(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'../contrast.css?v=5'}));strong();
-  window.addEventListener('dance-theme',()=>{strong();if(d&&panel.open&&!$('heat').hidden)heatmap()});
+  window.addEventListener('dance-theme',()=>{strong();if(d&&panel.open){if(!$('heat').hidden)heatmap();if(solid())spatial()}});
   // An embedded viewer starts closed and follows the page's own playback controls.
   if(host.hasAttribute('data-closed'))panel.open=false;
   if(host.hasAttribute('data-embedded')){panel.open=false;$('transport').hidden=true}
@@ -66,7 +72,42 @@ const Motion=(()=>{
   const dot=(a,color,r=5,stroke='var(--bg)')=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'" fill="'+color+'" stroke="'+stroke+'" stroke-width="1.8"/>';
   const poly=(pts,color,width=2,dash='')=>'<polyline fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'" points="'+pts.join(' ')+'"/>';
   const compare=()=>d.reference&&$('ref').checked;
+  // The 3D view needs a tract outline with wall positions, and the script that draws it.
+  const outlineOf=f=>f.outline||d.outline?.(f);
+  const solid=()=>$('mode').value==='solid';
+  let yaw=35,pitch=25,cut=117;
+  function space(){
+    const f=d.frames[idx],ref=compare()&&d.reference[idx],o=outlineOf(f),style=getComputedStyle(panel),marks=[];
+    // Canvas does not read CSS variables.
+    const ink=c=>{const [,name,other]=/^var\((--[\w-]+)(?:,(.+))?\)$/.exec(c)??[];return name?style.getPropertyValue(name).trim()||other||'#888':c};
+    for(const [text,i] of [['Glottis',0],['Lips',o.wall.length-1]])
+      marks.push({text,at:[...o.lower[i],0],color:'var(--mute)',dx:10,dy:i?30:18});
+    // The chosen channel comes last, on top, but its label has first claim on the space.
+    const chosen=$('sensor').value,order=[...active.filter(k=>k!==chosen),...active.filter(k=>k===chosen)];
+    for(const k of order){
+      const at=f.points[k],color=colors[k],from=d.frames[0].points[k];
+      if(ref)marks.push({at:ref.points[k],color,r:8});
+      if($('vector').checked)marks.push({line:[from,at],color,width:2,dash:[3,3]},{at:from,color,r:3});
+      if($('trail').checked)marks.push({line:d.frames.slice(Math.max(0,idx-Math.ceil(100/d.dt)),idx+1).map(r=>r.points[k]),color,width:3});
+      marks.push({at,color:'var(--bg)',fill:color,r:k===chosen?7:5});
+    }
+    for(const k of order.reverse())marks.push({text:k,at:f.points[k],color:'var(--ink)',dx:9,dy:-8});
+    const s=MotionSolid.draw($('solid'),o,{yaw,pitch,slice:cut,ink,marks,strong:panel.classList.contains('contrast')});
+    for(const b of $('angles').children)b.setAttribute('aria-pressed',yaw===+b.dataset.yaw&&pitch===+b.dataset.pitch);
+    // The slice at true proportions, 3.2 units to the millimeter, with the upper wall at the top.
+    const size=3.2,edge=MotionSolid.ring(s.wall,s.gap,o.protrusion,96).map(([t,z])=>[200+size*z,58+size*(t-s.gap/2)]);
+    $('slice').innerHTML='<path d="M'+edge.join(' L')+'Z" fill="var(--air)" stroke="var(--target,#c98523)" stroke-width="3"/>'+
+      line([12,116],[12+10*size,116],'var(--mute)',3)+label(50,120,'10 mm',13);
+    const words=s.region+' · '+(s.gap<.005?'closed':'gap '+s.gap.toFixed(1)+' mm · width '+s.width.toFixed(1)+' mm · area '+s.area.toFixed(0)+' mm²');
+    $('cutRead').textContent=words;$('slice').setAttribute('aria-label','Cross section. '+words);
+  }
+  function turn(a,b){
+    yaw=((a+180)%360+360)%360-180;pitch=Math.max(-90,Math.min(90,b));
+    if(d&&solid())space();
+  }
   function spatial(){
+    $('scene').toggleAttribute('hidden',solid());$('space').hidden=!solid();
+    if(solid()){space();return}
     const f=d.frames[idx],ref=compare()&&d.reference[idx],scene=$('scene');
     let s='';
     if(d.scalar){
@@ -92,7 +133,7 @@ const Motion=(()=>{
       if(y>=14&&y<=260)s+=line([25,y],[387,y])+(grid?label(1,y+4,+b.toFixed(3),11):'');
     }
     if(!grid){
-      const outline=f.outline||d.outline?.(f);
+      const outline=outlineOf(f);
       const roof=outline?.upper||[[0,0],[0,48],[3,64],[12,78],[25,87],[42,90],[102,90]];
       const floor=outline?.lower||[[8,0],[15,48],[23,65],[35,73],[52,74],f.points.TT||[74,79],[82,79],f.points.LL];
       const u=roof.map(xy),l=floor.map(xy);
@@ -193,7 +234,7 @@ const gray=Math.round(255*(dark?v:1-v));
     $('sensor').disabled=$('mode').value==='audio';
     options('metric',task?[['task','Task coordinate']]:$('mode').value==='audio'?[['audio','Waveform + spectrum']]:
       [['y',d.scalar?'Distance':'Vertical Y'],...d.scalar?[]:[['x','Horizontal X']],...d.step?[]:[['speed','Speed'],['acc','Acceleration magnitude']]]);
-    $('scale').textContent=d.scalar?'Independent scales · rings mark observed means':
+    $('scale').textContent=solid()?'Drag to turn. Widths follow from the area formulas and assume equal sides and a flat tongue. Air passing beside the tongue, as in l, is not drawn.':d.scalar?'Independent scales · rings mark observed means':
       'Grid '+limits.spacing+' mm · anterior → · superior ↑'+(compare()?' · rings show comparison':'');
     graph();paint();
   }
@@ -275,6 +316,7 @@ const gray=Math.round(255*(dark?v:1-v));
       }
     }
     const modes=d.scalar?[['rails','Posture distances']]:d.imported?[['grid','EMA coordinates']]:[['anatomy','Anatomical guide'],['grid','EMA-style points']];
+    if(typeof MotionSolid!=='undefined'&&outlineOf(d.frames[0])?.wall)modes.push(['solid','Airway in 3D']);
     if(Object.keys(d.frames[0].tasks||{}).length)modes.push(['tasks','Tasks']);
     if(d.audio)modes.push(['audio','Acoustics']);
     options('mode',modes);
@@ -308,6 +350,23 @@ const gray=Math.round(255*(dark?v:1-v));
   $('back').onclick=()=>manual(idx-1);$('next').onclick=()=>manual(idx+1);
   $('scrub').oninput=()=>manual(+$('scrub').value);
   for(const id of ['mode','sensor','metric','ref','vector','trail'])$(id).onchange=refresh;
+  if(typeof MotionSolid!=='undefined'){
+    [$('cut').min,$('cut').max]=MotionSolid.REACH;$('cut').value=cut;
+    $('cut').oninput=()=>{cut=+$('cut').value;space()};
+    $('angles').append(...Object.values(MotionSolid.views).map(([name,a,b])=>{
+      const button=Object.assign(document.createElement('button'),{textContent:name,onclick:()=>turn(a,b)});
+      button.dataset.yaw=a;button.dataset.pitch=b;return button;
+    }));
+    let from;
+    $('solid').onpointerdown=e=>{$('solid').setPointerCapture(e.pointerId);from=[e.clientX,e.clientY,yaw,pitch]};
+    $('solid').onpointermove=e=>{
+      if($('solid').hasPointerCapture(e.pointerId))turn(from[2]-.5*(e.clientX-from[0]),from[3]+.5*(e.clientY-from[1]));
+    };
+    $('solid').onkeydown=e=>{
+      const step={ArrowLeft:[10,0],ArrowRight:[-10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];
+      if(step){e.preventDefault();turn(yaw+step[0],pitch+step[1])}
+    };
+  }
   panel.ontoggle=()=>{if(panel.open){arrive();paint()}else stop()};
   const scrub=e=>{
     const b=$('screen').getBoundingClientRect();manual((e.clientX-b.left)/b.width*(d.frames.length-1));

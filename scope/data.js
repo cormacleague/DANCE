@@ -21,8 +21,9 @@ const MotionData=(()=>{
     }
     return points;
   }
-  function contours(rows){
-    return {upper:rows.map(r=>[r.x,-r.y]),lower:rows.map(r=>[r.lx,-r.ly])};
+  // Wall positions and protrusion let the 3D view find the width of each section.
+  function contours(rows,protrusion=0){
+    return {upper:rows.map(r=>[r.x,-r.y]),lower:rows.map(r=>[r.lx,-r.ly]),wall:rows.map(r=>r.wall??r.s),protrusion};
   }
   function timing(trial,ref,end){
     const series=m=>Array.from({length:end+1},(_,t)=>{
@@ -43,7 +44,7 @@ const MotionData=(()=>{
   function tractFrame(g,shape,q){
       const points=surface(shape.rows),j=g.rotate(86,-68,q.jaw);
       points.JAW=[j.x,-j.y];
-      return {points,outline:contours(shape.rows),tasks:{aperture:shape.rows.at(-1).gap,minimum:shape.tightest.gap}};
+      return {points,outline:contours(shape.rows,(q.extension??0)*g.dx),tasks:{aperture:shape.rows.at(-1).gap,minimum:shape.tightest.gap}};
   }
   function movingWord(g,run){
     const baseline=tractFrame(g,run.rest,{jaw:0});
@@ -68,9 +69,9 @@ const MotionData=(()=>{
       return {points,gap,tasks:{lip:r.lip,tip:r.tip,body:r.body,aperture:gap.at(-1)},
         command:{lip:r.lipTarget,tip:r.tipTarget,body:r.bodyTarget}};
     }
-    const upper=contours(base).upper;
+    const {upper,wall,protrusion}=contours(base);
     return {frames:rows.map(frame),reference:baseline?.map(frame),compare:'Opened score',name,
-      outline:f=>({upper,lower:base.map((b,i)=>[b.x+b.nx*f.gap[i],-b.y-b.ny*f.gap[i]])}),
+      outline:f=>({upper,wall,protrusion,lower:base.map((b,i)=>[b.x+b.nx*f.gap[i],-b.y-b.ny*f.gap[i]])}),
       note:'Surface samples at fixed tract stations. The upper wall stays fixed. Lip narrowing moves the lower surface only. Score targets appear in Tasks.'};
   }
   function setting(run,people){
