@@ -66,7 +66,7 @@ const file=(box,body,extra=dusk)=>`<svg xmlns="http://www.w3.org/2000/svg" viewB
 const icon=tract({line:12,stem:18,dot:13,ring:4,gap:27});
 const mark=`<svg class="logo" viewBox="${DBOX}" aria-hidden="true">${tract({line:8.5,stem:14,dot:11,ring:3.5,gap:20})}</svg>`; // About 31 px tall.
 const large=`<svg class="mark" viewBox="${DBOX}" aria-hidden="true">${tract()}</svg>`;
-const signature=`<svg class="signature" viewBox="${TBOX}" aria-hidden="true">${tongue({lines:4,thin:2.6,bold:8,wall:8,move:true})}</svg>`; // About 34 px tall.
+const signature=`<svg class="signature" viewBox="${TBOX}" aria-hidden="true">${tongue({lines:4,thin:2.6,bold:8,wall:8})}</svg>`; // About 34 px tall.
 const picture=`<svg viewBox="${SBOX}" aria-hidden="true">${settling()}</svg>`;
 module.exports={tract,tongue,settling,TBOX,phase,K,START,DBOX,SBOX};
 if(require.main===module){
@@ -88,7 +88,7 @@ if(require.main===module){
   between('nav.js','/*logo*/','/*end*/',"'"+mark+"'");
   between('index.html','<!--logo-->','<!--end-->',large);
   between('nav.js','/*settling*/','/*end*/',"'"+picture.replace('<svg','<svg class="settling"')+"'");
-  between('index.html','<!--tongue-->','<!--end-->',`<svg viewBox="${TBOX}" aria-hidden="true">${tongue()}</svg>`);
+  between('index.html','<!--tongue-->','<!--end-->',`<svg viewBox="${TBOX}" aria-hidden="true">${tongue({move:true})}</svg>`);
   between('index.html','<!--settling-->','<!--end-->',picture);
   // The closed form must solve the coupling equation.
   for(let t=0;t<25;t+=.5){
