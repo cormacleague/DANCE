@@ -113,24 +113,33 @@ with sync_playwright() as pw:
         page.goto(url('')+'#'+part)
         expect(page.locator('#'+part)).to_be_in_viewport()
 
-    # The tongue moves once, then rests as drawn. With reduced motion it never moves.
-    shape = '() => {const p = document.querySelector(".signature animate").parentNode; return getComputedStyle(p).d}'
-    page.goto(url('gl03'))
+    # The tongue moves once, then rests as drawn. With reduced motion it never moves. The small copy never does.
+    shape = '() => {const p = document.querySelector(".intro .art animate").parentNode; return getComputedStyle(p).d}'
+    page.goto(url(''))
     rest = page.evaluate(shape)
     page.wait_for_function(f'rest => ({shape})() !== rest', arg=rest)
     page.wait_for_timeout(4600)
     assert page.evaluate(shape) == rest
-    page.locator('.signature').hover()
+    page.locator('.intro .art svg').hover()
     page.wait_for_function(f'rest => ({shape})() !== rest', arg=rest)
+    page.goto(url('gl03'))
+    expect(page.locator('.signature animate')).to_have_count(0)
     calm = browser.new_context(reduced_motion='reduce').new_page()
-    calm.goto(url('gl03'))
+    calm.goto(url(''))
     for _ in range(12):
         calm.wait_for_timeout(100)
         assert calm.evaluate(shape) == rest
-    calm.locator('.signature').hover()
+    calm.locator('.intro .art svg').hover()
     calm.wait_for_timeout(300)
     assert calm.evaluate(shape) == rest
 
+    # On a phone the picture starts below the fold, so it waits to be seen.
+    low = browser.new_page(viewport={'width': 390, 'height': 500})
+    low.goto(url(''))
+    low.wait_for_timeout(900)
+    assert low.evaluate(shape) == rest
+    low.locator('.intro .art svg').scroll_into_view_if_needed()
+    low.wait_for_function(f'rest => ({shape})() !== rest', arg=rest)
     # Touch: open the menu, go to the catalog, then to an experiment.
     phone = browser.new_context(viewport={'width': 390, 'height': 664}, has_touch=True, is_mobile=True).new_page()
     phone.goto(url('gl04'))

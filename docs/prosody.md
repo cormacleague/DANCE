@@ -1,14 +1,16 @@
 # Prosody Studio
 
-GL-10. How speakers group words into phrases and put one word in focus, in Korean and French, and a demonstration of speech rhythm. Code: `text/phrase.js` (PHRASE/1), `gl10/rhythm.js` (RHYTHM/1), `gl10/`.
+GL-10. How speakers group words into phrases and put one word in focus, in Korean, French, English, and Spanish. The words of one language can take the prosody of another. It also has a demonstration of speech rhythm. Code: `text/phrase.js` (PHRASE/2), `gl10/rhythm.js` (RHYTHM/1), `gl10/`.
 
 **Status.** The lengths and the size of focus were set from published studies, so they match those studies by construction. Tests check the arithmetic. Nothing here has been compared with recordings of our own, and no listener has judged the sound.
 
 ## Words we use
 
 - **Accentual phrase (AP).** A small group of words with its own rise in pitch. Marked `|`.
-- **Intonational phrase (IP).** A larger group, made of APs, with a longer end and a final fall or rise. Marked `‖`.
+- **Intermediate phrase (ip).** The small group in English and Spanish. It has at least one stressed word. Also marked `|`.
+- **Intonational phrase (IP).** A larger group, made of small ones, with a longer end and a final fall or rise. Marked `‖`.
 - **Focus.** Special prominence on a word, for example to correct someone.
+- **Main stress.** The last stressed syllable that carries a peak of pitch, or the focused one. Studies call it the nuclear accent.
 - **Semitone (st).** A step of pitch. Twelve make an octave.
 
 ## What studies found
@@ -46,30 +48,71 @@ We read all of these in full except those marked †, which we read as abstracts
 | After focus | Low and flat in statements. High and flat, then a final rise, in questions. Lengths stay, phrase ends included | Both studies | The same |
 | Splitting before focus | A focused object was split from its verb in 62.5% of cases | Dohen and Lœvenbruck (2004), 1 | Always split. Articles stay with the word |
 
+### English
+
+| Topic | Finding | Source and speakers | In the model |
+| --- | --- | --- | --- |
+| Stress and length | Medians: unstressed 145 ms, stressed 225, main stress 278. Ratios 1.55 and 1.92. By eye | [Prieto et al. (2010)](https://doi.org/10.21437/SpeechProsody.2010-44), 8, Southern British | The same ratios on average in each sentence. 1.43 to 1.55 in our examples without focus. The main stress ranges more with its sounds, 2.22 in the one example where it is not last |
+| Ends of phrases | ip-final 298 ms, IP-final 328 (text). Median ratios to other syllables 1.75 and 1.93. By eye | Prieto et al. (2010), 8 | The same ratios. In the last syllable, stress multiplies this by 1.55, which is ours |
+| Focus and pitch | A steeper rise in the stressed syllable. Peak about 1.5 st higher, by eye | [Greif and Skopeteas (2021)](https://doi.org/10.3389/fpsyg.2021.648478), 16, British | 1.5 st higher where the word already had a peak |
+| | Peak not significantly higher, but earlier, and a larger range | [Arnhold (2021)](https://doi.org/10.1121/10.0003594), 28, Canadian | Disagrees on height. The earlier peak is not modeled |
+| Focus and length | Focused subjects of three syllables 6% longer, by eye | Arnhold (2021), 28 | Stressed syllable + 14%, which makes *Melanie* 6% longer |
+| | Focused words longer. Less added at the end of a sentence | [Cooper et al. (1985)](https://doi.org/10.1121/1.392372)†, according to PubMed | The smaller effect at the end is not modeled |
+| After focus | Low and flat. Words 2 to 4% shorter, by eye | Greif and Skopeteas (2021); Arnhold (2021) | Low and flat, 4% shorter |
+
+### Spanish
+
+| Topic | Finding | Source and speakers | In the model |
+| --- | --- | --- | --- |
+| Stress and length | Medians: unstressed 138 ms, stressed 163, main stress 212. Ratios 1.18 and 1.54. By eye | Prieto et al. (2010), 8, Madrid area | The same ratios on average in each sentence. 1.13 to 1.23 in our examples |
+| | Stressed and unstressed syllables do not differ reliably, in work they review | [Gabriel and Heidinger (2025)](https://doi.org/10.5565/rev/isogloss.404) | Disagrees |
+| Ends of phrases | ip-final 250 ms, IP-final 224 (text). Median ratios 1.72 and 1.54. By eye | Prieto et al. (2010), 8 | The same ratios, so a small phrase ends slower than a big one |
+| Place of the peak | Before the main stress, low on the stressed syllable and high after it. Early in the last stressed word and in focus | [Face and Prieto (2007)](https://doi.org/10.5334/jpl.147); [van Rijswijk and Muntendam (2014)](https://doi.org/10.1177/1367006912456103), both reviewing Castilian | The same |
+| Focus and length | Stressed syllable 204 and 216 ms | van Rijswijk and Muntendam (2014), Cuzco bilinguals, adjectives | + 6% |
+| | 155 ms, and 6.6 more in focus, not significant | [Martínez García and Uth (2019)](https://doi.org/10.3390/languages4040084), 34, Yucatán | Close |
+| | Longer in Madrid and Mexico City, in studies we know only from these reviews | | Not modeled. Sizes unread |
+| After focus | Smaller range of pitch, sometimes no peaks | Face and Prieto (2007) | No peaks |
+
 ### Not reviewed yet
 
-English, Standard Chinese, Japanese, and Spanish. The lab makes no claims about phrasing or focus in these languages.
+Standard Chinese and Japanese. The lab makes no claims about phrasing or focus in these languages.
 
 ## The model
 
 **Plan.** Every word is planned as in [From spelling to movement](text.md). In Korean, sound changes such as voicing between vowels apply inside an AP. In French, a final consonant moves to a following word that starts with a vowel, unless an IP boundary comes between. Liaison is left out.
 
+English words come from the CMU dictionary, in General American, although the lengths were measured in British speech. Small words such as *the* and *of* take their weak form and no stress, and their full form in focus. Spanish words come from spelling rules. Spanish /b d ɡ/ soften after a vowel inside a phrase. The lists of small words are ours.
+
+**Words and prosody.** Two separate choices. The words give the sounds and the stressed syllables. The prosodic model gives the tones, the ratios of length, and what focus and boundaries do. The rate of speech goes with the words.
+
+| Prosody | Words it can take | Rule |
+| --- | --- | --- |
+| Korean, French | All | Every word that is not a small word makes a small phrase, unless you change it |
+| English, Spanish | English, Spanish, French | They need stressed syllables. French words take stress on their last full syllable. Korean words have none, so they are left out |
+| Every syllable equal | All | Each syllable gets the mean length of the sentence |
+| Every stress group equal | English, Spanish, French | Each stretch from one stressed syllable to the next gets the same time |
+
+Strict timing keeps the melody of the words' own language, and boundaries and focus then change pitch only. A mix is a demonstration. No study here measured such speech, and it is not a model of an accent: sounds do not change, and unstressed English vowels stay weak.
+
+**Stress and length.** English stressed syllables are already 1.18 times as long as the others in our examples, before any prosody, because they hold more diphthongs and consonants. Prieto and colleagues' ratios include such differences. So the lab plans a sentence once without prosody, measures it, and sets one factor for all its stressed syllables, so that their average is right. English words with Spanish prosody therefore come out at 1.09 to 1.18, and Spanish words with English prosody at 1.48 to 1.61.
+
 **Length.** Boundaries and focus slow the clock that runs the whole utterance, so gestures that overlap stretch together. The idea is the π-gesture of [Byrd and Saltzman (2003)](https://doi.org/10.1016/S0095-4470(02)00085-2). Theirs rises and falls smoothly. Ours holds one rate, then switches. Focus slows a whole syllable. A boundary slows its last syllable from 110 ms after its start, so that mostly the vowel stretches. The 110 ms is ours.
 
 **Pitch.** Each tone is a pitch gesture tied to the vowel of its syllable. It aims at a target and holds it until the next tone. All pitch gestures have the same speed, so in short syllables pitch falls short of its target. This lowers neutral peaks more than focused ones. We set the Korean focus target 2.8 st higher so that the peak you hear is about 3.8 st higher.
 
-| Target, in st from the speaker's middle | French | Korean |
-| --- | --- | --- |
-| Low | −2 | −2 |
-| High start (Korean) or early high (French), in the first phrase. Later ones shrink with the other highs, and focus raises them too | 2 | 2 |
-| First high of the sentence | 3 | 3.5 |
-| Each later high, as a share of the one before, measured from the low | 0.8 | 0.45 |
-| Added by focus | 3.2 | 2.8 |
-| End of a statement, of a question | −5, +5 | −5, +5 |
+| Target, in st from the speaker's middle | French | Korean | English | Spanish |
+| --- | --- | --- | --- | --- |
+| Low | −2 | −2 | −1 | −1.5 |
+| High start (Korean) or early high (French), in the first phrase. Later ones shrink with the other highs, and focus raises them too | 2 | 2 | – | – |
+| First high of the sentence | 3 | 3.5 | 2.5 | 3 |
+| Each later high, as a share of the one before, measured from the low | 0.8 | 0.45 | 0.85 | 0.8 |
+| Added by focus | 3.2 | 2.8 | 1.5 | 1 |
+| Level after focus | −5 | −3 | −3 | −3 |
+| End of a statement, of a question | −5, +5 | −5, +5 | −4, +5 | −4, +6 |
 
 In a Korean statement the final fall starts 60 ms into the last vowel, or 150 ms when a focused word of two syllables ends the sentence, to leave room for its rise. Both are ours, at the speed before slowing.
 
-Limits: 14 syllables and 6 s. No pauses, no strengthening of consonants at the start of a phrase, and no change in loudness or voice quality. French is slower here than in the studies (247 ms for an ordinary syllable, against 150), so compare the proportions, not the milliseconds.
+Limits: 14 syllables and 6 s. No pauses, no strengthening of consonants at the start of a phrase, and no change in loudness or voice quality. French, English, and Spanish are slower here than in the studies (about 220 to 250 ms for an ordinary syllable, against 140 to 150), so compare the proportions, not the milliseconds.
 
 ## Does speech keep a beat?
 
@@ -103,10 +146,13 @@ When they lock, the time from stress to stress is *a* + *b n*, with *r* = *a*/*b
 
 ## Checks
 
-`node tests/prosody.cjs` checks:
+`node tests/prosody.cjs` and `node tests/mixes.cjs` check:
 
 - syllable lengths against the ratios above;
 - that focus raises the peak, adds a boundary, and flattens what follows;
+- the average length of stressed syllables, for each pair of words and prosody that is allowed;
+- strict timing, where all syllables or all stress groups must be equal to within 1 ms;
+- late peaks in Spanish and early ones in focus;
 - tones in statements, questions, and phrases of each length;
 - that each example runs, is voiced, and rests at both ends;
 - that the two clocks, solved step by step, settle on the published lines to within 0.5 ms;

@@ -1,10 +1,10 @@
 'use strict';
-// Model PHRASE/1. Phrases, boundaries and focus for Korean and French, on top of WORD/5.
+// Model PHRASE/2. Phrases, boundaries and focus, on top of WORD/5. The words of one language can take the prosody of another.
 // Sources, fits, and what we chose ourselves: docs/prosody.md
 const Phrases=(()=>{
   const node=typeof module!=='undefined';
   const P=node?require('./pronounce.js'):Pronounce, W=node?require('./plan.js'):WordPlan;
-  const MODEL='PHRASE/1', LONGEST=6000, MOST=14;
+  const MODEL='PHRASE/2', LONGEST=6000, MOST=14;
   const fail=m=>{throw new RangeError(m)};
   // Lengths are ratios to a syllable with nothing special about it. Pitch is in semitones from the speaker's middle.
   const LENGTH={
@@ -13,20 +13,44 @@ const Phrases=(()=>{
     fr:{pace:1.35,accentual:1.35,intonational:2.08,focus:[1.34,1.34,1.34],before:1.2,after:1},
     // Vowels before a big boundary last twice as long (reviewed in Jun 2014), and small ones add nothing (K-ToBI).
     // Focus: Jeon & Nolan (2017), four speakers, first, inner and last syllables. After it: Jun & Lee (1998, Table 5), mean of five.
-    ko:{pace:1.25,accentual:1,intonational:1.5,focus:[1.27,1.14,1.25],before:1,after:.94}};
+    ko:{pace:1.25,accentual:1,intonational:1.5,focus:[1.27,1.14,1.25],before:1,after:.94},
+    // Stressed syllables, those with the main stress, and the ends of small and big phrases: medians read by eye from Prieto et al.
+    // (2010, Figures 4 and 5), eight speakers each. Ends are ratios to a syllable elsewhere. The main stress counts as stress at an end.
+    // Focus lengthens the stressed syllable only. English: a three-syllable word gets 6% longer, and later words 4% shorter (Arnhold 2021,
+    // Figure 2, by eye, 28 speakers). Spanish: 204 to 216 ms (van Rijswijk & Muntendam 2014, adjectives, Cuzco).
+    en:{pace:1.5,stress:1.55,nuclear:1.92,accentual:1.75,intonational:1.93,focus:1.14,after:.96},
+    es:{pace:1.5,stress:1.18,nuclear:1.54,accentual:1.72,intonational:1.54,focus:1.06,after:1}};
+  // What can shape a sentence. `even` and `beats` are strict timing, which no measured language shows. They keep the melody of the words' language.
+  const PROSODY={
+    en:{name:'English',stress:true,small:'intermediate phrase'},
+    es:{name:'Spanish',stress:true,small:'intermediate phrase'},
+    fr:{name:'French',small:'accentual phrase'},
+    ko:{name:'Korean',small:'accentual phrase'},
+    even:{name:'Every syllable equal',strict:true},
+    beats:{name:'Every stress group equal',stress:true,strict:true}};
+  // Korean words have no stressed syllable, so models that need one do not take them.
+  const allowed=(lang,prosody)=>!!PROSODY[prosody]&&!(lang==='ko'&&PROSODY[prosody].stress);
+  const tuneOf=(lang,prosody)=>PROSODY[prosody].strict?lang:prosody;
   // `raise` is what focus adds to the peak. Korean: Jun & Lee (1998, Figure 1), mean of five speakers, by eye, 3.9 semitones. The value
   // here is smaller because a neutral peak does not quite reach its target. French: 20%, Dohen & Loevenbruck.
   // `step`: how high each later peak of a sentence stands above the low level, as a share of the one before. Korean: the same figure, median.
   // `hush`: what French peaks before the focus lose, 17.3%. The other sizes are ours.
   const PITCH={
     fr:{low:-2,first:2,high:3,step:.8,end:-5,rise:5,raise:3.2,hush:-3.3},
-    ko:{low:-2,start:2,high:3.5,step:.45,end:-5,rise:5,raise:2.8,hush:0}};
+    ko:{low:-2,start:2,high:3.5,step:.45,end:-5,rise:5,raise:2.8,hush:0},
+    // English focus: the peak is 1.5 semitones higher, and pitch then stays low (Greif & Skopeteas 2021, Figure 2, by eye, 16 speakers).
+    // Spanish focus moves the peak into the stressed syllable (reviewed in Face & Prieto 2007). `after`: the low level that follows. The rest is ours.
+    en:{low:-1,high:2.5,step:.85,end:-4,rise:5,raise:1.5,after:-3},
+    es:{low:-1.5,high:3,step:.8,end:-4,rise:6,raise:1,after:-3}};
   // The last French syllable already lasts 400 ms on its own clock, against 333 for the others.
-  const LAST={fr:333/400,ko:1/1.5};
-  const names={0:'none',1:'accentual phrase',2:'intonational phrase'};
-  // French words that lean on the next one. The list is ours.
-  const lean=new Set("le la les un une des du de au aux ce cet cette ces mon ma mes ton ta tes son sa ses notre nos votre vos leur leurs je tu il elle on nous vous ils elles ne se me te en dans sur sous par pour avec sans et ou à chez a ont est sont".split(' '));
-  const guess=(words,lang)=>words.slice(1).map((_,i)=>lang==='ko'?1:lean.has(words[i].toLowerCase())?0:1);
+  const LAST={fr:333/400,ko:1/1.5,en:1,es:1};
+  // Small words that lean on the next one and have no stress. The lists are ours.
+  const LEAN={ko:new Set(),fr:new Set("le la les un une des du de au aux ce cet cette ces mon ma mes ton ta tes son sa ses notre nos votre vos leur leurs je tu il elle on nous vous ils elles ne se me te en dans sur sous par pour avec sans et ou à chez a ont est sont".split(' ')),
+    en:new Set("the a an of to in on at for from with by and or but as is are was were be been am has have had do does did can will would could should must my your his her its our their he she it we they i you me him us them that this who than it's he's she's i'm".split(' ')),
+    es:new Set("el la los las un una unos unas de del al a en con por para sin y e o u que se me te le lo les nos mi tu su mis tus sus es son".split(' '))};
+  const leans=(w,lang)=>LEAN[lang].has(w.toLowerCase().replace(/’/g,"'"));
+  // English and Spanish melodies need no small phrases. Korean and French ones are made of them.
+  const guess=(words,lang,prosody=lang)=>words.slice(1).map((_,i)=>PROSODY[tuneOf(lang,prosody)].stress||leans(words[i],lang)?0:1);
   const isV=y=>y.onset.length===0;
   // Sentences to start from. The French ones and the first Korean one follow the studies above. The rest are ours.
   const EXAMPLES={
@@ -35,9 +59,16 @@ const Phrases=(()=>{
       {words:['Les','loups','suivaient','Marilou'],sounds:['le','lu','sɥi.vɛ','ma.ʁi.lu'],breaks:[0,1,1],means:'The wolves followed Marilou'}],
     ko:[{words:['미라네가','바나나를','먹어요'],breaks:[1,1],means:'Mira’s family eats bananas'},
       {words:['민수가','내일','서울에','가요'],breaks:[1,1,1],means:'Minsu goes to Seoul tomorrow'},
-      {words:['할머니가','떡볶이를','사요'],breaks:[1,1],means:'Grandmother buys tteokbokki'}]};
+      {words:['할머니가','떡볶이를','사요'],breaks:[1,1],means:'Grandmother buys tteokbokki'}],
+    // The first English and Spanish sentences are a pair from Prieto et al., with 13 syllables each.
+    en:[{words:['The','mother','of','Susana','is','from','Badalona'],sounds:['ðə','ˈmʌ.ðəɹ','əv','suˈzæ.nə','ɪz','fɹəm','bæ.dəˈloʊ.nə'],breaks:[0,0,0,0,0,0]},
+      {words:['Layla','brought','the','bread','today'],sounds:['ˈleɪ.lə','ˈbɹɔt','ðə','ˈbɹɛd','təˈdeɪ'],breaks:[0,0,0,0]},
+      {words:['Melanie','made','lemonade'],sounds:['ˈmɛ.lə.ni','ˈmeɪd','lɛ.məˈneɪd'],breaks:[0,0]}],
+    es:[{words:['La','madre','de','Susana','es','de','Badalona'],breaks:[0,0,0,0,0,0],means:'Susana’s mother is from Badalona'},
+      {words:['Manolo','compró','bananas'],breaks:[0,0],means:'Manolo bought bananas'},
+      {words:['La','bailarina','vende','limones'],breaks:[0,0,0],means:'The dancer sells lemons'}]};
   // Split what someone typed. A question mark at the end asks a question.
-  const split=text=>{const t=text.normalize('NFC').trim(),question=/\?\s*$/.test(t);return {question,words:t.replace(/[.,;:!?…«»“”"]/g,' ').split(/\s+/).filter(Boolean)}};
+  const split=text=>{const t=text.normalize('NFC').trim(),question=/\?\s*$/.test(t);return {question,words:t.replace(/[.,;:!?…«»“”"¿¡]/g,' ').split(/\s+/).filter(Boolean)}};
   // IPA for French words, one by one. Short forms such as l’ lend their consonant to the next word.
   function frenchSounds(words,dictionary){
     return words.map(w=>{
@@ -46,6 +77,16 @@ const Phrases=(()=>{
       if(!rest)fail('“'+w+'” is not in the French dictionary');
       const list=P.read(rest,'fr');list[0].onset.unshift({j:'ʒ',c:'s',qu:'k'}[m[1].toLowerCase()]??m[1].toLowerCase());return P.write(list);
     });
+  }
+  // English from the CMU dictionary, with the weak forms of small words, and Spanish by its spelling rules.
+  const WEAK={the:'ðə',a:'ə',an:'ən',of:'əv',to:'tə',and:'ən',for:'fəɹ',at:'ət',from:'fɹəm',was:'wəz',were:'wəɹ',can:'kən',as:'əz',but:'bət',that:'ðət',than:'ðən',them:'ðəm',has:'həz',have:'həv',had:'həd',are:'əɹ'};
+  // Their full forms, said when the word itself is in focus.
+  const FULL={the:'ði',a:'eɪ',an:'æn',of:'ʌv',to:'tu',and:'ænd',for:'fɔɹ',at:'æt',from:'fɹʌm',was:'wʌz',were:'wɜɹ',can:'kæn',as:'æz',but:'bʌt',that:'ðæt',than:'ðæn',them:'ðɛm',has:'hæz',have:'hæv',had:'hæd',are:'ɑɹ'};
+  function sounds(words,lang,dictionary){
+    if(lang==='fr')return frenchSounds(words,dictionary);
+    if(lang==='es')return words.map(w=>{const x=P.spanish(w)[0];if(!x)fail('“'+w+'” cannot be read');return x});
+    if(lang==='en'&&!dictionary)fail('Typed English needs its dictionary');
+    if(lang==='en')return words.map(w=>{const low=w.toLowerCase().replace(/’/g,"'"),x=WEAK[low]??P.english(w,dictionary)[0];if(!x)fail('“'+w+'” is not in the English dictionary');return x});
   }
   // The highest voiced pitch of a word. Pitch is often still falling from the word before when a word begins, so if the first tone
   // is lower and another one follows, only what comes after that fall counts.
@@ -57,19 +98,20 @@ const Phrases=(()=>{
     return high;
   }
   // words: spellings. sounds: IPA for each French word. breaks: 0, 1 or 2 after each word but the last. focus: a word or null.
-  function plan({lang,words,sounds,breaks,focus=null,question=false,after='join'}){
+  function plan({lang,prosody=lang,words,sounds:given,breaks,focus=null,question=false,after='join'}){
     if(!LENGTH[lang])fail('No phrases yet for this language');
+    if(!allowed(lang,prosody))fail('This prosody needs stressed syllables, and Korean words have none');
     const n=words.length;if(!n)fail('Type a sentence first');
-    const B=[...(breaks??guess(words,lang)).slice(0,n-1),2],T=LENGTH[lang],Q=PITCH[lang];
+    const own=tuneOf(lang,prosody),B=[...(breaks??guess(words,lang,prosody)).slice(0,n-1),2],T=LENGTH[own],Q=PITCH[own],heads=!!PROSODY[own].stress,spoken=given??sounds(words,lang);
     if(B.length!==n||B.some(b=>![0,1,2].includes(b)))fail('Invalid boundaries');
     if(focus!==null&&!(Number.isInteger(focus)&&focus>=0&&focus<n))fail('Invalid focus');
-    // A focused word starts a phrase of its own. In Korean the words after it can join that phrase.
+    // In French and Korean a focused word starts a phrase of its own. In Korean the words after it can join that phrase.
     // French articles and other small words stay with it.
     let begin=focus??0;
-    if(lang==='fr')while(begin>0&&!B[begin-1]&&lean.has(words[begin-1].toLowerCase()))begin--;
-    if(begin)B[begin-1]=Math.max(1,B[begin-1]);
+    while(begin>0&&!B[begin-1]&&leans(words[begin-1],lang))begin--;
+    if(begin&&!heads)B[begin-1]=Math.max(1,B[begin-1]);
     let reach=n; // First word after the focus that belongs to another sentence melody.
-    if(focus!==null){reach=focus+1;while(reach<n&&B[reach-1]!==2)reach++;if(lang==='ko'&&after==='join')for(let i=focus;i<reach-1;i++)B[i]=0}
+    if(focus!==null){reach=focus+1;while(reach<n&&B[reach-1]!==2)reach++;if(own==='ko'&&after==='join')for(let i=focus;i<reach-1;i++)B[i]=0}
     // Sounds. Korean rules, such as voicing between vowels, work inside an accentual phrase (Jun 1993, in K-ToBI).
     let syllables=[],owner=[];
     if(lang==='ko')for(let i=0;i<n;){
@@ -79,10 +121,14 @@ const Phrases=(()=>{
       if(list.length!==chars.join('').length)fail('Use whole Hangul syllables');
       syllables.push(...list);i=j+1;
     }else words.forEach((w,i)=>{
-      const list=P.read(sounds[i],lang);
+      const small=leans(w,lang)&&i!==focus,list=P.read(lang==='en'&&i===focus&&FULL[w.toLowerCase()]||spoken[i],lang);
+      if(!small&&list.length===1&&/^e[ns]$/.test(lang))list[0].stress=1;
+      if(small)for(const y of list)y.stress=0;
       // A last consonant moves to a word that starts with a vowel, unless a big boundary comes between.
       const prior=syllables.at(-1);
-      if(prior&&B[i-1]!==2&&isV(list[0])&&prior.coda.length)list[0].onset=[prior.coda.pop()];
+      if(lang!=='en'&&prior&&B[i-1]!==2&&isV(list[0])&&prior.coda.length)list[0].onset=[prior.coda.pop()];
+      // Spanish b, d and g soften after a vowel, inside a phrase.
+      if(lang==='es'&&prior&&!B[i-1]&&!prior.coda.length&&!isV(list[0]))list[0].onset[0]={b:'β̞',d:'ð̞','ɡ':'ɣ̞'}[list[0].onset[0]]??list[0].onset[0];
       syllables.push(...list);for(const _ of list)owner.push(i);
     });
     const m=syllables.length;if(m>MOST)fail('This sentence has '+m+' syllables. The limit is '+MOST);
@@ -94,7 +140,21 @@ const Phrases=(()=>{
     const slow=Array(m).fill(1),stretch=Array(m).fill(1),of=focus===null?[-1,-1]:[first(focus),last(focus)];
     phrases.forEach(p=>{stretch[p.to]=T[p.end===2?'intonational':'accentual']});
     stretch[m-1]*=LAST[lang];
-    if(focus!==null){
+    // Stressed syllables. French words take theirs on the last full syllable. `accents` are those that carry a peak: none after the focus.
+    const heavy=syllables.map((y,k)=>lang==='fr'?!(leans(words[owner[k]],lang)&&owner[k]!==focus)&&k===last(owner[k])-(y.nucleus[0]==='ə'&&last(owner[k])>first(owner[k])?1:0):!!y.stress);
+    if(lang==='fr')words.forEach((w,i)=>{const z=last(i);if(!(leans(w,lang)&&i!==focus)&&z>first(i)&&syllables[z].nucleus[0]==='ə')heavy[z-1]=true});
+    const beaten=k=>heavy[k]&&(lang==='fr'||syllables[k].stress===1),after1=k=>focus!==null&&k>of[1]&&owner[k]<reach,accents=syllables.map((_,k)=>k).filter(k=>beaten(k)&&!after1(k));
+    const mainOf=p=>{const list=accents.filter(k=>k>=p.from&&k<=p.to),mine=focus===null?-1:list.findLast(k=>owner[k]===focus)??-1;return mine>=0?mine:list.at(-1)??-1};
+    if(heads){
+      heavy.forEach((x,k)=>{if(x)slow[k]=T.stress});
+      for(const p of phrases){const k=mainOf(p);if(k>=0&&k<p.to&&owner[k]!==focus)slow[k]=T.nuclear}
+      if(focus!==null){
+        // The word that already has the main stress of a neutral sentence keeps that length too.
+        const p=phrases.find(p=>of[0]>=p.from&&of[0]<=p.to),neutral=syllables.map((_,k)=>k).filter(k=>beaten(k)&&k>=p.from&&k<=p.to).at(-1);
+        for(let k=of[0];k<=of[1];k++)if(heavy[k])slow[k]=(k===neutral&&k<p.to?T.nuclear:T.stress)*T.focus;
+        for(let k=of[1]+1;k<m&&owner[k]<reach;k++)slow[k]*=T.after;
+      }
+    }else if(focus!==null){
       for(let k=of[0];k<=of[1];k++)slow[k]=T.focus[k===of[0]?0:k===of[1]?2:1];
       if(begin)slow[first(begin)-1]*=T.before;
       for(let k=of[1]+1;k<m&&owner[k]<reach;k++)slow[k]*=T.after;
@@ -105,10 +165,28 @@ const Phrases=(()=>{
     phrases.forEach((p,at)=>{
       const {from:a,to:z}=p,len=z-a+1,end=p.end===2,final=z===m-1,asks=final&&question;
       const height=(v,extra=0)=>Q.low+(v-Q.low)*Q.step**place+extra,mine=focus!==null&&of[0]>=a&&of[0]<=z,tail=focus!==null&&a>of[1]&&owner[a]<reach,quiet=focus!==null&&!mine&&z<of[0];
-      const extra=mine?Q.raise:quiet?Q.hush:0,close=()=>end&&put(z,asks||!final?'H%':'L%',asks?Q.rise:final?Q.end:Q.rise-1,final&&!asks&&len>1&&lang==='ko'?mine&&len===2?150:60:0);
-      if(tail&&(lang==='fr'||after==='join')){ // After the focus pitch stays flat, high in a French question.
+      const extra=mine?Q.raise:quiet?Q.hush:0,close=()=>end&&put(z,asks||!final?'H%':'L%',asks?Q.rise:final?Q.end:Q.rise-1,final&&!asks&&len>1&&own==='ko'?mine&&len===2?150:60:0);
+      if(heads){
+        const list=accents.filter(k=>k>=a&&k<=z),main=mainOf(p),low=tail?Q.after:Q.low;
+        if(!list.includes(a))put(a,tail?'L-':'L',tail&&question?Q.high:low);
+        list.forEach((k,i)=>{
+          const mineToo=owner[k]===focus,high=Q.low+(Q.high-Q.low)*Q.step**(place+i)+(mineToo?Q.raise:0),next=list[i+1]??z+1;
+          if(k!==main){
+            // Spanish peaks come late, after the stressed syllable. English ones come within it.
+            if(own==='es'){put(k,'L*',low);if(k+1<next)put(k+1,'H',high);else put(k,'H',high,90)}
+            else put(k,'H*',high);
+            if(next-k>(own==='es'?2:1)&&next<=z)put(next-1,'L',low);
+          }else if(asks&&!(mineToo&&own==='es')){put(k,'L*',low-1);if(own==='en'&&k+1<z)put(k+1,'H-',Q.high)} // A yes-no question goes low, then up. In English it stays up.
+          else{put(k,mineToo?'L+H*':'H*',high);if(k<z)put(k+1,'L-',mineToo?Q.after:Q.end+1.5)}
+        });
+        place+=list.length;
+        const stop=asks?'H%':final?'L%':end?'H%':'H-',to=asks?Q.rise:final?Math.min(Q.end,Q.after):end?Q.high+.5:Q.high-1;
+        put(z,stop,to,main===z?asks?130:own==='es'?120:110:0);
+        if(end)place=0;return;
+      }
+      if(tail&&(own==='fr'||after==='join')){ // After the focus pitch stays flat, high in a French question.
         close();
-      }else if(lang==='ko'){
+      }else if(own==='ko'){
         const strong=/[ʰ\u0348]|^[sɕhç]/.test(syllables[a].onset[0]??'');
         put(a,strong?'H':'L',strong?height(Q.start,extra):Q.low);
         if(len>3||end&&(len>2||len===2&&!asks)||len===3&&mine)put(a+1,'H',height(Q.high,extra));
@@ -117,7 +195,7 @@ const Phrases=(()=>{
         if(down&&down<z||down&&mine)put(down,'L',mine&&!asks?Math.min(Q.low-1,Q.low):Q.low);
         if(end)close();else if(!(mine&&of[1]<z))put(z,'H',height(Q.high,extra));
       }else{
-        const content=(()=>{for(let k=a;k<=z;k++)if(!lean.has(words[owner[k]].toLowerCase()))return k;return a})();
+        const content=(()=>{for(let k=a;k<=z;k++)if(!leans(words[owner[k]],lang))return k;return a})();
         if(mine){
           const top=asks?of[1]:of[0]; // In a question the peak comes at the end of the word.
           if(top>a)put(a,'L',Q.low);
@@ -135,11 +213,34 @@ const Phrases=(()=>{
       place=end?0:place+1;
     });
     tones.sort((x,y)=>x.syllable-y.syllable||x.lag-y.lag);
-    const options={pace:T.pace,slow,stretch,tones,ready:tones[0].name==='Hf'?0:tones[0].target,longest:LONGEST};
-    const made=W.graph(syllables,words.join(' '),lang,{phrase:options});
-    return {...made,model:MODEL,lang,words,breaks:B.slice(0,-1),focus,question,after,ipa:syllables.map(y=>P.write([y])),owner,phrases,options,tones,
+    const options={pace:T.pace,slow,stretch,tones,ready:tones[0].name==='Hf'?0:heads?Math.min(tones[0].target,0):tones[0].target,longest:LONGEST};
+    const make=()=>W.graph(syllables,words.join(' '),lang,{phrase:options});
+    options.pace=LENGTH[lang].pace; // How fast the words go does not depend on whose prosody they take.
+    if(PROSODY[prosody].strict){
+      // Strict timing: plan once, measure, then give every syllable, or every group from one stress to the next, the same time.
+      slow.fill(1);stretch.fill(1);const s=make().starts,plain=syllables.map((_,k)=>s[k+1]-s[k]),mean=plain.reduce((a,b)=>a+b)/m;
+      if(prosody==='even')plain.forEach((d,k)=>{slow[k]=mean/d});
+      else{
+        const starts=heavy.flatMap((x,k)=>x?[k]:[]);if(!starts.length)fail('This sentence has no stressed syllable');
+        const ends=[...starts.slice(1),m],one=mean*(m-starts[0])/starts.length;
+        starts.forEach((k,i)=>{const sum=plain.slice(k,ends[i]).reduce((a,b)=>a+b);for(let j=k;j<ends[i];j++)slow[j]=one/sum});
+      }
+    }
+    else if((heads||/^e[ns]$/.test(lang))&&m>1){
+      // Sounds alone already make some syllables longer. So plan once without prosody, measure, and set stress so that stressed
+      // syllables are longer than the others by the chosen amount on average. The planner also gives the last vowel of a word
+      // extra time. Here the boundary does that, so the last syllable starts from the usual length.
+      const keep=[[...slow],[...stretch]];slow.fill(1);stretch.fill(1);const s=make().starts,plain=syllables.map((_,k)=>s[k+1]-s[k]);
+      const mean=test=>{const list=plain.filter((_,k)=>k<m-1&&test(k));return list.length?list.reduce((a,b)=>a+b)/list.length:0};
+      const light=mean(k=>!heavy[k]),strong=mean(k=>heavy[k]),usual=heads&&light?light:mean(()=>true);
+      slow.splice(0,m,...keep[0]);stretch.splice(0,m,...keep[1]);
+      if(heads&&light&&strong)heavy.forEach((x,k)=>{if(x&&k<m-1)slow[k]*=light/strong});
+      stretch[m-1]=T.intonational*usual/plain[m-1];
+    }
+    const made=make();
+    return {...made,model:MODEL,lang,prosody,heavy,words,breaks:B.slice(0,-1),focus,question,after,ipa:syllables.map(y=>P.write([y])),owner,phrases,options,tones,
       text:phrases.map(p=>P.write(syllables.slice(p.from,p.to+1))+(p.end===2?' ‖':' |')).join(' ')};
   }
-  return {MODEL,LONGEST,MOST,LENGTH,PITCH,EXAMPLES,names,lean,guess,split,frenchSounds,peak,plan};
+  return {MODEL,LONGEST,MOST,LENGTH,PITCH,PROSODY,EXAMPLES,allowed,tuneOf,guess,split,sounds,frenchSounds,peak,plan};
 })();
 if(typeof module!=='undefined')module.exports=Phrases;

@@ -2,37 +2,39 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DANCE · Prosody Studio</title>
 <link rel="icon" type="image/svg+xml" href="../brand/icon.svg"><link rel="stylesheet" href="../theme.css?v=nav-6"><script src="../theme.js?v=nav-1"></script>
-<link rel="stylesheet" href="prosody.css?v=1"><link rel="stylesheet" href="../audio/panel.css"></head>
+<link rel="stylesheet" href="prosody.css?v=3"><link rel="stylesheet" href="../audio/panel.css"></head>
 <body>
-<header class="lab-bar" data-page="gl10"><a class="lab-home" href="../index.html" aria-label="DANCE home">DANCE</a></header><script src="../nav.js?v=5"></script>
+<header class="lab-bar" data-page="gl10"><a class="lab-home" href="../index.html" aria-label="DANCE home">DANCE</a></header><script src="../nav.js?v=6"></script>
 <main>
 <h1>Prosody Studio</h1>
-<p class="intro">Speakers group words into phrases and make some words stand out. Change the grouping of a Korean or French sentence, put a word in focus, and hear and see what the model does with pitch and length.</p>
+<p class="intro">Speakers group words into phrases and make some words stand out. Choose a sentence and whose prosody shapes it, put a word in focus, and hear and see what the model does with pitch and length.</p>
 <section aria-labelledby="t1">
 <h2 id="t1">Phrases and focus</h2>
 <form class="row" id="typed">
-<label>Language <select id="language"><option value="ko">Korean</option><option value="fr">French</option></select></label>
+<label>Words <select id="language"><option value="ko">Korean</option><option value="fr">French</option><option value="en">English</option><option value="es">Spanish</option></select></label>
 <label>Example <select id="example"></select></label>
 <label class="wide">Or type a sentence <input id="sentence" autocomplete="off" spellcheck="false" maxlength="90"></label>
 <button>Use it</button>
 </form>
+<div class="model"><label>Prosody <select id="prosody" aria-describedby="about"></select></label>
+<div><p id="about" aria-live="polite"></p><p><a href="#t2">What studies measured</a></p></div></div>
 <p class="hint"><b>Select a word</b> to put it in focus, as in “No, <i>bananas</i>!” <b>Select the mark between two words</b> to change the boundary.</p>
 <div id="words" role="group" aria-label="Words and boundaries"></div>
-<p class="key marks"><span><b>·</b> no boundary</span><span><b>|</b> accentual phrase, a small group with its own rise in pitch</span><span><b>‖</b> intonational phrase, a big group with a longer end</span></p>
+<p class="key marks"><span><b>·</b> no boundary</span><span><b>|</b> <span id="small">accentual phrase</span>, a small group</span><span><b>‖</b> intonational phrase, a big group with a longer end</span></p>
 <div class="row"><label>Said as <select id="kind"><option value="">a statement</option><option value="1">a question</option></select></label>
 <label id="afterRow">Words after the focus <select id="after"><option value="join">join its phrase</option><option value="keep">keep their phrases</option></select></label>
 <span role="status" id="status"></span></div>
 <div id="sound"></div>
 <div class="scroll" id="plotBox" tabindex="0" role="group" aria-label="Pitch and syllable lengths, scrolls sideways on small screens"><svg id="plot" role="img" aria-label=""></svg></div>
-<p class="key" id="legend"><span class="now">Pitch</span><span class="was" id="wasKey">The same sentence without focus, stretched to line up</span></p>
+<p class="key" id="legend"><span class="now">Pitch</span><span class="was" id="wasKey"></span></p>
 <p id="said" aria-live="polite"></p>
-<details><summary>Syllables as a table</summary><div class="scroll"><table id="table"><thead><tr><th>Syllable</th><th>Length (ms)</th><th>Without focus (ms)</th><th>Pitch, low to high (semitones)</th></tr></thead><tbody></tbody></table></div></details>
+<details><summary>Syllables as a table</summary><div class="scroll"><table id="table"><thead><tr><th>Syllable</th><th>Length (ms)</th><th id="wasHead">Without focus (ms)</th><th>Pitch, low to high (semitones)</th></tr></thead><tbody></tbody></table></div></details>
 </section>
 <section aria-labelledby="t2">
 <h2 id="t2">What studies measured</h2>
 <p>We set the model from these numbers, so a match shows that it was set correctly. It does not show that the model is right.</p>
 <div class="scroll"><table class="studies"><thead><tr><th>Question</th><th>What was found</th><th>In this lab</th></tr></thead><tbody id="studies"></tbody></table></div>
-<p>The studies do not always agree, and most have five speakers or fewer. <a href="https://github.com/cormacleague/DANCE/blob/main/docs/prosody.md">The full table</a> has the details.</p>
+<p>The studies do not always agree. Most of the Korean and French ones have five speakers or fewer. <a href="https://github.com/cormacleague/DANCE/blob/main/docs/prosody.md">The full table</a> has the details.</p>
 </section>
 <section aria-labelledby="t3">
 <div class="top"><h2 id="t3">Does speech keep a beat?</h2><span class="tag">Demonstration, not a claim</span></div>
@@ -55,12 +57,16 @@
 <h3>Lengths</h3>
 <p>Every syllable is planned as in <a href="../gl04/index.html">Vocal tract shape</a>. Boundaries and focus then slow the clock that runs the whole plan, so all gestures under way stretch together. The idea comes from <a href="https://doi.org/10.1016/S0095-4470(02)00085-2">Byrd and Saltzman (2003)</a>. A boundary slows only the end of its last syllable. Focus slows whole syllables.</p>
 <h3>Pitch</h3>
-<p>Each phrase has a few pitch targets, tied to its syllables. Which targets come from the model of Jun and Fougeron for French and of Jun for Korean. Most of their sizes are our choice. Pitch moves toward each target at one speed, so in short syllables it often falls short.</p>
+<p>Each phrase has a few pitch targets, tied to its syllables. Which targets there are comes from the model of Jun and Fougeron for French, of Jun for Korean, and from the studies above for English and Spanish. Most of their sizes are our choice. Pitch moves toward each target at one speed, so in short syllables it often falls short.</p>
+<h3>Words and prosody apart</h3>
+<p>The words supply the sounds and say which syllables are stressed. The prosodic model supplies the pitch targets and says how much longer stressed syllables, focused words, and phrase ends are. By sounds alone, English stressed syllables are already longer in our sentences than the others. So for English and Spanish prosody the lab first measures the sentence, and then sets the average difference to the measured one.</p>
+<p>A mix shows what one model does to other words. It is not a model of a foreign accent, which also changes the sounds. English vowels stay weak in unstressed syllables, whatever the prosody. For English or Spanish prosody, we stress French words on their last full syllable. Korean words have no stressed syllable to use, so they do not take these models.</p>
+<p>Strict timing gives every syllable, or every stretch between stresses, the same length. Pitch then follows the language of the words.</p>
 <h3>Left out</h3>
 <ul>
 <li>Pauses. Speakers often pause at a big boundary.</li>
-<li>Stronger consonants at the start of a phrase, found in both languages. In focus, the first consonant gets longer than the rest of its syllable. Here all of it stretches alike.</li>
-<li>Loudness, voice quality, and speech rate. The French sentences are slower than in the studies.</li>
+<li>Stronger consonants at the start of a phrase, found in Korean and French. In focus, the first consonant gets longer than the rest of its syllable. Here all of it stretches alike.</li>
+<li>Loudness, voice quality, and speech rate. The French, English, and Spanish sentences are slower than in the studies.</li>
 <li>French liaison, as in <i>les amis</i>. A final consonant that is always said does move to the next word.</li>
 <li>Meaning. The lab cannot tell which phrasing suits a sentence.</li>
 </ul>
@@ -71,7 +77,7 @@
 <details class="about" id="evidence" data-lab="gl10"><summary>How far can you trust this?</summary></details>
 </main>
 <script src="../audio/engine.js?v=long-2"></script><script src="../audio/panel.js?v=long-2"></script>
-<script src="../engine/airflow.js?v=wall-1"></script><script src="../audio/flow.js?v=4"></script><script src="../engine/planner.js?v=quick-1"></script><script src="../engine/dynamics.js?v=quick-1"></script>
+<script src="../engine/airflow.js?v=wall-1"></script><script src="../audio/flow.js?v=4"></script><script src="../engine/planner.js?v=long-1"></script><script src="../engine/dynamics.js?v=quick-1"></script>
 <script src="../gl04/geometry.js?v=quick-1"></script><script src="../gl04/link.js?v=18"></script><script src="../gl08/model.js?v=tone-10"></script>
-<script src="../text/pronounce.js?v=16"></script><script src="../text/plan.js?v=16"></script><script src="../text/phrase.js?v=4"></script>
-<script src="rhythm.js?v=1"></script><script src="app.js?v=5"></script><script src="../evidence.js?v=6"></script></body></html>
+<script src="../text/pronounce.js?v=16"></script><script src="../text/plan.js?v=17"></script><script src="../text/phrase.js?v=5"></script>
+<script src="rhythm.js?v=1"></script><script src="app.js?v=6"></script><script src="../evidence.js?v=7"></script></body></html>
