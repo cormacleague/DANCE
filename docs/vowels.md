@@ -310,6 +310,24 @@ The Quechua references are for five Bolivian men (Holliday & Martin [2017](https
 
 These are fits, not predictions. Swahili and Xhosa use the postures of the chart, because we found no measurements of men that we could read.
 
+## Thai vowels
+
+These postures serve [typed words](text.md) and are not on the chart. The references average two men that Jitwiriyanont ([2019](https://so03.tci-thaijo.org/index.php/JLC/article/download/241642/164007/831468), Figures 3 and 8) plotted, read by eye. For the five vowels that Abramson & Ren ([1990](https://doi.org/10.1016/S0095-4470%2819%2930395-X)) measured, a third man is added.
+
+| Vowel | Reference F1, F2 | Model |
+| --- | --- | --- |
+| i | 312, 2389 | 313, 2292 |
+| ɯ | 365, 1484 | 365, 1486 |
+| u | 368, 821 | 367, 822 |
+| e | 446, 2283 | 444, 2271 |
+| ɤ | 488, 1477 | 488, 1477 |
+| o | 501, 923 | 501, 923 |
+| ɛ | 607, 2056 | 606, 2056 |
+| ɔ | 640, 1085 | 640, 1087 |
+| a | 762, 1541 | 761, 1541 |
+
+These are fits, not predictions. The second value of [i] is 4% low, because this tract cannot make it higher. Long and short vowels share a posture. Tingsabadh & Abramson ([1993](https://doi.org/10.1017/S0025100300004746)) call the difference between them small.
+
 ## Estonian vowels
 
 These postures serve [typed words](text.md) and are not on the chart. The references are five men reading sentences (Meister & Meister [2011](https://www.isca-archive.org/interspeech_2011/meister11_interspeech.pdf), Table 2), averaged over all three lengths.

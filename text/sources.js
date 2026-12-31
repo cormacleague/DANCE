@@ -118,6 +118,14 @@ const LanguageSources=(()=>{
       ['Pitch','A peak at the end of a short or long vowel, and in the first third of an overlong one ([Mihkla & Kalvik 2011](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2011/OnlineProceedings/RegularSession/Mihkla/Mihkla.pdf)).'],
       ['Stress','On the first syllable, and a weaker one on every second syllable after it ([Lippus and others 2014](https://www.isca-archive.org/speechprosody_2014/lippus14_speechprosody.pdf)).']],
       ours:'The third syllable, weaker syllables, an overlong consonant before another one, and which long vowels mark a loan or a compound.'},
+    th:{voice:'Standard Thai, based on the speech of Bangkok.',rows:[
+      ['Sounds','[WikiPron](https://github.com/CUNY-CL/wikipron), a list made from Wiktionary. *r* is a tap, as in [Tingsabadh & Abramson 1993](https://doi.org/10.1017/S0025100300004746).'],
+      ['Vowels','Two men, read by eye from plots ([Jitwiriyanont 2019](https://so03.tci-thaijo.org/index.php/JLC/article/download/241642/164007/831468)), and a third for five of the nine vowels ([Abramson & Ren 1990](https://doi.org/10.1016/S0095-4470%2819%2930395-X)).'],
+      ['Long and short','One man ([Mixdorff and others 2002](https://www.isca-archive.org/icslp_2002/mixdorff02_icslp.pdf)). Vowels before *p t k* from Abramson & Ren.'],
+      ['Tones','When each tone turns is from Mixdorff and others. The sizes lie between theirs and those of three men and two women in [Prom-on & Xu 2012](https://www.isca-archive.org/tal_2012/promon12_tal.pdf).'],
+      ['Timing','The consonant starts just before the vowel, and the tone about 50 ms after it: eight speakers, with sensors on the tongue ([Burroni & Tilsen 2025](https://doi.org/10.1016/j.wocn.2024.101389)).'],
+      ['Breath and voice','Lisker & Abramson 1965, an average over eleven languages, Thai among them.']],
+      ours:'How far the falling tone falls, syllables before the last one, groups such as *kr*, breath in *ch*, and one posture for each long and short pair.'},
     ja:{voice:'Tokyo.',rows:[
       ['Sounds','Readings and pitch from [Kanjium](https://github.com/mifunetoshiro/kanjium).'],
       ['Vowels','Four men ([Nishi and others 2008](https://doi.org/10.1121/1.2931949)).'],

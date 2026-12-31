@@ -1,6 +1,6 @@
 # WORD/5 · From spelling to movement
 
-Type one English, German, Spanish, French, Portuguese, Italian, Polish, Greek, Georgian, Arabic, Navajo, Quechua, Māori, Yoruba, Swahili, Xhosa, Turkish, Finnish, Estonian, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *tradição*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
+Type one English, German, Spanish, French, Portuguese, Italian, Polish, Greek, Georgian, Arabic, Navajo, Quechua, Māori, Yoruba, Swahili, Xhosa, Turkish, Finnish, Estonian, Thai, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *tradição*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -251,6 +251,16 @@ Stress is on the first syllable. A weaker stress falls on every second syllable 
 We compared the sounds with 2,742 words in Wiktionary, through [WikiPron](https://github.com/CUNY-CL/wikipron). 99.2% are the same, most of the rest foreign names. We left out length and stress, because Wiktionary marks them only at times. So those have no check but the examples in the papers. Soft consonants such as [nʲ], which spelling does not show, are left out too.
 
 No Turkish, Finnish, or Estonian speaker has checked these rules or listened to a word.
+
+**Thai** comes from a list, not from rules. 16,958 spellings are taken from [WikiPron](https://github.com/CUNY-CL/wikipron), a list made from Wiktionary, under CC BY-SA. A word with several readings offers each one, as with *น้ำ*, whose vowel is written short but usually said long. Text that is not listed is split into the fewest listed words, and the page says so. Such a split can be wrong, because the first reading of each part is used. Thai spelling does follow rules, but they are many, and the page does not know them. `node text/build-th.cjs` makes the list. It leaves out words of more than eight syllables and 434 readings with sounds or shapes that Standard Thai lacks.
+
+| Rule | Example |
+| --- | --- |
+| Every syllable has a tone: mid ˧, low ˨˩, falling ˥˩, high ˦˥, or rising ˩˩˦ | *คา* [kʰaː˧], *ข่า* [kʰaː˨˩], *ฆ่า* [kʰaː˥˩], *ค้า* [kʰaː˦˥], *ขา* [kʰaː˩˩˦] |
+| A syllable can end only in [p̚ t̚ k̚ ʔ m n ŋ w j], and the stops are not released | *ครับ* [kʰɾap̚˦˥] |
+| *r* is a tap | *เรือ* [ɾɯa̯˧] |
+
+The inventory follows Tingsabadh & Abramson ([1993](https://doi.org/10.1017/S0025100300004746)), who say that *r* is most often a tap. Many speakers say [l] instead or drop it after another consonant. The page keeps the tap. No Thai speaker has checked these words or listened to one.
 
 **Korean** comes from Hangul, or from the Revised Romanization, as in *hangugeo*. That spelling writes sounds, so we turn it into Hangul that sounds the same. *Ng* before a vowel can be read in two ways, as in *jungang*, and the page offers both unless a hyphen shows where the syllable ends. We follow the Korean [Standard Pronunciation](https://ko.wikisource.org/wiki/표준어_규정) (Ministry of Education notice 88-2, 1988), articles 5, 8 to 14, 17 to 20, and 23 to 25, with a Seoul accent.
 
@@ -506,7 +516,7 @@ The first two and the last are from Hirata & Amano ([2010](https://www.isca-arch
 
 The last vowel lasts at least 250 ms after the consonant before it (*ours*). Shepherd ([2008](https://dornsife.usc.edu/ling/wp-content/uploads/sites/50/2023/09/2008_1_Shepherd.pdf)) found vowels 1.3 to 2.1 times as long before a pause in four speakers. Vowels use [Japanese postures](vowels.md#japanese-vowels). Pitch has [its own page](pitch.md).
 
-## 7. Chinese and Korean syllables
+## 7. Chinese, Korean, and Thai syllables
 
 Both languages build a word from blocks: a consonant, a glide, a vowel, and an ending, each optional but the vowel. The next vowel starts when the block before it is over, so this section replaces the last three links of the table in section 2.
 
@@ -530,6 +540,20 @@ Both languages build a word from blocks: a consonant, a glide, a vowel, and an e
 | Chinese aspirated | About 99 to 110 | Set near 100 | Values of Liao (2005), which we have not read |
 
 The Korean values are from men born in the 1990s (Byun [2016](https://doi.org/10.13064/KSSS.2016.8.1.025), Table 2). Older speakers keep the plain and aspirated stops further apart. In younger speech pitch separates them instead, as on the [pitch page](pitch.md#korean).
+
+**Thai** has blocks too, with its own timing. Burroni & Tilsen ([2025](https://doi.org/10.1016/j.wocn.2024.101389)) followed the tongue and lips of eight speakers. The consonant starts about 16 ms before the vowel, and the tone about 50 ms after it. They found no sign that consonant and tone push each other apart, so here they do not.
+
+| Value (ms) | Measured | Model |
+| --- | --- | --- |
+| Long and short vowel before a nasal, last syllable | 207 and 129 | 211 and 133 |
+| Nasal after a long and after a short vowel | 83 and 118 | 82 and 118 |
+| Long vowel compared with short, before a final stop | 1.9 times (165 and 85) | 2.0 times |
+| Release to voice, *pʰ tʰ kʰ* | About 75 | 77, 75, 75 |
+| Voice before the release, *b d* | About 100 | 91, 95 |
+
+All of these are set, not predicted. The first two rows are one man's *loon, lon, saang, sang, waan, wan*, averaged (Mixdorff and others [2002](https://www.isca-archive.org/icslp_2002/mixdorff02_icslp.pdf), Table 3). The third is another man's five pairs (Abramson & Ren [1990](https://doi.org/10.1016/S0095-4470%2819%2930395-X)). The last two are rounded values over eleven languages, Thai among them (Lisker & Abramson, *Stop Categorization and Voice Onset Time*, congress of 1964, printed 1965). That paper has no table for Thai alone.
+
+These are *ours*: syllables before the last are .7 as long, an open long vowel is as long as a vowel with a nasal, the second consonant of a group overlaps the first by 20 to 45 ms, [a̯] starts 40% into its vowel, and breath in *ch* lasts about 114 ms. A last [ʔ] is kept, although speakers often drop it in weak syllables.
 
 ## 8. Gestures
 
@@ -568,7 +592,7 @@ The Korean values are from men born in the 1990s (Byun [2016](https://doi.org/10
 
 `node tests/korean.cjs` checks 171 examples from the Standard Pronunciation, 19 with hidden tense consonants, the vowels, closures, and voicing of 8 words, and the values above. `node tests/portuguese.cjs` checks 53 spellings, the vowels, 12 words from start to sound, and the length of nasal vowels. `node tests/chinese.cjs` checks 20 pinyin spellings, that Zhuyin can spell every pinyin syllable we know, the vowels, 10 words from start to sound, the order of consonant, vowel, and tone, and the shape of each tone.
 
-`node tests/polish.cjs`, `node tests/georgian.cjs`, `node tests/estonian.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
+`node tests/polish.cjs`, `node tests/georgian.cjs`, `node tests/estonian.cjs`, `node tests/thai.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
 
 `node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/arabic.cjs` checks Arabic spelling, lengths, and emphatic consonants. `node tests/italian.cjs` checks Italian spelling, that a sample of the list can be planned, the vowels, lengths, and pitch. `node tests/navajo.cjs` checks Navajo spelling, vowels, lengths, ejectives, and tones. `node tests/maori-yoruba.cjs` checks spelling, vowels, lengths, double stops, and pitch in those two languages. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
 
@@ -577,7 +601,7 @@ The Korean values are from men born in the 1990s (Byun [2016](https://doi.org/10
 - **Every word is said as a short statement.** Pitch does not change for questions or lists.
 - **Tense consonants** differ here in breath, length, and pitch. Speakers also change their voice quality, which the model does not.
 - **The same stress rule for English and Spanish.** Reviews describe a larger stress difference in English. Here it differs only through its [ə].
-- **No lengthening at the end of a word,** except in French, Japanese, Korean, and Chinese, although speakers do this. In German, Samlowski et al. measured 229 ms for prefixes at the end of a phrase, against 140.
+- **No lengthening at the end of a word,** except in French, Thai, Japanese, Korean, and Chinese, although speakers do this. In German, Samlowski et al. measured 229 ms for prefixes at the end of a phrase, against 140.
 - **Shared sounds are the same in every language.** Greek and Spanish /e o/ use the close-mid postures. Greek /s/ and French /t d/ are not adjusted.
 - **Greek /i u/ keep their voice** without stress, although speakers often lose it.
 - **Slow and careful.** Two cycles per second is slower than conversation. It leaves room for vowels in closed syllables.

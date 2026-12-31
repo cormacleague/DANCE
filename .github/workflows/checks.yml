@@ -71,6 +71,7 @@ jobs:
       - run: node tests/quechua.cjs
       - run: node tests/georgian.cjs
       - run: node tests/estonian.cjs
+      - run: node tests/thai.cjs
       - run: node tests/swahili-xhosa.cjs
       - run: node tests/sources.cjs
       - run: node tests/prosody.cjs
