@@ -4,17 +4,22 @@ const {MODEL,controls,presets,neutral,shape,resonances}=Geometry;
 const initialPosture=new URLSearchParams(location.search).get('start')==='neutral' ? neutral : presets['High front'];
 let p={...initialPosture}, tract=shape(p), index=tract.tightest.i;
 let heldPosture=p; // What Back to posture returns to. A running score overwrites p.
+const rested=shape(neutral);
 let word=null, time=0; // A running score, or null while a posture is held.
-const editor=ScoreEditor.attach({apply,message:s=>{get('status').textContent=s}});
+const editor=ScoreEditor.attach({apply,ready:(score,preview)=>TractJobs.ready(score,preview?5:1),message:s=>{get('status').textContent=s}});
 const heldNote='Sustained vowel-like preview · 0.9 s · areas estimated from gaps.';
 const sound=soundPanel({
   lab:'GL04', comparison:()=>word&&editor.edited()?'Original':'Neutral',
   note:'<span id="soundNote">'+heldNote+'</span>',
-  flow:other=>!word?undefined:!other?word.air.flow:editor.edited()?original().air.flow:undefined,
-  frames:other=>word?(other&&editor.edited()?original():word).frames.map(f=>other&&!editor.edited()?word.rest.areas:f.areas):
-    Array(901).fill((other?shape(neutral):tract).areas),
-  // The neutral comparison keeps a flat voice.
-  melody:other=>!word?null:!other?TractLink.melody(word):editor.edited()?TractLink.melody(original()):null,
+  ready:other=>editor.idle()??(other&&word&&editor.edited()?TractJobs.ready(word.from):null),
+  render(other,hz){
+    const held=t=>TractJobs.render(t,hz,()=>[Array(901).fill(t.areas),hz]);
+    if(!word)return held(other?rested:tract);
+    // The neutral comparison of a score keeps a flat voice.
+    if(other&&!editor.edited())return TractJobs.render(word.rest,hz,()=>[Array(word.last+1).fill(word.rest.areas),hz]);
+    const run=other?original():word.run;
+    return TractJobs.render(run,hz,()=>[run.areas(),run.tune?Array.from(run.tune,st=>hz*2**(st/12)):hz,run.air.flow]);
+  },
   seek:t=>{if(word)show(t)},
   prepare:()=>{if(word)show(0)}
 });
@@ -35,7 +40,7 @@ function update(track=true){
     get('o'+k).textContent=k==='extension'?(p[k]*Geometry.dx).toFixed(1)+' mm':p[k]+unit;
   }
   get('length').textContent=tract.rows.length+' sections · midline '+tract.length.toFixed(1)+' mm';
-  get('formants').textContent=hertz(tract.areas)+' Hz (Neutral '+hertz(shape(neutral).areas)+')';
+  get('formants').textContent=hertz(tract.areas)+' Hz (Neutral '+hertz(rested.areas)+')';
   get('warning').textContent=tract.rows.some(r=>r.raw<.5)?
     'Narrowing below 0.5 mm. The acoustic tube never closes completely. See model notes.':'';
   get('station').max=tract.rows.length;
@@ -53,37 +58,28 @@ get('blank').onclick=()=>start('Blank score',ScoreEditor.blank(TractLink.toScore
 // Leaves the score and returns to the posture that was held before it.
 get('unscore').onclick=()=>{hold();p={...heldPosture};update();get('blank').focus()};
 function hold(){
+  turn++;
   word=null;spoken=null;showRules();
   get('held').hidden=get('useScore').hidden=false;get('moving').hidden=get('timeline').hidden=get('unscore').hidden=true;
   get('soundNote').textContent=heldNote;
 }
-// Run a source and check it. Throws before anything changes.
-function build(source,every=1){
-  const run=TractLink.run(source,{every});
-  if(run.frames.some(f=>f.areas.some(a=>a>2000)))throw RangeError('The tract opens too wide');
-  const thin=run.frames.filter((f,i)=>i*every%5===0);
-  return {...run,source,...(every===1&&{air:TractLink.breathe(run)}),rest:Geometry.measure(run.rest,run.sections),last:run.rows.length-1,
-    ticks:thin.map((f,i)=>({t:5*i,gaps:f.minima.map(m=>m.gap),f:f.rows.some(r=>r.raw<.5)?null:resonances(f.areas,2)})),
-    peak:Math.max(...run.frames.flatMap(f=>f.rows.map(r=>r.area)))};
-}
-const frameAt=(list,t)=>list[Math.min(list.length-1,Math.round(t/word.every))];
+const {build}=TractJobs;
 function start(name,source,at,from=source){
   if(spoken&&spoken.graph!==source)spoken=null;
-  const run=build(source), {last}=run, base=TractLink.toScore(from);
+  const run=build(source), {last}=run, base=from===source?run.score:TractLink.toScore(from);
   if(from!==source)build(from,5);
   if(at!==undefined&&(!Number.isInteger(at)||at<0||at>last))throw RangeError('Invalid time');
-  sound.stop();
+  turn++;sound.stop();
   if(!word)heldPosture=p;
   // Describe a word only if its source is the bundled one.
   const known=Object.keys(TractWords).find(w=>JSON.stringify(TractWords[w])===JSON.stringify(from));
   if(known)name=known;else if(Object.hasOwn(TractWords,name))name+=' (edited)';
-  word={...run,name,from,known};first=null;
+  word={...run,run,name,from,known};
   get('held').hidden=get('useScore').hidden=true;get('moving').hidden=get('timeline').hidden=get('unscore').hidden=false;
   get('wordTitle').textContent=name;
   get('status').textContent=get('warning').textContent='';
   // Open at the tightest moment, so the first picture shows a constriction.
-  const tight=run.frames.reduce((b,f,i)=>f.tightest.raw<run.frames[b].tightest.raw?i:b,0);
-  index=run.frames[tight].tightest.i;time=at??tight;
+  index=run.frame(run.tight).tightest.i;time=at??run.tight;
   editor.open(run.score,base,TractLink.isLab(source)?'This run belongs to another experiment. Edit it there.':
     run.score.clock.length?'This score slows its clock, so its gestures cannot be edited here.':'');
   showRules();refresh();
@@ -96,7 +92,7 @@ function refresh(){
     spoken?.note??wordNotes[known]??(word.name==='Blank score'?'Use Add to place a vowel, a consonant, or a gesture at the time cursor.':
       word.name==='New score'?'Your posture is now a gesture. Drag it, or add others around it.':'Opened from a file.');
   get('soundNote').textContent='Moving tract · '+(last/1000).toFixed(1)+' s · voicing and noise follow estimated air pressure.';
-  sound.stop();
+  sound.stop(true);
   postureView.moving(word,show,()=>sound.stop());
   scale();show(time);
 }
@@ -141,37 +137,47 @@ function loadDictionary(lang){
     document.head.append(s);
   });
 }
-function speak(ipa,name,from,play){
+let turn=0; // Counts what was asked for, so that a slow answer cannot replace a newer one.
+async function speak(ipa,name,from,play){
+  const mine=++turn;
   const lang=get('language').value,list=Pronounce.read(ipa,lang),text=Pronounce.write(list);
   const {graph,nodes,rules}=WordPlan.graph(list,name,lang);
+  const wait=TractJobs.ready(graph);
+  if(wait){
+    const late=setTimeout(()=>{if(mine===turn)get('status').textContent='Working…'},300);
+    try{await wait}finally{clearTimeout(late)}
+    if(mine!==turn)return;
+  }
   const was=spoken;spoken={graph,nodes,rules,note:'['+text+'] '+from};
   try{start(name,graph,0)}catch(e){spoken=was;throw e}
   get('ipa').value=text;
   if(play)get('hear').click();
 }
 async function say(play=true){
-  const lang=get('language').value,w=get('spelling').value.trim(),language=languages[lang];
+  const lang=get('language').value,w=get('spelling').value.trim(),language=languages[lang],mine=++turn;
+  if(play)sound.wake(); // Phones allow sound only from the tap itself, not after a wait.
   const status=s=>{get('status').textContent=s};
   try{
     if(!w)throw RangeError('Type a word first');
     if(/\s/.test(w)&&lang!=='zh')throw RangeError('One word at a time for now'); // Pinyin and Zhuyin are often written with spaces.
     if(language.file&&!language.words()&&(!language.needs||language.needs(w))){
       status('Loading the '+language.name+' dictionary…');await loadDictionary(lang).catch(e=>{if(!language.optional)throw e});status('');
-      if(get('language').value!==lang||get('spelling').value.trim()!==w)return; // The choice changed while it loaded.
+      if(mine!==turn||get('language').value!==lang||get('spelling').value.trim()!==w)return; // The choice changed while it loaded.
     }
     const all=language.look(w,language.words?.()).map(x=>typeof x==='string'?{ipa:x}:x),found=all.map(x=>x.ipa);
     if(!found.length)throw RangeError('“'+w+'” is not in the '+language.name+' dictionary. Type its IPA instead');
     const from=language.from+(w===language.demo?' '+language.shows:lang==='el'&&/\./.test(found[0])&&!found[0].includes('ˈ')?' It has no accent mark, so no syllable is stressed.':lang==='ja'&&found.length>1?all.some(x=>x.label)?' This word has several readings. Choose below, where ꜜ marks a fall in pitch.':all[0].known?' The falls in pitch that the dictionary lists come first. Choose below, where ꜜ marks the fall.':/\p{Script=Han}/u.test(w)?' The dictionary lists more than one pitch. Choose below, where ꜜ marks the fall.':' Kana do not show where the pitch falls. Choose below, where ꜜ marks the fall.':found.length>1&&lang==='ko'?' In some words a consonant after n, m, ng, or l turns tense, and the spelling does not show it. Choose below.':found.length>1&&lang==='tr'?' With a capital letter it is read as the name of a place, where the stress often comes earlier. Choose below.':found.length>1&&lang==='pt'?' Two words can share this spelling, one with an open e or o and one with a closed one. Choose below.':lang==='zh'&&all[0].joined?' The dictionary does not list it as one word, so it is put together from shorter ones.':found.length>1&&lang==='zh'&&/\p{Script=Han}/u.test(w)?' The dictionary lists more than one reading. Choose below.':found.length>1&&lang==='zh'?' Three low tones in a row change in a way that depends on how the words group. Choose below.':'');
     get('variants').replaceChildren(...(found.length>1?found:[]).map((ipa,i)=>{
       const b=document.createElement('button'),{label}=all[i];b.type='button';b.textContent=(label?label+' ':'')+ipa;b.dataset.ipa=ipa;
-      b.onclick=()=>{try{speak(ipa,w,from,true)}catch(e){status(e.message+'.')}mark()};return b;
+      b.onclick=async()=>{sound.wake();try{await speak(ipa,w,from,true)}catch(e){status(e.message+'.')}mark()};return b;
     }));
-    speak(found[0],w,from,play);mark();
+    await speak(found[0],w,from,play);mark();
   }catch(e){status(e.message+'.')}
 }
 const mark=()=>{for(const b of get('variants').children)b.setAttribute('aria-pressed',b.dataset.ipa===get('ipa').value)};
-function sayIpa(){
-  try{const ipa=get('ipa').value.trim();get('variants').replaceChildren();speak(ipa,get('spelling').value.trim()||ipa,'typed as IPA.',true)}
+async function sayIpa(){
+  sound.wake();
+  try{const ipa=get('ipa').value.trim();get('variants').replaceChildren();await speak(ipa,get('spelling').value.trim()||ipa,'typed as IPA.',true)}
   catch(e){get('status').textContent=e.message+'.'}
 }
 get('typed').onsubmit=e=>{e.preventDefault();say()};
@@ -191,12 +197,11 @@ function showRules(){
   const cycle=d=>Math.round(d/.72)+' ms';
   get('rules').tBodies[0].innerHTML=rules.map(r=>cells([name(find(r.to)),name(find(r.from)),cycle(r.lag_deg),cycle(r.settled_deg),r.rule])).join('');
 }
-let first=null; // The unedited run, for listening. Made only when asked for.
-function original(){return first??=build(word.from)}
+const original=()=>build(word.from); // The unedited run, for listening.
 // From the editor. A preview has fewer frames and leaves the movement viewer alone.
 function apply(score,preview){
   const run=build(score,preview?5:1);
-  sound.stop();word={...word,...run};
+  sound.stop(true);word={...word,...run,run};
   if(!preview)editor.redraw();
   if(preview){scale();show(time)}else refresh();
 }
@@ -206,11 +211,12 @@ function scale(){
 }
 function show(t){
   time=Math.max(0,Math.min(word.last,t));
-  tract=frameAt(word.frames,time);p=frameAt(word.postures,time);
+  tract=word.frame(time);p=word.posture(time);
   if(word.every===1)Motion.follow(time);
   get('time').value=time;get('now').textContent=time;
+  const q=word.q(time);
   get('parts').innerHTML=word.score.articulators.map((a,i)=>!partNames[a.id]?'':
-    '<dt>'+partNames[a.id]+'</dt><dd>'+(word.rows[time].q[i]+0).toFixed(1).replace('-0.0','0.0').replace('-','−')+(a.id==='F0'?' semitones':' mm')+'</dd>').join('');
+    '<dt>'+partNames[a.id]+'</dt><dd>'+(q[i]+0).toFixed(1).replace('-0.0','0.0').replace('-','−')+(a.id==='F0'?' semitones':' mm')+'</dd>').join('');
   get('length').textContent=time+' ms · '+word.sections+' sections';
   get('formants').textContent=tract.rows.some(r=>r.raw<.5)?'Not shown while the airway is closed':hertz(tract.areas)+' Hz';
   // The same scale as tx, but in CSS, so the line stays inside the page while it resizes.
@@ -237,11 +243,11 @@ function tracks(){
     const row=get('voicing').lastChild;
     row.innerHTML=runs.map(([a,b])=>'<i style="left:'+100*a/(last+1)+'%;width:'+100*(b-a)/(last+1)+'%"></i>').join('');
     // The pitch that results, as a line. Sounds without voice leave gaps.
-    const tune=TractLink.melody(word),lane=get('melody');lane.hidden=!tune;
+    const {tune}=word,lane=get('melody');lane.hidden=!tune;
     if(tune){
       const top=Math.max(4,...tune),low=Math.min(-4,...tune),y=v=>(3+30*(top-v)/(top-low)).toFixed(1);let d='',pen=false;
       can.forEach((on,t)=>{if(t%5&&t!==last)return;if(on)d+=(pen?'L':'M')+(1000*t/last).toFixed(1)+' '+y(tune[t]);pen=on});
-      const said=tune.filter((_,t)=>can[t]),say=v=>(v<0?'−':'+')+Math.abs(v).toFixed(1);
+      const said=Array.from(tune).filter((_,t)=>can[t]),say=v=>(v<0?'−':'+')+Math.abs(v).toFixed(1);
       lane.lastChild.innerHTML='<svg viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true"><path class="zero" d="M0 '+y(0)+'H1000"/><path d="'+d+'"/></svg>';
       lane.lastChild.setAttribute('aria-label',said.length?'Pitch from '+say(Math.min(...said))+' to '+say(Math.max(...said))+' semitones':'No voicing');
     }
@@ -441,7 +447,7 @@ function save(ext,data){
 function moving(){
   const ids=word.score.articulators.map(a=>a.id), names=['pharynx','tongue_body','tongue_tip','lips'];
   return [['time_ms',...ids.map(i=>i+(/^S[01]_side$/.test(i)?'_open':/^S2_/.test(i)?'_reach':/^S[01]_/.test(i)?'_slit':i==='F0'?'_semitones':'_mm')),'jaw_deg','mouth_pressure_cmH2O','voicing_possible',...names.flatMap(n=>[n+'_gap_mm',n+'_at_mm']),'f1_hz','f2_hz'],
-    ...word.frames.map((f,t)=>[t,...word.rows[t].q,word.postures[t].jaw,word.air.mouth[t].toFixed(4),+word.air.can[t],...f.minima.flatMap(m=>[m.raw,m.s]),
+    ...Array.from({length:word.last+1},(_,t)=>[t,word.frame(t)]).map(([t,f])=>[t,...word.q(t),word.posture(t).jaw,word.air.mouth[t].toFixed(4),+word.air.can[t],...f.minima.flatMap(m=>[m.raw,m.s]),
       ...(f.rows.some(r=>r.raw<.5)?['','']:resonances(f.areas,2))])].map(r=>r.join(',')).join('\n');
 }
 get('csv').onclick=()=>save('csv',word?moving():['section,region,distance_mm,wall_mm,outer_x_mm,outer_y_mm,inner_x_mm,inner_y_mm,signed_gap_mm,gap_mm,area_mm2,audio_area_mm2',
@@ -500,3 +506,4 @@ if(query.get('say')){const lang=query.get('lang');if(Object.hasOwn(languages,lan
 if(Object.hasOwn(TractWords,asked??''))start(asked,TractWords[asked]);
 const vowel=Vowels.find(new URLSearchParams(location.search).get('vowel'));
 if(vowel&&!word){p={...vowel.posture};update();get('status').textContent='Posture for /'+vowel.symbol+'/ from the vowel chart.'}
+TractJobs.begin();

@@ -52,30 +52,54 @@ const TractLink=(()=>{
     .map(([symbol,like])=>{const f=fricatives.find(f=>f.symbol===like);return {symbol,like,voiced:f.voiced,length:SHUT+HISS,
       glottis:f.voiced?null:[55,symbol.endsWith('ʰ')?236:176]}}); // Start and length of the glottal opening, in ms.
   // Smallest gap that leaves an area open at s. The area rises with the gap.
+  // Thirty halvings of 0 to 30 mm end on a grid of FINE. The answer is the grid point where the area first suffices, so a good
+  // guess needs only its two neighbours checked. Any doubt goes back to the halvings, and both give the same bits.
+  const FINE=30/2**30,guesses=new Map(),solved=new Map();
   function gapFor(s,area,protrusion){
-    let lo=0,hi=30;
-    for(let i=0;i<30;i++){const m=(lo+hi)/2;if(G.areaAt(s,m,protrusion)<area)lo=m;else hi=m}
+    // Protrusion widens only the lips, past 153 mm. Elsewhere one answer holds for every frame.
+    // Half millimetres and the areas 0, 5 and 10 give every pair its own key.
+    const key=1000*s+area,fixed=s<=153;
+    if(fixed){const x=solved.get(key);if(x!==undefined)return x}
+    const old=fixed?undefined:guesses.get(key),f=x=>G.areaAt(s,x,protrusion)-area;
+    let hi;
+    if(old!==undefined){
+      let a=old,fa=f(a),b=a+1e-4,fb=f(b);
+      for(let i=0;i<4&&fb!==fa&&Math.abs(b-a)>FINE/8;i++){const c=b-fb*(b-a)/(fb-fa);if(!(c>0&&c<30))break;a=b;fa=fb;b=c;fb=f(b)}
+      const k=Math.floor(b/FINE);
+      for(const n of [k,k-1,k+1])if(n>0&&n<2**30-1&&f(n*FINE)<0&&f((n+1)*FINE)>=0){hi=(n+1)*FINE;break}
+    }
+    if(hi===undefined){
+      let lo=0;hi=30;
+      for(let i=0;i<30;i++){const m=(lo+hi)/2;if(G.areaAt(s,m,protrusion)<area)lo=m;else hi=m}
+    }
+    (fixed?solved:guesses).set(key,hi);
     return hi;
+  }
+  // The points looked at around a place, every half millimetre, with the shape of its slit there.
+  const around=new Map();
+  function points(at,width){
+    const key=1000*at+width;let list=around.get(key);
+    if(!list){list=[];for(let s=at-width;s<=at+width+1e-9;s+=.5)list.push({...G.station(s),slit:G.gauss(s,at,width)});around.set(key,list)}
+    return list;
   }
   // How much a slit must narrow the tract, whatever shape the tongue has at that moment.
   // `on` runs from 0 to 1 at the slit's opening, and on to 2 at light contact.
   function slit(p,{at,width},area,on){
-    const depth=gap=>{
-      let by=Infinity,where=at;
-      for(let s=at-width;s<=at+width+1e-9;s+=.5){
-        if(s<20)continue;
-        const need=(G.line(p,s).raw-gap(s))/G.gauss(s,at,width);
-        if(need<by){by=need;where=s}
-      }
-      return [Math.max(0,by),where];
-    };
-    const [open,where]=depth(s=>gapFor(s,area,p.extension*G.dx)),more=on>1?(on-1)*Math.max(0,depth(()=>LIGHT)[0]-open):0;
+    let open=Infinity,where=at,light=Infinity;
+    for(const o of points(at,width)){
+      if(o.s<20)continue;
+      const raw=G.rawAt(p,o),need=(raw-gapFor(o.s,area,p.extension*G.dx))/o.slit;
+      if(need<open){open=need;where=o.s}
+      light=Math.min(light,(raw-LIGHT)/o.slit);
+    }
+    open=Math.max(0,open);
+    const more=on>1?(on-1)*Math.max(0,Math.max(0,light)-open):0;
     return {at,width,by:Math.min(1,on)*open+more,where,on:Math.min(1,on)};
   }
   // How far the tongue must move at a place to bring its narrowest point to a given gap.
   function reachTo(p,{at,width},gap){
     let by=Infinity;
-    for(let s=at-width;s<=at+width+1e-9;s+=.5)by=Math.min(by,(G.line(p,s).raw-gap)/G.gauss(s,at,width));
+    for(const o of points(at,width))by=Math.min(by,(G.rawAt(p,o)-gap)/o.slit);
     return Math.max(0,by);
   }
   // Jaw raising is measured at the lower lip, so its lever is the distance to there.
@@ -288,10 +312,10 @@ const TractLink=(()=>{
       return posture(Object.fromEntries(names.map((n,i)=>[n,r.q[i]])),gap);
     });
     // The waveguide keeps one section count, so use the average midline length.
-    const lengths=postures.map(p=>G.measure(p).length);
+    const middles=postures.map(p=>G.midline(p)),lengths=middles.map(m=>m.length);
     const sections=Math.round(lengths.reduce((a,b)=>a+b)/lengths.length/G.dx);
-    const frames=postures.map(p=>{
-      const f=G.measure(p,sections);
+    const frames=postures.map((p,i)=>{
+      const f=G.measure(p,sections,middles[i]);
       // A slit can fall between two sections. Give the nearest one the slit's own opening.
       for(const c of p.slits??[])if(c.on>.3){
         const q=G.line(p,c.where),r=f.rows.reduce((a,b)=>Math.abs(a.wall-c.where)<=Math.abs(b.wall-c.where)?a:b);
