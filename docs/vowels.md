@@ -198,6 +198,36 @@ Twelve postures serve Portuguese [typed words](text.md). They are not on the cha
 
 This is a fit, not a prediction. The measured nasal vowels include the effect of the open nose on F1 and F2. We fitted the mouth alone to those values, so once the nose opens the model's nasal vowels may be somewhat off. The final [ɐ] of *casa* is the posture of [ɐ̃] with the nose shut (*ours*).
 
+## Turkish and Finnish vowels
+
+Eight postures serve Turkish [typed words](text.md) and eight serve Finnish ones. They are not on the chart. The Turkish ones are fitted to ten men (Malkoç [2009](https://dergipark.org.tr/en/download/article-file/780177), Table 1), in short syllables read aloud.
+
+| Vowel | Reference F1, F2 | Model |
+| --- | --- | --- |
+| i | 306, 2111 | 306, 2103 |
+| y | 324, 1799 | 323, 1797 |
+| ɯ | 396, 1500 | 395, 1495 |
+| u | 379, 931 | 379, 929 |
+| e | 470, 1866 | 470, 1870 |
+| ø | 466, 1511 | 466, 1506 |
+| o | 481, 914 | 480, 915 |
+| a | 642, 1128 | 641, 1128 |
+
+The Finnish ones are fitted to long vowels in Eerola & Savela ([2012](https://kirj.ee/public/Linguistica_Uralica/2012/issue_3/ling-2012-3-200-208.pdf), Table 3), from four to ten speakers for each vowel. The table is in mel. We turned it into hertz with the usual formula, 2595 log(1 + *f*/700), which the paper does not name. It does not say how many speakers were women, and its values are high for men, so we lowered all of them by 8% (*ours*). We found no table for men alone that we could read. Short vowels use the same postures. In the study they were nearer the middle, *u* most of all.
+
+| Vowel | Reference F1, F2 | Model |
+| --- | --- | --- |
+| i | 316, 2396 | 319, 2299 |
+| y | 305, 1686 | 305, 1679 |
+| u | 326, 716 | 325, 715 |
+| e | 469, 2091 | 466, 2084 |
+| ø | 455, 1675 | 454, 1669 |
+| o | 480, 926 | 481, 927 |
+| æ | 765, 1535 | 765, 1535 |
+| ɑ | 672, 1175 | 673, 1176 |
+
+These are fits, not predictions.
+
 ## Nasal vowels
 
 Four French nasal vowels have postures of their own. They are on the chart, in [typed words](text.md), and in the score editor.

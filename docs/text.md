@@ -1,6 +1,6 @@
 # WORD/5 · From spelling to movement
 
-Type one English, German, Spanish, French, Portuguese, Greek, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *tradição*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
+Type one English, German, Spanish, French, Portuguese, Greek, Turkish, Finnish, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *tradição*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -85,6 +85,32 @@ Kana and romaji do not show where pitch falls, so the page offers every place. T
 | A short [i] breaks up stops that cannot start a syllable | *advogado* [a.d͡ʒi.voˈɡa.du] |
 
 A written accent marks stress, then a tilde. Otherwise stress falls next to last after *a e o* (with or without *s*) and *-am -em -ens*, and on the last syllable elsewhere. Without an accent, spelling does not show whether a stressed *e* or *o* is open, as in *jogo* [ˈʒo.ɡu], "game," and *jogo* [ˈʒɔ.ɡu], "I play." A word list decides, taken from Wiktionary by [WikiPron](https://github.com/CUNY-CL/wikipron) (Lee and others [2020](https://aclanthology.org/2020.lrec-1.521/)), under CC BY-SA. It has 6,937 words of this kind. We reduced it to 69 rules for endings and 749 exceptions. For words it does not have, only the rules apply. On words left out while making them, the rules were right for 87%, where "always closed" would be right for 57%. This measures agreement with Wiktionary, not with speakers. 412 words are listed in both ways, mostly a noun and a verb, and then the page offers both. *X* has several sounds, and some words with *qu* or *gu* pronounce the *u*. We list common ones by hand, so rarer ones may be wrong. We wrote these rules from general descriptions and tried them on 115 words. No Brazilian speaker has checked them.
+
+**Turkish** comes from its spelling, for an Istanbul accent.
+
+| Rule | Example |
+| --- | --- |
+| *ğ* is silent. It makes the vowel before it long, joins two equal vowels, and is [j] between *e* and *i* | *dağ* [daː], *ağaç* [aːt͡ʃ], *değil* [deˈjil] |
+| *k g* are [c ɟ] in a syllable with *e i ö ü*, or before *â û* | *güzel* [ɟyˈzel], *kâr* [cʰaːɾ] |
+| *p t k* have a puff of breath before a vowel | *kitap* [cʰiˈtʰap] |
+| *n* takes the place of a following *k g* | *Ankara* [ˈaŋ.kʰa.ɾa] |
+
+Stress is on the last syllable. In verbs with *-yor* it is on the vowel before it. A word typed with a capital letter is read as the name of a place, where stress often comes earlier, and the page offers both. That rule is from Sezer (1983), which we know only from later work. Fifteen common words with early stress, such as *anne*, are listed by hand (*ours*). Other suffixes that push stress back, such as the negative *-me*, are not handled.
+
+We compared the sounds, without stress or fine detail, with 10,223 Turkish words in Wiktionary, through WikiPron. For 80% they are the same. In the misses we looked at, Wiktionary either writes the same sound another way or has a long vowel that the spelling of a loanword does not show, as in *dinen* [diːnen]. That second kind is a real error here.
+
+**Finnish** comes from its spelling, for Standard Finnish.
+
+| Rule | Example |
+| --- | --- |
+| A double letter is a long sound | *tuli* [ˈtu.li], *tuuli* [ˈtuː.li], *tulli* [ˈtul.li] |
+| Two vowels glide if the second is *i*. Other pairs do so only in the first syllable | *kaupunki* [ˈkɑu̯.puŋ.ki], *vapaus* [ˈʋɑ.pɑ.us] |
+| *nk* is [ŋk] and *ng* is a long [ŋ] | *kengät* [ˈkeŋ.ŋæt] |
+| *h* before a consonant is [ç] after *i y* and [x] after *a o u* | *vihko* [ˈʋiç.ko], *tuhka* [ˈtux.kɑ] |
+
+Stress is on the first syllable. A weaker stress falls on every second syllable after it, but not on the last, and moves one further to reach a heavier syllable. A hyphen starts a new word inside a compound. Without one, the weaker stress of a long compound may land in the wrong place. The same comparison gives 94% of 159,852 words, and most of the rest differ in how Wiktionary writes *h* and *n*. The consonant that some words add at the end, as in *sade*, is left out.
+
+No Turkish or Finnish speaker has checked these rules or listened to a word.
 
 **Korean** comes from Hangul, or from the Revised Romanization, as in *hangugeo*. That spelling writes sounds, so we turn it into Hangul that sounds the same. *Ng* before a vowel can be read in two ways, as in *jungang*, and the page offers both unless a hyphen shows where the syllable ends. We follow the Korean [Standard Pronunciation](https://ko.wikisource.org/wiki/표준어_규정) (Ministry of Education notice 88-2, 1988), articles 5, 8 to 14, 17 to 20, and 23 to 25, with a Seoul accent.
 
@@ -174,6 +200,20 @@ The clock runs 1.52 times as fast without stress. Vowels stop 12% short, and the
 The second number is from Hoole & Mooshammer (2002), which we have not read. According to PubMed, a study of ten speakers cites it for tense vowels being about twice as long as lax ones, and only under stress ([DOI](https://doi.org/10.1177/00238309211064857)). In the model the next sound starts 350 ms after a long vowel begins and 210 ms after a short one. A group of consonants before the vowel, or one longer than a stop, adds its extra time, so that it does not cover a short vowel (*ours*). In /p͡f/ the lower lip closes against the teeth. Many speakers close both lips first. Between [m] and [p͡f], as in *Strumpf*, the mouth stays shut. Unstressed vowels are not reduced further, because the [targets](vowels.md#german-vowels) are medians over stressed and unstressed vowels.
 
 **Portuguese** uses the same clock as English and Spanish, 1.32 times as fast without stress. That lies between two measurements for vowels in Seara ([2000](https://fonapli.paginas.ufsc.br/files/2020/04/Tese_Izabel_Seara.pdf), sections read): 1.20 in her own data and 1.42 in Moraes & Wetzels (1992), as she corrects it. A stressed nasal vowel lasts about 1.5 times as long as an oral one. She measured 136 and 88 ms, and we set the model from that. She also found that the stop after a nasal vowel is shorter by about as much. Here it is only 20% shorter, or it would not close (*ours*).
+
+**Finnish and Turkish** set the length of each vowel and consonant directly, and stress does not change the clock.
+
+| Finnish, in *papa*, *paapa*, *pappa* and the same with *m* | Model | Measured |
+| --- | --- | --- |
+| Short and long vowel in the first syllable | 78 and 198 ms | 79 and 180 (Isei-Jaakkola [2003](https://www.isca-archive.org/eurospeech_2003/iseijaakkola03_eurospeech.html), three speakers). 87 and 187 (Doty and others [2007](https://www.isca-archive.org/interspeech_2007/doty07_interspeech.html), three women). Used to set it |
+| *p* and *pp* | 80 and 170 ms | 94 and 188 (Isei-Jaakkola). Used to set it |
+| *m* and *mm* | 67 and 157 ms | 69 and 137 (Isei-Jaakkola). Used to set it |
+
+In Finnish a short vowel has several lengths. It is longest when it fills the second beat of the word, so the last vowel of *tuli* is longer than that of *tuuli*. We use the pattern in Suomi ([2006](https://journals.lub.lu.se/LWPL/article/view/2313), Table 1), 1.3 times as long throughout (*ours*). A last vowel is 1.5 times as long, because the word is said alone (*ours*).
+
+Turkish vowels are 1.1 times as long with stress, after 78 and 71 ms in Pycha ([2006](https://linguistics.berkeley.edu/phonlab/documents/2006/Pycha_UCPLAR2006.pdf), five speakers). The other Turkish lengths are *ours*. The breath after *p t k* aims for 41, 50, and 69 ms, the averages of 30 speakers in Öğüt and others ([2006](https://acikerisim.ege.edu.tr/items/d795c70a-15f2-4c36-8241-a781c44596a0/full), abstract only).
+
+[ʋ] uses the gesture of [v] at 0.6 of its size, so that it does not hiss (*ours*).
 
 **French has no word stress.** Its last syllable is longer instead, and pitch falls over it. [Kehoe (2022)](https://doi.org/10.1177/00238309211030312) (tables read, article found through PubMed) had French speakers name pictures with two-syllable words. In adults the last syllable averaged 1.77 times the first (166 and 96 ms). Our syllables are much slower, and we match only the ratio: a last vowel of 400 ms and a clock 1.35 times as fast before it give 1.77. French vowels are not reduced, and typed stress marks change nothing.
 
@@ -285,7 +325,7 @@ The Korean values are from men born in the 1990s (Byun [2016](https://doi.org/10
 
 `node tests/korean.cjs` checks 171 examples from the Standard Pronunciation, 19 with hidden tense consonants, the vowels, closures, and voicing of 8 words, and the values above. `node tests/portuguese.cjs` checks 53 spellings, the vowels, 12 words from start to sound, and the length of nasal vowels. `node tests/chinese.cjs` checks 20 pinyin spellings, that Zhuyin can spell every pinyin syllable we know, the vowels, 10 words from start to sound, the order of consonant, vowel, and tone, and the shape of each tone.
 
-`node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables.
+`node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
 
 ## Limits
 

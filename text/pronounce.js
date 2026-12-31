@@ -1,10 +1,10 @@
 'use strict';
 // From spelling to IPA with syllables, for one word. Rules, sources and limits: docs/text.md
-// General American English comes from the CMU dictionary, French from Lexique, and German from Wiktionary. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul and Brazilian Portuguese come from spelling rules.
+// General American English comes from the CMU dictionary, French from Lexique, and German from Wiktionary. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul, Brazilian Portuguese, Turkish and Finnish come from spelling rules.
 const Pronounce=(()=>{
   const fail=m=>{throw new RangeError(m)};
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
-  const consonants=['p͡f','β̞','ð̞','ɣ̞','ɰ̃','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡ɕʰ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','t͡ɕ','d͡ʑ','pʰ','tʰ','kʰ',...'pbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟɕʑɴʔ'];
+  const consonants=['p͡f','β̞','ð̞','ɣ̞','ɰ̃','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡ɕʰ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','t͡ɕ','d͡ʑ','pʰ','tʰ','kʰ','cʰ',...'pbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟɕʑɴʔʋ'];
   // Written without a mark, these count as one vowel that glides. Any vowel can also carry the mark ̯ on its second part.
   const pairs=['aɪ','aʊ','ɔɪ','eɪ','oʊ'], GLIDE='\u032f', NASAL='\u0303', QUIET='\u0325', LONG='ː', DROP='ꜜ';
   // Tense and unreleased consonants, and consonants that serve as a vowel. Tone letters run from 1, low, to 5, high.
@@ -25,6 +25,8 @@ const Pronounce=(()=>{
     // As in French, /s/ and a stop are split after a vowel, as in *Kiste*.
     de:set('pl pʁ bl bʁ tʁ dʁ kl kʁ kn kv ɡl ɡʁ ɡn fl fʁ vʁ ʃl ʃʁ ʃm ʃn ʃv ʃp ʃt ʃpl ʃpʁ ʃtʁ t͡sv p͡fl p͡fʁ tw kw sw')
   };
+  // Turkish and Finnish words keep one consonant for the next syllable. Longer beginnings come from loans, after another consonant.
+  onsets.tr=set('pl pɾ tɾ kl kɾ bl bɾ dɾ ɡl ɡɾ fl fɾ');onsets.fi=set('pl pr tr kl kr bl br dr ɡl ɡr fl fr');
   const velar={c:'k','ɟ':'ɡ','ç':'x','ʝ':'ɣ','ʎ':'l','ɲ':'n',z:'s'};
   const legal=(list,lang)=>{
     // A Japanese beat starts with one consonant, or a consonant and j. What is left over closes the syllable before.
@@ -77,7 +79,7 @@ const Pronounce=(()=>{
       }
       const own=(lang==='zh'?[...hums,'ɚ']:lang==='ko'?seoul:[]).find(c=>s.startsWith(c.normalize('NFD')));
       const c=own??consonants.find(c=>s.startsWith(c.normalize('NFD')))??vowels.find(v=>s.startsWith(v));
-      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&lang==='de'?'The mark ː goes after a vowel':'Length marks work only in German and Japanese for now, and pitch marks only in Japanese');
+      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|tr|fi)$/.test(lang)?'The mark ː goes after a vowel':'Length marks work only in German, Turkish, Finnish, and Japanese for now, and pitch marks only in Japanese');
       if(c==='ɰ̃'.normalize('NFC')&&lang!=='ja')fail('No gestures yet for “ɰ̃” outside Japanese');
       if(!c)fail('No gestures yet for “'+s.match(/^.\p{M}*/u)[0]+'”');
       s=s.slice(c.normalize('NFD').length);
@@ -88,7 +90,7 @@ const Pronounce=(()=>{
         if(s[0]===QUIET){t.s+=QUIET;s=s.slice(1)}
         for(;s[0]===LONG||s[0]===DROP;s=s.slice(1))t[s[0]===LONG?'long':'drop']=true;
       }
-      if(lang==='de'&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1)}
+      if(/^(de|tr|fi)$/.test(lang)&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1)}
       const next=s[0],wavy=isVowel(next??'')&&s[1]===GLIDE&&s[2]===NASAL; // A nasal glide, as in *ão*.
       if(wavy&&isVowel(c)){t.glide=next+NASAL;s=s.slice(3)}
       else if(isVowel(c)&&next&&isVowel(next)&&(!hums.includes(s.slice(0,2)))&&(s[1]===GLIDE||!t.long&&pairs.includes(c+next))){t.glide=next;s=s.slice(s[1]===GLIDE?2:1)}
@@ -166,6 +168,87 @@ const Pronounce=(()=>{
       last=s;
     });
     return [write(list)];
+  }
+  // --- Turkish and Finnish -------------------------------------------------------------------------------------
+  // One consonant begins the next syllable, or a stop or f with r or l after another consonant, as in *kontrol*.
+  function divide(tokens,lang){
+    const out=[];let waiting=[];
+    for(const t of tokens){
+      if(!isVowel(t.s)){waiting.push(t.s);continue}
+      const n=waiting.length,keep=!out.length?n:n>2&&onsets[lang].has(waiting.slice(-2).map(bare).join(''))?2:Math.min(n,1);
+      if(out.length)out.at(-1).coda.push(...waiting.slice(0,n-keep));
+      out.push({onset:waiting.slice(n-keep),nucleus:t.glide?[t.s,t.glide]:[t.s],coda:[],stress:0,...(t.long&&{long:true})});waiting=[];
+    }
+    if(!out.length)fail('A word needs a vowel');
+    out.at(-1).coda.push(...waiting);
+    return out;
+  }
+  // Turkish words whose stress is not on the last syllable, and the syllable that has it. A short list by hand (ours).
+  const early={nasıl:1,hangi:1,şimdi:1,sonra:1,belki:1,ancak:1,yalnız:1,anne:1,abla:1,teyze:1,banka:1,radyo:1,merhaba:1,gazete:2,lokanta:2};
+  function turkish(word){
+    const name=/^\p{Lu}\p{Ll}/u.test(word.normalize('NFC')),w=word.normalize('NFC').replace(/I/g,'ı').replace(/İ/g,'i').toLowerCase().normalize('NFC');
+    if(!/^[abcçdefgğhıijklmnoöprsştuüvyzâîû]+$/.test(w))fail('Use Turkish letters only');
+    const V={a:'a',e:'e','ı':'ɯ',i:'i',o:'o','ö':'ø',u:'u','ü':'y','â':'a','î':'i','û':'u'},C={c:'d͡ʒ','ç':'t͡ʃ',j:'ʒ','ş':'ʃ',y:'j',r:'ɾ'},ch=[...w],tokens=[];
+    // k and g are made further forward next to a front vowel, or before â and û.
+    const front=i=>{let j=i+1;if(/[lr]/.test(ch[j]??'')&&V[ch[j+1]])j++;if(V[ch[j]])return /[eiöüâîû]/.test(ch[j]);for(j=i-1;j>=0;j--)if(V[ch[j]])return /[eiöüî]/.test(ch[j]);return false};
+    for(let i=0;i<ch.length;i++){
+      const c=ch[i],next=ch[i+1];
+      if(V[c]){tokens.push({s:V[c],...(/[âîû]/.test(c)&&{long:true})});continue}
+      if(c==='ğ'){
+        // Silent. It lengthens the vowel before it, joins two equal vowels into a long one, and between e and i it is a glide.
+        const last=tokens.at(-1);if(!last||!isVowel(last.s))fail('ğ follows a vowel');
+        if(!V[next])last.long=true;
+        else if(/[ei]/.test(last.s)&&/[ei]/.test(next))tokens.push({s:'j'});
+        else if(V[next]===last.s){last.long=true;i++}
+        continue;
+      }
+      if(c==='k'||c==='g'){tokens.push({s:front(next===c?i+1:i)?c==='k'?'c':'ɟ':c==='k'?'k':'ɡ'});continue}
+      if(c==='n'&&/[kg]/.test(next??'')){tokens.push({s:front(i+1)?'ɲ':'ŋ'});continue}
+      tokens.push({s:C[c]??c});
+    }
+    const list=divide(tokens,'tr');
+    // Breath after p t k before a vowel.
+    list.forEach(y=>{const [c]=y.onset;if(y.onset.length===1&&/^[ptkc]$/.test(c))y.onset[0]=c+'ʰ'});
+    const n=list.length,heavy=y=>!!(y.long||y.coda.length),at=k=>write(list.map((y,i)=>({...y,stress:+(i===k)})));
+    const yor=/[ıiuü]yor(um|sun|uz|sunuz|lar)?$/.exec(w);let main=n-1;
+    if(early[w])main=early[w]-1;
+    else if(yor)main=n-1-{'':1,um:2,sun:2,uz:2,sunuz:3,lar:2}[yor[1]??''];
+    // Names of places are stressed earlier: third from the end if that syllable is heavy and the next one light, else second (Sezer 1983).
+    else if(name&&n>1)return [...new Set([at(n>2&&heavy(list[n-3])&&!heavy(list[n-2])?n-3:n-2),at(n-1)])];
+    return [at(main)];
+  }
+  function finnish(word){
+    const w=word.toLowerCase().normalize('NFC');
+    if(!/^[a-zåäöšž]+(-[a-zåäöšž]+)*$/.test(w))fail('Use Finnish letters only');
+    const V={a:'ɑ',e:'e',i:'i',o:'o',u:'u',y:'y','ä':'æ','ö':'ø','å':'o'},C={v:'ʋ',w:'ʋ',c:'k',q:'k','š':'ʃ','ž':'ʒ',g:'ɡ'};
+    // A hyphen joins two words, and each keeps its own stress.
+    const parts=w.split('-').map(part=>{
+      const ch=[...part.replace(/x/g,'ks').replace(/z/g,'ts')],tokens=[];let n=0;
+      for(let i=0;i<ch.length;i++){
+        const c=ch[i],next=ch[i+1];
+        if(V[c]){
+          const t={s:V[c]};tokens.push(t);
+          if(next===c||c==='å'){t.long=true;if(next===c)i++}
+          // Vowels that glide into i do so anywhere, the other pairs only in the first syllable.
+          else if(next&&(/^[aeouyäö]i$/.test(c+next)||!n&&/^([aeio]u|[eiäö]y|ie|uo|yö)$/.test(c+next))){t.glide=V[next];i++}
+          n++;continue;
+        }
+        // Before a consonant h takes the place of the vowel before it.
+        if(c==='h'&&next&&!V[next]&&V[ch[i-1]]){tokens.push({s:/[iy]/.test(ch[i-1])?'ç':/[aou]/.test(ch[i-1])?'x':'h'});continue}
+        if(c==='n'&&next==='k'){tokens.push({s:'ŋ'});continue}
+        if(c==='n'&&next==='g'){tokens.push({s:'ŋ'},{s:'ŋ'});i++;continue}
+        if(c==='n'&&/[pbm]/.test(next??'')){tokens.push({s:'m'});continue}
+        tokens.push({s:C[c]??c});
+      }
+      const list=divide(tokens,'fi'),light=y=>!y.long&&!y.nucleus[1]&&!y.coda.length;
+      // The first syllable has the stress. A weaker one falls on every second syllable after it, but not on the last, and moves
+      // one further if the syllable is light and the next one is not (Suomi and others 2008).
+      list[0].stress=1;
+      for(let k=2;k<list.length-1;k+=2){if(light(list[k])&&!light(list[k+1])&&k+1<list.length-1)k++;if(k<list.length-1)list[k].stress=2}
+      return list;
+    });
+    parts.slice(1).forEach(p=>{p[0].stress=2});
+    return [write(parts.flat())];
   }
   // --- Brazilian Portuguese ------------------------------------------------------------------------------------
   // São Paulo: a tap at the end of a syllable, [h] for rr. Letters whose sound the spelling hides are listed by hand.
@@ -716,6 +799,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,turkish,finnish,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;
