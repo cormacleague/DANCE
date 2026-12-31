@@ -76,6 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const links = menu.querySelector('nav');
   const labs = {
     gl02: 'Phrase boundaries',
+    gl10: 'Prosody lab',
     gl03: 'Sharing the jaw',
     gl04: 'Vocal tract shape',
     gl05: 'Gestural coordination',

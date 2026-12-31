@@ -66,6 +66,7 @@ jobs:
       - run: node tests/italian.cjs
       - run: node tests/navajo.cjs
       - run: node tests/maori-yoruba.cjs
+      - run: node tests/prosody.cjs
   pages:
     runs-on: ubuntu-latest
     timeout-minutes: 15

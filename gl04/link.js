@@ -277,11 +277,12 @@ const TractLink=(()=>{
     return E.normalize(score);
   }
   // `every` thins the tract to one frame per so many ms, for a quick look while editing.
-  function run(data,{every=1}={}){
+  // `longest` raises the limit for phrases, which the score editor does not open.
+  function run(data,{every=1,longest=MAX_MS}={}){
     const score=toScore(data), gap=labs[data.model]?LAB_GAP:GAP, names=score.articulators.map(a=>a.id);
     const odd=names.filter(n=>!known.includes(n)&&!noisy.has(n));
     if(odd.length)throw RangeError('No place in the tract for '+odd.join(', '));
-    if(score.duration_ms>MAX_MS)throw RangeError('Scores can last up to '+MAX_MS/1000+' s');
+    if(score.duration_ms>longest)throw RangeError('Scores can last up to '+longest/1000+' s');
     const out=E.run(score);
     const postures=out.rows.filter((r,i)=>i%every===0).map(r=>{
       if(r.q.some((x,i)=>Math.abs(x)>(names[i]==='PLACE'?60:LIMIT)))throw RangeError('Movement beyond '+LIMIT+' mm');
