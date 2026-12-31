@@ -32,9 +32,9 @@ GL-01 has no page. It is a [small C++ experiment](docs/design.md#4-executable-re
 
 ## Start here
 
-1. **Hear a shape.** Open [Vocal tract shape](http://dance.cormacleague.com/gl04/), choose **High front**, and select **Play trial**. Then try **Low back**, which narrows the pharynx instead of the mouth.
-2. **Change a word.** On the same page choose **pie**. Drag the right edge of the lip **close** gesture to make the closure longer, then compare **Play trial** with **Original**.
-3. **Build your own.** Choose **Blank score**, then use **Add** to put a vowel, a consonant, or a single gesture at the time cursor.
+1. **Hear a shape.** Open [Vocal tract shape](http://dance.cormacleague.com/gl04/), drag the tongue up and forward, and select **Play trial**. Then drag it down and back, which narrows the pharynx instead of the mouth.
+2. **Change a word.** Type *pie* on the same page, or [open it here](http://dance.cormacleague.com/gl04/?word=pie). Drag the right edge of the lip **close** gesture to make the closure longer, then compare **Play trial** with **Original**.
+3. **Build your own.** Choose **Blank score** under the diagram, then use **Add** to put a vowel, a consonant, or a single gesture at the time cursor.
 
 **A question for class.** Can you tell how much the jaw moved just by watching the lips close? In [Phrase boundaries](http://dance.cormacleague.com/gl02/), choose **Higher jaw cost only**. Compare the closure curves first, then the jaw curves.
 

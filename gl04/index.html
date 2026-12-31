@@ -4,7 +4,7 @@
 <title>DANCE · Vocal tract shape</title>
 <link rel="icon" type="image/svg+xml" href="../brand/icon.svg"><link rel="stylesheet" href="../theme.css?v=contrast-1"><script src="../theme.js?v=contrast-1"></script>
 
-<link rel="stylesheet" href="tract.css?v=6"><link rel="stylesheet" href="../audio/panel.css">
+<link rel="stylesheet" href="tract.css?v=7"><link rel="stylesheet" href="../audio/panel.css">
 </head><body>
 <header class="lab-bar">
 <a class="lab-home" href="../index.html" aria-label="DANCE home">DANCE</a>
@@ -15,10 +15,8 @@
 <label id="labTheme"><select aria-label="Theme"></select></label>
 </header>
 <main>
-<div class="title"><h1>Vocal tract shape</h1><span>Drag the tongue, lips, or jaw to shape the airway. Or run a gestural score and edit its gestures.</span></div>
-<div class="choices"><div class="choose"><b id="heldLabel">Hold a posture</b><div id="presets" class="presets" role="group" aria-labelledby="heldLabel"></div></div>
-<div class="choose"><b id="wordLabel">Run a word</b><div id="words" class="presets" role="group" aria-labelledby="wordLabel"></div></div>
-<form id="typed" class="choose" autocomplete="off"><b id="typedLabel">Type a word</b><div class="typed" role="group" aria-labelledby="typedLabel">
+<div class="title"><h1>Vocal tract shape</h1><span>Drag the tongue, lips, or jaw to shape the airway. Or type a word to run its gestural score, then edit the gestures.</span></div>
+<div class="choices"><form id="typed" class="choose" autocomplete="off"><b id="typedLabel">Type a word</b><div class="typed" role="group" aria-labelledby="typedLabel">
 <select id="language" aria-label="Language"><option value="en">English</option><option value="de">German</option><option value="es">Spanish</option><option value="fr">French</option><option value="pt">Portuguese</option><option value="el">Greek</option><option value="ar">Arabic</option><option value="tr">Turkish</option><option value="fi">Finnish</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="zh">Chinese</option></select>
 <input id="spelling" aria-label="Word" dir="auto" maxlength="40" spellcheck="false" autocapitalize="off">
 <button id="sayWord" type="submit">Say it</button>
@@ -43,6 +41,7 @@
 <section class="view">
 <svg id="tract" role="img" aria-label="Schematic profile facing right with selected cross section in amber" viewBox="0 0 500 333"><g id="art"></g><g id="handles" aria-hidden="true"></g></svg>
 <div id="dragRow" class="line"><small id="dragNote">Drag a circle to move that part.</small><label class="check"><input type="checkbox" id="auto"> Play after each drag</label></div>
+<div id="scores" class="presets"><button id="unscore" hidden>Back to posture</button><button id="blank" title="An empty score, to fill with vowels, consonants, or single gestures">Blank score</button><button id="useScore" title="Puts this posture in a score, where it can start, stop, and blend with other gestures">Score from this posture</button></div>
 <div id="timeline" hidden><div class="line"><div class="line"><h2>Gestural score</h2><small><span id="now"></span> ms</small><span id="state" hidden>Edited</span></div>
 <div class="edit"><span class="add"><select id="gWhat" aria-label="What to add"></select><button id="gAdd" title="Adds at the time cursor">Add</button></span><button id="undo">Undo</button><button id="redo">Redo</button><button id="restore" hidden>Restore original</button></div></div>
 <input type="range" id="time" min="0" value="0" aria-label="Inspect time in milliseconds">
@@ -55,7 +54,6 @@
 <svg id="area" role="img" aria-label="Estimated area by distance along the airway from glottis to lips"></svg>
 <input type="range" id="station" min="1" max="47" value="32" aria-label="Inspect a section"></details>
 <details class="panel" id="rulesPanel" hidden><summary>How this word was timed</summary><small>Which sounds were linked, and why. One cycle lasts 500 ms. Stress can then make some syllables pass faster.</small><div class="scroll"><table id="rules"><thead><tr><th>Sound</th><th>Linked to</th><th>Asked for</th><th>Settled at</th><th>Rule</th></tr></thead><tbody></tbody></table></div></details>
-<div id="toScore" class="line"><div><h2>Gestural score</h2><small>A held posture does not move. Put it in a score to make it start, stop, and blend with other gestures.</small></div><button id="useScore">Start a score with this posture</button></div>
 </section>
 <section class="read"><h2>Selected section</h2><div id="inspect"></div>
 <details class="panel" id="sitesPanel" open><summary>Narrowest points</summary><div id="sites"></div></details>

@@ -1,6 +1,6 @@
 # GL-04 · Vocal tract geometry
 
-[Open the experiment](http://dance.cormacleague.com/gl04/). Choose **High front**, then **Low back**. Watch where the airway narrows and how the resonances change. Compare each with **Neutral** at the same source frequency. Choose a regional minimum, touch a section of the plot, or move the inspection slider. Increase lip narrowing until the geometric gap reaches zero. Examine the two area columns in the CSV.
+[Open the experiment](http://dance.cormacleague.com/gl04/). Drag the tongue up and forward, then down and back. Watch where the airway narrows and how the resonances change. Compare each with **Neutral** at the same source frequency. Choose a regional minimum, touch a section of the plot, or move the inspection slider. Increase lip narrowing until the geometric gap reaches zero. Examine the two area columns in the CSV.
 
 ## Coordinate conventions, `GL-04/2`
 
@@ -50,7 +50,7 @@ The view shows the airway between the wall and the point at distance gap along t
 
 The page lists the first three resonances of the acoustic tube, closed at the glottis and open at the lips, with no energy loss, no wall vibration, and no lip end correction. Treat them as approximate formants. The sound engine adds losses, which move the first two peaks by less than 8% in the presets.
 
-| Preset | First two resonances (Hz) |
+| Reference posture | First two resonances (Hz) |
 | --- | --- |
 | Neutral | 586, 1776 |
 | High front | 320, 2275 |
@@ -59,7 +59,7 @@ The page lists the first three resonances of the acoustic tube, closed at the gl
 | Tip constriction | 387, 1737 |
 | Rounded lips | 296, 1501 |
 
-The presets were adjusted by hand and by search toward familiar vowel regions. Agreement with vowel charts is therefore not evidence for the model. A search over all controls reached within 4% of [average male values](https://www.cs.princeton.edu/courses/archive/spr99/cs325/formants.html) for the vowels in *beet*, *bat*, *father*, *bought*, and *boot*, some at the ends of the slider ranges.
+These postures are in `gl04/geometry.js` and have no buttons on the page. It opens with High front. They were adjusted by hand and by search toward familiar vowel regions. Agreement with vowel charts is therefore not evidence for the model. A search over all controls reached within 4% of [average male values](https://www.cs.princeton.edu/courses/archive/spr99/cs325/formants.html) for the vowels in *beet*, *bat*, *father*, *bought*, and *boot*, some at the ends of the slider ranges.
 
 ## Changes from `GL-04/1`
 
