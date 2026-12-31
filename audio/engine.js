@@ -81,11 +81,11 @@ const DanceAudio=(()=>{
   }
   // Cycles of the voice completed by each ms, when its frequency changes. Between two frames it changes in a straight line.
   const cycles=hz=>{const out=new Float64Array(hz.length);for(let i=1;i<hz.length;i++)out[i]=out[i-1]+(hz[i-1]+hz[i])/2000;return out};
-  // Control frames every millisecond. Interpolate areas at each half sample.
+  // Control frames every millisecond, for up to 6 s, the longest phrase in text/phrase.js. Interpolate areas at each half sample.
   // `hz` is one frequency, or one for each frame.
   function synth(frames,hz,impulse,flow){
     const moving=typeof hz!=='number',list=moving?Array.from(hz??[]):[hz],[low0,high0]=moving?[40,600]:[70,350];
-    if(!list.length||list.some(f=>!Number.isFinite(f)||f<low0||f>high0)||moving&&list.length!==frames.length||frames.length<2||frames.length>3001)
+    if(!list.length||list.some(f=>!Number.isFinite(f)||f<low0||f>high0)||moving&&list.length!==frames.length||frames.length<2||frames.length>6001)
       throw RangeError('Invalid source or duration');
     const turns=moving&&cycles(list);
     const n=frames[0].length;

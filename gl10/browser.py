@@ -1,0 +1,79 @@
+"""Use the prosody lab as a person would: examples, focus, boundaries, typing, sound and the beat."""
+import wave
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright, expect
+
+PAGE = (Path(__file__).resolve().parent / 'index.html').as_uri()
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+    page = browser.new_page(viewport={'width': 1200, 'height': 900})
+    page.set_default_timeout(20000)
+    expect.set_options(timeout=20000)
+    errors = []
+    page.on('pageerror', lambda exc: errors.append(str(exc)))
+    page.goto(PAGE)
+    ready = lambda: page.wait_for_function("!document.querySelector('#status').textContent && document.querySelector('#table tbody tr')")
+    ready()
+    # Every example plays, with and without focus. The first French one lasts more than 3 seconds.
+    longest = 0
+    for lang in ['ko', 'fr']:
+        page.select_option('#language', lang)
+        ready()
+        for example in range(3):
+            page.select_option('#example', str(example))
+            ready()
+            for focus in [False, True]:
+                if focus:
+                    page.locator('#words .word').first.click()
+                    ready()
+                    expect(page.locator('#words .word').first).to_have_attribute('aria-pressed', 'true')
+                    expect(page.locator('#compare')).to_have_text('▶ Without focus')
+                for button in ['#hear', '#compare']:
+                    page.click(button)
+                    page.wait_for_timeout(700)
+                    expect(page.locator('#soundStatus')).to_have_text('')
+                    expect(page.locator(button)).to_have_text('■ Stop')
+                    page.click(button)
+            with page.expect_download() as event:
+                page.click('#wav')
+            with wave.open(str(event.value.path())) as sound:
+                longest = max(longest, sound.getnframes() / sound.getframerate())
+    assert 3 < longest <= 6, longest
+    # A boundary mark goes round its three kinds.
+    page.select_option('#example', '0')
+    ready()
+    mark = page.locator('#words .mark').last
+    seen = {mark.inner_text()}
+    for _ in range(2):
+        mark.click()
+        ready()
+        seen.add(mark.inner_text())
+    assert seen == {'·', '|', '‖'}, seen
+    # A typed sentence, and one that cannot be read.
+    page.fill('#sentence', 'Le chat arrive demain ?')
+    page.click('#typed button')
+    page.wait_for_function("document.querySelectorAll('#words .word').length === 4")
+    ready()
+    expect(page.locator('#kind')).to_have_value('1')
+    page.fill('#sentence', 'xqzt')
+    page.click('#typed button')
+    expect(page.locator('#status')).not_to_have_text('')
+    page.wait_for_function("!/Working|Loading/.test(document.querySelector('#status').textContent)")
+    expect(page.locator('#status')).not_to_have_text('')
+    # The beat.
+    page.click('#strictSyllable')
+    expect(page.locator('#reading')).to_contain_text('Every syllable is equal')
+    page.click('#strictStress')
+    expect(page.locator('#reading')).to_contain_text('Every stress group is equal')
+    page.click('#click')
+    expect(page.locator('#click')).to_have_text('■ Stop')
+    page.click('#click')
+    expect(page.locator('.mora')).to_have_count(3)
+    for width in [320, 390, 800]:
+        page.set_viewport_size({'width': width, 'height': 844})
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
+    assert not errors, errors
+    browser.close()
+print('PASS prosody lab: examples, focus, boundaries, typing, sound and the beat')

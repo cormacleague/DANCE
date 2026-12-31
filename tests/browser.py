@@ -161,7 +161,7 @@ with sync_playwright() as pw:
     expect(page.locator('#ipa a[href="./gl08/index.html"]')).to_have_count(1)
     expect(page.locator('header').get_by_role('link', name='IPA chart')).to_have_attribute('href', './gl08/index.html')
     expect(page.locator('#experiments a[href="./gl08/index.html"]')).to_have_count(0)
-    expect(page.locator('#experiments .list a')).to_have_count(7)
+    expect(page.locator('#experiments .list a')).to_have_count(8)
     expect(page.locator('footer #labTheme select')).to_have_count(1)
     page.click('a[href="#about"]')
     expect(page.locator('#about')).to_be_in_viewport()

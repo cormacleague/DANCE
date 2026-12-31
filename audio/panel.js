@@ -40,13 +40,15 @@ function soundPanel({lab,comparison,frames,flow,melody,seek,prepare,note,render,
     }
     prepare?.();
     const id=token;
+    let pcm;
     button.textContent='■ Stop';
     try{
       context??=new (window.AudioContext||window.webkitAudioContext)();
       await context.resume();
       if(token!==id)return;
-      let pcm=samples(other);
-      if(pcm instanceof Promise){pcm=await pcm;if(token!==id)return}
+      const made=samples(other);
+      pcm=made instanceof Promise?await made:made;
+      if(token!==id)return;
       const buffer=context.createBuffer(1,pcm.length,DanceAudio.rate);
       buffer.copyToChannel(pcm,0);
       source=context.createBufferSource();
@@ -69,7 +71,7 @@ function soundPanel({lab,comparison,frames,flow,melody,seek,prepare,note,render,
     }catch(err){
       if(token!==id)return;
       stop();
-      status.textContent='Playback unavailable. Try downloading the trial WAV.';
+      status.textContent=context?.state==='running'&&!pcm?'This sound could not be made.':'Playback unavailable. Try downloading the trial WAV.';
     }
   }
   compare.textContent='▶ '+other();

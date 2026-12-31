@@ -95,7 +95,7 @@ const WordPlan=(()=>{
   // Turkish breath after a release (ms), 30 speakers (Öğüt et al. 2006, abstract).
   const EASE=30; // The folds need about this long to part from a closed glottis and start to sound.
   const NOSES='mnŋɲɴ';
-  const LEAD=150, FINAL=300, FADE=200;
+  const LEAD=150, FINAL=300, FADE=200, HEAD=110;
   // How long each constriction is held (ms).
   const lasts=s=>{
     const c=s.replace(/[ʰʼ\u0348\u031aˤ]/,'');
@@ -129,8 +129,10 @@ const WordPlan=(()=>{
   // by about as much (Seara 2000). Not before a nasal consonant, where the vowel only takes on its nasality (Moraes & Wetzels 1992, in Seara).
   const WIDE=135, BRIEF=.8; // Affricates keep their length, or they would not close (ours).
   // `lang` sets the target of b d ɡ: Spanish ones aim just past contact.
-  function graph(syllables,title='word',lang='en'){
-    const marked=syllables.some(y=>y.stress),fast=rateOf(lang),timed=TIMED[lang],VOT=VOTS[lang]??{},quick=timed?()=>false:lang==='fr'?y=>y!==syllables.at(-1):y=>marked&&!y.stress;
+  // `phrase` sets the pitch and length of every syllable of a phrase, from text/phrase.js: {pace, slow, stretch, tones, ready, longest}.
+  // Without it a word is planned as one said alone.
+  function graph(syllables,title='word',lang='en',{phrase=null}={}){
+    const marked=syllables.some(y=>y.stress),fast=rateOf(lang),timed=TIMED[lang],VOT=VOTS[lang]??{},quick=timed?()=>false:lang==='fr'?y=>!!phrase||y!==syllables.at(-1):y=>marked&&!y.stress;
     const nodes=[],edges=[];let consonant=0,pose=0,lastSound='',tempo;
     // `at` is where the node should land, in degrees, if every coupling were met. It only sets the starting phases.
     const add=(id,sound,role,at,gestures,long)=>{const n={id,sound,role,at,gestures,long};nodes.push(n);return n};
@@ -225,7 +227,7 @@ const WordPlan=(()=>{
       });
       before=v;
     }
-    if(MELODY[lang])melody();
+    if(phrase)tune();else if(MELODY[lang])melody();
     // Navajo. A new pitch target starts with each syllable whose tone differs from the one before. A long vowel can hold two. The second
     // starts early in the vowel, because pitch takes over 100 ms to get there (ours).
     if(LEVELS[lang]){const own=LEVELS[lang];let now='';syllables.forEach((y,k)=>{
@@ -233,6 +235,14 @@ const WordPlan=(()=>{
       const t=add('T'+(k+1),tone,'tone',v.at,[],0);t.syllable=k;t.levels=[...tone];t.own=[own[tone[0]],...[...tone].map((x,i)=>[own[x],(v.done+v.heard*(i+1===tone.length?1:.15))/(v.done+v.heard)])];
       couple(v,t,0,STRONG,'Tone starts with its vowel');
     })}
+    // The pitch targets of a phrase. Each is timed with the vowel of its syllable, `lag` ms after it, and holds until the next one.
+    function tune(){
+      phrase.tones.forEach(({syllable,target,name,lag=0},i)=>{
+        const v=nodes.find(x=>x.role==='vowel'&&x.syllable===syllable),t=add('T'+(i+1),name,'tone',v.at+lag*DEG,[],0);
+        t.syllable=syllable;t.target=target;if(!i)t.ready=phrase.ready??target;
+        couple(v,t,lag*DEG,STRONG,'Pitch target of the phrase');
+      });
+    }
     // One rise and fall, on the main stress. French has no word stress, so its fall comes with the last syllable.
     function melody(){
       if(lang==='fi')return beat();
@@ -336,7 +346,7 @@ const WordPlan=(()=>{
         v.until=done+rest;v.begun=done;
         if(!end&&span+apart>359)span=359-apart;
       });
-      if(!zh){
+      if(!zh&&!phrase){
         // One phrase tone where the word begins, a peak on the second syllable, and a fall over the last.
         const y=syllables[0],high=/[ʰ\u0348]|^[sɕhç]/.test(y.onset[0]??''),vs=nodes.filter(n=>n.role==='vowel'),on=vs[0],n=vs.length;
         const t=add('T1',high?'H':'L','tone',on.at,[],0);t.syllable=0;t.target=high?SEOUL.high:SEOUL.low;t.ready=t.target;couple(on,t,0,STRONG,high?'Pitch starts high after this consonant':'Pitch starts low');
@@ -397,7 +407,7 @@ const WordPlan=(()=>{
         // A tone with two targets is two gestures of one clock. Its length is what sounds, so the last one runs on.
         const heard=Math.min(to,lastEnd)-from,[,...targets]=n.own??(n.levels.length?toneOf(n.levels):[0,[WEAK.target,1]]);let on=0;
         n.gestures=targets.map(([target,share],j)=>{const off=j===targets.length-1?to-from:share*(n.own?root(n).done+root(n).heard:heard),g={...single('pitch'+(i+1)+'_'+(j+1),'PITCH',target,on,off),omega:n.levels.length?L.PITCH.omega:WEAK.omega};on=off;return g});
-      }else n.gestures=[{...single('pitch'+(i+1)+'_'+n.sound,'PITCH',n.target,0,to-from),omega:L.PITCH.omega}];
+      }else n.gestures=[{...single('pitch'+(i+1)+'_'+n.sound.replace(/\W/g,''),'PITCH',n.target,0,to-from),omega:L.PITCH.omega}];
       // Speakers set their pitch before they start (ours). This gesture belongs to the clock that starts first.
       if(!i&&(blocky||n.own||n.ready!=null)){
         const early=[...when].reduce((a,b)=>b[1]<a[1]?b:a)[0],ready=n.own?n.own[0]:n.levels?n.levels.length?toneOf(n.levels)[0]:WEAK.target:n.ready;
@@ -410,11 +420,16 @@ const WordPlan=(()=>{
     start.gestures=[...start.gestures,{...single('breath','BREATH',1,from,lastEnd-when.get(start)),ramp:10}];
     // Stress slows the clock, so an unstressed syllable passes faster. A syllable starts with its first consonant.
     const begins=syllables.map((_,k)=>k?Math.min(...nodes.filter(n=>n.syllable===k&&n.role!=='tone').map(n=>when.get(n))):0).concat(lastEnd);
-    tempo=syllables.flatMap((y,k)=>quick(y)?[{from_deg:Math.round(1e4*begins[k]*DEG)/1e4,to_deg:Math.round(1e4*begins[k+1]*DEG)/1e4,rate:fast}]:[]);
+    const deg=t=>Math.round(1e4*t*DEG)/1e4;
+    // In a phrase, focus slows a whole syllable and a boundary slows its end, from HEAD ms on.
+    tempo=phrase?syllables.flatMap((_,k)=>{
+      const from=begins[k],to=begins[k+1],all=to-from,head=Math.min(HEAD,all/2),f=phrase.slow[k],b=phrase.stretch[k],rest=(all*b-head)/(all-head);
+      return [[from,from+head,1],[from+head,to,rest]].map(([a,z,x])=>({from_deg:deg(a),to_deg:deg(z),rate:Math.max(.25,Math.min(4,phrase.pace/(f*x)))}));
+    }):syllables.flatMap((y,k)=>quick(y)?[{from_deg:deg(begins[k]),to_deg:deg(begins[k+1]),rate:fast}]:[]);
     const real=t=>P.warp(tempo,t*DEG)/DEG,duration=Math.ceil(LEAD+real(total));
-    if(duration>3000)throw RangeError('This word would last '+(duration/1000).toFixed(1)+' s. The limit is 3 s');
+    const longest=phrase?.longest??3000;if(duration>longest)throw RangeError('This '+(phrase?'phrase':'word')+' would last '+(duration/1000).toFixed(1)+' s. The limit is '+longest/1000+' s');
     const out=data(nodes,duration);
-    return {graph:out,nodes:nodes.map(n=>({id:n.id,sound:n.sound,role:n.role,syllable:n.syllable,stress:timed?!!syllables[n.syllable]?.stress:!quick(syllables[n.syllable]??{stress:1}),on:LEAD+real(when.get(n)),long:real(when.get(n)+n.long)-real(when.get(n))})),
+    return {graph:out,starts:begins.map(t=>LEAD+real(t)),nodes:nodes.map(n=>({id:n.id,sound:n.sound,role:n.role,syllable:n.syllable,stress:timed?!!syllables[n.syllable]?.stress:!quick(syllables[n.syllable]??{stress:1}),on:LEAD+real(when.get(n)),long:real(when.get(n)+n.long)-real(when.get(n))})),
       rules:edges.map((e,i)=>({...e,settled_deg:settled.couplings[i].settled_deg}))};
   }
   return {MODEL,MELODY,TIMED,VOTS,TONES,DINE,LEVELS,toneOf,RHYME,PUFF,SEOUL,HZ,QUICK,RATE,LEAD,BEAT,HIGH,FLAT,LOW,vowelFor,lasts,voiceless,graph};
