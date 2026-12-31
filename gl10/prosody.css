@@ -7,7 +7,7 @@ section,.about{margin-top:18px;padding:20px 22px;background:var(--surface);borde
 .about{padding:14px 22px}.about ul{padding-left:20px;color:var(--mute)}.about li{margin:5px 0}
 summary{cursor:pointer;font-weight:650}
 .row,.top,.key{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.row{margin:12px 0}.top{justify-content:space-between}#real{margin:0;gap:8px}
-label{font-size:14px;font-weight:650}
+label{font-size:14px;font-weight:650;min-width:0;max-width:100%}
 button,select,input:not([type=range]){font:600 14px system-ui;color:inherit;background:var(--surface);border:1px solid var(--grid);border-radius:8px;padding:8px 10px;max-width:100%}
 input:not([type=range]){font-weight:500}button,select{cursor:pointer}button:hover{background:var(--hover)}button:disabled{cursor:default;opacity:.55}
 button[aria-pressed=true],.primary,.primary:hover{background:var(--action);border-color:var(--action);color:var(--on-action)}

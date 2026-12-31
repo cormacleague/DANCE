@@ -105,6 +105,12 @@ with sync_playwright() as pw:
     for width in [320, 390, 800]:
         page.set_viewport_size({'width': width, 'height': 844})
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
+    # The menus hold long names, and still fit on the narrowest screen in every language.
+    page.set_viewport_size({'width': 320, 'height': 800})
+    for lang in ['ko', 'fr', 'en', 'es']:
+        page.select_option('#language', lang)
+        ready()
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), lang
     assert not errors, errors
     browser.close()
 print('PASS Prosody Studio: examples, focus, boundaries, typing, sound and the beat')
