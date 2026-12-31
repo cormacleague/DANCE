@@ -64,6 +64,7 @@ with sync_playwright() as pw:
     expect(page.locator('#language')).to_have_value('tr')
     expect(page.locator('#spelling')).to_have_value('kırmızı')
     expect(page.locator('#onGlobe')).to_have_attribute('href', '../languages/index.html#tr')
+    expect(page.locator('#onChart')).to_have_attribute('href', '../charts/index.html#tr')
     assert not errors, errors
     browser.close()
 print('PASS globe, family tree and links')

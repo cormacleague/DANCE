@@ -228,7 +228,7 @@ function showRules(){
 // What the model of this language rests on. *Italics* and [text](address) are the only marks in the text.
 function showSources(){
   const box=get('sourcePanel'),lang=spoken?.lang,x=LanguageSources[lang];box.hidden=!x;if(!x||box.dataset.lang===lang)return;
-  box.dataset.lang=lang;get('onGlobe').href='../languages/index.html#'+lang;get('sourceName').textContent='About the '+languages[lang].name+' model';
+  box.dataset.lang=lang;get('onGlobe').href='../languages/index.html#'+lang;get('onChart').href='../charts/index.html#'+lang;get('sourceName').textContent='About the '+languages[lang].name+' model';
   const rich=(tag,text)=>{
     const out=document.createElement(tag);
     for(const part of text.split(/(\[[^\]]+\]\([^)\s]+\)|\*[^*]+\*)/)){

@@ -1,0 +1,69 @@
+'use strict';
+// Names a sound, finds its place on a chart, and plays it as one language says it. charts/data.js lists the sounds of each language.
+const ChartSounds=(()=>{
+  const node=typeof module!=='undefined',V=node?require('../gl08/model.js'):Vowels,C=node?require('../gl09/model.js'):Consonants,W=node?require('../text/plan.js'):WordPlan;
+  const PLACES=['bilabial','labiodental','dental','alveolar','postalveolar','alveolo-palatal','retroflex','palatal','labial-palatal','velar','labial-velar','uvular','pharyngeal','glottal'];
+  const MANNERS=['plosive','affricate','click','nasal','trill','tap or flap','fricative','lateral fricative','approximant','lateral approximant'];
+  const CLICKS={'ǀ':['dental','dental click'],'ǃ':['postalveolar','click behind the teeth ridge'],'ǁ':['alveolar','side click']};
+  // Signs that change a consonant of the main chart, and how to say them.
+  const SIGNS=[['ʰ','aspirated'],['ʼ','ejective'],['ʱ','breathy'],['ʲ','soft'],['ˤ','emphatic'],['\u0348','tense'],['\u031a','unreleased'],['\u02d0','long'],['\u032a','dental']];
+  function consonant(s){
+    const click=/[ǀǃǁ]/.exec(s)?.[0];
+    if(click){
+      const nasal=/^ŋ/.test(s),pre=/^ᵑ/.test(s),how=[pre&&'prenasalized',/ʼ/.test(s)&&'ejective',/ʰ/.test(s)&&'aspirated',/ʱ/.test(s)&&'breathy',nasal?'nasal':/^ɡ/.test(s)?'voiced':!pre&&!/ʰ/.test(s)&&'plain'].filter(Boolean);
+      return {symbol:s,place:CLICKS[click][0],manner:'click',name:how.join(' ')+' '+CLICKS[click][1]};
+    }
+    if(s==='ɫ')return {symbol:s,place:'alveolar',manner:'lateral approximant',name:'l with the back of the tongue raised'};
+    if(s==='ɰ\u0303')return {symbol:s,place:'velar',manner:'approximant',name:'nasal velar approximant'};
+    const open={'β\u031e':['bilabial','β'],'ð\u031e':['dental','ð'],'ɣ\u031e':['velar','ɣ']}[s];
+    if(open)return {symbol:s,place:open[0],manner:'approximant',name:'voiced '+open[0]+' approximant'};
+    let base=s,pre='';const how=[];
+    if(C.find(s)&&!/[ʰʼʱ]/.test(s)&&!/^[ᵐⁿᵑᶮ]/.test(s)){const c=C.find(s);return {symbol:s,place:c.place,manner:kind(c),name:c.name}}
+    if(/^[ᵐⁿᵑᶬᶮ]/.test(base)){pre='prenasalized ';base=base.slice(1)}
+    for(const [sign,word] of SIGNS)if(base.includes(sign)){base=base.replace(sign,'');how.push(word)}
+    const c=C.find(base);if(!c)throw RangeError('No place on the chart for '+s);
+    const dental=how.includes('dental');
+    return {symbol:s,place:dental?'dental':c.place,manner:kind(c),name:pre+how.filter(w=>w!=='dental').map(w=>w+' ').join('')+(dental?c.name.replace(/alveolar/,'dental'):c.name)};
+  }
+  const kind=c=>c.manner.endsWith('affricate')?'affricate':c.manner;
+  // A vowel without its signs, with what they say.
+  function vowel(s){
+    const long=/ː+$/.exec(s)?.[0].length??0,symbol=s.replace(/ː+$/,'');
+    if(/\u0329/.test(symbol))return {symbol,long,kind:/^[mnŋ]/.test(symbol)?'syllabic':'tip',name:/^[mnŋ]/.test(symbol)?C.find(symbol[0]).name+', as a syllable':symbol[0]==='ɹ'?'vowel made with the tongue tip':'vowel made with the tongue tip further back'};
+    const nasal=symbol.includes('\u0303'),quiet=symbol.includes('\u0325'),v=V.find(symbol.replace(/[\u0303\u0325]/g,''));
+    if(!v)throw RangeError('No place on the chart for '+s);
+    return {symbol,long,at:v,kind:nasal?'nasal':quiet?'whispered':'plain',name:(nasal?'nasal ':quiet?'whispered ':'')+v.name[0].toLowerCase()+v.name.slice(1)};
+  }
+  const LENGTHS=['Short','Long','Overlong'];
+  // The open vowel of a language, to stand around its consonants, and the tone it has there.
+  const around=sounds=>['a','ɑ','aː','ɑː'].map(s=>sounds.v.find(x=>x[0]===s)).find(Boolean)[0].replace('ː','');
+  const LEVEL={zh:[3,3],th:[3],yo:'M',nv:'L'};
+  const syllable=(lang,onset,nucleus,coda,more)=>({onset,nucleus,coda,stress:0,...(LEVEL[lang]&&{tone:LEVEL[lang]}),...more});
+  // The syllables that show one sound: a vowel alone, a consonant between two vowels or after one, a tone on a long vowel.
+  function show(lang,sounds,kind,sound,ends){
+    if(kind==='t')return [syllable(lang,[],[around(sounds)],[],{long:true,stress:1,tone:/\d/.test(sound)?[...sound].map(Number):sound})];
+    // A whispered vowel exists only between voiceless consonants.
+    if(kind==='v'&&/\u0325/.test(sound))return [syllable(lang,['k'],[sound],[]),syllable(lang,['t'],[around(sounds)],[],{stress:1})];
+    if(kind==='v'||kind==='g'){
+      const long=/ː+$/.exec(sound)?.[0].length??0;
+      return [syllable(lang,[],sound.replace(/ː+$/,'').split(' '),[],{stress:1,...(long&&{long:true}),...(long>1&&{over:true})})];
+    }
+    const a=around(sounds);
+    return ends?[syllable(lang,[],[a],[sound],{stress:1})]:[syllable(lang,[],[a],[],{}),syllable(lang,[sound],[a],[],{stress:1})];
+  }
+  const graph=(lang,list,name)=>W.graph(list,name,lang).graph;
+  // Where a vowel's posture comes from: a set fitted for the language, or the general vowel chart.
+  function origin(lang,symbol,long){
+    const {posture}=W.vowelFor(symbol,lang,long>0,false,null);
+    for(const [set,list] of Object.entries(V))if(Array.isArray(list))for(const v of list)if(v?.posture===posture)return {own:set!=='list'&&set!=='nasals',reference:v.reference,source:v.source,posture};
+    return {posture};
+  }
+  const TONES={H:'High',M:'Mid',L:'Low',HL:'Falling',LH:'Rising'};
+  function tone(t){
+    if(TONES[t])return {mark:{H:'˥',M:'˧',L:'˩',HL:'˥˩',LH:'˩˥'}[t],name:TONES[t]+' tone'};
+    const l=[...t].map(Number),[a,b]=[l[0],l.at(-1)],low=Math.min(...l);
+    return {mark:l.map(x=>'˩˨˧˦˥'[x-1]).join(''),name:(a<3&&b<3?'Low':new Set(l).size===1?(a>3?'High':a<3?'Low':'Mid'):low<a?low<b?'Dipping':'Falling':a>3?'High rising':'Rising')+' tone'};
+  }
+  return {PLACES,MANNERS,LENGTHS,consonant,vowel,show,graph,origin,tone,around};
+})();
+if(typeof module!=='undefined')module.exports=ChartSounds;

@@ -11,7 +11,7 @@ Each page gives the equations or method, the assumptions, the sources, and the l
 - [Geometry](geometry.md). From posture to gaps, areas, and resonances (GL-04)
 - [From score to vocal tract](tract-link.md). Moving the tract with gestures, and editing the score (LINK/5)
 - [From spelling to movement](text.md). Typed Arabic, Chinese, English, Estonian, Finnish, French, Georgian, German, Greek, Hawaiian, Hindi, Italian, Japanese, Korean, Māori, Navajo, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Thai, Turkish, Xhosa, and Yoruba words, and every timing rule (WORD/5)
-- [Languages](languages.md). Where the languages come from, how they are related, and how to add one to the globe and tree
+- [Languages](languages.md). Where the languages come from, how they are related, how to add one to the globe and tree, and where their IPA charts come from
 - [Pitch](pitch.md). Pitch as a gesture, stress, Japanese accent, Chinese tones, and Korean phrases
 - [Sound](synthesis.md). The adapted Pink Trombone engine, noise, and voicing
 - [Airflow](airflow.md). Lip contact, air pressure, and voice onset time

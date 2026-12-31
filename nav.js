@@ -5,7 +5,7 @@
   const page = bar.dataset.page, home = page === 'home', root = home ? './' : '../';
   const tools = [
     ['Vocal Tract', 'gl04', ['gl04', 'languages']],
-    ['IPA Chart', 'gl08', ['gl08', 'gl09']],
+    ['IPA Chart', 'gl08', ['gl08', 'gl09', 'charts']],
     ['Prosody Studio', 'gl10', ['gl10']]
   ];
   const experiments = ['gl02', 'gl03', 'gl05', 'gl06', 'gl07'];
@@ -26,7 +26,7 @@
     languages:'<svg class="signature" viewBox="0 0 113 100" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M56 7C36 24 36 76 56 93M56 7C76 24 76 76 56 93M14 50H98" stroke="var(--logo-dot)" stroke-width="2.6"/><circle cx="56" cy="50" r="43" stroke="var(--logo-wall)" stroke-width="8"/></g><circle cx="41" cy="38" r="10" fill="var(--logo-tongue)"/></svg>',
     ema:'<svg class="signature" viewBox="0 0 113 100" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7,90C8 88.2 10.17 82.33 13 79.2C15.83 76.07 19.67 73.73 24 71.2C28.33 68.67 33.83 65.73 39 64C44.17 62.27 49.33 61.07 55 60.8C60.67 60.53 67.33 61.33 73 62.4C78.67 63.47 83.5 65 89 67.2C94.5 69.4 103.17 74.2 106 75.6" stroke="var(--logo-dot)" stroke-width="2.6"/><path d="M7,90C8 87.3 10.17 78.5 13 73.8C15.83 69.1 19.67 65.6 24 61.8C28.33 58 33.83 53.6 39 51C44.17 48.4 49.33 46.6 55 46.2C60.67 45.8 67.33 47 73 48.6C78.67 50.2 83.5 52.5 89 55.8C94.5 59.1 103.17 66.3 106 68.4" stroke="var(--logo-dot)" stroke-width="2.6"/><path d="M7,90C8 86.4 10.17 74.67 13 68.4C15.83 62.13 19.67 57.47 24 52.4C28.33 47.33 33.83 41.47 39 38C44.17 34.53 49.33 32.13 55 31.6C60.67 31.07 67.33 32.67 73 34.8C78.67 36.93 83.5 40 89 44.4C94.5 48.8 103.17 58.4 106 61.2" stroke="var(--logo-dot)" stroke-width="2.6"/><path d="M7,90C8 85.5 10.17 70.83 13 63C15.83 55.17 19.67 49.33 24 43C28.33 36.67 33.83 29.33 39 25C44.17 20.67 49.33 17.67 55 17C60.67 16.33 67.33 18.33 73 21C78.67 23.67 83.5 27.5 89 33C94.5 38.5 103.17 50.5 106 54" stroke="var(--logo-wall)" stroke-width="8"/></g><circle cx="24" cy="43" r="10" fill="var(--logo-tongue)"/><circle cx="55" cy="17" r="10" fill="var(--logo-tongue)"/><circle cx="89" cy="33" r="10" fill="var(--logo-tongue)"/></svg>',
     experiments:'<svg class="signature" viewBox="0 0 113 100" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M27 21H106M27 50H106M27 79H106" stroke="var(--logo-dot)" stroke-width="2.6"/><path d="M7 8V92" stroke="var(--logo-wall)" stroke-width="8"/><path d="M34 21H60M80 79H98" stroke="var(--logo-tongue)" stroke-width="15"/><path d="M52 50H86" stroke="var(--logo-wall)" stroke-width="15"/></g></svg>'}/*end*/;
-  const symbol = {gl08: 'ipa', gl09: 'ipa', gl10: 'prosody', scope: 'ema', languages: 'languages', experiments: 'experiments'}[page] || (experiments.includes(page) ? 'experiments' : 'tract');
+  const symbol = {gl08: 'ipa', gl09: 'ipa', gl10: 'prosody', scope: 'ema', languages: 'languages', charts: 'ipa', experiments: 'experiments'}[page] || (experiments.includes(page) ? 'experiments' : 'tract');
   const mark = home ? '' : logo;
   brand.insertAdjacentHTML('afterbegin', mark);
   // On narrow screens DANCE is the menu button, and Home is the first link in the menu. Its logo needs its own mask id.

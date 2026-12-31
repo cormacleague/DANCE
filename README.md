@@ -18,6 +18,7 @@ Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue ca
 | --- | --- | --- |
 | [Vowel chart](http://dance.cormacleague.com/gl08/) (GL-08) | Hear and see 28 IPA vowels, and glide from one to another | [Vowels](docs/vowels.md) |
 | [Consonant chart](http://dance.cormacleague.com/gl09/) (GL-09) | Hear and see 131 consonants, clicks included, between two vowels. Early version | [Consonants](docs/consonants.md) |
+| [Chart by language](http://dance.cormacleague.com/charts/) | See the sounds of one language as an IPA chart, and hear each one as that language says it and in a word | [Languages](docs/languages.md#charts-by-language) |
 | [Vocal tract shape](http://dance.cormacleague.com/gl04/) (GL-04) | Drag the tongue, lips, and jaw, build a gestural score, or type a word in Arabic, Chinese, English, Estonian, Finnish, French, Georgian, German, Greek, Hawaiian, Hindi, Italian, Japanese, Korean, Māori, Navajo, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Thai, Turkish, Xhosa, or Yoruba, and listen | [Geometry](docs/geometry.md), [scores](docs/tract-link.md), [typed words](docs/text.md), [pitch](docs/pitch.md) |
 | [Languages](http://dance.cormacleague.com/languages/) | Turn a globe and read a family tree of the languages that Vocal tract shape can say, and see how they compare with the languages of the world | [Languages](docs/languages.md) |
 | [Gestural score editor](http://dance.cormacleague.com/gl06/) (GL-06) | Drag gestures along a timeline and compare the movements | [Clocks and scores](docs/clocks.md) |
@@ -90,6 +91,7 @@ DANCE is independent of TaDA and Haskins Laboratories. It contains no TaDA code 
 | `nav.js`, `experiments` | The [navigation bar](docs/design.md#navigation) and the list of experiments |
 | `engine`, `core` | Score engine, oscillator planner, airflow model, and example files |
 | `text` | Spelling to IPA, the English dictionary, and the timing rules for words |
+| `charts` | The IPA chart of each language, and the script that lists its sounds |
 | `audio` | Sound synthesis, and the rules that turn air pressure into noise and voicing |
 | `tests` | Checks that cover more than one folder |
 | `validation` | The speaker test and its results. The recordings are not included |

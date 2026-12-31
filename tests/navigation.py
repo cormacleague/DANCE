@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ['Vocal Tract', 'IPA Chart', 'Prosody Studio']
 EXPERIMENTS = ['gl02', 'gl03', 'gl05', 'gl06', 'gl07']
-CURRENT = {'gl04': 'Vocal Tract', 'gl08': 'IPA Chart', 'gl09': 'IPA Chart', 'gl10': 'Prosody Studio',
+CURRENT = {'gl04': 'Vocal Tract', 'gl08': 'IPA Chart', 'gl09': 'IPA Chart', 'charts': 'IPA Chart', 'gl10': 'Prosody Studio',
            'languages': 'Vocal Tract',
            'experiments': 'Experiments', **{e: 'Experiments' for e in EXPERIMENTS}}
 PAGES = ['', *CURRENT, 'scope']
@@ -112,7 +112,7 @@ with sync_playwright() as pw:
     page.goto(url('gl08'))
     area['ipa'] = drawn('.signature')
     assert len(set(area.values())) == 6
-    for name, key in {'gl08': 'ipa', 'gl09': 'ipa', 'gl10': 'prosody', 'languages': 'languages', 'scope': 'ema', 'experiments': 'experiments', **{e: 'experiments' for e in EXPERIMENTS}}.items():
+    for name, key in {'gl08': 'ipa', 'gl09': 'ipa', 'charts': 'ipa', 'gl10': 'prosody', 'languages': 'languages', 'scope': 'ema', 'experiments': 'experiments', **{e: 'experiments' for e in EXPERIMENTS}}.items():
         page.goto(url(name))
         assert drawn('.signature') == area[key], (name, key)
 

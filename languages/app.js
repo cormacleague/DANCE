@@ -28,8 +28,8 @@
       box.append(el('h2','',chosen.family),el('p','',own.length===1?'One language here: '+own[0].name+'.':own.length+' languages here: '+own.map(l=>l.name).join(', ')+'.'));
       return;
     }
-    const l=chosen.language,p=el('p','links'),open=el('a','open','Hear it in Vocal Tract →'),more=el('a','','Glottolog ↗');
-    open.href='../gl04/index.html?lang='+l.id;more.href='https://glottolog.org/resource/languoid/id/'+l.code;p.append(open,more);
+    const l=chosen.language,p=el('p','links'),open=el('a','open','Hear it in Vocal Tract →'),chart=el('a','chart','IPA chart →'),more=el('a','','Glottolog ↗');
+    open.href='../gl04/index.html?lang='+l.id;chart.href='../charts/index.html#'+l.id;more.href='https://glottolog.org/resource/languoid/id/'+l.code;p.append(open,chart,more);
     const kin=members(l.family).filter(x=>x!==l);
     box.append(el('h2','',l.name),el('p','path',l.line.join(' › ')),el('p','','Model: '+LanguageSources[l.id].voice+' '+(kin.length?'Related here: '+kin.map(x=>x.name).join(', ')+'.':'It has no relatives here.')),p);
   }
