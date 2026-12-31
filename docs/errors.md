@@ -233,6 +233,32 @@ We expect both models to fail mark 8. In LOCK/1 a consonant that alternates with
 
 **A further problem for both.** Mooshammer et al. also recorded pairs such as *pop tot*, where both consonants change and only the vowel is shared. Tiede et al. ([2019](https://doi.org/10.3389/fpsyg.2019.02459)) left similar pairs out of their analysis because they had too many errors. A shared consonant is what drives errors in both of our models, so they would predict few.
 
+## Third round, a redesign (GRAD/2)
+
+GRAD/2 changes two things in GRAD/1. The rest is the same.
+
+- **Errors need competition for a place.** Each word has a place for a first and a last consonant. A place where only one consonant ever occurs has no competition and never slips. Where a word leaves the place empty, as in *op*, the trace of the other consonant counts for less:
+
+  > A_o = σ(D·(b_s + b_v)·R_o − θ + noise), with D = 1, or D = d < 1 when the word has no consonant there
+
+- **Traces belong to consonants, not to places.** The /p/ at the end of *pop* also strengthens a /p/ at the start of the next word. Traces fade in real time between places.
+
+| Setting | m | b_s, b_v | θ, h, q | d | Noise | First trace |
+| --- | --- | --- | --- | --- | --- | --- |
+| Value | 0.6 s | 3.9, 0.7 | 7.8, 11.3, 7.6 | 0.48 | 3.5 | 0.68 |
+
+These nine settings come from one search on phrases already seen: *top cop* and *taa kaa* as before, *top op* (.45 times the added gestures of *top cop*, from the published β), and now the size of added gestures. The hold needs a median activation of .59 at the slow rate and .71 at the fast one. **So GRAD/2 is not tested by any of those phrases.**
+
+**Pass marks, written before the model ran the new phrase.** The new phrase is *pop tot*, where both places alternate and no consonant is shared. It is compared with *top pop*, where only the first consonant alternates, and *pop pot*, where only the last one does. Mooshammer et al. (2018) measured only missing gestures in such pairs, in seven speakers. Missing last consonants rose from 5.8% to 14.5% (p < .05) when both places alternated, and missing first consonants from 0.5% to 0.8%. The measure counts every intended gesture that is too small, with or without an added one.
+
+10. Missing last consonants are more common in *pop tot* than in *pop pot*.
+11. Missing consonants in both places together are more common in *pop tot* than in *top pop* and *pop pot*.
+12. In *pop tot*, more last consonants than first consonants are missing.
+
+Each mark must hold with the split rule and in the plan, over 85, 100, and 115 phrases per minute, the range of that study. The test uses 60 trials at each rate. Gestures last at most 40% of a word in these phrases, or the lips would not open between the two /p/s of *pop*.
+
+**We expect all three to fail.** The published numbers were known when this was written. In GRAD/2 a shared consonant is what makes traces strong, and *pop tot* has none. Nothing makes the end of a word weaker. We did not add a rule for either, because a rule made to fit this one result would not be tested by it.
+
 ## Checks
 
 - `gl10/check-detect.cjs` uses movements with known errors on both sides of every threshold, and closed forms for starts and holds.

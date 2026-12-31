@@ -84,7 +84,7 @@ const LockModel=(()=>{
   // An unwanted gesture lasts `added` ms and aims `lower` mm lower. A rival model may give each gesture an activation
   // instead, which scales both its length and its rise from the vowel posture.
   function score(run){
-    const {p,plan,period,common,final,events}=run,normalLength=68+.3*period,shift=final?.5*period:0,random=normal(p.seed^0x9E3779B9),gestures=[];
+    const {p,plan,period,common,final,events}=run,normalLength=Math.min(68+.3*period,run.longest??Infinity),shift=final?.5*period:0,random=normal(p.seed^0x9E3779B9),gestures=[];
     const put=(id,task,target,omega,on,length,ramp,weight=1)=>gestures.push({id,task,target:target+(p.spread?p.spread*random():0),omega,
       on:LEAD+on,off:LEAD+on+length,ramp:Math.min(ramp,length/2-1e-6),weight});
     // Start from the vowel posture. A trial that starts from rest would make the first word look like an error.
