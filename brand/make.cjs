@@ -58,6 +58,47 @@ function settling(){
   const [x,y]=at(total);
   return `<g fill="none" stroke-linecap="round">${lines}</g><circle cx="${F(x)}" cy="${F(y)}" r="6.5" fill="var(--logo-dot)" stroke="var(--logo-paper)" stroke-width="2.5"/>`;
 }
+// The vowel space, with the corners of the IPA chart, and glides from an open back vowel to the close ones.
+// The last glide, to a close front vowel, is the bold one. A drawing on the chart's layout, not measured or simulated paths.
+const LEAN=86/180; // Chart units to drawing units.
+const chart=(x,y)=>[7+(x-96)*98/254,7+(y-30)*LEAN]; // The home page chart once ran from 96 to 350 across and 30 to 210 down.
+function vowels({lines=6,thin:light=1.5,bold=5,wall=6,dot=5,letters=true}={}){
+  const [i,u,back,front]=[[96,30],[350,30],[350,210],[186,210]].map(c=>chart(...c));
+  const from=[back[0]-13,back[1]-12], ends=[[u[0]-13,u[1]+13],[i[0]+22,i[1]+14]];
+  const glide=k=>{
+    const x=ends[0][0]*(1-k)+ends[1][0]*k, y=ends[0][1]*(1-k)+ends[1][1]*k;
+    // Each glide leaves upward, then bends toward its vowel.
+    return `M${F(from[0])} ${F(from[1])}Q${F(from[0]-12*k)} ${F(y+(from[1]-y)*.42)} ${F(x)} ${F(y)}`;
+  };
+  const end=ends[1];
+  return '<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+
+    `<path d="M${[i,u,back,front].map(p=>p.map(F).join(' ')).join('L')}Z" stroke="var(--logo-wall)" stroke-width="${wall}"/>`+
+    Array.from({length:lines},(_,j)=>{
+      const k=j/(lines-1);
+      return `<path d="${glide(k)}" stroke="color-mix(in srgb,var(--logo-tongue) ${F(100*k)}%,var(--logo-dot))" stroke-width="${j===lines-1?bold:light}"/>`;
+    }).join('')+'</g>'+`<circle cx="${F(end[0])}" cy="${F(end[1])}" r="${dot}" fill="var(--logo-dot)"/>`+
+    (letters?`<g fill="var(--ink)" font-size="11" text-anchor="middle">${[['i',i[0]-10,i[1]+3],['u',u[0]+11,u[1]+3],['ɑ',back[0]+11,back[1]+3],['a',front[0]-11,front[1]+3]].map(([t,x,y])=>`<text x="${F(x)}" y="${F(y)}">${t}</text>`).join('')}</g>`:'');
+}
+const VBOX='-10 0 134 100';
+// One symbol for each area, in the manner of the small tract: a heavy blue structure, thin amber traces, one bold red part.
+// They are drawings, not model output.
+const symbols=(()=>{
+  const p=(d,c,w)=>`<path d="${d}" stroke="var(--logo-${c})" stroke-width="${w}"/>`;
+  const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--logo-${c})"/>`;
+  const g=body=>`<g fill="none" stroke-linecap="round" stroke-linejoin="round">${body}</g>`;
+  // Pitch over two phrases. The amber lines are the same melody with a smaller range.
+  const pitch=k=>curve([[7,58],[19,46],[31,18],[43,30],[55,60],[67,50],[80,24],[92,38],[106,66]].map(([x,y])=>[x,52+(y-52)*k]));
+  const rise=k=>curve([[7,90],[13,63],[24,43],[39,25],[55,17],[73,21],[89,33],[106,54]].map(([x,y])=>[x,90-(90-y)*k]));
+  return {
+    ipa:vowels({lines:4,thin:2.6,bold:8,wall:8,dot:8,letters:false}),
+    prosody:g([.15,.45,.75].map(k=>p(pitch(k),'dot',2.6)).join('')+p('M7 91H49M64 91H106','wall',8)+p(pitch(1),'tongue',8)),
+    // Three sensors on a rising tongue. The amber lines are its earlier positions.
+    ema:g([.4,.6,.8].map(k=>p(rise(k),'dot',2.6)).join('')+p(rise(1),'wall',8))+[[24,43],[55,17],[89,33]].map(([x,y])=>dot(x,y,10,'tongue')).join(''),
+    // A gestural score: overlapping gestures on their tiers.
+    experiments:g(p('M27 21H106M27 50H106M27 79H106','dot',2.6)+p('M7 8V92','wall',8)+p('M34 21H60M80 79H98','tongue',15)+p('M52 50H86','wall',15))
+  };
+})();
+const YBOX='0 0 113 100';
 const DBOX='-3 -11 106 122', SBOX='-4 -4 108 108', TBOX='-7 -95 113 100';
 const colors='--logo-wall:#174f8a;--logo-tongue:#c2452d;--logo-dot:#c07729;--logo-paper:#fff';
 const night='--logo-wall:#8fb4e6;--logo-tongue:#f08a6c;--logo-dot:#ffca74;--logo-paper:#17212b';
@@ -68,7 +109,7 @@ const mark=`<svg class="logo" viewBox="${DBOX}" aria-hidden="true">${tract({line
 const large=`<svg class="mark" viewBox="${DBOX}" aria-hidden="true">${tract()}</svg>`;
 const signature=`<svg class="signature" viewBox="${TBOX}" aria-hidden="true">${tongue({lines:4,thin:2.6,bold:8,wall:8})}</svg>`; // About 34 px tall.
 const picture=`<svg viewBox="${SBOX}" aria-hidden="true">${settling()}</svg>`;
-module.exports={tract,tongue,settling,TBOX,phase,K,START,DBOX,SBOX};
+module.exports={tract,tongue,settling,symbols,TBOX,phase,K,START,DBOX,SBOX};
 if(require.main===module){
   const check=process.argv.includes('--check'), stale=[];
   const put=(name,text)=>{
@@ -84,7 +125,12 @@ if(require.main===module){
   put('brand/icon.svg',file('-14 -12 128 124',icon));
   put('brand/tongue.svg',file(TBOX,tongue()));
   put('brand/settling.svg',file(SBOX,settling()));
-  between('nav.js','/*tract*/','/*end*/',"'"+signature+"'");
+  between('nav.js','/*symbols*/','/*end*/','{tract:\''+signature+'\''+Object.entries(symbols).map(([k,v])=>`,\n    ${k}:'<svg class="signature" viewBox="${YBOX}" aria-hidden="true">${v}</svg>'`).join('')+'}');
+  between('index.html','<!--vowels-->','<!--end-->',`<svg viewBox="${VBOX}" aria-hidden="true">${vowels()}</svg>`);
+  for(const k in symbols){
+    put(`brand/${k}.svg`,file(YBOX,symbols[k]));
+    if(k!=='ipa')between('index.html',`<!--${k}-->`,'<!--end-->',`<svg class="symbol" viewBox="${YBOX}" aria-hidden="true">${symbols[k]}</svg>`);
+  }
   between('nav.js','/*logo*/','/*end*/',"'"+mark+"'");
   between('index.html','<!--logo-->','<!--end-->',large);
   between('nav.js','/*settling*/','/*end*/',"'"+picture.replace('<svg','<svg class="settling"')+"'");

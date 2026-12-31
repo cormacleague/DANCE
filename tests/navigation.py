@@ -99,6 +99,22 @@ with sync_playwright() as pw:
     assert links.last.bounding_box()['x']+links.last.bounding_box()['width'] < 920
     page.set_viewport_size({'width': 1280, 'height': 800})
 
+    # Each area has its own symbol: the same drawing beside its entry on the home page and in the bar on its pages.
+    drawn = lambda s: page.locator(s).evaluate('e => [...e.querySelectorAll("path,circle")].map(p => p.getAttribute("d") || p.getAttribute("cx")).join()')
+    page.goto(url(''))
+    area = {k: drawn(f'#{k} h2 .symbol') for k in ['prosody', 'ema', 'experiments']}
+    # The vocal tract and the vowel space are large on the home page, and only the vocal tract moves.
+    assert all(page.locator(s).bounding_box()['width'] > 300 for s in ['.intro .art svg', '#ipa .art svg'])
+    assert page.locator('animate').count() == page.locator('.intro .art animate').count() == 1
+    page.goto(url('gl04'))
+    area['tract'] = drawn('.signature')
+    page.goto(url('gl08'))
+    area['ipa'] = drawn('.signature')
+    assert len(set(area.values())) == 5
+    for name, key in {'gl08': 'ipa', 'gl09': 'ipa', 'gl10': 'prosody', 'scope': 'ema', 'experiments': 'experiments', **{e: 'experiments' for e in EXPERIMENTS}}.items():
+        page.goto(url(name))
+        assert drawn('.signature') == area[key], (name, key)
+
     # The catalog lists each experiment once, and nothing else. Every link in it and on the home page opens a page.
     page.goto(url('experiments'))
     cards = [a.get_attribute('href') for a in page.locator('.cards a').all()]
