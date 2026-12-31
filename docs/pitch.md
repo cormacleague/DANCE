@@ -1,6 +1,6 @@
 # Pitch
 
-A gesture can move pitch, as it can move the lips. Japanese, Korean, and Chinese words on the [vocal tract page](http://dance.cormacleague.com/gl04/) use this, and you can add a pitch gesture to any score. Words in the other languages have a flat pitch.
+A gesture can move pitch, as it can move the lips. Every typed word on the [vocal tract page](http://dance.cormacleague.com/gl04/) uses this, and you can add a pitch gesture to any score.
 
 **What this is evidence for.** The tests verify that pitch follows the equations and that the sound has the pitch asked for. The timing and size of the movements were set from published measurements, so agreement with those is a fit. No listener has judged a word.
 
@@ -67,6 +67,28 @@ Korean has no tones, but a phrase has a melody, and its start depends on the fir
 
 So *불*, *풀*, and *뿔* differ in pitch as well as breath.
 
+## Stress
+
+In English, German, Spanish, Portuguese, and Greek, pitch rises for the stressed syllable and then falls. A word is said alone, as a short statement. That matters: in a question or in the middle of a sentence the same syllable can have another melody, or almost none. In spontaneous English, stress hardly changed pitch in the study below.
+
+Two gestures do this, both timed with the stressed vowel. The first raises pitch. The second lowers it, so its start sets the peak.
+
+| Language | What was measured | Source | In the model |
+| --- | --- | --- | --- |
+| English | The peak comes 174 ms into the stressed syllable, 66% of its length, in 12 speakers | Grabe ([1998](https://www.phon.ox.ac.uk/files/people/grabe/thesis.html), Chapter 4, Table 1) | 178 ms. Set |
+| English | Men's stressed vowels are about 2.9 semitones above unstressed ones in word lists, by eye from Figure 1. Women's differ less | Eriksson & Heldner ([2015](https://www.isca-archive.org/interspeech_2015/eriksson15_interspeech.html)) | 2.7 in *banana*. Fitted |
+| German | The peak comes 205 ms in, 98% of the syllable | Grabe, the same table | 207 ms. Set |
+| Spanish | In words alone, men's stressed vowels are 5 semitones above the others and nearly level. At the end of a word they fall by 2.5 | Yao ([2014](https://doi.org/10.3989/loquens.2014.011)), two men | 4.7, level, and 2.5. Fitted |
+| Portuguese | The standard deviation of pitch within a stressed vowel is 1.1 semitones, or 2.0 at the end of a word | Barbosa and others ([2013](https://www.isca-archive.org/interspeech_2013/barbosa13_interspeech.html)), word lists | 1.2 and 2.0. Fitted |
+| Greek | A high accent on the stressed syllable, then low, as in English statements. No sizes | Baltazani ([2003](https://www.isca-archive.org/eurospeech_2003/baltazani03_eurospeech.html)) | The English values (*ours*) |
+
+- **German falls get cut short.** Grabe found that a short vowel leaves German speakers no time to fall, while English speakers fall faster. We did not set this. It follows from the late peak: *Schiff* falls less than 40% as far as *schief*. The English half is missing, because the model does not fall faster in a short vowel.
+- **A secondary stress before the main one** is as high as the main one, as in *information*. Eriksson & Heldner found no difference between the two overall. One after the main stress stays low (*ours*).
+- **Before the stress** pitch stays at the chosen frequency, and it starts to rise 60 ms early (*ours*). The German size is the English one (*ours*).
+- **After the stress** Portuguese vowels are too level. Barbosa and others measured a standard deviation of 1.3 semitones there, and the model gives about 0.2.
+
+**French** has no word stress. Pitch is high on the syllable before the last and falls over the last one, the pattern that Jun & Fougeron ([2002](https://sunahjun.humspace.ucla.edu/pdf/Probus-French.pdf)) describe for the end of a statement. The sizes, +2 and −4 semitones, are *ours*.
+
 ## Limits
 
 - **An accent on the last beat is not heard,** because nothing follows it. Real speakers show it on a following particle, such as *ga*.
@@ -75,6 +97,6 @@ So *불*, *풀*, and *뿔* differ in pitch as well as breath.
 - **Neighboring tones affect each other** only because pitch takes time to move. Speakers also raise a high tone before a low one.
 - **No creaky voice** in the low Chinese tone, although many speakers have it.
 - **One accent pattern for Japanese, Tokyo.** Other regions differ.
-- **No pitch for stress** in English, Spanish, or Greek, although speakers use it.
+- **One melody for stress,** that of a word said alone as a statement.
 
-`node tests/japanese.cjs`, `node tests/chinese.cjs`, and `node tests/korean.cjs` run the checks.
+`node tests/japanese.cjs`, `node tests/chinese.cjs`, `node tests/korean.cjs`, and `node tests/stress.cjs` run the checks.

@@ -16,7 +16,7 @@ const greek={'καλημέρα':'ka.liˈme.ɾa','ψυχολογία':'psi.xo.lo�
 for(const [w,ipa] of Object.entries(greek))assert.equal(P.greek(w)[0],ipa,w);
 // Both readings are offered where Greek speakers or words differ.
 assert.deepEqual(P.greek('πέντε'),['ˈpe.de','ˈpen.de']);assert.ok(P.greek('ήλιος').includes('ˈi.li.os'));
-assert.throws(()=>P.greek('pita'),RangeError);
+assert.throws(()=>P.greek('qita'),RangeError);assert.deepEqual(P.greek('píta'),P.greek('πίτα'));
 const french={bon:'bɔ̃',trois:'tχwa',nuit:'nɥi','œil':'œj',chats:'ʃa',aventure:'a.vɑ̃.tyʁ',exploit:'ɛks.plwa',vitrine:'vi.tχin',parti:'paχ.ti',peur:'pœʁ',jazz:'d͡ʒaz',"aujourd'hui":'o.ʒuʁ.dɥi'};
 for(const [w,ipa] of Object.entries(french))assert.equal(P.french(w,X)[0],ipa,w);
 assert.deepEqual(P.french('blorptag',X),[]);

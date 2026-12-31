@@ -109,6 +109,11 @@ const Vowels=(()=>{
     ['ɹ\u0329',[397,1296],-1,4,11,87,0,2,0,9,151],['ɻ\u0329',[411,1632,1962],0,-10,16,118,4,3,1,5,136]]);
   const korean=from('Han & Kang 2013',[['i',[245,2303],-1,8,13,126,0,1,0],['e',[471,1995],2,8,13,116,0,3,0],['ɯ',[292,1250],-1,8,15,100,0,3,0],['u',[290,762],1,8,15,88,5,6,3],
     ['o',[325,655],3,5,15,79,10,9,3],['ʌ',[487,875],1,1,14,76,12,6,0],['a',[788,1293],7,-6,10,81,2,10,0]]);
-  return {MODEL,HOLD,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  // São Paulo vowels, fitted to ten men (Escudero et al. 2009, Table I), and nasal vowels, fitted to five men from Florianópolis
+  // (Seara 2000, stressed means). The nose is not part of the fit. Final [ɐ] is [ɐ̃] with the nose shut (ours).
+  const brazilian=[...from('Escudero et al. 2009',[['i',[285,2198],-1,6,14,117,0,0,0],['e',[357,2028],1,8,16,110,0,0,0],['ɛ',[518,1831],0,-3,7,121,0,3,0],['a',[683,1329],4,-1,11,76,0,6,0],
+    ['ɔ',[532,927],5,-3,13,79,12,7,3],['o',[372,804],4,7,14,81,7,10,3],['u',[310,761],3,8,14,74,4,10,3]]),
+    ...from('Seara 2000',[['ɐ\u0303',[560,1321],0,-3,10,81,1,4,0],['e\u0303',[502,2038],4,8,16,108,0,0,0],['i\u0303',[277,2362],0,8,15,121,0,0,0],['o\u0303',[488,786],6,0,14,77,10,10,3],['u\u0303',[269,718],2,8,15,86,1,9,3]])];
+  return {MODEL,HOLD,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

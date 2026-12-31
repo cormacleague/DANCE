@@ -1,6 +1,6 @@
 # WORD/5 · From spelling to movement
 
-Type one English, German, Spanish, French, Greek, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
+Type one English, German, Spanish, French, Portuguese, Greek, Japanese, Korean, or Chinese word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a demo word that shows something the others here lack: *computer*, *Apfelstrudel*, *barriga*, *aventure*, *tradição*, *ψυχολογία*, *いらっしゃい*, *떡볶이*, *xīhóngshì*.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -54,9 +54,11 @@ The dictionary keeps [œ̃] in *un*. Many speakers now say [ɛ̃].
 | /s/ becomes [z] before a voiced consonant, but not before /l/ | *κόσμος* [ˈko.zmos] |
 | *μπ ντ γκ* are [b d ɡ]. A second version adds the nasal inside a word | *πέντε* [ˈpe.de] or [ˈpen.de] |
 
-Spelling does not say when *ι* keeps its own syllable, as in *κύριος* [ˈci.ɾi.os]. The page offers both, with our guess first. We wrote these rules from general descriptions of Greek and checked them on 23 words. They have not been checked against a pronunciation dictionary or by a Greek speaker.
+Spelling does not say when *ι* keeps its own syllable, as in *κύριος* [ˈci.ɾi.os]. The page offers both, with our guess first.
 
-**Japanese** is typed in kana, hiragana or katakana. Kanji would need a dictionary.
+You can also type Greek in Latin letters, as in *psychología*, close to the [ELOT 743](https://en.wikipedia.org/wiki/Romanization_of_Greek) standard, with an accent mark for the stress. One Latin letter can stand for several Greek ones, so we take the simplest spelling with the same sound (*ours*). We wrote these rules from general descriptions of Greek and checked them on 23 words. They have not been checked against a pronunciation dictionary or by a Greek speaker.
+
+**Japanese** is typed in kanji, in kana, or in romaji, as in *東京*, *とうきょう*, or *tōkyō*. Romaji can follow Hepburn or Kunrei spelling and is turned into kana first. Kanji are looked up in [Kanjium](https://github.com/mifunetoshiro/kanjium), under CC BY-SA 4.0. It also says after which beat the pitch falls. 116,749 words are kept, those of up to ten beats. A word with several readings offers each one. The common reading comes first for about 120 everyday words we list by hand, and otherwise the reading that begins the most longer words (*ours*).
 
 | Rule | Example |
 | --- | --- |
@@ -68,9 +70,23 @@ Spelling does not say when *ι* keeps its own syllable, as in *κύριος* [ˈ
 | At the end of a word *ん* is [ɲ] after *i*, [ŋ] after *e ɯ*, and [ɴ] after *a o* | *さん* [saɴ], *きん* [kiɲ] |
 | [i ɯ] lose their voice between voiceless consonants, but not twice in a row or where pitch falls | *すし* [sɯ̥.ɕi] |
 
-Kana do not show where pitch falls, so the page offers every place, with no fall first. For the demo word *いらっしゃい* it is known, so that version comes first. You can type ＼ after a kana to give it. The last-but-one rule simplifies Maekawa ([2023](https://doi.org/10.1017/S0025100321000050)), who found in 11 speakers that the vowel before predicts where the final nasal closes. We read the abstract and a summary, not the article. The other rules come from general descriptions. No Japanese speaker has checked them. Particles are not handled, so *は* is always [ha].
+Kana and romaji do not show where pitch falls, so the page offers every place. The falls that the dictionary lists for a word with that sound come first, and they may belong to different words, as for *はし*, "bridge," "chopsticks," or "edge." You can type ＼ after a kana to give the fall yourself. The last-but-one rule simplifies Maekawa ([2023](https://doi.org/10.1017/S0025100321000050)), who found in 11 speakers that the vowel before predicts where the final nasal closes. We read the abstract and a summary, not the article. The other rules come from general descriptions. No Japanese speaker has checked them. Particles are not handled, so *は* is always [ha].
 
-**Korean** comes from Hangul. We follow the Korean [Standard Pronunciation](https://ko.wikisource.org/wiki/표준어_규정) (Ministry of Education notice 88-2, 1988), articles 5, 8 to 14, 17 to 20, and 23 to 25, with a Seoul accent.
+**Portuguese** comes from its spelling, for the city of São Paulo.
+
+| Rule | Example |
+| --- | --- |
+| *t* and *d* are [t͡ʃ d͡ʒ] before [i] | *dia* [ˈd͡ʒi.ɐ], *noite* [ˈnoi̯.t͡ʃi] |
+| At the end of a word, without stress, *a e o* are [ɐ i u] | *filho* [ˈfi.ʎu] |
+| *m* or *n* that closes a syllable makes the vowel nasal. A stressed vowel before a nasal consonant is nasal too | *campo* [ˈkɐ̃.pu], *cama* [ˈkɐ̃.mɐ] |
+| *ão ãe õe*, and *-am -em* at the end, are nasal and glide | *pão* [pɐ̃ũ̯], *homem* [ˈõ.mẽĩ̯] |
+| *l* that closes a syllable becomes a glide | *Brasil* [bɾaˈziu̯] |
+| *r* at the start and *rr* are [h]. Elsewhere *r* is a tap | *carro* [ˈka.hu], *mar* [maɾ] |
+| A short [i] breaks up stops that cannot start a syllable | *advogado* [a.d͡ʒi.voˈɡa.du] |
+
+A written accent marks stress, then a tilde. Otherwise stress falls next to last after *a e o* (with or without *s*) and *-am -em -ens*, and on the last syllable elsewhere. Without an accent, spelling does not show whether a stressed *e* or *o* is open, as in *jogo* [ˈʒo.ɡu], "game," and *jogo* [ˈʒɔ.ɡu], "I play." A word list decides, taken from Wiktionary by [WikiPron](https://github.com/CUNY-CL/wikipron) (Lee and others [2020](https://aclanthology.org/2020.lrec-1.521/)), under CC BY-SA. It has 6,937 words of this kind. We reduced it to 69 rules for endings and 749 exceptions. For words it does not have, only the rules apply. On words left out while making them, the rules were right for 87%, where "always closed" would be right for 57%. This measures agreement with Wiktionary, not with speakers. 412 words are listed in both ways, mostly a noun and a verb, and then the page offers both. *X* has several sounds, and some words with *qu* or *gu* pronounce the *u*. We list common ones by hand, so rarer ones may be wrong. We wrote these rules from general descriptions and tried them on 115 words. No Brazilian speaker has checked them.
+
+**Korean** comes from Hangul, or from the Revised Romanization, as in *hangugeo*. That spelling writes sounds, so we turn it into Hangul that sounds the same. *Ng* before a vowel can be read in two ways, as in *jungang*, and the page offers both unless a hyphen shows where the syllable ends. We follow the Korean [Standard Pronunciation](https://ko.wikisource.org/wiki/표준어_규정) (Ministry of Education notice 88-2, 1988), articles 5, 8 to 14, 17 to 20, and 23 to 25, with a Seoul accent.
 
 | Rule | Example |
 | --- | --- |
@@ -83,7 +99,7 @@ Kana do not show where pitch falls, so the page offers every place, with no fall
 
 Hangul does not show every tense consonant. When a plain one follows a nasal or ㄹ, the page offers a second version with all of these tensed at once. A word that tenses only some of them needs its IPA typed. Many Seoul speakers keep ㅎ weaker than this, or drop it. We leave out the long vowels of the standard, because most Seoul speakers no longer make them.
 
-**Chinese** is Standard Chinese typed in pinyin, with tone marks or numbers after each syllable. Characters are not accepted yet. An apostrophe separates syllables, as in *Xī'ān*. The transcription follows the [table of finals](https://en.wikipedia.org/wiki/Help:IPA/Mandarin) on Wikipedia, with small changes.
+**Chinese** is Standard Chinese typed in characters, simplified or traditional, in pinyin, with tone marks or numbers after each syllable, or in Zhuyin (Bopomofo), such as *ㄋㄧˇㄏㄠˇ*. Zhuyin is turned into pinyin first, so both give the same result. A Zhuyin syllable without a mark has the first tone, and a dot before or after it means the weak tone. Characters are looked up in [CC-CEDICT](https://www.mdbg.net/chinese/dictionary?page=cc-cedict), under CC BY-SA 4.0. 120,554 words of up to six syllables are kept. A word with several readings offers each one, starting with the reading that most words use (*ours*). Text that is not listed as one word is put together from the longest listed words, from the left, and the page says so. An apostrophe separates syllables, as in *Xī'ān*. The transcription follows the [table of finals](https://en.wikipedia.org/wiki/Help:IPA/Mandarin) on Wikipedia, with small changes.
 
 | Rule | Example |
 | --- | --- |
@@ -92,7 +108,7 @@ Hangul does not show every tense consonant. When a plain one follows a nasal or 
 | It stays low before any other tone | *Běijīng* [peɪ˨˩.t͡ɕiŋ˥] |
 | *Zhi chi shi ri* and *zi ci si* have vowels made with the tongue tip | *shì* [ʂɻ̩˥˩], *sì* [sɹ̩˥˩] |
 
-Three third tones in a row change in a way that depends on how the words group, so the page offers two versions. Tone changes of *yī* and *bù* are not applied: type the tone you hear. The added *-r* of Beijing speech, as in *huār*, is not supported.
+Three third tones in a row change in a way that depends on how the words group, so the page offers two versions. Typed characters also get the tone changes of *一* and *不*: both rise before a falling tone, and *一* otherwise falls, except at the end of a word and in numbers and dates. In pinyin and Zhuyin these changes are not applied: type the tone you hear. The added *-r* of Beijing speech, as in *huār*, is not supported.
 
 No Korean or Chinese speaker has checked these rules or listened to a word.
 
@@ -157,11 +173,13 @@ The clock runs 1.52 times as fast without stress. Vowels stop 12% short, and the
 
 The second number is from Hoole & Mooshammer (2002), which we have not read. According to PubMed, a study of ten speakers cites it for tense vowels being about twice as long as lax ones, and only under stress ([DOI](https://doi.org/10.1177/00238309211064857)). In the model the next sound starts 350 ms after a long vowel begins and 210 ms after a short one. A group of consonants before the vowel, or one longer than a stop, adds its extra time, so that it does not cover a short vowel (*ours*). In /p͡f/ the lower lip closes against the teeth. Many speakers close both lips first. Between [m] and [p͡f], as in *Strumpf*, the mouth stays shut. Unstressed vowels are not reduced further, because the [targets](vowels.md#german-vowels) are medians over stressed and unstressed vowels.
 
-**French has no word stress.** Its last syllable is longer instead. [Kehoe (2022)](https://doi.org/10.1177/00238309211030312) (tables read, article found through PubMed) had French speakers name pictures with two-syllable words. In adults the last syllable averaged 1.77 times the first (166 and 96 ms). Our syllables are much slower, and we match only the ratio: a last vowel of 400 ms and a clock 1.35 times as fast before it give 1.77. French vowels are not reduced, and typed stress marks change nothing.
+**Portuguese** uses the same clock as English and Spanish, 1.32 times as fast without stress. That lies between two measurements for vowels in Seara ([2000](https://fonapli.paginas.ufsc.br/files/2020/04/Tese_Izabel_Seara.pdf), sections read): 1.20 in her own data and 1.42 in Moraes & Wetzels (1992), as she corrects it. A stressed nasal vowel lasts about 1.5 times as long as an oral one. She measured 136 and 88 ms, and we set the model from that. She also found that the stop after a nasal vowel is shorter by about as much. Here it is only 20% shorter, or it would not close (*ours*).
+
+**French has no word stress.** Its last syllable is longer instead, and pitch falls over it. [Kehoe (2022)](https://doi.org/10.1177/00238309211030312) (tables read, article found through PubMed) had French speakers name pictures with two-syllable words. In adults the last syllable averaged 1.77 times the first (166 and 96 ms). Our syllables are much slower, and we match only the ratio: a last vowel of 400 ms and a clock 1.35 times as fast before it give 1.77. French vowels are not reduced, and typed stress marks change nothing.
 
 **Japanese has no stress.** See [below](#6-japanese-beats).
 
-Secondary stress counts as stress. If no syllable is marked, none is reduced. Stress does not yet change pitch or loudness, which speakers also use.
+Secondary stress counts as stress. If no syllable is marked, none is reduced. Stress also moves pitch, as described on the [pitch page](pitch.md#stress). It does not yet change loudness, which speakers also use.
 
 ## 4. Spanish *b d g*
 
@@ -185,6 +203,7 @@ In [ɑ̃ ɛ̃ ɔ̃ œ̃] the nose opens, and the tongue and lips change too. [De
 - **The nose** opens as far as in a nasal consonant. Delvaux found the same opening for all four vowels, and nearly the same for oral vowels spoken with the nose open.
 - **It opens when the consonant before is over,** so *bon* does not begin like *mon*, and starts to shut 60 ms before the next one (both *ours*). It stays open beside a nasal consonant.
 - **Schwa** is rounded, halfway between /ø/ and /œ/, as in [Articulatory setting](setting.md).
+- **Portuguese** uses the same nose timing. Many speakers end a nasal vowel with a short nasal murmur, which the model leaves out.
 - **Any vowel** can carry the nasal mark in typed IPA. Without a posture of its own, it keeps the oral one.
 - **This is one accent.** Speakers of Québec French shape [ɛ̃] in the opposite way ([Carignan 2011](https://discovery.ucl.ac.uk/10152459/1/Carignan_ICPhS_2011.pdf)).
 
@@ -264,11 +283,13 @@ The Korean values are from men born in the 1990s (Byun [2016](https://doi.org/10
 
 `node tests/japanese.cjs` checks kana spellings, beats, the comparisons above, and pitch.
 
-`node tests/korean.cjs` checks 171 examples from the Standard Pronunciation, 19 with hidden tense consonants, the vowels, closures, and voicing of 8 words, and the values above. `node tests/chinese.cjs` checks 20 pinyin spellings, the vowels, 10 words from start to sound, the order of consonant, vowel, and tone, and the shape of each tone.
+`node tests/korean.cjs` checks 171 examples from the Standard Pronunciation, 19 with hidden tense consonants, the vowels, closures, and voicing of 8 words, and the values above. `node tests/portuguese.cjs` checks 53 spellings, the vowels, 12 words from start to sound, and the length of nasal vowels. `node tests/chinese.cjs` checks 20 pinyin spellings, that Zhuyin can spell every pinyin syllable we know, the vowels, 10 words from start to sound, the order of consonant, vowel, and tone, and the shape of each tone.
+
+`node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables.
 
 ## Limits
 
-- **Pitch is flat,** except in Japanese, Korean, and Chinese.
+- **Every word is said as a short statement.** Pitch does not change for questions or lists.
 - **Tense consonants** differ here in breath, length, and pitch. Speakers also change their voice quality, which the model does not.
 - **The same stress rule for English and Spanish.** Reviews describe a larger stress difference in English. Here it differs only through its [ə].
 - **No lengthening at the end of a word,** except in French, Japanese, Korean, and Chinese, although speakers do this. In German, Samlowski et al. measured 229 ms for prefixes at the end of a phrase, against 140.

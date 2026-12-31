@@ -45,6 +45,13 @@ const WordPlan=(()=>{
   // Korean phrases start low, or high after a tense or breathy consonant, s or h, then rise and fall at the end (Jun 2014).
   // Low and high are 4 semitones apart, as after Seoul stops (Choi et al. 2020). The rest is ours.
   const SEOUL={low:-2,high:2,top:3.5,end:-5};
+  // Pitch of a stressed syllable, in semitones: up to `high`, then down to `low`. The fall starts at the share `peak` of the
+  // syllable, and at most `most` ms into it, or `last` ms if no syllable follows. `ready` is where a word that starts with
+  // stress begins. English, Spanish and Portuguese are fitted, and German and Greek borrow the English size. See docs/pitch.md.
+  const MELODY={
+    en:{high:3,low:-3,peak:.66,most:174,ready:1}, de:{high:3,low:-3,peak:.98,most:205,ready:1}, el:{high:3,low:-3,peak:.66,most:174,ready:1},
+    es:{high:2.5,low:-3,peak:1,most:400,last:240,ready:2.5}, pt:{high:3,low:-4.5,peak:.7,most:400,last:185,ready:2}, fr:{high:2,low:-4,peak:0,most:0,ready:2}};
+  const RISE=60; // Pitch starts to rise this long before a stressed syllable inside a word (ours, ms).
   const NOSES='mnŋɲɴ';
   const LEAD=150, FINAL=300, FADE=200;
   // How long each constriction is held (ms).
@@ -67,12 +74,16 @@ const WordPlan=(()=>{
     }
     if(symbol==='ə'&&lang==='fr')return {posture:V.frenchSchwa.posture,nasal:false};
     if(lang==='zh'||lang==='ko'){const own=V[lang==='zh'?'mandarin':'korean'].find(v=>v.symbol===symbol);if(own)return {posture:own.posture,nasal:false}}
+    if(lang==='pt'){const own=V.brazilian.find(v=>v.symbol===symbol)??V.brazilian.find(v=>v.symbol===symbol+'\u0303');if(own)return {posture:own.posture,nasal:symbol.endsWith('\u0303')}}
     if(lang==='ja'){const own=V.japanese.find(v=>v.symbol===symbol.replace('\u0325',''));if(own)return {posture:own.posture,nasal:false,quiet:symbol.endsWith('\u0325')}}
     const nasal=symbol.endsWith('\u0303'),v=V.find(symbol)??V.find(symbol.replace('\u0303',''));
     if(!v)throw RangeError('No vowel '+symbol);
     return {posture:v.posture,nasal};
   }
   // syllables: [{onset, nucleus, coda, stress}] from Pronounce.read.
+  // Portuguese: a nasal vowel under stress lasts 1.54 times as long as an oral one, 136 and 88 ms, and the stop after it is shorter
+  // by about as much (Seara 2000). Not before a nasal consonant, where the vowel only takes on its nasality (Moraes & Wetzels 1992, in Seara).
+  const WIDE=135, BRIEF=.8; // Affricates keep their length, or they would not close (ours).
   // `lang` sets the target of b d ɡ: Spanish ones aim just past contact.
   function graph(syllables,title='word',lang='en'){
     const marked=syllables.some(y=>y.stress),fast=rateOf(lang),quick=lang==='fr'?y=>y!==syllables.at(-1):y=>marked&&!y.stress;
@@ -131,11 +142,13 @@ const WordPlan=(()=>{
         // A glide follows half a cycle after the vowel, or near the end of a long one, as in *Pferd* (ours).
         v.slide=(y.long?(GAP.long-60)*DEG:GLIDE)+late;v.after=y.long?80:120;
       }
+      const wide=y=>lang==='pt'&&!!y&&y.nucleus.length===1&&y.nucleus[0].endsWith('\u0303'),nosy=NOSES.includes(y.onset[0]??'-');
+      if(wide(y)&&!NOSES.includes(syllables[k+1]?.onset[0]??'-'))v.gap=SYLLABLE+WIDE*DEG;
       if(before){
         if(lastC)couple(lastC,v,at-lastC.at,STRONG,'Next syllable follows the last consonant');
         else couple(before,v,at-before.at,STRONG,'Next syllable '+Math.round((at-before.at)/DEG)+' ms after the vowel before');
       }
-      const cs=y.onset.slice(0,count).map((s,i)=>{const c=make(s,'onset',at+places[i],{hurry:quick(y)});c.syllable=k;couple(v,c,0,STRONG,'Starts with its vowel');return c});
+      const cs=y.onset.slice(0,count).map((s,i)=>{const c=make(s,'onset',at+places[i],{hurry:quick(y),pace:!i&&!nosy&&wide(syllables[k-1])&&/^[ptkbdɡ]$/.test(s)?BRIEF:1});c.syllable=k;couple(v,c,0,STRONG,'Starts with its vowel');return c});
       for(let i=1;i<count;i++)couple(cs[i-1],cs[i],count===3?150:HALF,count===3?STRONG:push,count===3?'Kept apart from its neighbor (our value)':'Half a cycle from its neighbor');
       if(tail){const c=cs.at(-1),by=c.long*DEG,g=make(y.onset.at(-1),'onset',c.at+by,{hurry:quick(y)});g.syllable=k;couple(c,g,by,STRONG,'Follows the '+(c.sound==='ɾ'?'tap':'consonant before it')+' (our value)')}
       lastSound='';
@@ -153,6 +166,21 @@ const WordPlan=(()=>{
         ready=end+c.long*DEG-sooner;end+=lag;
       });
       before=v;
+    }
+    if(MELODY[lang])melody();
+    // One rise and fall, on the main stress. French has no word stress, so its fall comes with the last syllable.
+    function melody(){
+      const {high,low,peak,most,last=most,ready}=MELODY[lang],n=syllables.length,levels=syllables.map(y=>y.stress);
+      const main=lang==='fr'?n-1:n===1?0:levels.includes(1)?levels.indexOf(1):levels.findIndex(Boolean);
+      if(main<0)return; // A Greek word without an accent mark stays flat.
+      // A secondary stress before the main one is as high (Eriksson & Heldner 2015). In French the rise comes on the syllable before the last.
+      const first=lang==='fr'?Math.max(0,main-1):n===1?0:levels.findIndex(Boolean),vowel=k=>nodes.find(x=>x.role==='vowel'&&x.syllable===k);
+      const begin=k=>Math.min(...nodes.filter(x=>x.syllable===k&&(x.role==='onset'||x.role==='vowel')).map(x=>x.at));
+      const put=(id,name,target,v,at,rule)=>{const t=add(id,name,'tone',at,[],0);t.syllable=v.syllable;t.target=target;couple(v,t,at-v.at,STRONG,rule);return t};
+      const a=vowel(first),b=vowel(main),from=begin(main),long=(main<n-1?begin(main+1):b.at+(b.slide??0)*DEG+(LAST[lang]??FINAL)*DEG)-from;
+      const up=put('T1','H',high,a,first?begin(first)-RISE*DEG:a.at,lang==='fr'?'Pitch rises before the last syllable':'Pitch rises for the stress');
+      if(!first)up.ready=ready;
+      put('T2','L',low,b,Math.max(up.at+20*DEG,from+Math.min(peak*long,(main<n-1?most:last)*DEG)),lang==='fr'?'Pitch falls over the last syllable':'Pitch falls from its peak in the stressed syllable');
     }
     // Japanese. Vowels follow each other by whole beats. ん, っ and a long vowel each fill a beat of their own.
     function beats(){
@@ -280,7 +308,7 @@ const WordPlan=(()=>{
         const own=held.filter(c=>c.syllable===n.syllable&&c.role==='onset'),m=own.at(-1),after=held.filter(c=>when.get(c)>from+60&&!own.includes(c)).sort((a,b)=>when.get(a)-when.get(b))[0];
         const isNose=c=>!!c&&NOSES.includes(c.sound),open=m&&!isNose(m)?Math.max(0,when.get(m)+m.long-from):0;
         const shut=isNose(after)?when.get(after)+50:after?Math.min(to,when.get(after)-SHUT*(hurry?fast:1)):to;
-        n.gestures.push({...single('nose'+(n.syllable+1)+'v','NAS',10,open,Math.max(open+40,shut-from))});
+        n.gestures.push({...single('nose'+(n.syllable+1)+(n.role==='glide'?'g':'v'),'NAS',10,open,Math.max(open+40,shut-from))});
       }
     });
     const tones=nodes.filter(n=>n.role==='tone').sort((a,b)=>when.get(a)-when.get(b));
@@ -293,7 +321,7 @@ const WordPlan=(()=>{
         n.gestures=targets.map(([target,share],j)=>{const off=j===targets.length-1?to-from:share*heard,g={...single('pitch'+(i+1)+'_'+(j+1),'PITCH',target,on,off),omega:n.levels.length?L.PITCH.omega:WEAK.omega};on=off;return g});
       }else n.gestures=[{...single('pitch'+(i+1)+'_'+n.sound,'PITCH',n.target,0,to-from),omega:L.PITCH.omega}];
       // Speakers set their pitch before they start (ours). This gesture belongs to the clock that starts first.
-      if(!i&&blocky){
+      if(!i&&(blocky||n.ready!=null)){
         const early=[...when].reduce((a,b)=>b[1]<a[1]?b:a)[0],ready=n.levels?n.levels.length?toneOf(n.levels)[0]:WEAK.target:n.ready;
         early.gestures=[...early.gestures,{...single('pitch0_ready','PITCH',ready,0,Math.max(60,from-when.get(early))),omega:40}];
       }
@@ -303,7 +331,7 @@ const WordPlan=(()=>{
     const from=firstVowel?Math.max(0,when.get(poses[0])-when.get(start)+100):Math.max(0,Math.min(...held.map(n=>when.get(n)))-when.get(start))+(L.fricatives.some(f=>f.symbol===syllables[0].onset[0])||/^[hɦ]/.test(syllables[0].onset[0])?30:60);
     start.gestures=[...start.gestures,{...single('breath','BREATH',1,from,lastEnd-when.get(start)),ramp:10}];
     // Stress slows the clock, so an unstressed syllable passes faster. A syllable starts with its first consonant.
-    const begins=syllables.map((_,k)=>k?Math.min(...nodes.filter(n=>n.syllable===k).map(n=>when.get(n))):0).concat(lastEnd);
+    const begins=syllables.map((_,k)=>k?Math.min(...nodes.filter(n=>n.syllable===k&&n.role!=='tone').map(n=>when.get(n))):0).concat(lastEnd);
     tempo=syllables.flatMap((y,k)=>quick(y)?[{from_deg:Math.round(1e4*begins[k]*DEG)/1e4,to_deg:Math.round(1e4*begins[k+1]*DEG)/1e4,rate:fast}]:[]);
     const real=t=>P.warp(tempo,t*DEG)/DEG,duration=Math.ceil(LEAD+real(total));
     if(duration>3000)throw RangeError('This word would last '+(duration/1000).toFixed(1)+' s. The limit is 3 s');
@@ -311,6 +339,6 @@ const WordPlan=(()=>{
     return {graph:out,nodes:nodes.map(n=>({id:n.id,sound:n.sound,role:n.role,syllable:n.syllable,stress:!quick(syllables[n.syllable]??{stress:1}),on:LEAD+real(when.get(n)),long:real(when.get(n)+n.long)-real(when.get(n))})),
       rules:edges.map((e,i)=>({...e,settled_deg:settled.couplings[i].settled_deg}))};
   }
-  return {MODEL,TONES,toneOf,RHYME,PUFF,SEOUL,HZ,QUICK,RATE,LEAD,BEAT,HIGH,FLAT,LOW,vowelFor,lasts,voiceless,graph};
+  return {MODEL,MELODY,TONES,toneOf,RHYME,PUFF,SEOUL,HZ,QUICK,RATE,LEAD,BEAT,HIGH,FLAT,LOW,vowelFor,lasts,voiceless,graph};
 })();
 if(typeof module!=='undefined')module.exports=WordPlan;

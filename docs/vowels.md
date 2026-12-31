@@ -177,6 +177,27 @@ Seven postures serve Korean typed words. We fitted them to values of male speake
 
 This is a fit, not a prediction.
 
+## Brazilian Portuguese vowels
+
+Twelve postures serve Portuguese [typed words](text.md). They are not on the chart. The oral ones are fitted to ten men from São Paulo (Escudero and others [2009](https://doi.org/10.1121/1.3180321), Table I). The nasal ones are fitted to five men from Florianópolis (Seara [2000](https://fonapli.paginas.ufsc.br/files/2020/04/Tese_Izabel_Seara.pdf), stressed means).
+
+| Vowel | Measured F1, F2 | Model |
+| --- | --- | --- |
+| i | 285, 2198 | 285, 2188 |
+| e | 357, 2028 | 357, 2047 |
+| ɛ | 518, 1831 | 518, 1827 |
+| a | 683, 1329 | 683, 1330 |
+| ɔ | 532, 927 | 532, 929 |
+| o | 372, 804 | 372, 805 |
+| u | 310, 761 | 310, 762 |
+| ɐ̃ | 560, 1321 | 559, 1318 |
+| ẽ | 502, 2038 | 505, 2031 |
+| ĩ | 277, 2362 | 278, 2288 |
+| õ | 488, 786 | 487, 788 |
+| ũ | 269, 718 | 269, 720 |
+
+This is a fit, not a prediction. The measured nasal vowels include the effect of the open nose on F1 and F2. We fitted the mouth alone to those values, so once the nose opens the model's nasal vowels may be somewhat off. The final [ɐ] of *casa* is the posture of [ɐ̃] with the nose shut (*ours*).
+
 ## Nasal vowels
 
 Four French nasal vowels have postures of their own. They are on the chart, in [typed words](text.md), and in the score editor.

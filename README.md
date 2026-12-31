@@ -18,7 +18,7 @@ Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue ca
 | --- | --- | --- |
 | [Vowel chart](http://dance.cormacleague.com/gl08/) (GL-08) | Hear and see 28 IPA vowels, and glide from one to another | [Vowels](docs/vowels.md) |
 | [Consonant chart](http://dance.cormacleague.com/gl09/) (GL-09) | Hear and see 131 consonants, clicks included, between two vowels. Early version | [Consonants](docs/consonants.md) |
-| [Vocal tract shape](http://dance.cormacleague.com/gl04/) (GL-04) | Drag the tongue, lips, and jaw, build a gestural score, or type a word in English, German, Spanish, French, Greek, Japanese, Korean, or Chinese, and listen | [Geometry](docs/geometry.md), [scores](docs/tract-link.md), [typed words](docs/text.md), [pitch](docs/pitch.md) |
+| [Vocal tract shape](http://dance.cormacleague.com/gl04/) (GL-04) | Drag the tongue, lips, and jaw, build a gestural score, or type a word in English, German, Spanish, French, Portuguese, Greek, Japanese, Korean, or Chinese, and listen | [Geometry](docs/geometry.md), [scores](docs/tract-link.md), [typed words](docs/text.md), [pitch](docs/pitch.md) |
 | [Gestural score editor](http://dance.cormacleague.com/gl06/) (GL-06) | Drag gestures along a timeline and compare the movements | [Clocks and scores](docs/clocks.md) |
 | [Gestural coordination](http://dance.cormacleague.com/gl05/) (GL-05) | Couple rhythmic clocks and see when each gesture begins | [Clocks and scores](docs/clocks.md) |
 | [Phrase boundaries](http://dance.cormacleague.com/gl02/) (GL-02) | Slow the speech clock near a phrase boundary | [Timing](docs/timing.md) |
