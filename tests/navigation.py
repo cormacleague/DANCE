@@ -31,6 +31,12 @@ with sync_playwright() as pw:
         marked = [a.inner_text() for a in page.locator('.lab-links a[aria-current]').all() if a.is_visible()]
         assert marked == ([CURRENT[name]] if name in CURRENT else []), (name, marked)
         expect(page.locator('footer #labTheme select')).to_have_count(1)
+        # Small pictures everywhere but home, which has them large. The closing one is centered under everything else.
+        expect(page.locator('.lab-bar .signature')).to_have_count(1 if name else 0)
+        expect(page.locator('.settling')).to_have_count(1 if name else 0)
+        if name:
+            end, foot = page.locator('.settling').bounding_box(), page.locator('.site-foot').bounding_box()
+            assert end['width'] == 60 and abs(end['x']+30-640) < 1 and end['y'] >= foot['y']+foot['height'], (name, end, foot)
         # Same bar on every page. The links fit on one line down to the width where the menu takes over.
         for width in [1440, 1024, 940]:
             page.set_viewport_size({'width': width, 'height': 800})
@@ -38,6 +44,9 @@ with sync_playwright() as pw:
             assert len({round(a.bounding_box()['y']) for a in links.all() if a.is_visible()}) == 1, (name, width)
             assert links.last.bounding_box()['x']+links.last.bounding_box()['width'] < width-80, (name, width)
             expect(page.locator('.lab-menu')).to_be_hidden()
+            if name:
+                sign = page.locator('.signature').bounding_box()
+                assert (round(sign['x']+sign['width']), sign['height']) == (width-20, 34), (name, width, sign)
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (name, width)
         for width in [320, 390, 900]:
             page.set_viewport_size({'width': width, 'height': 800})
@@ -45,6 +54,7 @@ with sync_playwright() as pw:
             # Only DANCE shows, and it is the menu button.
             assert page.locator('.lab-bar').inner_text().strip() == 'DANCE', (name, width)
             expect(page.locator('.lab-home')).to_be_hidden()
+            assert not page.locator('.signature').count() or page.locator('.signature').is_hidden(), (name, width)
             expect(links.first).to_be_hidden()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (name, width)
         # The menu: open, move with the keyboard, close with Escape, close on leaving.
@@ -103,6 +113,24 @@ with sync_playwright() as pw:
         page.goto(url('')+'#'+part)
         expect(page.locator('#'+part)).to_be_in_viewport()
 
+    # The tongue moves once, then rests as drawn. With reduced motion it never moves.
+    shape = '() => {const p = document.querySelector(".signature animate").parentNode; return getComputedStyle(p).d}'
+    page.goto(url('gl03'))
+    rest = page.evaluate(shape)
+    page.wait_for_function(f'rest => ({shape})() !== rest', arg=rest)
+    page.wait_for_timeout(4600)
+    assert page.evaluate(shape) == rest
+    page.locator('.signature').hover()
+    page.wait_for_function(f'rest => ({shape})() !== rest', arg=rest)
+    calm = browser.new_context(reduced_motion='reduce').new_page()
+    calm.goto(url('gl03'))
+    for _ in range(12):
+        calm.wait_for_timeout(100)
+        assert calm.evaluate(shape) == rest
+    calm.locator('.signature').hover()
+    calm.wait_for_timeout(300)
+    assert calm.evaluate(shape) == rest
+
     # Touch: open the menu, go to the catalog, then to an experiment.
     phone = browser.new_context(viewport={'width': 390, 'height': 664}, has_touch=True, is_mobile=True).new_page()
     phone.goto(url('gl04'))
@@ -113,4 +141,4 @@ with sync_playwright() as pw:
     expect(phone.locator('h1')).to_have_text('Gestural coordination')
     assert not errors, errors
     browser.close()
-print(f'PASS navigation: {len(PAGES)} pages, {len(THEMES)} themes, menu, catalog and old addresses')
+print(f'PASS navigation: {len(PAGES)} pages, {len(THEMES)} themes, menu, catalog, old addresses and reduced motion')

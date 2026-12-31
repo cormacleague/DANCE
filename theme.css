@@ -1,4 +1,4 @@
-@import url("contrast.css?v=3");
+@import url("contrast.css?v=4");
 :root {
   color-scheme: light;
   --logo-wall:var(--accent); --logo-tongue:var(--rose,#b5502f); --logo-dot:#c07729;
@@ -123,6 +123,10 @@ header.lab-bar {
 /* What follows the three tools is lighter and set slightly apart. */
 .lab-bar .lab-links a:nth-child(n+5) {font-weight:500}
 .lab-bar .lab-links a:nth-child(5) {margin-left:12px}
+/* The tract at the far right. It is a drawing, so it takes no part in the page's reading order. */
+.lab-bar svg.signature {
+  flex:none; width:39px; height:34px; margin:0 0 0 auto; padding:0; background:none; border:0; cursor:default; overflow:visible;
+}
 .lab-bar .lab-menu {
   display:none; align-items:center; min-height:0; height:40px; margin:0 0 0 -8px; padding:0 8px; background:none; border:0; border-radius:6px;
   color:inherit; font:800 22px/40px system-ui; letter-spacing:-.05em; cursor:pointer;
@@ -133,7 +137,7 @@ header.lab-bar {
 @media(max-width:58em) {
   header.lab-bar {padding:0 16px}
   .lab-bar .lab-menu {display:flex}
-  .lab-bar .lab-home {display:none}
+  .lab-bar .lab-home,.lab-bar svg.signature {display:none}
   .lab-bar .lab-links .lab-start {display:block}
   .lab-bar .lab-links {
     display:none; box-sizing:border-box; position:absolute; top:100%; left:0; right:0; flex-direction:column; align-items:stretch; gap:0;
@@ -150,4 +154,5 @@ body .site-foot {
   font:13px/1.5 system-ui; color:var(--mute); margin-top:20px;
 }
 .site-foot #labTheme select {margin:0}
+body svg.settling {display:block; box-sizing:content-box; width:60px; height:60px; margin:28px auto 0; padding:0 0 32px; background:none; border:0; cursor:default; overflow:visible; --logo-paper:var(--paper)}
 .run-actions small {margin-right:auto}

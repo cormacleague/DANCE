@@ -29,7 +29,8 @@ function tract({line=7,stem=13,dot=7.5,ring=3,gap=19,id='tract-d'}={}){
 // The tongue moving from DANCE's Low back posture to its High front one, under the palate.
 // The two ends come from the GL-04 geometry. The lines between are blends, not simulated movement.
 const G=require('../gl04/geometry.js');
-function tongue({lines=6}={}){
+// With move, the tongue can travel from high to low and back, through the same blends. It rests as drawn.
+function tongue({lines=6,thin:light=1.5,bold=5,wall=7,move=false}={}){
   const thin=a=>a.filter((x,i)=>i%2===0||i===a.length-1);
   const high=G.shape(G.presets['High front']).rows, low=G.shape(G.presets['Low back']).rows;
   // The postures differ in length, so match points by their share of the way along.
@@ -40,8 +41,8 @@ function tongue({lines=6}={}){
   const surface=u=>curve(thin(high).map(h=>{const a=from[h.i];return [a[0]*(1-u)+h.lx*u,a[1]*(1-u)+h.ly*u]}));
   return '<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+Array.from({length:lines},(_,i)=>{
     const u=i/(lines-1);
-    return `<path d="${surface(u)}" stroke="color-mix(in srgb,var(--logo-tongue) ${F(100*u)}%,var(--logo-dot))" stroke-width="${i===lines-1?5:1.5}"/>`;
-  }).join('')+`<path d="${curve(thin(high).map(h=>[h.x,h.y]))}" stroke="var(--logo-wall)" stroke-width="7"/></g>`;
+    return `<path d="${surface(u)}" stroke="color-mix(in srgb,var(--logo-tongue) ${F(100*u)}%,var(--logo-dot))" stroke-width="${i===lines-1?bold:light}"${move&&i===lines-1?`><animate attributeName="d" begin="indefinite" dur="4s" calcMode="spline" keyTimes="0;.4;.5;1" keySplines=".45 0 .55 1;0 0 1 1;.45 0 .55 1" values="${[1,0,0,1].map(surface).join(';')}"/></path>`:'/>'}`;
+  }).join('')+`<path d="${curve(thin(high).map(h=>[h.x,h.y]))}" stroke="var(--logo-wall)" stroke-width="${wall}"/></g>`;
 }
 // Two coupled oscillators plotted against each other. Relative phase obeys dpsi/dtheta = -K sin(psi).
 // In phase is this equation's only stable state. Other coupling can make anti-phase stable.
@@ -65,6 +66,7 @@ const file=(box,body,extra=dusk)=>`<svg xmlns="http://www.w3.org/2000/svg" viewB
 const icon=tract({line:12,stem:18,dot:13,ring:4,gap:27});
 const mark=`<svg class="logo" viewBox="${DBOX}" aria-hidden="true">${tract({line:8.5,stem:14,dot:11,ring:3.5,gap:20})}</svg>`; // About 31 px tall.
 const large=`<svg class="mark" viewBox="${DBOX}" aria-hidden="true">${tract()}</svg>`;
+const signature=`<svg class="signature" viewBox="${TBOX}" aria-hidden="true">${tongue({lines:4,thin:2.6,bold:8,wall:8,move:true})}</svg>`; // About 34 px tall.
 const picture=`<svg viewBox="${SBOX}" aria-hidden="true">${settling()}</svg>`;
 module.exports={tract,tongue,settling,TBOX,phase,K,START,DBOX,SBOX};
 if(require.main===module){
@@ -82,8 +84,10 @@ if(require.main===module){
   put('brand/icon.svg',file('-14 -12 128 124',icon));
   put('brand/tongue.svg',file(TBOX,tongue()));
   put('brand/settling.svg',file(SBOX,settling()));
+  between('nav.js','/*tract*/','/*end*/',"'"+signature+"'");
   between('nav.js','/*logo*/','/*end*/',"'"+mark+"'");
   between('index.html','<!--logo-->','<!--end-->',large);
+  between('nav.js','/*settling*/','/*end*/',"'"+picture.replace('<svg','<svg class="settling"')+"'");
   between('index.html','<!--tongue-->','<!--end-->',`<svg viewBox="${TBOX}" aria-hidden="true">${tongue()}</svg>`);
   between('index.html','<!--settling-->','<!--end-->',picture);
   // The closed form must solve the coupling equation.
