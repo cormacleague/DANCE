@@ -17,4 +17,9 @@ Sections 1 to 6 were committed before any sound was made. A target that fails is
 
 Also: the same input gives the same samples, and rendering takes less than half the length of the sound (VocalTractLab's figure in its notes).
 
+### Added after a first run of held vowels, and before losses, windpipe and the two speakers were built
+
+7. **Losses against measurement.** One multiplier on friction is fitted to the bandwidths that Hanna et al. (2016) measured in men with the glottis closed (45, 60, 65 Hz). The same multiplier must then give the women's (70, 75, 75 Hz) within their standard deviation of 25 Hz.
+8. **Two speakers.** For the six example postures, the first three resonances of the female speaker are on average 8 to 20% higher. Her alternating airflow through the glottis is smaller at the same lung pressure (the direction in Holmberg et al. 1988). Targets 3 to 6 hold for both speakers, except that the comparison with AIR/1 and VocalTractLab was designed for the male one.
+
 **Go or stop.** Stop if 5 or 6 fails after calibration of the three noise levels, or if it is not possible to run it on every page. Passing says that the engine does what it was designed to do. It does not say that it sounds better.
