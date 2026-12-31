@@ -21,14 +21,14 @@ function vowels(name){
     for(const v of lists.flatMap(k=>V[k]))assert(v.symbol===n.symbol||keys.some(k=>v.posture[k]!==n.posture[k]),n.symbol+' has the posture of '+v.symbol);
   }
 }
-// Stops close, vowels have voice, and a link that nothing competes with settles where it was asked to.
+// Stops close, vowels have voice (not a voiceless consonant that fills a syllable, as in Tashlhiyt), and a link that nothing competes with settles where it was asked to.
 // A vowel can sound for up to `late` ms after the next consonant starts to form. That matters only where vowels are very short.
 function words(list,lang,late=0){
   for(const ipa of list){
     const {nodes,rules,air}=make(ipa,lang);
     for(const r of rules)if(!/cluster|competing|together/i.test(r.rule)&&!nodes.some(n=>n.role==='onset'&&[r.to,r.from].includes(n.id)))assert(Math.abs(r.settled_deg-r.lag_deg)<1,ipa+' '+r.rule);
     for(const n of nodes){
-      if(n.role==='vowel'&&n.long>60)assert(air.can.slice(Math.round(n.on)+20,Math.round(n.on+n.long)+late).filter(Boolean).length>20,ipa+' '+n.sound+' has voice');
+      if(n.role==='vowel'&&n.long>60&&!/^[ptkqfsʃχħ].*\u0329$/.test(n.sound))assert(air.can.slice(Math.round(n.on)+20,Math.round(n.on+n.long)+late).filter(Boolean).length>20,ipa+' '+n.sound+' has voice');
       if(/^[ᵐⁿᶮᵑ]?([ptkcqbdɡɟmnɲŋɴɓɗʄɠ]|.͡.)[ʰʼʱʲ]?$/.test(n.sound)&&n.role!=='nose')assert(air.spans.some(([a,b])=>a<n.on+n.long+60&&b>n.on),ipa+' '+n.sound+' closes');
     }
     assert(!air.can.slice(0,150).some(Boolean)&&!air.can.slice(-60).some(Boolean),ipa+' is silent at both ends');

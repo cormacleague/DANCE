@@ -46,6 +46,12 @@ const LanguageSources=(()=>{
       ['Timing','Vowels, long and short consonants, and breath after stops: three men ([Ohala & Ohala 1992](https://www.isca-archive.org/icslp_1992/ohala92_icslp.pdf)), mostly read by eye from plots.'],
       ['Pitch','The pattern of [Genzel & Kügler 2010](https://www.isca-archive.org/speechprosody_2010/genzel10_speechprosody.pdf): low at the start of a word, high toward its end, and low at the end of a statement.']],
       ours:'The size of the pitch movements, how far the vocal folds part in a breathy stop, last vowels, and the consonants that the study of timing left out.'},
+    shi:{voice:'Tashlhiyt Berber as spoken around Agadir, Morocco.',rows:[
+      ['Sounds and syllables','Spelling rules, written by us after [Ridouane 2014](https://doi.org/10.1017/S0025100313000388) and compared with [WikiPron](https://github.com/CUNY-CL/wikipron), a list made from Wiktionary. Where syllables divide follows the examples in that paper and in [Ridouane 2008](https://shs.hal.science/halshs-00382862).'],
+      ['Vowels','Five speakers, beside plain and emphatic consonants, read by eye from a plot ([Ridouane 2014](https://doi.org/10.1017/S0025100313000388)).'],
+      ['Timing','How long single and long consonants last, and breath after stops, are from the same paper. That new consonants in front do not move the last one is from [Hermes and others 2011](https://shs.hal.science/halshs-00636854).'],
+      ['Pitch','A peak on the last vowel, or on an open consonant in a word without one, then a fall ([Grice and others 2011](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2011/OnlineProceedings/RegularSession/Grice/Grice.pdf), [Röttger and others 2012](https://www.isca-archive.org/speechprosody_2012/rottger12_speechprosody.pdf)).']],
+      ours:'How one division into syllables is weighed against another, where the tongue rests between consonants, the lengths of vowels, nasals, *l* and *r*, how rounded consonants are made, and the size of the pitch movements.'},
     haw:{voice:'Hawaiian. The vowels are those of one man, a native speaker.',rows:[
       ['Sounds','Spelling rules, written by us after [Parker Jones 2018](https://doi.org/10.1017/S0025100316000438) and compared with [WikiPron](https://github.com/CUNY-CL/wikipron), a list made from Wiktionary.'],
       ['Vowels','Short vowels of one man reading a passage, read by eye from a plot whose points lie far apart (same paper). Long *a* is lower in the mouth, as the paper found.'],
