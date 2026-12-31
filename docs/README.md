@@ -13,6 +13,7 @@ Each page gives the equations or method, the assumptions, the sources, and the l
 - [From spelling to movement](text.md). Typed English, German, Spanish, French, Portuguese, Italian, Polish, Greek, Georgian, Arabic, Navajo, Quechua, Māori, Yoruba, Swahili, Xhosa, Turkish, Finnish, Estonian, Thai, Japanese, Korean, and Chinese words, and every timing rule (WORD/5)
 - [Pitch](pitch.md). Pitch as a gesture, stress, Japanese accent, Chinese tones, and Korean phrases
 - [Sound](synthesis.md). The adapted Pink Trombone engine, noise, and voicing
+- [The VocalTractLab voice](vocaltractlab.md). The same tract through a second acoustic engine, and how the two compare
 - [Airflow](airflow.md). Lip contact, air pressure, and voice onset time
 
 ## Timing and movement

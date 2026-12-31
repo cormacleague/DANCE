@@ -21,6 +21,7 @@ This is where help is needed most. No listener has judged any sound in DANCE.
 - Have someone play sounds from the [vowel](http://dance.cormacleague.com/gl08/) and [consonant](http://dance.cormacleague.com/gl09/) charts while you look away. Write down what you hear before you check.
 - Report which symbols sound wrong and what they sound like instead. Name your headphones or speakers and the languages you speak.
 - Compare your list with [how far we trust each group](docs/consonants.md). Which rating is too generous?
+- On the [vocal tract page](http://dance.cormacleague.com/gl04/), play one word in both voices. Which consonants are clearer in which? [What we measured](docs/vocaltractlab.md#what-we-measured) says nothing about how they are heard.
 - Check whether the text ever treats a formant that was fitted as if it were predicted.
 
 ## Look at the vocal tract

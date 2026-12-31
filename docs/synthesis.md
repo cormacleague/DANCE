@@ -26,7 +26,7 @@ There is no lip radiation differentiator. The minimum acoustic area (a 0.5 mm di
 
 ## Research comparison
 
-[VocalTractLab's C++ backend](https://github.com/TUD-STKS/VocalTractLabBackend-dev) is GPL-3.0. Evaluate it first as a separate, user-installed application with a documented file export. Review the specific release and any speaker and example files before redistribution. DANCE is also under GPL-3.0, but speaker and example files can carry their own terms.
+The vocal tract page can also send its areas through the acoustic core of VocalTractLab, which computes voicing and noise from its own airflow. See [The VocalTractLab voice](vocaltractlab.md).
 
 ## Before research use
 

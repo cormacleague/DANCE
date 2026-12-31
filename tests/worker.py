@@ -128,7 +128,39 @@ with sync_playwright() as pw:
     page.evaluate('() => Motion.open()')
     page.wait_for_function('Motion.sample() === 321')
 
-    # 8. Without its worker, the page carries on.
+    # 8. The second voice. Its core is fetched only when it sings, both workers agree with the page, and files remember the choice.
+    asked = []
+    page.on('request', lambda r: asked.append(r.url))
+    say(page, 'en', 'papa')
+    assert page.locator('#sound').get_attribute('data-voice') == 'pt'
+    page.evaluate('() => {started.length = 0}')
+    page.click('#hear')
+    page.wait_for_function('started.length')
+    page.click('#hear')
+    assert not any('vtl/core.js' in u for u in asked)
+    page.click('.voices label:has([value=vtl])')
+    page.evaluate('() => {started.length = 0}')
+    page.click('#hear')
+    page.wait_for_function('started.length')
+    page.click('#hear')
+    assert page.evaluate('started[0] === Math.round(word.last * 44.1)')
+    assert not page.evaluate("typeof VtlCore !== 'undefined'"), 'the page did the work itself'
+    SUNG = '''async () => {const pcm = await TractJobs.render(word.run, 135, () => TractVoice.moving(word.run, Array.from(word.tune ?? Array(word.last + 1).fill(0), s => 135 * 2 ** (s / 12))), 'vtl');
+      let h = 0; for (const x of pcm) h = (h * 31 + x) % 1e9; return [pcm.length, h]}'''
+    say(plain, 'en', 'papa')
+    assert page.evaluate(SUNG) == plain.evaluate(SUNG), 'worker and page sing the same'
+    assert page.evaluate('sound.settings().engine') == 'VTL-2.4.2/1'
+    with page.expect_download() as got:
+        page.click('#wav')
+    assert got.value.suggested_filename == 'DANCE-GL04-VTL-135Hz.wav'
+    page.evaluate('() => sound.restore({engine: "PT-oral/1", hz: 200})')
+    assert page.locator('#sound').get_attribute('data-voice') == 'pt' and page.input_value('#pitch') == '200'
+    page.evaluate('() => sound.restore({engine: "VTL-2.4.2/1", hz: 100})')
+    assert page.locator('.voices [value=vtl]').is_checked() and page.input_value('#pitch') == '100'
+    page.locator('.voices [value=vtl]').press('ArrowLeft')
+    assert page.locator('#sound').get_attribute('data-voice') == 'pt'
+
+    # 9. Without its worker, the page carries on.
     lost = browser.new_page()
     lost.route('**/gl04/worker.js*', lambda r: r.abort())
     lost.goto(URL)
