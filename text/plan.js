@@ -51,7 +51,7 @@ const WordPlan=(()=>{
   const MELODY={
     en:{high:3,low:-3,peak:.66,most:174,ready:1}, de:{high:3,low:-3,peak:.98,most:205,ready:1}, el:{high:3,low:-3,peak:.66,most:174,ready:1},
     es:{high:2.5,low:-3,peak:1,most:400,last:240,ready:2.5}, pt:{high:3,low:-4.5,peak:.7,most:400,last:185,ready:2}, fr:{high:2,low:-4,peak:0,most:0,ready:2},
-    ar:{high:2,low:-1.8,peak:1,most:400,last:240,ready:0}, tr:{high:3,low:-3,peak:1,most:400,ready:.3}, fi:{high:2,low:-4.5,ready:0}};
+    it:{high:2.5,low:-3,peak:1.2,most:400,last:240,ready:1.5}, ar:{high:2,low:-1.8,peak:1,most:400,last:240,ready:0}, tr:{high:3,low:-3,peak:1,most:400,ready:.3}, fi:{high:2,low:-4.5,ready:0}};
   const RISE=60; // Pitch starts to rise this long before a stressed syllable inside a word (ours, ms).
   // Turkish and Finnish: how long each vowel sounds (ms), so that length can tell words apart. Finnish: the pattern of Suomi (2006,
   // Table 1), 1.3 times as long, which brings short and long vowels to the 80 and 180 ms of Isei-Jaakkola (2003). A short vowel is
@@ -60,12 +60,17 @@ const WordPlan=(()=>{
     fi:(y,k,all)=>{const first=all[0],light=!first.long&&!first.nucleus[1]&&!first.coda.length,big=y.long||y.nucleus[1];
       return big?k?180:194:k===0?light?75:95:k===1&&light?109:62},
     ar:y=>({i:[67,131],a:[84,158],u:[75,139],e:[67,153],o:[75,185]}[y.nucleus[0]]??[84,158])[+!!y.long],
-    tr:y=>(y.long||y.nucleus[1]?165:90)*(y.stress===1?1.1:1)};
+    tr:y=>(y.long||y.nucleus[1]?165:90)*(y.stress===1?1.1:1),
+    it:(y,k,all)=>y.stress!==1?k===all.length-1?115:85:k===all.length-1?125:y.long?170:y.coda.length?122:y.nucleus[1]?170:140};
+  // Italian: a stressed vowel lasts about 170 ms before a single consonant and 122 before a long one, and the last vowel 87 to 145
+  // (Di Benedetto & De Nardis 2020, Table XX, six speakers). Vowels without stress inside a word and stressed ones in other places are ours.
   // Arabic: the lengths in Norlin (1984, Table 3), from words inside a sentence.
   // How long their consonants are held, how much a long one adds, and what the last vowel gains at the end of a word (ours).
   const HOLD=s=>/^[ptkc]ʰ?$/.test(s)?138:/^[bdɡɟmnŋɲ]$/.test(s)?125:s==='ɾ'?50:/^[lʋjrʎ]$/.test(s)?95:/͡/.test(s)?165:/^[szʃʒfvçxh]$/.test(s)?80:lasts(s), LASTING=1.5;
-  const plainOf=s=>s.replace('ˤ',''), TWICE=(s,lang)=>lang!=='ar'?92:/^[mnlrɾjw]/.test(s)?68:100; // Arabic: 50 and 119 ms for m n l r (Issa 2023). Others are ours.
-  const heldFor=(s,lang)=>lang==='ar'?{r:75,q:138,n:105,m:105,l:85,d:95}[plainOf(s)]??HOLD(plainOf(s)):HOLD(s);
+  const plainOf=s=>s.replace('ˤ',''), TWICE=(s,lang)=>lang==='it'?/^[mnɲ]/.test(s)?121:/^[lrʎ]/.test(s)?113:/͡/.test(s)?78:/^[fvszʃ]/.test(s)?98:101:lang!=='ar'?92:/^[mnlrɾjw]/.test(s)?68:100; // Arabic: 50 and 119 ms for m n l r (Issa 2023). Others are ours.
+  // Italian: how long a single consonant is held, set so that the closures come out as measured (same table, and ours for ʎ ɲ ʃ).
+  const ITALIAN={r:75,l:85,m:145,n:115,f:120,v:120,s:120,'t͡s':193,'d͡z':193,'t͡ʃ':193,'d͡ʒ':193};
+  const heldFor=(s,lang)=>lang==='ar'?{r:75,q:138,n:105,m:105,l:85,d:95}[plainOf(s)]??HOLD(plainOf(s)):lang==='it'?ITALIAN[s]??HOLD(s):HOLD(s);
   const EARLY=40; // Set from the measured lengths below.
   const VOTS={ar:{'tʰ':59,'kʰ':59,'tˤ':28,q:28},tr:{'pʰ':41,'tʰ':50,'kʰ':69,'cʰ':69}}; // Arabic: Abudalbuh (2011) for t and tˤ, 22 speakers.
   // Turkish breath after a release (ms), 30 speakers (Öğüt et al. 2006, abstract).
@@ -89,7 +94,7 @@ const WordPlan=(()=>{
       const own=[symbol+(long?'ː':''),symbol,symbol+'ː'].map(s=>V.german.find(v=>v.symbol===s)).find(Boolean);
       if(own)return {posture:own.posture,nasal:false};
     }
-    if(TIMED[lang]){const own=V[{ar:'arabic',tr:'turkish',fi:'finnish'}[lang]].find(v=>v.symbol===symbol+(lang==='ar'?(back?'ˤ':'')+(long?'ː':''):''));if(own)return {posture:own.posture,nasal:false}}
+    if(TIMED[lang]){const own=V[{it:'italian',ar:'arabic',tr:'turkish',fi:'finnish'}[lang]].find(v=>v.symbol===symbol+(lang==='ar'?(back?'ˤ':'')+(long?'ː':''):''));if(own)return {posture:own.posture,nasal:false}}
     if(symbol==='ə'&&lang==='fr')return {posture:V.frenchSchwa.posture,nasal:false};
     if(lang==='zh'||lang==='ko'){const own=V[lang==='zh'?'mandarin':'korean'].find(v=>v.symbol===symbol);if(own)return {posture:own.posture,nasal:false}}
     if(lang==='pt'){const own=V.brazilian.find(v=>v.symbol===symbol)??V.brazilian.find(v=>v.symbol===symbol+'\u0303');if(own)return {posture:own.posture,nasal:symbol.endsWith('\u0303')}}
@@ -186,7 +191,7 @@ const WordPlan=(()=>{
       y.coda.forEach((s,i)=>{
         const last=k===syllables.length-1&&i===y.coda.length-1;
         // A long consonant is one closure, made by the next syllable and held longer.
-        if(timed&&i===y.coda.length-1&&!last&&(syllables[k+1].onset[0]??'').replace('ʰ','').startsWith(s)){twin=TWICE(s,lang);return}
+        if(timed&&i===y.coda.length-1&&!last&&(syllables[k+1].onset[0]??'').replace('ʰ','').startsWith(s)){twin=TWICE(lang==='it'?syllables[k+1].onset[0]:s,lang);return}
         const c=make(s,'coda',end,{final:k===syllables.length-1&&y.coda.slice(i).every(voiceless),hurry:quick(y),...(timed&&{length:heldFor(s,lang)})});c.syllable=k;
         couple(link,c,lag,STRONG,rule);link=lastC=c;const next=y.coda[i+1]??(last?'':syllables[k+1]?.onset[0]),sooner=s==='m'&&next==='p͡f'?JOINED*DEG:0; // The lips do not part between m and p͡f.
         lag=c.long*DEG-OVERLAP*DEG-sooner;rule='Follows the consonant before it (our value)';

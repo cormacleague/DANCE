@@ -124,6 +124,10 @@ const Vowels=(()=>{
   const arabic=from('Norlin 1984',[['iː',[288,2289],-1,7,13,123,0,0,0],['eː',[369,2135],1,3,16,113,0,0,0],['aː',[557,1710],1,-2,4,118,0,5,0],['oː',[389,856],4,1,13,76,8,10,3],['uː',[294,767],2,8,14,80,8,8,3],
     ['i',[425,1872],2,7,16,104,0,0,0],['a',[575,1575],1,-5,9,107,2,5,0],['u',[415,1131],4,8,14,103,1,9,3],
     ['iˤː',[315,2171],-1,8,15,118,2,0,0],['aˤː',[572,1086],1,-3,11,68,12,5,0],['uˤː',[304,761],2,7,14,76,5,8,3],['iˤ',[435,1551],-1,8,12,95,0,0,0],['aˤ',[596,1156],1,-6,10,74,10,5,0],['uˤ',[433,967],5,8,13,87,5,10,3]]);
-  return {MODEL,HOLD,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  // Italian vowels, fitted to five men on television news from the Rome area (Albano Leoni et al. 1995). The values are read from
+  // the chart in Kenstowicz (2010), which is in Bark, and turned back into Hz (Traunmüller 1990).
+  const italian=from('Albano Leoni et al. 1995',[['i',[247,2248],-1,8,13,126,0,2,0],['e',[352,1996],1,4,16,115,0,3,0],['ɛ',[488,1853],0,3,7,123,1,3,0],['a',[723,1458],3,-9,4,87,0,5,0],
+    ['ɔ',[536,1049],6,-7,13,86,11,10,3],['o',[394,938],4,0,13,84,8,10,3],['u',[296,832],2,8,14,87,6,10,2]]);
+  return {MODEL,HOLD,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

@@ -30,7 +30,7 @@ const ScoreEditor=(()=>{
   const vowels=typeof Vowels==='undefined'?[]:[...Vowels.list,...Vowels.nasals];
   const vowelOf=p=>vowels.find(v=>L&&Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
   const vowelNear=p=>vowelOf(p)??vowels.find(v=>[L.REDUCE,.12].some(by=>{const r=L.reduce(v.posture,Vowels.find('ə').posture,by);return Object.keys(L.parts).every(k=>r[k]===p[k])}))??
-    [Vowels.frenchSchwa,...Vowels.japanese,...Vowels.german,...Vowels.mandarin,...Vowels.korean,...Vowels.brazilian,...Vowels.turkish,...Vowels.finnish,...Vowels.arabic].find(v=>Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
+    [Vowels.frenchSchwa,...Vowels.japanese,...Vowels.german,...Vowels.mandarin,...Vowels.korean,...Vowels.brazilian,...Vowels.turkish,...Vowels.finnish,...Vowels.arabic,...Vowels.italian].find(v=>Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
   const $=id=>document.getElementById(id);
   const copy=x=>structuredClone(x);
   // apply(score, preview) runs a score and shows it, or throws and leaves the page unchanged.
