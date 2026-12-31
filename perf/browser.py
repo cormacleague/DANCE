@@ -15,6 +15,7 @@ args = argparse.ArgumentParser()
 args.add_argument('--engine', default='chromium', choices=['chromium', 'firefox', 'webkit'])
 args.add_argument('--throttle', type=float, default=1, help='CPU slowdown, Chromium only. An emulation, not a phone')
 args.add_argument('--samples', type=int, default=7)
+args.add_argument('--no-worker', action='store_true', help='block the worker, so the page does all the work. --throttle does not slow a worker')
 args.add_argument('--loops', type=int, default=30, help='edit, play and language-switch rounds for the memory test')
 args.add_argument('--root', default=str(ROOT))
 args.add_argument('--out')
@@ -25,7 +26,8 @@ PROBE = r'''() => {
   const P = window.PERF = {spans: [], tasks: [], started: []};
   const wrap = (o, k, name) => {const was = o[k]; o[k] = function(...a) {const t = performance.now(); try {return was.apply(this, a)} finally {P.spans.push([name, t, performance.now() - t])}}};
   // Function declarations of a classic script are properties of window, so the page's own calls reach these.
-  for (const k of ['build', 'tracks', 'draw', 'show', 'refresh', 'showRules']) wrap(window, k, k);
+  if (window.TractRun) wrap(TractRun, 'build', 'build'); else wrap(window, 'build', 'build');
+  for (const k of ['tracks', 'draw', 'show', 'refresh', 'showRules']) wrap(window, k, k);
   wrap(DanceAudio, 'render', 'render'); wrap(postureView, 'moving', 'viewer');
   const start = AudioBufferSourceNode.prototype.start;
   AudioBufferSourceNode.prototype.start = function(...a) {P.started.push(performance.now()); return start.apply(this, a)};
@@ -99,6 +101,8 @@ with sync_playwright() as pw:
         context = browser.new_context(viewport={'width': 1280, 'height': 900}, **kw)
         page = context.new_page()
         page.set_default_timeout(120000)
+        if args.no_worker:
+            page.route('**/worker.js*', lambda r: r.abort())
         page.on('pageerror', lambda e: errors.append(str(e)))
         cdp = None
         if args.engine == 'chromium':
@@ -133,6 +137,10 @@ with sync_playwright() as pw:
         note(f'say {word}', {'cold': fold(cold), 'warm': fold(warm)})
 
     # 3. Dragging a gesture along its lane, by mouse. Each step gives one preview. Letting go gives a full run.
+    # Each time runs from the input to the painted frame that shows its result, wherever that was computed.
+    after = '''name => new Promise(r => {const see = () => PERF.spans.some(s => s[0] === name && s[1] >= PERF.at) ? requestAnimationFrame(() => {const c = new MessageChannel(); c.port1.onmessage = () => {const painted = performance.now() - PERF.at; setTimeout(() => r({painted, total: painted, ...PERF.read(PERF.at)}), 60)}; c.port2.postMessage(0)}) : setTimeout(see, 1); see()})'''
+    mark = '() => {PERF.spans.length = PERF.tasks.length = 0; PERF.at = performance.now()}'
+
     def drag(page, steps=25):
         g = page.locator('#lanes .gesture:not(.picked)').first
         g.scroll_into_view_if_needed()
@@ -140,15 +148,16 @@ with sync_playwright() as pw:
         x, y = box['x'] + min(8, box['width'] / 3), box['y'] + box['height'] / 2
         page.mouse.move(x, y)
         page.mouse.down()
+        page.mouse.move(x + 20, y)
+        page.wait_for_timeout(500)
         moves = []
         for i in range(1, steps + 1):
-            page.evaluate('() => {PERF.spans.length = PERF.tasks.length = 0; PERF.at = performance.now()}')
-            page.mouse.move(x + 3 + 2 * i, y)
-            moves.append(page.evaluate('''() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => {const painted=performance.now()-PERF.at; setTimeout(() => r({painted, total: painted, ...PERF.read(PERF.at)}), 60)})))'''))
-        page.evaluate('() => {PERF.spans.length = PERF.tasks.length = 0; PERF.at = performance.now()}')
+            page.evaluate(mark)
+            page.mouse.move(x + 20 + 5 * i, y)
+            moves.append(page.evaluate(after, 'tracks'))
+        page.evaluate(mark)
         page.mouse.up()
-        end = page.evaluate('''() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => {const painted=performance.now()-PERF.at; setTimeout(() => r({painted, total: painted, ...PERF.read(PERF.at)}), 60)})))''')
-        return [m for m in moves if m['calls'].get('build')], end
+        return moves, page.evaluate(after, 'refresh')
 
     for query, name in [('?word=pie', 'pie'), ('?say=computer&lang=en', 'computer'), ('?say=Apfelstrudel&lang=de', 'Apfelstrudel')]:
         moves, ends = [], []
@@ -259,7 +268,7 @@ with sync_playwright() as pw:
     browser.close()
 
 git = lambda *a: subprocess.run(['git', '-C', args.root, *a], capture_output=True, text=True).stdout.strip()
-report = {'commit': git('rev-parse', 'HEAD'), 'engine': args.engine, 'version': version, 'headless': True, 'throttle': args.throttle, 'samples': args.samples, 'cpu': next((l.split(':')[1].strip() for l in open('/proc/cpuinfo') if l.startswith('model name')), platform.processor()) if os.path.exists('/proc/cpuinfo') else platform.processor(),
+report = {'commit': git('rev-parse', 'HEAD'), 'engine': args.engine, 'version': version, 'headless': True, 'throttle': args.throttle, 'worker': not args.no_worker, 'samples': args.samples, 'cpu': next((l.split(':')[1].strip() for l in open('/proc/cpuinfo') if l.startswith('model name')), platform.processor()) if os.path.exists('/proc/cpuinfo') else platform.processor(),
           'cores': os.cpu_count(), 'system': platform.platform(), 'when': time.strftime('%Y-%m-%dT%H:%M:%S%z'), 'page errors': errors, 'unit': 'ms, median and p95 with raw samples', 'results': out}
 if args.out:
     Path(args.out).write_text(json.dumps(report, ensure_ascii=False, indent=1) + '\n')

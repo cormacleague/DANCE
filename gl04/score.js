@@ -35,19 +35,34 @@ const ScoreEditor=(()=>{
   const $=id=>document.getElementById(id);
   const copy=x=>structuredClone(x);
   // apply(score, preview) runs a score and shows it, or throws and leaves the page unchanged.
-  function attach({apply,message}){
+  // ready(score, preview), if given, returns a promise while the run is being made elsewhere, or null once apply can be quick.
+  function attach({apply,message,ready}){
+    let waiting=null,drag=0;
     let score,original,locked,pick=0,undo=[],redo=[],pending=0;
     const shape=s=>JSON.stringify([s.gestures,s.duration_ms]);
     const edited=()=>shape(score)!==shape(original);
-    const snapshot=()=>({score:copy(score),pick});
+    // An edit shows in the lanes at once, and in the tract when its run arrives. The next edit finishes this one first.
+    const settle=()=>{const w=waiting;waiting=null;w?.finish()};
+    const snapshot=()=>{settle();return {score:copy(score),pick}};
     const last=()=>score.duration_ms;
     function open(next,first,why=''){
+      waiting?.drop();waiting=null;drag++;
       score=copy(next);original=copy(first);locked=why;undo=[];redo=[];
       pick=Math.max(0,Math.min(pick,score.gestures.length-1));draw();
     }
     function commit(before,change){
+      let wrong=null;
+      drag++;
+      try{change?.()}catch(e){wrong=e}
+      const wait=wrong?null:ready?.(score,false);
+      if(!wait){finish(before,wrong);return}
+      draw();
+      const late=setTimeout(()=>message('Working…'),400),mine=waiting={drop:()=>clearTimeout(late),finish(){clearTimeout(late);finish(before)}};
+      mine.done=wait.then(()=>{clearTimeout(late);if(waiting===mine)settle()});
+    }
+    function finish(before,wrong){
       try{
-        change?.();
+        if(wrong)throw wrong;
         apply(copy(score),false);
         if(JSON.stringify(score)!==JSON.stringify(before.score)){undo.push(before);if(undo.length>100)undo.shift();redo=[]}
         message('');
@@ -74,7 +89,11 @@ const ScoreEditor=(()=>{
     // One preview per drawn frame, however fast the pointer moves.
     function preview(){
       if(pending)return;
-      pending=requestAnimationFrame(()=>{pending=0;try{apply(copy(score),true);message('')}catch(e){message(e.message+'.')}});
+      pending=requestAnimationFrame(()=>{
+        pending=0;
+        const now=copy(score),mine=drag,go=()=>{try{apply(now,true);message('')}catch(e){message(e.message+'.')}},wait=ready?.(now,true);
+        if(wait)wait.then(current=>{if(current&&mine===drag)go()});else go();
+      });
     }
     function place(g,on,duration){
       duration=Math.max(SHORTEST,Math.min(last(),Math.round(duration)));
@@ -93,7 +112,7 @@ const ScoreEditor=(()=>{
       return was&&was.target===g.target&&was.task===g.task?g.id.replace(/^[a-z]+_/i,'').replace(/_/g,' '):g.target+' mm';
     };
     function lanes(){
-      const box=$('lanes'),end=last(),wide=box.clientWidth-94;
+      const box=$('lanes'),end=last(),wide=box.clientWidth-94,held=box.contains(document.activeElement);
       const have=new Set(score.tasks.map(t=>t.id.startsWith('P_')?'POSE':/^S\d_/.test(t.id)?'FRIC':t.id));
       if(score.gestures.some(isFric))have.add('FRIC'); // A glide has no slit of its own.
       const shown=[...Object.keys(names).filter(id=>have.has(id)),...[...have].filter(id=>!names[id])]
@@ -123,6 +142,7 @@ const ScoreEditor=(()=>{
         row.style.height=6+26*Math.max(1,levels.length)+'px';
         return lane;
       }));
+      if(held)focus();
     }
     const focus=()=>$('lanes').querySelector('[data-gesture="'+pick+'"]')?.focus({preventScroll:true});
     function bind(b,i,wide){
@@ -279,15 +299,15 @@ const ScoreEditor=(()=>{
       if(activeAt(sel,t)){if(isPose(sel))return 'pose';if(tasks.includes(sel.task))return 'track'}
       return score.gestures.some(g=>tasks.includes(g.task)&&activeAt(g,t))?'track':pose?'pose':tasks.length?'track':null;
     }
-    const finish=(before,cancel)=>{
+    const drop=(before,cancel)=>{
       cancelAnimationFrame(pending);pending=0;
-      if(cancel){({score,pick}=before);apply(copy(score),false);draw()}else commit(before);
+      if(cancel){drag++;({score,pick}=before);apply(copy(score),false);draw()}else commit(before);
     };
     function grabPose(t){
       const before=snapshot(),sel=score.gestures[pick];
       const g=mates(activeAt(sel,t)&&isPose(sel)?sel:score.gestures.find(g=>isPose(g)&&activeAt(g,t)))[0];
       pick=score.gestures.indexOf(g);draw();
-      return {posture:L.readPose(mates(g)),move(p){setPose(g,p);draw();preview()},end:cancel=>finish(before,cancel)};
+      return {posture:L.readPose(mates(g)),move(p){setPose(g,p);draw();preview()},end:cancel=>drop(before,cancel)};
     }
     // zAt(score, task, t) gives the position the model reaches. One trial run shows how far a target carries.
     function grabTrack(task,t,zAt){
@@ -300,13 +320,15 @@ const ScoreEditor=(()=>{
       g.target=start+1;try{share=zAt(score,task,t)-z}catch{}g.target=start;
       if(!(share>.15))share=1;
       const [lo,hi]=range(task,start);
-      return {move(by){g.target=Math.max(lo,Math.min(hi,Math.round(10*(start+by/share))/10));draw();preview()},end:cancel=>finish(before,cancel)};
+      return {move(by){g.target=Math.max(lo,Math.min(hi,Math.round(10*(start+by/share))/10));draw();preview()},end:cancel=>drop(before,cancel)};
     }
     $('gRemove').onclick=remove;
-    const back=(from,to)=>()=>{to().push(snapshot());({score,pick}=from().pop());apply(copy(score),false);message('');draw()};
+    const back=(from,to)=>()=>{settle();to().push(snapshot());({score,pick}=from().pop());apply(copy(score),false);message('');draw()};
     $('undo').onclick=back(()=>undo,()=>redo);$('redo').onclick=back(()=>redo,()=>undo);
     $('restore').onclick=()=>commit(snapshot(),()=>{score=copy(original);pick=0});
-    return {open,holder,grabPose,grabTrack,edited:()=>!!score&&edited(),redraw:()=>{if(score)lanes()}};
+    // Saving and exporting use the finished edit. Playback waits for it instead, through `idle`.
+    document.addEventListener('click',e=>{if(waiting&&e.target.closest?.('button,summary,a')&&!e.target.closest('#lanes,#sound'))settle()},true);
+    return {idle:()=>waiting?.done??null,open,holder,grabPose,grabTrack,edited:()=>!!score&&edited(),redraw:()=>{if(score)lanes()}};
   }
   return {attach,blank,names,consonants};
 })();

@@ -57,6 +57,7 @@ const TractLink=(()=>{
   const FINE=30/2**30,guesses=new Map(),solved=new Map();
   function gapFor(s,area,protrusion){
     // Protrusion widens only the lips, past 153 mm. Elsewhere one answer holds for every frame.
+    // Half millimetres and the areas 0, 5 and 10 give every pair its own key.
     const key=1000*s+area,fixed=s<=153;
     if(fixed){const x=solved.get(key);if(x!==undefined)return x}
     const old=fixed?undefined:guesses.get(key),f=x=>G.areaAt(s,x,protrusion)-area;

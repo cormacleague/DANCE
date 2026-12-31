@@ -209,6 +209,7 @@ const gray=Math.round(255*(dark?v:1-v));
     d.onSample?.(idx);
   }
   function follow(t){
+    if(later){later.time=t;return}
     if(!d||sync)return;
     stop();seek((t-d.start)/d.dt,false);
   }
@@ -243,8 +244,19 @@ const gray=Math.round(255*(dark?v:1-v));
     }
     raf=requestAnimationFrame(tick);
   }
+  // A closed viewer needs only its title. `make` gives the data once it opens.
+  let later=null;
+  function defer(name,make){
+    if(panel.open){set(make());return}
+    stop();later={make,time:0};d=null;pcm=null;
+    $('source').textContent=name+' · Simulated · reconstructed landmarks';
+  }
+  function arrive(){if(later){const {make,time}=later;later=null;set({...make(),time})}}
+  let fresh=true;
   function set(data){
-    if(!d)$('rate').value=data.audio?'1':'.5';
+    later=null;
+    if(fresh)$('rate').value=data.audio?'1':'.5';
+    fresh=false;
     $('audioToggle').hidden=!data.audio;
     stop();pcm=null;d={start:0,dt:1,...data};
     idx=Math.max(0,Math.min(d.frames.length-1,Math.round(((d.time??d.start)-d.start)/d.dt)));
@@ -296,7 +308,7 @@ const gray=Math.round(255*(dark?v:1-v));
   $('back').onclick=()=>manual(idx-1);$('next').onclick=()=>manual(idx+1);
   $('scrub').oninput=()=>manual(+$('scrub').value);
   for(const id of ['mode','sensor','metric','ref','vector','trail'])$(id).onchange=refresh;
-  panel.ontoggle=()=>panel.open?paint():stop();
+  panel.ontoggle=()=>{if(panel.open){arrive();paint()}else stop()};
   const scrub=e=>{
     const b=$('screen').getBoundingClientRect();manual((e.clientX-b.left)/b.width*(d.frames.length-1));
   };
@@ -318,5 +330,5 @@ const gray=Math.round(255*(dark?v:1-v));
     }
     manual(i);
   }
-  return {set,follow,stop,open:()=>{panel.open=true},panel,sample:()=>idx,jump};
+  return {set,defer,follow,stop,open:()=>{panel.open=true},panel,sample:()=>idx,jump};
 })();

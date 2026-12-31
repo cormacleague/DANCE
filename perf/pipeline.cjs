@@ -1,16 +1,21 @@
 'use strict';
 // Loads the Open the Tract pipeline from any checkout, so that two versions can be measured or compared in one process.
-// `build` is cut out of gl04/app.js as it stands, not copied, so these tools always exercise the page's own code.
+// For versions before gl04/run.js, `build` is cut out of gl04/app.js as it stands, not copied.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 function load(root=path.join(__dirname,'..')){
   const from=f=>require(path.resolve(root,f));
   const G=from('gl04/geometry.js'),L=from('gl04/link.js'),A=from('audio/engine.js'),W=from('gl04/words.js');
+  const file=path.resolve(root,'gl04/run.js'),R=fs.existsSync(file)?require(file):null;
+  let build=(source,every)=>R.build(source,every);
+  if(!R)build=old();
+  function old(){ // Before gl04/run.js, build() was part of the page.
   const app=fs.readFileSync(path.resolve(root,'gl04/app.js'),'utf8');
   const a=app.indexOf('function build('),b=app.indexOf('\nconst frameAt');
   if(a<0||b<a)throw Error('build() is no longer where perf/pipeline.cjs looks for it in gl04/app.js. Update the loader');
   // Properties are read at call time, so a benchmark can wrap G.resonances and be heard here.
-  const build=new Function('Geometry','TractLink','const resonances=(...a)=>Geometry.resonances(...a);\n'+app.slice(a,b)+'\nreturn build')(G,L);
-  return {root,G,L,A,W,build,E:from('engine/dynamics.js'),P:from('engine/planner.js'),S:from('audio/flow.js'),
+  return new Function('Geometry','TractLink','const resonances=(...a)=>Geometry.resonances(...a);\n'+app.slice(a,b)+'\nreturn build')(G,L);
+  }
+  return {root,G,L,A,W,R,build,E:from('engine/dynamics.js'),P:from('engine/planner.js'),S:from('audio/flow.js'),
     get text(){return from('text/pronounce.js')},get plan(){return from('text/plan.js')},dict:f=>from('text/'+f+'.js')};
 }
 // Every language on the page is represented by its demo word, so a regression in any one is seen.
