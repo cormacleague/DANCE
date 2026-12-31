@@ -13,8 +13,8 @@ THEMES = ['default', 'aqua', 'warm', 'sage', 'earth', 'dark', 'contrast', 'contr
 url = lambda p: (ROOT / p / 'index.html').as_uri()
 BAR = '''() => {
   const box = s => document.querySelector(s).getBoundingClientRect(), r = v => Math.round(v);
-  const bar = box('.lab-bar'), home = box('.lab-home'), sign = box('.signature');
-  return [r(bar.x), r(bar.y), r(bar.width), r(bar.height), r(home.x), r(sign.right), r(sign.height)];
+  const bar = box('.lab-bar'), home = box('.lab-home');
+  return [r(bar.x), r(bar.y), r(bar.width), r(bar.height), r(home.x)];
 }'''
 
 with sync_playwright() as pw:
@@ -34,7 +34,7 @@ with sync_playwright() as pw:
         # Same bar on every page. The links fit on one line down to the width where the menu takes over.
         for width in [1440, 1024, 940]:
             page.set_viewport_size({'width': width, 'height': 800})
-            assert page.evaluate(BAR) == [0, 0, width, 47, 20, width-20, 34], (name, width, page.evaluate(BAR))
+            assert page.evaluate(BAR) == [0, 0, width, 47, 20], (name, width, page.evaluate(BAR))
             assert len({round(a.bounding_box()['y']) for a in links.all() if a.is_visible()}) == 1, (name, width)
             assert links.last.bounding_box()['x']+links.last.bounding_box()['width'] < width-80, (name, width)
             expect(page.locator('.lab-menu')).to_be_hidden()
@@ -45,7 +45,6 @@ with sync_playwright() as pw:
             # Only DANCE shows, and it is the menu button.
             assert page.locator('.lab-bar').inner_text().strip() == 'DANCE', (name, width)
             expect(page.locator('.lab-home')).to_be_hidden()
-            expect(page.locator('.signature')).to_be_hidden()
             expect(links.first).to_be_hidden()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (name, width)
         # The menu: open, move with the keyboard, close with Escape, close on leaving.
@@ -74,21 +73,20 @@ with sync_playwright() as pw:
         links.last.focus()
         page.keyboard.press('Tab')
         expect(links.first).to_be_hidden()
-        # Every theme gives the bar readable colors, and the drawing stays drawn.
+        # Every theme gives the bar the same size and type.
         page.set_viewport_size({'width': 1280, 'height': 800})
         for theme in THEMES:
             page.locator('#labTheme select').select_option(theme)
             page.evaluate('scrollTo(0,0)')
-            assert page.locator('.signature path').last.evaluate('e => getComputedStyle(e).stroke').startswith(('rgb', 'color')), (name, theme)
-            assert page.evaluate(BAR) == [0, 0, 1280, 47, 20, 1260, 34], (name, theme)
+            assert page.evaluate(BAR) == [0, 0, 1280, 47, 20], (name, theme)
             assert links.nth(1).evaluate('e => getComputedStyle(e).fontSize') == '14px', (name, theme)
         assert not errors, (name, errors)
 
-    # A wide font still leaves the links on one line, clear of the drawing.
+    # A wide font still leaves the links on one line, inside the bar.
     page.goto(url(''))
     page.set_viewport_size({'width': 940, 'height': 800})
     page.add_style_tag(content='.lab-bar *{font-family:"DejaVu Sans",Verdana,sans-serif!important}')
-    assert links.last.bounding_box()['x']+links.last.bounding_box()['width'] < page.locator('.signature').bounding_box()['x']-10
+    assert links.last.bounding_box()['x']+links.last.bounding_box()['width'] < 920
     page.set_viewport_size({'width': 1280, 'height': 800})
 
     # The catalog lists each experiment once, and nothing else. Every link in it and on the home page opens a page.
@@ -97,33 +95,13 @@ with sync_playwright() as pw:
     assert sorted(cards) == [f'../{e}/index.html' for e in EXPERIMENTS], cards
     assert page.locator('.cards p').count() == page.locator('.cards small').count() == len(cards)
     page.goto(url(''))
-    for a in page.locator('.places a, .more a').all():
+    for a in page.locator('.start a').all():
         assert (ROOT / re.sub(r'\?.*', '', a.get_attribute('href'))).is_file()
-    # Old addresses on the home page still lead somewhere, and the sections open.
+    # Old addresses on the home page still lead somewhere.
     for part in ['about', 'sources', 'experiments', 'ipa', 'coordination']:
         page.goto('about:blank')
         page.goto(url('')+'#'+part)
         expect(page.locator('#'+part)).to_be_in_viewport()
-        if part in ['about', 'sources']:
-            expect(page.locator('#'+part)).to_have_attribute('open', '')
-
-    # The tongue moves once, then rests as drawn. With reduced motion it never moves.
-    shape = '() => {const p = document.querySelector(".signature animate").parentNode; return getComputedStyle(p).d}'
-    page.goto(url('gl03'))
-    rest = page.evaluate(shape)
-    page.wait_for_function(f'rest => ({shape})() !== rest', arg=rest)
-    page.wait_for_timeout(4600)
-    assert page.evaluate(shape) == rest
-    page.locator('.signature').hover()
-    page.wait_for_function(f'rest => ({shape})() !== rest', arg=rest)
-    calm = browser.new_context(reduced_motion='reduce').new_page()
-    calm.goto(url('gl03'))
-    for _ in range(12):
-        calm.wait_for_timeout(100)
-        assert calm.evaluate(shape) == rest
-    calm.locator('.signature').hover()
-    calm.wait_for_timeout(300)
-    assert calm.evaluate(shape) == rest
 
     # Touch: open the menu, go to the catalog, then to an experiment.
     phone = browser.new_context(viewport={'width': 390, 'height': 664}, has_touch=True, is_mobile=True).new_page()
@@ -135,4 +113,4 @@ with sync_playwright() as pw:
     expect(phone.locator('h1')).to_have_text('Gestural coordination')
     assert not errors, errors
     browser.close()
-print(f'PASS navigation: {len(PAGES)} pages, {len(THEMES)} themes, menu, catalog, old addresses and reduced motion')
+print(f'PASS navigation: {len(PAGES)} pages, {len(THEMES)} themes, menu, catalog and old addresses')

@@ -157,14 +157,13 @@ with sync_playwright() as pw:
     page.set_viewport_size({'width': 390, 'height': 844})
     page.goto((ROOT / 'index.html').as_uri())
     expect(page.locator('main')).to_contain_text('Dynamic Articulatory Network and Coordination Environment')
-    assert page.locator('.places a, .more a').all_inner_texts() == ['Vocal Tract', 'IPA Chart', 'Prosody Studio', 'EMA Viewer', 'Experiments']
+    assert page.locator('.start a').all_inner_texts() == ['Vocal Tract', 'IPA Chart', 'Prosody Studio', 'EMA Viewer', 'Experiments']
     expect(page.locator('footer #labTheme select')).to_have_count(1)
-    # About and Sources start closed. A link in the bar opens them.
-    expect(page.locator('#about .caveats')).to_be_hidden()
     page.click('.lab-menu')
     page.click('header a[href="#about"]')
-    expect(page.locator('#about .caveats')).to_be_visible()
     expect(page.locator('#about')).to_be_in_viewport()
+    # The logo is beside the title, not in the bar.
+    expect(page.locator('header svg')).to_have_count(0)
     mark, title = (page.locator(q).bounding_box() for q in ['.brand .mark', 'h1'])
     assert 64 <= mark['height'] <= 72 and mark['x']+mark['width'] < title['x']
     assert abs(mark['y']+mark['height']/2 - title['y']-title['height']/2) < 3
@@ -173,14 +172,14 @@ with sync_playwright() as pw:
         expect(page.locator(link.get_attribute('href'))).to_have_count(1)
     expect(page.locator('#about .caveats li')).to_have_count(4)
     expect(page.locator('#evidence')).to_have_count(0)
-    # The pictures have no box behind them, and every theme gives them and the tools a color.
+    # The pictures have no box behind them, and every theme gives them and the buttons a color.
     for theme in ['default', 'aqua', 'warm', 'sage', 'earth', 'dark', 'contrast', 'contrast-dark']:
         page.evaluate('t => document.documentElement.dataset.theme = t', theme)
-        for part in ['.signature path', '.closing path']:
+        for part in ['.intro .art path', '#coordination .art path']:
             assert page.locator(part).last.evaluate('e => getComputedStyle(e).stroke') != 'none', (theme, part)
         clear = 'rgba(0, 0, 0, 0)'
-        assert page.locator('.closing').evaluate('e => getComputedStyle(e).backgroundColor') == clear
-        assert page.locator('.places').evaluate('e => getComputedStyle(e).backgroundColor') != clear, theme
+        assert page.locator('.intro .art').evaluate('e => getComputedStyle(e).backgroundColor') == clear
+        assert page.locator('.start a').first.evaluate('e => getComputedStyle(e).backgroundColor') != clear, theme
     page.evaluate("document.documentElement.dataset.theme = 'default'")
     # Six standard themes, a divider, then the two high-contrast themes.
     assert page.locator('#labTheme select').evaluate('e => [...e.children].map(o => o.tagName === "HR" ? "-" : o.text)') == [

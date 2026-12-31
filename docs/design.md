@@ -183,13 +183,13 @@ A methods article can report software verification and clearly bounded benchmark
 | Design | Role | Where |
 | --- | --- | --- |
 | Tract D, `brand/logo.svg` and `brand/icon.svg` | Identity | Beside the home page title, navigation bar, tab icon, README |
-| Tongue in motion, `brand/tongue.svg` | Articulation | Right end of the navigation bar on wider screens, small, with fewer and heavier lines |
+| Tongue in motion, `brand/tongue.svg` | Articulation | Top of the home page |
 | Falling into step, `brand/settling.svg` | Dynamics | Bottom of the home page |
 
 `node brand/make.cjs` draws all of them. On the site their colors follow the theme.
 
 - **Tract D** is a drawing, not model output. Its gaps are transparent. It has three sets of proportions, for about 70, 31 and 16 px. The smaller ones have heavier lines and a larger dot.
-- **Tongue in motion** joins two GL-04 postures, Low back and High front. The lines between them are blends, not simulated movement. In the bar the tongue travels through the same blends once when a page opens, and again under the pointer. It stays still if the reader prefers reduced motion.
+- **Tongue in motion** joins two GL-04 postures, Low back and High front. The lines between them are blends, not simulated movement.
 - **Falling into step** solves dψ/dθ = −K sin ψ with K = 0.27, starting at ψ = 168°. In phase is the only stable state of this equation. With other coupling, anti-phase can also be stable, so do not describe the picture as what coupled oscillators always do.
 
 ## Navigation
