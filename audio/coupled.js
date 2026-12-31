@@ -1,0 +1,203 @@
+'use strict';
+// PROTOTYPE. A voice in which air pressure, voicing, noise and resonance come from one calculation, from the lungs to the lips.
+// Written for DANCE from published equations. No code from Pink Trombone or VocalTractLab. Sources and limits: docs/coupled.md.
+// Units inside: cm, g, s, dyn/cm2. Input is that of audio/vtl.js: areas in square mm, one list per ms.
+const CoupledAudio=(()=>{
+  const node=typeof module!=='undefined';
+  const F=node?require('../engine/airflow.js'):DanceAirflow,D=node?require('./engine.js'):DanceAudio,B=F.BASE;
+  const MODEL='coupled/0',RATE=44100,OVER=4,FS=RATE*OVER,DT=1/FS,PI=Math.PI;
+  const CGS=980.665,RHO=B.density,C=35000,MU=1.86e-4,NU=MU/RHO,DX=35/88.2;
+  // Two prototypes, not two people. `throat` and `mouth` stretch the tube, `windpipe` is a length in cm. Folds: length and
+  // thickness in cm, widest swing in cm2, and how late the upper edge follows, in cycles.
+  const SPEAKERS={
+    male:{hz:135,throat:1,mouth:1,windpipe:19.5,long:1.6,thick:.3,swing:.115,lag:.13},
+    female:{hz:216,throat:.84,mouth:.95,windpipe:16,long:1,thick:.225,swing:.06,lag:.0975}
+  };
+  const SHUT=2e-4;   // Below this area (cm2) nothing flows. This is a real seal.
+  const FLOOR=.005;  // A closed section keeps the volume of a gap of this area (cm2), so that its pressure stays finite.
+  const SKIN={mass:1.5,drag:800,around:6}; // Walls, per cm2 (Titze et al. 2014), and cm around the tube: ours.
+  const LOSS=4;    // Friction and heat, times those of a smooth dry pipe. Fitted to men in Hanna et al. (2016).
+  const HEAT=1.48;   // Loss to heat, added to friction: 1 + (gamma-1)/sqrt(Pr).
+  const POLES=[90,1100,12000],K=POLES.length; // Hz. See `branch`.
+  const GROW=.008,STOP=.005,RE=1800,PIPE=2.5,END=.35; // Folds (s), Reynolds number where noise begins, area of the windpipe (cm2) and what the lungs absorb: ours.
+  // Noise. The shares of teeth, wall and lip are those of Birkholz (2014). The two levels are fitted by us.
+  const NOISE={teeth:10,wall:5,lip:3,level:.006,breath:.0025};
+  const SCALE=4.6e-7,LEAD=80,WALLS=.05,WALLHZ=250;
+  const ease=(t,a,b)=>{const u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*u*(3-2*u)};
+  // Friction in a tube grows with the square root of frequency. In time, that is a sum of simple branches, each of which can
+  // only take energy. Least squares from 80 Hz to 10 kHz, with positive weights.
+  const branch=(()=>{
+    const w=POLES.map(f=>2*PI*f),r=w.map(Math.sqrt),fs=Array.from({length:40},(_,i)=>2*PI*80*125**(i/39));
+    for(let pass=0;pass<4000;pass++){
+      const up=w.map(()=>0),down=w.map(()=>0);
+      for(const x of fs){const want=Math.sqrt(x/2),g=w.map(k=>x*x/(x*x+k*k)),got=g.reduce((s,v,i)=>s+v*r[i],0);g.forEach((v,i)=>{up[i]+=v/want;down[i]+=v*got/want/want})}
+      r.forEach((_,i)=>r[i]*=up[i]/down[i]);
+    }
+    return {w,r};
+  })();
+  const keep=branch.w.map(w=>w*DT/(1+w*DT)),part=branch.r.map((r,k)=>r*(1-keep[k])),whole=part.reduce((a,b)=>a+b);
+  const [k0,k1,k2]=keep,[r0,r1,r2]=part;
+  const friction=(a,dx)=>LOSS*HEAT*dx*2*Math.sqrt(PI*a)*Math.sqrt(MU*RHO)/(a*a);
+  // Low-pass before every fourth sample is kept.
+  const TAPS=64,fir=(()=>{const h=Float64Array.from({length:TAPS},(_,i)=>{const x=i-(TAPS-1)/2,c=2*18500/FS;return Math.sin(PI*c*x)/(PI*x)*(.42-.5*Math.cos(2*PI*(i+.5)/TAPS)+.08*Math.cos(4*PI*(i+.5)/TAPS))}),s=h.reduce((a,b)=>a+b);return h.map(v=>v/s)})();
+  // White noise from a fixed seed. Its density below 22 kHz is that of unit noise at 44.1 kHz.
+  const random=seed=>{let s=seed>>>0;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return (((t^t>>>14)>>>0)/4294967296-.5)*6.9282}};
+  function place(walls,s){let i=walls.findIndex(w=>w>=s);if(i<0)i=walls.length-1;if(!i)return .5;return i-.5+Math.min(1,(s-walls[i-1])/(walls[i]-walls[i-1]))}
+  function check({areas,walls,hz,...x}){
+    const count=areas.length,n=areas[0]?.length;
+    if(count<2||count>6001||!(n>=36&&n<=52)||walls.length!==n)throw RangeError('Invalid tract');
+    for(const a of areas)if(a.length!==n||Array.from(a).some(v=>!(v>=0&&v<=2000)))throw RangeError('Invalid area');
+    for(const k of ['glottis','port','squeeze','effort','wall','sides','teeth'])if(x[k]&&(x[k].length!==count||!Array.from(x[k]).every(Number.isFinite)))throw RangeError('Invalid '+k);
+    for(let t=0;t<count;t++){const f=typeof hz==='number'?hz:hz[t];if(!(f>=40&&f<=600))throw RangeError('Invalid source')}
+  }
+  // Each step: flows between sections from the pressures, then pressures in the sections from the flows (a staggered grid).
+  // Losses are solved for the new flow, so they can only slow it. `impulse` closes the glottis and clicks it once, for resonances.
+  // `radiate` can leave out the air outside the lips, and `ideal` the friction and the give of the walls.
+  function render(input,{speaker='male',noise=true,impulse=false,radiate=true,ideal=false,seed=11}={}){
+    check(input);const who=SPEAKERS[speaker];if(!who)throw RangeError('Unknown speaker');
+    const {areas,walls,hz,glottis,port,squeeze,effort,wall,sides,teeth,holds=[]}=input;
+    const count=areas.length,n=areas[0].length,V=D.VELUM-1,m=D.nose.length,total=Math.round((count-1)*RATE/1000);
+    const pcm=new Float32Array(total),trace={pressure:new Float32Array(count),pocket:new Float32Array(count),swing:new Float32Array(count),flow:new Float32Array(total),jet:new Int16Array(count),strength:new Float32Array(count)};
+    const dx=Float64Array.from({length:n},(_,i)=>DX*(i<=V?who.throat:who.mouth)),store=dx.map(x=>x/(RHO*C*C));
+    const A=new Float64Array(n+1),P=new Float64Array(n),U=new Float64Array(n+1),fill=new Float64Array(n),flowIn=new Float64Array(n);
+    const inert=new Float64Array(n+1),rub=new Float64Array(n+1),out=new Float64Array(n+1),into=new Float64Array(n+1),push=new Float64Array(n+2),lag=new Float64Array((n+1)*K);
+    const skinU=new Float64Array(n),skinY=new Float64Array(n),spring=new Float64Array(n),locked=new Float64Array(n),heavy=dx.map(x=>SKIN.mass/(SKIN.around*x)*FS),damp=dx.map(x=>SKIN.drag/(SKIN.around*x));
+    // Nose and sinuses, with the measurements of audio/engine.js, scaled back from units of rho*c per square mm.
+    const N=D.nose.map(a=>a/100),nx=DX*who.mouth,nP=new Float64Array(m),nU=new Float64Array(m+1),nLag=new Float64Array((m+1)*K),between=i=>i===m?N[m-1]:2/(1/N[i-1]+1/N[i]);
+    const nL=Float64Array.from({length:m+1},(_,i)=>i?RHO*nx/(i===m?2:1)/between(i)*FS:0),nR=Float64Array.from({length:m+1},(_,i)=>i?friction(between(i),nx):0);
+    const cave=D.sinuses.map(s=>({at:s.at,L:s.mass*RHO*C*100*FS,S:s.stiff*RHO*C*100,R:s.drag*RHO*C*100})),cU=cave.map(()=>0),cY=cave.map(()=>0);
+    // Sound leaves through a piston in a wall: a resistance beside a mass (Flanagan 1972).
+    const piston=a=>{const R=128*RHO*C/(9*PI*PI*a);return {R,q:DT*R*3*PI*Math.sqrt(PI*a)/(8*RHO)}};
+    let mouth={R:0,q:0},mouthI=0,noseI=0;const nostril=piston(N[m-1]);
+    const w=Math.round(who.windpipe/DX),wP=new Float64Array(w),wU=new Float64Array(w+1),wL=RHO*DX/PIPE*FS,wR=3*friction(PIPE,DX)*Math.sqrt(PI*1000),wC=DT*RHO*C*C/(DX*PIPE),wEnd=END*RHO*C/PIPE,wTurn=2*PI*200*DT,wSlow=new Float64Array(w+1);
+    const one=random(seed),two=random(seed+1);let hiss=0,puff=0,strength=0,jet=-1,color=.1,where=1,wind=0,wind0=0;
+    // The give of the walls is that of the whole space behind the first closure, as in AIR/1, shared by its sections.
+    let behind=n,shutAt=0,phase=0,amp=0,above=0,below=0,before=0,skinLow=0;
+    const line=new Float64Array(TAPS*2);let head=0;
+    const start=impulse?0:-LEAD*RATE/1000|0,pitch=typeof hz==='number'?null:hz;
+    let j=0,u=0;const at=(x,d)=>x?x[j]+u*(x[j+1]-x[j]):d;
+    const smoothing=1-Math.exp(-2*PI*500/RATE),mean=1-Math.exp(-1/(RATE*.004));
+    for(let s=start;s<total;s++){
+      // Shapes and settings change once per output sample, the air four times.
+      const ms=s>0?1000*s/RATE:0;j=Math.min(count-2,Math.floor(ms));u=Math.min(1,ms-j);
+      const a=areas[j],b=areas[j+1],f=pitch?at(pitch):hz;
+      const lung=impulse?0:B.lung*CGS*at(effort,1)*(s<0?Math.min(1,2*(s-start)/-start):1),open=at(glottis,B.modal),stiff=(behind+=((shutAt||n)-behind)*mean)*CGS/at(wall,B.wall)*DT;
+      for(let i=0;i<n;i++){const x=A[i]=(a[i]+u*(b[i]-a[i]))/100;fill[i]=DT/(store[i]*(x>FLOOR?x:FLOOR));spring[i]=stiff;locked[i]=ideal?1e6:1;flowIn[i]=0}
+      A[n]=50;flowIn[1]=at(squeeze,0);
+      // The pocket of a click is enlarged by the volume that would thin sealed air to the pressure the score asks for.
+      // The pressure itself, and what rushes in, are up to the model.
+      for(const q of holds){
+        if(q.pressure>=0||ms<=q.from||ms>=q.to+60)continue;
+        const v=(ms-q.from)/(q.to-q.from);
+        for(let i=q.first;i<=q.last;i++){locked[i]=2000;if(v<1)flowIn[i]+=q.pressure*CGS*store[i]*Math.max(FLOOR,A[i])*6*v*(1-v)/((q.to-q.from)/1000)}
+      }
+      shutAt=0;for(let i=1;i<n;i++)if(A[i]<SHUT){shutAt=i;break}
+      let fast=0,next=-1;
+      for(let i=1;i<=n;i++){
+        const x=A[i-1],y=A[i],lo=x<y?x:y;
+        if(lo<SHUT){if(inert[i]){inert[i]=0;U[i]=0;lag.fill(0,i*K,i*K+K);if(i===n)mouthI=0}continue}
+        const h=i===n?x:(dx[i-1]+dx[i])/(dx[i-1]/x+dx[i]/y),long=i===n?dx[n-1]/2:(dx[i-1]+dx[i])/2;
+        inert[i]=RHO*long/h*FS;rub[i]=ideal?0:friction(h,long);
+        if(i>3){const v=Math.abs(U[i])/lo;if(v>fast){fast=v;next=i}}
+      }
+      // Where the tract widens again, whichever way the air flows, a jet forms and loses its speed. What it could regain is
+      // set by the widest section in the next 2 cm (Borda and Carnot).
+      for(let i=0;i<n;i++){
+        const x=A[i];out[i]=into[i]=0;if(x<SHUT)continue;
+        if((!i||x<=A[i-1])&&x<A[i+1]){let y=x;for(let k=i+1;k<=n&&k<=i+5;k++)if(A[k]>y)y=A[k];out[i]=RHO/2*(1/x-1/y)**2}
+        if(i&&x<A[i-1]&&x<=A[i+1]){let y=x;for(let k=i-1;k>=0&&k>=i-5;k--)if(A[k]>y)y=A[k];into[i]=RHO/2*(1/x-1/y)**2}
+      }
+      if(inert[n]&&radiate)mouth=piston(A[n-1]);
+      // The folds swing while the pressure across them is high enough and they are neither held apart nor pressed shut.
+      above+=(P[0]-above)*mean;below+=(wP[w-1]-below)*mean;
+      const drop=(below-above)/CGS,free=ease(open,.25*B.modal,.5*B.modal);
+      const can=free*(1-ease(open,.8*B.limit,1.2*B.limit))*ease(drop,.75*B.threshold,1.25*B.threshold);
+      amp+=(can-amp)*(1-Math.exp(-1/(RATE*(can>amp?GROW:STOP))));
+      const rest=free*open-(1-free)*.06-.3*B.modal*amp,size=who.swing*amp*Math.sqrt(Math.max(0,Math.min(1.5,drop/B.lung)));
+      // Noise forms behind the fastest jet: at the teeth when they stand in its way, otherwise at the wall or lip just past it.
+      if(noise&&next>0){
+        const lo=Math.min(A[next-1],A[next]);wind=next===jet?wind+(fast-wind)*smoothing:fast;
+        const wide=2*Math.sqrt(lo/PI),re=wind*wide/NU,edge=place(walls,teeth?teeth[j]:163),ahead=(edge-next)*DX,tight=at(sides,0),outward=U[next]>0;
+        const lip=outward&&tight<=0&&ahead<.4,strikes=outward&&!lip&&(tight>0||ahead<=2);
+        const quiet=tight<0&&next>D.VELUM?Math.max(0,1+tight):1;
+        const want=re>RE?NOISE.level*(1-(RE/re)**2)*quiet*(strikes?NOISE.teeth:lip?NOISE.lip:NOISE.wall)*wind/Math.cbrt(lo):0;
+        const spot=Math.max(1,Math.min(n,strikes?Math.max(next,edge):next+(outward?1:-1)*(lip?.15:.25)/DX));
+        where=next===jet?where+(spot-where)*.05:spot;jet=next;
+        strength+=(want-strength)*(want>strength?.2:.05);
+        color=1-Math.exp(-2*PI*(lip?6000:Math.max(300,Math.min(12000,.15*wind/wide)))*DT);
+      }else strength*=.95;
+      const spot=Math.min(n,Math.floor(where)),share=spot<n?where-spot:0;
+      let sum=0,Ug=0;
+      for(let o=0;o<OVER;o++){
+        // From the lungs up the windpipe.
+        if(!impulse){
+          // What the lungs absorb and the friction act on sound, not on steady breath, so each has a slow flow beside it.
+          wU[0]=(wL*wU[0]+lung-wP[0]+wEnd*wSlow[0])/(wL+wEnd);wSlow[0]+=wTurn*(wU[0]-wSlow[0]);
+          for(let i=1;i<w;i++){wU[i]=(wL*wU[i]+wP[i-1]-wP[i]+wR*wSlow[i])/(wL+wR);wSlow[i]+=wTurn*(wU[i]-wSlow[i])}
+        }
+        // Between the folds, the narrower of two edges decides, and the upper edge is late (Titze 1984).
+        phase+=f*DT;const angle=2*PI*phase,e=Math.min(Math.sin(angle),Math.sin(angle-2*PI*who.lag));
+        const raw=rest+size*e,Ag=.5*(raw+Math.sqrt(raw*raw+1.6e-5))-.0008;
+        let blow=0;
+        if(impulse)U[0]=s===0&&o===0?1:0;
+        else if(Ag<SHUT)U[0]=0;
+        else{
+          const L=RHO*(who.thick/Ag+dx[0]/2/Math.max(A[0],FLOOR)+DX/2/PIPE)*FS,r=L+12*MU*who.thick*who.long**2/Ag**3,x=L*U[0]+wP[w-1]-P[0];
+          U[0]=2*x/(r+Math.sqrt(r*r+2*RHO/Ag**2*Math.abs(x)));
+          if(noise){const v=Math.abs(U[0])/Ag;wind0+=(v-wind0)*.0177;const re=2*wind0*Math.sqrt(Ag/PI)/NU;if(re>RE)blow=NOISE.breath*NOISE.teeth*(1-(RE/re)**2)*wind0/Math.cbrt(Ag)*Math.min(1,Ag/B.modal)}
+        }
+        wU[w]=U[0];if(!impulse)for(let i=0;i<w;i++)wP[i]+=wC*(wU[i]-wU[i+1]);
+        if(noise){
+          puff+=.192*(one()-puff);push[4]+=blow*puff;
+          if(strength>1e-3){hiss+=color*(two()-hiss);const x=strength*hiss;push[spot]+=x*(1-share);push[spot+1]+=x*share}
+        }
+        for(let i=1;i<=n;i++){
+          const L=inert[i];if(L===0)continue;
+          const g=i*K,q=rub[i];let r=L+q*whole,x=L*U[i]+P[i-1]+push[i]+q*(r0*lag[g]+r1*lag[g+1]+r2*lag[g+2]);
+          if(i<n)x-=P[i];else{const z=mouth.R/(1+mouth.q);r+=z;x+=z*mouthI}
+          const k=x>0?out[i-1]:into[i],y=k?2*x/(r+Math.sqrt(r*r+4*k*Math.abs(x))):x/r;
+          U[i]=y;lag[g]+=k0*(y-lag[g]);lag[g+1]+=k1*(y-lag[g+1]);lag[g+2]+=k2*(y-lag[g+2]);
+        }
+        mouthI=(mouthI+mouth.q*U[n])/(1+mouth.q);
+        push[4]=0;push[spot]=0;push[spot+1]=0;
+        if(port){
+          const po=at(port,0)/100;
+          if(po<SHUT||A[V]<SHUT)nU[0]=0;
+          else{const L=RHO*(.3/po+dx[V]/2/A[V]+nx/2/N[0])*FS,x=L*nU[0]+P[V]-nP[0];nU[0]=2*x/(L+Math.sqrt(L*L+2*RHO*Math.max(0,1/po-1/N[0])**2*Math.abs(x)))}
+          for(let i=1;i<=m;i++){
+            const L=nL[i],g=i*K,q=nR[i];let r=L+q*whole,x=L*nU[i]+nP[i-1]+q*(r0*nLag[g]+r1*nLag[g+1]+r2*nLag[g+2]);
+            if(i<m)x-=nP[i];else{const z=nostril.R/(1+nostril.q);r+=z;x+=z*noseI}
+            const y=nU[i]=x/r;nLag[g]+=k0*(y-nLag[g]);nLag[g+1]+=k1*(y-nLag[g+1]);nLag[g+2]+=k2*(y-nLag[g+2]);
+          }
+          noseI=(noseI+nostril.q*nU[m])/(1+nostril.q);
+          for(let i=0;i<m;i++)nP[i]+=DT*RHO*C*C/(nx*N[i])*(nU[i]-nU[i+1]);
+          for(let c=0;c<cave.length;c++){const q=cave[c];cU[c]=(q.L*cU[c]+nP[q.at]-q.S*cY[c])/(q.L+q.R+q.S*DT);cY[c]+=DT*cU[c];nP[q.at]-=DT*RHO*C*C/(nx*N[q.at])*cU[c]}
+        }
+        let skin=0;
+        for(let i=0;i<n;i++){
+          const g=1/(heavy[i]+damp[i]*locked[i]+spring[i]),old=heavy[i]*skinU[i]-spring[i]*FS*skinY[i];
+          let net=U[i]-U[i+1]+flowIn[i]-g*old;if(i===V)net-=nU[0];
+          const p=P[i]=(P[i]+fill[i]*net)/(1+fill[i]*g),y=skinU[i]=g*(old+p);skinY[i]+=DT*y;skin+=y;
+        }
+        // Far away, sound is the rate of change of the flow that leaves the head. A little passes through the walls.
+        skinLow+=2*PI*WALLHZ*DT*(skin-skinLow);
+        const all=U[n]+nU[m]+WALLS*skinLow;line[head]=line[head+TAPS]=(all-before)*FS;before=all;head=(head+1)%TAPS;Ug+=U[0]/OVER;
+      }
+      if(s<0)continue;
+      for(let k=0;k<TAPS;k++)sum+=fir[k]*line[head+k];
+      if(!Number.isFinite(sum))throw Error('Nonfinite acoustic output');
+      pcm[s]=sum;trace.flow[s]=Ug;
+      trace.pressure[j]=above/CGS;trace.swing[j]=amp;trace.jet[j]=jet;trace.strength[j]=strength;
+      for(const q of holds)if(ms>=q.from&&ms<=q.to)trace.pocket[j]=P[(q.first+q.last)>>1]/CGS;
+    }
+    render.trace=trace;
+    if(impulse)return pcm;
+    const last=total-1;
+    for(let k=0;k<=last;k++)pcm[k]=.8*Math.tanh(SCALE*pcm[k])*Math.sin(Math.min(1,k/441,(last-k)/441)*PI/2)**2;
+    return pcm;
+  }
+  // What the engine needs from a run (gl04/voice.js). Ejectives keep their change of volume, and only clicks have a pocket.
+  function moving(run,hz,T){const x=T.moving(run,hz),{squeeze}=run.air.drive;return {...x,...(squeeze&&{squeeze}),holds:x.holds.filter(q=>q.pressure<0)}}
+  return {MODEL,SPEAKERS,LOSS,NOISE,render,moving};
+})();
+if(typeof module!=='undefined')module.exports=CoupledAudio;
