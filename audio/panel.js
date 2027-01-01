@@ -8,7 +8,7 @@ function soundPanel({lab,comparison,frames,flow,melody,seek,prepare,note,render,
   const panel=document.getElementById('sound'),usual=()=>voices?VoiceSwitch.usual():'pt';
   const pitches=[100,135,200];
   panel.innerHTML=`<div class="soundrow"><b>Listen</b>
-    <button type="button" id="hear">▶ Play trial</button>${voices?VoiceSwitch.html:''}
+    <button type="button" id="hear">▶ Play trial</button>
     <button type="button" id="compare"></button>
     <label for="pitch">F0</label><select id="pitch" aria-label="Source frequency">
     ${pitches.map(hz=>`<option value="${hz}"${hz===135?' selected':''}>${hz} Hz</option>`).join('')}</select>

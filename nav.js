@@ -43,8 +43,9 @@
   };
   menu.onclick = () => open(!bar.classList.contains('open'));
   bar.querySelector('.lab-links').addEventListener('click', e => { if (e.target.closest('a')) open(false) });
+  // The voice button (audio/switch.js) stands in the bar too, but is no part of the menu.
   for (const event of ['pointerdown', 'focusin']) {
-    document.addEventListener(event, e => { if (!bar.contains(e.target)) open(false) });
+    document.addEventListener(event, e => { if (!bar.contains(e.target) || e.target.closest('.voice-corner')) open(false) });
   }
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || !bar.classList.contains('open')) return;

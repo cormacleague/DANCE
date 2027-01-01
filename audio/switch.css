@@ -1,5 +1,5 @@
-/* Each voice has its own colors: petrol green for PAVANE, rose for Pink Trombone, sea blue for VocalTractLab. They also color the Play button beside the switch.
-   The dot, the border and the weight of the letters also mark the choice, so it never rests on color alone. */
+/* Each voice has its own colors: petrol green for PAVANE, rose for Pink Trombone, sea blue for VocalTractLab. They color the button in the navigation bar and the Play button.
+   The name on the button and the dot in the list also tell the voice, so it never rests on color alone. */
 [data-voice]{--voice:#a3265c;--on-voice:#fff;--voice-soft:#fdeaf1;--voice-edge:#a3265c}
 [data-voice=vtl]{--voice:#0f5a75;--on-voice:#fff;--voice-soft:#e1f1f7;--voice-edge:#0f5a75}
 [data-voice=pavane]{--voice:#00665a;--on-voice:#fff;--voice-soft:#dff3ee;--voice-edge:#00665a}
@@ -13,34 +13,33 @@
 :root[data-theme=contrast-dark] [data-voice=vtl]{--voice:#7fd3ee;--on-voice:#000;--voice-soft:#000;--voice-edge:#7fd3ee}
 :root[data-theme=contrast-dark] [data-voice=pavane]{--voice:#6fdcc0;--on-voice:#000;--voice-soft:#000;--voice-edge:#6fdcc0}
 [data-voice] #play{background:var(--voice);border-color:var(--voice);color:var(--on-voice)}
-.voices{position:relative;display:flex;flex:1 1 330px;min-width:0;max-width:480px;margin:0;padding:3px;border:1px solid var(--voice-edge);border-radius:999px;background:var(--surface,#fff)}
+.voice-corner{position:relative;flex:none;margin-left:auto;font:600 13px/1.2 system-ui}
+.voice-corner+svg.signature{margin-left:16px!important}
+.voice-corner .voice-now{display:flex;align-items:center;gap:7px;width:auto;min-height:32px;margin:0;padding:5px 12px;border:1px solid var(--voice);border-radius:999px;background:var(--voice);color:var(--on-voice);font:700 13px/1.2 system-ui;white-space:nowrap;cursor:pointer;transition:background .25s,border-color .25s}
+/* Pages have hover colors of their own, which would hide the name. */
+.voice-corner .voice-now:hover:not(:disabled){background:color-mix(in srgb,var(--voice) 88%,var(--on-voice));color:var(--on-voice)}
+.voice-now::after{content:'';flex:none;width:5px;height:5px;margin-left:1px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.voice-now[aria-expanded=true]::after{transform:translateY(1px) rotate(225deg)}
+.voice-short{display:none}
+/* After the bar has scrolled away: shorter, and still in the corner. */
+.voice-corner.away{position:fixed;top:8px;right:8px}
+.away .voice-name{display:none}.away .voice-short{display:inline}
+.voice-corner.away .voice-now{padding-inline:10px;font-size:12px;box-shadow:0 2px 8px #091b1e40}
+html:has(.voice-corner){scroll-padding-top:48px}
+#voiceList{position:absolute;top:calc(100% + 7px);right:0;box-sizing:border-box;width:230px;max-width:calc(100vw - 32px);padding:8px;border:1px solid var(--voice-edge);border-radius:12px;background:var(--surface,#fff);color:var(--ink,#183b3c);box-shadow:0 8px 24px #091b1e33}
+#voiceList[hidden]{display:none}
+#voiceList a{display:block;padding:9px 12px 5px;color:var(--accent,#006861);font-weight:500;text-underline-offset:3px}
+.voices{position:relative;display:grid;grid-auto-rows:1fr;min-width:0;margin:0;padding:0;border:0}
 .voices legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.voices::before{content:'';position:absolute;inset:3px auto 3px 3px;width:calc((100% - 6px)/3);border-radius:999px;background:var(--voice);transition:transform .25s,background .25s}
-[data-voice=pt] .voices::before{transform:translateX(100%)}
-[data-voice=vtl] .voices::before{transform:translateX(200%)}
-.voices label{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;margin:0;padding:7px 6px;border-radius:999px;font:600 13px/1.2 system-ui;color:var(--ink,#183b3c);cursor:pointer;transition:color .25s}
-.voices label::before{content:'';flex:none;width:8px;height:8px;border:1.5px solid currentColor;border-radius:50%}
+.voices::before{content:'';position:absolute;inset:0 0 auto;height:calc(100%/3);border-radius:8px;background:var(--voice);transition:transform .25s,background .25s}
+[data-voice=pt] .voices::before{transform:translateY(100%)}
+[data-voice=vtl] .voices::before{transform:translateY(200%)}
+.voices label{position:relative;display:flex;align-items:center;gap:9px;min-height:40px;margin:0;padding:3px 12px;border-radius:8px;font:600 14px/1.2 system-ui;color:var(--ink,#183b3c);cursor:pointer;transition:color .25s}
+.voices label::before{content:'';flex:none;box-sizing:border-box;width:10px;height:10px;border:1.5px solid currentColor;border-radius:50%}
 .voices label:has(:checked){color:var(--on-voice);font-weight:700}
 .voices label:has(:checked)::before{background:currentColor}
-.voices label:has(:focus-visible){outline:3px solid var(--focus,var(--accent,#006861));outline-offset:3px}
-/* The note beside a name moves below it, in one piece, where there is no room. */
-.voices label small,#sound[data-voice] .voices label small{display:inline-block;font:400 10.5px/1.1 system-ui;white-space:nowrap;color:inherit}
-@media(max-width:420px){.voices{flex-basis:100%;max-width:100%}.voices label{gap:4px;padding-inline:4px;font-size:12px}}
+.voices label:has(:focus-visible){outline:3px solid var(--focus,var(--accent,#006861));outline-offset:2px}
+.voices label small{display:block;margin:0;font:400 11px/1.2 system-ui;color:inherit}
+.voices:disabled{opacity:.5}
 .voices input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-/* In a narrow column the names stand one above the other. The mark does not slide there, or it would stick out of the page while a wide page narrows. */
-@container(max-width:450px){
-  .voices{flex:1 1 100%;display:grid;grid-auto-rows:1fr;padding:2px;border-radius:11px}
-  .voices::before{inset:2px 2px auto 2px;width:auto;height:calc((100% - 4px)/3);border-radius:8px;transition:background .25s}
-  [data-voice=pt] .voices::before{transform:translateY(100%)}
-  [data-voice=vtl] .voices::before{transform:translateY(200%)}
-  .voices label{justify-content:flex-start;min-height:26px;padding:3px 12px}
-}
-/* So do they on the narrowest phones, where a wide font would not fit three in a row. */
-@media(max-width:360px){
-  .voices{flex:1 1 100%;display:grid;grid-auto-rows:1fr;padding:2px;border-radius:11px}
-  .voices::before{inset:2px 2px auto 2px;width:auto;height:calc((100% - 4px)/3);border-radius:8px;transition:background .25s}
-  [data-voice=pt] .voices::before{transform:translateY(100%)}
-  [data-voice=vtl] .voices::before{transform:translateY(200%)}
-  .voices label{justify-content:flex-start;min-height:26px;padding:3px 12px}
-}
-@media(prefers-reduced-motion:reduce){.voices::before,.voices label{transition:none}}
+@media(prefers-reduced-motion:reduce){.voices::before,.voices label,.voice-corner .voice-now{transition:none}}

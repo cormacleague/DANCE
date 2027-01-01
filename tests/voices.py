@@ -24,6 +24,18 @@ SPY = '''() => {window.heard = []; window.made = []; const o = AudioBuffer.proto
   HTMLMediaElement.prototype.play = function () {heard.push([this.src, 1]); return p.call(this)};
   for (const V of [VtlAudio, PavaneVoice]) {const s = V.sing; V.sing = (x, base) => {made.push(x); return s(x, base)}}}'''
 
+HOST = '[data-voice]:not(.voice-corner)'
+
+
+def pick(page, v):
+    """Open the list in the corner and pick a voice. The list closes, and the button says which voice it is."""
+    page.click('.voice-now')
+    page.click(f'.voices label:has([value={v}])')
+    expect(page.locator('#voiceList')).to_be_hidden()
+    expect(page.locator('.voice-now')).to_have_accessible_name('Voice: ' + {'pavane': 'PAVANE', 'pt': 'Pink Trombone', 'vtl': 'VocalTractLab'}[v])
+    expect(page.locator('.voice-corner')).to_have_attribute('data-voice', v)
+
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
     for name, v in [(n, v) for n in PAGES for v in ('vtl', 'pavane')]:
@@ -37,7 +49,7 @@ with sync_playwright() as pw:
         if name == 'charts':
             page.click('[data-sound="cs"]')
             page.click('#hear')
-        host, play = page.locator('[data-voice]'), '#play' if name in ('gl05', 'gl06') else '#hear'
+        host, play = page.locator(HOST), '#play' if name in ('gl05', 'gl06') else '#hear'
         page.wait_for_function("!/orking/.test(document.getElementById('status')?.textContent)")
         # PAVANE is first in the list, and Pink Trombone is the default. No voice is fetched before it plays.
         assert page.locator('.voices input').evaluate_all('a => a.map(x => x.value)') == ['pavane', 'pt', 'vtl'], name
@@ -47,7 +59,7 @@ with sync_playwright() as pw:
         page.evaluate(SPY)
         # The switch changes the color of Play, and the other voice reaches the speakers.
         before = page.evaluate(f"getComputedStyle(document.querySelector('{play}')).backgroundColor")
-        page.click(f'.voices label:has([value={v}])')
+        pick(page, v)
         expect(host).to_have_attribute('data-voice', v)
         page.wait_for_timeout(400)
         assert page.evaluate(f"getComputedStyle(document.querySelector('{play}')).backgroundColor") != before, name
@@ -61,19 +73,19 @@ with sync_playwright() as pw:
             page.select_option('#pitch', '200')
             page.click(play)
             page.wait_for_function('heard.length && made.length', timeout=20000)
-            page.click('.voices label:has([value=pt])')
+            pick(page, 'pt')
             expect(page.locator('#pitch')).to_have_value('200')
-            page.click('.voices label:has([value=pavane])')
+            pick(page, 'pavane')
         if play == '#hear':
-            page.click(f'.voices label:has([value={v}])')
+            pick(page, v)
             page.evaluate('() => {heard.length = 0}')
             page.click('#compare')
             page.wait_for_function('heard.length', timeout=20000)
             expect(page.locator('#soundStatus')).to_have_text('')
         # Switching back stops the sound, and a file says which voice made it.
-        page.click('.voices label:has([value=pt])')
+        pick(page, 'pt')
         expect(page.locator(play)).to_contain_text('▶')
-        page.click(f'.voices label:has([value={v}])')
+        pick(page, v)
         if name == 'gl06':
             page.click('#exportMenu')
         with page.expect_download() as got:
@@ -84,8 +96,16 @@ with sync_playwright() as pw:
         # The switch fits a phone.
         page.set_viewport_size({'width': 320, 'height': 700})
         page.wait_for_function('document.documentElement.scrollWidth <= innerWidth')
-        box = page.locator('.voices').bounding_box()
-        assert box['x'] >= 0 and box['x'] + box['width'] <= 320, name
+        for scrolled in (0, 400):
+            page.evaluate(f'scrollTo(0, {scrolled})')
+            expect(page.locator('.voice-corner')).to_have_class('voice-corner away' if scrolled else 'voice-corner')
+            button = page.locator('.voice-now').bounding_box()
+            assert button['y'] >= 0 and button['y'] + button['height'] <= 47 and 230 < button['x'] + button['width'] <= 320 or not scrolled and button['x'] + button['width'] <= 320, (name, button)
+            page.click('.voice-now')
+            box = page.locator('#voiceList').bounding_box()
+            assert box['x'] >= 0 and box['x'] + box['width'] <= 320, name
+            page.keyboard.press('Escape')
+            expect(page.locator('#voiceList')).to_be_hidden()
         assert not errors, (name, errors)
         page.close()
 
@@ -104,23 +124,23 @@ with sync_playwright() as pw:
             page.click('#go')
             page.wait_for_function('heard.length')
             assert page.evaluate('made.length') == 0, name
-            page.click(f'.voices label:has([value={v}])')
+            pick(page, v)
             expect(page.locator('#go')).to_have_text('▶ Play')
             page.evaluate('() => {heard.length = 0}')
             page.click('#go')
             page.wait_for_function('heard.length && made.length')
             expect(page.locator('#go')).to_have_text('Pause')
             expect(page.locator('#scopeStatus')).to_have_text('')
-        page.click(f'.voices label:has([value={v}])')
+        pick(page, v)
         # Its spectrum is of the same voice, and changes with it.
         ink = "(Motion.panel.shadowRoot ?? Motion.panel.getRootNode()).querySelector('#heat').toDataURL()"
         page.select_option('#mode', 'audio')
         expect(page.locator('#scopeStatus')).to_have_text('', timeout=20000)
         other = page.evaluate(ink)
-        page.click('.voices label:has([value=pt])')
+        pick(page, 'pt')
         expect(page.locator('#scopeStatus')).to_have_text('', timeout=20000)
         first = page.evaluate(ink)
-        page.click(f'.voices label:has([value={v}])')
+        pick(page, v)
         expect(page.locator('#scopeStatus')).to_have_text('', timeout=20000)
         assert other != first and page.evaluate(ink) == other, name
         expect(page.locator('#scopeStatus')).to_have_text('')
@@ -132,12 +152,12 @@ with sync_playwright() as pw:
     context = browser.new_context()
     page = context.new_page()
     page.goto(home + 'gl04/index.html')
-    page.click('.voices label:has([value=vtl])')
+    pick(page, 'vtl')
     for name in PAGES:
         page.goto(home + name + '/index.html')
         if name == 'charts':
             page.click('[data-sound="cs"]')
-        expect(page.locator('[data-voice]')).to_have_attribute('data-voice', 'vtl')
+        expect(page.locator(HOST)).to_have_attribute('data-voice', 'vtl')
         assert page.locator('.voices [value=vtl]').is_checked(), name
     page.goto(home + 'gl04/index.html')
     page.evaluate('() => sound.restore({engine: "PT-oral/1", hz: 200})')
@@ -147,6 +167,31 @@ with sync_playwright() as pw:
     page.evaluate("localStorage.setItem('dance-voice', 'nobody')")
     page.reload()
     expect(page.locator('#sound')).to_have_attribute('data-voice', 'pt')
+    # The keyboard opens the list, moves through it and closes it, and so does a click elsewhere.
+    page.goto(home + 'gl04/index.html')
+    button = page.locator('.voice-now')
+    button.focus()
+    page.keyboard.press('Enter')
+    expect(button).to_have_attribute('aria-expanded', 'true')
+    expect(page.locator('.voices [value=pt]')).to_be_focused()
+    page.keyboard.press('ArrowDown')
+    expect(page.locator('#sound')).to_have_attribute('data-voice', 'vtl')
+    expect(page.locator('#voiceList')).to_be_visible()
+    page.keyboard.press('Enter')
+    expect(page.locator('#voiceList')).to_be_hidden()
+    expect(button).to_be_focused()
+    button.click()
+    page.click('h1')
+    expect(page.locator('#voiceList')).to_be_hidden()
+    pick(page, 'pt')
+    # On a phone, the list and the menu of the bar are never open together.
+    page.set_viewport_size({'width': 375, 'height': 700})
+    page.click('.lab-menu')
+    button.click()
+    expect(page.locator('#labLinks')).to_be_hidden()
+    page.click('.lab-menu')
+    expect(page.locator('#voiceList')).to_be_hidden()
+    page.set_viewport_size({'width': 1280, 'height': 800})
     # PAVANE has a voice for each pitch. A tune does not change it, even one that is high on average.
     page.goto(home + 'gl04/index.html')
     page.evaluate('''() => {window.singers = []; const p = Worker.prototype.postMessage; Worker.prototype.postMessage = function (m, ...r) {if (m.speaker) singers.push(m.speaker); return p.call(this, m, ...r)}}''')
@@ -159,7 +204,7 @@ with sync_playwright() as pw:
     for url in (home + 'gl04/index.html', (ROOT / 'gl04/index.html').as_uri()):
         page.goto(url)
         page.evaluate(SPY)
-        page.click('.voices label:has([value=pavane])')
+        pick(page, 'pavane')
         page.click('#hear')
         page.wait_for_function('heard.length && made.length', timeout=20000)
         assert page.evaluate("heard[0][1] > .03 && typeof PavaneModel !== 'undefined'"), url

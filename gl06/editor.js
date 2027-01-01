@@ -21,7 +21,7 @@ const View=(()=>{
   if(!canSound)$('sound').checked=false;
 
   const time=()=>+$('seek').value;
-  const voice=VoiceSwitch.add($('restore'),()=>{stop();pcm=null;message('');if(shape)Motion.revoice()},document.querySelector('main'));
+  const voice=VoiceSwitch.wire(document.querySelector('main'),()=>{stop();pcm=null;message('');if(shape)Motion.revoice()});
   document.querySelector('.voices').disabled=!canSound;
   // The samples, or a promise of them in a voice that takes its time.
   function samples(){
