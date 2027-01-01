@@ -1,0 +1,67 @@
+id	reel	group	lang	prompt	ipa_words	listen_for
+O1	01	credit	en	Tongue Twister Bench, by Cormac League.	tʌŋ ˈtwɪs.təɹ bɛnt͡ʃ baɪ ˈkɔɹ.mək liːɡ	One spoken credit, long /iː/ required
+N1	-	name	en	Cormac League	ˈkɔɹ.mək liɡ	Reduced second vowel, ordinary League
+N2	-	name	en	Cormac League	ˈkɔɹ.mæk liːɡ	Full second vowel, longer League
+N3	-	name	en	Cormac League	ˈkɔɹ.mæk liɡ	Full second vowel only
+N4	-	name	en	Cormac League	ˈkɔɹ.mək liːɡ	Longer League only
+V1	-	vowel	es	i	i	High front
+V2	-	vowel	es	a	a	Open
+V3	-	vowel	es	u	u	High back rounded
+M1	02	nasal	en	ama	a.ma	Bilabial
+M2	03	nasal	en	ana	a.na	Alveolar
+M3	04	nasal	en	aŋa	a.ŋa	Velar
+M4	-	nasal	en	aña	a.ɲa	Palatal
+M5	-	nasal	en	aba	a.ba	Oral control for M1
+M6	-	nasal	en	ada	a.da	Oral control for M2
+M7	-	nasal	en	aga	a.ɡa	Oral control for M3
+B1	05	implosive	sw	aba	a.ba	Plain labial
+B2	06	implosive	sw	aɓa	a.ɓa	Implosive labial
+B3	-	implosive	sw	ada	a.da	Plain coronal
+B4	-	implosive	sw	aɗa	a.ɗa	Implosive coronal
+B5	-	implosive	sw	aga	a.ɡa	Plain velar
+B6	-	implosive	sw	aɠa	a.ɠa	Implosive velar
+E1	07	stop	xh	ata	a.ta	Plain
+E2	08	stop	xh	atʰa	a.tʰa	Aspirated
+E3	09	stop	xh	atʼa	a.tʼa	Ejective
+E4	-	stop	xh	apa	a.pa	Plain
+E5	-	stop	xh	apʼa	a.pʼa	Ejective
+E6	-	stop	xh	aka	a.ka	Plain
+E7	-	stop	xh	akʼa	a.kʼa	Ejective
+C1	10	click	xh	dental	a.k͡ǀa	Front release
+C2	11	click	xh	alveolar	a.k͡ǃa	Front release
+C3	12	click	xh	lateral	a.k͡ǁa	Front release
+C4	-	click	xh	aspirated dental	a.k͡ǀʰa	Aspiration vs C1
+C5	-	click	xh	nasal dental	a.ŋ͡ǀa	Nasal accompaniment vs C1
+S1	13	frication	en	asa	a.sa	Sharper sibilant
+S2	14	frication	en	asha	a.ʃa	Lower spectral concentration
+S3	-	frication	en	afa	a.fa	Weak diffuse noise
+S4	-	frication	en	acha	a.t͡ʃa	Closure before frication
+R1	-	Spanish	es	pero	ˈpe.ɾo	Tap
+R2	-	Spanish	es	perro	ˈpe.ro	Trill
+J1	15	Japanese	ja	来て	ki̥.te	Short closure
+J2	16	Japanese	ja	切手	ki̥t.te	Long closure
+X1	-	isiXhosa	xh	iqanda	i.k͡ǃaː.ⁿda	Alveolar click in a word
+X2	-	isiXhosa	xh	isiXhosa	i.si.k͡ǁʰɔː.sa	Aspirated lateral click
+X3	-	isiXhosa	xh	gqiba	ɡ͡ǃʱiː.ɓa	Click followed later by implosive
+X4	-	isiXhosa	xh	amkela	a.m̩.kʼɛː.la	Syllabic nasal then ejective
+P1	17	phrase	es	Mi mamá me mima.	mi maˈma me ˈmi.ma	Nasal transitions and stress
+P2	18	phrase	sw	mtoto mdogo	m̩ˈtɔ.tɔ m̩ˈɗɔ.ɠɔ	Syllabic nasals and implosives
+P3	19	phrase	xh	Vula ucango.	vuː.la u.k͡ǀaː.ᵑɡɔ	Dental click within a phrase
+P4	20	phrase	ja	赤い花	a.ka.i ha.na	Vowel sequence and timing
+D1	21	Danish	da	hun	hun	No stød
+D2	22	Danish	da	hund	hunˀ	Stød on the nasal
+D3	23	Danish	da	bønner	ˈb̥œ.nɐ	Plain nasal
+D4	24	Danish	da	bønder	ˈb̥œnˀ.ɐ	Stød and timing
+F1	25	French	fr	Romain ranima la jolie maman.	ʁɔ.mɛ̃ ʁa.ni.ma la ʒɔ.li ma.mɑ̃	Nasal vowels and phrase rhythm
+A1	26	rate	en	Maya saw Nina.	ˈmaɪ.ə sɔ ˈni.nə	0.80× rate
+A2	27	rate	en	Maya saw Nina.	ˈmaɪ.ə sɔ ˈni.nə	1.00× rate
+A3	28	rate	en	Maya saw Nina.	ˈmaɪ.ə sɔ ˈni.nə	1.25× rate
+I1	29	melody	en	Maya saw Nina.	ˈmaɪ.ə sɔ ˈni.nə	Statement, reuse A2
+I2	30	melody	en	Maya saw Nina?	ˈmaɪ.ə sɔ ˈni.nə	Echo question
+I3	31	melody	en	MAYA saw Nina.	ˈmaɪ.ə sɔ ˈni.nə	Subject focus
+I4	32	melody	en	Maya saw NINA.	ˈmaɪ.ə sɔ ˈni.nə	Object focus
+L1	33	parallel	en	The mother of Susana is from Badalona.	ðə ˈmʌ.ðəɹ əv suˈzæ.nə ɪz fɹəm bæ.dəˈloʊ.nə	English rhythm
+L2	34	parallel	es	La madre de Susana es de Badalona.	la ˈma.ð̞ɾe de suˈsa.na es de ba.ð̞aˈlo.na	Spanish rhythm
+T1	35	twister	es	Tres tristes tigres.	tɾes ˈtɾis.tes ˈti.ɣ̞ɾes	Clusters and taps
+T2	36	twister	da	Rødgrød med fløde.	ˈʁøð̞ˌɡ̊ʁøð̞ˀ mɛð̞ ˈfløːð̞.ə	Rounded vowels, soft d and stød
+T3	37	twister	xh	Ndiqhele ukucheba ixhego inkqayi.	ⁿdi.k͡ǃʰɛː.lɛ u.kʼu.k͡ǀʰɛː.ɓa i.k͡ǁʰɛː.ɡʱɔ i.ᵑk͡ǃʼaː.ji	Four click events, three places
