@@ -188,6 +188,9 @@ const WordPlan=(()=>{
   const SHI={stop:[96,200],hiss:[125,225],nose:[85,175],side:[85,165],tap:[50,50],trill:[90,170],glide:[95,160],glottal:[90,150],vowel:[75,60,130],gap:{apart:12,joined:-15,shut:-40,tap:18},
     puff:{t:71,k:71,'kʷ':71,'tˤ':17,q:43,'qʷ':43,p:20},high:3,low:-3};
   const LEAD=150, FINAL=300, FADE=200, HEAD=110;
+  // A fricative shorter than FULL forms its slit faster in proportion, so that it gets as far as one of FULL ms. At one speed for all, an 80 ms
+  // one covered 86% of the way and made little hiss. Only the speed changes, never a length. The rule is ours. See docs/text.md.
+  const FULL=150, SLITS=new Set(L.fricatives.filter(f=>!f.side).map(f=>f.part)), isSlit=g=>SLITS.has(g.task)&&g.target===1&&g.omega===50;
   // How long each constriction is held (ms).
   const lasts=s=>{
     if(isClick(s))return L.CLICK;if(START.test(s))return HOLD(s);
@@ -643,6 +646,8 @@ const WordPlan=(()=>{
     }):syllables.flatMap((y,k)=>quick(y)?[{from_deg:deg(begins[k]),to_deg:deg(begins[k+1]),rate:fast}]:[]);
     const real=t=>P.warp(tempo,t*DEG)/DEG,duration=Math.ceil(LEAD+real(total));
     const longest=phrase?.longest??3000;if(duration>longest)throw RangeError('This '+(phrase?'phrase':'word')+' would last '+(duration/1000).toFixed(1)+' s. The limit is '+longest/1000+' s');
+    // Measured after stress and phrasing have sped the clock up.
+    for(const n of nodes){const t=when.get(n);n.gestures=n.gestures.map(g=>isSlit(g)?{...g,omega:Math.max(g.omega,Math.round(g.omega*FULL/(real(t+g.off)-real(t+g.on))))}:g)}
     const out=data(nodes,duration);
     return {graph:out,starts:begins.map(t=>LEAD+real(t)),nodes:nodes.map(n=>({id:n.id,sound:n.sound,role:n.role,syllable:n.syllable,stress:timed?!!syllables[n.syllable]?.stress:!weak(syllables[n.syllable]??{stress:1}),on:LEAD+real(when.get(n)),long:real(when.get(n)+n.long)-real(when.get(n))})),
       rules:edges.map((e,i)=>({...e,settled_deg:settled.couplings[i].settled_deg}))};
