@@ -20,7 +20,7 @@ const PavaneVoice=(()=>{
     return new Promise((yes,no)=>{asked.set(++calls,{yes,no});worker.postMessage({id:calls,input:x,speaker:speaker(x)})});
   }
   function start(){
-    const w=new Worker(new URL('pavane-worker.js?v=1',here));
+    const w=new Worker(new URL('pavane-worker.js?v=2',here));
     w.onmessage=({data:{id,pcm,error}})=>{const job=asked.get(id);if(!job)return;asked.delete(id);if(pcm)job.yes(pcm);else job.no(Error(error))};
     w.onerror=w.onmessageerror=()=>{w.terminate();worker=null;for(const job of asked.values())job.no(Error('This voice could not be loaded'));asked.clear()};
     return w;
