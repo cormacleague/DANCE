@@ -26,7 +26,7 @@ The shapes and their timing stay DANCE's. Only what turns them into sound change
 | [Creak](creak.md) | Slow and uneven pitch, and folds that lie closer together |
 | Hiss, breath, voicing levels | Not passed. It computes them from its own airflow |
 | Volume change in voiced stops and implosives | The same flow, entering just above the glottis |
-| Place of the teeth | 169 mm along the wall for sibilants, as in our own voice, and 163 mm otherwise |
+| Place of the teeth | 164 mm along the wall for sibilants, and 163 mm otherwise. While a sibilant lasts, the space before the teeth and the gap between them are also narrowed ([why](pavane.md#changes-of-1-january-2027)) |
 
 Two sounds need help, because the pressure is set and not computed:
 
@@ -54,7 +54,7 @@ One fixed gain serves every sound, followed by the same soft limiter and 10 ms e
 
 - **Vowels.** For the six example postures, the first resonance is within 10% of the lossless tube. The second is up to 16% lower, because here the lips radiate and the walls give.
 - **Air pressure.** Behind [tʰ], [pʰ] and French [k], the two air models agree within 0.8 cm H₂O. They share the areas and the lung pressure, but no code.
-- **Sibilants.** They are 6 to 10 dB weaker than the vowel. [s] is the brightest (mean of 1 to 12 kHz near 4900 Hz), then [ɕ], [ʂ] and [ʃ] (near 3200 Hz). In our own voice [s] is brighter still.
+- **Sibilants.** They are 11 to 16 dB weaker than the vowel. [s] is the brightest (mean of 1 to 12 kHz near 6200 Hz), then [ʂ] (5500), [ʃ] and [ɕ] (3900). Before the teeth were added on 1 January 2027 they were 6 to 10 dB weaker, and [s] was at 4900 Hz.
 - **[f]** is much weaker, about 28 dB below the vowel. In VocalTractLab with its own speaker it was 21 dB below.
 - **Bursts** of stops and ejectives are weaker than in our own voice, and those of clicks much duller. A click makes no hiss, because VocalTractLab makes noise only for air that flows out.
 

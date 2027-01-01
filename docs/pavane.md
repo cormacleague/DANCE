@@ -102,7 +102,7 @@ Added on 31 December 2026, after the results above. These are not targets. The p
 
 | | Speakers | Model |
 | --- | --- | --- |
-| Strongest frequency of [ǀ], 10 ms at the release | About 6 kHz, Hadza, 4 speakers ([ICPhS 2023, paper 916](https://guarant.cz/icphs2023/916.pdf)) | **650 Hz.** The hiss is strongest near 8 kHz, and 14 to 16 dB weaker than the pop (28 to 29 before 1 January 2027) |
+| Strongest frequency of [ǀ], 10 ms at the release | About 6 kHz, Hadza, 4 speakers ([ICPhS 2023, paper 916](https://guarant.cz/icphs2023/916.pdf)) | **650 Hz.** The hiss is strongest near 8 kHz, and 19 to 20 dB weaker than the pop (28 to 29 before 1 January 2027) |
 | The same for [ǃ] | About 2 kHz | **850 to 900 Hz** |
 | The same for [ǁ] | 4 to 5 kHz | **300 Hz** |
 | Peak pressure of ejectives, three places | 31.3 and 26.1 cm H₂O, two phoneticians ([Solé 2023](https://guarant.cz/icphs2023/391.pdf)) | 19.1, [tʼ] |
@@ -151,8 +151,8 @@ The sharpest ms away from releases, against the voice around it:
 
 | | Before | After |
 | --- | ---: | ---: |
-| [ta.pa] | 3.9 | 1.4 |
-| [spaɪ] | 3.8 | 3.1 |
+| [ta.pa] | 3.9 | 1.5 |
+| [spaɪ] | 3.8 | 2.3 |
 | [siŋ] | 2.1 | 1.6 |
 | [na.na] | 1.7 | 1.2 |
 | [ma.ma] | 1.6 | 1.4 |
@@ -163,13 +163,35 @@ The pop of [ǃ] also fell, from 0 to −9 dB against the vowel.
 
 **Nasals.** The nose was a smooth round pipe. With its measured perimeter, the murmur of [n] is 5 to 6 dB below the vowel, and was 2 to 4. We found no measurement that we could read of how far below it should be.
 
-**Breath.** [h] was 4.5 dB above [s]. Now it is 2.5 to 3 below, as in [Hamza et al. 2023](https://doi.org/10.1121/10.0020536), Table I: 48.6 against 50.9 dB. The level of breath was set for this, so it is a fit. Less breath also leaks into [s] and [f].
+**Breath.** It is 8 dB softer than before. See the levels of sibilants below. An earlier version of this section said that [h] had been 4.5 dB above [s]. **That was wrong.** [s] had been measured before it was at its strongest. Measured at the middle of each sound, [h] had been about right, and this change first made it too weak, by 5 to 6 dB. With the sibilants below it is right again.
+
+**Sibilants.** The tract opened wide right in front of the tongue, to 7 cm² in [asa], and had no teeth. The teeth only said where the hiss forms. Four changes, the first two also for VocalTractLab (`gl04/voice.js`):
+
+- While a sibilant lasts, the space between the tongue and the teeth goes no wider than 2.6 cm², and the gap at the teeth no wider than 1.1 cm². In Birkholz (2005), Table 3.3, the space is 1 cm² in [s] and 2.6 in [ʃ]. For the retroflexes the space is 4 cm², for the room under a curled tongue, and the gap 1.6. The gaps are *ours*.
+- The teeth are at 164 mm along the wall, where the lower lip meets them in [f] to within 1 mm. Before, they were at 169, in front of the lips' edge. In [Lu et al. 2021](https://doi.org/10.1038/s41598-021-96173-2) the noise of [s] near 5 kHz is strongest just behind the incisors.
+- The jet weakens on its way to the teeth, as in Birkholz (2005), but over 3.5 cm and not 1.23. The length is fitted to the level of [ʃ] against [s], and the noise of sibilants is 2.5 times stronger to make up for it.
+- All hiss in the mouth falls faster above 6 kHz, the highest corner that Birkholz (2005) needed.
+
+| | Speakers | Before | Now |
+| --- | --- | --- | --- |
+| [s] in [asa], strongest at | 6.4 kHz in men ([Reilly 2020](https://doi.org/10.1044/2020_JSLHR-19-00345)) | 3.7 to 3.8 kHz | 7.3 to 7.9 kHz, nearly flat from 4.5 to 8 |
+| [s] in [asa], average from 1 to 12 kHz | | 6.6 to 6.8 kHz | 6.6 to 7.1 kHz |
+| [s] in [isi], strongest at | | | 4.9 kHz |
+| [ʃ] in [aʃa], strongest at | 2.8 kHz in men (Reilly) | 1.8 to 1.9 kHz | 2.3 to 2.5 kHz |
+| [ʃ] against [s] | +0.8 dB ([Hamza et al. 2023](https://doi.org/10.1121/10.0020536), Table I) | +1.3 to 2.8 | −1.2 to +0.5 |
+| [h] against [s] | −2.3 dB (Hamza) | −7.6 to −8.8 | −2.3 to −2.5 |
+| [f] against [s] | −13 dB (Hamza) | −15 to −16 | −10.5 to −10.7 |
+
+"Before" is the version made earlier on the same day. The goals were written down before the sizes were chosen: [s] at 4.8 to 7 kHz, [ʃ] at 2.2 to 3.5, and [ʃ] at most 3 dB above [s]. **[s] next to [a] is above its goal**, and [ʃ] next to [i], at 1.9 kHz, below it. The levels were fitted, so they are not evidence.
+
+Pink Trombone is left as it was. We tried the teeth there, and [ʃ] next to [u] rose from 1.4 to 7.4 kHz. It leaves out the air beyond the lips, and its noise had been placed without teeth.
 
 **Still open.**
 
-- [s] peaks at 4.2 kHz in both voices, and in VocalTractLab with the same tract. Speakers: 4.8 kHz in boys and 6.3 in girls ([Koenig et al. 2013](https://doi.org/10.1044/1092-4388(2012/12-0038))). The space between tongue and teeth is probably too long, which is a matter of the tract, not of this engine. [ʃ] is 4.5 to 5 dB louder than [s], against 1 in Hamza et al.
+- **Sibilants next to [u].** The lips are so narrow there that [s] is strongest at 9 kHz and [ʃ] at 6.6. Speakers should be lower. This was so before.
+- The vowels do not change where the teeth are, and women and men differ little in [s]. In speakers they differ more ([Koenig et al. 2013](https://doi.org/10.1044/1092-4388(2012/12-0038)): 4.8 kHz in boys and 6.3 in girls).
 - In plain [p t k] the folds are already wide apart when the mouth closes. In speakers they start to part at about that time (Hoole & Bombien 2017). That timing belongs to all the voices.
-- The burst of [tʼ] is still too strong.
+- The burst of [tʼ] is still too strong, 3 dB below the vowel.
 
 ## Limits
 

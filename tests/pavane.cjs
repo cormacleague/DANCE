@@ -92,7 +92,12 @@ function say(o,speaker,options){const t=performance.now(),pcm=C.render(C.moving(
   // Not targets either: what was mended after speakers, papers and VocalTractLab were consulted, kept from coming back.
   for(const [i,l] of [['spaɪ','en'],['ta.pa','es'],['siŋ','en'],['ma.ma','es'],['na.na','es']]){const o=open(i,l),[r,t]=pop(say(o,'middle').pcm,o.air.spans);console.log(`info   ${i}: sharpest ms ${r.toFixed(1)} times the voice around it, at ${t} ms`);assert(r<3.3,`${i} pops at ${t} ms: ${r.toFixed(1)}`)}
   for(const s of ['low','high']){
-    const at=(i,l)=>{const {pcm}=say(open(i,l),s);return db(pcm,560,610)-vowel(pcm)},h=at('a.ha','en')-at('a.sa','en');console.log(`info   ${s} [h] ${h.toFixed(1)} dB re [s]`);assert(h<1.5,`${s} [h] is louder than [s]`);
+    // The level in the middle of a consonant, and the strongest frequency there, over 1 kHz and smoothed over 1 kHz.
+    const at=(i,l,kind='hiss')=>{const o=open(i,l),{pcm}=say(o,s),n=o.air.flow[kind];let t=400,a,b;for(let k=400;k<800&&k<n.length;k++)if(n[k]>n[t])t=k;a=b=t;while(n[a]>.8*n[t])a--;while(n[b]>.8*n[t])b++;
+      const c=(a+b)/2,p=spectrum(pcm,c-25,c+25),q=p.map((_,k)=>k<5||k>107?0:p[k-2]+p[k-1]+p[k]+p[k+1]+p[k+2]);return [db(pcm,c-25,c+25)-vowel(pcm),200*(q.indexOf(Math.max(...q))+.5)]};
+    const S=at('a.sa','en'),H=at('a.ʃa','en'),I=at('i.si','en'),h=at('a.ha','en','breath')[0]-S[0],f=at('a.fa','en')[0]-S[0],e=H[0]-S[0];
+    console.log(`info   ${s} [s] ${S[1]} Hz after a and ${I[1]} after i, [ʃ] ${H[1]} Hz. Against [s]: [ʃ] ${e.toFixed(1)}, [h] ${h.toFixed(1)}, [f] ${f.toFixed(1)} dB`);
+    assert(S[1]>4800&&S[1]<8000&&I[1]>4500&&H[1]>2000&&H[1]<3500,`${s} sibilants: ${S[1]}, ${I[1]}, ${H[1]} Hz`);assert(Math.abs(e)<3&&h<1&&h>-6&&f<-6,`${s} levels against [s]: ${[e,h,f]}`);
     const o=open('a.na','es'),{pcm}=say(o,s),[a,b]=o.air.spans[0],m=db(pcm,a+12,b-12)-db(pcm,b+50,b+120);console.log(`info   ${s} murmur of [n] ${m.toFixed(1)} dB re vowel`);assert(m<-3,`${s} [n] is too loud`);
   }
   const x=T.held(G.shape(G.neutral),201,135);assert.deepEqual(C.render(x),C.render(x),'the same input gives the same sound');
