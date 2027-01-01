@@ -172,6 +172,13 @@ const LanguageSources=(()=>{
       ['Tones','Four words of one man, read by eye from Figure 3 of [Remijsen & Manyang 2009](https://doi.org/10.1017/S0025100308003605).'],
       ['Breathy voice','How strong it is follows one man in the thesis.']],
       ours:'The length of consonants, the breath after [p t̪ t c k], and the exact places of the short vowels.'},
+    mn:{voice:'Halh Mongolian, as in Ulaanbaatar.',rows:[
+      ['Spelling','Spelling rules, written by us. Breath after and before stops follows [Jatteau & Hejná 2018](https://doi.org/10.2218/pihph.3.2018.2821).'],
+      ['Vowels','Svantesson and others 2005, *The Phonology of Mongolian*, Figure 1.3, read by eye as printed again in [Ueta 2021](https://doi.org/10.14943/97224).'],
+      ['Lengths','Means of five speakers ([Kenstowicz 2023](https://doi.org/10.1007/s10831-023-09262-w)).'],
+      ['Breath','Means of eight speakers ([Jatteau & Hejná 2018](https://doi.org/10.2218/pihph.3.2018.2821)).'],
+      ['Pitch','Two words of one speaker, read by eye from [slides by Karlsson](https://konferens.ht.lu.se/fileadmin/user_upload/conference/waatisp/presentations/karlsson/karlsson.pdf).']],
+      ours:'The exact places of [æː] and the weak vowel, the length of vowels after the first syllable, and the pitch of words with one syllable or more than two.'},
     yuw:{voice:'Nungon of the village of Towet, in the Uruwa valley of Papua New Guinea.',rows:[
       ['Sounds and stress','Spelling rules, written by us from the grammar of [Sarvasy 2014](https://doi.org/10.25903/7d6p-6746). Words with stress elsewhere are in a list taken from it.'],
       ['Vowels','Two men telling stories ([Sarvasy and others 2022](https://doi.org/10.3389/fpsyg.2022.805447)).'],

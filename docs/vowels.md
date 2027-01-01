@@ -553,6 +553,26 @@ Short vowels are closer to the center, except [ɔ]. Remijsen & Manyang ([2009](h
 
 All twelve land within 1 percent. These are fits, not predictions.
 
+## Mongolian vowels
+
+Fifteen postures serve [typed words](text.md) and are not on the chart. Thirteen are read by eye from Figure 1.3 of Svantesson and others (2005), *The Phonology of Mongolian*. We did not have the book, and used the copy of the figure in Ueta ([2021](https://doi.org/10.14943/97224)).
+
+| Vowel | Long, Hz | Short, Hz |
+| --- | --- | --- |
+| i | 348, 2225 | 353, 1980 |
+| e | 386, 2039 | the same |
+| a | 809, 1343 | 796, 1411 |
+| ɔ | 602, 953 | 561, 1024 |
+| ʊ | 432, 939 | 490, 950 |
+| o, ɵ | 392, 1010 | 361, 1350 |
+| u | 355, 953 | 368, 1017 |
+
+The figure has two marks for short [i], and we took the middle. Ueta measured eleven speakers, and for them [oː] and [ʊː] are closer together.
+
+Two are *ours*. [æː] is at 730, 1590, between [e] and [a], where a chart without Hz in Kenstowicz ([2023](https://doi.org/10.1007/s10831-023-09262-w)) puts it. The weak [ə] is at 490, 1450.
+
+All fifteen land within 1 percent. These are fits, not predictions.
+
 ## Nungon vowels
 
 Six postures serve [typed words](text.md) and are not on the chart. The references are the means of two men telling stories (Sarvasy, Li, Elvin & Escudero [2022](https://doi.org/10.3389/fpsyg.2022.805447), Table 6), over all places in a word and over short and long vowels together. Vowels beside a nasal were left out there.

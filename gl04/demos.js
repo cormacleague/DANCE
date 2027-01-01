@@ -127,6 +127,13 @@ const Demos={
     ['ròoor','Forest','It means “forest.” The voice is plain. Compare *rö̀oor*.'],
     ['rö̀oor','Men','It means “men.” The two dots mark breathy voice: the folds stay a little apart, and [o̤] sounds softer. Compare *ròoor*.'],
     ['ròok','Kidney','It means “kidney.” The tone is low and falls. With a high tone, *róok*, it means “kidneys.”']],
+  mn:[
+    ['морь','Horse','It means “horse.” The soft sign *ь* raises the tongue during [rʲ].'],
+    ['тал','Steppe','It means “steppe.” *Л* is [ɮ], air pushed past the sides of the tongue, with voice.'],
+    ['татах','To pull','It means “to pull.” Breath comes before the second *т*, so [a] ends in a whisper. The second vowel is weak.'],
+    ['баг','Team','It means “team.” It ends in [ɡ], at the soft palate. Compare *бага*.'],
+    ['бага','Small','It means “small.” The last letter is silent, and *г* is made farther back, [ɢ]. Compare *баг*.'],
+    ['сайн','Good','It means “good.” *Ай* is a long [æː], and the last *н* is [ŋ].']],
   yuw:[
     ['yaarop','Moon','It means “moon” and “month.” The first vowel is long, [ˈjaː], and takes the stress. The last [p̚] closes without a puff.'],
     ['bot','Pig','It means “pig.” The vowel is the open [ɔ], and it is short. Compare *bööt*.'],
