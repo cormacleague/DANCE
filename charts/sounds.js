@@ -6,7 +6,7 @@ const ChartSounds=(()=>{
   const MANNERS=['plosive','affricate','click','nasal','trill','tap or flap','fricative','lateral fricative','approximant','lateral approximant'];
   const CLICKS={'ǀ':['dental','dental click'],'ǃ':['postalveolar','click behind the teeth ridge'],'ǁ':['alveolar','side click']};
   // Signs that change a consonant of the main chart, and how to say them.
-  const SIGNS=[['ʰ','aspirated'],['ʼ','ejective'],['ʱ','breathy'],['ʲ','soft'],['ˤ','emphatic'],['\u0348','tense'],['\u031a','unreleased'],['\u02d0','long'],['\u032a','dental']];
+  const SIGNS=[['ʰ','aspirated'],['ʼ','ejective'],['ʱ','breathy'],['ʲ','soft'],['ˤ','emphatic'],['ʷ','rounded'],['\u0348','tense'],['\u031a','unreleased'],['\u02d0','long'],['\u032a','dental']];
   function consonant(s){
     const click=/[ǀǃǁ]/.exec(s)?.[0];
     if(click){
@@ -29,7 +29,7 @@ const ChartSounds=(()=>{
   // A vowel without its signs, with what they say.
   function vowel(s){
     const long=/ː+$/.exec(s)?.[0].length??0,symbol=s.replace(/ː+$/,'');
-    if(/\u0329/.test(symbol))return {symbol,long,kind:/^[mnŋ]/.test(symbol)?'syllabic':'tip',name:/^[mnŋ]/.test(symbol)?C.find(symbol[0]).name+', as a syllable':symbol[0]==='ɹ'?'vowel made with the tongue tip':'vowel made with the tongue tip further back'};
+    if(/\u0329/.test(symbol))return {symbol,long,kind:/^[ɹɻ]/.test(symbol)?'tip':'syllabic',name:!/^[ɹɻ]/.test(symbol)?consonant(symbol.replace('\u0329','')).name+', as a syllable':symbol[0]==='ɹ'?'vowel made with the tongue tip':'vowel made with the tongue tip further back'};
     const nasal=symbol.includes('\u0303'),quiet=symbol.includes('\u0325'),v=V.find(symbol.replace(/[\u0303\u0325]/g,''));
     if(!v)throw RangeError('No place on the chart for '+s);
     return {symbol,long,at:v,kind:nasal?'nasal':quiet?'whispered':'plain',name:(nasal?'nasal ':quiet?'whispered ':'')+v.name[0].toLowerCase()+v.name.slice(1)};
@@ -44,6 +44,8 @@ const ChartSounds=(()=>{
     if(kind==='t')return [syllable(lang,[],[around(sounds)],[],{long:true,stress:1,tone:/\d/.test(sound)?[...sound].map(Number):sound})];
     // A whispered vowel exists only between voiceless consonants.
     if(kind==='v'&&/\u0325/.test(sound))return [syllable(lang,['k'],[sound],[]),syllable(lang,['t'],[around(sounds)],[],{stress:1})];
+    // In Tashlhiyt a consonant that fills a syllable follows another one, and here [a] stands on both sides.
+    if(lang==='shi'&&/\u0329/.test(sound)){const by=/^[kɡqχʁ]/.test(sound)?'t':'k';return [syllable(lang,[],['a'],[]),syllable(lang,[by],[sound],[]),syllable(lang,[by],['a'],[])]}
     if(kind==='v'||kind==='g'){
       const long=/ː+$/.exec(sound)?.[0].length??0;
       return [syllable(lang,[],sound.replace(/ː+$/,'').split(' '),[],{stress:1,...(long&&{long:true}),...(long>1&&{over:true})})];

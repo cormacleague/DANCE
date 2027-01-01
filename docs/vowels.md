@@ -315,6 +315,32 @@ The Hawaiian references are for one man, a native speaker who reads a short stor
 
 These are fits, not predictions.
 
+## Tashlhiyt vowels
+
+These postures serve [typed words](text.md) and are not on the chart. The references are the middles of the groups of points for five speakers from Agadir (Ridouane [2014](https://doi.org/10.1017/S0025100313000388), Figure 1), read by eye, so they are rough. The figure compares vowels next to [t] and [tˤ]. The second set is used in every word with an emphatic consonant.
+
+| Vowel | Reference F1, F2 | Model | Emphatic | Model |
+| --- | --- | --- | --- | --- |
+| i | 330, 2065 | 329, 2071 | 430, 1900 | 430, 1901 |
+| u | 390, 1200 | 390, 1201 | 515, 1100 | 515, 1100 |
+| a | 700, 1560 | 700, 1559 | 810, 1370 | 810, 1370 |
+
+These are fits, not predictions. [u] lies far forward because the figure shows it next to [t]. At the end of a word Ridouane hears a further back [ɑ], which the model leaves out.
+
+## K’iche’ vowels
+
+These postures serve [typed words](text.md) and are not on the chart. The references are the means of five men from Chichicastenango (Wood [2020](https://elizabethawood.github.io/files/Wood2020.pdf), Tables 2.6 to 2.10).
+
+| Tense | Reference F1, F2 | Model | Lax | Reference F1, F2 | Model |
+| --- | --- | --- | --- | --- | --- |
+| i | 384, 2379 | 378, 2283 | ɪ | 459, 1898 | 459, 1895 |
+| e | 464, 2058 | 464, 2057 | ɛ | 582, 1820 | 581, 1820 |
+| a | 761, 1463 | 762, 1463 | ə | 533, 1666 | 533, 1667 |
+| o | 509, 958 | 508, 958 | ɔ | 577, 1102 | 577, 1102 |
+| u | 384, 1184 | 384, 1184 | ʊ | 478, 1267 | 478, 1268 |
+
+These are fits, not predictions. **[i] does not reach its reference.** Its second formant is 4 percent low, and no posture that we found comes closer. [u] lies far forward, as its high second formant asks. In a later study of 11 people, [ʊ] and [o] did not differ ([Wood 2025](https://doi.org/10.1017/S0025100325100698)).
+
 ## Russian vowels
 
 These postures serve [typed words](text.md) and are not on the chart. The references are for one man of 19 from Moscow, the only man among the nine speakers of Padgett & Tabain ([2005](https://doi.org/10.1159/000087223)). They are the middle of each vowel in the paper's Figure 2, read from where its labels stand and turned from ERB into Hz. A Russian vowel depends on the consonant before it, so most have two postures.

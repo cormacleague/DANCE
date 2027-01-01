@@ -1,0 +1,29 @@
+/* Each voice has its own colors: rose for Pink Trombone, sea blue for VocalTractLab. They also color the Play button beside the switch.
+   The dot, the border and the weight of the letters also mark the choice, so it never rests on color alone. */
+[data-voice]{--voice:#a3265c;--on-voice:#fff;--voice-soft:#fdeaf1;--voice-edge:#a3265c}
+[data-voice=vtl]{--voice:#0f5a75;--on-voice:#fff;--voice-soft:#e1f1f7;--voice-edge:#0f5a75}
+:root[data-theme=dark] [data-voice=pt]{--voice:#ff9cc0;--on-voice:#2b0a18;--voice-soft:#37202b;--voice-edge:#ff9cc0}
+:root[data-theme=dark] [data-voice=vtl]{--voice:#7fd3ee;--on-voice:#06242e;--voice-soft:#14323d;--voice-edge:#7fd3ee}
+:root[data-theme=contrast] [data-voice=pt]{--voice:#8a0f48;--on-voice:#fff;--voice-soft:#fff;--voice-edge:#8a0f48}
+:root[data-theme=contrast] [data-voice=vtl]{--voice:#003f5c;--on-voice:#fff;--voice-soft:#fff;--voice-edge:#003f5c}
+:root[data-theme=contrast-dark] [data-voice=pt]{--voice:#ff9cc0;--on-voice:#000;--voice-soft:#000;--voice-edge:#ff9cc0}
+:root[data-theme=contrast-dark] [data-voice=vtl]{--voice:#7fd3ee;--on-voice:#000;--voice-soft:#000;--voice-edge:#7fd3ee}
+[data-voice] #play{background:var(--voice);border-color:var(--voice);color:var(--on-voice)}
+.voices{position:relative;display:flex;flex:1 1 260px;min-width:0;max-width:340px;margin:0;padding:3px;border:1px solid var(--voice-edge);border-radius:999px;background:var(--surface,#fff)}
+.voices legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.voices::before{content:'';position:absolute;inset:3px 50% 3px 3px;border-radius:999px;background:var(--voice);transition:transform .25s,background .25s}
+[data-voice=vtl] .voices::before{transform:translateX(100%)}
+.voices label{position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:6px;margin:0;padding:7px 8px;border-radius:999px;font:600 13px/1.2 system-ui;color:var(--ink,#183b3c);cursor:pointer;transition:color .25s}
+.voices label::before{content:'';flex:none;width:8px;height:8px;border:1.5px solid currentColor;border-radius:50%}
+.voices label:has(:checked){color:var(--on-voice);font-weight:700}
+.voices label:has(:checked)::before{background:currentColor}
+.voices label:has(:focus-visible){outline:3px solid var(--focus,var(--accent,#006861));outline-offset:3px}
+.voices input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+/* In a narrow column the two names stand one above the other. */
+@container(max-width:270px){
+  .voices{flex:1 1 100%;flex-direction:column;padding:2px;border-radius:11px}
+  .voices::before{inset:2px 2px 50% 2px;border-radius:8px}
+  [data-voice=vtl] .voices::before{transform:translateY(100%)}
+  .voices label{justify-content:flex-start;min-height:26px;padding:3px 12px}
+}
+@media(prefers-reduced-motion:reduce){.voices::before,.voices label{transition:none}}

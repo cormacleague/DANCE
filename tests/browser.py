@@ -167,7 +167,7 @@ with sync_playwright() as pw:
     mark, title = (page.locator(q).bounding_box() for q in ['.brand .mark', 'h1'])
     assert 64 <= mark['height'] <= 72 and mark['x']+mark['width'] < title['x']
     assert abs(mark['y']+mark['height']/2 - title['y']-title['height']/2) < 3
-    assert page.locator('#sources .refs li').count() == 27
+    assert page.locator('#sources .refs li').count() == 28
     for link in page.locator('header a[href^="#"]').all():
         expect(page.locator(link.get_attribute('href'))).to_have_count(1)
     expect(page.locator('#about .caveats li')).to_have_count(4)
@@ -342,7 +342,7 @@ with sync_playwright() as pw:
     expect(page.locator('#rules tbody tr')).to_have_count(5)
     assert closed() > 0
     # Each language brings up a demo word.
-    for lang, word, ipa in (('fr', 'aventure', 'a.vɑ̃.tyʁ'), ('hi', 'घोड़ा', 'ɡʱoː.ɽaː'), ('haw', 'ʻāina', 'ˈʔaːi̯.na'), ('it', 'cappuccino', 'kap.putˈt͡ʃiː.no'), ('el', 'ψυχολογία', 'psi.xo.loˈʝi.a'), ('ja', 'いらっしゃい', 'i.ɾaɕ.ɕaꜜ.i'), ('ko', '떡볶이', 't͈ʌk̚.p͈o.k͈i'), ('th', 'สวัสดี', 'sa˨˩.wat̚˨˩.diː˧'), ('zh', 'xīhóngshì', 'ɕi˥.xʊŋ˧˥.ʂɻ̩˥˩'), ('pt', 'tradição', 'tɾa.d͡ʒiˈsɐ̃ũ̯'), ('de', 'Apfelstrudel', 'ˈa.p͡fəlˌʃtʁuː.dəl'), ('ar', 'طبيعة', 'tˤaˈbiː.ʕa'), ('nv', 'yáʼátʼééh', 'jɑ́.ʔɑ́.tʼéːh'), ('mi', 'whanaungatanga', 'faˈnau̯.ŋa.ta.ŋa'), ('yo', 'ìgbàgbọ́', 'ì.ɡ͡bà.ɡ͡bɔ́'), ('tr', 'kırmızı', 'kʰɯɾ.mɯˈzɯ'), ('et', 'saada', 'ˈsɑː.tɑ'), ('ka', 'მწვრთნელი', 'ˈmt͡sʼfɾtʰnɛ.li'), ('ru', 'здравствуйте', 'ˈzdras.tvʊj.tʲɪ'), ('pl', 'szczęście', 'ˈʂʈ͡ʂɛĩ̯ɕ.t͡ɕɛ'), ('qu', "q'uñi", 'ˈqʼo.ɲi'), ('sw', 'kidogo', 'kiˈɗɔ.ɠɔ'), ('xh', 'isiXhosa', 'i.si.k͡ǁʰɔː.sa'), ('fi', 'kaappikello', 'ˈkɑːp.piˌkel.lo'), ('es', 'pato', 'ˈpa.to')):
+    for lang, word, ipa in (('fr', 'aventure', 'a.vɑ̃.tyʁ'), ('hi', 'घोड़ा', 'ɡʱoː.ɽaː'), ('haw', 'ʻāina', 'ˈʔaːi̯.na'), ('shi', 'tbdgt', 'tb̩.dɡ̩t'), ('quc', "k'iche'", 'kʼiˈt͡ʃeʔ'), ('it', 'cappuccino', 'kap.putˈt͡ʃiː.no'), ('el', 'ψυχολογία', 'psi.xo.loˈʝi.a'), ('ja', 'いらっしゃい', 'i.ɾaɕ.ɕaꜜ.i'), ('ko', '떡볶이', 't͈ʌk̚.p͈o.k͈i'), ('th', 'สวัสดี', 'sa˨˩.wat̚˨˩.diː˧'), ('zh', 'xīhóngshì', 'ɕi˥.xʊŋ˧˥.ʂɻ̩˥˩'), ('pt', 'tradição', 'tɾa.d͡ʒiˈsɐ̃ũ̯'), ('de', 'Apfelstrudel', 'ˈa.p͡fəlˌʃtʁuː.dəl'), ('ar', 'طبيعة', 'tˤaˈbiː.ʕa'), ('nv', 'yáʼátʼééh', 'jɑ́.ʔɑ́.tʼéːh'), ('mi', 'whanaungatanga', 'faˈnau̯.ŋa.ta.ŋa'), ('yo', 'ìgbàgbọ́', 'ì.ɡ͡bà.ɡ͡bɔ́'), ('tr', 'kırmızı', 'kʰɯɾ.mɯˈzɯ'), ('et', 'saada', 'ˈsɑː.tɑ'), ('ka', 'მწვრთნელი', 'ˈmt͡sʼfɾtʰnɛ.li'), ('ru', 'здравствуйте', 'ˈzdras.tvʊj.tʲɪ'), ('pl', 'szczęście', 'ˈʂʈ͡ʂɛĩ̯ɕ.t͡ɕɛ'), ('qu', "q'uñi", 'ˈqʼo.ɲi'), ('sw', 'kidogo', 'kiˈɗɔ.ɠɔ'), ('xh', 'isiXhosa', 'i.si.k͡ǁʰɔː.sa'), ('fi', 'kaappikello', 'ˈkɑːp.piˌkel.lo'), ('es', 'pato', 'ˈpa.to')):
         page.select_option('#language', lang)
         expect(page.locator('#spelling')).to_have_value(word)
         expect(page.locator('#ipa')).to_have_value(ipa, timeout=20000)

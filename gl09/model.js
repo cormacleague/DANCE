@@ -152,7 +152,7 @@ const Consonants=(()=>{
     // Aspiration keeps the glottis open past the release. A plain stop closes it in time to voice at once.
     const open=c.larynx==='breathy'?pulse(off-30,off+70,FAST):c.manner==='nasal'&&!c.voiced?pulse(LEAD-20,off-10,FAST):c.larynx==='aspirated'||!stop?pulse(LEAD+(stop?CYCLE/6:0),c.affricate?off+LATE:stop?LEAD+CYCLE/2:off,FAST):
       pulse(LEAD+(c.affricate?CYCLE/6:0),c.affricate?off:LEAD+EARLY,FAST);
-    return {c,v,last,...rest,shut:rest.spans[0]??null,port:nose,...air(c,tight,rest.frames.map((_,t)=>open(t)),nose,rest.spans[0],rest.frames)};
+    return {c,v,last,k,...rest,shut:rest.spans[0]??null,port:nose,...air(c,tight,rest.frames.map((_,t)=>open(t)),nose,rest.spans[0],rest.frames)};
   }
   const NOSED=30; // The nose starts to shut this long after the mouth has closed (ms), or sooner if the closure is short. The closure lasts 20 ms longer than in /b/. Both are ours.
   // A click. The lips or the front of the tongue close, and so does the back. The tongue between them sinks, which thins
@@ -191,7 +191,7 @@ const Consonants=(()=>{
     let at=0;const thin=frames.map((f,t)=>{const x=t<first?pocket(f):null;if(x)at=x.front;return x?THIN*sink(t):0});
     const drop=THIN,opened=frames.findIndex((f,t)=>t>=first-3&&f.rows.filter(r=>r.wall>=span[0]&&r.wall<=span[1]).every(r=>r.area>0));
     const tight=S.narrow(frames),spans=S.closures(tight),nose=frames.map(()=>0),B=S.BASE,open=pulse(LEAD,off-10,FAST);
-    const glottis=frames.map((_,t)=>B.modal+(B.peak-B.modal)*SMALL*Math.max(0,open(t))),out=S.run(tight,glottis,nose),{flow}=out;
+    const glottis=frames.map((_,t)=>B.modal+(B.peak-B.modal)*SMALL*Math.max(0,open(t))),out={...S.run(tight,glottis,nose),drive:{glottis}},{flow}=out;
     // Air rushing into the pocket makes noise at the opening, and dies away over the burst.
     for(let t=opened;t<Math.min(last,opened+4*q.burst);t++){
       const level=RUSH*Math.sqrt(-drop)*Math.exp(-(t-opened)/(q.burst/3))*Math.min(1,(t-opened+1)/3);
@@ -263,6 +263,7 @@ const Consonants=(()=>{
     // The space from the glottis to the closure, halfway through it.
     const behind=()=>{const {areas}=frames[Math.round((from+to)/2)];return areas.slice(0,areas.findIndex(a=>a<=0)).reduce((q,a)=>q+a,0)*G.dx/1000};
     const out=S.run(tight,glottis,nose,squeeze,moves==='ejective'?{wall:STIFF,air:behind()/BULK}:null),{flow}=out;
+    out.drive={glottis,...(squeeze&&{squeeze}),...(moves==='ejective'&&{wall:tight.map(()=>STIFF)})}; // For the other voice (gl04/voice.js).
     if(c.jet)flow.teeth=frames.map(f=>S.teeth(f.rows,/postalveolar|palatal/.test(c.place)));
     // With the mouth shut, voicing is heard faintly through the cheeks and neck.
     if(moves&&c.voiced)flow.walls=tight.map((_,t)=>BAR*(ease(t,from-10,from)-ease(t,to-5,to)));

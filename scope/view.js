@@ -157,9 +157,25 @@ const Motion=(()=>{
     }
     scene.innerHTML=s;
   }
-  function sound(){return pcm??=d.audio()}
+  // The samples, or a promise of them where the page's other voice takes its time.
+  let making=null;
+  function sound(){
+    if(pcm||making)return pcm??making;
+    const made=d.audio();
+    if(!(made instanceof Promise))return pcm=made;
+    const mine=making=made.then(x=>{if(making===mine){pcm=x;making=null}return x},e=>{if(making===mine)making=null;throw e});
+    return mine;
+  }
+  // The page changed its voice.
+  function revoice(){stop();pcm=making=null;if(d&&panel.open){$('scopeStatus').textContent='';graph()}}
   function heatmap(){
     const a=sound(),c=$('heat').getContext('2d');
+    if(a instanceof Promise){
+      c.clearRect(0,0,540,166);$('scopeStatus').textContent='Making the sound…';
+      const of=d,end=(text,next)=>()=>{if(d!==of||making)return;$('scopeStatus').textContent=text;if(next&&$('metric').value==='audio')heatmap()};
+      a.then(end('',true),end('This sound could not be made.'));
+      return;
+    }
     // The high-contrast themes use gray alone: black on white, or white on black.
     const theme=document.documentElement.dataset.theme,plain=theme?.startsWith('contrast'),dark=theme==='contrast-dark';
     const paper=plain?(dark?'#000':'#fff'):'#102529',ink=plain?(dark?'#fff':'#000'):'white';
@@ -239,7 +255,7 @@ const gray=Math.round(255*(dark?v:1-v));
     graph();paint();
   }
   function stop(){
-    cancelAnimationFrame(raf);raf=null;
+    plays++;cancelAnimationFrame(raf);raf=null;
     if(player){player.stop();player.disconnect();player=null}
     $('go').textContent='▶ Play';
   }
@@ -255,8 +271,20 @@ const gray=Math.round(255*(dark?v:1-v));
     stop();seek((t-d.start)/d.dt,false);
   }
   function manual(i){stop();d.stop?.();seek(i)}
+  let plays=0;
   function play(){
     if(raf!=null){stop();return}
+    if(d.audio&&$('withSound').checked)try{
+      ctx??=new AudioContext();
+      const a=sound();
+      if(a instanceof Promise){
+        d.stop?.();stop();raf=0;const mine=plays;ctx.resume().catch(()=>{});
+        $('go').textContent='Pause';$('scopeStatus').textContent='Making the sound…';
+        const end=next=>()=>{if(plays===mine){stop();$('scopeStatus').textContent='';next()}};
+        a.then(end(play),end(()=>{$('scopeStatus').textContent='This sound could not be made.'}));
+        return;
+      }
+    }catch{} // Reported below.
     d.stop?.();if(idx===d.frames.length-1)seek(0);
     const speed=+$('rate').value,base=idx,t0=performance.now();
     let audioStart;
@@ -289,7 +317,7 @@ const gray=Math.round(255*(dark?v:1-v));
   let later=null;
   function defer(name,make){
     if(panel.open){set(make());return}
-    stop();later={make,time:0};d=null;pcm=null;
+    stop();later={make,time:0};d=null;pcm=making=null;
     $('source').textContent=name+' · Simulated · reconstructed landmarks';
   }
   function arrive(){if(later){const {make,time}=later;later=null;set({...make(),time})}}
@@ -299,7 +327,7 @@ const gray=Math.round(255*(dark?v:1-v));
     if(fresh)$('rate').value=data.audio?'1':'.5';
     fresh=false;
     $('audioToggle').hidden=!data.audio;
-    stop();pcm=null;d={start:0,dt:1,...data};
+    stop();pcm=making=null;d={start:0,dt:1,...data};
     idx=Math.max(0,Math.min(d.frames.length-1,Math.round(((d.time??d.start)-d.start)/d.dt)));
     const keys=Object.keys(d.frames[0].points||d.frames[0].values);
     const initial=!active.length;
@@ -389,5 +417,5 @@ const gray=Math.round(255*(dark?v:1-v));
     }
     manual(i);
   }
-  return {set,defer,follow,stop,open:()=>{panel.open=true},panel,sample:()=>idx,jump};
+  return {revoice,set,defer,follow,stop,open:()=>{panel.open=true},panel,sample:()=>idx,jump};
 })();

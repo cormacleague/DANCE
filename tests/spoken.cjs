@@ -12,23 +12,23 @@ const breath=(ipa,lang,k=0)=>{const {air}=make(ipa,lang),end=air.spans[k][1];let
 function spellings(list,f,lang){
   for(const [w,x] of Object.entries(list)){const ipa=P.write(P.read(x,lang));assert.equal(f(w)[0].normalize('NFD'),x.normalize('NFD'),w);assert.equal(ipa.normalize('NFD'),x.normalize('NFD'),w+' read back')}
 }
-// Vowels sit at their references, and none has the posture of another symbol.
-function vowels(name){
+// Vowels sit at their references, or as close as `far` says where the tract cannot reach one, and none has the posture of another symbol.
+function vowels(name,far={}){
   const keys=['jaw','root','body','place','front','lip','extension','tip','blade'],lists=Object.keys(V).filter(k=>Array.isArray(V[k])&&V[k][0]?.posture);
   assert(lists.length>12);
   for(const n of V[name]){
-    G.resonances(G.shape(n.posture).areas,2).forEach((x,i)=>assert(Math.abs(x/n.reference[i]-1)<.01,n.symbol+' '+x));
+    G.resonances(G.shape(n.posture).areas,2).forEach((x,i)=>assert(Math.abs(x/n.reference[i]-1)<(far[n.symbol]??.01),n.symbol+' '+x));
     for(const v of lists.flatMap(k=>V[k]))assert(v.symbol===n.symbol||keys.some(k=>v.posture[k]!==n.posture[k]),n.symbol+' has the posture of '+v.symbol);
   }
 }
-// Stops close, vowels have voice, and a link that nothing competes with settles where it was asked to.
+// Stops close, vowels have voice (not a voiceless consonant that fills a syllable, as in Tashlhiyt), and a link that nothing competes with settles where it was asked to.
 // A vowel can sound for up to `late` ms after the next consonant starts to form. That matters only where vowels are very short.
 function words(list,lang,late=0){
   for(const ipa of list){
     const {nodes,rules,air}=make(ipa,lang);
     for(const r of rules)if(!/cluster|competing|together/i.test(r.rule)&&!nodes.some(n=>n.role==='onset'&&[r.to,r.from].includes(n.id)))assert(Math.abs(r.settled_deg-r.lag_deg)<1,ipa+' '+r.rule);
     for(const n of nodes){
-      if(n.role==='vowel'&&n.long>60)assert(air.can.slice(Math.round(n.on)+20,Math.round(n.on+n.long)+late).filter(Boolean).length>20,ipa+' '+n.sound+' has voice');
+      if(n.role==='vowel'&&n.long>60&&!/^[ptkqfsʃχħ].*\u0329$/.test(n.sound))assert(air.can.slice(Math.round(n.on)+20,Math.round(n.on+n.long)+late).filter(Boolean).length>20,ipa+' '+n.sound+' has voice');
       if(/^[ᵐⁿᶮᵑ]?([ptkcqbdɡɟmnɲŋɴɓɗʄɠ]|.͡.)[ʰʼʱʲ]?$/.test(n.sound)&&n.role!=='nose')assert(air.spans.some(([a,b])=>a<n.on+n.long+60&&b>n.on),ipa+' '+n.sound+' closes');
     }
     assert(!air.can.slice(0,150).some(Boolean)&&!air.can.slice(-60).some(Boolean),ipa+' is silent at both ends');

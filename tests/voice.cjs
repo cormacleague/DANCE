@@ -62,9 +62,29 @@ async function say(ipa,lang){
   }
   // Voice stops for a breathy h and stays through m, and words are silent at both ends.
   {const {pcm}=await say('a.ma','en');assert(db(pcm,0,150)<-60&&db(pcm,pcm.length/44.1-40,pcm.length/44.1)<-60)}
+  // The consonant chart. Each kind of consonant gives a finite sound, and the chart's own air decides the hard ones.
+  {
+    const C=require('../gl09/model.js'),vowel=require('../gl08/model.js').find('a');
+    for(const c of ['t','b','s','ɬ','l','m','ɓ','tʼ','t͡ʃ','r','ǃ','ʘ']){
+      const run=C.run(C.find(c),vowel),input=T.consonant(run,135),pcm=await V.sing(input),held=db(pcm,0,150);
+      assert(pcm.every(Number.isFinite)&&held>-22&&held<-12,c+' '+held);
+      assert.equal(input.holds.length,c==='tʼ'||'ǃʘ'.includes(c)?1:0,c);
+      if(c==='ǃ'||c==='ʘ')assert(db(pcm,run.opened-2,run.opened+20)>db(pcm,run.opened-40,run.opened-10)+40,c);
+      if(c==='s'||c==='ɬ')assert(Math.max(...Array.from({length:12},(_,i)=>db(pcm,200+20*i,220+20*i)))>-34,c+' hisses');
+      if(c==='m'||c==='l')assert(db(pcm,run.peak-20,run.peak+20)>-32,c+' stays voiced');
+    }
+  }
+  // Teaching pages have gaps and no larynx. Their closures are voiced, and the same input is not rendered twice.
+  {
+    const B=require('../scope/bridge.js'),list=Array.from({length:501},(_,t)=>B.moving(t>180&&t<260?12:0).rows.map(r=>r.gap));
+    const input=()=>T.gaps(list,B.walls,B.areaAt,135),one=V.sing(input()),pcm=await one;
+    assert.equal(V.sing(input()),one,'kept');list[300]=list[200];assert.notEqual(V.sing(input()),one,'a change is a new sound');
+    assert(Math.min(...input().squeeze)<0,'the space grows behind the closure');
+    assert(db(pcm,190,230)>-55&&db(pcm,190,230)<db(pcm,50,150)-8,'a voiced closure '+db(pcm,190,230));
+  }
   // Notices travel with the code, and the page fetches the core only when it is wanted.
   const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
   assert(read('vtl/core.js').slice(0,400).includes('Peter Birkholz'));assert(read('THIRD_PARTY_NOTICES.md').includes('VocalTractLab'));
-  assert(!read('gl04/index.html').includes('vtl/core.js'));assert(!fs.readdirSync(path.join(__dirname,'../vtl'),{recursive:true}).some(f=>/\.speaker$/.test(f)));
+  for(const p of ['gl02','gl03','gl04','gl05','gl06','gl08','gl09','gl10','charts'])assert(!read(p+'/index.html').includes('vtl/core.js')&&read(p+'/index.html').includes('audio/switch.js'),p);assert(!fs.readdirSync(path.join(__dirname,'../vtl'),{recursive:true}).some(f=>/\.speaker$/.test(f)));
   console.log('PASS VocalTractLab voice: resonances, level, pressure, hiss '+Object.entries(hiss).map(([k,v])=>k+' '+v.level.toFixed(0)+' dB '+Math.round(v.bright)+' Hz').join(', ')+', ejectives and clicks');
 })().catch(e=>{console.error(e);process.exit(1)});

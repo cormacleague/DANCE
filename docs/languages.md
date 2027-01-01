@@ -1,6 +1,6 @@
 # Languages
 
-The [languages page](../languages/index.html) shows where the 26 languages of the vocal tract page are from and how they are related. A globe, a family tree, and a card share one choice.
+The [languages page](../languages/index.html) shows where the 28 languages of the vocal tract page are from and how they are related. A globe, a family tree, and a card share one choice.
 
 ## Sources
 
@@ -12,15 +12,17 @@ The [languages page](../languages/index.html) shows where the 26 languages of th
 | Coastlines | [Natural Earth](https://www.naturalearthdata.com), at 1:110 million |
 | The one branch shown between a family and a language | Our choice from Glottolog’s levels |
 
+The page names Glottolog under the globe, the tree, and the counts, and each card links to the entry of its language there.
+
 Glottolog’s groups are one careful reading of the evidence. Other linguists draw some of them differently.
 
 ## What the dots leave out
 
-A dot is not a map of where a language is spoken. It gives no idea of how far the language reaches or how many people speak it. The dots of English, Spanish, and Portuguese are in Europe, although their models follow accents of the Americas. Quechua has the dot of South Bolivian Quechua, and part of its model comes from Cuzco. Chinese has the dot of Mandarin.
+A dot is not a map of where a language is spoken. It gives no idea of how far the language reaches or how many people speak it. The dots of English, Spanish, and Portuguese are in Europe, although their models follow accents of the Americas. Quechua has the dot of South Bolivian Quechua, and part of its model comes from Cuzco. K’iche’ has the dot of the whole language, and its model is that of one town, Chichicastenango. Chinese has the dot of Mandarin.
 
 ## How the sample leans
 
-19 of the 26 languages are from Eurasia, 73 percent, while Eurasia has 23 percent of the world’s languages. 10 are Indo-European, 38 percent against 8. We chose languages with published measurements of their speakers, and those are not spread evenly. No language of Australia or of New Guinea is here yet.
+19 of the 28 languages are from Eurasia, 68 percent, while Eurasia has 23 percent of the world’s languages. 10 are Indo-European, 36 percent against 8. We chose languages with published measurements of their speakers, and those are not spread evenly. No language of Australia or of New Guinea is here yet.
 
 The comparison counts languages, not speakers.
 
@@ -32,7 +34,7 @@ Nobody typed in the lists of sounds. `charts/build.cjs` runs the spelling rules 
 
 - It is close to a phonetic transcription. A sound can be listed that speakers do not count as separate, such as [ɣ̞] in Spanish *agua*.
 - A sound that occurs only in rare or borrowed words can be missing.
-- Long vowels share a button with the short ones when both occur. Three lengths are listed for Estonian. Gliding vowels are listed with the lengths found.
+- Long vowels share a button with the short ones when both occur. Three lengths are listed for Estonian. In Tashlhiyt the consonants that fill a syllable are listed as *syllables*, and long consonants on their own when the two halves share a syllable. Gliding vowels are listed with the lengths found.
 
 A vowel is played alone, except for the whispered vowels of Japanese, which need voiceless consonants around them and are played in [k_ta]. A consonant is played between two open vowels of the language, or after one if it only ends syllables. The tone of these syllables, middle or low, is our choice. All of it passes through the same planner as whole words, so the timing is that of the language.
 

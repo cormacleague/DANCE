@@ -95,6 +95,27 @@ const VtlAudio=(()=>{
       return pcm;
     }finally{at.forEach(p=>m._free(p))}
   }
-  return {MODEL,render,pack,load,LEAD};
+  // The same away from the page, where there is a worker. It takes about as long as half the sound lasts, so the last few sounds are kept.
+  // A sound is found again by all that it was made from, so a changed page cannot get an old one.
+  const KEEP=4,kept=[],asked=new Map();let worker,lost=false,calls=0;
+  const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+  function sing(input){
+    const x=pack(input),key=JSON.stringify([x.holds,...x.length,...x.part]);
+    const i=kept.findIndex(k=>k.key===key&&same(k.x.data,x.data));
+    if(i>=0){const [k]=kept.splice(i,1);kept.push(k);return k.pcm}
+    const entry={key,x,pcm:send(x)};kept.push(entry);if(kept.length>KEEP)kept.shift();
+    entry.pcm.catch(()=>{const i=kept.indexOf(entry);if(i>=0)kept.splice(i,1)});
+    return entry.pcm;
+  }
+  function send(x){
+    if(!worker&&!lost&&typeof Worker!=='undefined'&&typeof location!=='undefined'&&/^https?:$/.test(location.protocol))try{
+      worker=new Worker(new URL('../vtl/worker.js?v=2',here));
+      worker.onmessage=({data:{id,pcm,error}})=>{const job=asked.get(id);if(!job)return;asked.delete(id);if(pcm)job.yes(pcm);else job.no(Error(error))};
+      worker.onerror=worker.onmessageerror=()=>{lost=true;worker.terminate();worker=null;for(const job of asked.values())render(job.x).then(job.yes,job.no);asked.clear()};
+    }catch{lost=true}
+    if(!worker)return render(x);
+    return new Promise((yes,no)=>{asked.set(++calls,{x,yes,no});worker.postMessage({id:calls,input:x})});
+  }
+  return {MODEL,render,sing,pack,load,LEAD};
 })();
 if(typeof module!=='undefined')module.exports=VtlAudio;

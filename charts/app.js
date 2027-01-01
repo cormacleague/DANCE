@@ -11,6 +11,7 @@
     const r=TractRun.open(TractRun.pack(TractRun.build(graph)),graph);runs.set(key,r);if(runs.size>12)runs.delete(runs.keys().next().value);return r;
   }
   const sound=soundPanel({lab:'charts',comparison:()=>now?'In “'+now.item[1]+'”':'In a word',note:'Voicing and noise follow estimated air pressure. No listener has judged the sounds.',
+    voices(other,hz){const r=run(other?'word':'sound');return TractVoice.moving(r,r.tune?Array.from(r.tune,st=>hz*2**(st/12)):hz)},
     render(other,hz){const r=run(other?'word':'sound');return DanceAudio.render(r.areas(),r.tune?Array.from(r.tune,st=>hz*2**(st/12)):hz,r.air.flow)}});
   const mark=()=>{for(const b of document.querySelectorAll('[data-sound]'))b.setAttribute('aria-pressed',!!now&&b.dataset.sound===now.kind+now.base)};
   const buttons=new Map();
@@ -22,7 +23,7 @@
   function choose(what){
     now=what;sound.stop();mark();
     const [s,word,ipa]=now.item,{kind}=now;
-    $('symbol').textContent=kind==='t'?K.tone(s).mark:s.replace(' ','');$('name').textContent=sentence(now.name);
+    $('symbol').textContent=kind==='t'?K.tone(s).mark:shown(s);$('name').textContent=sentence(now.name);
     $('lengths').replaceChildren(...(now.items.length>1?now.items:[]).map(item=>{const b=el('button',K.LENGTHS[K.vowel(item[0]).long]);b.type='button';b.setAttribute('aria-pressed',item===now.item);b.onclick=()=>{choose({...now,item});$('lengths').querySelector('[aria-pressed=true]').focus();$('hear').click()};return b}));
     const w=el('b',word),a=el('a','Open in Vocal Tract →');w.lang=lang;a.href='../gl04/index.html?lang='+lang+'&say='+encodeURIComponent(word);
     $('word').replaceChildren('As in ',w,' ',el('span','['+ipa+']'),' · ',a);
@@ -31,11 +32,12 @@
   function origin(){
     const s=now.item[0];if(now.kind==='t')return ['On a long vowel.'];if(now.kind==='g')return ['The tongue and lips move from the first vowel to the second.'];
     if(now.kind==='c')return ['Shape from the ',link('consonant chart','../gl09/index.html'),'.'+(now.item[3]?' It only ends syllables here.':'')];
-    const v=K.vowel(s);if(v.kind==='syllabic')return ['A consonant that makes a syllable without a vowel.'];
+    const v=K.vowel(s);if(v.kind==='syllabic')return ['A consonant that makes a syllable without a vowel.'+(lang==='shi'?' It is played after another consonant, between two [a].':'')];
     const o=K.origin(lang,v.symbol,v.long),hz=o.reference?'F1 '+Math.round(o.reference[0])+' Hz, F2 '+Math.round(o.reference[1])+' Hz':'';
     const quiet=v.kind==='whispered'?' Whispered between voiceless consonants, so it is played in [k'+s+'ta].':'';
     return o.own?['Fitted to speakers of the language: '+hz+' ('+o.source+').'+quiet]:['Not fitted to this language. The posture is from the ',link('general vowel chart','../gl08/index.html'),hz?', set from '+hz+(o.source?' ('+o.source+').':'.'):'.'];
   }
+  const shown=s=>s.replace(' ','').replace(/([ʷˤ])\u0329/,'\u0329$1'); // The mark goes under the letter.
   const link=(text,href)=>{const a=el('a',text);a.href=href;return a};
   function picture(){
     const s=now.item[0],v=now.kind==='v'&&K.vowel(s);
@@ -55,7 +57,7 @@
     box.innerHTML=html+'</g></svg>'+[['close','Close'],['close-mid','Close-mid'],['open-mid','Open-mid'],['open','Open']].map(([h,t])=>'<i style="left:0;top:'+heights[h]+'%">'+t+'</i>').join('');
     const rest={nasal:[],whispered:[],tip:[],syllabic:[]},plain=[...groups].filter(([b])=>K.vowel(b).kind==='plain');
     for(const [b,items] of groups){
-      const v=K.vowel(b),x=button('v',b,items,items.length>1||!v.at?b:items[0][0],v.name);if(v.kind!=='plain'){rest[v.kind].push(x);continue}
+      const v=K.vowel(b),x=button('v',b,items,shown(items.length>1||!v.at?b:items[0][0]),v.name);if(v.kind!=='plain'){rest[v.kind].push(x);continue}
       const y=heights[v.at.height],mate=plain.find(([o])=>o!==b&&K.vowel(o).at.height===v.at.height&&K.vowel(o).at.back===v.at.back);
       x.style.left='calc('+across(y,places[v.at.back])+'% '+(mate?v.at.rounded?'+ var(--pair)':'- var(--pair)':'+ 0px')+')';x.style.top=y+'%';box.append(x);
     }
