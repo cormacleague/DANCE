@@ -25,7 +25,7 @@ const words={
   'いらっしゃい':['ja','japaneseWord','japanese'],'xīhóngshì':['zh','chineseWord'],'tradição':['pt','portuguese','portuguese'],
   cappuccino:['it','italian','italian'],'طبيعة':['ar','arabic','arabic'],'kırmızı':['tr','turkish'],kaappikello:['fi','finnish'],saada:['et','estonian'],'สวัสดี':['th','thai','thai'],
   'yáʼátʼééh':['nv','navajo'],whanaungatanga:['mi','maori'],'ìgbàgbọ́':['yo','yoruba'],'떡볶이':['ko','korean'],
-  'घोड़ा':['hi','hindi','hindi'],'ʻāina':['haw','hawaiian'],tbdgt:['shi','tashlhiyt'],"kotz'ï'j":['quc','kiche'],"kanien'kéha":['moh','mohawk'],perempuan:['id','indonesian','indonesian'],'chrząszcz':['pl','polish'],'здравствуйте':['ru','russian','russian'],'მწვრთნელი':['ka','georgian'],kidogo:['sw','swahili'],isiXhosa:['xh','xhosa'],"q'uñi":['qu','quechua']
+  'घोड़ा':['hi','hindi','hindi'],'ʻāina':['haw','hawaiian'],tbdgt:['shi','tashlhiyt'],"kotz'ï'j":['quc','kiche'],"kanien'kéha":['moh','mohawk'],nghiêng:['vi','vietnamese'],perempuan:['id','indonesian','indonesian'],'chrząszcz':['pl','polish'],'здравствуйте':['ru','russian','russian'],'მწვრთნელი':['ka','georgian'],kidogo:['sw','swahili'],isiXhosa:['xh','xhosa'],"q'uñi":['qu','quechua']
 };
 const lookup=(m,w)=>{const [,f,d]=words[w],x=m.text[f](w,d&&m.dict(d))[0];return typeof x==='string'?x:x.ipa};
 const graph=(m,w,ipa=lookup(m,w))=>{const lang=words[w][0];return m.plan.graph(m.text.read(ipa,lang),w,lang).graph};

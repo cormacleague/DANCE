@@ -81,6 +81,7 @@ jobs:
       - run: node tests/kiche.cjs
       - run: node tests/mohawk.cjs
       - run: node tests/indonesian.cjs
+      - run: node tests/vietnamese.cjs
       - run: node tests/creak.cjs
       - run: node tests/quechua.cjs
       - run: node tests/georgian.cjs

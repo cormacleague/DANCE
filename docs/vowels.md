@@ -433,6 +433,27 @@ These postures serve [typed words](text.md) and are not on the chart. The refere
 
 These are fits, not predictions. The second value of [i] is 4% low, because this tract cannot make it higher. Long and short vowels share a posture. Tingsabadh & Abramson ([1993](https://doi.org/10.1017/S0025100300004746)) call the difference between them small.
 
+## Vietnamese vowels
+
+These postures serve [typed words](text.md) and are not on the chart. The references are the means of two men who spoke the Hanoi dialect at home, each saying words of the form *t–n* with a level tone (Han [1968](https://files.eric.ed.gov/fulltext/ED082552.pdf), Tables 1 and 5). One man has 20 values for each vowel and the other 3, and each man counts the same.
+
+| Vowel | Reference F1, F2 | Model |
+| --- | --- | --- |
+| i | 328, 2289 | 328, 2288 |
+| e | 561, 1993 | 561, 1994 |
+| ɛ | 659, 1950 | 659, 1950 |
+| aː | 850, 1442 | 850, 1441 |
+| ə | 696, 1402 | 696, 1403 |
+| əː | 588, 1290 | 588, 1289 |
+| ɨ | 456, 1360 | 455, 1361 |
+| ɔ | 668, 1059 | 668, 1060 |
+| o | 546, 1023 | 545, 1021 |
+| u | 328, 829 | 328, 828 |
+
+These are fits, not predictions. The men differ most in [ɨ], with a first value of 536 and 375 Hz. Short [a], written *ă*, is higher than [aː] for one man and lower for the other, and Kirby ([2011](https://doi.org/10.1017/S0025100311000181)) calls their quality the same, so they share a posture. Kirby says the same of [ə] and [əː]. For both men the first value of [ə] is about 100 Hz above that of [əː], so here they differ.
+
+The second part of [iə̯ ɨə̯ uə̯] is three different vowels in Han (Table 6), near [e], [əː], and [o]. They have those postures here.
+
 ## Estonian vowels
 
 These postures serve [typed words](text.md) and are not on the chart. The references are five men reading sentences (Meister & Meister [2011](https://www.isca-archive.org/interspeech_2011/meister11_interspeech.pdf), Table 2), averaged over all three lengths.

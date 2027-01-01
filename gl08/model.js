@@ -177,6 +177,8 @@ const Vowels=(()=>{
   // Indonesian: i e a o u ə of 13 men whose other language is Toba Batak, Javanese or Sundanese, said alone (van Zanten & van Heuven 1984, Table I).
   // ɪ ɛ ɔ ʊ: our measurements of one or a few words each of one man, in the recordings of Soderberg & Olson (2008). See docs/vowels.md.
   const indonesian=from('van Zanten & van Heuven 1984; recordings of Soderberg & Olson 2008',[['i',[298,2210],0,8,15,118,0,1,0],['ɪ',[416,2141],2,8,16,125,2,4,0],['e',[461,2028],0,-2,11,123,0,0,0],['ɛ',[548,1789],3,1,16,107,2,3,0],['a',[748,1363],5,-2,9,76,4,6,0],['ə',[450,1505],2,6,15,99,0,4,0],['o',[526,884],3,3,14,70,11,0,3],['ɔ',[550,1055],4,5,12,81,10,5,2],['u',[348,806],1,4,14,76,1,5,3],['ʊ',[415,1052],3,7,13,94,4,9,2]]);
-  return {MODEL,HOLD,indonesian,mohawk,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  // Vietnamese of Hanoi: the mean of two men (Han 1968, Tables 1 and 5). a and aː share a posture, since the men disagree on which is lower. See docs/vowels.md.
+  const vietnamese=from('Han 1968',[['i',[328,2289],1,7,16,118,0,0,0],['e',[561,1993],2,3,10,123,1,1,0],['ɛ',[659,1950],5,-2,16,111,2,0,0],['aː',[850,1442],6,-6,6,69,0,2,0],['ə',[696,1402],6,6,11,70,0,4,0],['əː',[588,1290],3,2,13,79,2,2,0],['ɨ',[456,1360],0,-1,15,94,2,1,0],['ɔ',[668,1059],3,-10,12,74,0,0,2],['o',[546,1023],3,-3,13,81,3,3,3],['u',[328,829],0,0,16,89,1,1,3]]);
+  return {MODEL,HOLD,vietnamese,indonesian,mohawk,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

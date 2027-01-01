@@ -43,6 +43,8 @@ const WeWords={
   th:{name:'Thai',words:[["เรา","ɾaw˧","We, or I"],["พวกเรา","pʰua̯k̚˥˩.ɾaw˧","Always plural"]],
     note:"*เรา* can also mean “I” in casual speech. *พวกเรา* is always plural.",source:["Wikipedia, Thai language","https://en.wikipedia.org/wiki/Thai_language"]},
   tr:{name:'Turkish',words:[["biz","biz"]]},
+  vi:{name:'Vietnamese',words:[["chúng ta","t͡ɕuŋ͡m˧˦.taː˧","You included"],["chúng tôi","t͡ɕuŋ͡m˧˦.toj˧","Not you"]],
+    note:"These tell whether you are included.",source:["Wikipedia, Clusivity","https://en.wikipedia.org/wiki/Clusivity"]},
   xh:{name:'Xhosa',words:[["thina","tʰiː.na"]]},
   yo:{name:'Yoruba',words:[["àwa","à.wā","Strong"],["a","ā","Before a verb"]],
     note:"*Àwa* is the strong form and can stand alone. *A* comes before a verb."}
