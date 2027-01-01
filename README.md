@@ -96,6 +96,7 @@ DANCE is independent of TaDA and Haskins Laboratories. It contains no TaDA code 
 | `embed` | “We” in every language, as a small page to [put in a blog post](docs/embedding.md) |
 | `audio` | Sound synthesis, and the rules that turn air pressure into noise and voicing |
 | `vtl` | The acoustic core of [VocalTractLab](docs/vocaltractlab.md), one of the three voices, with its source and build script |
+| `publish` | Makes the published copy of the site. Write `?v=auto` after the address of every script and style sheet, and it fills in the version |
 | `tests` | Checks that cover more than one folder |
 | `validation` | The speaker test and its results. The recordings are not included |
 | `docs` | Equations, assumptions, sources, and limits |

@@ -26,12 +26,12 @@ const PavaneVoice=(()=>{
   }
   // On the page itself, which already has audio/engine.js and engine/airflow.js.
   const load=()=>model??=new Promise((yes,no)=>{
-    const s=document.createElement('script');s.src=new URL('pavane.js?v=three-1',here);s.onload=yes;
+    const s=document.createElement('script');s.src=new URL('pavane.js?v=auto',here);s.onload=yes;
     s.onerror=()=>{s.remove();model=undefined;no(Error('This voice could not be loaded'))};document.head.append(s);
   });
   const render=(x,who)=>load().then(()=>PavaneModel.render(x,{speaker:who}));
   function start(){
-    const w=new Worker(new URL('pavane-worker.js?v=three-1',here));
+    const w=new Worker(new URL('pavane-worker.js?v=auto',here));
     w.onmessage=({data:{id,pcm,error}})=>{const job=asked.get(id);if(!job)return;asked.delete(id);if(pcm)job.yes(pcm);else job.no(Error(error))};
     w.onerror=w.onmessageerror=()=>{lost=true;w.terminate();worker=null;for(const job of asked.values())render(job.x,job.who).then(job.yes,job.no);asked.clear()};
     return w;
