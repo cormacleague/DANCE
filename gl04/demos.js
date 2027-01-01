@@ -113,6 +113,13 @@ const Demos={
     ['ttanj','Spine','It means “spine.” The mouth stays shut for the long [tː] nearly twice as long as a short one. Compare *tanh*, corncob.'],
     ['yoój','Forehead','It means “forehead.” The tone starts high and rises. Compare *yòoj*.'],
     ['yòoj','Light','It means “light,” an adjective. The tone starts low and rises.']],
+  arn:[
+    ['mapudungun','The language','It is the name of the language. The stress is on the last syllable, because a consonant closes it. *D* is [θ], as in English “thin.”'],
+    ['füt\'a','Husband','It means “husband.” The apostrophe marks a [t̪] with the tongue tip between the teeth. Compare *füta*.'],
+    ['füta','Elderly person','It means “elderly person.” The [t] is made behind the teeth. Compare *füt\'a*.'],
+    ['trawa','Skin','It means “skin.” *Tr* is [ʈ͡ʂ], a “ch” with the tongue tip drawn back.'],
+    ['kagül\'','Phlegm','It means “phlegm.” *Ü* is [ɘ], a vowel in the middle of the mouth, and the word ends in an [l̪] with the tongue at the teeth.'],
+    ['elün','Leave','It means “leave.” Compare *elun*, give, which has [ʊ] instead.']],
   yuw:[
     ['yaarop','Moon','It means “moon” and “month.” The first vowel is long, [ˈjaː], and takes the stress. The last [p̚] closes without a puff.'],
     ['bot','Pig','It means “pig.” The vowel is the open [ɔ], and it is short. Compare *bööt*.'],

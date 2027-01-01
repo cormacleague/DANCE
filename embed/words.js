@@ -34,6 +34,7 @@ const WeWords={
     note:"*저희* is humble. It is used when speaking to someone older or of higher status.",source:["Wikipedia, Korean pronouns","https://en.wikipedia.org/wiki/Korean_pronouns"]},
   mi:{name:'Māori',words:[["tātou","ˈtaː.tou̯","All of us, you included"],["mātou","ˈmaː.tou̯","All of us, but not you"],["tāua","ˈtaːu̯.a","You and I"],["māua","ˈmaːu̯.a","Two of us, but not you"]],
     note:"These tell whether you are included, and whether we are two or more than two.",source:["Wikipedia, Māori language","https://en.wikipedia.org/wiki/M%C4%81ori_language"]},
+  arn:{name:'Mapudungun',words:[["iñchiñ","ɪɲˈt͡ʃɪɲ"]]},
   moh:{name:'Mohawk',words:[["í:’i","ˈǐː.ʔi"]]},
   nv:{name:'Navajo',words:[["nihí","nɪ̀.hɪ́"]]},
   yuw:{name:'Nungon',words:[["non","nɔn"]]},

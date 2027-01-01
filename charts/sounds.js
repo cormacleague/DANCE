@@ -44,7 +44,7 @@ const ChartSounds=(()=>{
   }
   const LENGTHS=['Short','Long','Overlong'];
   // The open vowel of a language, to stand around its consonants, and the tone it has there.
-  const around=sounds=>['a','ɑ','aː','ɑː'].map(s=>sounds.v.find(x=>x[0]===s)).find(Boolean)[0].replace('ː','');
+  const around=sounds=>['a','ɑ','aː','ɑː','ɐ'].map(s=>sounds.v.find(x=>x[0]===s)).find(Boolean)[0].replace('ː','');
   const LEVEL={trq:[3],zh:[3,3],th:[3],vi:[3],yo:'M',nv:'L'};
   const syllable=(lang,onset,nucleus,coda,more)=>({onset,nucleus,coda,stress:0,...(LEVEL[lang]&&{tone:LEVEL[lang]}),...more});
   // The syllables that show one sound: a vowel alone, a consonant between two vowels or after one, a tone on a long vowel.

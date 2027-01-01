@@ -202,6 +202,9 @@ const Vowels=(()=>{
   const armenian=from('Seyfarth and others 2024, three men',[['i',[290,2240],0,6,15,120,0,1,0],['e',[430,1790],0,-8,14,122,1,0,0],['ə',[460,1440],1,0,15,92,0,1,0],['ɑ',[570,1210],4,3,14,69,2,1,0],['o',[420,1020],3,4,15,96,0,6,3],['u',[320,950],-2,-1,13,72,0,3,1]]);
   // Itunyoso Triqui, from the means of three men (DiCanio 2010, Figure 3, read by eye in bark). The middle one is only nasal there, [ə̃].
   const triqui=from('DiCanio 2010, three men, read by eye',[['i',[310,2410],1,8,16,120,0,0,0],['e',[430,2150],0,5,11,122,0,0,0],['ə',[390,1620],0,3,15,101,0,1,0],['a',[740,1670],4,-4,2,100,1,4,0],['o',[420,940],1,5,15,92,11,4,2],['u',[290,980],-2,-4,12,82,10,3,1]]);
-  return {MODEL,HOLD,triqui,armenian,kabardian,nungon,tagalog,hadza,pitjantjatjara,kazakh,danish,greenlandic,vietnamese,indonesian,mohawk,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  // Mapudungun of Isla Huapi, from the means of nine speakers (Sadowsky and others 2013, Figure 10, read by eye). With \u031d: without stress.
+  const mapudungun=from('Sadowsky and others 2013, nine speakers, read by eye',[['ɪ',[330,1870],0,-1,16,109,0,1,0],['e',[370,1760],1,5,16,108,0,3,0],['ɐ',[470,1420],2,5,15,94,1,3,0],['ɘ',[360,1450],1,7,16,98,0,3,0],['o',[370,1090],0,-7,12,91,7,5,2],['ʊ',[340,1100],-1,6,11,81,0,3,2],
+    ['ɪ\u031d',[320,1810],0,5,16,105,0,0,0],['e\u031d',[350,1700],0,7,16,103,1,0,0],['ɐ\u031d',[450,1440],1,8,15,98,3,2,0],['ɘ\u031d',[340,1440],0,6,16,95,1,0,0],['o\u031d',[360,1110],-1,8,11,88,4,2,2],['ʊ\u031d',[330,1170],2,-1,9,83,3,8,3]]);
+  return {MODEL,HOLD,mapudungun,triqui,armenian,kabardian,nungon,tagalog,hadza,pitjantjatjara,kazakh,danish,greenlandic,vietnamese,indonesian,mohawk,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

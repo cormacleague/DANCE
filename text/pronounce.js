@@ -6,7 +6,7 @@ const Pronounce=(()=>{
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
   // Prenasalized stops, stops with slack voice, implosives and clicks. ᵐb is one closure whose first part is nasal.
   const clicks=['ǀ','ǃ','ǁ'].flatMap(c=>['ŋ\u030a͡'+c+'ˀ','ᵑk͡'+c+'ʼ','k͡'+c+'ʰ','k͡'+c,'ɡ͡'+c+'ʱ','ŋ͡'+c+'ʱ','ŋ͡'+c,c]);
-  const consonants=[...clicks,'ɕː','ɫ','kʲʼ','qʷʰ','qʷʼ','ʔʷ','fʼ','ʃʼ','ɬʼ','xʷ','ɣʷ','kʷʰ','kʷʼ','ᵑɡʷ','ŋʷ','ᵐpʰ','ⁿtʰ','ᵑkʰ','ⁿt͡sʰ','ⁿt͡ʃʰ','ⁿd͡z','kʷ','ɡʷ','qʷ','χʷ','ʁʷ','zˤ','ʒˤ','ɾˤ','rˤ',...['p','b','t','d','k','ɡ','m','n','f','v','s','z','x','ɣ','l','r'].map(c=>c+'ʲ'),'ᵐpʼ','ᵐb','ⁿt͡sʼ','ⁿt͡ʃʼ','ⁿt͡ɬʼ','ⁿtʼ','ⁿd͡ʒ','ⁿd͡ɮ','ⁿd','ⁿz','ᶮcʼ','ᶮɟ','ᵑkʼ','ᵑɡ','ᶬv','d͡ʒʱ','bʱ','dʱ','ɡʱ','ɟʱ','qʰ','p͡f','k͡p','ɡ͡b','t͡sʼ','t͡ʃʼ','t͡ɬʼ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡ɬʰ','t͡ɬ','d͡ɮ','β̞','ð̞','ɣ̞','ɰ̃','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡ɕʰ','tˤ','dˤ','sˤ','ðˤ','lˤ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','t͡ɕ','d͡ʑ','t̪ʰ','d̪ʱ','ʈʰ','ɖʱ','ɽʱ','t̪','d̪','ʈ','ɖ','ɳ','ɽ','ɭ','ɻ','pʰ','tʰ','kʰ','cʰ',...'ɓɗʄɠpbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟɕʑɴʔʋqɬɮ'];
+  const consonants=[...clicks,'n̪','l̪','ɕː','ɫ','kʲʼ','qʷʰ','qʷʼ','ʔʷ','fʼ','ʃʼ','ɬʼ','xʷ','ɣʷ','kʷʰ','kʷʼ','ᵑɡʷ','ŋʷ','ᵐpʰ','ⁿtʰ','ᵑkʰ','ⁿt͡sʰ','ⁿt͡ʃʰ','ⁿd͡z','kʷ','ɡʷ','qʷ','χʷ','ʁʷ','zˤ','ʒˤ','ɾˤ','rˤ',...['p','b','t','d','k','ɡ','m','n','f','v','s','z','x','ɣ','l','r'].map(c=>c+'ʲ'),'ᵐpʼ','ᵐb','ⁿt͡sʼ','ⁿt͡ʃʼ','ⁿt͡ɬʼ','ⁿtʼ','ⁿd͡ʒ','ⁿd͡ɮ','ⁿd','ⁿz','ᶮcʼ','ᶮɟ','ᵑkʼ','ᵑɡ','ᶬv','d͡ʒʱ','bʱ','dʱ','ɡʱ','ɟʱ','qʰ','p͡f','k͡p','ɡ͡b','t͡sʼ','t͡ʃʼ','t͡ɬʼ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡ɬʰ','t͡ɬ','d͡ɮ','β̞','ð̞','ɣ̞','ɰ̃','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡ɕʰ','tˤ','dˤ','sˤ','ðˤ','lˤ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','t͡ɕ','d͡ʑ','t̪ʰ','d̪ʱ','ʈʰ','ɖʱ','ɽʱ','t̪','d̪','ʈ','ɖ','ɳ','ɽ','ɭ','ɻ','pʰ','tʰ','kʰ','cʰ',...'ɓɗʄɠpbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟɕʑɴʔʋqɬɮ'];
   // Written without a mark, these count as one vowel that glides. Any vowel can also carry the mark ̯ on its second part.
   const pairs=['aɪ','aʊ','ɔɪ','eɪ','oʊ'], GLIDE='\u032f', NASAL='\u0303', QUIET='\u0325', LONG='ː', DROP='ꜜ';
   // Tense and unreleased consonants, and consonants that serve as a vowel. Tone letters run from 1, low, to 5, high.
@@ -69,7 +69,7 @@ const Pronounce=(()=>{
     // Nungon: one consonant. Only words that imitate a sound begin with k or b and ɾ.
     if(lang==='yuw')return s.length<2||s.length===2&&!more&&/^(kʰ|b)$/.test(list[0])&&s[1]==='ɾ';
     if(lang==='trq')return s.length<2||s.length===2&&/^[sʃɾ]$/.test(s[0])&&!/^[jsʃɾ]$/.test(s[1])||s.length===2&&s[1]==='j';
-    if(lang==='kk'||lang==='pjt'||lang==='hts'||lang==='kbd')return s.length<2; // In Kabardian longer groups begin only words (ours).
+    if(lang==='arn'||lang==='kk'||lang==='pjt'||lang==='hts'||lang==='kbd')return s.length<2; // In Kabardian longer groups begin only words (ours).
     if(lang==='hy')return s.length<2||s.length===2&&s[1]==='j';
     if(lang==='fr')s=s.map(c=>c==='χ'?'ʁ':c);
     if(lang==='el'&&s.length>1){
@@ -828,6 +828,23 @@ const Pronounce=(()=>{
       list[last.long||last.coda.length?stem.length-1:Math.max(0,stem.length-2)].stress=1;
     }
     return [write(list)];
+  }
+  // --- Mapudungun ----------------------------------------------------------------------------------------------
+  // The spelling of Zúñiga (2001), with sh, as in Sadowsky and others (2013). Stress: on a last closed syllable, else on the one before. See docs/text.md.
+  const MAPU={tr:'ʈ͡ʂ',ch:'t͡ʃ',sh:'ʃ',ng:'ŋ',lh:'ʎ',"t'":'t̪',"n'":'n̪',"l'":'l̪',p:'p',t:'t',k:'k',m:'m',n:'n','ñ':'ɲ',f:'f',d:'θ',s:'s',r:'ʐ',g:'ɣ',l:'l',y:'j',w:'w'},
+    MAPU_VOWELS={i:'ɪ',e:'e',a:'ɐ',o:'o',u:'ʊ','ü':'ɘ'};
+  function mapudungun(word){
+    const w=word.trim().toLowerCase().normalize('NFD').replace(/[’‘ʼ`´]/g,"'").replace(/n\u0303/g,'ñ').replace(/u(\u0301?)\u0308(\u0301?)/g,'ü$1$2').replace(/[-!?.]/g,''),out=[];
+    for(let s=w;s;){
+      const m=/^(?:([aeiouü])(\u0301?)|tr|ch|sh|ng|lh|[tnl]'|[ptkmnñfdsrglyw])/.exec(s);
+      if(!m)fail('“'+s.match(/^.\p{M}*/u)[0]+'” does not fit Mapudungun spelling here');
+      out.push(m[1]?{s:MAPU_VOWELS[m[1]],...(m[2]&&{stress:1})}:{s:MAPU[m[0]]});s=s.slice(m[0].length);
+    }
+    const list=syllables(out,'arn'),n=list.length;
+    if(list.some((y,k)=>y.onset.length>1||y.coda.length>1||/^(p|t̪?|k|t͡ʃ|ʈ͡ʂ)$/.test(y.coda[0]??'')))fail('A Mapudungun syllable has at most one consonant before its vowel and one after it, and p t k ch tr only before');
+    if(n===1||list.some(y=>y.stress))return [write(list)];
+    const at=k=>write(list.map((y,j)=>({...y,stress:+(j===k)})));
+    return list[n-1].coda.length?[at(n-1)]:n===2?[at(0),at(1)]:[at(n-2)];
   }
   // --- Triqui --------------------------------------------------------------------------------------------------
   // Itunyoso Triqui, in the spelling of DiCanio & Cruz Martínez, as shown in DiCanio (2010). See docs/text.md.
@@ -2271,6 +2288,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {triqui,armenian,armenianSounds,kabardian,nungon,tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {mapudungun,triqui,armenian,armenianSounds,kabardian,nungon,tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

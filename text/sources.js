@@ -159,6 +159,12 @@ const LanguageSources=(()=>{
       ['Lengths','Consonants are means of eight speakers, and vowels of six ([DiCanio 2010](https://doi.org/10.1017/S0025100310000034) and [DiCanio 2008](https://www.acsu.buffalo.edu/~cdicanio/pdfs/DiCanio_dissertation_papersaver.pdf)).'],
       ['Tones','Means of six speakers, read by eye from the plots in [DiCanio 2008](https://www.acsu.buffalo.edu/~cdicanio/pdfs/DiCanio_dissertation_papersaver.pdf).']],
       ours:'The length of [s], [ʃ], [l], [j], and [ɾ], how long *h* and the glottal stop take, and where creaky voice starts.'},
+    arn:{voice:'Mapudungun of Isla Huapi, by Lake Ranco in Chile.',rows:[
+      ['Sounds and spelling','Spelling rules, written by us after [Sadowsky and others 2013](https://doi.org/10.1017/S0025100312000369).'],
+      ['Vowels','Four women and five men, read by eye from a plot in the same paper.'],
+      ['Stress','Listeners judged where it falls in [Molineaux 2017](https://doi.org/10.1177/0023830916628899).'],
+      ['Lengths and pitch','Four words of one man, read by eye from Figure 1 of [Molineaux 2017](https://doi.org/10.1177/0023830916628899).']],
+      ours:'The length of sounds that are not in the four words, the breath of [p t], and the hiss of [t͡ʃ ʈ͡ʂ].'},
     yuw:{voice:'Nungon of the village of Towet, in the Uruwa valley of Papua New Guinea.',rows:[
       ['Sounds and stress','Spelling rules, written by us from the grammar of [Sarvasy 2014](https://doi.org/10.25903/7d6p-6746). Words with stress elsewhere are in a list taken from it.'],
       ['Vowels','Two men telling stories ([Sarvasy and others 2022](https://doi.org/10.3389/fpsyg.2022.805447)).'],

@@ -520,6 +520,21 @@ Six postures serve [typed words](text.md) and are not on the chart. The referenc
 
 [ə] is the vowel of nasal [ə̃] and never stands alone. Nasal [ĩ ũ] use the postures of [i u], because the plot puts them close together. The second resonance of [i] stays 5 percent low. These are fits, not predictions.
 
+## Mapudungun vowels
+
+Twelve postures serve [typed words](text.md) and are not on the chart: six for stressed syllables and six for the others. The references are means of four women and five men of Isla Huapi, read by eye from a plot (Sadowsky and others ([2013](https://doi.org/10.1017/S0025100312000369)), Figure 10) and rounded to 10 Hz. The paper adjusted for the size of each speaker and gave one scale for all.
+
+| Vowel | Stressed, Hz | Without stress, Hz |
+| --- | --- | --- |
+| ɪ | 330, 1870 | 320, 1810 |
+| e | 370, 1760 | 350, 1700 |
+| ɐ | 470, 1420 | 450, 1440 |
+| ɘ | 360, 1450 | 340, 1440 |
+| o | 370, 1090 | 360, 1110 |
+| ʊ | 340, 1100 | 330, 1170 |
+
+All twelve land within 1 percent. The vowels are close together, and much closer than in most languages here. The paper writes the vowels without stress with symbols of their own, such as [ɨ] for [ɘ]. We write one symbol for both, and the posture changes with the stress. A word of one syllable has the stressed ones. These are fits, not predictions.
+
 ## Nungon vowels
 
 Six postures serve [typed words](text.md) and are not on the chart. The references are the means of two men telling stories (Sarvasy, Li, Elvin & Escudero [2022](https://doi.org/10.3389/fpsyg.2022.805447), Table 6), over all places in a word and over short and long vowels together. Vowels beside a nasal were left out there.

@@ -139,6 +139,7 @@ const languages={
   hy:{name:'Armenian',from:'from Armenian spelling, in the pronunciation of Yerevan, with exceptions from Wiktionary.',
     file:'../text/armenian.js?v=auto',optional:true,words:()=>typeof ArmenianWords==='undefined'?null:ArmenianWords,look:(w,d)=>Pronounce.armenian(w,d)},
   trq:{name:'Triqui',from:'from Triqui spelling, as in San Martín Itunyoso. A grave accent can stand for two tones.',look:w=>Pronounce.triqui(w)},
+  arn:{name:'Mapudungun',from:'from Mapudungun spelling. In words of two syllables that end in a vowel, you can choose the stress.',look:w=>Pronounce.mapudungun(w)},
   yuw:{name:'Nungon',from:'from Nungon spelling, as in the village of Towet. An accent shows stress where you want to choose it.',look:w=>Pronounce.nungon(w)},
   nv:{name:'Navajo',from:'from Navajo (Diné Bizaad) spelling.',look:w=>Pronounce.navajo(w)},
   ka:{name:'Georgian',from:'from Georgian spelling.',look:w=>Pronounce.georgian(w)},

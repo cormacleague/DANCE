@@ -194,7 +194,7 @@ const TractLink=(()=>{
   const CURL=.95, NEAR=.6, SOFT=.5, SOFT_PARTS={S2_dental:'dental',S2_velar:'velar'}, soft={'β̞':'b','ð̞':'d','ɣ̞':'ɡ'}, FIRM=Object.fromEntries(['alveolar','velar'].map(k=>{
     const open=gapFor(places[k].at,VOICED,0);return [k,1+(open+SOFT)/(open-LIGHT)]})); // The same target for the parts of a full stop.
   const stops={t:'alveolar',d:'alveolar',n:'alveolar',k:'velar','ɡ':'velar','ŋ':'velar','ɲ':'palatal',c:'palatal','ɟ':'palatal','ɴ':'uvular',q:'uvular',
-    't̪':'dental','d̪':'dental','ʈ':'retroflex','ɖ':'retroflex','ɳ':'retroflex'}; // Hindi. Places as in the consonant chart.
+    't̪':'dental','d̪':'dental','ʈ':'retroflex','ɖ':'retroflex','ɳ':'retroflex','n̪':'dental'}; // Hindi, and the dental nasal of Mapudungun. Places as in the consonant chart.
   const twofold={'k͡p':'k','ɡ͡b':'ɡ','ŋ͡m':'ŋ'}, AHEAD=20, FORWARD='\u031f', AHEAD_OF={place:110,front:0}; // The 20 ms is ours.
   const glides={
     'ɹ':{jaw:0,root:-10,body:10,place:72,front:0,tip:14,blade:136,lip:4,extension:3},
@@ -206,6 +206,7 @@ const TractLink=(()=>{
     'ɥ':{jaw:0,root:1,body:15,place:126,front:0,tip:0,blade:137,lip:5,extension:3},
     'ʎ':{root:1,body:14,place:122,front:0,extension:0},
     // Russian hard and soft l. Both close at the teeth ridge (ours).
+    'l̪':{root:7,body:16,place:97,front:5,extension:0}, // Mapudungun: [l] with the tip at the teeth.
     'ɫ':{root:-4,body:13,place:80,front:8,extension:0},
     'lʲ':{root:1,body:14,place:122,front:0,extension:0}
   };
@@ -271,7 +272,7 @@ const TractLink=(()=>{
       return [part(id,'close','S'+(+voiced)+'_'+place,2,on,off),...pulls(id,{place},on,off)];
     }
     if(symbol in glides)return [...Object.entries(glides[symbol]).map(([k,x])=>part(id,k,taskOf(k),toPart(k,x),on,off,HOLD,40)),
-      ...(/^[lɫʎ]/.test(symbol)?[part(id,'close',symbol==='ʎ'?'S1_postalveolar':'S1_lateral',2,on,off),part(id,'side',BESIDE,1,on,off,1,100)]:[])];
+      ...(/^[lɫʎ]/.test(symbol)?[part(id,'close',symbol==='ʎ'?'S1_postalveolar':symbol==='l̪'?'S1_dental':'S1_lateral',2,on,off),part(id,'side',BESIDE,1,on,off,1,100)]:[])];
     // A flap is a tap made where [ʈ] is, with the tip curled back.
     if(symbol==='ɽ')return [part(id,'close','S1_retroflex',2.4,on,off,1,SWIFT),...pulls(id,{place:'retroflex'},on,off)];
     // [ɭ] closes where [ʈ] does, with the sides open, and its jaw stays with the vowel. In [ɻ] the tip only nears that place (how near is ours).
@@ -298,7 +299,7 @@ const TractLink=(()=>{
   // The larynx of an implosive: pressed folds, and a drop that starts late, as in the consonant chart.
   const implode=(id,on,long)=>[{...part(id,'','GLW',PRESSED,on,on+long),id},{...part(id,'larynx','LARYNX',DROP,on+20,on+long+20,1,25)}];
   // Every sound a score can hold. Saved files name a sound by its place in this list, so new ones go at the end.
-  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol),'ʔ','ʋ','q','tˤ','dˤ','sˤ','ðˤ','lˤ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡sʼ','t͡ʃʼ','t͡ɬʼ','k͡p','ɡ͡b','ɓ','ɗ','ʄ','ɠ','ǀ','ǃ','ǁ','ɫ',...[...'pbmfvtdnszrlkɡx'].map(s=>s+SOFT_SIGN),'t̪','d̪','ʈ','ɖ','ɳ','ɽ','zˤ','ʒˤ','ɾˤ','rˤ','kʷ','ɡʷ','qʷ','χʷ','ʁʷ','ŋ͡m','k̟','ŋ̟','ɭ','ɻ','ŋʷ','xʷ','ɣʷ','ʔʷ'];
+  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol),'ʔ','ʋ','q','tˤ','dˤ','sˤ','ðˤ','lˤ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡sʼ','t͡ʃʼ','t͡ɬʼ','k͡p','ɡ͡b','ɓ','ɗ','ʄ','ɠ','ǀ','ǃ','ǁ','ɫ',...[...'pbmfvtdnszrlkɡx'].map(s=>s+SOFT_SIGN),'t̪','d̪','ʈ','ɖ','ɳ','ɽ','zˤ','ʒˤ','ɾˤ','rˤ','kʷ','ɡʷ','qʷ','χʷ','ʁʷ','ŋ͡m','k̟','ŋ̟','ɭ','ɻ','ŋʷ','xʷ','ɣʷ','ʔʷ','n̪','l̪'];
   // Add pitch to a score that has none.
   function withPitch(score){
     const s=structuredClone(score);
