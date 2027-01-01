@@ -399,6 +399,12 @@ Two consonants pull against their shared vowel and settle 79° (110 ms) apart, w
 
 **Length, before stress.** Stops and nasals last 111 ms, as in *pie*, or 125 for unaspirated /p t k/. Fricatives last 150 ms, affricates 190, /l ʎ/ 110, /ʁ χ/ 100, /ɹ j w ɥ/ 120, the trill 130, and the tap 50 (all *ours*). A vowel lasts until the next one begins. The last one lasts at least 170 ms after the consonants before it (*ours*). Words can last up to 3 s.
 
+**Short fricatives move faster.** Many of the languages with measured vowels hold a fricative for only 80 ms. That number is *ours*, chosen with Turkish and Finnish, and no study stands behind it. Others are near it: 85 in Polish [ʂ ɕ], 90 in Russian, 92 in Hindi *s*, 99 in Japanese *s*, and 114 in syllables without stress. At the usual stiffness of 50 rad/s a gesture of 80 ms covers 86% of its way, and one of 150 ms 99%. The last part matters most, so the opening stayed at 65 mm² in Swahili [a.sa], 52 in Polish, and 34 in Italian [a.ʃa], against 13 in English [a.sa]. That is too wide for much hiss.
+
+The others stopped short in the same way: Swahili [a.fa] stayed 62 mm² open.
+
+So the slit of a fricative now forms faster the shorter it is: stiffness = 50 × 150 / length, and never below 50. Length is counted after stress and phrasing. 80 ms gives 94 rad/s. Every fricative then gets as far as one of 150 ms. The three sibilants above open to 15, 14 and 12 mm², and [a.fa] to 14. Voiced ones keep their voice throughout. No length changes, and fricatives of 150 ms or more move as before. The rule is *ours*. That short fricatives reach their target is what we want from the model, and no measured speed stands behind it. Left out are [ɬ ɮ], which keep the tip in contact, [ʋ], which should not hiss, and affricates, which already move at 100 rad/s. `node tests/fricatives.cjs` checks this.
+
 ## 3. Stress
 
 Two changes, both from the framework DANCE already uses. [Saltzman et al. (2008)](https://www.isca-archive.org/speechprosody_2008/saltzman08_speechprosody.pdf) describe *modulation gestures* that change the rate of time or the size of movements in part of an utterance.

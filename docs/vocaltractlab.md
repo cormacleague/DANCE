@@ -50,4 +50,4 @@ One fixed gain serves every sound, followed by the same soft limiter and 10 ms e
 - Only the vocal tract page has this voice. The movement viewer on that page, and all other pages, use Pink Trombone.
 - It takes about half as long as the sound lasts on the machine used for development. Phones have not been measured. A page opened from a folder has no worker, so it stands still meanwhile.
 - Neither voice is evidence for the other. They share the areas, the timing and the pressure of the lungs.
-- Where a score leaves a fricative too wide, this voice makes little hiss, because it follows the area strictly.
+- Where a score leaves a fricative too wide, this voice makes little hiss, because it follows the area strictly. Typed words with short fricatives no longer do so, because [these now move faster](text.md#2-timing).
