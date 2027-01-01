@@ -102,6 +102,8 @@ A voiced, nasal, breathy, or ejective click is the same movement with other gest
 
 The raised jaw would close the lips of a rounded vowel, and the click would sound behind them. So the lips then move to keep the opening that the vowel has with its own jaw, as in the consonant chart. This is *ours*. In the same way, the nose shuts at once when an ejective follows a nasal, as in *amkela*, because pressure cannot build while it is open.
 
+**Correction, 2027-01-01.** The same now holds for every stop and affricate without voice after a nasal, as in *winter*, *think*, or Italian *tanto*. Before, the nose was often still open when the mouth opened, so the pressure leaked away. We looked at 178 such words in 21 languages: in 106 the nose was open by more than 5 mm² at the release, and now in 11. In those the nose already opens for another nasal that comes right after. Also, the lips of an unstressed syllable in a phrase now shut faster, because the [m] of *me* in *Mi mamá me mima* stopped at 10 mm². That speed is *ours*.
+
 ## Editing the score
 
 The page turns the word's coupling graph into a score, and edits change that score. Drag a gesture to move it, or drag its right edge to resize it. Both snap to 5 ms. The arrow keys move the selected gesture by 5 ms, and Shift with an arrow key resizes it. Target and stiffness are typed in. Every edit runs the full engine again, so blending and jaw sharing apply as they do in the original word.
