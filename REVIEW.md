@@ -18,6 +18,7 @@ For each finding, give the file and section, how to reproduce it, what you expec
 
 This is where help is needed most. No language user or expert has judged any sound in DANCE.
 
+- If you know one of the languages, start on the [feedback page](http://dance.cormacleague.com/feedback/). It plays words without showing them and writes the report for you. [How it works](docs/feedback.md)
 - Have someone play sounds from the [vowel](http://dance.cormacleague.com/gl08/) and [consonant](http://dance.cormacleague.com/gl09/) charts while you look away. Write down what you hear before you check.
 - Report which symbols sound wrong and what they sound like instead. Name your headphones or speakers and the languages you speak.
 - Compare your list with [how far we trust each group](docs/consonants.md). Which rating is too generous?
