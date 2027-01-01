@@ -11,7 +11,7 @@
     const r=TractRun.open(TractRun.pack(TractRun.build(graph)),graph);runs.set(key,r);if(runs.size>12)runs.delete(runs.keys().next().value);return r;
   }
   const sound=soundPanel({lab:'charts',comparison:()=>now?'In “'+now.item[1]+'”':'In a word',note:'Voicing and noise follow estimated air pressure. No listener has judged the sounds.',
-    render(other,hz){const r=run(other?'word':'sound');return DanceAudio.render(r.areas(),r.tune?Array.from(r.tune,st=>hz*2**(st/12)):hz,r.air.flow)}});
+    render(other,hz){const r=run(other?'word':'sound');return DanceAudio.render(r.areas(),DanceFlow.pitch(hz,r.tune,r.air.flow.creak),r.air.flow)}});
   const mark=()=>{for(const b of document.querySelectorAll('[data-sound]'))b.setAttribute('aria-pressed',!!now&&b.dataset.sound===now.kind+now.base)};
   const buttons=new Map();
   function button(kind,base,items,label,name){

@@ -165,7 +165,7 @@ The rise of about 3.5 and the end 4.5 below the start also follow that contour, 
 - **No downward drift** through a word, and no effect of consonants or vowels on pitch.
 - **Voice quality does not change** with pitch.
 - **Neighboring tones affect each other** only because pitch takes time to move. Speakers also raise a high tone before a low one.
-- **No creaky voice** in the low Chinese tone, although many speakers have it.
+- **No creaky voice** in the low Chinese tone, although many speakers have it. The model can [creak](creak.md), but only K’iche’ uses it so far.
 - **One accent pattern for Japanese, Tokyo.** Other regions differ.
 - **One melody for stress,** that of a word said alone as a statement.
 

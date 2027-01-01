@@ -4,13 +4,13 @@
 const ScoreEditor=(()=>{
   const STEP=5, SHORTEST=20, LONGEST=3000;
   const L=typeof TractLink!=='undefined'?TractLink:require('./link.js');
-  const names={POSE:'Posture',FRIC:'Consonant',LC:'Lips',TTE:'Tongue tip',TBH:'Tongue height',TBF:'Tongue front',NAS:'Nose',GLW:'Glottis',BREATH:'Breath',LARYNX:'Larynx',PITCH:'Pitch'};
-  const unit=g=>g.task==='PITCH'?' semitones':' mm', signed=x=>(x>0?'+':x<0?'−':'')+Math.abs(x);
+  const names={POSE:'Posture',FRIC:'Consonant',LC:'Lips',TTE:'Tongue tip',TBH:'Tongue height',TBF:'Tongue front',NAS:'Nose',GLW:'Glottis',BREATH:'Breath',LARYNX:'Larynx',CREAK:'Creak',PITCH:'Pitch'};
+  const unit=g=>g.task==='PITCH'?' semitones':g.task==='CREAK'?'':' mm', signed=x=>(x>0?'+':x<0?'−':'')+Math.abs(x);
   // Consonants as gestures: the closing task, its region in the tract, and what the nose or glottis adds.
   const consonants={p:['LC',3,'GLW'],b:['LC',3],m:['LC',3,'NAS'],t:['TTE',2,'GLW'],d:['TTE',2],n:['TTE',2,'NAS'],k:['TBH',1,'GLW'],'ɡ':['TBH',1],'ŋ':['TBH',1,'NAS']};
-  const colors={FRIC:'var(--rose,#953b61)',POSE:'var(--blue,#4c5f9e)',NAS:'var(--accent)',LC:'var(--accent)',TBH:'var(--gold)',TBF:'var(--violet,#7a4a9a)',TTE:'var(--rose,#953b61)',GLW:'var(--mute)',LARYNX:'var(--mute)',PITCH:'var(--violet,#7a4a9a)'};
+  const colors={FRIC:'var(--rose,#953b61)',POSE:'var(--blue,#4c5f9e)',NAS:'var(--accent)',LC:'var(--accent)',TBH:'var(--gold)',TBF:'var(--violet,#7a4a9a)',TTE:'var(--rose,#953b61)',GLW:'var(--mute)',LARYNX:'var(--mute)',CREAK:'var(--gold)',PITCH:'var(--violet,#7a4a9a)'};
   // Displacement limits in mm. Negative values open the lips or move the tongue down or back.
-  const limits={LC:[-6,14],TBH:[-15,26],TBF:[-12,12],TTE:[-15,26],GLW:[-2,12],NAS:[0,20],BREATH:[0,1],LARYNX:[-15,15],PITCH:[-12,12]};
+  const limits={LC:[-6,14],TBH:[-15,26],TBF:[-12,12],TTE:[-15,26],GLW:[-2,12],NAS:[0,20],BREATH:[0,1],LARYNX:[-15,15],CREAK:[0,1],PITCH:[-12,12]};
   const range=(task,target=0)=>{const [a,b]=limits[task]??[-20,20];return [Math.min(a,target),Math.max(b,target)]};
   // An empty score. Its lips and tongue let go faster than in *pie*, and the upper lip moves less: our choices.
   function blank(score){
@@ -104,6 +104,7 @@ const ScoreEditor=(()=>{
       if(isPose(g)){const v=vowelNear(L.readPose(mates(g)));return v?'/'+v.symbol+'/':'posture'}
       if(g.task==='BREATH')return 'breath';
       if(g.task==='PITCH')return signed(g.target);
+      if(g.task==='CREAK')return 'creaky';
       if(/^voiceless\d/.test(g.id))return 'voiceless';
       if(/^nose\d/.test(g.id))return 'open';
       const f=/^(?:fri|air)\d+_(\d+)/.exec(g.id);if(f)return sounds[f[1]]??'fricative';
@@ -185,7 +186,7 @@ const ScoreEditor=(()=>{
       for(const id of ['gTask','gVowel','gOn','gLong','gTarget','gOmega','gCopy','gRemove'])$(id).disabled=off;
       $('gAdd').disabled=$('gWhat').disabled=$('gLength').disabled=!!locked;
       $('gTask').replaceChildren(...score.tasks.filter(t=>!/^(P|S\d)_/.test(t.id)).map(t=>new Option(names[t.id]??t.id,t.id)));
-      $('gUnit').textContent=g?.task==='PITCH'?'semitones':'mm';
+      $('gUnit').textContent=g?.task==='PITCH'?'semitones':g?.task==='CREAK'?'0 to 1':'mm';
       if(g){
         const [lo,hi]=range(g.task,g.target);
         if(posed)$('gVowel').value=vowelOf(L.readPose(mates(g)))?.symbol??'';else if(!whole)$('gTask').value=g.task;
@@ -231,6 +232,7 @@ const ScoreEditor=(()=>{
       commit(snapshot(),()=>{
         if(kind!=='g:'||!score.tasks.some(x=>x.id===what))score=L.extend(score);
         if(what==='PITCH')score=L.withPitch(score);
+        if(what==='CREAK')score=L.withCreak(score);
         if(what==='LARYNX'||what.endsWith('ʼ')||what in L.implosives)score=L.withLarynx(score);
         // Make room at the end, so a late addition keeps its place.
         score.duration_ms=Math.min(LONGEST,Math.max(last(),t+long+150));
@@ -275,6 +277,7 @@ const ScoreEditor=(()=>{
           if(what in L.implosives)for(const e of L.implode('air'+n+'_'+sounds.indexOf(what),0,long))Object.assign(push(e.task,e.target,g.on+e.on,e.off-e.on,e.id),{omega:e.omega});
           if(/^(ɲ|ɳ|ɴ|[mn]ʲ)$/.test(what))push('NAS',10,g.on-50,long+100);
         }else if(what==='PITCH'){g=push(what,4,t,300);g.omega=L.PITCH.omega}
+        else if(what==='CREAK'){g=push(what,1,t,200);g.omega=L.CREAK.omega}
         else g=push(what,{LC:13,GLW:8,NAS:10}[what]??8,t,100);
         pick=score.gestures.indexOf(g);
       });

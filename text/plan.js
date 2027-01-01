@@ -183,8 +183,9 @@ const WordPlan=(()=>{
   // `gap`: from the end of one consonant to the start of the next (ours). `apart` when the mouth opens between them, `joined` when it does not, and `shut` when one closure goes on into the next, as from n to t.
   // Stops at the lips, the soft palate and the uvula are held 25 and 14 ms longer, because they close more slowly in this tract.
   // K'iche'. `caught`: the part of a glottalized vowel before its glottal part, set so that the whole comes to 187 ms. `dip`: how far the folds close in it, and `shut` how far in any other glottal stop (ours).
+  // `creak`: how long before a glottal stop the voice turns creaky, in a glottalized vowel before a voiceless consonant and before a glottal stop that ends the word (ours). See docs/creak.md.
   // `before`: what the next consonant would take from a vowel or add to it, so that the right length sounds.
-  const QUC={caught:99,dip:-.7,shut:-1.2,before:s=>/ʼ$/.test(s)?37:/^p/.test(s)?-20:/^(k|t)/.test(s)?-13:/^q/.test(s)?2:/^[sʃχh]$/.test(s)?28:s==='ʔ'?13:s==='ɾ'?15:0};
+  const QUC={caught:99,dip:-.7,shut:-1.2,creak:[20,60],before:s=>/ʼ$/.test(s)?37:/^p/.test(s)?-20:/^(k|t)/.test(s)?-13:/^q/.test(s)?2:/^[sʃχh]$/.test(s)?28:s==='ʔ'?13:s==='ɾ'?15:0};
   const SHI={stop:[96,200],hiss:[125,225],nose:[85,175],side:[85,165],tap:[50,50],trill:[90,170],glide:[95,160],glottal:[90,150],vowel:[75,60,130],gap:{apart:12,joined:-15,shut:-40,tap:18},
     puff:{t:71,k:71,'kʷ':71,'tˤ':17,q:43,'qʷ':43,p:20},high:3,low:-3};
   const LEAD=150, FINAL=300, FADE=200, HEAD=110;
@@ -341,7 +342,12 @@ const WordPlan=(()=>{
         if(timed&&i===y.coda.length-1&&!last&&(syllables[k+1].onset[0]??'').replace('ʰ','').startsWith(s)){twin=TWICE(lang==='it'?syllables[k+1].onset[0]:s,lang,y.over===2);return}
         const near=y.coda[i+1]??syllables[k+1]?.onset[0]??'',meets=CLOSE.has(lang)&&!last&&isNasal(s)&&(!/^[szʃʒfvçxχhɕʂʐʑɬlrɾjw]/.test(near)||/^[tdʈɖ]͡/.test(near))?MEET:0,hold=timed?heldFor(s,lang)+(y.over===2&&i===y.coda.length-1?OVER:0):0;
         const c=make(s,'coda',end,{...(lang==='quc'&&s==='ʔ'&&{glottis:y.coda[1]?QUC.dip:QUC.shut}),final:k===syllables.length-1&&(y.coda.slice(i).every(voiceless)||lang==='quc'&&s==='ʔ'&&!y.coda[i+1]),hurry:quick(y),...(timed&&{length:hold+meets,...(meets&&{nose:60})})});c.syllable=k;
-        couple(link,c,lag,STRONG,rule);link=lastC=c;const next=y.coda[i+1]??(last?'':syllables[k+1]?.onset[0]),sooner=s==='m'&&next==='p͡f'?JOINED*DEG:0; // The lips do not part between m and p͡f.
+        couple(link,c,lag,STRONG,rule);link=lastC=c;
+        if(lang==='quc'&&s==='ʔ'&&(y.coda[1]?voiceless(y.coda[1]):last)){
+          const early=QUC.creak[+last],long=HOLD(s)+early,z=add('K'+(k+1),'creak','creak',end-early*DEG,[{...single('creak'+(k+1),'CREAK',1,0,long),omega:L.CREAK.omega}],long);
+          z.syllable=k;couple(c,z,-early*DEG,STRONG,'The voice turns creaky before its glottal stop (our value)');
+        }
+        const next=y.coda[i+1]??(last?'':syllables[k+1]?.onset[0]),sooner=s==='m'&&next==='p͡f'?JOINED*DEG:0; // The lips do not part between m and p͡f.
         lag=(c.long-meets)*DEG-OVERLAP*DEG-sooner;rule='Follows the consonant before it (our value)';
         ready=end+(c.long-meets)*DEG-sooner;end+=lag;
       });
@@ -573,12 +579,13 @@ const WordPlan=(()=>{
     // A plain Korean stop after a held one has no breath of its own.
     function voicelessBefore(k){return k>0&&!!syllables[k-1].coda[0]?.endsWith(HELD)}
     const wrap=x=>x-360*Math.round(x/360);
-    const data=(list,duration)=>({schema:P.SCHEMA,model:P.MODEL,title,lead_ms:LEAD,duration_ms:duration,...(tempo?.length&&{tempo}),articulators:[...articulators,...(sung()?[{...L.PITCH.articulator}]:[]),...(raised()?[{...L.LARYNX.articulator}]:[]),...slits(list).map(id=>({id,cost:1,omega:50}))],
-      tasks:[...tasks,...(sung()?[structuredClone(L.PITCH.task)]:[]),...(raised()?[structuredClone(L.LARYNX.task)]:[]),...slits(list).map(id=>({id,map:{[id]:1}}))].filter(t=>t.id!=='NAS'||nodes.some(n=>n.gestures.some(g=>g.task==='NAS'))),
+    const data=(list,duration)=>({schema:P.SCHEMA,model:P.MODEL,title,lead_ms:LEAD,duration_ms:duration,...(tempo?.length&&{tempo}),articulators:[...articulators,...(sung()?[{...L.PITCH.articulator}]:[]),...(raised()?[{...L.LARYNX.articulator}]:[]),...(creaks()?[{...L.CREAK.articulator}]:[]),...slits(list).map(id=>({id,cost:1,omega:50}))],
+      tasks:[...tasks,...(sung()?[structuredClone(L.PITCH.task)]:[]),...(raised()?[structuredClone(L.LARYNX.task)]:[]),...(creaks()?[structuredClone(L.CREAK.task)]:[]),...slits(list).map(id=>({id,map:{[id]:1}}))].filter(t=>t.id!=='NAS'||nodes.some(n=>n.gestures.some(g=>g.task==='NAS'))),
       oscillators:nodes.map(n=>({id:n.id,hz:HZ,start_lag_deg:Math.round(1e4*wrap(n.at))/1e4,
         gestures:n.gestures.map(({on,off,...g})=>({...g,on_deg:on*DEG,off_deg:off*DEG}))})),
       couplings:edges.map(({rule,...e})=>({...e,lag_deg:Math.round(1e6*e.lag_deg)/1e6}))});
     const raised=()=>nodes.some(n=>n.gestures.some(g=>g.task==='LARYNX'));
+    const creaks=()=>nodes.some(n=>n.gestures.some(g=>g.task==='CREAK'));
     const sung=()=>nodes.some(n=>n.role==='tone'&&n.gestures.length);
     const slits=list=>[...new Set(list.flatMap(n=>n.gestures.map(g=>g.task)))].filter(t=>/^S\d_/.test(t));
     // Settle once to learn when each vowel starts. A vowel lasts until the next one takes over.

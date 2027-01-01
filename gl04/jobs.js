@@ -71,7 +71,7 @@ const TractJobs=(()=>{
   let singer,lost=false,calls=0;const asked=new Map();
   function sing(input){
     if(!singer&&!lost&&typeof Worker!=='undefined'&&/^https?:$/.test(location.protocol))try{
-      singer=new Worker('../vtl/worker.js?v=1');
+      singer=new Worker('../vtl/worker.js?v=2');
       singer.onmessage=({data:{id,pcm,error}})=>{const job=asked.get(id);if(!job)return;asked.delete(id);if(pcm)job.yes(pcm);else job.no(Error(error))};
       singer.onerror=singer.onmessageerror=()=>{lost=true;singer.terminate();singer=null;for(const job of asked.values())VtlAudio.render(job.input).then(job.yes,job.no);asked.clear()};
     }catch{lost=true}

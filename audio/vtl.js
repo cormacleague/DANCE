@@ -10,6 +10,7 @@ const VtlAudio=(()=>{
   const TONGUE=1,LIP=3,OTHER=4,LARYNX=20,LIPS=160; // Who narrows the tract, and where along the wall (mm) that changes.
   const LEAD=60; // Time for pressure to build before the sound starts, in ms.
   const GAIN=1.7;  // One level for every sound, so that a held vowel is about as loud as in the other voice.
+  const TIGHT=-.03; // The ends of the folds in full creak, in cm: where they lie when the glottis is shut. See docs/creak.md.
   const ease=(t,a,b)=>{const u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*u*(3-2*u)};
   // Which of our sections make up each of theirs. Neighbours that stay wide throughout are joined, so that no narrowing is
   // blurred. A short tract has wide sections cut in two instead.
@@ -36,12 +37,12 @@ const VtlAudio=(()=>{
   }
   // `areas` in square mm, one list per ms. `walls` is where each section lies along the wall. All else is optional, per ms:
   // glottis (square cm), port (square mm), squeeze (ml/s), effort (0 to 1), wall (ml/cm H2O), sides (-1 to 1),
-  // teeth (what a jet strikes, in mm along the wall), and `holds`, places where the air is kept at a pressure {from, to, first, last, pressure}.
-  function pack({areas,walls,hz,glottis,port,squeeze,effort,wall,sides,teeth,holds=[]}){
+  // teeth (what a jet strikes, in mm along the wall), creak (0 to 1), and `holds`, places where the air is kept at a pressure {from, to, first, last, pressure}.
+  function pack({areas,walls,hz,glottis,port,squeeze,effort,wall,sides,teeth,creak,holds=[]}){
     const count=areas.length,n=areas[0]?.length;
     if(count<2||count>6001||!(n>=36&&n<=52)||walls.length!==n)throw RangeError('Invalid tract');
     if(areas.some(a=>a.length!==n||Array.from(a).some(v=>!(v>=0&&v<=2000))))throw RangeError('Invalid area');
-    for(const x of [glottis,port,squeeze,effort,wall,sides,teeth])if(x&&(x.length!==count||!Array.from(x).every(Number.isFinite)))throw RangeError('Invalid level');
+    for(const x of [glottis,port,squeeze,effort,wall,sides,teeth,creak])if(x&&(x.length!==count||!Array.from(x).every(Number.isFinite)))throw RangeError('Invalid level');
     const pitch=typeof hz==='number'?()=>hz:t=>hz[t];
     for(let t=0;t<count;t++)if(!(pitch(t)>=40&&pitch(t)<=600))throw RangeError('Invalid source');
     const part=walls.map(s=>s<LARYNX?OTHER:s<LIPS?TONGUE:LIP),cells=grid(areas,part),stride=SECTIONS+11,data=new Float64Array(count*stride);
@@ -55,7 +56,8 @@ const VtlAudio=(()=>{
       // An opening of the glottis moves the folds apart, over the length they have at this pitch.
       const open=glottis?glottis[t]:B.modal,apart=(open-B.modal)/(1.6*Math.sqrt(f/120)),shut=ease(open,.25*B.modal,.5*B.modal);
       const lung=B.lung*(effort?effort[t]:1),strike=place(walls,teeth?teeth[t]:163);
-      data.set([f,lung*CGS,shut?.01+apart:-.03,shut?.01+apart:-.03,0,shut*(1-ease(open,1.5*B.modal,B.limit))*ease(lung,.75*B.threshold,1.25*B.threshold),
+      const c=creak?creak[t]:0,ends=(x=>c>0?x+c*Math.min(0,TIGHT-x):x)(shut?.01+apart:-.03);
+      data.set([f,lung*CGS,ends,ends,0,shut*(1-ease(open,1.5*B.modal,B.limit))*ease(lung,.75*B.threshold,1.25*B.threshold),
         port?port[t]/100:0,sides?sides[t]:0,squeeze?squeeze[t]:0,wall?(B.wall+B.air)/(wall[t]+B.air):1,strike],o+SECTIONS);
     }
     const cell=i=>cells.findIndex(c=>i>=c.from&&i<c.to);

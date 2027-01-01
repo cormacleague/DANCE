@@ -63,7 +63,7 @@ According to PubMed, Westbury ([1983](https://doi.org/10.1121/1.389236)) saw the
 - **Implosives sink at a steady rate.** Air leaks up through the vibrating folds for as long as the closure lasts, so a fixed volume runs out in long closures. A steady rate does not. In the longest closures, next to close vowels, this needs 17 ml, which is probably too much. Those closures are themselves too long (see [Limits](#limits)).
 - **Later than in a voiced stop.** In Hausa the larynx starts to move about 65 ms after the mouth does, in both ejectives (64 ms) and implosives (68 ms), but before or with it in voiced stops (−23 ms). It drops about as far in implosives as in voiced stops. The model follows the timing, but its volumes for the two now differ.
 - **Negative pressure is not required** of an implosive. Clements & Osu (2002), as cited by McLaughlin, define it by the absence of a pressure rise.
-- **Left out.** The creaky start of the vowel after many ejectives, and weak or voiced variants. Languages range from strong ejectives to weak ones.
+- **Left out.** The creaky start of the vowel after many ejectives (the vocal tract page can [creak](creak.md), but does not do so here), and weak or voiced variants. Languages range from strong ejectives to weak ones.
 
 **Teeth and lips.** For /f v ʋ ɱ ⱱ/ the lower lip rises at 163 mm along the wall, and for /θ ð/ the tongue tip rises at 158 mm. The tooth in the picture is a marker.
 
