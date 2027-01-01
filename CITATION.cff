@@ -4,8 +4,11 @@ title: "DANCE: Dynamic Articulatory Network and Coordination Environment"
 authors:
   - family-names: "League"
     given-names: "Cormac"
-repository-code: "https://github.com/cormacleague/DANCE"
-url: "http://dance.cormacleague.com/"
+url: "https://dance.cormacleague.com/"
+identifiers:
+  - type: url
+    value: "https://github.com/cormacleague/DANCE"
+    description: "Source code"
 license: GPL-3.0-only
 type: software
 version: "0.3.0-rc.1"
