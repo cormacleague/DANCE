@@ -20,6 +20,7 @@ const LanguageMap={languages:[
 {"id":"id","name":"Indonesian","code":"indo1316","family":"Austronesian","branch":"Malayic","line":["Austronesian","Malayo-Polynesian","Malayo-Chamic","Malayic","Nuclear Malayic","Standard Malay-Indonesian"],"area":"Papunesia","at":[109.7,-7.3]},
 {"id":"it","name":"Italian","code":"ital1282","family":"Indo-European","branch":"Romance","line":["Indo-European","Classical Indo-European","Italic","Latino-Faliscan","Latinic","Imperial Latin","Romance","Italo-Western Romance","Italo-Dalmatian","Italian Romance"],"area":"Eurasia","at":[12.6,43]},
 {"id":"ja","name":"Japanese","code":"nucl1643","family":"Japonic","branch":"Japanesic","line":["Japonic","Japanesic","Japan-Taiwan Japanese"],"area":"Eurasia","at":[135,35]},
+{"id":"kbd","name":"Kabardian","code":"kaba1278","family":"Abkhaz-Adyge","branch":"Circassian","line":["Abkhaz-Adyge","Circassian"],"area":"Eurasia","at":[43.4,43.5]},
 {"id":"kk","name":"Kazakh","code":"kaza1248","family":"Turkic","branch":"Kipchak","line":["Turkic","Common Turkic","Kipchak-Turkestan","Kipchak","Southeast Kipchak","South Kipchak"],"area":"Eurasia","at":[71.5,51.2]},
 {"id":"quc","name":"K’iche’","code":"kich1262","family":"Mayan","branch":"Core Quichean","line":["Mayan","Core Mayan","Quichean-Mamean","Greater Quichean","Core Quichean","Quiche-Achi"],"area":"North America","at":[-91.2,14.5]},
 {"id":"ko","name":"Korean","code":"kore1280","family":"Koreanic","branch":null,"line":["Koreanic"],"area":"Eurasia","at":[127,37.5]},

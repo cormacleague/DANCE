@@ -474,6 +474,22 @@ One check is possible. [u] lands at 359 and 793, and the same Indonesian men had
 
 These are fits, not predictions.
 
+## Kabardian vowels
+
+Seven postures serve [typed words](text.md) and are not on the chart. The references are the means of five men from Turkey (Gordon & Applebaum ([2006](https://doi.org/10.1017/S0025100306002532)), Table 15). Kabardian is known for having only two or three vowels that tell words apart, which differ in height alone. The other four come from a short vowel that melts with [j] or [w].
+
+| Vowel, and its spelling | Men, Hz | Model |
+| --- | --- | --- |
+| ə, *ы* | 483, 1571 | 483, 1569 |
+| ɐ, *э* | 627, 1440 | 626, 1441 |
+| aː, *а* | 734, 1271 | 734, 1272 |
+| iː, *и* | 369, 1996 | 371, 1993 |
+| eː, *е* | 485, 1950 | 484, 1950 |
+| oː, *о* | 535, 966 | 535, 965 |
+| uː, *у* | 399, 947 | 399, 946 |
+
+Neighbors color the short vowels strongly, and one posture each leaves that out. What the tongue and lips do on the way from a consonant still moves them. These are fits, not predictions.
+
 ## Nungon vowels
 
 Six postures serve [typed words](text.md) and are not on the chart. The references are the means of two men telling stories (Sarvasy, Li, Elvin & Escudero [2022](https://doi.org/10.3389/fpsyg.2022.805447), Table 6), over all places in a word and over short and long vowels together. Vowels beside a nasal were left out there.

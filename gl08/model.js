@@ -196,6 +196,8 @@ const Vowels=(()=>{
   const tagalog=from('Intlekofer 2012, scaled to i and a of van Zanten & van Heuven 1984',[['i',[298,2210],0,8,15,118,0,1,0],['ɛ',[500,1807],4,5,16,118,1,9,0],['a',[748,1363],5,-2,9,76,4,6,0],['o',[465,816],2,1,14,72,10,5,2],['ɔ',[517,867],3,-3,14,75,5,8,1],['u',[359,793],2,-8,16,90,4,8,3]]);
   // Nungon, from the means of two men telling stories (Sarvasy and others 2022, Table 6), which mix long and short vowels. ɛ ɔ o are e o ö in spelling.
   const nungon=from('Sarvasy et al. 2022, two men telling stories',[['i',[338,2242],0,4,15,122,1,0,0],['ɛ',[444,2038],2,0,16,113,0,2,0],['a',[656,1486],2,-5,6,85,2,5,0],['ɔ',[522,1146],2,6,14,73,4,2,0],['o',[432,927],2,5,14,78,0,3,3],['u',[332,1177],-1,2,9,76,6,1,3]]);
-  return {MODEL,HOLD,nungon,tagalog,hadza,pitjantjatjara,kazakh,danish,greenlandic,vietnamese,indonesian,mohawk,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  // Kabardian, from the means of five men (Gordon & Applebaum 2006, Table 15). Every vowel there is stressed, next to consonants made with the tip of the tongue.
+  const kabardian=from('Gordon & Applebaum 2006, five men',[['ə',[483,1571],0,8,12,95,1,0,0],['ɐ',[627,1440],3,3,10,88,2,5,0],['aː',[734,1271],4,-4,10,71,3,6,0],['iː',[369,1996],0,-4,15,121,1,1,0],['eː',[485,1950],1,8,11,117,1,3,0],['oː',[535,966],5,-2,14,76,0,7,2],['uː',[399,947],1,4,14,85,0,7,1]]);
+  return {MODEL,HOLD,kabardian,nungon,tagalog,hadza,pitjantjatjara,kazakh,danish,greenlandic,vietnamese,indonesian,mohawk,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

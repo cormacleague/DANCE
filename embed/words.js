@@ -26,6 +26,7 @@ const WeWords={
   it:{name:'Italian',words:[["noi","noi̯"]]},
   ja:{name:'Japanese',words:[["私たち","wa.ta.ɕiꜜ.ta.t͡ɕi","General"],["僕たち","boꜜ.kɯ̥.ta.t͡ɕi","Informal"],["我々","wa.ɾe.wa.ɾe","Formal"]],
     note:"*僕たち* is informal. *我々* is formal, as when speaking for a company.",source:["Wikipedia, Japanese pronouns","https://en.wikipedia.org/wiki/Japanese_pronouns"]},
+  kbd:{name:'Kabardian',words:[["дэ","dɐ"]]},
   kk:{name:'Kazakh',words:[["біз","bɪz"]]},
   quc:{name:'K’iche’',words:[["öj","ʔɔχ"]]},
   ko:{name:'Korean',words:[["우리","u.ɾi","Plain"],["저희","t͡ɕʌ.ɦi","Humble"]],
