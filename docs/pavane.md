@@ -20,7 +20,8 @@ One calculation runs from the lungs to the air outside the lips. Pressure, flow,
 | Folds | Two edges that move on a set path, the upper one late. They swing only when the pressure across them allows it. The path is *ours* | After Titze |
 | Windpipe | 19.5 cm in men, 16.0 cm in women. Area and what the lungs absorb are *ours* | [Hanna, Smith & Wolfe 2018](https://doi.org/10.1121/1.5033330) |
 | Lips and nostrils | A resistance beside a mass, 128ρc/9π² and 8ρr/3π | Titze et al. 2014, after Flanagan |
-| Nose and sinuses | The measurements already in `audio/engine.js` | Dang & Honda |
+| Nose and sinuses | The measurements already in `audio/engine.js`. Its wall is up to 4.9 times that of a round pipe | Dang & Honda. Perimeters from Table 2.3 of [Birkholz 2005](https://www.vocaltractlab.de/publications/birkholz-2005-dissertation.pdf) |
+| Shapes | Changed a little before use, see [vowels](#changes-of-1-january-2027) | *Ours*, after Story 2006 |
 
 For an ejective, the score gives a change of volume, and the pressure follows. **For a click, the score gives a pressure**, and the pocket is enlarged by the volume that would reach it if sealed. So the pressure in the pocket is largely built in. Only the release follows from the physics: the pop, the air that rushes in and its hiss. The pressure asked for starts from −120 cm H₂O, which is DANCE's own choice ([consonants](consonants.md)), not a measurement.
 
@@ -71,20 +72,20 @@ This covers fixed shapes without the nose. The nose was **not** stable at first:
 | Target | Outcome |
 | --- | --- |
 | 1 Uniform tube | Met |
-| 1 Example postures | **Missed.** F1 is 16 to 18% high in the three closest vowels |
+| 1 Example postures | Met since 1 January 2027, when shapes began to be tuned. Before, F1 was 16 to 18% high in the three closest vowels |
 | 2 Bandwidth | Met, 73 Hz on average |
-| 3 Pressure in [pʰ tʰ k] | **Missed** in [pʰ] (6.4 against 8.0 cm H₂O) and [tʰ] (7.1). Met in [k] |
+| 3 Pressure in [pʰ tʰ k] | **Missed** in [pʰ] (6.3 against 8.0 cm H₂O) and [tʰ] (7.0). Met in [k] |
 | 3 Silent closure, voicing | Met. Voicing restarts 5 to 6 ms after AIR/1 |
 | 4 [s] | Met |
-| 5 Ejective | Met. 19.2 cm H₂O against 17.8 |
+| 5 Ejective | Met. 19.1 cm H₂O against 17.8 |
 | 6 Clicks | Met. The pressure, −88 to −99 cm H₂O, is largely built in and is weak evidence. **The sound does not match speakers**, see below |
 | 7 Losses in women | **Missed.** 41 Hz for the first resonance against 70 ± 25. The other two are met |
-| 8 Two speakers | Met. Resonances 9% higher. Alternating flow 281 and 226 ml/s |
-| Speed | In Chrome, about half the length of the sound on one machine, and up to three quarters for the first one. In Node, which the test uses, 0.57 to 0.62, so the target of half is **missed** there. Before the fix for Chrome it was about 0.4 in Node |
+| 8 Two speakers | Met. Resonances 10% higher. Alternating flow 280 and 223 ml/s |
+| Speed | In Chrome, about half the length of the sound on one machine, and up to three quarters for the first one. In Node, which the test uses, 0.57 to 0.62, so the target of half is **missed** there. Before the fix for Chrome it was about 0.4 in Node. The tuning of shapes adds about a fifth, so Node now takes 0.7 to 0.75. Chrome was not timed again |
 
 **Why they miss.**
 
-- **F1.** The give of the walls raises a low F1, in people too: Hanna et al. describe it as a lower limit. DANCE's vowels were fitted to a tube with rigid walls, so they are too open for this one. They need fitting again. We did not weaken the walls to pass.
+- **F1.** The give of the walls raises a low F1, in people too: Hanna et al. describe it as a lower limit. DANCE's vowels were fitted to a tube with rigid walls, so they are too open for this one. We did not weaken the walls to pass. Since 1 January 2027 the shapes are tuned instead.
 - **[pʰ].** AIR/1 passes air through an open slit without friction. Here the folds still vibrate and air drags on them, so the mouth fills about 10 ms later. We do not know which is closer to speakers.
 - **Women's losses.** One multiplier is not enough. Only three women were measured, and their spread is wide.
 
@@ -101,13 +102,13 @@ Added on 31 December 2026, after the results above. These are not targets. The p
 
 | | Speakers | Model |
 | --- | --- | --- |
-| Strongest frequency of [ǀ], 10 ms at the release | About 6 kHz, Hadza, 4 speakers ([ICPhS 2023, paper 916](https://guarant.cz/icphs2023/916.pdf)) | **700 Hz.** The hiss is strongest near 7 kHz, but 29 dB weaker than the pop |
-| The same for [ǃ] | About 2 kHz | **1000 to 1050 Hz** |
-| The same for [ǁ] | 4 to 5 kHz | **250 to 300 Hz** |
-| Peak pressure of ejectives, three places | 31.3 and 26.1 cm H₂O, two phoneticians ([Solé 2023](https://guarant.cz/icphs2023/391.pdf)) | 19.2, [tʼ] |
+| Strongest frequency of [ǀ], 10 ms at the release | About 6 kHz, Hadza, 4 speakers ([ICPhS 2023, paper 916](https://guarant.cz/icphs2023/916.pdf)) | **650 Hz.** The hiss is strongest near 8 kHz, and 14 to 16 dB weaker than the pop (28 to 29 before 1 January 2027) |
+| The same for [ǃ] | About 2 kHz | **850 to 900 Hz** |
+| The same for [ǁ] | 4 to 5 kHz | **300 Hz** |
+| Peak pressure of ejectives, three places | 31.3 and 26.1 cm H₂O, two phoneticians ([Solé 2023](https://guarant.cz/icphs2023/391.pdf)) | 19.1, [tʼ] |
 | Pressure of [pʼ] | Up to 8.3 hPa above a lung pressure of about 9.4 hPa, one Amharic speaker ([Demolin 2020](https://issp2020.yale.edu/S08/demolin_08_16_172_abstract.pdf)) | Not run |
 
-So the clicks are far too dull. Target 6d passed because it took a mean from 1 to 12 kHz, which leaves out where most of the energy is. The order of [ǀ] and [ǃ] is right only above 1 kHz. Our window starts 1 ms before the release, and theirs may be placed differently.
+So the clicks are still too dull. Target 6d passed because it took a mean from 1 to 12 kHz, which leaves out where most of the energy is. The order of [ǀ] and [ǃ] is right only above 1 kHz. Our window starts 1 ms before the release, and theirs may be placed differently.
 
 We found no open source with pressures measured in the pocket of a click. Thomas-Vilakati (2010) measured them in Zulu. We have not read that book.
 
@@ -135,7 +136,40 @@ This is not the first model of its kind.
 - The noise followed v/∛A, a misreading of the formula in Birkholz (2014). It is v³√A. Both levels were fitted again. The ejective burst fell from +3 to −1 dB. In Georgian it is about −11.5 ± 3.1 dB against the vowel that follows (Vicenik 2008, from the review, not read by us), so it is probably still too strong.
 - Targets 5a and 6a are calibration, not prediction. 6d depends on leaving out what is below 1 kHz.
 - Nasal pops. When the lips shut, the model cut off air that was still moving. Now the flow falls as the passage narrows, because momentum is kept. In "mama", the click at the second closure fell from about 100 to 9 times the sound around it, and "nana" and "man" have none left. Widening is left alone. With it, a tract that changes wildly every ms died away more slowly.
-- Still open: the low pop of clicks, energy from moving shapes, the end of the nose, and the closest vowels.
+- Still open: the low pop of clicks, energy from moving shapes, and the end of the nose.
+
+## Changes of 1 January 2027
+
+Made after looking at the sound, at papers and at the source of VocalTractLab, whose ideas are used but not its code. Papers were read in part, by automatic summary. None of this was scored against targets set beforehand. Checks in the test keep it from coming back.
+
+**Pops.** DANCE gives one area per section and ms. When a narrow place slid along the tongue, it jumped from one section to the next within a ms, and contact could come as fast. The air was slammed, which popped. VocalTractLab limits the speed for the same reason (`TdsModel.cpp`). Two changes:
+
+- Each section closes and opens at a limited speed, slower near closure: the fourth root of its area (cm²) changes by at most 0.044 per ms when closing and 0.088 when opening. The numbers are *ours*.
+- When another section becomes the narrowest, the loss of the jet moves there within about a ms, not at once.
+
+The sharpest ms away from releases, against the voice around it:
+
+| | Before | After |
+| --- | ---: | ---: |
+| [ta.pa] | 3.9 | 1.4 |
+| [spaɪ] | 3.8 | 3.1 |
+| [siŋ] | 2.1 | 1.6 |
+| [na.na] | 1.7 | 1.2 |
+| [ma.ma] | 1.6 | 1.4 |
+
+The pop of [ǃ] also fell, from 0 to −9 dB against the vowel.
+
+**Vowels.** Each shape is nudged every 10 ms until its first three resonances, with soft walls, friction and the air before the lips, are where DANCE meant them. A section moves by as much as the resonances depend on it ([Story 2006](https://doi.org/10.1121/1.2151802)), and hardly at all where it is narrow. Near closure, and when the folds are apart, nothing is changed. In linear prediction, which the tuning does not use, [i] went from 311 and 1980 Hz to 250 and 2357 (meant: 242 and 2328), and [u] from 325 and 581 to 262 and 592 (meant: 250 and 595).
+
+**Nasals.** The nose was a smooth round pipe. With its measured perimeter, the murmur of [n] is 5 to 6 dB below the vowel, and was 2 to 4. We found no measurement that we could read of how far below it should be.
+
+**Breath.** [h] was 4.5 dB above [s]. Now it is 2.5 to 3 below, as in [Hamza et al. 2023](https://doi.org/10.1121/10.0020536), Table I: 48.6 against 50.9 dB. The level of breath was set for this, so it is a fit. Less breath also leaks into [s] and [f].
+
+**Still open.**
+
+- [s] peaks at 4.2 kHz in both voices, and in VocalTractLab with the same tract. Speakers: 4.8 kHz in boys and 6.3 in girls ([Koenig et al. 2013](https://doi.org/10.1044/1092-4388(2012/12-0038))). The space between tongue and teeth is probably too long, which is a matter of the tract, not of this engine. [ʃ] is 4.5 to 5 dB louder than [s], against 1 in Hamza et al.
+- In plain [p t k] the folds are already wide apart when the mouth closes. In speakers they start to part at about that time (Hoole & Bombien 2017). That timing belongs to all the voices.
+- The burst of [tʼ] is still too strong.
 
 ## Limits
 
