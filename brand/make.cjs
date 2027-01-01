@@ -1,6 +1,6 @@
 'use strict';
 // Draws the DANCE logo, tab icon and two pictures. Run: node brand/make.cjs
-// It rewrites brand/*.svg and the marked copies in nav.js, index.html and voices/index.html.
+// It rewrites brand/*.svg and the marked copies in nav.js, audio/switch.js, index.html and voices/index.html.
 // The spaces in the logo are transparent. Small copies have heavier lines and a larger dot.
 // With --check it changes nothing and fails if a copy is out of date.
 const fs=require('node:fs'), path=require('node:path'), root=path.join(__dirname,'..');
@@ -94,7 +94,8 @@ const spindle=()=>'<g fill="none" stroke-linecap="round" stroke-linejoin="round"
 // PAVANE: a P, with the dot of the tract D, in the middle of the spindle. The air goes all the way around it, and a small ring
 // takes the place of each end line.
 // With move, the P folds into the two end lines, the folds close and open once, and the P comes back. It rests as drawn.
-function pavane({move=false}={}){
+// Small copies, as on the voice button, have a heavier P that stands clear of the rings behind it.
+function pavane({move=false,bowl:round=8,stem=10,thin=2.6,bold=8,dot=6,clear=0}={}){
   const X=45, Y=25.5, R=13.5, B=X+7.5, END=80, k=.5523;
   const line=p=>'M'+p[0].map(F).join(' ')+'C'+p.slice(1).flat().map(F).join(' ');
   // Half of an ellipse: the back of a ring, or its front.
@@ -111,16 +112,17 @@ function pavane({move=false}={}){
   // The rings stay where they are in the spindle, so only the P moves among them.
   const halves=s=>[0,1,2,4,5,6,3].map(i=>{
     const y=92-14*i, end=i%6===0, w=end?13:swing[i], at=(a,b)=>half(y,a,b,s), shut=at(12,1.5);
-    return end?el('path','stroke="var(--logo-dot)"',{d:[at(w,w*.27),shut,shut],'stroke-width':[2.6,0,0]})
-      :el('path',stroke(...i===3?['tongue',8]:['dot',2.6]),{d:[at(w,w*.27),at(w,w*.27),shut]});
+    return end?el('path','stroke="var(--logo-dot)"',{d:[at(w,w*.27),shut,shut],'stroke-width':[thin,0,0]})
+      :el('path',stroke(...i===3?['tongue',bold]:['dot',thin]),{d:[at(w,w*.27),at(w,w*.27),shut]});
   }).join('');
     const a=-.72, dx=F(B+R*Math.cos(a)), dy=F(Y+R+R*Math.sin(a));
   const disc=(v,c)=>`<circle cx="${dx}" cy="${dy}" r="${v}" fill="var(--logo-${c})"${move?`>${late('r',v)}</circle>`:'/>'}`;
   return '<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+halves(-1)+
-    (move?`<path d="${bowl}" ${stroke('wall',8)}><animate id="pavaneTurn" attributeName="stroke-opacity" begin="indefinite" dur="${DUR}" values="1;1"/>${steps('d',[bowl,flat,flat])}${steps('stroke-width',[8,9,9])}</path>`:`<path d="${bowl}" ${stroke('wall',8)}/>`)+
-    el('path','stroke="var(--logo-wall)"',{d:[`M${X} ${Y}L${X} ${END}`,'M44 92L68 92','M44 92L68 92'],'stroke-width':[10,9,9]})+
-    halves(1)+'</g>'+disc(8.6,'paper')+disc(6,'dot');
+    (move?`<path d="${bowl}" ${stroke('wall',8)}><animate id="pavaneTurn" attributeName="stroke-opacity" begin="indefinite" dur="${DUR}" values="1;1"/>${steps('d',[bowl,flat,flat])}${steps('stroke-width',[8,9,9])}</path>`:`${clear?`<path d="M${X} ${END}L${X} ${Y}${bowl}" ${stroke('paper',stem+2*clear)}/>`:''}<path d="${bowl}" ${stroke('wall',round)}/>`)+
+    el('path','stroke="var(--logo-wall)"',{d:[`M${X} ${Y}L${X} ${END}`,'M44 92L68 92','M44 92L68 92'],'stroke-width':[stem,9,9]})+
+    halves(1)+'</g>'+disc(dot+2.6,'paper')+disc(dot,'dot');
 }
+const SMALL={bowl:9.5,stem:13.5,thin:2.2,bold:6,dot:7.5,clear:2};
 // One symbol for each area, in the manner of the small tract: a heavy blue structure, thin amber traces, one bold red part.
 // They are drawings, not model output.
 const symbols=(()=>{
@@ -178,6 +180,8 @@ if(require.main===module){
   // The page about the voices. The other two have the spindle in their own colors.
   for(const [k,body] of [['pavane',pavane({move:true})],['pt',spindle()],['vtl',spindle()]])
     between('voices/index.html',`<!--${k}-->`,'<!--end-->',`<svg class="symbol" viewBox="${YBOX}" aria-hidden="true">${body}</svg>`);
+  // The voice button. Pink Trombone and VocalTractLab share the spindle, and audio/switch.css gives it their colors.
+  between('audio/switch.js','/*marks*/','/*end*/',`{spindle:'<svg class="symbol" viewBox="${YBOX}" aria-hidden="true">${spindle()}</svg>',\n    pavane:'<svg class="symbol" viewBox="${YBOX}" aria-hidden="true">${pavane(SMALL)}</svg>'}`);
   between('nav.js','/*logo*/','/*end*/',"'"+mark+"'");
   between('index.html','<!--logo-->','<!--end-->',large);
   between('nav.js','/*settling*/','/*end*/',"'"+picture.replace('<svg','<svg class="settling"')+"'");

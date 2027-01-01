@@ -1,6 +1,6 @@
 'use strict';
 // From spelling to IPA with syllables, for one word. Rules, sources and limits: docs/text.md
-// General American English comes from the CMU dictionary, French from Lexique, German from Wiktionary, and Danish from the lexicon of NST. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul, Brazilian Portuguese, Italian, Polish, Georgian, Kazakh, Pitjantjatjara, Hadza, Turkish, Finnish, Navajo, Quechua, Māori, Hawaiian, Hindi, Vietnamese, Greenlandic, Yoruba, Tashlhiyt, Swahili and Xhosa come from spelling rules, with word lists for what spelling hides.
+// General American English comes from the CMU dictionary, French from Lexique, German from Wiktionary, and Danish from the lexicon of NST. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul, Brazilian Portuguese, Italian, Polish, Georgian, Kazakh, Pitjantjatjara, Hadza, Turkish, Finnish, Navajo, Quechua, Māori, Hawaiian, Hindi, Vietnamese, Tagalog, Greenlandic, Yoruba, Tashlhiyt, Swahili and Xhosa come from spelling rules, with word lists for what spelling hides.
 const Pronounce=(()=>{
   const fail=m=>{throw new RangeError(m)};
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
@@ -34,7 +34,7 @@ const Pronounce=(()=>{
   };
   // Turkish and Finnish words keep one consonant for the next syllable. Longer beginnings come from loans, after another consonant.
   onsets.it=set('pl pr tr kl kr bl br dr ɡl ɡr fl fr vr'); // As in Spanish, /s/ and a stop are split after a vowel, as in *pasta*.
-  onsets.nv=set('kw hw xw t͡ʃx t͡sx tx kx sx');onsets.ar=onsets.mi=onsets.haw=onsets.yo=new Set;onsets.sw=onsets.xh=null;onsets.ka=null;onsets.quc=new Set;onsets.moh=onsets.id=null;onsets.qu=set('pɾ tɾ kɾ bɾ dɾ ɡɾ fɾ pl kl bl ɡl fl');
+  onsets.nv=set('kw hw xw t͡ʃx t͡sx tx kx sx');onsets.ar=onsets.mi=onsets.haw=onsets.yo=new Set;onsets.sw=onsets.xh=null;onsets.ka=null;onsets.quc=new Set;onsets.moh=onsets.id=onsets.tl=null;onsets.qu=set('pɾ tɾ kɾ bɾ dɾ ɡɾ fɾ pl kl bl ɡl fl');
   // Inside a Polish word, a stop or fricative with l r w j v, or with [ʐ ʂ] from rz, stays together. Other groups are split (ours).
   onsets.pl=new Set([...['p','b','t','d','k','ɡ','f','v','x','s','z','ʂ','ʐ','ɕ','ʑ','m','ʈ͡ʂ','t͡s'].flatMap(a=>['l','r','w','j'].map(b=>a+b)),...'pf tf kf dv ɡv sf zv xf pʂ bʐ tʂ dʐ kʂ ɡʐ'.split(' ')]);onsets.tr=set('pl pɾ tɾ kl kɾ bl bɾ dɾ ɡl ɡɾ fl fɾ');onsets.fi=set('pl pr tr kl kr bl br dr ɡl ɡr fl fr');onsets.et=onsets.fi;
   const velar={c:'k','ɟ':'ɡ','ç':'x','ʝ':'ɣ','ʎ':'l','ɲ':'n',z:'s'};
@@ -59,6 +59,8 @@ const Pronounce=(()=>{
     // Hindi: two consonants between vowels are split, and of three the last two stay together if the second is a glide, ɾ or l (ours, after Ohala 1999).
     if(lang==='hi')return s.length<2||s.length===2&&/^[jʋɾl]$/.test(s[1])&&s[0]!==s[1]&&!!more;
     // Indonesian: a stop or fricative with r, l or a glide after it stays together, and so does s with a stop at the start of a word or after a consonant.
+    // Tagalog: between vowels only a stop or f with ɾ stays together. After a consonant or at the start, a group that ends in l, ɾ or a glide can begin a syllable.
+    if(lang==='tl')return s.length<2||/^[lɾwj]$/.test(s.at(-1))&&!/^[ŋʔɾjwl]$/.test(s[0])&&(!!more||s.length===2&&s[1]==='ɾ'&&/^([pkbɡf]|[td]̪)$/.test(s[0]));
     if(lang==='id')return s.length<2||s.slice(0,-1).every(c=>/^([ptkbdɡfs]|t̪)$/.test(c))&&/^[lrɾwj]$/.test(s.at(-1))&&(s.length===2||s[0]==='s');
     // Mohawk: inside a word two consonants are split, unless the second is a glide or they are n with h or ɾ. See docs/text.md.
     if(lang==='moh')return s.length<2||/^[hʔ]$/.test(s[0])===false&&(s.length===2&&/^[jw]$/.test(s[1])||s[0]==='n'&&/^(h|ɾ|hɾ)$/.test(s.slice(1).join('')));
@@ -114,7 +116,7 @@ const Pronounce=(()=>{
         if(run.length>3)fail('A tone has at most three letters');
         tones[pieces.length-1]=[...run].map(l=>LETTERS.indexOf(l)+1);s=s.slice(all.length);if(s&&s[0]!=='.'){pieces.push([]);stress.push(0)}continue;
       }
-      const own=(lang==='zh'?[...hums,'ɚ']:lang==='ko'?seoul:lang==='th'?siam:lang==='vi'?viet:lang==='id'?java:lang==='da'?danes:[]).find(c=>s.startsWith(c.normalize('NFD')));
+      const own=(lang==='zh'?[...hums,'ɚ']:lang==='ko'?seoul:lang==='th'?siam:lang==='vi'?viet:lang==='id'||lang==='tl'?java:lang==='da'?danes:[]).find(c=>s.startsWith(c.normalize('NFD')));
       const c=own??hummed(s)??consonants.find(c=>s.startsWith(c.normalize('NFD')))??vowels.find(v=>s.startsWith(v));
       if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|da|tr|fi|ar|it|nv|mi|haw|hi|xh|th|vi|moh|kl|pjt|hts)$/.test(lang)?'The mark ː goes after a vowel':lang==='ru'?'Russian has one long consonant, ɕː. Write others twice':'Length marks work only in Arabic, Danish, German, Greenlandic, Hadza, Italian, Hawaiian, Hindi, Māori, Mohawk, Navajo, Turkish, Finnish, Estonian, Thai, Vietnamese, Xhosa, and Japanese for now, and pitch marks only in Japanese');
       if(c==='ɰ̃'.normalize('NFC')&&lang!=='ja')fail('No gestures yet for “ɰ̃” outside Japanese');
@@ -125,7 +127,7 @@ const Pronounce=(()=>{
         let d=DANES[c]??c;if(s[0]===CREAKY){if(!/^([mnŋlʁjwv]|ð\u031e)$/.test(c)||!isVowel(pieces.at(-1).at(-1)?.s??''))fail('Stød, ˀ, goes after a long vowel, a glide, or a voiced consonant that follows its vowel');d+=CREAKY;s=s.slice(1)}
         pieces.at(-1).push({s:d});continue;
       }
-      if(s[0]===TENSE||s[0]===HELD)fail(lang==='ko'?'“'+c+s[0]+'” is not a Korean sound':'Tense consonants work only in Korean for now, and unreleased ones only in Korean, Thai, Vietnamese, and Indonesian');
+      if(s[0]===TENSE||s[0]===HELD)fail(lang==='ko'?'“'+c+s[0]+'” is not a Korean sound':'Tense consonants work only in Korean for now, and unreleased ones only in Korean, Thai, Vietnamese, Indonesian, and Tagalog');
       // In Estonian ː after a consonant makes it long between vowels, and ːː overlong. Before a dot, a consonant or the end, ː means overlong.
       if(lang==='et'&&!isVowel(c)&&s[0]===LONG){
         const n=/^ː+/.exec(s)[0].length,last=pieces.at(-1).findLast(t=>isVowel(t.s));s=s.slice(n);
@@ -550,6 +552,55 @@ const Pronounce=(()=>{
     if(last.coda.length&&!last.nucleus[1]){const h=high(last.nucleus[0]);if(h&&pen&&!pen.nucleus[1]&&high(pen.nucleus[0])===h)pen.nucleus[0]=LOWER[pen.nucleus[0]];last.nucleus[0]=LOWER[last.nucleus[0]]??last.nucleus[0]}
     (n===1?last:pen.nucleus[0]==='ə'?last:pen).stress=1;
     return write(list);
+  }
+  // --- Tagalog --------------------------------------------------------------------------------------------------
+  // Everyday spelling leaves out the stress and a last glottal stop. Words are looked up in text/tagalog.js, or typed with the accents of dictionaries:
+  // á stress, à a last glottal stop, â both on the last vowel. See docs/text.md.
+  const TAGS={ng:'ŋ',ts:'t͡ʃ',ch:'t͡ʃ',dy:'d͡ʒ',sy:'ʃ',ty:'t͡ʃ',ny:'ɲ',p:'p',t:'t̪',k:'k',b:'b',d:'d̪',g:'ɡ',m:'m',n:'n',s:'s',h:'h',l:'l',r:'ɾ',w:'w',y:'j',f:'f',v:'v',z:'z',j:'d͡ʒ',q:'k',"'":'ʔ','-':'ʔ'};
+  function tagalog(word,dictionary){
+    const w=word.toLowerCase().normalize('NFC').replace(/[’ʼ‘`]/g,"'");
+    if(!w)fail('Type a word');
+    const at=/[áàâéèêíìîóòôúùû]/.test(w)||!dictionary?-1:dictionary.text.indexOf('\n'+w+' ');
+    return [...new Set((at<0?[{ng:'nang',mga:'mangá'}[w]??w]:dictionary.text.slice(at+w.length+2,dictionary.text.indexOf('\n',at+1)).split(' ')).map(tagalogIpa))];
+  }
+  function tagalogIpa(text){
+    const w=[...text.normalize('NFD')].join('').replace(/n\u0303/g,'ny').replace(/ll(?=[aeiou])/g,'ly').replace(/qu(?=[ei])/g,'k').replace(/c(?=[ei])/g,'s').replace(/c(?!h)/g,'k').replace(/x/g,'ks').normalize('NFC');
+    const plain=c=>c.normalize('NFD')[0],V=c=>!!c&&/[aeiou]/.test(plain(c)),marks=c=>c.normalize('NFD').slice(1),out=[];let shut=false;
+    const end=w.search(/[aeiouáàâéèêíìîóòôúùû][^aeiouáàâéèêíìîóòôúùû]*$/);
+    for(let i=0;i<w.length;){
+      const c=w[i],next=w[i+1],pair=c+next,before=out.at(-1);
+      if(V(c)){
+        const m=marks(c);if(m&&!/^[\u0300-\u0302]$/.test(m)||m&&m!=='\u0301'&&i<w.length-1)fail('À and â stand for a glottal stop, and go on a last vowel');
+        // i before y and u before w, after a consonant and without stress, are only the glide, as in *tiyan* and *puwede*.
+        if((pair==='iy'||pair==='uw')&&!m&&V(w[i+2])&&before&&!isVowel(before.s)&&!/^[ʔjw]$/.test(before.s)&&tagStress(w)!==i){i++;continue}
+        // So are i and u before another vowel in loans, as in *merienda*.
+        if(!m&&before&&!isVowel(before.s)&&!/^[ʔjw]$/.test(before.s)&&/^(i[aeo]|u[ae])$/.test(c+(next?plain(next):''))){out.push({s:c==='i'?'j':'w'});i++;continue}
+        if(!before||isVowel(before.s))out.push({s:'ʔ'}); // No syllable begins with a vowel.
+        const t={s:{e:'ɛ',o:i===end?'o':'ɔ'}[plain(c)]??plain(c)};if(/[\u0301\u0302]/.test(m))t.stress=1;if(m&&m!=='\u0301')shut=true;i++;
+        if(/^[wy]$/.test(w[i]??'')&&!V(w[i+1])){const g=w[i]==='y'?'i':'u';if(g!==plain(c)){t.glide=g;i++}}
+        out.push(t);continue;
+      }
+      // A glide after ts, dy, sy, ty or ny, or a letter pair at the end of a word, is read letter by letter.
+      const k=TAGS[pair]&&(pair==='ng'||/^(ts|ch)$/.test(pair)||V(w[i+2]))?pair:c,s=TAGS[k];
+      if(!s)fail('“'+w.slice(i).match(/^.\p{M}*/u)[0]+'” is not a letter of Tagalog spelling');
+      i+=k.length;
+      if(c==='-'){if(V(w[i])&&before)out.push({s});continue} // A hyphen before a vowel is a glottal stop, as in *mag-aral*.
+      if(c==="'"&&!before)continue;
+      out.push({s});
+    }
+    if(shut)out.push({s:'ʔ'});
+    const strong=out.filter(t=>t.stress);strong.slice(0,-1).forEach(t=>t.stress=2); // Of several accents the last is the main stress.
+    const list=syllables(out,'tl');
+    for(const y of list)y.coda=y.coda.map(c=>/^(p|t̪|k)$/.test(c)?c+HELD:c); // p t k that close a syllable are not released.
+    // Without accents the stress is on the syllable before the last if that is open, and otherwise on the last.
+    if(!list.some(y=>y.stress===1))list.at(list.length>1&&(shut||!list.at(-2).coda.length&&!list.at(-2).nucleus[1])?-2:-1).stress=1;
+    return write(list);
+  }
+  // Where a word without accents has its stress, as a place in the spelling: only for the vowel letters of *iy* and *uw*.
+  function tagStress(w){
+    const v=[...w.matchAll(/[aeiouáàâéèêíìîóòôúùû]/g)].map(m=>m.index),n=v.length;
+    if(n<2||/[áâéêíîóôúû]/.test(w))return -1;
+    return /^(iy|uw)/.test(w.slice(v[n-2]))&&/[àèìòù]$/.test(w)?v[n-2]:-1;
   }
   // --- Mohawk ---------------------------------------------------------------------------------------------------
   // The spelling of 1993 (Lazore), with y as in the west or i as in the east. Accents show the stressed vowel: é high, é: rising, è: falling.
@@ -2002,6 +2053,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;
