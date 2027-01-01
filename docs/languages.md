@@ -1,6 +1,6 @@
 # Languages
 
-The [languages page](../languages/index.html) shows where the 46 languages of the vocal tract page are from and how they are related. A globe, a family tree, and a card share one choice.
+The [languages page](../languages/index.html) shows where the 47 languages of the vocal tract page are from and how they are related. A globe, a family tree, and a card share one choice.
 
 ## Sources
 
@@ -18,11 +18,11 @@ Glottolog’s groups are one careful reading of the evidence. Other linguists dr
 
 ## What the dots leave out
 
-A dot is not a map of where a language is spoken. It gives no idea of how far the language reaches or how many people speak it. The dots of English, Spanish, and Portuguese are in Europe, although their models follow accents of the Americas. Quechua has the dot of South Bolivian Quechua, and part of its model comes from Cuzco. K’iche’ has the dot of the whole language, and its model is that of one town, Chichicastenango. Indonesian is spoken across the whole country, and its dot is in Central Java, where the man whose recordings we used comes from. Chinese has the dot of Mandarin. Armenian has the dot of Eastern Armenian. Kabardian has its dot in the Caucasus, while the speakers we follow live in Turkey. Nungon has the dot that Glottolog gives to Yau and Nungon together. Mapudungun has the dot of the whole language, and its model follows speakers of Isla Huapi.
+A dot is not a map of where a language is spoken. It gives no idea of how far the language reaches or how many people speak it. The dots of English, Spanish, and Portuguese are in Europe, although their models follow accents of the Americas. Quechua has the dot of South Bolivian Quechua, and part of its model comes from Cuzco. K’iche’ has the dot of the whole language, and its model is that of one town, Chichicastenango. Indonesian is spoken across the whole country, and its dot is in Central Java, where the man whose recordings we used comes from. Chinese has the dot of Mandarin. Armenian has the dot of Eastern Armenian. Kabardian has its dot in the Caucasus, while the speakers we follow live in Turkey. Nungon has the dot that Glottolog gives to Yau and Nungon together. Mapudungun has the dot of the whole language, and its model follows speakers of Isla Huapi. Nahuatl has the dot of the Nahuatl of central Guerrero, and its model is that of one town, San Agustín Oapan.
 
 ## How the sample leans
 
-26 of the 46 languages are from Eurasia, 57 percent, while Eurasia has 23 percent of the world’s languages. 12 are Indo-European, 26 percent against 8. We chose languages with published measurements of their speakers, and those are not spread evenly. Australia has one, Pitjantjatjara. Basque and Hadza are isolates: no relative of either is known, so each is its own family in the tree. New Guinea has one, Nungon. Kabardian is the one language of its family, Abkhaz-Adyge, which is not related to Georgian as far as anyone has shown. Mapudungun is the one language of its family too, Araucanian. South America has three languages, Guaraní, Mapudungun, and Quechua.
+26 of the 47 languages are from Eurasia, 55 percent, while Eurasia has 23 percent of the world’s languages. 12 are Indo-European, 26 percent against 8. We chose languages with published measurements of their speakers, and those are not spread evenly. Australia has one, Pitjantjatjara. Basque and Hadza are isolates: no relative of either is known, so each is its own family in the tree. New Guinea has one, Nungon. Kabardian is the one language of its family, Abkhaz-Adyge, which is not related to Georgian as far as anyone has shown. Mapudungun is the one language of its family too, Araucanian. South America has three languages, Guaraní, Mapudungun, and Quechua.
 
 The comparison counts languages, not speakers.
 

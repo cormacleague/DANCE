@@ -25,6 +25,7 @@ const Phonemes=(()=>{
     hy:'ŋ=n',
     mn:'b=p ɡ=k ɢ=k ɬ=ɮ',
     gn:'ᵐb=m ⁿd=n ᵑɡ=ŋ ᵑɡʷ=ŋʷ ɲ=d͡ʒ',
+    ngu:'ɬ=l ç=w',
     eu:'z̺=s̺ ŋ=n ð̞=d ɣ̞=ɡ β̞=b',
     yuw:'k̚=kʰ p̚=pʰ t̚=tʰ',
     nv:'ɛ=e ɪ=i',
