@@ -5,7 +5,7 @@ const E=require('../embed/words.js'),P=require('../text/pronounce.js'),W=require
 const app=fs.readFileSync(path.join(__dirname,'../gl04/app.js'),'utf8'),from=app.indexOf('const languages={'),to=app.indexOf('\n};',from);
 const languages=new Function('Pronounce',app.slice(from,to)+'\n};return languages')(P);
 assert.deepEqual(Object.keys(E).sort(),Object.keys(languages).sort(),'Add the word for "we" to embed/words.js');
-const names=Object.values(E).map(x=>x.name);assert.deepEqual(names,[...names].sort((a,b)=>a.localeCompare(b,'en')));
+const names=Object.values(E).map(x=>x.name);assert.deepEqual(names,[...names].sort((a,b)=>a.replace(/’/g,'').localeCompare(b.replace(/’/g,''),'en')));
 let count=0;
 for(const [lang,{name,note,source,words}] of Object.entries(E)){
   const {file,look,...page}=languages[lang],dictionary=file&&require(path.join(__dirname,'../gl04',file.replace(/\?.*/,'')));
