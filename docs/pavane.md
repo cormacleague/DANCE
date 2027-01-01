@@ -1,0 +1,141 @@
+# PAVANE · Pressure, Airflow, Voice And Noise Engine
+
+DANCE's own sound engine, a prototype (`PAVANE/0`). A pavane is a slow court dance of the Renaissance. Until 31 December 2026 it was called "the coupled voice". On the pages it is the third choice of voice, "PAVANE beta". It is not the default.
+
+**Status.** Synthetic. No listener has judged it. It contains no code from Pink Trombone or VocalTractLab.
+
+    node tests/pavane.cjs
+
+## What it does
+
+One calculation runs from the lungs to the air outside the lips. Pressure, flow, voicing, noise and resonance are solved together at 176.4 kHz, in [audio/pavane.js](../audio/pavane.js).
+
+| Part | How | From |
+| --- | --- | --- |
+| Air in the tract | Pressures in sections and flows between them, on a staggered grid. See [stability](#stability) | [Titze, Palaparthi & Smith 2014](https://doi.org/10.1121/1.4900563) |
+| Friction and heat | Grow with √frequency, as a sum of three branches that can only take energy. Multiplied by 4, fitted to men | [Hanna, Smith & Wolfe 2016](https://doi.org/10.1121/1.4948754) |
+| Walls | 1.5 g/cm² and 800 dyn·s/cm³ (Titze et al. 2014). Their total mass, 0.014 g/cm⁴, equals the 1.4 × 10³ kg/m⁴ measured by Hanna et al. Give from AIR/1 | |
+| Jets | Pressure is lost where the tract widens again, in either direction (Borda and Carnot) | Textbook |
+| Noise | At the teeth, the wall or the lip, with cutoffs and relative strengths of Birkholz. Strength grows as v³√A, after Stevens. It needs a Reynolds number above 1800. Two overall levels are *ours* | [Birkholz 2014](https://tu-dresden.de/ing/elektrotechnik/ias/stks/ressourcen/dateien/forschung/publikationen/birkholz-2014-issp.pdf?lang=en) |
+| Folds | Two edges that move on a set path, the upper one late. They swing only when the pressure across them allows it. The path is *ours* | After Titze |
+| Windpipe | 19.5 cm in men, 16.0 cm in women. Area and what the lungs absorb are *ours* | [Hanna, Smith & Wolfe 2018](https://doi.org/10.1121/1.5033330) |
+| Lips and nostrils | A resistance beside a mass, 128ρc/9π² and 8ρr/3π | Titze et al. 2014, after Flanagan |
+| Nose and sinuses | The measurements already in `audio/engine.js` | Dang & Honda |
+
+For an ejective, the score gives a change of volume, and the pressure follows. **For a click, the score gives a pressure**, and the pocket is enlarged by the volume that would reach it if sealed. So the pressure in the pocket is largely built in. Only the release follows from the physics: the pop, the air that rushes in and its hiss. The pressure asked for starts from −120 cm H₂O, which is DANCE's own choice ([consonants](consonants.md)), not a measurement.
+
+## Two voices, low and high
+
+The low voice uses measurements of men, and the high one of women. In the results, "male" and "female" are these two. They are prototypes, not people, and not the range of either sex.
+
+| | Low | High | Why |
+| --- | ---: | ---: | --- |
+| F0 (Hz) | 135 | 216 | DANCE's default, times 1.6: [Titze 1989](https://doi.org/10.1121/1.397959) (abstract) |
+| Length of the folds (cm) | 1.6 | 1.0 | The same factor of 1.6 |
+| Thickness of the folds (cm) | 0.30 | 0.225 | 20 to 30% thinner, from a [review](https://pmc.ncbi.nlm.nih.gov/articles/PMC3306615/) |
+| Throat, mouth | 1, 1 | 0.84, 0.95 | Together 0.90, the ratio of 155 to 173 mm in Hanna et al. The split is *ours*. In [one woman and one man](https://vocology.utah.edu/_resources/documents/volumetric_image_based.pdf) the throat was 37% shorter |
+| Lung pressure | 8 | 8 | No difference found: [Holmberg et al. 1988](https://doi.org/10.1121/1.396829) (abstract) |
+
+## Targets, fixed before the engine was run
+
+Sections 1 to 6 were committed before any sound was made. A target that fails is reported here, not changed.
+
+1. **Tube.** A uniform tube of 44 sections, without walls or losses that matter, has its first three resonances within 1.5% of (2k−1)c/4(L+e), where e is the end correction 8r/3π. For the six example postures F1 is within 10% of the lossless tube and F2 is between 0.84 and 1.03 of it, as asked of VocalTractLab.
+2. **Bandwidth.** Mean half-power bandwidth of the first three resonances of the uniform tube is between 40 and 130 Hz. (Pink Trombone's is about 177 Hz.)
+3. **[pʰ].** Pressure behind the closure within 0.8 cm H2O of AIR/1 at mid-closure, and above 7. Closure at least 30 dB below the vowel. Voicing restarts within 25 ms of the time AIR/1 gives.
+4. **[s].** 4 to 16 dB below the vowel. Mean frequency from 1 to 12 kHz at least 300 Hz above those of [ʃ ʂ ɕ], and at least 8 dB stronger than [f].
+5. **Ejective [tʼ].** Pressure at release within 3 cm H2O of AIR/1, *produced by the engine from the volume change*, never set. Its burst is at least as strong, relative to the vowel, as VocalTractLab's.
+6. **Clicks [ǀ ǃ ǁ].** Pressure in the pocket within 20% of the score's, *produced by enlarging the pocket*, never set. A burst at least 25 dB above the closure. Hiss from inward air: turning the noise off lowers the 20 ms after release by at least 1 dB above 2 kHz. [ǀ] has a higher mean frequency than [ǃ].
+
+Also: the same input gives the same samples, and rendering takes less than half the length of the sound (VocalTractLab's figure in its notes).
+
+### Added after a first run of held vowels, and before losses, windpipe and the two speakers were built
+
+7. **Losses against measurement.** One multiplier on friction is fitted to the bandwidths that Hanna et al. (2016) measured in men with the glottis closed (45, 60, 65 Hz). The same multiplier must then give the women's (70, 75, 75 Hz) within their standard deviation of 25 Hz.
+8. **Two speakers.** For the six example postures, the first three resonances of the female speaker are on average 8 to 20% higher. Her alternating airflow through the glottis is smaller at the same lung pressure (the direction in Holmberg et al. 1988). Targets 3 to 6 hold for both speakers, except that the comparison with AIR/1 and VocalTractLab was designed for the male one.
+
+**Go or stop.** Stop if 5 or 6 fails after calibration of the three noise levels, or if it is not possible to run it on every page. Passing says that the engine does what it was designed to do. It does not say that it sounds better.
+
+## Stability
+
+Titze et al. give Δt ≤ Δz/2c. The male tract sits exactly on it, with cΔt/Δz = 0.50. The sections of the female throat are shorter, so there it is 0.60, above that limit.
+
+On this grid the limit is wider. Half of each section's air belongs to each of its two flows, so 1/L ≤ 2A/(ρΔz) on both sides of every section, whatever the areas. Without losses, the largest eigenvalue is then at most 8c²/Δz², and the scheme is stable while cΔt/Δz ≤ 1/√2 = 0.71. Losses are solved for the new flow and only take energy.
+
+This covers fixed shapes without the nose. The nose was **not** stable at first: its sinuses could gain energy without limit. ChatGPT found this in review. They are now solved together with the nose, and a test checks that sound dies away at five openings, with still and moving shapes, in both voices. Moving shapes can still gain energy from the movement itself, so this is not a proof.
+
+## Results
+
+| Target | Outcome |
+| --- | --- |
+| 1 Uniform tube | Met |
+| 1 Example postures | **Missed.** F1 is 16 to 18% high in the three closest vowels |
+| 2 Bandwidth | Met, 73 Hz on average |
+| 3 Pressure in [pʰ tʰ k] | **Missed** in [pʰ] (6.4 against 8.0 cm H₂O) and [tʰ] (7.1). Met in [k] |
+| 3 Silent closure, voicing | Met. Voicing restarts 5 to 6 ms after AIR/1 |
+| 4 [s] | Met |
+| 5 Ejective | Met. 19.2 cm H₂O against 17.8 |
+| 6 Clicks | Met. The pressure, −88 to −99 cm H₂O, is largely built in and is weak evidence. **The sound does not match speakers**, see below |
+| 7 Losses in women | **Missed.** 41 Hz for the first resonance against 70 ± 25. The other two are met |
+| 8 Two speakers | Met. Resonances 9% higher. Alternating flow 281 and 226 ml/s |
+| Speed | About a third of the length of the sound on one machine, once the code is warm. The first sound takes about as long as it lasts |
+
+**Why they miss.**
+
+- **F1.** The give of the walls raises a low F1, in people too: Hanna et al. describe it as a lower limit. DANCE's vowels were fitted to a tube with rigid walls, so they are too open for this one. They need fitting again. We did not weaken the walls to pass.
+- **[pʰ].** AIR/1 passes air through an open slit without friction. Here the folds still vibrate and air drags on them, so the mouth fills about 10 ms later. We do not know which is closer to speakers.
+- **Women's losses.** One multiplier is not enough. Only three women were measured, and their spread is wide.
+
+**Things to know about the scoring.**
+
+- The two noise levels and the loss multiplier were set while looking at the results, as the targets allow. Everything else in 5 and 6 follows from the physics.
+- **Click hiss** is an average over 12 noise seeds. With a single seed, the hiss of [ǃ] can cancel part of the pop and miss.
+- **The give of the walls** is that of the space behind the first closure, as in AIR/1. When it was spread over the whole tract, the ejective reached 22 cm H₂O and missed. This change was made after seeing that result.
+- The burst of the ejective was 3 dB above the vowel when first scored.
+
+## Against speakers
+
+Added on 31 December 2026, after the results above. These are not targets. The papers were read as automatic summaries.
+
+| | Speakers | Model |
+| --- | --- | --- |
+| Strongest frequency of [ǀ], 10 ms at the release | About 6 kHz, Hadza, 4 speakers ([ICPhS 2023, paper 916](https://guarant.cz/icphs2023/916.pdf)) | **700 Hz.** The hiss is strongest near 7 kHz, but 29 dB weaker than the pop |
+| The same for [ǃ] | About 2 kHz | **1000 to 1050 Hz** |
+| The same for [ǁ] | 4 to 5 kHz | **250 to 300 Hz** |
+| Peak pressure of ejectives, three places | 31.3 and 26.1 cm H₂O, two phoneticians ([Solé 2023](https://guarant.cz/icphs2023/391.pdf)) | 19.2, [tʼ] |
+| Pressure of [pʼ] | Up to 8.3 hPa above a lung pressure of about 9.4 hPa, one Amharic speaker ([Demolin 2020](https://issp2020.yale.edu/S08/demolin_08_16_172_abstract.pdf)) | Not run |
+
+So the clicks are far too dull. Target 6d passed because it took a mean from 1 to 12 kHz, which leaves out where most of the energy is. The order of [ǀ] and [ǃ] is right only above 1 kHz. Our window starts 1 ms before the release, and theirs may be placed differently.
+
+We found no open source with pressures measured in the pocket of a click. Thomas-Vilakati (2010) measured them in Zulu. We have not read that book.
+
+## Earlier work
+
+This is not the first model of its kind.
+
+- [Boersma 1995](https://www.fon.hum.uva.nl/paul/papers/boersma_icphs1995.pdf) solved lungs, folds, tract and walls together, and made a bilabial click from **muscle activity**, with no pressure given. It reached −1500 Pa, about −15 cm H₂O. Seven listeners heard a click. His [1998 book](https://www.fon.hum.uva.nl/paul/diss/ch5/) also simulates ejectives and has a section on clicks. We have not read those sections. The model is in Praat.
+- [Moisik & Dediu 2017](https://doi.org/10.1093/jole/lzx004) simulated the muscles and movement of a click in three dimensions, without air pressure or sound.
+
+## On the pages
+
+[audio/pavane-voice.js](../audio/pavane-voice.js) fetches the model only when someone chooses it, and runs it in a worker. The menu of pitches becomes Low (135 Hz) and High (216 Hz). For a held vowel of 0.9 s, in one browser on one machine:
+
+| | Time | Code to fetch |
+| --- | ---: | ---: |
+| Pink Trombone | 25 ms | 13 kB |
+| PAVANE | 290 to 360 ms | 19 kB |
+| VocalTractLab | 400 to 430 ms | 310 kB |
+
+## Changes after the review of #47
+
+- The sinuses, as above.
+- The noise followed v/∛A, a misreading of the formula in Birkholz (2014). It is v³√A. Both levels were fitted again. The ejective burst fell from +3 to −1 dB. In Georgian it is about −11.5 ± 3.1 dB against the vowel that follows (Vicenik 2008, from the review, not read by us), so it is probably still too strong.
+- Targets 5a and 6a are calibration, not prediction. 6d depends on leaving out what is below 1 kHz.
+- Still open: the low pop of clicks, energy from moving shapes, the end of the nose, and the closest vowels.
+
+## Limits
+
+- The folds follow a set path. They do not vibrate by themselves, so pitch and voice quality do not yet respond to the vocal tract.
+- One dimension. Above about 4 to 5 kHz real tracts have waves across them, so the hiss there is not reliable.
+- Moving walls push no air unless the score says so.
+- The female speaker is a male tract made shorter. Her vowels are not fitted.
