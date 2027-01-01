@@ -141,8 +141,8 @@ get('example').onchange=()=>{const v=get('example').value;if(v!=='own'){get('sen
 get('kind').onchange=()=>update({...state,question:!!get('kind').value});
 get('after').onchange=()=>update({...state,after:get('after').value});
 get('plot').onclick=e=>{sound.stop();const r=get('plot').getBoundingClientRect(),c=shown.cells,w=+get('plot').getAttribute('viewBox').split(' ')[2],px=(e.clientX-r.left)*w/r.width;cursor=c[0].from+(px-box.left)*(c.at(-1).to-c[0].from)/(w-box.left-box.right);needle()};
-const loaded={},BOOKS={fr:{file:'../text/lexique.js?v=1',get:()=>typeof Lexique==='undefined'?null:Lexique},en:{file:'../text/cmudict.js?v=1',get:()=>typeof CMUDict==='undefined'?null:CMUDict},
-  ja:{file:'../text/japanese.js?v=1',get:()=>typeof JapaneseWords==='undefined'?null:JapaneseWords},zh:{file:'../text/mandarin.js?v=1',get:()=>typeof ChineseWords==='undefined'?null:ChineseWords}};
+const loaded={},BOOKS={fr:{file:'../text/lexique.js?v=auto',get:()=>typeof Lexique==='undefined'?null:Lexique},en:{file:'../text/cmudict.js?v=auto',get:()=>typeof CMUDict==='undefined'?null:CMUDict},
+  ja:{file:'../text/japanese.js?v=auto',get:()=>typeof JapaneseWords==='undefined'?null:JapaneseWords},zh:{file:'../text/mandarin.js?v=auto',get:()=>typeof ChineseWords==='undefined'?null:ChineseWords}};
 const load=lang=>loaded[lang]??=BOOKS[lang].get()?Promise.resolve():new Promise((done,fail)=>{
   const s=document.createElement('script');s.src=BOOKS[lang].file;s.onload=done;s.onerror=()=>{loaded[lang]=null;s.remove();fail(RangeError('The '+NAME[lang]+' dictionary did not load'))};document.head.append(s)});
 get('typed').onsubmit=async e=>{
