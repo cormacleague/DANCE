@@ -251,7 +251,8 @@ const Phrases=(()=>{
         put(early?a:a+1,'H',level+(fall===a&&beatsOf(syllables[a])===1?Q.reach:0),early?20:W.LATE);
         // The fall comes one beat after the marked one, if the phrase has another beat.
         if(has&&(fall<z||beatsOf(syllables[z])>1))put(fall,'L',final&&!rise?Q.end:Q.fall,W.BEAT+W.LATE);
-        const rest=Math.max((beatsOf(syllables[z])-1)*W.BEAT+60,fall===z?W.BEAT+W.LATE+70:has&&fall===z-1?W.BEAT*(1-beatsOf(syllables[fall]))+W.LATE+70:0);
+        // The last tone waits for the fall, or in two syllables without one for the high, and comes 70 ms after it (ours).
+        const rest=Math.max((beatsOf(syllables[z])-1)*W.BEAT+60,fall===z?W.BEAT+W.LATE+70:has&&fall===z-1?W.BEAT*(1-beatsOf(syllables[fall]))+W.LATE+70:!early&&len===2?W.LATE+70:0);
         if(rise)put(z,'H%',Q.rise,Math.max(rest,early&&len===1?W.LATE+60:0));else if(final&&!has&&len>1)put(z,'L%',Q.low-1,rest);else if(end&&!final)put(z,'H%',Q.flat-1,rest);
         place++;if(has)falls++;if(end)place=falls=0;return;
       }

@@ -63,4 +63,17 @@ for(const [name,l] of [...Object.entries(R.MEASURED),['middle',R.line(.5)]])for(
 {const {beats,end}=R.beats([100,50],[1,3]);assert.equal(beats.length,4);near(end,400,1e-9);assert.deepEqual(beats.map(b=>b.stress),[true,true,false,false]);near(beats[2].t-beats[1].t,250/3,1e-9)}
 // 8. Japanese words of four moras are about equally long. Built in.
 {const long=['ながさき','にっぽん','とうきょう'].map(k=>{const g=W.graph(P.read(P.japanese(k)[0],'ja'),k,'ja');return g.starts.at(-1)-g.starts[0]});assert(Math.max(...long)/Math.min(...long)<1.08,long)}
+// 9. Japanese words without a fall at the end of a phrase, of one, two and three beats. The last tone comes after the high, and is heard.
+for(const [word,beats] of [['na',1],['ha.na',2],['a.ka.i',3],['ha.noɴ',3]])for(const before of [[],[1],[2]])for(const question of [false,true])for(const focus of [null,before.length]){
+  const p=F.plan({lang:'ja',words:[...before.map(()=>'赤い'),word],sounds:[...before.map(()=>'a.ka.i'),word],breaks:before,focus,question}),name=word+JSON.stringify({before,question,focus}),h=hear(p),m=p.ipa.length;
+  assert.equal(p.ipa.slice(p.owner.indexOf(before.length)).reduce((t,y)=>t+F.beatsOf(P.read(y,'ja')[0]),0),beats,name);
+  const last=p.tones.at(-1),on=p.nodes.filter(x=>x.role==='tone').map(x=>x.on);
+  assert.equal(last.name,question?'H%':beats>1?'L%':'H',name); // A statement of one beat has no room for a fall.
+  on.forEach((t,i)=>assert(!i||t-on[i-1]>40,name+' tones too close'));
+  let end=Math.floor(p.starts[m])-1;while(!h.air.can[end])end--;
+  const top=Math.max(h.top(m-1),beats>1?h.top(m-2):-99);
+  if(question)near(h.tune[end],top,.3,name+' ends high');else if(beats>1)assert(h.tune[end]<top-1,name+' ends low '+h.tune[end]+' '+top);
+}
+// The same before a big boundary inside a sentence.
+for(const focus of [null,0]){const p=F.plan({lang:'ja',words:['花','赤い'],sounds:['ha.na','a.ka.i'],breaks:[2],focus});assert.deepEqual(p.tones.filter(t=>t.syllable===1).map(t=>t.name),['H','H%']);hear(p)}
 console.log('Prosody checks passed.');

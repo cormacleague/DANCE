@@ -191,6 +191,8 @@ In Japanese and Chinese sentences, pitch moves 1.25 times as fast as in single w
 
 In a Korean statement the final fall starts 60 ms into the last vowel, or 150 ms when a focused word of two syllables ends the sentence, to leave room for its rise. Both are ours, at the speed before slowing.
 
+In a Japanese phrase of two syllables without a fall, the last syllable can hold both the high and the last tone. If it has one beat, the high starts 70 ms into the vowel and the last tone 70 ms after that, at the same speed. With less time the high would not be heard. Both times are ours. We found no measurements for such short phrases. A statement of a single one-beat word has no final fall, which is ours too.
+
 Limits: 15 syllables and 6 s. No pauses, no strengthening of consonants at the start of a phrase, and no change in loudness or voice quality. French, English, Spanish, and Greek are slower here than in the studies (about 220 to 250 ms for an ordinary syllable, against 140 to 150), so compare the proportions, not the milliseconds.
 
 ## ToBI labels
@@ -290,6 +292,7 @@ When they lock, the time from stress to stress is *a* + *b n*, with *r* = *a*/*b
 - in Greek, late peaks, focus without extra length, and the low accent, late peak, and fall of questions;
 - late peaks in Spanish and early ones in focus;
 - tones in statements, questions, and phrases of each length;
+- Japanese words of one to three beats without a fall at the end of a phrase, where the last tone must follow the high and be heard;
 - in `tests/east.cjs`, downstep, focus, tones next to each other, boundaries, questions, and typing in Japanese and Chinese;
 - that each example runs, is voiced, and rests at both ends;
 - in `tests/tobi.cjs`, that each label belongs to its system, sits where the model has that target, and has a source on the page and here;
