@@ -70,6 +70,12 @@ const LanguageSources=(()=>{
       ['Timing','How long single and long consonants last, and breath after stops, are from the same paper. That new consonants in front do not move the last one is from [Hermes and others 2011](https://shs.hal.science/halshs-00636854).'],
       ['Pitch','A peak on the last vowel, or on an open consonant in a word without one, then a fall ([Grice and others 2011](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2011/OnlineProceedings/RegularSession/Grice/Grice.pdf), [Röttger and others 2012](https://www.isca-archive.org/speechprosody_2012/rottger12_speechprosody.pdf)).']],
       ours:'How one division into syllables is weighed against another, where the tongue rests between consonants, the lengths of vowels, nasals, *l* and *r*, how rounded consonants are made, and the size of the pitch movements.'},
+    kl:{voice:'West Greenlandic (Kalaallisut).',rows:[
+      ['Sounds','Spelling rules, written by us after Wikipedia ([Greenlandic phonology](https://en.wikipedia.org/wiki/Greenlandic_phonology), [Inuit phonology](https://en.wikipedia.org/wiki/Inuit_phonology)) and compared with [WikiPron](https://github.com/CUNY-CL/wikipron), a list made from Wiktionary.'],
+      ['Vowels','29 stressed vowels of one man, read off a plot ([Wood 1971](https://journals.lub.lu.se/LWPL/en/article/view/16691), Figure 3).'],
+      ['Lengths','Vowels from one woman, and single and long stops from two speakers ([Nagano-Madsen 1990](https://journals.lub.lu.se/LWPL/en/article/view/2590)). Whole words ([Nagano-Madsen 1988](https://journals.lub.lu.se/LWPL/en/article/view/17132)).'],
+      ['Pitch','Three words of one woman, read by eye from a plot ([Nagano-Madsen 1993](https://journals.lub.lu.se/LWPL/en/article/view/2510)).']],
+      ours:'Breath after stops, the lengths of consonants other than stops, and the pitch of words with fewer than three beats.'},
     haw:{voice:'Hawaiian. The vowels are those of one man, a native speaker.',rows:[
       ['Sounds','Spelling rules, written by us after [Parker Jones 2018](https://doi.org/10.1017/S0025100316000438) and compared with [WikiPron](https://github.com/CUNY-CL/wikipron), a list made from Wiktionary.'],
       ['Vowels','Short vowels of one man reading a passage, read by eye from a plot whose points lie far apart (same paper). Long *a* is lower in the mouth, as the paper found.'],

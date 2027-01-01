@@ -136,6 +136,7 @@ const languages={
   nv:{name:'Navajo',from:'from Navajo (Diné Bizaad) spelling.',look:w=>Pronounce.navajo(w)},
   ka:{name:'Georgian',from:'from Georgian spelling.',look:w=>Pronounce.georgian(w)},
   qu:{name:'Quechua',from:'from Quechua spelling, based on Bolivian and Cuzco Quechua.',look:w=>Pronounce.quechua(w)},
+  kl:{name:'Greenlandic',from:'from Greenlandic spelling, in a West Greenlandic accent.',look:w=>Pronounce.greenlandic(w)},
   haw:{name:'Hawaiian',from:'from Hawaiian spelling.',look:w=>Pronounce.hawaiian(w)},
   mi:{name:'Māori',from:'from Māori spelling.',look:w=>Pronounce.maori(w)},
   yo:{name:'Yoruba',from:'from Yoruba spelling.',look:w=>Pronounce.yoruba(w)},

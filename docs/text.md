@@ -1,6 +1,6 @@
 # WORD/5 · From spelling to movement
 
-Type one Arabic, Chinese, English, Estonian, Finnish, French, Georgian, German, Greek, Hawaiian, Hindi, Indonesian, Italian, Japanese, K’iche’, Korean, Māori, Mohawk, Navajo, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Tashlhiyt Berber, Thai, Turkish, Vietnamese, Xhosa, or Yoruba word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a word that shows something the others here lack, such as *Apfelstrudel* or *떡볶이*. Buttons under the word offer three to five more, many of them sets that differ in one sound, such as Thai *มา*, *ม้า*, *หมา* (come, horse, dog). They are listed in `gl04/demos.js`, one line for each word, and `tests/demos.cjs` checks that every sound a description names is in the word. The meanings and descriptions are ours.
+Type one Arabic, Chinese, English, Estonian, Finnish, French, Georgian, German, Greek, Greenlandic, Hawaiian, Hindi, Indonesian, Italian, Japanese, K’iche’, Korean, Māori, Mohawk, Navajo, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Tashlhiyt Berber, Thai, Turkish, Vietnamese, Xhosa, or Yoruba word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a word that shows something the others here lack, such as *Apfelstrudel* or *떡볶이*. Buttons under the word offer three to five more, many of them sets that differ in one sound, such as Thai *มา*, *ม้า*, *หมา* (come, horse, dog). They are listed in `gl04/demos.js`, one line for each word, and `tests/demos.cjs` checks that every sound a description names is in the word. The meanings and descriptions are ours.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -390,6 +390,22 @@ No Turkish, Finnish, or Estonian speaker has checked these rules or listened to 
 | *r* is a tap | *เรือ* [ɾɯa̯˧] |
 
 The inventory follows Tingsabadh & Abramson ([1993](https://doi.org/10.1017/S0025100300004746)), who say that *r* is most often a tap. Many speakers say [l] instead or drop it after another consonant. The page keeps the tap. No Thai speaker has checked these words or listened to one.
+
+**Greenlandic** comes from its spelling, which changed in 1973 to follow the sounds closely. The accent is West Greenlandic. The rules are from Wikipedia ([Greenlandic phonology](https://en.wikipedia.org/wiki/Greenlandic_phonology), [Inuit phonology](https://en.wikipedia.org/wiki/Inuit_phonology)), which takes them from Fortescue, Rischel, and others. We have not read those.
+
+| Rule | Example |
+| --- | --- |
+| A letter written twice is long. A long vowel counts as two beats | *ataata* [a.taː.ta] |
+| Before *q* and *r*, the three vowels are [ə ɑ o] and not [i a u] | *nanoq* [na.noq], *qajaq* [qa.jɑq] |
+| *r* before another consonant makes it long, and shows only in the vowel before it | *illoqarpoq* [iɬ.ɬo.qɑp.poq] |
+| Long *v l g r* have no voice: [f ɬ x χ] | *illu* [iɬ.ɬu], *nerrivik* [nəχ.χi.vik] |
+| *t* is [t͡s] before [i] and its [ə], and *ts* is long | *tikeq* [t͡si.kəq] |
+| *b*, *d*, and a first *g*, in words from Danish, are [p t k] | *Guuti* [kuː.t͡si] |
+| *ai* is one gliding vowel at the end of a word | *takuai* [ta.ku.ai̯] |
+
+We compared the rules with the 1,582 words of [WikiPron](https://github.com/CUNY-CL/wikipron). 1,548 agree, when we allow for what its transcription leaves out, such as the change of a vowel before [q]. Most of the rest are words from Danish or differ only in notation. The page knows no letters that Greenlandic lacks, such as *c* and *æ*.
+
+Real vowels change more than this. They are less extreme in fast speech, and *i* is rounded between *p*, *m*, and *v*. Those changes are left out. No Greenlandic speaker has checked these words or listened to one.
 
 **Vietnamese** comes from its spelling, which shows every sound and tone. The accent is that of Hanoi, after Kirby ([2011](https://doi.org/10.1017/S0025100311000181)). Each syllable is written apart, so a word can have spaces, as in *Việt Nam*.
 
@@ -783,6 +799,17 @@ All of these are set, not predicted. The first two rows are one man's *loon, lon
 
 These are *ours*: syllables before the last are .7 as long, an open long vowel is as long as a vowel with a nasal, the second consonant of a group overlaps the first by 20 to 45 ms, [a̯] starts 40% into its vowel, and breath in *ch* lasts about 114 ms. A last [ʔ] is kept, although speakers often drop it in weak syllables.
 
+**Greenlandic** counts beats. Each vowel has one, or two if long, and a long consonant adds one. No syllable is stressed. All lengths are from single words, or words in a short frame, by Nagano-Madsen ([1988](https://journals.lub.lu.se/LWPL/en/article/view/17132), [1990](https://journals.lub.lu.se/LWPL/en/article/view/2590)).
+
+| Value (ms) | Measured | Model |
+| --- | --- | --- |
+| Short and long vowel, one woman | 91, 220 | 92, 221 |
+| Single *p t k q*, two speakers | 91, 95, 94, 103 | 92, 95, 94, 103 |
+| Long *p t k q* | 209, 192, 180, 198 | 210, 192, 180, 198 |
+| The words *ataata*, *ataataa*, *ataataata*, *ataatatta* | 675, 833, 997, 978 | 673, 832, 988, 956 |
+
+Vowels and stops are set, not predicted. The last vowel is set from the first two words, and the other two words follow from the rest. How the last syllable divides into consonant and vowel is *ours*. So are breath after stops, and the lengths of other consonants, which are about 95 ms and get 99 more when long. In running speech vowels are shorter, 56 to 66 ms. The model has only the careful kind.
+
 **Vietnamese** borrows the order of consonant, vowel, and tone from Thai. We know no such measurement for Vietnamese. How long a syllable lasts depends on its tone.
 
 | Value (ms) | Measured | Model |
@@ -831,7 +858,7 @@ These are set, not predicted. They are read by eye from plots of one man (Kirby,
 
 `node tests/korean.cjs` checks 171 examples from the Standard Pronunciation, 19 with hidden tense consonants, the vowels, closures, and voicing of 8 words, and the values above. `node tests/portuguese.cjs` checks 53 spellings, the vowels, 12 words from start to sound, and the length of nasal vowels. `node tests/chinese.cjs` checks 20 pinyin spellings, that Zhuyin can spell every pinyin syllable we know, the vowels, 10 words from start to sound, the order of consonant, vowel, and tone, and the shape of each tone.
 
-`node tests/polish.cjs`, `node tests/hindi.cjs`, `node tests/hawaiian.cjs`, `node tests/tashlhiyt.cjs`, `node tests/kiche.cjs`, `node tests/mohawk.cjs`, `node tests/indonesian.cjs`, `node tests/vietnamese.cjs`, `node tests/russian.cjs`, `node tests/georgian.cjs`, `node tests/estonian.cjs`, `node tests/thai.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
+`node tests/polish.cjs`, `node tests/hindi.cjs`, `node tests/hawaiian.cjs`, `node tests/tashlhiyt.cjs`, `node tests/kiche.cjs`, `node tests/mohawk.cjs`, `node tests/indonesian.cjs`, `node tests/vietnamese.cjs`, `node tests/greenlandic.cjs`, `node tests/russian.cjs`, `node tests/georgian.cjs`, `node tests/estonian.cjs`, `node tests/thai.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
 
 `node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/arabic.cjs` checks Arabic spelling, lengths, and emphatic consonants. `node tests/italian.cjs` checks Italian spelling, that a sample of the list can be planned, the vowels, lengths, and pitch. `node tests/navajo.cjs` checks Navajo spelling, vowels, lengths, ejectives, and tones. `node tests/maori-yoruba.cjs` checks spelling, vowels, lengths, double stops, and pitch in those two languages. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
 

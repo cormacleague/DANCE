@@ -14,6 +14,7 @@ const WeWords={
   ka:{name:'Georgian',words:[["ჩვენ","t͡ʃʰfɛn"]]},
   de:{name:'German',words:[["wir","viːɐ̯"]]},
   el:{name:'Greek',words:[["εμείς","eˈmis"]]},
+  kl:{name:'Greenlandic',words:[["uagut","u.a.ɣut"]]},
   haw:{name:'Hawaiian',words:[["kākou","ˌkaːˈkou̯","All of us, you included"],["mākou","ˌmaːˈkou̯","All of us, but not you"],["kāua","ˈkaːu̯.a","You and I"],["māua","ˈmaːu̯.a","Two of us, but not you"]],
     note:"These tell whether you are included, and whether we are two or more than two.",source:["Wikipedia, Hawaiian grammar","https://en.wikipedia.org/wiki/Hawaiian_grammar"]},
   hi:{name:'Hindi',words:[["हम","ɦəm"]]},
