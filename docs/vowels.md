@@ -126,6 +126,32 @@ Five more postures serve Japanese [typed words](text.md). They are not on the ch
 
 This is a fit, not a prediction. Many postures give the same two resonances. The lips of /ɯ/ are nearly neutral, which is *ours*.
 
+## Kazakh vowels
+
+Thirteen postures serve Kazakh [typed words](text.md). They are not on the chart. The references are means of one woman, in the first syllables of 272 words (McCollum & Chen [2021](https://doi.org/10.1017/S0025100319000185), Table 6, read). The model has a man's vocal tract, so we divided them by 1.17, as for [Navajo](#navajo-vowels).
+
+| Vowel | Measured, one woman | Divided by 1.17 | Model |
+| --- | --- | --- | --- |
+| ɑ | 937, 1439 | 801, 1230 | 801, 1231 |
+| ɑ̟ | see below | 758, 1399 | 757, 1400 |
+| o | 582, 1032 | 497, 882 | 496, 882 |
+| ə | 668, 1409 | 571, 1204 | 571, 1204 |
+| ə̟ | see below | 510, 1373 | 510, 1373 |
+| ʊ | 560, 1090 | 479, 932 | 479, 933 |
+| u | 452, 882 | 386, 754 | 386, 754 |
+| æ | 908, 2068 | 776, 1768 | 776, 1767 |
+| e | 486, 2416 | 415, 2065 | 414, 2064 |
+| ɵ | 530, 1567 | 453, 1339 | 453, 1340 |
+| ɪ | 617, 2040 | 527, 1744 | 527, 1745 |
+| ʏ | 531, 1911 | 454, 1633 | 454, 1634 |
+| i | 361, 2543 | 309, 2174 | 309, 2174 |
+
+These are fits, not predictions.
+
+- **The last syllable.** [ɑ̟] and [ə̟] stand for *а* and *ы* there. In the same study F2 was 14% higher in the last syllable than in the first, and F1 5% lower for *а* and 11% lower for *ы* (Tables 16 and 17). We applied those ratios. Syllables in between moved by 3 or 4% and keep the first posture. Other vowels were not measured by place.
+- ***е* and *ө* move** while they last: *е* begins nearer to [i], and *ө* moves forward (Figure 4). The model holds them still, except that *е* begins with [j] at the start of a word.
+- ***и* and *у*** are written [ij] and [uw] in the paper. It found them steady, so here they are [i] and [u].
+
 ## Danish vowels
 
 Twenty-two postures serve Danish [typed words](text.md). They are not on the chart. We fitted them to the means of eight men saying words with long and short vowels (Fischer-Jørgensen [1972](https://tidsskrift.dk/ARIPUC/article/view/130908), table on page 52).
