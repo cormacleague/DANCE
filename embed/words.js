@@ -45,6 +45,8 @@ const WeWords={
   es:{name:'Spanish',words:[["nosotros","noˈso.tɾos","Men, or mixed"],["nosotras","noˈso.tɾas","All women"]],
     note:"*Nosotras* is for a group of women only.",source:["Wikipedia, Spanish pronouns","https://en.wikipedia.org/wiki/Spanish_pronouns"]},
   sw:{name:'Swahili',words:[["sisi","ˈsi.si"]]},
+  tl:{name:'Tagalog',words:[["tayo","ˈt̪a.jo","You included"],["kami","kaˈmi","Not you"]],
+    note:"These tell whether you are included.",source:["Wikipedia, Clusivity","https://en.wikipedia.org/wiki/Clusivity"]},
   shi:{name:'Tashlhiyt Berber',words:[["nkkʷni","n̩.kʷk̩ʷ.ni","Men, or mixed"],["nkkʷnti","n̩kʷ.kʷn̩.ti","All women"]],
     note:"*Nkkʷnti* is for a group of women only.",source:["Wikipedia, Shilha language","https://en.wikipedia.org/wiki/Shilha_language"]},
   th:{name:'Thai',words:[["เรา","ɾaw˧","We, or I"],["พวกเรา","pʰua̯k̚˥˩.ɾaw˧","Always plural"]],

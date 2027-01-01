@@ -77,6 +77,12 @@ const LanguageSources=(()=>{
       ['Timing','How long single and long consonants last, and breath after stops, are from the same paper. That new consonants in front do not move the last one is from [Hermes and others 2011](https://shs.hal.science/halshs-00636854).'],
       ['Pitch','A peak on the last vowel, or on an open consonant in a word without one, then a fall ([Grice and others 2011](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2011/OnlineProceedings/RegularSession/Grice/Grice.pdf), [Röttger and others 2012](https://www.isca-archive.org/speechprosody_2012/rottger12_speechprosody.pdf)).']],
       ours:'How one division into syllables is weighed against another, where the tongue rests between consonants, the lengths of vowels, nasals, *l* and *r*, how rounded consonants are made, and the size of the pitch movements.'},
+    tl:{voice:'Tagalog of Manila, the base of Filipino.',rows:[
+      ['Sounds and stress','Spelling rules, written by us. Stress and the last glottal stop, which everyday spelling hides, are from [WikiPron](https://github.com/CUNY-CL/wikipron), a list made from Wiktionary.'],
+      ['Vowels','Three men and three women speaking freely ([Intlekofer 2012](https://dgintlekofer.ws.gc.cuny.edu/files/2021/08/Intlekofer_TagalogLowering.pdf), from the Filipino Speech Corpus). That paper gives places without units. We turned them into Hz with the *i* and *a* of Indonesian men.'],
+      ['Timing and pitch','One speaker saying one pair of words, *ábot* and *abót* ([Zuraw & Roca 2025](https://doi.org/10.1017/S0952675725000041), Figure 1).'],
+      ['Breath and early voice','One mean for *p t k* and one for *b d g* (Abella and others 2015, as given by [Li 2021](https://cla-acl.ca/pdfs/actes-2021/Li-Voice_onset_time_in_Winnipeg.pdf)).']],
+      ours:'The scale of the vowels, the length of a stressed vowel in a closed syllable, how long most consonants last, and how all of this carries over to longer words.'},
     kk:{voice:'Kazakh of Kazakhstan. The measurements are from one woman from the southeast of the country.',rows:[
       ['Sounds','Spelling rules, written by us after [McCollum & Chen 2021](https://doi.org/10.1017/S0025100319000185) and compared with [WikiPron](https://github.com/CUNY-CL/wikipron), a list made from Wiktionary.'],
       ['Vowels','The first syllables of 272 words, and how vowels move forward in the last syllable (the same paper, Tables 6, 16, and 17). We divided by 1.17 for the vocal tract of a man.'],

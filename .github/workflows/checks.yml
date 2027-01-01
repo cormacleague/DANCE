@@ -89,6 +89,7 @@ jobs:
       - run: node tests/kazakh.cjs
       - run: node tests/pitjantjatjara.cjs
       - run: node tests/hadza.cjs
+      - run: node tests/tagalog.cjs
       - run: node tests/vietnamese.cjs
       - run: node tests/creak.cjs
       - run: node tests/quechua.cjs

@@ -129,7 +129,8 @@ By the contributors to Wiktionary.
 `text/thai.js`, `text/hindi.js`, and part of `text/russian.js` come from the same place (tha_thai_broad.tsv,
 hin_deva_broad.tsv, and the Russian list), taken on 31 December 2026, by `text/build-th.cjs`, `text/build-hi.cjs`,
 and `text/build-ru.cjs`. `text/indonesian.js` does too (ind_latn_broad.tsv), taken on 1 January 2027, by
-`text/build-id.cjs`, and keeps only words with [e] or with a last *ai* or *au* that is two vowels, in our own letters. DANCE changes: only Hindi words that the spelling rules get wrong are kept, and only the
+`text/build-id.cjs`, and keeps only words with [e] or with a last *ai* or *au* that is two vowels, in our own letters. `text/tagalog.js` does too (tgl_latn_narrow.tsv), taken on 1 January 2027, by
+`text/build-tl.cjs`, and keeps only the accents of words, where the rules would place them wrongly. DANCE changes: only Hindi words that the spelling rules get wrong are kept, and only the
 place of the stress and hard consonants in Russian ones.
 
 License: Creative Commons Attribution-ShareAlike, https://creativecommons.org/licenses/by-sa/4.0/. These files
