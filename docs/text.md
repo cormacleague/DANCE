@@ -1,6 +1,6 @@
 # WORD/5 · From spelling to movement
 
-Type one Arabic, Chinese, Danish, English, Estonian, Finnish, French, Georgian, German, Greek, Greenlandic, Hadza, Hawaiian, Hindi, Indonesian, Italian, Japanese, Kazakh, K’iche’, Korean, Māori, Mohawk, Navajo, Nungon, Pitjantjatjara, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Tagalog, Tashlhiyt Berber, Thai, Turkish, Vietnamese, Xhosa, or Yoruba word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a word that shows something the others here lack, such as *Apfelstrudel* or *떡볶이*. Buttons under the word offer three to five more, many of them sets that differ in one sound, such as Thai *มา*, *ม้า*, *หมา* (come, horse, dog). They are listed in `gl04/demos.js`, one line for each word, and `tests/demos.cjs` checks that every sound a description names is in the word. The meanings and descriptions are ours.
+Type one Arabic, Armenian, Chinese, Danish, English, Estonian, Finnish, French, Georgian, German, Greek, Greenlandic, Hadza, Hawaiian, Hindi, Indonesian, Italian, Japanese, Kabardian, Kazakh, K’iche’, Korean, Māori, Mohawk, Navajo, Nungon, Pitjantjatjara, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Tagalog, Tashlhiyt Berber, Thai, Turkish, Vietnamese, Xhosa, or Yoruba word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a word that shows something the others here lack, such as *Apfelstrudel* or *떡볶이*. Buttons under the word offer three to five more, many of them sets that differ in one sound, such as Thai *มา*, *ม้า*, *หมา* (come, horse, dog). They are listed in `gl04/demos.js`, one line for each word, and `tests/demos.cjs` checks that every sound a description names is in the word. The meanings and descriptions are ours.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -379,6 +379,53 @@ No speaker of Indonesian has checked these rules or listened to a word.
 - Left out: *d* that turns into *r* between words, [x] or [h] for *k* in fast speech, and [ts] for *ts*, which some speakers have.
 - No Tagalog speaker has checked these words or listened to one.
 
+**Kabardian** is a Circassian language of the Caucasus, and many speakers live in Turkey. The model follows speech from there, which Gordon & Applebaum ([2006](https://doi.org/10.1017/S0025100306002532)) recorded. The input is the standard Cyrillic spelling used in Russia. The rules from letters to sounds are *ours*, checked against the words and sounds of that paper. It prints words in IPA only, so the spellings of its words are ours too.
+
+| Rule | Example |
+| --- | --- |
+| *э* is [ɐ], *ы* is [ə], and *а* is the long [aː] | *псэ* [psɐ] life, *псы* [psə] water, *напэ* [ˈnaː.pʰɐ] face |
+| After a consonant *и е о у* are long [iː eː oː uː]. So are *ый эй эу ыу* | *псори* [ˈpsoː.ɾiː] all |
+| At the start or after a vowel *е и* begin with [j], *у* with [w]. *я ю ё* always begin with [j] | *ятӏэ* [ˈjaː.tʼɐ] dirt, *унэ* [ˈwə.nɐ] house |
+| *ӏ* alone is [ʔ], and after a letter it makes an ejective, also of a fricative | *пӏалъэ* [ˈpʼaː.ɬɐ] date, *мафӏэ* [ˈmaː.fʼɐ] fire |
+| *у* after *г гъ к къ кхъ кӏ х хъ ӏ* rounds the consonant. With no vowel letter after it comes [ə] | *къуэ* [qʷʼɐ] son, *гу* [ɡʷə] heart |
+| *къ* is the ejective [qʼ], and *кхъ* has breath, [qʰ] | *къалэ* [ˈqʼaː.lɐ] city, *кхъуэ* [qʷʰɐ] pig |
+| *п т к* have breath, but not before another stop or fricative or at the end of a word | *пасэ* [ˈpʰaː.sɐ] early |
+| *дж* is [ɡʲ] and *кӏ* is [kʲʼ]. *х* is [ç], *ху* [xʷ], *хъ* [χ], *хь* [ħ], *г* [ʝ], and *лъ* [ɬ] | *джанэ* [ˈɡʲaː.nɐ] shirt, *кӏапсэ* [ˈkʲʼaːp.sɐ] rope |
+| *ш* and *щ* are both [ʃ]. Speakers in Russia keep them apart | *шы* horse and *щы* three, both [ʃə] |
+
+Stress goes to the last syllable if it has a long vowel or ends in a consonant, and otherwise to the one before it (Applebaum & Gordon ([2007](https://icphs2007.de/conference/Papers/1279/1279.pdf))). Some endings do not count, such as *-р*. Put a hyphen before one, as in *хьэнтхъупсы-р* [ħɐntˈχʷəp.səɾ] soup. An accent that you type goes before the rule.
+
+- *гу* is the stop [ɡʷ] at the start of a word, and softer, [ɣʷ], between vowels, as the paper says. After a consonant we write [ɡʷ] (*ours*).
+- *к* without another letter and *ч* are in loanwords. The paper does not have them, so [kʰ] and [t͡ʃʰ] are *ours*.
+- The paper writes the ejective of *щӏ* as [ɕʼ] in some places and as [ʃʼ] in others. We write [ʃʼ].
+- Two consonants in the middle of a word are split between the syllables (*ours*). Groups of up to three begin words.
+- Left out: the short vowels are rounder or further back beside rounded and back consonants, and the breath of [qʰ] often sounds like [χ]. Ejective fricatives sometimes begin with a short closure.
+
+No speaker of Kabardian has checked these words or listened to one.
+
+**Armenian** is Eastern Armenian as in Yerevan, typed in the reformed spelling of Armenia. Sounds, syllables, and stress follow Seyfarth and others ([2024](https://doi.org/10.1017/S0025100323000130)). Western Armenian, spoken by much of the diaspora, has other sounds for many letters, and the page does not have it.
+
+| Rule | Example |
+| --- | --- |
+| Three kinds of stops and affricates: voiced *բ դ գ ձ ջ*, plain *պ տ կ ծ ճ*, and with breath *փ թ ք ց չ* | *դուռ* [dur] door, *տուն* [tun] house, *թութ* [tʰutʰ] mulberry |
+| *ե* and *ո* begin with [j] and [v] at the start of a word. So does *ե* after another vowel | *երեխա* [je.ɾeˈχɑ] child, *ոսկի* [vosˈki] gold |
+| Consonants that cannot stand together get an [ə] that is not written | *խնձոր* [χənˈd͡zoɾ] apple, *վկա* [vəˈkɑ] witness |
+| *ս շ զ ժ* and a stop can begin a word without it | *ստանալ* [stɑˈnɑl] receive |
+| *բ դ գ ձ ջ* after *ր* have breath instead of voice | *մարդ* [mɑɾtʰ] person |
+| A voiced sound loses its voice before a voiceless one, and *ն* before *կ գ ք* is [ŋ] | *մենք* [meŋkʰ] we |
+| *ռ* is the rolled [r], and *ր* the tap [ɾ] | *ծառ* [t͡sɑr] tree, *քար* [kʰɑɾ] stone |
+
+Stress is on the last vowel that is not [ə].
+
+Spelling does not show everything. In many words a voiced letter stands for a sound with breath, such as *աղջիկ* [ɑχˈt͡ʃʰik] girl, and nothing tells where a loan keeps its first two consonants together. We compared the rules with 17,897 words of Wiktionary, through [WikiPron](https://github.com/CUNY-CL/wikipron). They give the listed pronunciation for 82%. The other 3,215 are in `text/armenian.js`, made by `node text/build-hy.cjs`, under CC BY-SA. We wrote the rules with the same list in view, so this is not an independent test.
+
+- We write [ɑ e o] for vowels that vary in Yerevan. Voiced stops there are often breathy. We write them plain.
+- *Պ տ կ* at the end of a word can be ejectives, as in some recordings of the paper. The model gives them a small release.
+- A word such as *քսան* [kʰəˈsɑn] twenty can lose its [ə]. We keep it.
+- Left out: weaker stress on the first syllable, fricative forms of *ր*, and words without stress, such as the forms of “to be,” which get stress here.
+
+No speaker of Armenian has checked these words or listened to one.
+
 **Nungon** is spoken in villages of the Uruwa valley in Papua New Guinea. Its spelling shows every sound but not the stress. Rules and examples are from Sarvasy ([2014](https://doi.org/10.25903/7d6p-6746), chapter 2), in the speech of the village of Towet. Other villages speak differently.
 
 | Rule | Example |
@@ -727,6 +774,34 @@ These were set to the numbers, so they test nothing. Between vowels the voice ru
 
 **Indonesian** lengths are read by eye from the recordings of Soderberg & Olson ([2008](https://doi.org/10.1017/S0025100308003320)), one man saying single words: about 110 ms for a vowel inside a word, 50 for [ə], 130 in a last syllable with a consonant after it, and 200 or more at the end of a word. The model gives 107, 48, 132, and 202. His speech is slow and careful. We found no measured breath after stops, so 9, 11, and 23 ms for *p t k* are *ours*, and so are all consonants.
 
+**Kabardian** has measured consonants (Gordon & Applebaum ([2006](https://doi.org/10.1017/S0025100306002532))). The paper gives how long stops between vowels are shut, from voice onset times at the start of a word and inside it, and the hiss of six fricatives. The model lands on these means within 4 ms.
+
+| Sound | At the start, breath | Between vowels, breath | Between vowels, shut |
+| --- | --- | --- | --- |
+| pʰ tʰ kʷʰ | 36, 51, 75 | 34, 46, 59 | 115, 103, 95 |
+| qʰ qʷʰ | 67, 73 | 39, 57 | 53, 102 |
+| pʼ tʼ kʷʼ | 42, 77, 34 | 43, 39, 25 | 116, 114, 97 |
+| qʼ qʷʼ | 25, 19 | 21, 20 | 116, 110 |
+| b d ɡʲ | −6 over all | voiced | 93, 100, 82 |
+
+[f ʃ ɬ] hiss for 172, 178, and 203 ms, and their ejectives [fʼ ʃʼ ɬʼ] for 134, 120, and 136. After an ejective fricative comes a silence. Its length, 20 to 50 ms, is *ours*. At the start of a word *б д дж* are often voiceless until they open. The mean is 6 ms of voice before that, while the model has the voice start 5 to 16 ms after they open.
+
+The paper gives no vowel lengths. We read seven spectrograms in it by eye. [aː] lasted about 220 ms under stress, and [ə] and [ɐ] about 130 in words of one syllable. A last [ɐ] without stress lasted about 100. The paper also cites Choi, who found [aː] nearly twice as long as [ɐ], and longer than other long vowels. So [iː eː oː uː] get 180 under stress. That number, the lengths without stress other than 100, and all other consonants are *ours*.
+
+**Armenian** has measured stops (Seyfarth and others ([2024](https://doi.org/10.1017/S0025100323000130)), Figure 3, read by eye). Eight speakers read 155 words in a sentence. The plot gives how long the mouth is shut and the breath after that, at the start and at the end of a word. We use the first for every stop before a vowel.
+
+| Stop | Start, shut | Start, breath | End, shut |
+| --- | --- | --- | --- |
+| b d ɡ | 131, 106, 103 | 5, 8, 17 | 80, 66, 67 |
+| p t k | 137, 128, 113 | 12, 13, 25 | 92, 75, 75 |
+| pʰ tʰ kʰ | 110, 104, 87 | 74, 71, 80 | 82, 66, 65 |
+
+Over three vowels the model lands within 5 ms of these closures and within 8 of the breath. It gives [b d ɡ] voice all through. The speakers had voice for about three quarters of that time at the start of a word, and none at all in 15% of the cases. A last stop of every kind is released there, with 27 to 80 ms of breath. In the model it is released too, more weakly for *p t k*, and its breath is not timed.
+
+[t͡s] and [t͡sʰ] are timed after one token each between vowels (Figure 5): about 85 ms shut and 58 of hiss, and about 65 and 115. [t͡ʃ t͡ʃʰ] are planned the same (*ours*). The hiss of [t͡ʃ] comes out longer, near 88 ms.
+
+In seven spectrograms of words said alone the vowel lasted 110 to 175 ms, about 150 in the middle. That is what a last stressed vowel gets. In a sentence one speaker’s [ɑ] lasted about 90 ms with stress and 80 without (Figure 10), and a vowel without stress gets the 80. A stressed vowel before the last syllable, 110, and [ə], 60, are *ours*.
+
 **Nungon** has measured lengths for its vowels (Sarvasy, Li, Elvin & Escudero [2022](https://doi.org/10.3389/fpsyg.2022.805447), Table 7). Seven people telling stories had means of 89 ms for short vowels and 175 for long ones, with much spread (46 and 79). In conversation long ones were shorter, 134 against 82. The model takes the stories, and gives 89 and 175 in *bot* and *bööt*.
 
 A glide counts as a long vowel (*ours*). The paper does not give lengths by stress, so stress changes none in the model. We found no measured breath after stops. The thesis says that *p t k* have it, and 52, 39, and 56 ms are *ours*. In two plots of the thesis, each of one word, the [t.d] of *hönggot-du-ng* is shut for about 153 ms and that of *wet-du-ng* for about 96. That is too little to set a length, so the consonants are *ours* too.
@@ -1068,7 +1143,7 @@ These are set, not predicted. They are read by eye from plots of one man (Kirby,
 
 `node tests/korean.cjs` checks 171 examples from the Standard Pronunciation, 19 with hidden tense consonants, the vowels, closures, and voicing of 8 words, and the values above. `node tests/portuguese.cjs` checks 53 spellings, the vowels, 12 words from start to sound, and the length of nasal vowels. `node tests/chinese.cjs` checks 20 pinyin spellings, that Zhuyin can spell every pinyin syllable we know, the vowels, 10 words from start to sound, the order of consonant, vowel, and tone, and the shape of each tone.
 
-`node tests/polish.cjs`, `node tests/hindi.cjs`, `node tests/hawaiian.cjs`, `node tests/tashlhiyt.cjs`, `node tests/kiche.cjs`, `node tests/mohawk.cjs`, `node tests/indonesian.cjs`, `node tests/tagalog.cjs`, `node tests/nungon.cjs`, `node tests/vietnamese.cjs`, `node tests/greenlandic.cjs`, `node tests/danish.cjs`, `node tests/kazakh.cjs`, `node tests/pitjantjatjara.cjs`, `node tests/hadza.cjs`, `node tests/russian.cjs`, `node tests/georgian.cjs`, `node tests/estonian.cjs`, `node tests/thai.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
+`node tests/polish.cjs`, `node tests/hindi.cjs`, `node tests/hawaiian.cjs`, `node tests/tashlhiyt.cjs`, `node tests/kiche.cjs`, `node tests/mohawk.cjs`, `node tests/indonesian.cjs`, `node tests/tagalog.cjs`, `node tests/nungon.cjs`, `node tests/armenian.cjs`, `node tests/kabardian.cjs`, `node tests/vietnamese.cjs`, `node tests/greenlandic.cjs`, `node tests/danish.cjs`, `node tests/kazakh.cjs`, `node tests/pitjantjatjara.cjs`, `node tests/hadza.cjs`, `node tests/russian.cjs`, `node tests/georgian.cjs`, `node tests/estonian.cjs`, `node tests/thai.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
 
 `node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/arabic.cjs` checks Arabic spelling, lengths, and emphatic consonants. `node tests/italian.cjs` checks Italian spelling, that a sample of the list can be planned, the vowels, lengths, and pitch. `node tests/navajo.cjs` checks Navajo spelling, vowels, lengths, ejectives, and tones. `node tests/maori-yoruba.cjs` checks spelling, vowels, lengths, double stops, and pitch in those two languages. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
 

@@ -1,6 +1,6 @@
 # Languages
 
-The [languages page](../languages/index.html) shows where the 38 languages of the vocal tract page are from and how they are related. A globe, a family tree, and a card share one choice.
+The [languages page](../languages/index.html) shows where the 40 languages of the vocal tract page are from and how they are related. A globe, a family tree, and a card share one choice.
 
 ## Sources
 
@@ -18,11 +18,11 @@ Glottolog’s groups are one careful reading of the evidence. Other linguists dr
 
 ## What the dots leave out
 
-A dot is not a map of where a language is spoken. It gives no idea of how far the language reaches or how many people speak it. The dots of English, Spanish, and Portuguese are in Europe, although their models follow accents of the Americas. Quechua has the dot of South Bolivian Quechua, and part of its model comes from Cuzco. K’iche’ has the dot of the whole language, and its model is that of one town, Chichicastenango. Indonesian is spoken across the whole country, and its dot is in Central Java, where the man whose recordings we used comes from. Chinese has the dot of Mandarin. Nungon has the dot that Glottolog gives to Yau and Nungon together.
+A dot is not a map of where a language is spoken. It gives no idea of how far the language reaches or how many people speak it. The dots of English, Spanish, and Portuguese are in Europe, although their models follow accents of the Americas. Quechua has the dot of South Bolivian Quechua, and part of its model comes from Cuzco. K’iche’ has the dot of the whole language, and its model is that of one town, Chichicastenango. Indonesian is spoken across the whole country, and its dot is in Central Java, where the man whose recordings we used comes from. Chinese has the dot of Mandarin. Armenian has the dot of Eastern Armenian. Kabardian has its dot in the Caucasus, while the speakers we follow live in Turkey. Nungon has the dot that Glottolog gives to Yau and Nungon together.
 
 ## How the sample leans
 
-22 of the 38 languages are from Eurasia, 58 percent, while Eurasia has 23 percent of the world’s languages. 11 are Indo-European, 29 percent against 8. We chose languages with published measurements of their speakers, and those are not spread evenly. Australia has one, Pitjantjatjara. Hadza is the one isolate: no relative of it is known, so it is its own family in the tree. New Guinea has one, Nungon.
+24 of the 40 languages are from Eurasia, 60 percent, while Eurasia has 23 percent of the world’s languages. 12 are Indo-European, 30 percent against 8. We chose languages with published measurements of their speakers, and those are not spread evenly. Australia has one, Pitjantjatjara. Hadza is the one isolate: no relative of it is known, so it is its own family in the tree. New Guinea has one, Nungon. Kabardian is the one language of its family, Abkhaz-Adyge, which is not related to Georgian as far as anyone has shown.
 
 The comparison counts languages, not speakers.
 
