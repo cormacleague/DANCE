@@ -1,6 +1,6 @@
 # WORD/5 · From spelling to movement
 
-Type one Arabic, Chinese, English, Estonian, Finnish, French, Georgian, German, Greek, Hawaiian, Hindi, Italian, Japanese, Korean, Māori, Navajo, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Tashlhiyt Berber, Thai, Turkish, Xhosa, or Yoruba word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a word that shows something the others here lack, such as *Apfelstrudel* or *떡볶이*. Buttons under the word offer three to five more, many of them sets that differ in one sound, such as Thai *มา*, *ม้า*, *หมา* (come, horse, dog). They are listed in `gl04/demos.js`, one line for each word, and `tests/demos.cjs` checks that every sound a description names is in the word. The meanings and descriptions are ours.
+Type one Arabic, Chinese, English, Estonian, Finnish, French, Georgian, German, Greek, Hawaiian, Hindi, Italian, Japanese, K’iche’, Korean, Māori, Navajo, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Tashlhiyt Berber, Thai, Turkish, Xhosa, or Yoruba word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a word that shows something the others here lack, such as *Apfelstrudel* or *떡볶이*. Buttons under the word offer three to five more, many of them sets that differ in one sound, such as Thai *มา*, *ม้า*, *หมา* (come, horse, dog). They are listed in `gl04/demos.js`, one line for each word, and `tests/demos.cjs` checks that every sound a description names is in the word. The meanings and descriptions are ours.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -285,6 +285,25 @@ No speaker of Hindi or Hawaiian has checked these rules or listened to a word.
 
 No speaker of Tashlhiyt has checked these rules or listened to a word.
 
+**K’iche’** is a Mayan language of Guatemala. Its towns differ. The model follows Chichicastenango, which has tense and lax vowels where some others have long and short ones. Type the standard spelling, with two dots on a lax vowel and an apostrophe for a glottal sound.
+
+| Rule | Example |
+| --- | --- |
+| *i e a o u* are tense, and *ï ë ä ö ü* are lax [ɪ ɛ ə ɔ ʊ] | *chaj* [t͡ʃaχ] ashes, *chäj* [t͡ʃəχ] pine tree |
+| *t’ k’ q’ tz’ ch’* are ejectives, *b’* is [ɓ], and *’* alone is a glottal stop. *x j r y* are [ʃ χ ɾ j] | *ch’ab’äl* [t͡ʃʼaˈɓəl] |
+| Stress is on the last syllable. *-läj* stays outside it | *nab’e* [naˈɓe], *nïmläj* [ˈnəm.ləχ] |
+| A lax vowel in an open syllable right beside the stress is dropped if a consonant comes before it. Tense vowels stay | *kümätz* [kmət͡s], *sänïk* [snək] |
+| *ï* is [e] before a glottal stop and [ə] beside a nasal, and *ä* is [a] before a glottal stop | *b’ï’* [ɓeʔ], *nïm* [nəm] |
+| A stressed vowel at the start of a word gets a glottal stop | *oj* [ʔoχ] |
+
+- The letters, stress, and the values of *ï* follow Wood ([2020](https://elizabethawood.github.io/files/Wood2020.pdf), [2025](https://doi.org/10.1017/S0025100325100698)). She heard *ï* otherwise in four words, *tz’ï’*, *sqï’n*, *tï’t*, and *kïk’*, which are listed one by one. Some words vary from speaker to speaker.
+- In the speech of eight people, lax vowels in such syllables were dropped over 90 percent of the time ([Wood 2025](https://doi.org/10.1017/S0025100325100765)). The model always drops them. The dropped vowels in the examples are from Campbell (1977), whom we know only through Wood.
+- **Verbs are wrong in part.** Their stress is on the first tense or closed syllable of the stem. Spelling does not show what is a verb, so the model treats them as other words. One case it does catch: a lax vowel at the end of a word is an ending of verbs and is never stressed.
+- The [ʔ] inside a word like *pö’t* is made as a partial closing. In Wood’s recordings such vowels were creaky, or dipped in loudness, or sounded plain, and almost never stopped. The model has the dip. It has no creaky voice yet. A vowel with a glottal stop after it at the end of a word, as in *ja’*, was creaky in most recordings, and in the model the folds simply close.
+- *b’* is always drawn inward here, as is usual ([Bennett and others](https://people.ucsc.edu/~rbennett/resources/papers/pdfs/Bennett%20et%20al%20%28to%20appear%29%20-%20Glottalized%20stops%20and%20affricates%20in%20Eastern%20Mayan%20languages.pdf)). Speakers vary, and in casual speech *b’* and *q’* can be just a glottal stop.
+
+No speaker of K’iche’ has checked these rules or listened to a word.
+
 **Turkish** comes from its spelling, for an Istanbul accent.
 
 | Rule | Example |
@@ -497,6 +516,17 @@ Everything else is *ours*: all lengths in Swahili, the other vowels of Xhosa and
 These are fits. The model keeps *p* shorter in breath than *ʈ*, which is the wrong order. In a breathy stop [bʱ d̪ʱ ɖʱ ɡʱ] the folds part by 2.5 mm from just before the release until 95 ms after it (*ours*). In [ʈ ɖ ɳ] the tip closes where it does in the [consonant chart](consonants.md)'s retroflex fricatives, and [ɽ] is a tap there. Last vowels, [b ɖ ɡ m ɳ] and the breathy stops have lengths of our choice. Stops at the end of a word are released here, but Ohala (1994) says that they often are not.
 
 **Hawaiian** *p* and *k* have 38 and 52 ms of breath in one speaker (Parker Jones 2018), and 37 and 50 in the model. In interviews with eight elders, stressed *ai au ei ou* in ordinary words last 125 to 155 ms (Kettig [2023](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2023/full_papers/798.pdf), Figure 4, by eye). In the model a word alone is slower, at 181. All other lengths are *ours*.
+
+**K’iche’** vowels have the lengths of 11 speakers, read from a model fitted to them in Wood ([2025](https://doi.org/10.1017/S0025100325100698), Table 13): stressed and in a sentence, 144 ms for a tense vowel, 20 less for a lax one, 34 more for a glottalized one, and 9 more before a pause. No numbers for its consonants were found, so their lengths and the breath after stops are *ours*. In most Mayan languages a stop that ends a word ends in a puff of breath ([Bennett 2016](https://doi.org/10.1111/lnc3.12148)), and here too.
+
+| K’iche’, stressed, before a pause | Measured | Model |
+| --- | --- | --- |
+| Tense vowel | 153 ms | 152 |
+| Lax vowel | 133 ms | 132 |
+| Glottalized vowel, to the end of its glottal part | 187 ms | 188 |
+| Breath after *p t k q* before [a] | none found | 5, 21, 35, 28 ms |
+
+The vowel lengths were set to these numbers, so they test nothing. Vowels without stress are 0.7 times as long (*ours*).
 
 **Tashlhiyt** has a timing rule of its own. Each center, vowel or consonant, is timed from the one consonant before it. Every other consonant follows the sound before it. So consonants added at the front push nothing.
 
@@ -716,7 +746,7 @@ These are *ours*: syllables before the last are .7 as long, an open long vowel i
 
 `node tests/korean.cjs` checks 171 examples from the Standard Pronunciation, 19 with hidden tense consonants, the vowels, closures, and voicing of 8 words, and the values above. `node tests/portuguese.cjs` checks 53 spellings, the vowels, 12 words from start to sound, and the length of nasal vowels. `node tests/chinese.cjs` checks 20 pinyin spellings, that Zhuyin can spell every pinyin syllable we know, the vowels, 10 words from start to sound, the order of consonant, vowel, and tone, and the shape of each tone.
 
-`node tests/polish.cjs`, `node tests/hindi.cjs`, `node tests/hawaiian.cjs`, `node tests/tashlhiyt.cjs`, `node tests/russian.cjs`, `node tests/georgian.cjs`, `node tests/estonian.cjs`, `node tests/thai.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
+`node tests/polish.cjs`, `node tests/hindi.cjs`, `node tests/hawaiian.cjs`, `node tests/tashlhiyt.cjs`, `node tests/kiche.cjs`, `node tests/russian.cjs`, `node tests/georgian.cjs`, `node tests/estonian.cjs`, `node tests/thai.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
 
 `node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/arabic.cjs` checks Arabic spelling, lengths, and emphatic consonants. `node tests/italian.cjs` checks Italian spelling, that a sample of the list can be planned, the vowels, lengths, and pitch. `node tests/navajo.cjs` checks Navajo spelling, vowels, lengths, ejectives, and tones. `node tests/maori-yoruba.cjs` checks spelling, vowels, lengths, double stops, and pitch in those two languages. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
 

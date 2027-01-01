@@ -30,7 +30,7 @@ const Pronounce=(()=>{
   };
   // Turkish and Finnish words keep one consonant for the next syllable. Longer beginnings come from loans, after another consonant.
   onsets.it=set('pl pr tr kl kr bl br dr ɡl ɡr fl fr vr'); // As in Spanish, /s/ and a stop are split after a vowel, as in *pasta*.
-  onsets.nv=set('kw hw xw t͡ʃx t͡sx tx kx sx');onsets.ar=onsets.mi=onsets.haw=onsets.yo=new Set;onsets.sw=onsets.xh=null;onsets.ka=null;onsets.qu=set('pɾ tɾ kɾ bɾ dɾ ɡɾ fɾ pl kl bl ɡl fl');
+  onsets.nv=set('kw hw xw t͡ʃx t͡sx tx kx sx');onsets.ar=onsets.mi=onsets.haw=onsets.yo=new Set;onsets.sw=onsets.xh=null;onsets.ka=null;onsets.quc=new Set;onsets.qu=set('pɾ tɾ kɾ bɾ dɾ ɡɾ fɾ pl kl bl ɡl fl');
   // Inside a Polish word, a stop or fricative with l r w j v, or with [ʐ ʂ] from rz, stays together. Other groups are split (ours).
   onsets.pl=new Set([...['p','b','t','d','k','ɡ','f','v','x','s','z','ʂ','ʐ','ɕ','ʑ','m','ʈ͡ʂ','t͡s'].flatMap(a=>['l','r','w','j'].map(b=>a+b)),...'pf tf kf dv ɡv sf zv xf pʂ bʐ tʂ dʐ kʂ ɡʐ'.split(' ')]);onsets.tr=set('pl pɾ tɾ kl kɾ bl bɾ dɾ ɡl ɡɾ fl fɾ');onsets.fi=set('pl pr tr kl kr bl br dr ɡl ɡr fl fr');onsets.et=onsets.fi;
   const velar={c:'k','ɟ':'ɡ','ç':'x','ʝ':'ɣ','ʎ':'l','ɲ':'n',z:'s'};
@@ -433,6 +433,41 @@ const Pronounce=(()=>{
     out.forEach((t,i)=>{if(t.s==='q'&&(glide(out[i-1]?.s)||/^[ɾljʎw]$/.test(out[i-1]?.s)))t.s='ʁ'});
     const all=syllables(out,'qu');all[accent>=0?accent:Math.max(0,all.length-2)].stress=1;
     return [write(all)];
+  }
+  // --- K'iche' ---------------------------------------------------------------------------------------------------
+  // The dialect of Chichicastenango (Wood 2020, 2025). Two dots mark a lax vowel.
+  const LAX={'ï':'ɪ','ë':'ɛ','ä':'ə','ö':'ɔ','ü':'ʊ'}, isLax=s=>/^[ɪɛəɔʊ]$/.test(s);
+  // Words whose ï Wood (2025) heard otherwise than the rule below gives.
+  const HEARD={"tz'ï'":'ɛ',"sqï'n":'ɛ',"tï't":'i',"kïk'":'i'};
+  function kiche(word){
+    const whole=word.toLowerCase().normalize('NFC').replace(/[’ʼ‘`]/g,"'").replace(/-/g,'');let w=whole;
+    if(!w)fail('Type a word');
+    const table={tz:'t͡s',"tz'":'t͡sʼ',ch:'t͡ʃ',"ch'":'t͡ʃʼ',"b'":'ɓ',b:'b',d:'d',g:'ɡ',f:'f',h:'h',j:'χ',l:'l',m:'m',n:'n',r:'ɾ',s:'s',w:'w',x:'ʃ',y:'j',"'":'ʔ'};
+    for(const c of 'ptkq')Object.assign(table,{[c]:c,...(c!=='p'&&{[c+"'"]:c+'ʼ'})});
+    let out=[];
+    while(w){
+      const v=/^([aeiou])\1?|^[ïëäöü]/.exec(w);
+      if(v){out.push({s:LAX[v[0]]??v[0][0]});w=w.slice(v[0].length);continue}
+      const k=[3,2,1].map(n=>w.slice(0,n)).find(k=>Object.hasOwn(table,k));
+      if(!k)fail('“'+w.match(/^.\p{M}*/u)[0].normalize('NFC')+'” is not a letter of K’iche’ spelling');
+      out.push({s:table[k]});w=w.slice(k.length);
+    }
+    // Stress is on the last syllable, but not on -läj or -äläj, nor on a lax vowel that ends the word, which is a suffix of verbs.
+    let centers=out.filter(t=>isVowel(t.s));if(!centers.length)fail('A word needs a vowel');
+    const main=centers.at(Math.max(-centers.length,/äläj$/.test(whole)?-3:/läj$/.test(whole)||isLax(out.at(-1).s)?-2:-1));main.stress=1;
+    // A lax vowel in an open syllable right beside the stress is dropped, if a consonant comes before it and it does not end the word.
+    const at=centers.indexOf(main);
+    for(const v of [centers[at-1],centers[at+1]]){
+      if(!v||!isLax(v.s))continue;const i=out.indexOf(v);
+      if(i>0&&!isVowel(out[i-1].s)&&out[i+1]&&!isVowel(out[i+1].s)&&out[i+2]&&isVowel(out[i+2].s))out=out.filter(t=>t!==v);
+    }
+    // ï sounds like [e] before a glottal stop and like [ə] beside a nasal. ä is [a] before a glottal stop.
+    out.forEach((t,i)=>{const next=out[i+1]?.s;
+      if(t.s==='ɪ')t.s=HEARD[whole]??(next==='ʔ'?'e':/^[mn]$/.test(next??'')||/^[mn]$/.test(out[i-1]?.s??'')?'ə':'ɪ');
+      else if(t.s==='ə'&&next==='ʔ')t.s='a'});
+    // A stressed vowel that starts the word gets a glottal stop.
+    if(out[0]===main)out.unshift({s:'ʔ'});
+    return [write(syllables(out,'quc'))];
   }
   function maori(word){
     const w=word.toLowerCase().normalize('NFC').replace(/-/g,'').replace(/([aeiou])\1/g,(m,v)=>'āēīōū'['aeiou'.indexOf(v)]);
@@ -1624,6 +1659,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

@@ -170,6 +170,8 @@ const Vowels=(()=>{
   const georgian=from('Shosted & Chikovani 2006',[['i',[324,2134],1,1,16,122,0,0,0],['ɛ',[408,1948],0,1,15,110,1,0,0],['ɑ',[697,1242],6,-1,12,73,3,5,0],['ɔ',[482,899],5,8,14,73,3,9,2],['u',[442,1013],2,5,12,75,2,4,3]]);
   // Tashlhiyt vowels of five speakers from Agadir, next to a plain consonant and, with ˤ, next to an emphatic one (Ridouane 2014, Figure 1, read by eye).
   const berber=from('Ridouane 2014, by eye',[['i',[330,2065],1,-1,16,122,0,3,0],['u',[390,1200],3,7,9,94,0,8,3],['a',[700,1560],5,1,7,97,3,7,0],['iˤ',[430,1900],0,-5,12,124,0,1,0],['uˤ',[515,1100],3,1,11,75,4,7,2],['aˤ',[810,1370],4,-10,9,93,6,3,0]]);
-  return {MODEL,HOLD,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  // K'iche' vowels of Chichicastenango: means of five men (Wood 2020, Tables 2.6 to 2.10).
+  const kiche=from('Wood 2020, five men',[['i',[384,2379],2,8,16,122,0,0,0],['ɪ',[459,1898],2,4,14,116,0,5,0],['e',[464,2058],2,1,15,115,0,2,0],['ɛ',[582,1820],3,5,14,107,3,1,0],['a',[761,1463],5,2,7,79,9,1,0],['ə',[533,1666],3,3,15,105,1,5,0],['o',[509,958],4,1,15,83,6,5,2],['ɔ',[577,1102],6,7,11,78,6,8,2],['u',[384,1184],1,2,11,97,6,4,3],['ʊ',[478,1267],2,5,10,97,10,2,3]]);
+  return {MODEL,HOLD,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;
