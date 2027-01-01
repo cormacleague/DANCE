@@ -1,8 +1,8 @@
 /* Each voice has its own colors: petrol to olive green for PAVANE, rose for Pink Trombone, sea blue for VocalTractLab. They color the logo on the button in the navigation bar and the Play button.
    The name and the dot in the list, and the name under the pointer, also tell the voice, so it never rests on color alone. */
-/* PAVANE's green runs from petrol to olive with the theme, so that it stands apart from the P. Her rings have it too (brand/make.cjs). */
+/* PAVANE's green runs from robin's egg and petrol to olive with the theme, so that it stands apart from the P. Her rings have it too (brand/make.cjs). */
 :root{--logo-ring:#006361;--pavane-soft:#daf2ed}
-:root[data-theme=aqua]{--logo-ring:#1b6b35;--pavane-soft:#dcf5e2}
+:root[data-theme=aqua]{--logo-ring:#007f86;--pavane-soft:#def8f6}
 :root[data-theme=warm]{--logo-ring:#586611;--pavane-soft:#f1f4d9}
 :root[data-theme=earth]{--logo-ring:#4b6314;--pavane-soft:#edf1d3}
 :root[data-theme=sage]{--logo-ring:#00605c;--pavane-soft:#dff0ea}
