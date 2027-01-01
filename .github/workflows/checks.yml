@@ -74,6 +74,7 @@ jobs:
       - run: node tests/maori-yoruba.cjs
       - run: node tests/languages.cjs
       - run: node tests/charts.cjs
+      - run: node tests/symmetry.cjs
       - run: node tests/demos.cjs
       - run: node feedback/build.cjs --check
       - run: node feedback/add.cjs --check

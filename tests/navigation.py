@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ['Vocal Tract', 'IPA Chart', 'Prosody Studio']
 PLAYERS = ['gl02', 'gl03', 'gl04', 'gl05', 'gl06', 'gl08', 'gl09', 'gl10', 'charts', 'feedback']
-EXPERIMENTS = ['gl02', 'gl03', 'gl05', 'gl06', 'gl07']
+EXPERIMENTS = ['gl02', 'gl03', 'gl05', 'gl06', 'gl07', 'gl11', 'gl12']
 CURRENT = {'gl04': 'Vocal Tract', 'gl08': 'IPA Chart', 'gl09': 'IPA Chart', 'charts': 'IPA Chart', 'gl10': 'Prosody Studio',
            'languages': 'Vocal Tract', 'voices': 'Vocal Tract',
            'experiments': 'Experiments', **{e: 'Experiments' for e in EXPERIMENTS}}

@@ -40,6 +40,8 @@ A vowel is played alone, except for the whispered vowels of Japanese, which need
 
 A vowel's card says whether its posture was fitted to speakers of the language or borrowed from the general vowel chart. A vowel's place on the chart follows its symbol. Shapes of consonants are mostly shared by all languages.
 
+A section that opens under the consonants shows how symmetrical the sounds are, with the gaps in each set ([Symmetry](symmetry.md)). It counts [phonemes](phonemes.md), not every sound on the chart.
+
 ## Adding a language
 
 1. Add a line to `LANGUAGES` in `languages/build.cjs`: the code and name used on the vocal tract page, the Glottocode, and the branch to show.
