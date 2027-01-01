@@ -18,8 +18,8 @@ The phonemes are made from the phones by the table below, which is in `charts/ph
 
 ## Choices that can be disputed
 
-- **Chinese.** We count five vowels, /a ə i u y/. Other descriptions have from two to six.
-- **Danish.** The vowels next to *r* go with the vowels elsewhere, as in Basbøll's analysis of /a/. Counts of Danish vowels differ widely.
+- **Chinese.** We count five vowels, /a ə i u y/. PHOIBLE's lists have from 7 to 21 vowels, since some count variants and gliding vowels.
+- **Danish.** The vowels next to *r* go with the vowels elsewhere. Counts of Danish vowels differ widely.
 - **Kabardian.** We count the long vowels [eː iː oː uː]. Some describe them as a short vowel and a glide, which leaves two or three vowels.
 - **Kazakh.** [q] and [ʁ] stand as phonemes, though they mostly go with back vowels.
 - **Russian.** [ɨ] goes with /i/.
