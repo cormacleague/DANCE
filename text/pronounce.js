@@ -68,6 +68,7 @@ const Pronounce=(()=>{
     if(lang==='da')return !list.length||/^(s|ɕ|[bd]\u0325|ɡ\u030a|[pk]ʰ|tˢ|[fvhmnljʁwtɡkbdp])?([bd]\u0325|ɡ\u030a|[mnv])?[lʁjvn]?$/.test(list.join('').normalize('NFD'))&&list.join('')!=='ŋ'&&(list.length<2||!/^[lʁjw]/.test(list[0]))&&list.every((c,i)=>!i||c!==list[i-1]);
     // Nungon: one consonant. Only words that imitate a sound begin with k or b and ɾ.
     if(lang==='yuw')return s.length<2||s.length===2&&!more&&/^(kʰ|b)$/.test(list[0])&&s[1]==='ɾ';
+    if(lang==='trq')return s.length<2||s.length===2&&/^[sʃɾ]$/.test(s[0])&&!/^[jsʃɾ]$/.test(s[1])||s.length===2&&s[1]==='j';
     if(lang==='kk'||lang==='pjt'||lang==='hts'||lang==='kbd')return s.length<2; // In Kabardian longer groups begin only words (ours).
     if(lang==='hy')return s.length<2||s.length===2&&s[1]==='j';
     if(lang==='fr')s=s.map(c=>c==='χ'?'ʁ':c);
@@ -111,17 +112,18 @@ const Pronounce=(()=>{
     if(lang==='th')s=s.replace(/r/g,'ɾ'); // Thai /r/ is most often a tap (Tingsabadh & Abramson 1993).
     const pieces=[[]],stress=[0],tones=[],creaks=[],asian=/^(zh|ko|th|vi)$/.test(lang);
     while(s){
+      const creaky=lang==='trq'&&s[0]===CREAKY;if(creaky){s=s.slice(1);if(!/^([mnljβ]|ⁿd|ᵑɡ)/.test(s))fail('In Triqui ˀ goes before m n l j β, ⁿd or ᵑɡ')}
       const m='ˈˌ'.indexOf(s[0]);
       if(m>=0||s[0]==='.'){if(pieces.at(-1).length){pieces.push([]);stress.push(0)}if(m>=0)stress[stress.length-1]=m+1;s=s.slice(1);continue}
       if(LETTERS.includes(s[0])){
-        if(lang!=='zh'&&lang!=='th'&&lang!=='vi')fail('Tone letters work only in Chinese, Thai and Vietnamese for now');
+        if(!/^(zh|th|vi|trq)$/.test(lang))fail('Tone letters work only in Chinese, Thai, Triqui and Vietnamese for now');
         const [all]=(lang==='vi'?/^[˩˨˧˦˥ˀ]+/:/^[˩˨˧˦˥]+/).exec(s),run=all.replace(/ˀ/g,'');if(all!==run)creaks[pieces.length-1]=all.indexOf(CREAKY);if(!pieces.at(-1).length)fail('Tone letters go after a syllable');
         if(run.length>3)fail('A tone has at most three letters');
         tones[pieces.length-1]=[...run].map(l=>LETTERS.indexOf(l)+1);s=s.slice(all.length);if(s&&s[0]!=='.'){pieces.push([]);stress.push(0)}continue;
       }
       const own=(lang==='zh'?[...hums,'ɚ']:lang==='ko'?seoul:lang==='th'||lang==='yuw'?siam:lang==='vi'?viet:lang==='id'||lang==='tl'?java:lang==='da'?danes:[]).find(c=>s.startsWith(c.normalize('NFD')));
       const c=own??hummed(s)??consonants.find(c=>s.startsWith(c.normalize('NFD')))??vowels.find(v=>s.startsWith(v));
-      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|da|tr|fi|ar|it|nv|mi|haw|hi|xh|th|vi|moh|kl|pjt|hts|yuw|kbd)$/.test(lang)?'The mark ː goes after a vowel':lang==='ru'?'Russian has one long consonant, ɕː. Write others twice':'Length marks work only in Arabic, Danish, German, Greenlandic, Hadza, Italian, Hawaiian, Hindi, Kabardian, Māori, Mohawk, Navajo, Nungon, Turkish, Finnish, Estonian, Thai, Vietnamese, Xhosa, and Japanese for now, and pitch marks only in Japanese');
+      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|da|tr|fi|ar|it|nv|mi|haw|hi|xh|th|vi|moh|kl|pjt|hts|yuw|kbd)$/.test(lang)?'The mark ː goes after a vowel':lang==='trq'?'The mark ː goes after a consonant in Triqui, whose vowels have no long and short kinds':lang==='ru'?'Russian has one long consonant, ɕː. Write others twice':'Length marks work only in Arabic, Danish, German, Greenlandic, Hadza, Italian, Hawaiian, Hindi, Kabardian, Māori, Mohawk, Navajo, Nungon, Turkish, Finnish, Estonian, Thai, Vietnamese, Xhosa, and Japanese for now, and pitch marks only in Japanese');
       if(c==='ɰ̃'.normalize('NFC')&&lang!=='ja')fail('No gestures yet for “ɰ̃” outside Japanese');
       if(!c)fail('No gestures yet for “'+s.match(/^.\p{M}*/u)[0]+'”');
       s=s.slice(c.normalize('NFD').length);
@@ -138,7 +140,9 @@ const Pronounce=(()=>{
         const between=isVowel(s[0]??'');if(between)pieces.at(-1).push({s:c});if(!between||n===2)last.over=2;
         pieces.at(-1).push({s:c});continue;
       }
-      const t={s:c};if(isVowel(c)&&s[0]===NASAL){t.s+=NASAL;s=s.slice(1)}
+      const t={s:(creaky?CREAKY:'')+c};if(isVowel(c)&&s[0]===NASAL){t.s+=NASAL;s=s.slice(1)}
+      // Triqui: a long consonant begins a word of one syllable.
+      if(lang==='trq'&&!isVowel(c)&&s[0]===LONG){t.s+=LONG;s=s.slice(1)}
       if((lang==='nv'||lang==='yo'||lang==='hts')&&isVowel(c)){
         const m=/^[\u0300-\u0304\u030c]*/.exec(s)[0],k=Object.keys(TONED).find(k=>m.includes(TONED[k]));
         if(!t.s.endsWith(NASAL)&&m.includes(NASAL))t.s+=NASAL;
@@ -174,6 +178,7 @@ const Pronounce=(()=>{
     if(lang==='xh'&&out.some(y=>y.tone))for(const y of out)y.tone??='L';
     if(lang==='th')siamese(out);
     if(lang==='vi')hanoi(out);
+    if(lang==='trq')itunyoso(out);
     if(asian&&out.some(y=>y.stress))fail(lang==='ko'?'Korean has no stress marks':({zh:'Chinese',th:'Thai',vi:'Vietnamese'})[lang]+' words here have tones, not stress marks');
     return out;
   }
@@ -823,6 +828,53 @@ const Pronounce=(()=>{
       list[last.long||last.coda.length?stem.length-1:Math.max(0,stem.length-2)].stress=1;
     }
     return [write(list)];
+  }
+  // --- Triqui --------------------------------------------------------------------------------------------------
+  // Itunyoso Triqui, in the spelling of DiCanio & Cruz Martínez, as shown in DiCanio (2010). See docs/text.md.
+  // Tones by the accents on the last vowel or pair of vowels. A grave accent alone stands for two tones, so a word can have more than one reading.
+  const TRIQUI={cchr:'ʈ͡ʂː',chr:'ʈ͡ʂ',cch:'t͡ʃː',ch:'t͡ʃ',ts:'t͡s',kkw:'kʷː',kw:'kʷ',kk:'kː',k:'k',tt:'tː',t:'t',p:'p',ngw:'ᵑɡʷ',ng:'ᵑɡ',nd:'ⁿd',mm:'mː',m:'m',nn:'nː',n:'n',bb:'βː',b:'β',yy:'jː',y:'j',ll:'lː',l:'l',r:'ɾ',s:'s',x:'ʃ'},
+    TRIQUI_TONES={'':['3'],A:['4'],G:['2','1'],'-':['32'],'A-':['43'],'-G':['31'],'-A':['35'],'G-':['13']}, FINALS=/^([1-4]|43|32|31|35|13)$/;
+  function itunyoso(list){
+    list.forEach((y,k)=>{
+      const last=k===list.length-1,tone=y.tone?.join('')??'',[tail,more]=y.coda;
+      if(!tone)fail('Every Triqui syllable ends in a tone, as in nːe˧˨. Put a dot between syllables');
+      if(!FINALS.test(tone)||!last&&!/^[1-4]$/.test(tone))fail('A Triqui syllable has the tone ˩ ˨ ˧ or ˦, and the last one can also have ˦˧ ˧˨ ˧˩ ˧˥ or ˩˧');
+      if(tail&&(!last||more||!/^[ʔh]$/.test(tail)))fail('A Triqui word ends in a vowel, ʔ or h, and its other syllables in a vowel');
+      if(tone==='35'&&tail!=='h')fail('The tone ˧˥ needs h after the vowel');
+      if(tail==='ʔ'&&tone.length>1)fail('Before ʔ a Triqui tone is level');
+      if(y.onset.some(s=>s.endsWith(LONG))&&(list.length>1||y.onset.length>1))fail('A long consonant begins only Triqui words of one syllable');
+      if(y.onset.length>2||y.nucleus.length>1)fail('A Triqui syllable has one vowel, with at most two consonants before it');
+    });
+  }
+  function triqui(word){
+    const w=word.trim().toLowerCase().normalize('NFD').replace(/[-’']/g,'').replace(/\u0131/g,'i');
+    if(!/^[abcdeghijklmnoprstuwxy\u0300\u0301]+$/.test(w))fail('Use Triqui letters only, with á and à for tones');
+    let s=w;const out=[];
+    while(s){
+      const y={onset:[],coda:[],nucleus:[],stress:0};
+      for(;;){
+        const c=/^(cchr|chr|cch|ch|ts|kkw|kw|kk|k|tt|t|p|ngw|ng|nd|mm|m|nn|n|bb|b|yy|y|ll|l|r|s|x)/.exec(s)?.[0],h=s[0]==='h';
+        if(h){
+          const d=/^h(ngw|ng|nd|m|n|b|y|l)/.exec(s)?.[1];
+          if(d){y.onset.push(CREAKY+TRIQUI[d]);s=s.slice(1+d.length)}else if(/^h[aeiou]/.test(s)&&out.length){y.onset.push('ʔ');s=s.slice(1)}else fail('In Triqui h stands between vowels, before m n b y l, or at the end');
+        }else if(c){y.onset.push(TRIQUI[c]);s=s.slice(c.length)}
+        else break;
+      }
+      const m=/^([aeiou])([\u0300\u0301]?)(?:(\1)([\u0300\u0301]?))?/.exec(s);
+      if(!m)fail(s?'The letters “'+s+'” do not fit Triqui spelling':'A word needs a vowel');
+      s=s.slice(m[0].length);
+      const sign=x=>({'\u0301':'A','\u0300':'G'})[x]??'',key=m[3]?sign(m[2])+'-'+sign(m[4]):sign(m[2]),tail=/^(n?)([jh]?)$/.exec(s);
+      y.tones=TRIQUI_TONES[key];if(!y.tones)fail('No Triqui tone is written with these accents');
+      y.nucleus=[m[1]];
+      if(tail){if(tail[1])y.nucleus=[m[1]==='a'?'ə\u0303':m[1]+NASAL];if(tail[2])y.coda=[tail[2]==='j'?'h':'ʔ'];s=''}
+      if(/^[eo]\u0303$/.test(y.nucleus[0]))fail('Only a, i and u have a nasal form in Triqui');
+      out.push(y);
+    }
+    // In the last syllable i and u turn nasal after a nasal. A nasal vowel also makes those before it nasal, across nothing, ʔ, β or j.
+    const end=out.at(-1);if(/^[iu]$/.test(end.nucleus[0])&&/^ˀ?[mn]ː?$/.test(end.onset.at(-1)??''))end.nucleus[0]+=NASAL;
+    for(let k=out.length-1;k>0&&out[k].nucleus[0].endsWith(NASAL);k--){const v=out[k-1].nucleus[0];if(!out[k].onset.every(c=>/^(ʔ|ˀ?[βj])$/.test(c))||!/^[aiu]$/.test(v))break;out[k-1].nucleus[0]=v==='a'?'ə\u0303':v+NASAL}
+    let all=[[]];for(const y of out)all=all.flatMap(a=>y.tones.map(t=>[...a,{...y,tone:[...t].map(Number)}]));
+    return [...new Set(all.slice(0,8).map(a=>{itunyoso(a);return write(a)}))];
   }
   // --- Nungon ---------------------------------------------------------------------------------------------------
   // The spelling and sounds of Towet village, after Sarvasy 2014. Spelling leaves out the stress, which an accent can show: *óbu*. See docs/text.md.
@@ -2219,6 +2271,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {armenian,armenianSounds,kabardian,nungon,tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {triqui,armenian,armenianSounds,kabardian,nungon,tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

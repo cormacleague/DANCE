@@ -106,6 +106,13 @@ const Demos={
     ['թութ','Mulberry','It means “mulberry.” [tʰ] has a strong puff of breath, at the end of the word too. Compare *տուն*.'],
     ['ծառ','Tree','It means “tree.” [t͡s] has no breath. Compare the last sound of *հաց*, bread, which has it.'],
     ['աղջիկ','Girl','It means “girl.” The letters *ղ* and *ջ* stand for voiced sounds in other words. Here they are [χ] and [t͡ʃʰ], without voice.']],
+  trq:[
+    ['chunh','The town','It is the name of the town, San Martín Itunyoso. The *n* after the vowel makes it nasal, and the last *h* is a glottal stop [ʔ].'],
+    ['nnee','Water','It means “water.” It begins with a long [nː], and its tone falls a little. Compare *nneè*.'],
+    ['nneè','Meat','It means “meat.” Only the tone is different from *nnee*: it falls far.'],
+    ['ttanj','Spine','It means “spine.” The mouth stays shut for the long [tː] nearly twice as long as a short one. Compare *tanh*, corncob.'],
+    ['yoój','Forehead','It means “forehead.” The tone starts high and rises. Compare *yòoj*.'],
+    ['yòoj','Light','It means “light,” an adjective. The tone starts low and rises.']],
   yuw:[
     ['yaarop','Moon','It means “moon” and “month.” The first vowel is long, [ˈjaː], and takes the stress. The last [p̚] closes without a puff.'],
     ['bot','Pig','It means “pig.” The vowel is the open [ɔ], and it is short. Compare *bööt*.'],

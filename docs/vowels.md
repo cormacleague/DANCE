@@ -505,6 +505,21 @@ Six postures serve [typed words](text.md) and are not on the chart. The referenc
 
 The paper says that [ɑ o u] are about 200 Hz further forward after voiced stops and after stops with breath. The model leaves that out. These are fits, not predictions.
 
+## Triqui vowels
+
+Six postures serve [typed words](text.md) and are not on the chart. The references are means of three men of San Martín Itunyoso, read by eye from a plot in bark (DiCanio ([2010](https://doi.org/10.1017/S0025100310000034)), Figure 3) and rounded to 10 Hz.
+
+| Vowel | Men, Hz | Model |
+| --- | --- | --- |
+| i | 310, 2410 | 313, 2292 |
+| e | 430, 2150 | 430, 2147 |
+| ə | 390, 1620 | 391, 1626 |
+| a | 740, 1670 | 740, 1670 |
+| o | 420, 940 | 419, 941 |
+| u | 290, 980 | 290, 981 |
+
+[ə] is the vowel of nasal [ə̃] and never stands alone. Nasal [ĩ ũ] use the postures of [i u], because the plot puts them close together. The second resonance of [i] stays 5 percent low. These are fits, not predictions.
+
 ## Nungon vowels
 
 Six postures serve [typed words](text.md) and are not on the chart. The references are the means of two men telling stories (Sarvasy, Li, Elvin & Escudero [2022](https://doi.org/10.3389/fpsyg.2022.805447), Table 6), over all places in a word and over short and long vowels together. Vowels beside a nasal were left out there.

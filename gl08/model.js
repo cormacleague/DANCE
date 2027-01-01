@@ -200,6 +200,8 @@ const Vowels=(()=>{
   const kabardian=from('Gordon & Applebaum 2006, five men',[['ə',[483,1571],0,8,12,95,1,0,0],['ɐ',[627,1440],3,3,10,88,2,5,0],['aː',[734,1271],4,-4,10,71,3,6,0],['iː',[369,1996],0,-4,15,121,1,1,0],['eː',[485,1950],1,8,11,117,1,3,0],['oː',[535,966],5,-2,14,76,0,7,2],['uː',[399,947],1,4,14,85,0,7,1]]);
   // Eastern Armenian, from the means of three men of Yerevan (Seyfarth and others 2024, Table 2, after Toparlak 2019).
   const armenian=from('Seyfarth and others 2024, three men',[['i',[290,2240],0,6,15,120,0,1,0],['e',[430,1790],0,-8,14,122,1,0,0],['ə',[460,1440],1,0,15,92,0,1,0],['ɑ',[570,1210],4,3,14,69,2,1,0],['o',[420,1020],3,4,15,96,0,6,3],['u',[320,950],-2,-1,13,72,0,3,1]]);
-  return {MODEL,HOLD,armenian,kabardian,nungon,tagalog,hadza,pitjantjatjara,kazakh,danish,greenlandic,vietnamese,indonesian,mohawk,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  // Itunyoso Triqui, from the means of three men (DiCanio 2010, Figure 3, read by eye in bark). The middle one is only nasal there, [ə̃].
+  const triqui=from('DiCanio 2010, three men, read by eye',[['i',[310,2410],1,8,16,120,0,0,0],['e',[430,2150],0,5,11,122,0,0,0],['ə',[390,1620],0,3,15,101,0,1,0],['a',[740,1670],4,-4,2,100,1,4,0],['o',[420,940],1,5,15,92,11,4,2],['u',[290,980],-2,-4,12,82,10,3,1]]);
+  return {MODEL,HOLD,triqui,armenian,kabardian,nungon,tagalog,hadza,pitjantjatjara,kazakh,danish,greenlandic,vietnamese,indonesian,mohawk,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

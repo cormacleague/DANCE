@@ -65,12 +65,16 @@ Stød is a short stretch of creaky voice that belongs to some syllables and not 
 
 Real stød varies a great deal. Vibration was uneven in 71 percent of about 1,700 words, and in the others the voice was only pressed or weaker. The model always creaks.
 
+## Triqui
+
+Triqui creaks before a last glottal stop, as in *chunh*, and around one between vowels, as in *páháj*. DiCanio ([2010](https://doi.org/10.1017/S0025100310000034)) describes this. A consonant that begins with a glottal stop, as in *ahníj*, starts in creaky voice too. In the model the voice turns creaky 30 ms before the sound (*ours*).
+
 ## Limits
 
 - **One kind of creak.** No regular fry, no doubled pulses, and no creak with an open glottis, as at the end of many English sentences.
 - **Airflow does not change.** The [airflow model](airflow.md) sees only the opening of the glottis, so it does not know that creak lets less air through.
 - **The pitch line** on the page has a gap where the voice creaks, because creak has no steady pitch.
-- **Only K’iche’, Mohawk, Vietnamese, and Danish use it so far.** The low Chinese tone is creaky for many speakers, and is not here.
+- **Only K’iche’, Mohawk, Vietnamese, Danish, and Triqui use it so far.** The low Chinese tone is creaky for many speakers, and is not here.
 - No listener has judged it.
 
 `node tests/creak.cjs` runs the checks.

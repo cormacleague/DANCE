@@ -153,6 +153,12 @@ const LanguageSources=(()=>{
       ['Lengths','Stops and the breath after them are means of eight speakers, read by eye from a plot in the same paper. Vowels are read by eye from its plots and spectrograms, each of one speaker.'],
       ['Pitch','One speaker, read by eye from a plot in the same paper.']],
       ours:'The length of fricatives, [l], [ɾ], [r] and nasals, how short [ə] is, the breath of [t͡ʃ] and [t͡ʃʰ], and how low pitch ends.'},
+    trq:{voice:'Triqui of San Martín Itunyoso, Oaxaca.',rows:[
+      ['Sounds and spelling','Spelling rules, written by us after [DiCanio 2010](https://doi.org/10.1017/S0025100310000034), who made the spelling with Benigno Cruz Martínez.'],
+      ['Vowels','Three men, read by eye from a plot in [DiCanio 2010](https://doi.org/10.1017/S0025100310000034).'],
+      ['Lengths','Consonants are means of eight speakers, and vowels of six ([DiCanio 2010](https://doi.org/10.1017/S0025100310000034) and [DiCanio 2008](https://www.acsu.buffalo.edu/~cdicanio/pdfs/DiCanio_dissertation_papersaver.pdf)).'],
+      ['Tones','Means of six speakers, read by eye from the plots in [DiCanio 2008](https://www.acsu.buffalo.edu/~cdicanio/pdfs/DiCanio_dissertation_papersaver.pdf).']],
+      ours:'The length of [s], [ʃ], [l], [j], and [ɾ], how long *h* and the glottal stop take, and where creaky voice starts.'},
     yuw:{voice:'Nungon of the village of Towet, in the Uruwa valley of Papua New Guinea.',rows:[
       ['Sounds and stress','Spelling rules, written by us from the grammar of [Sarvasy 2014](https://doi.org/10.25903/7d6p-6746). Words with stress elsewhere are in a list taken from it.'],
       ['Vowels','Two men telling stories ([Sarvasy and others 2022](https://doi.org/10.3389/fpsyg.2022.805447)).'],
