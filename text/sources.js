@@ -83,6 +83,13 @@ const LanguageSources=(()=>{
       ['Timing','Vowels by their place in the word, and the breath after stops (the same paper, Tables 15 and 1).'],
       ['Pitch','The highest pitch of each vowel, by its place in the word (the same paper, Table 14).']],
       ours:'The lengths of consonants, and the lengths of vowels other than *а* and *ы*.'},
+    hts:{voice:'Hadza of northern Tanzania. The vowels are those of three men.',rows:[
+      ['Sounds and tones','Spelling rules and words, written by us after [Harvey, Griscom & Coburn 2026](https://journals.flvc.org/sal/en/article/view/135198) and Coburn’s 2024 dissertation at Indiana University, *The Hadza Language*, first 80 pages read. Hadza has no agreed spelling.'],
+      ['Vowels','Three men, read by eye from plots of resonances and of lengths (the same paper, Figures 2 and 3).'],
+      ['Breath','After *k*, *kh*, *k’*, and clicks, seven speakers ([Sands, Maddieson & Ladefoged 1996](https://journals.flvc.org/sal/en/article/view/107401)).'],
+      ['*tl*, *tlh*, *tl’*','How long the closure, the hiss, and the silence last: two men, 237 words with these sounds or *hl*. Measured by Cormac League for a chapter on lateral ejectives (forthcoming), in recordings by Jeremy Coburn.'],
+      ['Clicks','The [consonant chart](../gl09/index.html) model, as for Xhosa.']],
+      ours:'The spelling, breath after other consonants, the lengths of closures, how far apart the two tones are, and the split between clicks with and without breath.'},
     pjt:{voice:'Pitjantjatjara of central Australia. The vowels are those of three women.',rows:[
       ['Sounds','Spelling rules, written by us after [Tabain & Butcher 2014](https://doi.org/10.1017/S0025100314000073).'],
       ['Vowels','5,458 vowels of three women, read by eye from a plot (the same paper, Figure 3). We divided by 1.17 for the vocal tract of a man.'],

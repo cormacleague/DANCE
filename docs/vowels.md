@@ -126,6 +126,25 @@ Five more postures serve Japanese [typed words](text.md). They are not on the ch
 
 This is a fit, not a prediction. Many postures give the same two resonances. The lips of /ɯ/ are nearly neutral, which is *ours*.
 
+## Hadza vowels
+
+Ten postures serve Hadza [typed words](text.md). They are not on the chart. The references are means of three men, in verbs, read by eye from a plot (Harvey, Griscom & Coburn [2026](https://journals.flvc.org/sal/en/article/view/135198), Figure 2). They are men, so nothing is divided.
+
+| Vowel | Read, three men | Model |
+| --- | --- | --- |
+| i | 315, 2057 | 315, 2052 |
+| iː | 302, 2205 | 302, 2203 |
+| e | 474, 1715 | 474, 1714 |
+| eː | 453, 1812 | 454, 1804 |
+| a | 662, 1374 | 662, 1374 |
+| aː | 688, 1249 | 687, 1250 |
+| o | 459, 1018 | 459, 1019 |
+| oː | 440, 865 | 440, 865 |
+| u | 323, 890 | 322, 889 |
+| uː | 312, 725 | 312, 725 |
+
+These are fits, not predictions. Another three men, in an older study (Sands, Maddieson & Ladefoged [1996](https://journals.flvc.org/sal/en/article/view/107401), Figure 14), had *i* and *u* at much the same places, and *e* and *o* lower in the mouth, near 540 and 495 Hz.
+
 ## Pitjantjatjara vowels
 
 Six postures serve Pitjantjatjara [typed words](text.md). They are not on the chart. The references are means of three women, 5,280 short and 178 long vowels, read by eye from a plot (Tabain & Butcher [2014](https://doi.org/10.1017/S0025100314000073), Figure 3). The model has a man's vocal tract, so we divided them by 1.17, as for [Navajo](#navajo-vowels).

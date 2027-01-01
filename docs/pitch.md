@@ -80,6 +80,17 @@ Kazakh is often said to have a pitch accent on its last syllable. One woman sayi
 
 This is a fit, not a prediction. A word of one syllable sinks by the same amount within its vowel (*ours*). Her words stood inside a sentence. A word said alone may fall further.
 
+## Hadza
+
+Each syllable is high or low, and a long vowel can rise or fall (Harvey, Griscom & Coburn [2026](https://journals.flvc.org/sal/en/article/view/135198)). The model puts the two tones 4 semitones apart, as for Navajo. The size is *ours*. We found no published measurement, so we looked at the recordings that Cormac League segmented for a forthcoming chapter (Jeremy Coburn made them).
+
+| Step to the last vowel (semitones) | Measured, median | Model |
+| --- | --- | --- |
+| From high to low, one man, nine words | −3.7 (from +0.3 to −8.4) | −4 |
+| From low to low, two men, six words | −2.7 (from +3.1 to −4.8) | 0 |
+
+So a good part of the step in the first row is pitch sinking at the end of a word. The model leaves that sinking out, and its tones may be too far apart.
+
 ## Pitjantjatjara
 
 The first syllable of a word is a little higher than the rest. The size is from 28 speakers telling stories (Babinski [2026](https://doi.org/10.1017/S0025100325100832)). Read sentences of seven others also had the peak there (Tabain, Fletcher & Butcher 2014, as told in Tabain & Butcher [2014](https://doi.org/10.1017/S0025100314000073)).

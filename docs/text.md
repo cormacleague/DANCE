@@ -1,6 +1,6 @@
 # WORD/5 · From spelling to movement
 
-Type one Arabic, Chinese, Danish, English, Estonian, Finnish, French, Georgian, German, Greek, Greenlandic, Hawaiian, Hindi, Indonesian, Italian, Japanese, Kazakh, K’iche’, Korean, Māori, Mohawk, Navajo, Pitjantjatjara, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Tashlhiyt Berber, Thai, Turkish, Vietnamese, Xhosa, or Yoruba word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a word that shows something the others here lack, such as *Apfelstrudel* or *떡볶이*. Buttons under the word offer three to five more, many of them sets that differ in one sound, such as Thai *มา*, *ม้า*, *หมา* (come, horse, dog). They are listed in `gl04/demos.js`, one line for each word, and `tests/demos.cjs` checks that every sound a description names is in the word. The meanings and descriptions are ours.
+Type one Arabic, Chinese, Danish, English, Estonian, Finnish, French, Georgian, German, Greek, Greenlandic, Hadza, Hawaiian, Hindi, Indonesian, Italian, Japanese, Kazakh, K’iche’, Korean, Māori, Mohawk, Navajo, Pitjantjatjara, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Tashlhiyt Berber, Thai, Turkish, Vietnamese, Xhosa, or Yoruba word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a word that shows something the others here lack, such as *Apfelstrudel* or *떡볶이*. Buttons under the word offer three to five more, many of them sets that differ in one sound, such as Thai *มา*, *ม้า*, *หมา* (come, horse, dog). They are listed in `gl04/demos.js`, one line for each word, and `tests/demos.cjs` checks that every sound a description names is in the word. The meanings and descriptions are ours.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -443,6 +443,24 @@ We compared the rules with the 705 words of two letters or more in the broad lis
 - Left out: voice in stops between vowels, *t* and *ṯ* as taps, softer *tj*, and syllables dropped in fast speech.
 - No Pitjantjatjara speaker has checked these words or listened to one.
 
+**Hadza** has no agreed spelling (Coburn 2024, *The Hadza Language: Vitality, Phonetics, and Phonology*, Indiana University, first 80 pages read), so the letters here are *ours*. They are close to those of Swahili and, for clicks, Xhosa. Sounds, tones, and words are from Harvey, Griscom & Coburn ([2026](https://journals.flvc.org/sal/en/article/view/135198)).
+
+| Rule | Example |
+| --- | --- |
+| *c q x* are clicks [k͡ǀ k͡ǃ k͡ǁ], and *h* adds breath. *ǀ ǃ ǁ* work too | *xhá'ànò* [k͡ǁʰá.ʔà.nò], *céléé* [k͡ǀé.léː] |
+| *n* before a click makes it nasal with voice. An apostrophe after it makes it nasal without voice, and then the glottis is shut | *nxá'à* [ŋ͡ǁá.ʔà], *háq'ákó* [ɦá.ŋ̊͡ǃˀá.kó] |
+| *tl hl* hiss at the sides, *tc* is [t͡ʃ], *j* is [d͡ʒ], *ny* is [ɲ], *ng* is [ᵑɡ], *ng'* is [ŋ] | *kwátlákó* [kʷá.t͡ɬá.kó], *dóngókó* [dó.ᵑɡó.kó] |
+| *h* after a stop is breath, and an apostrophe after it makes an ejective. Alone they are [ɦ] and [ʔ] | *khélá* [kʰé.lá], *tl'òdzò* [t͡ɬʼò.d͡zò], *hàdzà* [ɦà.d͡zà] |
+| An accent is a high (*á*) or low (*à*) tone. A long vowel is written twice and can have two | *séétá* [séː.tá], *bàáwà* [bǎː.wà] |
+| Every syllable is one consonant and one vowel. A word that seems to begin with a vowel begins with [ʔ] | *áhù* [ʔá.ɦù] |
+
+- **Tones without accents.** About 65 words get the tones printed in those two works. In any other word a vowel without an accent is low.
+- **The side affricates.** We write [t͡ɬ]. Both the sketch and Coburn place these sounds at the palate, and Sands, Maddieson & Ladefoged ([1996](https://journals.flvc.org/sal/en/article/view/107401)) found the blade of the tongue behind the ridge. Our tongue closes at the ridge, a little too far forward.
+- **Clicks with and without breath.** The sketch tells them apart. The study of 1996 found no such difference. We follow the sketch.
+- **Stress** is not marked. The sources describe tone and not stress.
+- Left out: last vowels that lose their voice, which is common, *l* as a tap between vowels, the rare vowels [ĩ ũ] unless you type them, and a lip click known from one exclamation.
+- No Hadza speaker has checked these words or listened to one.
+
 **Greenlandic** comes from its spelling, which changed in 1973 to follow the sounds closely. The accent is West Greenlandic. The rules are from Wikipedia ([Greenlandic phonology](https://en.wikipedia.org/wiki/Greenlandic_phonology), [Inuit phonology](https://en.wikipedia.org/wiki/Inuit_phonology)), which takes them from Fortescue, Rischel, and others. We have not read those.
 
 | Rule | Example |
@@ -866,6 +884,33 @@ All of these are set, not predicted. *b* misses by 8 ms: after the lips open, th
 
 Vowels without stress last half as long as with it, which is what one speaker did. A second part of a vowel, as in *hej*, adds as much as an *l* (*ours*). In words said alone long vowels are much longer than here. When stød starts is from Grønnum & Basbøll ([2003](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2003/papers/p15_0455.pdf)), and is described with [creaky voice](creak.md#danish).
 
+**Hadza** vowels have the median lengths of three men saying single words, short and long (Harvey, Griscom & Coburn [2026](https://journals.flvc.org/sal/en/article/view/135198), Figure 3, read by eye).
+
+| Vowel (ms) | *a* | *e* | *i* | *o* | *u* |
+| --- | --- | --- | --- | --- | --- |
+| Short: measured, model | 125, 124 | 105, 104 | 95, 94 | 108, 107 | 120, 119 |
+| Long: measured, model | 292, 291 | 288, 287 | 288, 287 | 268, 266 | 255, 254 |
+
+The side affricates are timed after measurements that Cormac League made for a chapter on lateral ejectives (forthcoming). Jeremy Coburn recorded the words. They are 237 words of two men with [t͡ɬʼ t͡ɬʰ t͡ɬ ɬ], cut into closure, hiss, and silence or breath.
+
+| From release to voice (ms) | Words | Measured, mean and standard deviation | Model |
+| --- | --- | --- | --- |
+| *tl'* at the start of a word | 72 | 107 ± 31: a hiss of 44, then 63 of silence | 107 |
+| *tl'* inside a word | 18 | 84 ± 17: 39, then 45 | 84 |
+| *tlh* at the start of a word | 34 | 62 ± 14: 42, then 35 of breath where there was any | 66 |
+| *tl* at the start of a word | 13 | 39 ± 16 | 33 |
+| *tl'* and *tl* shut inside a word | 18, 12 | 69 ± 28, 76 ± 26 | 64, 71 |
+
+Breath after stops and clicks is from seven speakers (Sands, Maddieson & Ladefoged [1996](https://journals.flvc.org/sal/en/article/view/107401)).
+
+| From release to voice (ms) | Measured | Model |
+| --- | --- | --- |
+| *k*, *kh*, *k'* | 24, 45, 50 | 22, 45, 49 |
+| Clicks without a nasal part | 46 | 28 (*q*), 54 (*qh*) |
+| *q'* | 51 | 51 |
+
+All of these are set, not predicted. The study of 1996 did not split clicks into plain and breathy ones. Our two values stand on both sides of its mean (*ours*). Other stops were not measured there, and get the values of *k kh k'*. Two miss: *p* has 34 ms and *t* 16, where we asked for 24. *ts* and *tc* follow *tl*, and how long other consonants are shut is *ours*.
+
 **Pitjantjatjara** lengths are from 28 speakers telling stories, 29,012 vowels (Babinski [2026](https://doi.org/10.1017/S0025100325100832)). The study gives a mean vowel, 74 ms (Table 1), and a model of what makes sounds longer (its appendix). We turned that model into lengths. We scaled it so that the two vowels of a short word have that mean, and the consonants along with them (*ours*).
 
 | Value (ms) | From the study | Model |
@@ -967,7 +1012,7 @@ These are set, not predicted. They are read by eye from plots of one man (Kirby,
 
 `node tests/korean.cjs` checks 171 examples from the Standard Pronunciation, 19 with hidden tense consonants, the vowels, closures, and voicing of 8 words, and the values above. `node tests/portuguese.cjs` checks 53 spellings, the vowels, 12 words from start to sound, and the length of nasal vowels. `node tests/chinese.cjs` checks 20 pinyin spellings, that Zhuyin can spell every pinyin syllable we know, the vowels, 10 words from start to sound, the order of consonant, vowel, and tone, and the shape of each tone.
 
-`node tests/polish.cjs`, `node tests/hindi.cjs`, `node tests/hawaiian.cjs`, `node tests/tashlhiyt.cjs`, `node tests/kiche.cjs`, `node tests/mohawk.cjs`, `node tests/indonesian.cjs`, `node tests/vietnamese.cjs`, `node tests/greenlandic.cjs`, `node tests/danish.cjs`, `node tests/kazakh.cjs`, `node tests/pitjantjatjara.cjs`, `node tests/russian.cjs`, `node tests/georgian.cjs`, `node tests/estonian.cjs`, `node tests/thai.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
+`node tests/polish.cjs`, `node tests/hindi.cjs`, `node tests/hawaiian.cjs`, `node tests/tashlhiyt.cjs`, `node tests/kiche.cjs`, `node tests/mohawk.cjs`, `node tests/indonesian.cjs`, `node tests/vietnamese.cjs`, `node tests/greenlandic.cjs`, `node tests/danish.cjs`, `node tests/kazakh.cjs`, `node tests/pitjantjatjara.cjs`, `node tests/hadza.cjs`, `node tests/russian.cjs`, `node tests/georgian.cjs`, `node tests/estonian.cjs`, `node tests/thai.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
 
 `node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/arabic.cjs` checks Arabic spelling, lengths, and emphatic consonants. `node tests/italian.cjs` checks Italian spelling, that a sample of the list can be planned, the vowels, lengths, and pitch. `node tests/navajo.cjs` checks Navajo spelling, vowels, lengths, ejectives, and tones. `node tests/maori-yoruba.cjs` checks spelling, vowels, lengths, double stops, and pitch in those two languages. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
 

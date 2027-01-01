@@ -10,7 +10,7 @@ const ChartSounds=(()=>{
   function consonant(s){
     const click=/[ǀǃǁ]/.exec(s)?.[0];
     if(click){
-      const nasal=/^ŋ/.test(s),pre=/^ᵑ/.test(s),how=[pre&&'prenasalized',/ʼ/.test(s)&&'ejective',/ʰ/.test(s)&&'aspirated',/ʱ/.test(s)&&'breathy',nasal?'nasal':/^ɡ/.test(s)?'voiced':!pre&&!/ʰ/.test(s)&&'plain'].filter(Boolean);
+      const nasal=/^ŋ/.test(s),pre=/^ᵑ/.test(s),how=[pre&&'prenasalized',/ʼ/.test(s)&&'ejective',/ʰ/.test(s)&&'aspirated',/ʱ/.test(s)&&'breathy',/ˀ/.test(s)&&'voiceless glottalized',nasal?'nasal':/^ɡ/.test(s)?'voiced':!pre&&!/ʰ/.test(s)&&'plain'].filter(Boolean);
       return {symbol:s,place:CLICKS[click][0],manner:'click',name:how.join(' ')+' '+CLICKS[click][1]};
     }
     if(s==='ɫ')return {symbol:s,place:'alveolar',manner:'lateral approximant',name:'l with the back of the tongue raised'};
