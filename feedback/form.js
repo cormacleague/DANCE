@@ -47,13 +47,14 @@ const Feedback=(()=>{
   }
   // The two ways to hand in a report.
   function send(host,r){
-    const {href,full}=address(r),said=make('p',{}),go=make('a',{className:'go',href,target:'_blank',rel:'noopener',textContent:'Open the report on GitHub ↗'}),
+    const {href,full}=address(r),said=make('p',{}),go=make('a',{className:'go',href,target:'_blank',rel:'noopener',textContent:'Open GitHub to send it ↗'}),
       copy=make('button',{type:'button',textContent:'Copy the report'}),text=make('textarea',{readOnly:true,rows:6,value:write(r)});
     said.setAttribute('role','status');text.setAttribute('aria-label','The report');
     copy.onclick=async()=>{try{await navigator.clipboard.writeText(text.value);said.textContent='Copied.'}catch{text.closest('details').open=true;text.select();said.textContent='Select the text below and copy it.'}};
-    host.replaceChildren(make('p',{},make('b',{textContent:'Nothing has been sent yet.'}),full?' GitHub opens with your report filled in. Read it there, then create the issue. You need a free GitHub account, and the report and your GitHub name are public.'
-        :' This report is too long to fill in by itself. Copy it first, then paste it into the form on GitHub. You need a free GitHub account, and the report and your GitHub name are public.'),
-      make('div',{className:'row'},...(full?[go,copy]:[copy,go])),make('p',{className:'hint',textContent:'No GitHub account? Copy the report and send it to the person who asked you to listen.'}),said,
+    const steps=full?['Open the report on GitHub. It is filled in already.','Tick the box at the end of the form.','Press “Create” there. Only then is your report sent.']
+      :['Copy the report. It is too long to fill in by itself.','Open GitHub, and paste it into the box called Report.','Tick the box at the end of the form, and press “Create”. Only then is your report sent.'];
+    host.replaceChildren(make('p',{className:'unsent'},make('b',{textContent:'Not sent yet.'}),' You finish on GitHub:'),make('ol',{},...steps.map(t=>make('li',{textContent:t}))),
+      make('div',{className:'row'},...(full?[go,copy]:[copy,go])),make('p',{className:'hint',textContent:'You need a free GitHub account. The report and your GitHub name are public. No account? Copy the report and send it to the person who asked you to listen.'}),said,
       make('details',{},make('summary',{textContent:'See the report'}),text));
   }
   // A button under a player. `now()` gives what is on show: {lang, name, page, sound, item}, or says why it cannot be judged.
@@ -68,10 +69,10 @@ const Feedback=(()=>{
       const q=make('div'),a=make('div'),wrong=make('p'),word=make('b',{textContent:x.item.word});word.lang=x.lang;wrong.setAttribute('role','alert');
       title.textContent='How does this sound in '+x.name+'?';
       const ask=questions(q),who=about(a,x.name);
-      body.replaceChildren(make('p',{},word,x.item.ipa?' ['+x.item.ipa+']':''),q,a,wrong,make('button',{className:'primary',textContent:'Make the report'}));
+      body.replaceChildren(make('p',{},word,x.item.ipa?' ['+x.item.ipa+']':''),q,a,wrong,make('button',{className:'primary',textContent:'Next: send it on GitHub'}));
       body.onsubmit=e=>{
         e.preventDefault();
-        try{send(body,report({...x,person:who(),items:[{...x.item,...ask()}]}));title.textContent='Your report'}catch(err){wrong.textContent=err.message+'.'}
+        try{send(body,report({...x,person:who(),items:[{...x.item,...ask()}]}));title.textContent='Send your report'}catch(err){wrong.textContent=err.message+'.'}
       };
       box.showModal();
     };
@@ -106,9 +107,9 @@ const Feedback=(()=>{
         return clean({word:line(x.word,'word',true),ipa:line(x.ipa,'ipa'),blind:x.blind,heard:line(x.heard,'heard'),natural:x.natural,off:x.off.map(o=>one(o,OFF,'off')),note:line(x.note,'note'),replay:x.replay,status:'new'});
       })});
   }
-  // How many reports there are on a language, as a sentence, and nothing if there are none.
+  // How many reports there are on a language, without those of DANCE's author, as a sentence, and nothing if there are none.
   function judged(log,lang,pages){
-    const n=log.filter(r=>r.language===lang&&pages.includes(r.page)).length;
+    const n=log.filter(r=>!r.author&&r.language===lang&&pages.includes(r.page)).length;
     return n?(n===1?'One report':n+' reports')+' from language users so far':'';
   }
   return {FORMAT,SPEAKER,OFF,NATURAL,STATUS,MAX,questions,about,report,address,send,button,read,judged,make};

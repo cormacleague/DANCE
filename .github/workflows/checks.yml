@@ -78,6 +78,7 @@ jobs:
       - run: node tests/demos.cjs
       - run: node feedback/build.cjs --check
       - run: node feedback/add.cjs --check
+      - run: node tests/english-clusters.cjs
       - run: node tests/feedback.cjs
       - run: node tests/embed.cjs
   more-words:

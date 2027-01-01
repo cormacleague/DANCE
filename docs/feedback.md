@@ -26,7 +26,7 @@ Nothing is sent from the site itself. The report opens as a GitHub issue, and th
 ## From a report to a change
 
 1. Read the issue. Anyone can write one.
-2. Add it: `gh api repos/cormacleague/DANCE/issues/NUMBER | node feedback/add.cjs`. A report sent as text goes in with `node feedback/add.cjs < report.txt`. The script takes only known fields of a known kind and refuses a report that is already there.
+2. Add it: `gh api repos/cormacleague/DANCE/issues/NUMBER | node feedback/add.cjs`. A report sent as text goes in with `node feedback/add.cjs < report.txt`. The script takes only known fields of a known kind and refuses a report that is already there. For a report by the author of DANCE, add `--author`. It is shown in the log, but it takes no name and is not counted, because the author may know the words.
 3. Decide on each word, and write the result in `feedback/log.js`:
 
 | `status` | Meaning |
