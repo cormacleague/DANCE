@@ -84,12 +84,12 @@ function draw(){
   svg.setAttribute('viewBox','0 0 '+w+' 272');svg.style.height='272px';
   let h='';
   for(const v of [-4,0,4,8])if(v<hi&&v>lo)h+='<path d="M'+box.left+' '+y(v)+'H'+(w-box.right)+'" stroke="var(--grid)"/><text x="'+(box.left-7)+'" y="'+(y(v)+4)+'" text-anchor="end">'+(v?signed(v).replace('.0',''):'0')+'</text>';
-  h+='<text x="'+(box.left+4)+'" y="'+(box.top+2)+'">semitones</text>';
   const trace=(cellsOf,tuneOf,can,at)=>{let d='';cellsOf.forEach((c,k)=>{let pen=false;for(let t=Math.ceil(c.from);t<c.to;t+=4)if(can[t]){d+=(pen?'L':'M')+at(k,(t-c.from)/(c.to-c.from)).toFixed(1)+' '+y(tuneOf[t]).toFixed(1);pen=true}else pen=false;
     // Join voiced syllables that touch.
     const n=cellsOf[k+1];if(pen&&n&&can[Math.ceil(n.from)])d+='L'+at(k,1).toFixed(1)+' '+y(tuneOf[Math.ceil(n.from)]).toFixed(1)});return d};
   const at=(k,s)=>x(cells[k].from+s*(cells[k].to-cells[k].from));
   if(plan.focus!==null){const own=cells.filter(c=>c.word===plan.focus),a=x(own[0].from),b=x(own.at(-1).to);h+='<rect x="'+a+'" y="'+box.top+'" width="'+(b-a)+'" height="'+box.plot+'" fill="var(--hover)"/>'}
+  h+='<text x="'+(box.left+4)+'" y="'+(box.top+2)+'">semitones</text>';
   if(plain)h+='<path d="'+trace(plain.cells,plain.tune,plain.air.can,at)+'" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 4"/>';
   h+='<path d="'+trace(cells,tune,air.can,at)+'" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>';
   cells.forEach((c,k)=>{
@@ -103,9 +103,40 @@ function draw(){
   svg.setAttribute('aria-label',cells.map(c=>c.ipa+' '+Math.round(c.to-c.from)+' ms').join(', '));
   const other=state.focus!==null?'without focus':'with '+NAME[state.lang]+' prosody';
   get('wasKey').hidden=!plain;get('wasKey').textContent='The same sentence '+other+', stretched to line up';get('wasHead').textContent=other[0].toUpperCase()+other.slice(1)+' (ms)';
-  get('said').innerHTML=summary();
+  labels(w,x);get('said').innerHTML=summary();
   get('table').tBodies[0].innerHTML=cells.map((c,k)=>'<tr><td>'+c.ipa+'</td><td>'+Math.round(c.to-c.from)+'</td><td>'+(plain?Math.round(plain.cells[k].to-plain.cells[k].from):'–')+'</td><td>'+(c.voiced?signed(c.low)+' to '+signed(c.high):'no voice')+'</td></tr>').join('');
 }
+// The labels, in two rows that line up with the syllables. Select one to read what it means.
+const sources=list=>'('+list.map(c=>'<a href="'+c.url+'">'+esc(c.text)+'</a>').join('; ')+')';
+let chosen=null;
+function labels(w,x){
+  const {cells,plan}=shown,T=Tobi.label(plan,tuneOf(state)),S=T.system,host=get('tobi'),had=host.contains(document.activeElement);
+  const edge=(t,c)=>t.edge==='start'?x(c.from):t.edge==='end'?x(c.to):(x(c.from)+x(c.to))/2;
+  host.style.width=w+'px';
+  const make=(kind,t,key,at,say)=>{const b=document.createElement('button');b.type='button';b.className=kind+' '+(t.edge??'end');b.textContent=t.label.replace(/-/g,'\u2011');b.dataset.key=key;b.setAttribute('aria-label',say);b.onclick=()=>selectLabel(key);
+    host.append(b);const wide=b.offsetWidth,left=Math.max(0,Math.min(w-wide,t.edge==='start'?at:t.edge==='mid'?at-wide/2:at-wide));b.style.left=left+'px';return {b,left,right:left+wide}};
+  const head=(text,top)=>{const s=document.createElement('span');s.textContent=text;s.style.top=top+'px';host.append(s)};
+  const all=new Map(),show=key=>{const t=all.get(key);get('tobiWhy').innerHTML=t?'<b>'+esc(t.label)+'</b> '+t.where+'. '+esc(t.why)+' '+sources(t.cites):'Select a label to see what it means.'};
+  const selectLabel=key=>{chosen=chosen===key?null:key;for(const b of host.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.key===chosen);show(chosen)};
+  host.replaceChildren();
+  // Labels that would touch go to a lower line.
+  const lines=[],H=32;let n=0;
+  T.tones.forEach((t,i)=>{
+    const c=cells[t.syllable],where='on <span class="ipa">'+c.ipa+'</span>',key='t'+t.syllable+t.edge+t.label,m=make('tone',t,key,edge(t,c),t.label+' on '+c.ipa+', tone');
+    let line=lines.findIndex(r=>r.every(o=>m.right+3<=o.left||m.left>=o.right+3));if(line<0){line=lines.length;lines.push([])}
+    lines[line].push(m);m.b.style.top=line*H+'px';all.set(key,{...t,where});n=Math.max(n,line+1);
+  });
+  const low=n*H+6;
+  T.breaks.forEach(t=>{const c=cells.findLast(c=>c.word===t.word),key='b'+t.word+t.label,word=plan.words[t.word],m=make('break',t,key,x(c.to),t.label+' after '+word+', break');m.b.style.top=low+'px';
+    all.set(key,{...t,where:'after <span lang="'+plan.lang+'">'+esc(word)+'</span>'})});
+  head('tones',5);head('breaks',low+5);host.style.height=low+H+'px';
+  if(!all.has(chosen))chosen=null;
+  for(const b of host.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.key===chosen);show(chosen);
+  if(had)[...host.querySelectorAll('button')].find(b=>b.dataset.key===chosen)?.focus({preventScroll:true});
+  const other=T.own!==plan.lang;
+  get('tobiSystem').innerHTML='<b>'+S.name+'</b>, the ToBI system for '+S.of+' '+sources(S.cites)+'. '+S.note+(other?' The labels follow the '+S.of+' prosody, not the '+NAME[plan.lang]+' words.':'')+' The labels describe what the model was told to do, not a recording.';
+}
+get('guides').innerHTML=Object.values(Tobi.SYSTEMS).map(S=>'<li><b>'+S.of+':</b> '+S.name+' '+sources(S.cites)+'</li>').join('');
 function needle(){const n=get('needle');if(n&&shown){const t=Math.max(shown.cells[0].from,Math.min(shown.cells.at(-1).to,cursor));n.setAttribute('d',cursor?'M'+scale(t)+' '+box.top+'V'+(box.top+box.plot):'')}}
 // Whether the focused word and a later one both have a fall in pitch.
 const falls=plan=>{const list=plan.tones.filter(t=>t.name==='L'&&t.lag).map(t=>plan.owner[t.syllable]);return list.includes(plan.focus)&&list.some(i=>i>plan.focus)};
@@ -156,7 +187,7 @@ get('typed').onsubmit=async e=>{
 };
 // What studies measured, and what the lab does.
 const link=(url,text)=>'<a href="'+url+'">'+text+'</a>',FR=link('https://sunahjun.humspace.ucla.edu/pdf/Jun_Fougeron%20in%20Botinis.pdf','Jun and Fougeron, 2000'),DL=link('https://doi.org/10.21437/Interspeech.2004-296','Dohen and Lœvenbruck, 2004'),
-  JL=link('https://www.isca-archive.org/icslp_1998/jun98_icslp.pdf','Jun and Lee, 1998'),JN=link('https://clok.uclan.ac.uk/15765/7/LP092_ms_revised6_upload.pdf','Jeon and Nolan, 2017'),KT=link('https://linguistics.ucla.edu/people/jun/ktobi/k-tobi.html','Jun, 2000');
+  JL=link('https://www.isca-archive.org/icslp_1998/jun98_icslp.pdf','Jun and Lee, 1998'),JN=link('https://clok.uclan.ac.uk/15765/7/LP092_ms_revised6_upload.pdf','Jeon and Nolan, 2017'),KT=link('https://sunahjun.humspace.ucla.edu/ktobi/K-tobi.html','Jun, 2000');
 const PR=link('https://doi.org/10.21437/SpeechProsody.2010-44','Prieto and others, 2010'),GS=link('https://doi.org/10.3389/fpsyg.2021.648478','Greif and Skopeteas, 2021'),AR=link('https://doi.org/10.1121/10.0003594','Arnhold, 2021'),GH=link('https://doi.org/10.5565/rev/isogloss.404','Gabriel and Heidinger, 2025'),
   FP=link('https://doi.org/10.5334/jpl.147','Face and Prieto, 2007'),RM=link('https://doi.org/10.1177/1367006912456103','van Rijswijk and Muntendam, 2014'),MU=link('https://doi.org/10.3390/languages4040084','Martínez García and Uth, 2019');
 const STUDIES=[['Korean'],

@@ -26,8 +26,9 @@
 <label id="afterRow">Words after the focus <select id="after"><option value="join">join its phrase</option><option value="keep">keep their phrases</option></select></label>
 <span role="status" id="status"></span></div>
 <div id="sound"></div>
-<div class="scroll" id="plotBox" tabindex="0" role="group" aria-label="Pitch and syllable lengths, scrolls sideways on small screens"><svg id="plot" role="img" aria-label=""></svg></div>
+<div class="scroll" id="plotBox" tabindex="0" role="group" aria-label="Pitch and syllable lengths, scrolls sideways on small screens"><svg id="plot" role="img" aria-label=""></svg><div id="tobi" role="group" aria-label="ToBI labels"></div></div>
 <p class="key" id="legend"><span class="now">Pitch</span><span class="was" id="wasKey"></span></p>
+<div class="tobi"><p id="tobiWhy" aria-live="polite"></p><p id="tobiSystem"></p></div>
 <p id="said" aria-live="polite"></p>
 <details><summary>Syllables as a table</summary><div class="scroll"><table id="table"><thead><tr><th>Syllable</th><th>Length (ms)</th><th id="wasHead">Without focus (ms)</th><th>Pitch, low to high (semitones)</th></tr></thead><tbody></tbody></table></div></details>
 </section>
@@ -59,6 +60,11 @@
 <p>Every syllable is planned as in <a href="../gl04/index.html">Vocal tract shape</a>. Boundaries and focus then slow the clock that runs the whole plan, so all gestures under way stretch together. The idea comes from <a href="https://doi.org/10.1016/S0095-4470(02)00085-2">Byrd and Saltzman (2003)</a>. A boundary slows only the end of its last syllable. Focus slows whole syllables.</p>
 <h3>Pitch</h3>
 <p>Each phrase has a few pitch targets, tied to its syllables. Which targets there are comes from the model of Jun and Fougeron for French, of Jun for Korean, and from the studies above for the others. Most of their sizes are our choice. Within a language, pitch moves toward each target at one speed, so in short syllables it often falls short.</p>
+<h3>Tones and breaks</h3>
+<p>ToBI stands for Tones and Break Indices. It is a family of systems for writing down prosody, one for each language. H and L are high and low pitch. A star marks the stressed syllable, and % the edge of a big phrase. The numbers say how strong the boundary after each word is. A number means different things in different languages.</p>
+<p>People normally write these labels while they listen to a recording. Here they come from the pitch targets of the model, so they always fit it. They are not a transcription of anyone’s speech, and no trained labeler has checked them. Where the model has no target, or the guide has no sign for it, there is no label. These are the guides:</p>
+<ul id="guides"></ul>
+<p>We left out the sign for a lowered peak (!). In the model, most later peaks are a little lower than the first. The guides differ on when to mark that.</p>
 <h3>Words and prosody apart</h3>
 <p>The words supply the sounds and say which syllables are stressed. The prosodic model supplies the pitch targets and says how much longer stressed syllables, focused words, and phrase ends are. By sounds alone, English stressed syllables are already longer in our sentences than the others. So for English and Spanish prosody the lab first measures the sentence, and then sets the average difference to the measured one.</p>
 <p>A mix shows what one model does to other words. It is not a model of a foreign accent, which also changes the sounds. English vowels stay weak in unstressed syllables, whatever the prosody. For English or Spanish prosody, we stress French words on their last full syllable. Korean words have no stressed syllable to use, so they do not take these models.</p>
@@ -82,5 +88,5 @@
 <script src="../audio/engine.js?v=auto"></script><script src="../audio/switch.js?v=auto"></script><script src="../audio/panel.js?v=auto"></script>
 <script src="../engine/airflow.js?v=auto"></script><script src="../audio/vtl.js?v=auto"></script><script src="../audio/pavane-voice.js?v=auto"></script><script src="../gl04/voice.js?v=auto"></script><script src="../audio/flow.js?v=auto"></script><script src="../engine/planner.js?v=auto"></script><script src="../engine/dynamics.js?v=auto"></script>
 <script src="../gl04/geometry.js?v=auto"></script><script src="../gl04/link.js?v=auto"></script><script src="../gl08/model.js?v=auto"></script>
-<script src="../text/pronounce.js?v=auto"></script><script src="../text/plan.js?v=auto"></script><script src="../text/phrase.js?v=auto"></script>
+<script src="../text/pronounce.js?v=auto"></script><script src="../text/plan.js?v=auto"></script><script src="../text/phrase.js?v=auto"></script><script src="../text/tobi.js?v=auto"></script>
 <script src="rhythm.js?v=auto"></script><script src="app.js?v=auto"></script><script src="../evidence.js?v=auto"></script></body></html>
