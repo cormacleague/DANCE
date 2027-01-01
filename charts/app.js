@@ -35,7 +35,7 @@
     const v=K.vowel(s);if(v.kind==='syllabic')return ['A consonant that makes a syllable without a vowel.'+(lang==='shi'?' It is played after another consonant, between two [a].':'')];
     const o=K.origin(lang,v.symbol,v.long),hz=o.reference?'F1 '+Math.round(o.reference[0])+' Hz, F2 '+Math.round(o.reference[1])+' Hz':'';
     const quiet=v.kind==='whispered'?' Whispered between voiceless consonants, so it is played in [k'+s+'ta].':'';
-    return o.own?['Fitted to speakers of the language: '+hz+' ('+o.source+').'+quiet]:['Not fitted to this language. The posture is from the ',link('general vowel chart','../gl08/index.html'),hz?', set from '+hz+(o.source?' ('+o.source+').':'.'):'.'];
+    return o.own&&/^our value$/.test(o.source)?['Our own value for this language, not from measurements: '+hz+'.'+quiet]:o.own?['Fitted to speakers of the language: '+hz+' ('+o.source+').'+quiet]:['Not fitted to this language. The posture is from the ',link('general vowel chart','../gl08/index.html'),hz?', set from '+hz+(o.source?' ('+o.source+').':'.'):'.'];
   }
   const shown=s=>s.replace(' ','').replace(/([ʷˤ])\u0329/,'\u0329$1'); // The mark goes under the letter.
   const link=(text,href)=>{const a=el('a',text);a.href=href;return a};

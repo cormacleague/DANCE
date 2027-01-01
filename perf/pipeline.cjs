@@ -24,7 +24,7 @@ const words={
   Apfelstrudel:['de','german','german'],'ψυχολογία':['el','greek'],'tōkyō':['ja','japaneseWord','japanese'],
   'いらっしゃい':['ja','japaneseWord','japanese'],'xīhóngshì':['zh','chineseWord'],'tradição':['pt','portuguese','portuguese'],
   cappuccino:['it','italian','italian'],'طبيعة':['ar','arabic','arabic'],'kırmızı':['tr','turkish'],kaappikello:['fi','finnish'],saada:['et','estonian'],'สวัสดี':['th','thai','thai'],
-  'yáʼátʼééh':['nv','navajo'],'щӏакхъуэ':['kbd','kabardian'],'խնձոր':['hy','armenian'],'chunh':['trq','triqui'],'mapudungun':['arn','mapudungun'],'cól':['din','dinka'],'морь':['mn','mongolian'],yaarop:['yuw','nungon'],whanaungatanga:['mi','maori'],'ìgbàgbọ́':['yo','yoruba'],'떡볶이':['ko','korean'],
+  'yáʼátʼééh':['nv','navajo'],'щӏакхъуэ':['kbd','kabardian'],'խնձոր':['hy','armenian'],'chunh':['trq','triqui'],'mapudungun':['arn','mapudungun'],'cól':['din','dinka'],'морь':['mn','mongolian'],'tupa':['gn','guarani'],'zu':['eu','basque'],yaarop:['yuw','nungon'],whanaungatanga:['mi','maori'],'ìgbàgbọ́':['yo','yoruba'],'떡볶이':['ko','korean'],
   'घोड़ा':['hi','hindi','hindi'],'ngitî':['tl','tagalog','tagalog'],'ʻāina':['haw','hawaiian'],tbdgt:['shi','tashlhiyt'],"kotz'ï'j":['quc','kiche'],"kanien'kéha":['moh','mohawk'],nghiêng:['vi','vietnamese'],illoqarpoq:['kl','greenlandic'],'smørrebrød':['da','danish','danish'],'домбыра':['kk','kazakh'],"háq'ákó":['hts','hadza'],'aṉangu':['pjt','pitjantjatjara'],perempuan:['id','indonesian','indonesian'],'chrząszcz':['pl','polish'],'здравствуйте':['ru','russian','russian'],'მწვრთნელი':['ka','georgian'],kidogo:['sw','swahili'],isiXhosa:['xh','xhosa'],"q'uñi":['qu','quechua']
 };
 const lookup=(m,w)=>{const [,f,d]=words[w],x=m.text[f](w,d&&m.dict(d))[0];return typeof x==='string'?x:x.ipa};

@@ -6,7 +6,7 @@ const Pronounce=(()=>{
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
   // Prenasalized stops, stops with slack voice, implosives and clicks. ᵐb is one closure whose first part is nasal.
   const clicks=['ǀ','ǃ','ǁ'].flatMap(c=>['ŋ\u030a͡'+c+'ˀ','ᵑk͡'+c+'ʼ','k͡'+c+'ʰ','k͡'+c,'ɡ͡'+c+'ʱ','ŋ͡'+c+'ʱ','ŋ͡'+c,c]);
-  const consonants=[...clicks,'n̪','l̪','ɕː','ɫ','kʲʼ','qʷʰ','qʷʼ','ʔʷ','fʼ','ʃʼ','ɬʼ','xʷ','ɣʷ','kʷʰ','kʷʼ','ᵑɡʷ','ŋʷ','ᵐpʰ','ⁿtʰ','ᵑkʰ','ⁿt͡sʰ','ⁿt͡ʃʰ','ⁿd͡z','kʷ','ɡʷ','qʷ','χʷ','ʁʷ','zˤ','ʒˤ','ɾˤ','rˤ',...['p','b','t','d','k','ɡ','m','n','f','v','s','z','x','ɣ','l','r'].map(c=>c+'ʲ'),'ᵐpʼ','ᵐb','ⁿt͡sʼ','ⁿt͡ʃʼ','ⁿt͡ɬʼ','ⁿtʼ','ⁿd͡ʒ','ⁿd͡ɮ','ⁿd','ⁿz','ᶮcʼ','ᶮɟ','ᵑkʼ','ᵑɡ','ᶬv','d͡ʒʱ','bʱ','dʱ','ɡʱ','ɟʱ','qʰ','p͡f','k͡p','ɡ͡b','t͡sʼ','t͡ʃʼ','t͡ɬʼ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡ɬʰ','t͡ɬ','d͡ɮ','β̞','ð̞','ɣ̞','ɰ̃','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡ɕʰ','tˤ','dˤ','sˤ','ðˤ','lˤ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','t͡ɕ','d͡ʑ','t̪ʰ','d̪ʱ','ʈʰ','ɖʱ','ɽʱ','t̪','d̪','ʈ','ɖ','ɳ','ɽ','ɭ','ɻ','pʰ','tʰ','kʰ','cʰ',...'ɓɗʄɠpbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟɕʑɴʔʋqɢɬɮ'];
+  const consonants=[...clicks,'t͡s̺','s̺','z̺','n̪','l̪','ɕː','ɫ','kʲʼ','qʷʰ','qʷʼ','ʔʷ','fʼ','ʃʼ','ɬʼ','xʷ','ɣʷ','kʷʰ','kʷʼ','ᵑɡʷ','ŋʷ','ᵐpʰ','ⁿtʰ','ᵑkʰ','ⁿt͡sʰ','ⁿt͡ʃʰ','ⁿd͡z','kʷ','ɡʷ','qʷ','χʷ','ʁʷ','zˤ','ʒˤ','ɾˤ','rˤ',...['p','b','t','d','k','ɡ','m','n','f','v','s','z','x','ɣ','l','r'].map(c=>c+'ʲ'),'ᵐpʼ','ᵐb','ⁿt͡sʼ','ⁿt͡ʃʼ','ⁿt͡ɬʼ','ⁿtʼ','ⁿd͡ʒ','ⁿd͡ɮ','ⁿd','ⁿz','ᶮcʼ','ᶮɟ','ᵑkʼ','ᵑɡ','ᶬv','d͡ʒʱ','bʱ','dʱ','ɡʱ','ɟʱ','qʰ','p͡f','k͡p','ɡ͡b','t͡sʼ','t͡ʃʼ','t͡ɬʼ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡ɬʰ','t͡ɬ','d͡ɮ','β̞','ð̞','ɣ̞','ɰ̃','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡ɕʰ','tˤ','dˤ','sˤ','ðˤ','lˤ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','t͡ɕ','d͡ʑ','t̪ʰ','d̪ʱ','ʈʰ','ɖʱ','ɽʱ','t̪','d̪','ʈ','ɖ','ɳ','ɽ','ɭ','ɻ','pʰ','tʰ','kʰ','cʰ',...'ɓɗʄɠpbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟɕʑɴʔʋqɢɬɮ'];
   // Written without a mark, these count as one vowel that glides. Any vowel can also carry the mark ̯ on its second part.
   const pairs=['aɪ','aʊ','ɔɪ','eɪ','oʊ'], GLIDE='\u032f', NASAL='\u0303', QUIET='\u0325', LONG='ː', DROP='ꜜ';
   // Tense and unreleased consonants, and consonants that serve as a vowel. Tone letters run from 1, low, to 5, high.
@@ -69,6 +69,10 @@ const Pronounce=(()=>{
     // Danish: one consonant, or s, a stop and a glide or l or ʁ, in any part. Not ð ŋ, nor anything with stød.
     if(lang==='da')return !list.length||/^(s|ɕ|[bd]\u0325|ɡ\u030a|[pk]ʰ|tˢ|[fvhmnljʁwtɡkbdp])?([bd]\u0325|ɡ\u030a|[mnv])?[lʁjvn]?$/.test(list.join('').normalize('NFD'))&&list.join('')!=='ŋ'&&(list.length<2||!/^[lʁjw]/.test(list[0]))&&list.every((c,i)=>!i||c!==list[i-1]);
     // Nungon: one consonant. Only words that imitate a sound begin with k or b and ɾ.
+    // Guaraní: one consonant, or h and w.
+    // Basque: one consonant, or a stop or f with ɾ or l.
+    if(lang==='eu')return s.length<2||s.length===2&&/^[lɾ]$/.test(s[1])&&/^[ptkbdɡfβðɣ]/.test(s[0])&&!/^[td]$/.test(s[0]+(s[1]==='l'?'':'.'));
+    if(lang==='gn')return s.length<2||s.join('')==='hw';
     if(lang==='yuw')return s.length<2||s.length===2&&!more&&/^(kʰ|b)$/.test(list[0])&&s[1]==='ɾ';
     if(lang==='trq')return s.length<2||s.length===2&&/^[sʃɾ]$/.test(s[0])&&!/^[jsʃɾ]$/.test(s[1])||s.length===2&&s[1]==='j';
     if(lang==='din')return s.length<2||/^[^jw]?w?j?$/.test(list.map(c=>c.normalize('NFD')[0]).join(''));
@@ -1061,6 +1065,71 @@ const Pronounce=(()=>{
     // *л* is dark beside a back vowel: the next one, or else the one before.
     const back=s=>/^[ɑoəʊ]$/.test(s)||/^[iu]$/.test(s)&&!front;
     return [write(syllables(out.map((s,i)=>({s:s==='l'&&back(isVowel(out[i+1]??'')?out[i+1]:out.slice(0,i).findLast(isVowel)??out.slice(i).find(isVowel)??'')?'ɫ':s})),'kk'))];
+  }
+  // --- Basque ------------------------------------------------------------------------------------------------
+  // Mixean, an eastern variety, from standard spelling and the eastern letters *ü ph th kh*. An accent can show a stress on another syllable. See docs/text.md.
+  const BASQUE={tts:null,ph:'pʰ',th:'tʰ',kh:'kʰ',tx:'t͡ʃ',tz:'t͡s',ts:'t͡s̺',tt:'c',dd:'ɟ',ll:'ʎ',rr:'r',p:'p',t:'t',k:'k',b:'b',v:'b',d:'d',g:'ɡ',f:'f',s:'s̺',z:'s',x:'ʃ',j:'ʒ',h:'h',m:'m',n:'n','ñ':'ɲ',l:'l',r:'ɾ'},
+    HUMMED={s:'z','s̺':'z̺','ʃ':'ʒ'};
+  function basque(word){
+    let w=word.trim().toLowerCase().normalize('NFC').replace(/-/g,'');
+    if(!w)fail('Type a word');
+    const bad=/[^abdefghijklmnñoprstuüvxzáéíóú]/.exec(w);if(bad)fail('“'+bad[0]+'” is not a letter of Basque spelling');
+    const plain={'á':'a','é':'e','í':'i','ó':'o','ú':'u','ü':'y'},isV=c=>/[aeiouüáéíóú]/.test(c??''),tokens=[];let main=-1,seen=0;
+    while(w){
+      if(isV(w[0])){
+        const loud=/[áéíóú]/.test(w[0]),s=plain[w[0]]??w[0],t={s};if(loud)main=seen;seen++;
+        // *i* and *u* after *a e o*, and *i* after *u ü*, end the syllable.
+        if(/[aeo]/.test(s)&&/[iu]/.test(w[1]??'')||/[uy]/.test(s)&&w[1]==='i'){t.glide=w[1];w=w.slice(1)}
+        tokens.push(t);w=w.slice(1);continue;
+      }
+      const c=/^(ph|th|kh|tx|tz|ts|tt|dd|ll|rr|.)/.exec(w)[0],rest=w.slice(c.length);let s=BASQUE[c];
+      if(/^[ptk]h$/.test(c)&&!isV(rest[0]))fail('In Basque *'+c+'* stands before a vowel');
+      if(c==='h'&&!isV(rest[0]))fail('In Basque *h* stands before a vowel');
+      if(c==='n')s=/^[kg]/.test(rest)?'ŋ':/^[pbm]/.test(rest)?'m':'n';
+      if(c==='r'&&!tokens.length)s='r';
+      tokens.push({s});w=rest;
+    }
+    if(!seen)fail('A word needs a vowel');
+    // [s s̺ ʃ] have voice before a voiced consonant. b d g soften after a vowel, r, s or l, but d stays a stop after l.
+    tokens.forEach((t,i)=>{
+      const next=tokens[i+1]?.s,last=tokens[i-1];
+      if(t.s in HUMMED&&next&&/^[bdɡmnɲlʎ]/.test(next))t.s=HUMMED[t.s];
+      if(t.s in soft&&last&&!/^[mnŋɲ]$/.test(last.s)&&!(t.s==='d'&&last.s==='l'))t.s=soft[t.s];
+    });
+    const list=syllables(tokens,'eu');list[main<0?Math.max(0,list.length-2):main].stress=1;
+    if(list.slice(0,-1).some(y=>y.onset.length>2)||list.some(y=>y.onset.length>2||y.coda.length>3))fail('Too many consonants together for Basque');
+    return [write(list)];
+  }
+  // --- Guaraní -----------------------------------------------------------------------------------------------
+  // Paraguayan Guaraní, from its standard spelling. Nasal vowels, and the sounds that cause them, turn the vowels before them nasal. See docs/text.md.
+  const GUARANI={ngu:'ᵑɡʷ',ng:'ᵑɡ',mb:'ᵐb',nd:'ⁿd',ch:'ʃ',rr:'r',gu:'ɣʷ','ĝu':'ŋʷ','ĝ':'ŋ',ku:'kʷ',hu:'hw',g:'ɣ̞',h:'h',j:'d͡ʒ',k:'k',l:'l',m:'m',n:'n','ñ':'ɲ',p:'p',r:'ɾ',s:'s',t:'t',v:'ʋ',"'":'ʔ',f:'f',b:'b',d:'d'};
+  function guarani(word){
+    let w=word.trim().toLowerCase().normalize('NFD').replace(/n\u0303/g,'ñ').replace(/g\u0303/g,'ĝ').replace(/[’‘ʼ`´]/g,"'").replace(/-/g,'');
+    if(!w)fail('Type a word');
+    const bad=/[^abdefghijklmnñoprstuvyĝc'\u0303\u0301]|c(?!h)/.exec(w);if(bad)fail('“'+bad[0]+'” is not a letter of Guaraní spelling');
+    const out=[];let onset=[];
+    while(w){
+      const v=/^([aeiouy])([\u0303\u0301]*)/.exec(w);
+      if(v){
+        w=w.slice(v[0].length);const nose=v[2].includes('\u0303'),last=out.at(-1);
+        // After a vowel with an accent, i and u only end its syllable.
+        if(!onset.length&&/^[iu]$/.test(v[0])&&last?.loud&&!last.nucleus[1]){last.nucleus.push(v[1]);continue}
+        out.push({onset,nucleus:[v[1]==='y'?'ɨ':v[1]],coda:[],stress:0,nose,loud:v[2].includes('\u0301')});onset=[];continue;
+      }
+      if(onset.length)fail('A Guaraní syllable begins with one consonant');
+      if(/^nt/.test(w)&&out.length){out.at(-1).coda.push('n');w=w.slice(1);continue}
+      const c=(/^(ngu|gu|ĝu|ku|hu)(?=[aeiouy])/.exec(w)??/^(ng|mb|nd|ch|rr|.)/.exec(w))[0];
+      onset=c==='hu'?['h','w']:[GUARANI[c]??fail('“'+c+'” is not a letter of Guaraní spelling')];w=w.slice(c.length);
+    }
+    if(!out.length)fail('A word needs a vowel');
+    if(onset.length)fail('A Guaraní word ends in a vowel');
+    // Stress is on the vowel with an accent, or else on the last one with a tilde, or else on the last vowel.
+    let main=out.findIndex(y=>y.loud);if(main<0)main=out.findLastIndex(y=>y.nose);if(main<0)main=out.length-1;out[main].stress=1;
+    out.forEach((y,k)=>{if(/^[mnɲŋ]ʷ?$/.test(y.onset.at(-1)??''))y.nose=true;if(y.coda.length&&k!==main)y.nose=true});
+    for(let k=out.length-1;k>0;k--)if((out[k].nose||/^[mnɲŋᵐⁿᵑ]/.test(out[k].onset[0]??''))&&(k-1!==main||/^[mnɲŋ]/.test(out[k].onset[0]??'')))out[k-1].nose=true;
+    for(let k=main+1;k<out.length&&out[k-1].nose&&!/^[ᵐⁿᵑ]/.test(out[k].onset[0]??'');k++)out[k].nose=true;
+    for(const y of out)if(y.nose)y.nucleus=y.nucleus.map(v=>v+NASAL);
+    return [write(out)];
   }
   // --- Mongolian ---------------------------------------------------------------------------------------------
   // Halh, from its Cyrillic spelling, or from the Latin letters often used for it. See docs/text.md.
@@ -2382,6 +2451,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {mongolian,dinka,mapudungun,triqui,armenian,armenianSounds,kabardian,nungon,tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {basque,guarani,mongolian,dinka,mapudungun,triqui,armenian,armenianSounds,kabardian,nungon,tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

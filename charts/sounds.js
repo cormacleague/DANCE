@@ -6,7 +6,7 @@ const ChartSounds=(()=>{
   const MANNERS=['plosive','affricate','click','nasal','trill','tap or flap','fricative','lateral fricative','approximant','lateral approximant'];
   const CLICKS={'ǀ':['dental','dental click'],'ǃ':['postalveolar','click behind the teeth ridge'],'ǁ':['alveolar','side click']};
   // Signs that change a consonant of the main chart, and how to say them.
-  const SIGNS=[['ʰ','aspirated'],['ʼ','ejective'],['ʱ','breathy'],['ʲ','soft'],['ˤ','emphatic'],['ʷ','rounded'],['\u0348','tense'],['\u031a','unreleased'],['\u02d0','long'],['\u032a','dental']];
+  const SIGNS=[['ʰ','aspirated'],['ʼ','ejective'],['ʱ','breathy'],['ʲ','soft'],['ˤ','emphatic'],['ʷ','rounded'],['\u0348','tense'],['\u031a','unreleased'],['\u02d0','long'],['\u032a','dental'],['\u033a','tongue-tip']];
   function consonant(s){
     const click=/[ǀǃǁ]/.exec(s)?.[0];
     if(click){
