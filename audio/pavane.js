@@ -101,7 +101,10 @@ const PavaneModel=(()=>{
         const x=A[i-1],y=A[i],lo=x<y?x:y;
         if(lo<SHUT){if(inert[i]){inert[i]=0;U[i]=0;lag.fill(0,i*K,i*K+K);if(i===n)mouthI=0}continue}
         const h=i===n?x:(dx[i-1]+dx[i])/(dx[i-1]/x+dx[i]/y),long=i===n?dx[n-1]/2:(dx[i-1]+dx[i])/2;
-        inert[i]=RHO*long/h*FS;rub[i]=ideal?0:friction(h,long);
+        // When the passage narrows, the same moving air has more inertia, so its flow falls in proportion (momentum is kept).
+        // Without this, a closure cut off air that was still moving, which popped. Widening is left alone, so that it cannot add energy.
+        const m=RHO*long/h*FS;if(inert[i]&&inert[i]<m){const f=inert[i]/m;U[i]*=f;for(let k=i*K;k<i*K+K;k++)lag[k]*=f}
+        inert[i]=m;rub[i]=ideal?0:friction(h,long);
         if(i>3){const v=Math.abs(U[i])/lo;if(v>fast){fast=v;next=i}}
       }
       // Where the tract widens again, whichever way the air flows, a jet forms and loses its speed. What it could regain is
