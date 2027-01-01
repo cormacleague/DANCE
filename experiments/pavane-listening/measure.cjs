@@ -35,12 +35,13 @@ function resonances(o,ms,speaker){
   return out;
 }
 // The sharpest ms against the voice within 45 ms before or after it, whichever is sharper, so that silence on one side does not count
-// as a pop. Releases may burst, so the 15 ms after one are left out.
+// as a pop. Releases may burst, so the 15 ms after one are left out,
+// and so is anything 30 dB below the vowel.
 function pop(o,x){
   const spans=o.air.spans,n=Math.floor(x.length/RATE)-40,p=new Float64Array(n);for(let t=0;t<n;t++)for(let i=Math.max(2,Math.round(t*RATE));i<(t+1)*RATE;i++)p[t]=Math.max(p[t],Math.abs(x[i]-2*x[i-1]+x[i-2]));
-  const loud=Math.max(...p);let worst=0,at=0;
-  for(let t=0;t<n;t++){if(p[t]<loud/10||spans.some(([,b])=>t>=b-1&&t<b+15)||(o.air.clicks??[]).some(c=>t>=c.ms-1&&t<c.ms+15))continue;const side=d=>{const w=[];for(let k=1;k<5;k++){const c=t+11*k*d;if(c>=0&&c<n)w.push(Math.max(...p.slice(Math.max(0,c-5),c+6)))}w.sort((a,b)=>a-b);return w[w.length>>1]??0},r=p[t]/Math.max(side(-1),side(1));if(r>worst){worst=r;at=t}}
-  return {ratio:round(worst),ms:at};
+  const loud=Math.max(...p),base=loudest(x);let worst=0,at=0;
+  for(let t=0;t<n;t++){if(p[t]<loud/10||level(x,t,t+1)<base-30||spans.some(([,b])=>t>=b-1&&t<b+15)||(o.air.clicks??[]).some(c=>t>=c.ms-1&&t<c.ms+15))continue;const side=d=>{const w=[];for(let k=1;k<5;k++){const c=t+11*k*d;if(c>=0&&c<n)w.push(Math.max(...p.slice(Math.max(0,c-5),c+6)))}w.sort((a,b)=>a-b);return w[w.length>>1]??0},r=p[t]/Math.max(side(-1),side(1));if(r>worst){worst=r;at=t}}
+  return {ratio:round(worst),ms:at,level_re_vowel_db:round(level(x,at,at+1)-loudest(x))};
 }
 const voiced=(t,a,b)=>{let n=0;for(let i=Math.round(a);i<b;i++)n+=t.swing[i]>.5?1:0;return n};
 const onset=(t,from)=>{for(let i=Math.round(from);i<t.swing.length;i++)if(t.swing[i]>.5)return i;return null};
@@ -48,7 +49,7 @@ const gaps=(t,a,b)=>{let run=0,most=0;for(let i=Math.round(a);i<b;i++){run=t.swi
 function measure(row,o,x,t,hz,speaker,again){
   const {group,id}=row,base=loudest(x),[a,b]=spoken(x),spans=o.air.spans,out={onset_ms:a,offset_ms:b,loudest_db:round(base),sharpest:pop(o,x),closures_ms:spans.map(([p,q])=>[p,q])};
   const last=spans.at(-1),vowels=o.plan.nodes.filter(n=>n.role==='vowel');
-  if(o.air.clicks)out.clicks=o.air.clicks.map(c=>({symbol:c.symbol,front_release_ms:c.ms,rear_release_ms:spans.find(([p,q])=>c.ms>=p&&c.ms<q)?.[1]??null,voice_ms:onset(t,c.ms+1),way_out_open:!o.run.frames[c.ms+2].rows.slice(c.at+1).some(r=>r.area<=0),...spectrum(x,c.ms-2,c.ms+18),level_re_vowel_db:round(level(x,c.ms-2,c.ms+18)-base)}));
+  if(o.air.clicks)out.clicks=o.air.clicks.map(c=>({symbol:c.symbol,front_release_ms:c.ms,rear_release_ms:spans.find(([p,q])=>c.ms>=p&&c.ms<q)?.[1]??null,voice_ms:onset(t,c.ms+1),narrowest_way_out_mm2:round(Math.min(...o.run.frames[c.ms+2].rows.slice(c.at+2).map(r=>r.area)),1),...spectrum(x,c.ms-2,c.ms+18),level_re_vowel_db:round(level(x,c.ms-2,c.ms+18)-base)}));
   if(group==='vowel'){const f=pitch(o,x,t,hz).filter(Boolean),mean=f.reduce((s,v)=>s+v,0)/f.length,mid=(a+b)/2;Object.assign(out,{f1_f2_hz:resonances(o,mid,speaker),longest_voice_gap_ms:gaps(t,a+40,b-60),f0_hz:round(mean,0),f0_range_hz:[round(Math.min(...f),0),round(Math.max(...f),0)]})}
   if(group==='nasal'&&last){const [p,q]=last,sides=[level(x,p-70,p-30),level(x,q+40,q+80)];Object.assign(out,{nose_most_cm2:round(Math.max(...Array.from(o.air.flow.port??[0]).slice(p,q))/100,2),closure_re_vowels_db:round(level(x,p+10,q-8)-(sides[0]+sides[1])/2)})}
   if(group==='implosive'&&last){const [p,q]=last;Object.assign(out,{closure_ms:q-p,voiced_share:round(voiced(t,p,q)/(q-p),2),pressure_before_release_cmH2O:round(t.pressure[q-3]),lowest_pressure_cmH2O:round(Math.min(...t.pressure.slice(p,q)))})}

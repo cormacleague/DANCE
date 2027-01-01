@@ -74,4 +74,4 @@ Suggested log columns: session, listener_code, language_familiarity, headphones,
 
 P1 means “My mom pampers me.” P2 means “a small child.” P3 means “Open the door.” P4 means “a red flower.” Word-level transcriptions follow DANCE's current [reader](../../text/pronounce.js), including its Swahili implosive choices. See [Swahili and isiXhosa fixtures](../../tests/swahili-xhosa.cjs), [Japanese fixtures](../../tests/japanese.cjs), and [pitch limitations](../../docs/pitch.md). Japanese uses the first kana reading without a verified accent pattern. The isiXhosa word forms lack a checked tone melody and may retain isolated-word lengthening. Verify phrase prosody with speakers before treating these as reference readings.
 
-[Renderer handoff](render-brief.md) · [PAVANE model notes](../../docs/pavane.md)
+[First session](results.md) · [Renderer handoff](render-brief.md) · [PAVANE model notes](../../docs/pavane.md)
