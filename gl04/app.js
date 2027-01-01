@@ -108,6 +108,8 @@ const languages={
   fr:{name:'French',from:'from the Lexique dictionary.',
     file:'../text/lexique.js?v=1',words:()=>typeof Lexique==='undefined'?null:Lexique,look:(w,d)=>Pronounce.french(w,d)},
   // The rounded end of [ɔɪ] and the dictionary's own notation are explained in docs/text.md.
+  da:{name:'Danish',from:'from the Danish lexicon of Nordisk Språkteknologi.',
+    file:'../text/danish.js?v=1',words:()=>typeof DanishWords==='undefined'?null:DanishWords,look:(w,d)=>Pronounce.danish(w,d)},
   de:{name:'German',from:'from the German Wiktionary.',
     file:'../text/german.js?v=1',words:()=>typeof GermanWords==='undefined'?null:GermanWords,look:(w,d)=>Pronounce.german(w,d)},
   el:{name:'Greek',from:'from Greek spelling.',look:w=>Pronounce.greek(w)},

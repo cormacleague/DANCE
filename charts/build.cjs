@@ -23,6 +23,7 @@ const WORDS={
   tr:"kapı su göz gül kız ev at ot dağ çay cam şeker jandarma yol zeytin rüzgar kedi köpek lamba leylek mavi nehir renk para bebek deniz fil hava balık gece kitap Ankara iğne uğur sığır doğru değmek düğün öğle",
   nv:"shimá łóóʼ tłʼízí tsé chʼil dibé dził jish hastiin gah mósí naadą́ą́ʼ tó ashkii atʼééd kǫ́ʼ yaʼ sis tsʼin tłʼoh kʼos gish béeso bilasáana dlǫ́ʼii zas ko hosh yá łeezh shash zhį́ ghąąʼ chidí awééʼ łį́į́ʼ hai akʼéí siláo tłah",
   ka:"დედა მამა ყავა წყალი ძაღლი კატა თევზი პური ფული ბავშვი გული ქალი ცა ჩიტი ჭამა ჯამი სახლი შვილი ჟოლო ხე ღამე ჰაერი ვაშლი ზღვა ლომი ნავი ტყე ორი რძე კაცი სამი",
+  da:"hygge pige tidlig lidt bil fisk læse hele ser se vente æble hest penne gade mad kat kaffe barn arm takke lys nytte synge høne købe høns køn bønner smør ører gøre hus nu kunne hund sole bonde foto måle låne ost bukke hoppe år vor vores kål bade dag danse gå pande tale kone finger vand sol sjov hat jeg lille rød mor nat lang lærer havn vej hej tog navn øje tøj bog liv stiv her stor dør for mødte seng station dyr bur haven skærm mave over ligge nyde",
   quc:"si' chij k'isis ik chim k'ix tz'ï' b'ï' kï' snïk kïk' pïx sïb' nïm kuk sutz' tux ul chun suq k'üch xjüt üq tz'ünun süb' tüx che' ne' lej tem mes kej xpëq k'ëq këq' k'ël q'ëq këb' oj pop sotz' t'ot' xot lol ch'öj ch'ök tz'kön kxöb' chkop jöch' sak' xaq msat aq ka' mam äj kär xjäb' knäq' chäj chkäch ja ja' chaj tuj köj k'äx säq säqwäch wakäx ulew achi nab'e ixoq k'iche' yuj chïkop qatzij q'ij t'üq kajib' pö't sü't k'a'n ch'a'k xpa'ch mö's tikö'n rï'j",
   shi:"argaz tafukt aman afus imi ul anu abrid tigmmi aɣrum asif adrar iẓi izi aḍu iḍ aṭṭan taṣṣa ṣḍḍr aẓru taẓart ẓr gʷmr akʷr akkʷ aggʷrn qqim aqllal aqʷlil xʷlan ɣʷi ixf axxam aɣaras aɣɣu ijja ajdi acal uccn acku ḥḥ aḥanu aɛrab taɛɛamt aherkas ahhu tislit illa alln imma tammnt inna afrux iffus ssu assa azzr izzi iwis awal awwa ayyur ayt tyuga ikks kks tidi tiddi idda ibba tabburt taddart ddu agg aggur ak ttut tut iqqur uraɣ irra ṛṛbiɛ ṛbbi llah lḷah rgl ntl nkr tftkt tbdgt tkcf tɣfl tskr bkst sxf fk ks trkmt tndm",
   kl:"illu nuna aana ui uumaneq uuttut immaqa siku sila tuttu qimmeq qeeraasaq seeqqoq tooq putooruttoq arnaq aarlaat ersaq orsoq ivi aavoq uffarpoq piffissaq igaffik sigguk agguarpaa nerrivik tarrarsuut nerivik aaraa angut inngili tikeq utsuk ajoq juuli takuai agguaappai meeraq kaffi",
@@ -49,7 +50,7 @@ function chart(lang){
     // The better example has the sound first in the word, or its vowel under stress, and is short.
     const note=(kind,sound,cost)=>{const was=found[kind].get(sound),c=cost+list.length+n/1000;if(!was||c<was.c)found[kind].set(sound,{c,word,text})};
     list.forEach((y,k)=>{
-      y.onset.forEach((s,i)=>{starts.add(s);note('c',s,k||i?1.5:0)});y.coda.forEach(s=>note('c',s,1.6));
+      y.onset.forEach((s,i)=>{starts.add(s);note('c',s,k||i?1.5:0)});y.coda.forEach(s=>s.endsWith('ˀ')||note('c',s,1.6));
       const long=y.over||y.long===2?'ːː':y.long?'ː':'',weak=k&&!y.stress?1:0;
       if(y.nucleus.length===1)note('v',y.nucleus[0]+long,weak);else note('g',y.nucleus.join(' ')+long,weak);
       if(y.tone!==undefined&&y.tone!==null)note('t',Array.isArray(y.tone)?y.tone.map((l,i)=>l+(y.creak===i+1?'ˀ':'')).join(''):String(y.tone),k+(lang==='yo'||lang==='nv'?0:y.coda.length/2));

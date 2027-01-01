@@ -5,6 +5,7 @@
 const LanguageMap={languages:[
 {"id":"ar","name":"Arabic","code":"stan1318","family":"Afro-Asiatic","branch":"Semitic","line":["Afro-Asiatic","Semitic","West Semitic","Central Semitic","Arabian","Arabic"],"area":"Eurasia","at":[43.9,28]},
 {"id":"zh","name":"Chinese","code":"mand1415","family":"Sino-Tibetan","branch":"Sinitic","line":["Sino-Tibetan","Sinitic","Classical-Middle-Modern Sinitic","Middle-Modern Sinitic","Northern Chinese","Mandarinic"],"area":"Eurasia","at":[116.2,40]},
+{"id":"da","name":"Danish","code":"dani1285","family":"Indo-European","branch":"Germanic","line":["Indo-European","Classical Indo-European","Germanic","Northwest Germanic","North Germanic","South Scandinavian"],"area":"Eurasia","at":[9.4,54.9]},
 {"id":"en","name":"English","code":"stan1293","family":"Indo-European","branch":"Germanic","line":["Indo-European","Classical Indo-European","Germanic","Northwest Germanic","West Germanic","North Sea Germanic","Anglo-Frisian","Anglic","Later Anglic","Middle-Modern English","Macro-English"],"area":"Eurasia","at":[-1,53]},
 {"id":"et","name":"Estonian","code":"esto1258","family":"Uralic","branch":"Finnic","line":["Uralic","Finnic","Coastal Finnic","Neva","Central Finnic"],"area":"Eurasia","at":[25.8,58.5]},
 {"id":"fi","name":"Finnish","code":"finn1318","family":"Uralic","branch":"Finnic","line":["Uralic","Finnic","Coastal Finnic","Neva","North Finnic","Nuclear Finnish"],"area":"Eurasia","at":[25.6,64.8]},

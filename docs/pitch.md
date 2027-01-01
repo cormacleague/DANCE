@@ -68,6 +68,18 @@ Each syllable has one of five tones, in semitones from the mid tone. The tone st
 
 The turns are those of one man in Mixdorff and others ([2002](https://www.isca-archive.org/icslp_2002/mixdorff02_icslp.pdf), Table 2). The sizes lie between two studies, because they differ. In Mixdorff the falling tone rises by about 3.3 semitones and returns to the middle. In Prom-on & Xu ([2012](https://www.isca-archive.org/tal_2012/promon12_tal.pdf), Table 3, three men and two women) it only falls, to about −4. Their targets, run through their own equation after a mid tone, end at −2.6, −4.1, +3.6, and +2.8 for the low, falling, high, and rising tone, if a syllable lasts 250 ms (*ours*). The high tone follows both. The rising tone of the model dips lower than theirs first, as in Mixdorff. **These are choices, not predictions.** A tone does not change before another one here, and each word is a flat statement.
 
+## Danish
+
+In Copenhagen the stressed syllable is low, and pitch jumps up to the next one. The values are read by eye from plots of words in a sentence (Fischer-Jørgensen [1987](https://tidsskrift.dk/ARIPUC/article/view/131884), Appendix IV, Figures 1a to 2c), three speakers.
+
+| Value, in semitones | Measured | Model |
+| --- | --- | --- |
+| From the stressed syllable up to the next, *bønner* | 3.2, 3.4, and 5.3 | 4.2 |
+| How much higher a syllable with stød starts | About 2, or 20 Hz for four speakers | 2 |
+| Rise inside a last stressed syllable without stød, *hun* | 2.5 to 3.5 | About 3 |
+
+These are fits, not predictions. With stød, pitch falls by about 3 semitones more as the creak begins (*ours*), and the next syllable is high again. In longer words pitch sinks slowly after the high syllable. That it sinks is well known, and how fast is *ours*. The second part of a compound has no rise of its own, as in *smørrebrød*. Other Danish accents have quite different melodies.
+
 ## Greenlandic
 
 No syllable is stressed. In a word said alone, pitch is high, low, and high on the last three beats, where a long vowel has two beats. The values are means of three words of one woman, in semitones from the start of the word, read by eye from a plot (Nagano-Madsen [1993](https://journals.lub.lu.se/LWPL/en/article/view/2510), Figure 1).

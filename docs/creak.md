@@ -51,12 +51,26 @@ Two of the six tones of Hanoi have creak. The model follows two words of one wom
 
 Before a last *p t c ch* the low tone has no creak, as in Michaud (2004), cited by Kirby. Kirby also sees some uneven cycles late in the low falling tone, as in *mả*, and says that speakers differ. That tone has no creak here.
 
+## Danish
+
+Stød is a short stretch of creaky voice that belongs to some syllables and not to others: *hun*, “she,” lacks it and *hund*, “dog,” has it. It needs a long vowel, or a short vowel with a voiced consonant after it. The voice is plain and a little higher at first, and then uneven, weaker, and lower.
+
+| Property | In the model | Source |
+| --- | --- | --- |
+| Where creak starts | About 65 ms after the vowel does | 60 ms on average, from 10 to 130 (Grønnum & Basbøll [2003](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2003/papers/p15_0455.pdf), who cite their work of [2002](https://www.isca-archive.org/speechprosody_2002/grnnum02_speechprosody.html)) |
+| The same whether a vowel or a consonant carries it | Yes | Same papers |
+| Where it ends | With the sound that carries it | *Ours*. They say only that it is strongest toward the end of the syllable |
+| Lengths | See [typed words](text.md) | Fischer-Jørgensen [1987](https://tidsskrift.dk/ARIPUC/article/view/131884) |
+| Pitch | See [pitch](pitch.md#danish) | The same |
+
+Real stød varies a great deal. Vibration was uneven in 71 percent of about 1,700 words, and in the others the voice was only pressed or weaker. The model always creaks.
+
 ## Limits
 
 - **One kind of creak.** No regular fry, no doubled pulses, and no creak with an open glottis, as at the end of many English sentences.
 - **Airflow does not change.** The [airflow model](airflow.md) sees only the opening of the glottis, so it does not know that creak lets less air through.
 - **The pitch line** on the page has a gap where the voice creaks, because creak has no steady pitch.
-- **Only K’iche’, Mohawk, and Vietnamese use it so far.** The low Chinese tone is creaky for many speakers, and is not here.
+- **Only K’iche’, Mohawk, Vietnamese, and Danish use it so far.** The low Chinese tone is creaky for many speakers, and is not here.
 - No listener has judged it.
 
 `node tests/creak.cjs` runs the checks.

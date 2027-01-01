@@ -1,6 +1,6 @@
 # WORD/5 · From spelling to movement
 
-Type one Arabic, Chinese, English, Estonian, Finnish, French, Georgian, German, Greek, Greenlandic, Hawaiian, Hindi, Indonesian, Italian, Japanese, K’iche’, Korean, Māori, Mohawk, Navajo, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Tashlhiyt Berber, Thai, Turkish, Vietnamese, Xhosa, or Yoruba word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a word that shows something the others here lack, such as *Apfelstrudel* or *떡볶이*. Buttons under the word offer three to five more, many of them sets that differ in one sound, such as Thai *มา*, *ม้า*, *หมา* (come, horse, dog). They are listed in `gl04/demos.js`, one line for each word, and `tests/demos.cjs` checks that every sound a description names is in the word. The meanings and descriptions are ours.
+Type one Arabic, Chinese, Danish, English, Estonian, Finnish, French, Georgian, German, Greek, Greenlandic, Hawaiian, Hindi, Indonesian, Italian, Japanese, K’iche’, Korean, Māori, Mohawk, Navajo, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Tashlhiyt Berber, Thai, Turkish, Vietnamese, Xhosa, or Yoruba word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a word that shows something the others here lack, such as *Apfelstrudel* or *떡볶이*. Buttons under the word offer three to five more, many of them sets that differ in one sound, such as Thai *มา*, *ม้า*, *หมา* (come, horse, dog). They are listed in `gl04/demos.js`, one line for each word, and `tests/demos.cjs` checks that every sound a description names is in the word. The meanings and descriptions are ours.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -42,6 +42,22 @@ The dictionary keeps [œ̃] in *un*. Many speakers now say [ɛ̃].
 - **[ʁ]** keeps its voice next to voiceless consonants, although speakers often lose it there.
 - **[ɔɪ]** ends with rounded lips, at [ʏ]. Pätzold & Simpson ([1997](https://www.ipds.uni-kiel.de/kjk/pub_exx/aipuk32/mpas.pdf)) measured its end at 398 and 1440 Hz, almost the same as [ʏ].
 - No German speaker has checked these words.
+
+**Danish** comes from the [lexicon](https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-26/) of Nordisk Språkteknologi (NST), which the National Library of Norway publishes without restrictions (CC0). Danish spelling shows too little to go by rules. The file keeps 96,863 words of up to four syllables: the frequent words, places, and first names. Surnames and companies are left out. Where the lexicon has two readings, as for *læser*, the page offers both.
+
+The lexicon uses letters of its own. We write its sounds much as Grønnum ([1998](https://doi.org/10.1017/S0025100300006290)) does:
+
+| Sound | Example |
+| --- | --- |
+| *b d g* have no voice: [b̥ d̥ ɡ̊]. After a vowel, *p t k* become the same sounds | *tak* [tˢɑɡ̊] |
+| *p t k* that begin a syllable have breath, and *t* ends in a hiss: [pʰ tˢ kʰ] | *kat* [kʰad̥] |
+| The soft *d* is a glide, [ð̞]. The tongue never touches | *fløde* [ˈfløːð̞.ə] |
+| *r* after a vowel becomes [ɐ̯] or joins the vowel | *mor* [moɐ̯], *læser* [ˈlɛː.sɐ] |
+| Stød is marked ˀ, after the sound that carries it | *hund* [hunˀ], *viser* [ˈviːˀ.sɐ] |
+
+- The lexicon writes one symbol for three sounds. We read it as [ɐ] at the end of a weak syllable, [ɐ̯] after a vowel, and [ʌ] elsewhere. So *grøn* gets the vowel of *konge*. Other descriptions give it a front vowel.
+- Speakers often drop [ə] and let the consonant before it fill the syllable. The lexicon keeps [ə], and so do we.
+- No Danish speaker has checked these words or listened to one.
 
 **Greek** comes from its spelling, for Standard Modern Greek. The accent mark gives the stress. Without one, a longer word is spoken with no stress, and the page says so.
 
@@ -799,6 +815,21 @@ All of these are set, not predicted. The first two rows are one man's *loon, lon
 
 These are *ours*: syllables before the last are .7 as long, an open long vowel is as long as a vowel with a nasal, the second consonant of a group overlaps the first by 20 to 45 ms, [a̯] starts 40% into its vowel, and breath in *ch* lasts about 114 ms. A last [ʔ] is kept, although speakers often drop it in weak syllables.
 
+**Danish** vowels are long or short, and the lower the vowel, the longer it lasts. The lengths are from nonsense words in a sentence, five speakers (Bundgaard [1980](https://tidsskrift.dk/ARIPUC/article/view/131738), Table 1). Closures are averages of ten speakers, and the times from release to voice of 18 (Fischer-Jørgensen [1980](https://tidsskrift.dk/ARIPUC/article/view/131741), Tables 6, 8, and 10), and the effects of stød are from four (Fischer-Jørgensen [1987](https://tidsskrift.dk/ARIPUC/article/view/131884), Appendix II).
+
+| Value (ms) | Measured | Model |
+| --- | --- | --- |
+| [i iː], [ɛ ɛː], [ɑ ɑː] under stress | 95, 144; 117, 159; 140, 180 | 95, 144; 117, 159; 140, 180 |
+| Closure of *p t k*, and of *b d g* | 106, 86, 97, and 134, 123, 121 | 106, 88, 97, and 134, 123, 121 |
+| From release to voice, *p t k*, and *b d g* | 68, 84, 81, and 17, 23, 31 | 68, 84, 82, and 9, 24, 29 |
+| A long vowel with stød, as a share of one without | 83% | 84% |
+| *n* in *venner*, and with stød in *vennen* | 65, 99 | 63, 93 |
+| *n* in *ven*, and with stød in *vend* | 79, 103 | 80, 110 |
+
+All of these are set, not predicted. *b* misses by 8 ms: after the lips open, the voice of the model starts either at once or 28 ms later, and nothing we tried fell between. One thing was not set: a vowel is about 18 ms shorter after *p t k* than after *b d g*. Fischer-Jørgensen found 14 to 24. The stops are those that start a stressed syllable. Closures in other places are shorter (*ours*). Younger speakers from Copenhagen had more breath, 93 to 115 ms, and the model has the average of all.
+
+Vowels without stress last half as long as with it, which is what one speaker did. A second part of a vowel, as in *hej*, adds as much as an *l* (*ours*). In words said alone long vowels are much longer than here. When stød starts is from Grønnum & Basbøll ([2003](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2003/papers/p15_0455.pdf)), and is described with [creaky voice](creak.md#danish).
+
 **Greenlandic** counts beats. Each vowel has one, or two if long, and a long consonant adds one. No syllable is stressed. All lengths are from single words, or words in a short frame, by Nagano-Madsen ([1988](https://journals.lub.lu.se/LWPL/en/article/view/17132), [1990](https://journals.lub.lu.se/LWPL/en/article/view/2590)).
 
 | Value (ms) | Measured | Model |
@@ -858,7 +889,7 @@ These are set, not predicted. They are read by eye from plots of one man (Kirby,
 
 `node tests/korean.cjs` checks 171 examples from the Standard Pronunciation, 19 with hidden tense consonants, the vowels, closures, and voicing of 8 words, and the values above. `node tests/portuguese.cjs` checks 53 spellings, the vowels, 12 words from start to sound, and the length of nasal vowels. `node tests/chinese.cjs` checks 20 pinyin spellings, that Zhuyin can spell every pinyin syllable we know, the vowels, 10 words from start to sound, the order of consonant, vowel, and tone, and the shape of each tone.
 
-`node tests/polish.cjs`, `node tests/hindi.cjs`, `node tests/hawaiian.cjs`, `node tests/tashlhiyt.cjs`, `node tests/kiche.cjs`, `node tests/mohawk.cjs`, `node tests/indonesian.cjs`, `node tests/vietnamese.cjs`, `node tests/greenlandic.cjs`, `node tests/russian.cjs`, `node tests/georgian.cjs`, `node tests/estonian.cjs`, `node tests/thai.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
+`node tests/polish.cjs`, `node tests/hindi.cjs`, `node tests/hawaiian.cjs`, `node tests/tashlhiyt.cjs`, `node tests/kiche.cjs`, `node tests/mohawk.cjs`, `node tests/indonesian.cjs`, `node tests/vietnamese.cjs`, `node tests/greenlandic.cjs`, `node tests/danish.cjs`, `node tests/russian.cjs`, `node tests/georgian.cjs`, `node tests/estonian.cjs`, `node tests/thai.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
 
 `node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/arabic.cjs` checks Arabic spelling, lengths, and emphatic consonants. `node tests/italian.cjs` checks Italian spelling, that a sample of the list can be planned, the vowels, lengths, and pitch. `node tests/navajo.cjs` checks Navajo spelling, vowels, lengths, ejectives, and tones. `node tests/maori-yoruba.cjs` checks spelling, vowels, lengths, double stops, and pitch in those two languages. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
 

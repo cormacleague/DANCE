@@ -10,6 +10,13 @@ const LanguageSources=(()=>{
       ['Timing','Stressed and unstressed syllables of ten Americans ([Zhang, Nissen & Francis 2008](https://doi.org/10.1121/1.2902165)).'],
       ['Pitch','Time of the peak from [Grabe 1998](https://www.phon.ox.ac.uk/files/people/grabe/thesis.html), size from [Eriksson & Heldner 2015](https://www.isca-archive.org/interspeech_2015/eriksson15_interspeech.html).']],
       ours:'How far apart consonants in a cluster start, and how long most consonants last.'},
+    da:{voice:'Standard Danish of Copenhagen. Most measurements are from speakers recorded between about 1970 and 1987.',rows:[
+      ['Sounds','The [Danish lexicon](https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-26/) of Nordisk Språkteknologi, published by the National Library of Norway. We write its sounds much as Grønnum does ([1998](https://doi.org/10.1017/S0025100300006290)).'],
+      ['Vowels','Eight men saying words ([Fischer-Jørgensen 1972](https://tidsskrift.dk/ARIPUC/article/view/130908)).'],
+      ['Lengths','Vowels from five speakers ([Bundgaard 1980](https://tidsskrift.dk/ARIPUC/article/view/131738)). Stops from up to 18 speakers ([Fischer-Jørgensen 1980](https://tidsskrift.dk/ARIPUC/article/view/131741)).'],
+      ['Stød','What it does to lengths and pitch, from [Fischer-Jørgensen 1987](https://tidsskrift.dk/ARIPUC/article/view/131884). When it starts, from [Grønnum & Basbøll 2003](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2003/papers/p15_0455.pdf).'],
+      ['Pitch','Three speakers, read by eye from plots in [Fischer-Jørgensen 1987](https://tidsskrift.dk/ARIPUC/article/view/131884).']],
+      ours:'The vowel in *år*, vowels without stress, how near the tongue comes in the soft *d*, and how deep the pitch falls in stød.'},
     de:{voice:'Standard German.',rows:[
       ['Sounds','[German Wiktionary](https://de.wiktionary.org).'],
       ['Vowels','Twelve recordings of men reading ([Pätzold & Simpson 1997](https://www.ipds.uni-kiel.de/kjk/pub_exx/aipuk32/mpas.pdf)).'],
