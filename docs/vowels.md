@@ -341,6 +341,37 @@ These postures serve [typed words](text.md) and are not on the chart. The refere
 
 These are fits, not predictions. **[i] does not reach its reference.** Its second formant is 4 percent low, and no posture that we found comes closer. [u] lies far forward, as its high second formant asks. In a later study of 11 people, [ʊ] and [o] did not differ ([Wood 2025](https://doi.org/10.1017/S0025100325100698)).
 
+## Mohawk vowels
+
+These postures serve [typed words](text.md) and are not on the chart. The references are for one man in his 40s from Tyendinaga (Renard ([2023](https://www.wailconference.org/proceedings)), Figure 11), read by eye from the plot. He learned Mohawk after English, and the paper warns that his vowels may lie closer to the middle because of it.
+
+| Vowel | Reference F1, F2 | Model |
+| --- | --- | --- |
+| i | 275, 2080 | 275, 2093 |
+| e | 390, 1700 | 388, 1695 |
+| a | 565, 1160 | 565, 1159 |
+| o | 410, 980 | 410, 981 |
+| ʌ, the mouth of nasal *en* | 600, 1485 | 600, 1485 |
+| u, the mouth of nasal *on* | 375, 1515 | 376, 1515 |
+
+These are fits, not predictions. An open nose changes formants, and the nasal vowels were fitted as if it were shut. A word with a *u* of its own, which is rare, gets the same [u].
+
+## Indonesian vowels
+
+These postures serve [typed words](text.md) and are not on the chart. [i e a o u ə] are the means of up to 13 men saying vowels alone (van Zanten & van Heuven ([1984](https://hdl.handle.net/1887/2828)), Table I). They grew up with Toba Batak, Javanese, or Sundanese and all speak Indonesian.
+
+For [ɪ ɛ ɔ ʊ] we found no table. We measured them in recordings of Soderberg & Olson ([2008](https://doi.org/10.1017/S0025100308003320)), one man of 66 from Central Java. Each rests on a few words, so they are rough.
+
+| Vowel | Reference F1, F2 | Model | Vowel | Reference F1, F2 | Model |
+| --- | --- | --- | --- | --- | --- |
+| i | 298, 2210 | 298, 2212 | ɪ | 416, 2141 | 416, 2139 |
+| e | 461, 2028 | 462, 2030 | ɛ | 548, 1789 | 549, 1789 |
+| a | 748, 1363 | 748, 1362 | ə | 450, 1505 | 449, 1506 |
+| o | 526, 884 | 526, 883 | ɔ | 550, 1055 | 550, 1055 |
+| u | 348, 806 | 348, 807 | ʊ | 415, 1052 | 415, 1052 |
+
+These are fits, not predictions.
+
 ## Russian vowels
 
 These postures serve [typed words](text.md) and are not on the chart. The references are for one man of 19 from Moscow, the only man among the nine speakers of Padgett & Tabain ([2005](https://doi.org/10.1159/000087223)). They are the middle of each vowel in the paper's Figure 2, read from where its labels stand and turned from ERB into Hz. A Russian vowel depends on the consonant before it, so most have two postures.

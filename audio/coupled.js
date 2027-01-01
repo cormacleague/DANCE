@@ -19,6 +19,7 @@ const CoupledAudio=(()=>{
   const LOSS=4;    // Friction and heat, times those of a smooth dry pipe. Fitted to men in Hanna et al. (2016).
   const HEAT=1.48;   // Loss to heat, added to friction: 1 + (gamma-1)/sqrt(Pr).
   const POLES=[90,1100,12000],K=POLES.length; // Hz. See `branch`.
+  const CREAK=.04;   // How far creak moves the folds together, in cm2: ours.
   const GROW=.008,STOP=.005,RE=1800,PIPE=2.5,END=.35; // Folds (s), Reynolds number where noise begins, area of the windpipe (cm2) and what the lungs absorb: ours.
   // Noise. The shares of teeth, wall and lip are those of Birkholz (2014). The two levels are fitted by us.
   const NOISE={teeth:10,wall:5,lip:3,level:2e-9,breath:8.8e-10};
@@ -47,7 +48,7 @@ const CoupledAudio=(()=>{
     const count=areas.length,n=areas[0]?.length;
     if(count<2||count>6001||!(n>=36&&n<=52)||walls.length!==n)throw RangeError('Invalid tract');
     for(const a of areas)if(a.length!==n||Array.from(a).some(v=>!(v>=0&&v<=2000)))throw RangeError('Invalid area');
-    for(const k of ['glottis','port','squeeze','effort','wall','sides','teeth'])if(x[k]&&(x[k].length!==count||!Array.from(x[k]).every(Number.isFinite)))throw RangeError('Invalid '+k);
+    for(const k of ['glottis','port','squeeze','effort','wall','sides','teeth','creak'])if(x[k]&&(x[k].length!==count||!Array.from(x[k]).every(Number.isFinite)))throw RangeError('Invalid '+k);
     for(let t=0;t<count;t++){const f=typeof hz==='number'?hz:hz[t];if(!(f>=40&&f<=600))throw RangeError('Invalid source')}
   }
   // Each step: flows between sections from the pressures, then pressures in the sections from the flows (a staggered grid).
@@ -55,7 +56,7 @@ const CoupledAudio=(()=>{
   // `radiate` can leave out the air outside the lips, and `ideal` the friction and the give of the walls.
   function render(input,{speaker='low',noise=true,impulse=false,radiate=true,ideal=false,seed=11}={}){
     check(input);const who=SPEAKERS[speaker];if(!who)throw RangeError('Unknown speaker');
-    const {areas,walls,hz,glottis,port,squeeze,effort,wall,sides,teeth,holds=[]}=input;
+    const {areas,walls,hz,glottis,port,squeeze,effort,wall,sides,teeth,creak,holds=[]}=input;
     const count=areas.length,n=areas[0].length,V=D.VELUM-1,m=D.nose.length,total=Math.round((count-1)*RATE/1000);
     const pcm=new Float32Array(total),trace={pressure:new Float32Array(count),pocket:new Float32Array(count),swing:new Float32Array(count),flow:new Float32Array(total),jet:new Int16Array(count),strength:new Float32Array(count)};
     const dx=Float64Array.from({length:n},(_,i)=>DX*(i<=V?who.throat:who.mouth)),store=dx.map(x=>x/(RHO*C*C));
@@ -113,7 +114,8 @@ const CoupledAudio=(()=>{
       const drop=(below-above)/CGS,free=ease(open,.25*B.modal,.5*B.modal);
       const can=free*(1-ease(open,.8*B.limit,1.2*B.limit))*ease(drop,.75*B.threshold,1.25*B.threshold);
       amp+=(can-amp)*(1-Math.exp(-1/(RATE*(can>amp?GROW:STOP))));
-      const rest=free*open-(1-free)*.06-.3*B.modal*amp,size=who.swing*amp*Math.sqrt(Math.max(0,Math.min(1.5,drop/B.lung)));
+      // In creaky voice they are pressed together, so they stay shut for more of each cycle. The slow rate is in `hz` already.
+      const rest=free*open-(1-free)*.06-.3*B.modal*amp-CREAK*at(creak,0)*amp,size=who.swing*amp*Math.sqrt(Math.max(0,Math.min(1.5,drop/B.lung)));
       // Noise forms behind the fastest jet: at the teeth when they stand in its way, otherwise at the wall or lip just past it.
       if(noise&&next>0){
         const lo=Math.min(A[next-1],A[next]);wind=next===jet?wind+(fast-wind)*smoothing:fast;

@@ -102,11 +102,25 @@ const Demos={
     ['t\'anta','Bread','It means “bread.” It begins with [tʼ], an ejective. Compare *tanta* and *thanta*.']],
   quc:[
     ["k'iche'",'The language','It is the name of the language. [kʼ] is an ejective, pushed out by the larynx, and [t͡ʃ] is not. The word ends in a glottal stop.'],
-    ["ja'",'Water','It means “water.” The glottal stop cuts the vowel off. Without it, *ja* means “house.”'],
+    ["ja'",'Water','It means “water.” The voice turns creaky, and then the glottal stop cuts it off. Without it, *ja* means “house.”'],
     ['chaj','Ashes','It means “ashes.” [a] is tense, at the edge of the vowel space. Compare *chäj*.'],
     ['chäj','Pine tree','It means “pine tree.” The two dots mark a lax vowel, here [ə], which is shorter and closer to the middle. Compare *chaj*.'],
-    ["pö't",'Glottalized vowel','It is the blouse called a huipil. The vocal folds press together inside the word without closing fully, so the voice only dips.'],
+    ["pö't",'Glottalized vowel','It is the blouse called a huipil. The vocal folds press together inside the word without closing fully. The voice dips and turns creaky.'],
     ['chïkop','Dropped vowel','It means “animal.” The lax vowel before the stress is dropped, so the word starts with two consonants.']],
+  id:[
+    ['bahasa','Language','It means “language.” Every vowel is said in full, and the one before the last stands out a little.'],
+    ['kucing','Cat','It means “cat.” The last syllable ends in a consonant, so *u* and *i* open to [ʊ] and [ɪ].'],
+    ['becak','Pedicab','It is a three-wheeled taxi. The *k* that ends the word is a glottal stop, [ʔ]. The spelling does not show that *e* is [e] here, so a word list does.'],
+    ['babat','Held ending','It means “tripe.” The last stop is held shut and never released.'],
+    ['teras','Porch','It means “porch,” with [e]. Written the same, it is also “heartwood,” with [ə].','ˈt̪e.ɾas'],
+    ['keenam','Sixth','It means “sixth.” A glottal stop [ʔ], not written, keeps the prefix *ke-* apart from *enam*, “six.”']],
+  moh:[
+    ["kanien'kéha",'The language','It is the name of the language. The accent marks a short vowel with high pitch. Here *ni* is [ɲ].'],
+    ['kaná:ta','Town','It means “town.” Before a vowel, *k* and *t* are [ɡ] and [d]. The accent and the colon mark a long vowel with rising pitch.'],
+    ['onón:ta','Mountain','It means “mountain.” The pitch rises and stays up in the long vowel. Compare *onòn:ta*.'],
+    ['onòn:ta','Milk','It means “milk.” The pitch falls inside the long vowel. Compare *onón:ta*.'],
+    ["otsikhè:ta'",'Sugar','It means “sugar.” [kʰ], written *kh*, has a puff of breath, and *tsi* begins with [d͡ʒ].'],
+    ["raksá:'a",'Creaky voice','It means “child” or “boy.” The voice turns slow and uneven before the glottal stop [ʔ].']],
   shi:[
     ['tbdgt','No vowel','It means “you are wet.” The centers of its two syllables are [b̩] and [ɡ̩]. What sounds like a short vowel is the voice going on while the mouth opens between them.'],
     ['tftktstt','No vowel, no voice','It means “you sprained it.” It has three syllables, and the vocal folds never sound. The last [tː] is long.'],

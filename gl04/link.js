@@ -10,12 +10,14 @@ const TractLink=(()=>{
   // LINK/2 added postures, the nose and airflow. LINK/3 added fricatives. LINK/4 adds affricates and
   // lateral fricatives. LINK/5 adds /l ɹ j w ɾ r ɲ/, stops made with the slit, and breath. Older files still open.
   const MODEL='LINK/5', OLD=['LINK/1','LINK/2','LINK/3','LINK/4'], GAP=10, LAB_GAP=6, LIMIT=40, MAX_MS=3000;
-  const known=['UL','LL','JAW','TB','TBX','TT','GLO','VEL','RND','VT','BODY','PLACE','FRONT','ROOT','BLADE','EXT','LUNG','F0','LAR'];
+  const known=['UL','LL','JAW','TB','TBX','TT','GLO','VEL','RND','VT','BODY','PLACE','FRONT','ROOT','BLADE','EXT','LUNG','F0','LAR','CRK'];
   // Pitch is one more thing a gesture can move: `F0`, in semitones from the voice chosen on the page. With no gesture it returns to 0.
   // Its speed comes from the fastest falls that speakers make. See docs/pitch.md.
   // Height of the larynx in mm. In an ejective it rises behind two closures, one in the mouth and one at the glottis, and squeezes
   // the air between them. 10 mm moves the 5 ml of the consonant chart, and the walls tense as it rises. All ours. See docs/airflow.md.
   const LARYNX={articulator:{id:'LAR',cost:1,omega:50},task:{id:'LARYNX',map:{LAR:1}},raise:10,ml:.5,tense:.2,omega:80};
+  // Creaky voice, from 0 to 1. It is not the opening of the glottis: folds can be tight and creak, or open and creak. See docs/creak.md.
+  const CREAK={articulator:{id:'CRK',cost:1,omega:50},task:{id:'CREAK',map:{CRK:1}},omega:80};
   const PITCH={articulator:{id:'F0',cost:1,omega:10},task:{id:'PITCH',map:{F0:1}},omega:19};
   // An implosive is a voiced stop whose larynx moves down instead, with the folds pressed to 60% of the usual opening. Together with
   // the growth of every voiced stop here, 14 mm keeps the mouth below or near zero at the release, as in the consonant chart.
@@ -299,6 +301,12 @@ const TractLink=(()=>{
     if(!s.tasks.some(t=>t.id==='LARYNX'))s.tasks.push(structuredClone(LARYNX.task));
     return E.normalize(s);
   }
+  function withCreak(score){
+    const s=structuredClone(score);
+    if(!s.articulators.some(a=>a.id==='CRK'))s.articulators.push({...CREAK.articulator});
+    if(!s.tasks.some(t=>t.id==='CREAK'))s.tasks.push(structuredClone(CREAK.task));
+    return E.normalize(s);
+  }
   // Pitch of each frame in semitones, or null when nothing moves it.
   function melody(run){
     const i=run.score.articulators.findIndex(a=>a.id==='F0');
@@ -338,14 +346,17 @@ const TractLink=(()=>{
     raised?.forEach((x,t)=>{squeeze[t]+=500*LARYNX.ml*((raised[t+1]??x)-(raised[t-1]??x))});
     const walls=raised?{wall:up.map(u=>S.BASE.wall+(LARYNX.tense-S.BASE.wall)*u)}:undefined;
     const breath=run.score.articulators.some(a=>a.id==='LUNG')?at('LUNG').map(x=>Math.max(0,Math.min(1,x))):undefined;
+    // Less than 2% is none, so that the voice is its own again soon after a gesture.
+    const creak=run.score.gestures.some(g=>g.task==='CREAK')?at('CRK').map(x=>x<.02?0:Math.min(1,x)):undefined;
     const out=S.run(tight,glottis,nose,voiced.length||raised?squeeze:undefined,walls,breath);
     if(voiced.length)out.flow.walls=run.rows.map((_,t)=>BAR*voiced.reduce((x,[a,b])=>x+S.ease(t,a-10,a)-S.ease(t,b-5,b),0));
     // The jet of a sibilant strikes the teeth.
     const jets=run.postures.map((p,t)=>{const c=p.slits?.filter(c=>c.teeth&&c.on>.5).sort((a,b)=>b.on-a.on)[0];return c?S.teeth(run.frames[t].rows,c.exact):0});
     if(jets.some(i=>i>0))out.flow.teeth=jets.map(i=>Math.max(0,i));
+    if(creak)out.flow.creak=creak;
     const popped=rushes(run,out.flow);
     // What the other voice needs to do the same with its own air (gl04/voice.js).
-    const drive={glottis,...(voiced.length||raised?{squeeze}:{}),...(walls?{wall:walls.wall}:{}),...(breath?{effort:breath}:{})};
+    const drive={glottis,...(voiced.length||raised?{squeeze}:{}),...(walls?{wall:walls.wall}:{}),...(breath?{effort:breath}:{}),...(creak?{creak}:{})};
     return {...out,spans,drive,...(popped.length&&{clicks:popped})};
   }
   // Clicks. The air between the two closures thins as the tongue sinks. When the front opens, air rushes in.
@@ -427,6 +438,6 @@ const TractLink=(()=>{
     g.target=Math.round(10*lo)/10;
   }
   const isLab=data=>!!labs[data?.model];
-  return {MODEL,OLD,GAP,PITCH,withPitch,LARYNX,withLarynx,eject,implode,implosives,clicks,CLICK,melody,isLab,lever,angle,posture,toScore,run,parts,toPart,taskOf,poseOf,extend,extendFor,pose,fricative,fricatives,affricate,affricates,extras,soft,twofold,stops,glides,sounds,segment,extendWith,reduce,REDUCE,readPose,breathe,reach};
+  return {MODEL,OLD,GAP,PITCH,withPitch,LARYNX,withLarynx,CREAK,withCreak,eject,implode,implosives,clicks,CLICK,melody,isLab,lever,angle,posture,toScore,run,parts,toPart,taskOf,poseOf,extend,extendFor,pose,fricative,fricatives,affricate,affricates,extras,soft,twofold,stops,glides,sounds,segment,extendWith,reduce,REDUCE,readPose,breathe,reach};
 })();
 if(typeof module!=='undefined')module.exports=TractLink;

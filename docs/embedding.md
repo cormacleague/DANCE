@@ -21,7 +21,8 @@ Join two with `&`, as in `?lang=mi&theme=dark`. The page fills its frame at any 
 
 They are in `embed/words.js`, one line for each language, with their IPA. So a reader does not have to load a dictionary. `tests/embed.cjs` fails when a language of the vocal tract page has no word here, or when its rules or dictionary give another IPA.
 
-- Twelve languages have more than one form here, and a bubble says how they differ, with a source. The notes for French and Yoruba have no source yet.
+- Thirteen languages have more than one form here, and a bubble says how they differ, with a source. The notes for French and Yoruba have no source yet.
 - We chose the forms. Japanese and Thai have more than we list. Estonian has a long form, *meie*, which our rules can read in two ways, so only *me* is here.
 - For K’iche’, *öj* is the form of Chichicastenango ([Wood 2020](https://elizabethawood.github.io/files/Wood2020.pdf)). With a tense vowel, *oj* means “avocado.” Some other towns say *uj*.
+- Mohawk *í:’i* stands for “I,” “me,” and “us” ([Six Nations Polytechnic](https://ecampusontario.pressbooks.pub/mohawklanguageresource/chapter/free-pronouns/)). Mostly “we” is part of the verb, in several forms.
 - No speaker has checked the words or the sounds.

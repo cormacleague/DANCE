@@ -190,3 +190,5 @@ footer{padding:14px 20px 30px}
 @media(max-width:360px){.transport #now{display:none}}
 @media print{.transport,.history,#files,#views,.actions,#restore{display:none!important}}
 @media(max-width:360px){.title .voices::before{inset:2px 2px auto;width:auto;height:calc((100% - 4px)/3)}}
+/* Three names need more room than the title bar has in a window of middling width. */
+@media(min-width:821px) and (max-width:1180px){.title{flex-wrap:wrap}.title .voices{order:9;flex:1 1 100%;max-width:480px;margin:0}}
