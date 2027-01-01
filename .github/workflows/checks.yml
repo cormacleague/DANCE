@@ -124,6 +124,7 @@ jobs:
       - run: node tests/thai.cjs
       - run: node tests/swahili-xhosa.cjs
       - run: node experiments/pavane-listening/check.cjs
+      - run: node experiments/minimal-pairs/check.cjs
       - run: node experiments/pavane-listening/controls.cjs
       - run: node tests/sources.cjs
       - run: node tests/prosody.cjs
