@@ -5,11 +5,11 @@ from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ['Vocal Tract', 'IPA Chart', 'Prosody Studio']
-PLAYERS = ['gl02', 'gl03', 'gl04', 'gl05', 'gl06', 'gl08', 'gl09', 'gl10', 'charts']
+PLAYERS = ['gl02', 'gl03', 'gl04', 'gl05', 'gl06', 'gl08', 'gl09', 'gl10', 'charts', 'feedback']
 EXPERIMENTS = ['gl02', 'gl03', 'gl05', 'gl06', 'gl07']
 CURRENT = {'gl04': 'Vocal Tract', 'gl08': 'IPA Chart', 'gl09': 'IPA Chart', 'charts': 'IPA Chart', 'gl10': 'Prosody Studio',
            'languages': 'Vocal Tract', 'voices': 'Vocal Tract',
-           'experiments': 'Experiments', **{e: 'Experiments' for e in EXPERIMENTS}}
+           'feedback': 'Feedback', 'experiments': 'Experiments', **{e: 'Experiments' for e in EXPERIMENTS}}
 PAGES = ['', *CURRENT, 'scope']
 THEMES = ['default', 'aqua', 'warm', 'sage', 'earth', 'dark', 'contrast', 'contrast-dark']
 url = lambda p: (ROOT / p / 'index.html').as_uri()
@@ -29,7 +29,7 @@ with sync_playwright() as pw:
     for name in PAGES:
         page.set_viewport_size({'width': 1280, 'height': 800})
         page.goto(url(name))
-        assert [a.inner_text() for a in links.all() if a.is_visible()] == TOOLS + (['Experiments'] if name else ['About', 'Sources', 'GitHub ↗']), name
+        assert [a.inner_text() for a in links.all() if a.is_visible()] == TOOLS + (['Experiments', 'Feedback'] if name else ['About', 'Sources', 'GitHub ↗']), name
         marked = [a.inner_text() for a in page.locator('.lab-links a[aria-current]').all() if a.is_visible()]
         assert marked == ([CURRENT[name]] if name in CURRENT else []), (name, marked)
         expect(page.locator('footer #labTheme select')).to_have_count(1)

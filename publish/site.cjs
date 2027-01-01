@@ -40,7 +40,10 @@ if(require.main===module){
   const to=process.argv[2];
   if(!to)throw Error('Give a folder to write to, or --check');
   const files=execFileSync('git',['ls-files','-z'],{cwd:ROOT}).toString().split('\0').filter(f=>f&&!/^\.git/.test(f));
-  const {problems,write}=plan(files,f=>fs.readFileSync(path.join(ROOT,f)));
+  // A report from a language user names the commit that was heard (feedback/form.js).
+  const commit=to==='--check'?'':execFileSync('git',['rev-parse','--short=12','HEAD'],{cwd:ROOT}).toString().trim();
+  const read=f=>{const x=fs.readFileSync(path.join(ROOT,f));return f==='feedback/commit.js'?Buffer.from(x.toString().replace("DANCE_COMMIT=''","DANCE_COMMIT='"+commit+"'")):x};
+  const {problems,write}=plan(files,read);
   if(problems.length){console.error(problems.join('\n'));process.exit(1)}
   if(to==='--check')console.log('PASS every version is filled in when the site is published');
   else{
