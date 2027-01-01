@@ -18,7 +18,7 @@ with sync_playwright() as pw:
     ready()
     # Every example plays, with and without focus. The first French one lasts more than 3 seconds.
     longest = 0
-    for lang in ['ko', 'fr', 'en', 'es']:
+    for lang in ['ko', 'fr', 'en', 'es', 'ja', 'zh']:
         page.select_option('#language', lang)
         ready()
         for example in range(3):
@@ -69,9 +69,25 @@ with sync_playwright() as pw:
     page.select_option('#language', 'ko')
     ready()
     expect(page.locator('#prosody')).to_have_value('ko')
-    assert page.locator('#prosody option[value=en]').is_disabled()
+    assert page.locator('#prosody option[value=en]').evaluate('e => e.disabled')
+    # Japanese and Chinese words keep their own pitch. Typed sentences use the dictionaries.
+    for lang, text, words in [('ja', '姉が 水 を 飲む？', ['姉が', '水を', '飲む']), ('zh', '我想买水果。', ['我', '想', '买', '水果'])]:
+        page.select_option('#language', lang)
+        ready()
+        assert page.locator('#prosody option[value=fr]').evaluate('e => e.disabled')
+        assert not page.locator('#prosody option[value=even]').evaluate('e => e.disabled')
+        expect(page.locator('#spelling')).to_be_visible()
+        page.fill('#sentence', text)
+        page.click('#typed button')
+        page.wait_for_function('n => document.querySelectorAll("#words .word").length === n', arg=len(words))
+        ready()
+        assert page.locator('#words .word').all_inner_texts() == words
+        page.locator('#words .word').first.click()
+        ready()
+        expect(page.locator('#said')).to_contain_text('semitones')
     page.select_option('#language', 'fr')
     ready()
+    expect(page.locator('#spelling')).to_be_hidden()
     # A boundary mark goes round its three kinds.
     page.select_option('#example', '0')
     ready()
@@ -107,7 +123,7 @@ with sync_playwright() as pw:
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
     # The menus hold long names, and still fit on the narrowest screen in every language.
     page.set_viewport_size({'width': 320, 'height': 800})
-    for lang in ['ko', 'fr', 'en', 'es']:
+    for lang in ['ko', 'fr', 'en', 'es', 'ja', 'zh']:
         page.select_option('#language', lang)
         ready()
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), lang
