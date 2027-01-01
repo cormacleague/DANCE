@@ -179,7 +179,7 @@ if(require.main===module){
     put(`brand/${k}.svg`,file(YBOX,symbols[k]));
     between('index.html',`<!--${k}-->`,'<!--end-->',`<svg class="symbol" viewBox="${YBOX}" aria-hidden="true">${symbols[k]}</svg>`);
   }
-  put('brand/pavane.svg',file(YBOX,pavane()).replace('--logo-dot:#c07729','--logo-ring:#00665a;--logo-dot:#c07729').replace('--logo-dot:#ffca74','--logo-ring:#6fdcc0;--logo-dot:#ffca74'));
+  put('brand/pavane.svg',file(YBOX,pavane()).replace('--logo-dot:#c07729','--logo-ring:#006361;--logo-dot:#c07729').replace('--logo-dot:#ffca74','--logo-ring:#bfd069;--logo-dot:#ffca74'));
   // The page about the voices. The other two have the spindle in their own colors.
   for(const [k,body] of [['pavane',pavane({move:true})],['pt',spindle()],['vtl',spindle()]])
     between('voices/index.html',`<!--${k}-->`,'<!--end-->',`<svg class="symbol" viewBox="${YBOX}" aria-hidden="true">${body}</svg>`);
