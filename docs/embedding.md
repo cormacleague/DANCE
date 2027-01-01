@@ -23,4 +23,4 @@ They are in `embed/words.js`, one line for each language, with their IPA. So a r
 
 - Hawaiian and Māori have four words each, for two people or more, with or without the listener. Quechua and northern Chinese also tell whether the listener is included. Spanish and Tashlhiyt have a form for groups of women.
 - Where a language has a strong and a weak form, we took the one that can stand alone, except Estonian *me*, whose long form *meie* has more than one reading here.
-- The choice of words and the remarks are ours. Wikipedia's grammar pages confirm the forms for Hawaiian, Māori, Quechua, Chinese, Tashlhiyt, Thai, and Swahili. No speaker has checked the words or the sounds.
+- The choice of words and the remarks are ours. Wikipedia's grammar pages confirm the forms for Hawaiian, Māori, Quechua, Chinese, Tashlhiyt, Thai, and Swahili. For K’iche’, *öj* is from Wood ([2020](https://elizabethawood.github.io/files/Wood2020.pdf)). No speaker has checked the words or the sounds.

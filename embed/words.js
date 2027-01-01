@@ -15,6 +15,7 @@ const WeWords={
   hi:{name:'Hindi',note:"In some regions, speakers also say it for “I.”",words:[["हम","ɦəm"]]},
   it:{name:'Italian',note:"The verb already shows who is meant, so the word is often left out.",words:[["noi","noi̯"]]},
   ja:{name:'Japanese',note:"It is *watashi*, “I,” with an ending for a group. There are several other words for “we.”",words:[["私たち","wa.ta.ɕiꜜ.ta.t͡ɕi"]]},
+  quc:{name:'K’iche’',note:"With a tense vowel, *oj*, it means “avocado.” Some other towns say *uj*.",words:[["öj","ʔɔχ"]]},
   ko:{name:'Korean',note:"Also “our,” and even “my,” as in 우리 엄마, “my mom.”",words:[["우리","u.ɾi"]]},
   mi:{name:'Māori',note:"Four words. They tell whether you are included, and whether we are only two.",words:[["tātou","ˈtaː.tou̯","All of us, you included"],["mātou","ˈmaː.tou̯","All of us, but not you"],["tāua","ˈtaːu̯.a","You and I"],["māua","ˈmaːu̯.a","Two of us, but not you"]]},
   nv:{name:'Navajo',note:"The same word also means “you,” said to two or more people.",words:[["nihí","nɪ̀.hɪ́"]]},
