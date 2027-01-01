@@ -32,7 +32,7 @@ function soundPanel({lab,comparison,frames,flow,melody,seek,prepare,note,render,
   }
   const wake=()=>{try{context??=new (window.AudioContext||window.webkitAudioContext)();return context.resume()}catch{}};
   function samples(other){
-    if(choice.now()!=='pt'&&voices!==true)return VoiceSwitch.sing(choice.now(),voices(other,+pitch.value));
+    if(choice.now()!=='pt'&&voices!==true)return VoiceSwitch.sing(choice.now(),voices(other,+pitch.value),+pitch.value);
     if(render)return render(other,+pitch.value,choice.now());
     const tune=melody?.(other),hz=+pitch.value;return DanceAudio.render(frames(other),tune?tune.map(st=>hz*2**(st/12)):hz,flow?.(other));
   }

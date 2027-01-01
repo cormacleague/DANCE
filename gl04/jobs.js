@@ -71,7 +71,7 @@ const TractJobs=(()=>{
   function other(all,hz,make,voice){
     const key=voice+hz;
     if(!all.has(key)){
-      const pcm=VoiceSwitch.sing(voice,make()).then(x=>{if(all.has(key))all.set(key,x);return x},e=>{all.delete(key);throw e});
+      const pcm=VoiceSwitch.sing(voice,make(),hz).then(x=>{if(all.has(key))all.set(key,x);return x},e=>{all.delete(key);throw e});
       keepPitch(all,hz);all.set(key,pcm);
     }
     return all.get(key);
