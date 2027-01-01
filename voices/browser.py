@@ -48,6 +48,25 @@ with sync_playwright() as pw:
         page.click('[data-play=pavane]')
         page.wait_for_function('heard.length', timeout=20000)
     assert page.evaluate('singers') == [['pavane', 100], ['pavane', 200], ['pavane', 135]]
+    # Each voice has its logo. The two spindles have the same shape in different colors, and PAVANE has the P.
+    logos = page.locator('.voice .symbol')
+    shapes = logos.evaluate_all('all => all.map(e => e.innerHTML)')
+    assert len(shapes) == 3 and shapes[1] == shapes[2] != shapes[0]
+    color = 'e => getComputedStyle(e.querySelector("ellipse:last-of-type")).stroke'
+    assert logos.nth(1).evaluate(color) != logos.nth(2).evaluate(color)
+    # PAVANE's logo turns into the spindle and back, then rests as drawn. With reduced motion it stays still.
+    state = '() => [...document.querySelectorAll("#pavane .symbol :is(path,ellipse,circle)")].map(e => {const s = getComputedStyle(e); return [s.d, s.cy, s.rx, s.r, s.strokeWidth].join()}).join("|")'
+    calm = browser.new_context(reduced_motion='reduce').new_page()
+    calm.goto(page.url)
+    rest = calm.evaluate(state)
+    calm.locator('#pavane .symbol').scroll_into_view_if_needed()
+    calm.locator('#pavane .symbol').hover()
+    calm.wait_for_timeout(900)
+    assert calm.evaluate(state) == rest
+    page.reload()
+    page.locator('#pavane .symbol').scroll_into_view_if_needed()
+    page.wait_for_function(f'rest => ({state})() !== rest', arg=rest, timeout=3000)
+    page.wait_for_function(f'rest => ({state})() === rest', arg=rest, timeout=8000)
     page.set_viewport_size({'width': 320, 'height': 700})
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert not errors, errors

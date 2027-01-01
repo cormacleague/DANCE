@@ -185,6 +185,7 @@ A methods article can report software verification and clearly bounded benchmark
 | Tract D, `brand/logo.svg` and `brand/icon.svg` | Identity | Beside the home page title, navigation bar, tab icon, README |
 | Tongue in motion, `brand/tongue.svg` | Articulation | Top of the home page. Small, with fewer and heavier lines, at the right end of the bar on the Vocal Tract page |
 | Symbols, `brand/ipa.svg`, `prosody.svg`, `voices.svg`, `languages.svg`, `ema.svg` and `experiments.svg` | One for each area | Beside its entry on the home page and at the right end of the bar on its pages |
+| PAVANE, `brand/pavane.svg` | The PAVANE voice | On the Voices page |
 | Falling into step, `brand/settling.svg` | Dynamics | Bottom of the home page. Small at the foot of other pages |
 
 `node brand/make.cjs` draws all of them. On the site their colors follow the theme.
@@ -192,7 +193,9 @@ A methods article can report software verification and clearly bounded benchmark
 - **Tract D** is a drawing, not model output. Its gaps are transparent. It has three sets of proportions, for about 70, 31 and 16 px. The smaller ones have heavier lines and a larger dot.
 - **Tongue in motion** joins two GL-04 postures, Low back and High front. The lines between them are blends, not simulated movement. On the home page the tongue travels through the same blends once when the picture comes into view, and again under the pointer or at a tap. It stays still if the reader prefers reduced motion. The small copy does not move. Narrow screens leave it out.
 - **Vowel space**, the IPA Chart symbol, has the outline of the IPA vowel chart. Its lines run from an open back vowel to the close ones. They show the idea of a glide and are not measured or simulated paths.
-- **The symbols** are drawings, not model output: the vowel space with a glide, pitch over two phrases, three sensors on a rising tongue, and a gestural score. Each has a heavy blue structure, thin amber lines and a bold red part, like the small tract. Every experiment shares one symbol.
+- **The symbols** are drawings, not model output, except the widths in the spindle: the vowel space with a glide, pitch over two phrases, the spindle, a globe, three sensors on a rising tongue, and a gestural score. Each has a heavy blue structure, thin amber lines and a bold red part, like the small tract. Every experiment shares one symbol.
+- **The spindle** stands for Voices. It is one swing of the vocal folds, stacked in time: closed, wide open, closed again. The width of each ring follows the area between the folds in PAVANE's low voice. Their depth is drawn to suit the eye, and the real gap is a narrow slit, not a ring. On the Voices page, Pink Trombone and VocalTractLab have the same spindle in their own colors, though their folds move differently.
+- **PAVANE** has the spindle without its end lines, around the stem of a P with the dot of the Tract D. On the Voices page the P folds into the end lines, the folds close and open once, and the P returns. It does so once when it comes into view, and again under the pointer or at a tap. It stays still if the reader prefers reduced motion.
 - **Falling into step** solves dψ/dθ = −K sin ψ with K = 0.27, starting at ψ = 168°. In phase is the only stable state of this equation. With other coupling, anti-phase can also be stable, so do not describe the picture as what coupled oscillators always do. On the home page the dot draws the curve once when the picture comes into view, and again under the pointer or at a tap. It moves at the speed the equation gives and takes under 5 seconds. With reduced motion the picture is complete from the start. The small copies do not move.
 
 ## Navigation
