@@ -29,6 +29,6 @@
     '<b>Nose.</b> '+link('https://results.atr.jp/35th/techreport/TR-H-0030/TR-H-0030.pdf','Dang, Honda, and Suzuki')+', from MRI of four people.',
     '<b>Ejectives.</b> Pressure from '+link('https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2023/full_papers/391.pdf','Solé (2023)')+', in two trained phoneticians. Voicing delay from '+doi('10.21437/Eurospeech.2001-254','Maddieson (2001)')+', in Yapese.',
     '<b>Implosives.</b> Pressure from '+link('https://people.clas.ufl.edu/fmcl/files/McLaughlinJIPA2005.pdf','McLaughlin (2005)')+', in Seereer-Siin. Larynx timing from '+doi('10.1515/phon-2023-0052','Oh and others (2024)')+', in Hausa.',
-    '<b>Sound.</b> Adapted from '+link('https://dood.al/pinktrombone/','Pink Trombone')+' by Neil Thapen, under the MIT license. The second voice is the acoustic core of '+link('https://www.vocaltractlab.de','VocalTractLab')+' by Peter Birkholz, under the GPL. '+doc('vocaltractlab.md','What it changes')+'.'])+
+    '<b>Sound.</b> Three voices. '+doc('pavane.md','PAVANE')+' is DANCE’s own. One is adapted from '+link('https://dood.al/pinktrombone/','Pink Trombone')+' by Neil Thapen, under the MIT license. The third is the acoustic core of '+link('https://www.vocaltractlab.de','VocalTractLab')+' by Peter Birkholz, under the GPL. '+doc('vocaltractlab.md','What it changes')+'.'])+
   '<p>Full details: '+doc('vowels.md','vowels')+', '+doc('consonants.md','consonants')+', '+doc('geometry.md','vocal tract')+', '+doc('airflow.md','air pressure')+', and '+doc('synthesis.md','sound')+'.</p>';
 })();

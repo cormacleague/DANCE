@@ -26,7 +26,8 @@ input[type=checkbox]{width:16px;height:16px;margin:0}
 /* The voices take the free room in the title bar, and a row of their own on a phone. */
 .title .voices{flex:0 0 auto;margin:-2px 0 -2px auto;padding:2px}
 .title .voices::before{inset:2px auto 2px 2px;width:calc((100% - 4px)/3)}
-.title .voices label{flex:1 0 0;padding-block:5px;white-space:nowrap}
+.title .voices label{flex:1 0 0;min-height:27px;padding-block:1px;line-height:1.1;white-space:nowrap}
+.title .voices label small{display:block}
 .title .voices+#files,.title .voices+.phone+#files{margin-left:6px}
 /* One line on a laptop, whatever the font: the name of the score gives way first. */
 @media(min-width:1181px){.title>*{flex-shrink:0;white-space:nowrap}.title #origin{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis}}

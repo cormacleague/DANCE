@@ -23,7 +23,7 @@ const View=(()=>{
   const time=()=>+$('seek').value;
   const voice=VoiceSwitch.add($('restore'),()=>{stop();pcm=null;message('');if(shape)Motion.revoice()},document.querySelector('main'));
   document.querySelector('.voices').disabled=!canSound;
-  // The samples, or a promise of them in the second voice.
+  // The samples, or a promise of them in a voice that takes its time.
   function samples(){
     if(voice.now()!=='pt')return VoiceSwitch.sing(voice.now(),TractVoice.gaps(rows.map(r=>shape(r).gap),MotionBridge.walls,MotionBridge.areaAt,135));
     return pcm??=DanceAudio.render(rows.map(r=>shape(r).areas),135);
