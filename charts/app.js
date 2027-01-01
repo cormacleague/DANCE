@@ -93,7 +93,8 @@
     const first=buttons.get('v'+K.vowel(S.v[0][0]).symbol);choose({...first});
     if(note)history.replaceState(null,'','#'+id);
   }
-  for(const [id,{name}] of Object.entries(LanguageSounds).sort((a,b)=>a[1].name.localeCompare(b[1].name)))$('language').add(new Option(name,id));
+  const plain=x=>x[1].name.replace(/’/g,''); // K’iche’ sorts as Kiche
+  for(const [id,{name}] of Object.entries(LanguageSounds).sort((a,b)=>plain(a).localeCompare(plain(b),'en')))$('language').add(new Option(name,id));
   $('language').onchange=()=>open($('language').value,true);
   const fromAddress=()=>{const h=location.hash.slice(1);open(Object.hasOwn(LanguageSounds,h)?h:'en')};
   addEventListener('hashchange',fromAddress);fromAddress();

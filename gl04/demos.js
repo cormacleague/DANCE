@@ -107,6 +107,12 @@ const Demos={
     ['tanta','Together','It means “together.” It begins with a plain [t]. Compare *thanta* and *t\'anta*.'],
     ['thanta','Worn out','It means “worn out.” It begins with [tʰ], with a puff of breath. Compare *tanta* and *t\'anta*.'],
     ['t\'anta','Bread','It means “bread.” It begins with [tʼ], an ejective. Compare *tanta* and *thanta*.']],
+  kk:[
+    ['домбыра','Dombra','It means “dombra,” a lute with two strings. Each vowel is longer than the one before, and the middle one is very short.'],
+    ['құн','Value','It means “value.” It is a back word, with [q] and a back vowel. Compare *күн*.'],
+    ['күн','Sun','It means “sun” or “day.” It is a front word, with [k] and a front vowel. Compare *құн*.'],
+    ['рахмет','Thanks','It means “thank you.” It came from Arabic, and mixes a back vowel with a front one.'],
+    ['Qazaqstan','Kazakhstan','The name of the country, in the Latin letters of 2021. In Cyrillic it is *Қазақстан*.']],
   quc:[
     ["k'iche'",'The language','It is the name of the language. [kʼ] is an ejective, pushed out by the larynx, and [t͡ʃ] is not. The word ends in a glottal stop.'],
     ["ja'",'Water','It means “water.” The voice turns creaky, and then the glottal stop cuts it off. Without it, *ja* means “house.”'],
