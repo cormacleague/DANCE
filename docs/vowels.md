@@ -126,6 +126,21 @@ Five more postures serve Japanese [typed words](text.md). They are not on the ch
 
 This is a fit, not a prediction. Many postures give the same two resonances. The lips of /ɯ/ are nearly neutral, which is *ours*.
 
+## Pitjantjatjara vowels
+
+Six postures serve Pitjantjatjara [typed words](text.md). They are not on the chart. The references are means of three women, 5,280 short and 178 long vowels, read by eye from a plot (Tabain & Butcher [2014](https://doi.org/10.1017/S0025100314000073), Figure 3). The model has a man's vocal tract, so we divided them by 1.17, as for [Navajo](#navajo-vowels).
+
+| Vowel | Read, three women | Divided by 1.17 | Model |
+| --- | --- | --- | --- |
+| a | 688, 1683 | 588, 1438 | 588, 1438 |
+| aː | 775, 1666 | 662, 1424 | 661, 1424 |
+| i | 448, 2477 | 383, 2117 | 383, 2116 |
+| iː | 457, 2602 | 391, 2224 | 390, 2227 |
+| u | 479, 1129 | 409, 965 | 409, 965 |
+| uː | 485, 1040 | 415, 889 | 414, 890 |
+
+These are fits, not predictions. The short vowels are near [ɪ ɐ ʊ], and we write them *i a u*, as the paper does. Stress did not move them (Babinski [2026](https://doi.org/10.1017/S0025100325100832)), so every syllable has the same three.
+
 ## Kazakh vowels
 
 Thirteen postures serve Kazakh [typed words](text.md). They are not on the chart. The references are means of one woman, in the first syllables of 272 words (McCollum & Chen [2021](https://doi.org/10.1017/S0025100319000185), Table 6, read). The model has a man's vocal tract, so we divided them by 1.17, as for [Navajo](#navajo-vowels).

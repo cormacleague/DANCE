@@ -83,6 +83,13 @@ const LanguageSources=(()=>{
       ['Timing','Vowels by their place in the word, and the breath after stops (the same paper, Tables 15 and 1).'],
       ['Pitch','The highest pitch of each vowel, by its place in the word (the same paper, Table 14).']],
       ours:'The lengths of consonants, and the lengths of vowels other than *а* and *ы*.'},
+    pjt:{voice:'Pitjantjatjara of central Australia. The vowels are those of three women.',rows:[
+      ['Sounds','Spelling rules, written by us after [Tabain & Butcher 2014](https://doi.org/10.1017/S0025100314000073).'],
+      ['Vowels','5,458 vowels of three women, read by eye from a plot (the same paper, Figure 3). We divided by 1.17 for the vocal tract of a man.'],
+      ['Lengths','28 speakers telling stories, 29,012 vowels ([Babinski 2026](https://doi.org/10.1017/S0025100325100832)). We turned its model of the first syllable, last syllable, and long vowels into lengths.'],
+      ['Breath','After stops, from nine speakers ([Tabain and others 2016](https://www.journal-labphon.org/article/id/6184/), Table 3a).'],
+      ['Pitch','How much the first syllable is raised, and how far pitch moves in a vowel (Babinski 2026).']],
+      ours:'The lengths of *l*, *r*, and their like, where pitch falls in the last vowel, and how near the tongue comes in [ɻ].'},
     kl:{voice:'West Greenlandic (Kalaallisut).',rows:[
       ['Sounds','Spelling rules, written by us after Wikipedia ([Greenlandic phonology](https://en.wikipedia.org/wiki/Greenlandic_phonology), [Inuit phonology](https://en.wikipedia.org/wiki/Inuit_phonology)) and compared with [WikiPron](https://github.com/CUNY-CL/wikipron), a list made from Wiktionary.'],
       ['Vowels','29 stressed vowels of one man, read off a plot ([Wood 1971](https://journals.lub.lu.se/LWPL/en/article/view/16691), Figure 3).'],

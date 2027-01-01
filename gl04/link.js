@@ -59,7 +59,7 @@ const TractLink=(()=>{
   // In a lateral fricative the tongue tip stays in contact, and a second part opens the sides of the tongue.
   for(const [i,symbol] of [...'ɬɮ'].entries())fricatives.push({symbol,place:'lateral',voiced:!!i,part:'S'+i+'_lateral',side:'S'+i+'_side'});
   for(const [i,symbol] of [...'ɕʑ'].entries())fricatives.push({symbol,place:'alveolopalatal',voiced:!!i,part:'S'+i+'_alveolopalatal'});
-  const own=f=>[f.part,...(f.side?[f.side]:[])], BESIDE='S1_beside', noisy=new Set([...fricatives.flatMap(own),...Object.values(clicks).map(c=>c.part),BESIDE,'S2_dental','S2_velar']);
+  const own=f=>[f.part,...(f.side?[f.side]:[])], BESIDE='S1_beside', BEHIND='S1_behind', noisy=new Set([...fricatives.flatMap(own),...Object.values(clicks).map(c=>c.part),BESIDE,BEHIND,'S2_dental','S2_velar']);
   // An affricate closes at the place of its fricative, then opens into it. Times are those of the consonant chart.
   const SHUT=111, HISS=120, LIGHT=-1.5, SIDES=14;
   // /p͡f/ closes at its slit, between the lower lip and the teeth. Speakers often close both lips first.
@@ -144,6 +144,8 @@ const TractLink=(()=>{
     // Channels beside the tongue in /l/, as wide as in the consonant chart.
     // They shut below a small strength, so that a stop can follow, as in *caldo*.
     if(q[BESIDE]>.15)p.side=Math.max(p.side??0,CHANNEL*Math.min(1,(q[BESIDE]-.15)/.85));
+    // The same channels farther back, for [ɭ].
+    if(q[BEHIND]>.15){p.side=Math.max(p.side??0,CHANNEL*Math.min(1,(q[BEHIND]-.15)/.85));p.sideAt=places.retroflex.at}
     return p;
   }
   // Target of each posture part, in the units of its articulator, and back again.
@@ -189,7 +191,7 @@ const TractLink=(()=>{
   // A hard one is its plain partner with the back of the tongue raised (ours, after the descriptions). See docs/text.md.
   const SOFT_SIGN='ʲ', RISE={root:1,body:15,place:126,front:0}, LATE=20, ON_PAST=25, HARD={root:0,body:13,place:88,front:3};
   const HISSES={tʲ:['t͡s',45],dʲ:['d͡z',25]}; // The release of soft t and d hisses (Yanushevskaya & Bunčić 2015). The lengths are ours, in ms.
-  const NEAR=.6, SOFT=.5, SOFT_PARTS={S2_dental:'dental',S2_velar:'velar'}, soft={'β̞':'b','ð̞':'d','ɣ̞':'ɡ'}, FIRM=Object.fromEntries(['alveolar','velar'].map(k=>{
+  const CURL=.95, NEAR=.6, SOFT=.5, SOFT_PARTS={S2_dental:'dental',S2_velar:'velar'}, soft={'β̞':'b','ð̞':'d','ɣ̞':'ɡ'}, FIRM=Object.fromEntries(['alveolar','velar'].map(k=>{
     const open=gapFor(places[k].at,VOICED,0);return [k,1+(open+SOFT)/(open-LIGHT)]})); // The same target for the parts of a full stop.
   const stops={t:'alveolar',d:'alveolar',n:'alveolar',k:'velar','ɡ':'velar','ŋ':'velar','ɲ':'palatal',c:'palatal','ɟ':'palatal','ɴ':'uvular',q:'uvular',
     't̪':'dental','d̪':'dental','ʈ':'retroflex','ɖ':'retroflex','ɳ':'retroflex'}; // Hindi. Places as in the consonant chart.
@@ -271,6 +273,9 @@ const TractLink=(()=>{
       ...(/^[lɫʎ]/.test(symbol)?[part(id,'close',symbol==='ʎ'?'S1_postalveolar':'S1_lateral',2,on,off),part(id,'side',BESIDE,1,on,off,1,100)]:[])];
     // A flap is a tap made where [ʈ] is, with the tip curled back.
     if(symbol==='ɽ')return [part(id,'close','S1_retroflex',2.4,on,off,1,SWIFT),...pulls(id,{place:'retroflex'},on,off)];
+    // [ɭ] closes where [ʈ] does, with the sides open, and its jaw stays with the vowel. In [ɻ] the tip only nears that place (how near is ours).
+    if(symbol==='ɭ')return [part(id,'close','S1_retroflex',2,on,off),part(id,'side',BEHIND,1,on,off,1,100),...pulls(id,{place:'retroflex'},on,off).filter(g=>g.task!==taskOf('jaw'))];
+    if(symbol==='ɻ')return [part(id,'close','S1_retroflex',CURL,on,off,1,40),...pulls(id,{place:'retroflex'},on,off).filter(g=>g.task!==taskOf('jaw'))];
     if(symbol==='ɾ')return [part(id,'close','S1_lateral',2.4,on,off,1,SWIFT)];
     // A trill is a run of light contacts. As in the chart, the beat is imposed and not caused by air.
     if(symbol==='r'){
@@ -292,7 +297,7 @@ const TractLink=(()=>{
   // The larynx of an implosive: pressed folds, and a drop that starts late, as in the consonant chart.
   const implode=(id,on,long)=>[{...part(id,'','GLW',PRESSED,on,on+long),id},{...part(id,'larynx','LARYNX',DROP,on+20,on+long+20,1,25)}];
   // Every sound a score can hold. Saved files name a sound by its place in this list, so new ones go at the end.
-  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol),'ʔ','ʋ','q','tˤ','dˤ','sˤ','ðˤ','lˤ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡sʼ','t͡ʃʼ','t͡ɬʼ','k͡p','ɡ͡b','ɓ','ɗ','ʄ','ɠ','ǀ','ǃ','ǁ','ɫ',...[...'pbmfvtdnszrlkɡx'].map(s=>s+SOFT_SIGN),'t̪','d̪','ʈ','ɖ','ɳ','ɽ','zˤ','ʒˤ','ɾˤ','rˤ','kʷ','ɡʷ','qʷ','χʷ','ʁʷ','ŋ͡m','k̟','ŋ̟'];
+  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol),'ʔ','ʋ','q','tˤ','dˤ','sˤ','ðˤ','lˤ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡sʼ','t͡ʃʼ','t͡ɬʼ','k͡p','ɡ͡b','ɓ','ɗ','ʄ','ɠ','ǀ','ǃ','ǁ','ɫ',...[...'pbmfvtdnszrlkɡx'].map(s=>s+SOFT_SIGN),'t̪','d̪','ʈ','ɖ','ɳ','ɽ','zˤ','ʒˤ','ɾˤ','rˤ','kʷ','ɡʷ','qʷ','χʷ','ʁʷ','ŋ͡m','k̟','ŋ̟','ɭ','ɻ'];
   // Add pitch to a score that has none.
   function withPitch(score){
     const s=structuredClone(score);
@@ -424,7 +429,7 @@ const TractLink=(()=>{
         if(q.raw>0&&q.area<r.area){Object.assign(r,q);f.areas[r.i]=q.area}
       }
       // Air passes beside the tongue, even where its tip touches.
-      if(p.side)for(const r of f.rows)if(Math.abs(r.wall-places.lateral.at)<=SIDES&&r.area<p.side){r.area=p.side;f.areas[r.i]=p.side}
+      if(p.side)for(const r of f.rows)if(Math.abs(r.wall-(p.sideAt??places.lateral.at))<=SIDES&&r.area<p.side){r.area=p.side;f.areas[r.i]=p.side}
       return f;
     });
     return {...out,every,postures,frames,sections,gap,rest:posture({},gap),

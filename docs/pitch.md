@@ -80,6 +80,17 @@ Kazakh is often said to have a pitch accent on its last syllable. One woman sayi
 
 This is a fit, not a prediction. A word of one syllable sinks by the same amount within its vowel (*ours*). Her words stood inside a sentence. A word said alone may fall further.
 
+## Pitjantjatjara
+
+The first syllable of a word is a little higher than the rest. The size is from 28 speakers telling stories (Babinski [2026](https://doi.org/10.1017/S0025100325100832)). Read sentences of seven others also had the peak there (Tabain, Fletcher & Butcher 2014, as told in Tabain & Butcher [2014](https://doi.org/10.1017/S0025100314000073)).
+
+| Value (semitones) | Measured | Model |
+| --- | --- | --- |
+| Highest pitch of the first vowel, above other vowels | 0.72 | 0.7 |
+| How far pitch moves within a vowel | 1.6, in any vowel | 1 to 1.6, in the last one |
+
+In the model the movement is a fall, and only the last vowel has it. That is *ours*: the study gives its size and not its direction. Words said alone often end low, and the sentences we saw plotted did too.
+
 ## Danish
 
 In Copenhagen the stressed syllable is low, and pitch jumps up to the next one. The values are read by eye from plots of words in a sentence (Fischer-Jørgensen [1987](https://tidsskrift.dk/ARIPUC/article/view/131884), Appendix IV, Figures 1a to 2c), three speakers.

@@ -187,6 +187,8 @@ const Vowels=(()=>{
   // in the last syllable, which lie further forward (Tables 16 and 17, as ratios to the first syllable).
   const kazakh=from('McCollum & Chen 2021, divided by 1.17',[['ɑ',[801,1230],7,-5,9,65,0,8,0],['ɑ̟',[758,1399],5,-9,13,89,0,5,0],['o',[497,882],5,3,14,82,12,7,3],['ə',[571,1204],3,2,14,87,6,5,0],['ə̟',[510,1373],2,6,14,95,3,4,0],['ʊ',[479,932],4,-1,16,92,6,7,3],['u',[386,754],3,-4,14,76,3,9,3],
     ['æ',[776,1768],5,-2,5,112,2,1,0],['e',[415,2065],1,1,16,126,3,1,0],['ɵ',[453,1339],2,-6,6,88,2,5,3],['ɪ',[527,1744],1,6,11,100,0,0,0],['ʏ',[454,1633],1,3,9,118,0,3,2],['i',[309,2174],0,1,15,120,0,0,0]]);
-  return {MODEL,HOLD,kazakh,danish,greenlandic,vietnamese,indonesian,mohawk,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  // Pitjantjatjara, fitted to three women, read from a plot (Tabain & Butcher 2014, Figure 3), divided by 1.17 for the tract of a man.
+  const pitjantjatjara=from('Tabain & Butcher 2014, read from a plot and divided by 1.17',[['a',[588,1438],3,8,10,83,0,5,0],['aː',[662,1424],4,-4,13,93,1,6,0],['i',[383,2117],0,3,13,126,1,1,0],['iː',[391,2224],2,7,16,118,0,1,0],['u',[409,965],1,6,12,74,12,2,3],['uː',[415,889],2,2,15,75,1,6,1]]);
+  return {MODEL,HOLD,pitjantjatjara,kazakh,danish,greenlandic,vietnamese,indonesian,mohawk,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;
