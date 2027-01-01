@@ -25,6 +25,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
 IN THE SOFTWARE.
 
+The recordings in experiments/pavane-listening/compare/sounds were made with
+pink-trombone-mod 0.1.0 by Christian d'Heureuse, a version of Pink Trombone
+under the same license (https://github.com/chdh/pink-trombone-mod). The package
+is not part of DANCE.
+
 # CMU Pronouncing Dictionary
 
 `text/cmudict.js` is made from https://github.com/cmusphinx/cmudict at commit
