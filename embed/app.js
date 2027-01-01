@@ -58,7 +58,7 @@
   }
   $('title').textContent='“We” in '+langs.length+' languages';
   $('list').append(...langs.map(l=>{
-    const b=el('button',''),w=el('span',WeWords[l].words[0][0]);b.type='button';b.dataset.lang=l;w.lang=l;b.append(el('small',WeWords[l].name),w);
+    const b=el('button',WeWords[l].name);b.type='button';b.dataset.lang=l;
     b.onclick=()=>play(l);return b}));
   $('hear').onclick=()=>{if(source)stop();else play(lang,form)};
   addEventListener('pagehide',stop);

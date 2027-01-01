@@ -79,7 +79,7 @@ with sync_playwright() as pw:
     heights = {inside.evaluate('l=>{document.querySelector(`[data-lang=${l}]`).click();return tract.clientHeight}', lang) for lang in ['en', 'haw', 'zh']}
     assert len(heights) == 1, heights  # The picture does not jump between languages.
     # Spaced letters stand for wider fonts, in which a long name takes two lines.
-    inside.add_style_tag(content='#list small{letter-spacing:.6px}')
+    inside.add_style_tag(content='#list button{letter-spacing:.8px}')
     for width in [1000, 768, 600, 390, 320]:
         page.set_viewport_size({'width': width, 'height': 800})
         for lang in inside.evaluate('Object.keys(WeWords)'):
