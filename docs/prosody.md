@@ -85,11 +85,12 @@ We read all of these in full except those marked †, which we read as abstracts
 | | The third word was no lower than the second, and the last was lower again | Lee and Xu (2012), 7 | Disagrees. Each word with a fall lowers the next by the same share |
 | Words with and without a fall | First peaks 260 and 237 Hz, or 1.6 st apart. By eye | Lee and Xu (2012), 7 | 1.8 st |
 | Focus and pitch | With a fall + 1.4, 5.3, 3.1, and 4.8 st in the first to the fourth word. Without one + 1.1, 1.3, 1.7, and 0.5. By eye | Lee and Xu (2012), 7 | + 1.4, 4.6, 5.6, and 5.7. Without one + 1.2, 1.2, 0.8, and 1.2. Focus undoes the downstep and adds 1.35 or 1.2 |
-| Focus and length | Focused words longer, with no size given | Lee and Xu (2012), 7 | × 1.1, which is ours |
+| Focus and length | Words × 1.10 inside a phrase, from 1.04 to 1.17 by speaker. First syllable × 1.14, last × 1.05. Compared with the same words after a focus | [Seo, Kim and Cho (2021)](https://doi.org/10.17632/ht52gbr4gk.1), open data, our means, 14 | The same. Inner syllables × 1.1, which is ours |
+| | Focused words longer, with no size given | Lee and Xu (2012), 7 | Agrees |
 | After focus | Peaks 1 and 2 st lower in the next two words, if words fall. If they do not, mainly the low points are lower. By eye | Lee and Xu (2012), 7 | Later falls 1.5 st lower, if the focused word falls too. The lower low points are not modeled |
 | | Words 2 to 4% shorter, by eye | Lee and Xu (2012), 7 | 3% |
-| End of an IP | Last vowel + 58% and its consonant + 29% in words of two light syllables. In a last syllable with a nasal, about + 6 to 17 ms for each sound. By eye | [Seo et al. (2019)](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2019/papers/ICPhS_686.pdf), 14 | Last syllable × 1.45, or × 1.2 if it has two beats. We combined the sounds ourselves |
-| | Less in the last syllable if the word falls after its first beat | [Seo et al. (2019b)](https://doi.org/10.1121/1.5122191)†, according to PubMed | Not modeled |
+| End of an IP | Last syllable of one beat × 1.69 in words without a fall and × 1.52 in words that fall after the first beat. With a nasal × 1.26 and × 1.18. Means over speakers, who range from 1.30 to 1.95 and from 0.99 to 1.56 | Seo, Kim and Cho (2021), open data, our means, 14 | The same. We use the lower values for a fall anywhere in the word, and treat a long vowel like a nasal. Both are ours |
+| | The same speakers, in two papers | [Seo et al. (2019)](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2019/papers/ICPhS_686.pdf); [Seo et al. (2019b)](https://doi.org/10.1121/1.5122191)†, according to PubMed | Agrees |
 | End of an AP | We found no sizes | | No lengthening |
 
 ### Standard Chinese

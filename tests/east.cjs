@@ -15,8 +15,8 @@ for(const lang of ['ja','zh'])F.EXAMPLES[lang].forEach((x,i)=>{for(const more of
   const up=[0,1,2,3].map(j=>fa(j).peak(j)-a.peak(j)),flat=[0,1,2,3].map(j=>fu(j).peak(j)-u.peak(j));
   near(up[0],1.35,.2,'first');near(up[1],5.3,.8,'second');for(const x of up)assert(x>1&&x<6,'fall '+up);for(const x of flat)near(x,1.2,.5,'flat');
   near(fa(0).peak(1)-a.peak(1),-1.5,.3,'after focus');near(fu(0).peak(1)-u.peak(1),0,.2,'after focus without a fall')}
-{const p=of('ja',0),d=lens(p),f=lens(of('ja',0,{focus:1}));for(const k of [4,5,6,7])near(f[k]/d[k],1.1,.01,'focus');for(let k=8;k<14;k++)near(f[k]/d[k],.97,.01,'after');near(d.at(-1)/d.at(-2),1.45,.03,'end');
-  const n=F.plan({lang:'ja',words:['a','b'],sounds:['koː.eɰ̃','ho.noꜜɴ'],breaks:[1]}),e=lens(n);near(e.at(-1)/e[0],1.2,.05,'end with two beats')}
+{const p=of('ja',0),d=lens(p),f=lens(of('ja',0,{focus:1}));[1.14,1.1,1.1,1.05].forEach((x,i)=>near(f[4+i]/d[4+i],x,.01,'focus'));for(let k=8;k<14;k++)near(f[k]/d[k],.97,.01,'after');near(d.at(-1)/d.at(-2),1.52,.03,'end');near((x=>x.at(-1)/x.at(-2))(lens(of('ja',1))),1.69,.03,'end without a fall');
+  const n=F.plan({lang:'ja',words:['a','b'],sounds:['koː.eɰ̃','ho.noɴ'],breaks:[1]}),e=lens(n);near(e.at(-1)/e[0],1.26,.05,'end with two beats')}
 // Focus starts a small phrase. A joined phrase keeps only its first fall.
 assert.deepEqual(of('ja',0,{breaks:[0,0,0],focus:2}).breaks,[0,1,0]);assert.equal(of('ja',0,{breaks:[0,0,0]}).tones.filter(t=>t.name==='L'&&t.lag).length,1);
 assert.deepEqual(of('ja',0).tones.filter(t=>t.name==='L'&&t.lag).length,4);

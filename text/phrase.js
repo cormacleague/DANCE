@@ -20,9 +20,10 @@ const Phrases=(()=>{
     // Figure 2, by eye, 28 speakers). Spanish: 204 to 216 ms (van Rijswijk & Muntendam 2014, adjectives, Cuzco).
     en:{pace:1.5,stress:1.55,nuclear:1.92,accentual:1.75,intonational:1.93,focus:1.14,after:.96},
     es:{pace:1.5,stress:1.18,nuclear:1.54,accentual:1.72,intonational:1.54,focus:1.06,after:1},
-    // The last syllable of a big phrase against the same one inside: 14 speakers, read by eye from Seo et al. (2019), as [one beat, more].
-    // Focus: significantly longer, no size given (Lee & Xu 2012), so 1.1 is ours. Words after it: the same paper, Figure 5, by eye.
-    ja:{pace:1.25,accentual:1,intonational:[1.45,1.2],focus:[1.1,1.1,1.1],before:1,after:.97},
+    // Our means over the 14 speakers in the open data of Seo, Kim & Cho (2021). The last syllable of a big phrase against the same one
+    // inside, as [one beat, more], in words without a fall and with one. Focus: first and last syllables. The inner value is ours.
+    // Words after the focus: Lee & Xu (2012), Figure 5, by eye.
+    ja:{pace:1.25,accentual:1,intonational:[[1.69,1.26],[1.52,1.18]],focus:[1.14,1.1,1.05],before:1,after:.97},
     // `focus` by the number of syllables in the word: one (Wang, Kuegler & Genzel 2022, 8 speakers), two and four (Chen 2003, 4). Three is ours.
     // Small boundary: 20 to 24 ms on 169 (Wang et al. 2022). Big one: the last syllable of a group of four against the others (Xu & Wang 2009).
     zh:{pace:1.25,accentual:1.13,intonational:1.3,focus:[1.4,1.18,1.14,1.1],before:1,after:1}};
@@ -193,7 +194,7 @@ const Phrases=(()=>{
     for(let i=0;i<n;i++)if(B[i]){phrases.push({from,to:last(i),word:owner[from],end:B[i]});from=last(i)+1}
     // Lengths.
     const slow=Array(m).fill(1),stretch=Array(m).fill(1),of=focus===null?[-1,-1]:[first(focus),last(focus)];
-    phrases.forEach(p=>{stretch[p.to]=p.end===2?own==='ja'?T.intonational[+(beatsOf(syllables[p.to])>1)]:T.intonational:T.accentual});
+    phrases.forEach(p=>{stretch[p.to]=p.end===2?own==='ja'?T.intonational[+syllables.some((y,k)=>owner[k]===owner[p.to]&&y.drop)][+(beatsOf(syllables[p.to])>1)]:T.intonational:T.accentual});
     stretch[m-1]*=LAST[lang];
     // Stressed syllables. French words take theirs on the last full syllable. `accents` are those that carry a peak: none after the focus.
     const heavy=syllables.map((y,k)=>lang==='fr'?!(leans(words[owner[k]],lang)&&owner[k]!==focus)&&k===last(owner[k])-(y.nucleus[0]==='ə'&&last(owner[k])>first(owner[k])?1:0):!!y.stress);
