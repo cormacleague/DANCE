@@ -446,7 +446,7 @@ No speaker of Armenian has checked these words or listened to one.
 | ˦˧, ˧˨, ˧˩ | *áa*, *aa*, *aà* | *líi* [li˦˧] small, *nnee* [nːe˧˨] water, *nneè* [nːe˧˩] meat |
 | ˧˥, ˩˧ | *aáj*, *àaj* | *yoój* [joh˧˥] forehead, *yòoj* [joh˩˧] light |
 
-The spelling has one sign, *à*, for two tones, so the page offers both. A syllable before the last one gets only a level tone. We checked the rules with 73 words of the paper. They give the printed form for 70. The other three are *ahníj* and *ahmij*, where the paper prints a plain [i] after a nasal although its text says such an [i] is nasal, and *ahyoh*, printed with a last [h] although it is spelled with the letter for [ʔ].
+The spelling has one sign, *à*, for two tones, so the page offers both. A syllable before the last one gets only a level tone. We checked the rules with 74 words, nearly all from the paper. They give the printed form for 71. The other three are *ahníj* and *ahmij*, where the paper prints a plain [i] after a nasal although its text says such an [i] is nasal, and *ahyoh*, printed with a last [h] although it is spelled with the letter for [ʔ].
 
 - “We” is an ending on the verb: *-néh* with you, and *-únj* without you (DiCanio ([2016](https://www.acsu.buffalo.edu/~cdicanio/pdfs/DiCanio_2016.pdf))). The accents are our spelling of its tones.
 - Left out: the sound [cn] of *cnákinj*, opossum, [ð ɣ ɣʷ], each in one native word, and the trilled and voiceless forms of [ɾ].

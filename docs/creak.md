@@ -67,7 +67,7 @@ Real stød varies a great deal. Vibration was uneven in 71 percent of about 1,70
 
 ## Triqui
 
-Triqui creaks before a last glottal stop, as in *chunh*, and around one between vowels, as in *páháj*. DiCanio ([2010](https://doi.org/10.1017/S0025100310000034)) describes this. A consonant that begins with a glottal stop, as in *ahníj*, starts in creaky voice too. In the model the voice turns creaky 30 ms before the sound (*ours*).
+Triqui creaks before a last glottal stop, as in *chunh*, and around one between vowels, as in *páháj*. DiCanio ([2010](https://doi.org/10.1017/S0025100310000034)) describes this. A consonant that begins with a glottal stop, as in *ahníj*, starts in creaky voice too. In the model the voice turns creaky 30 ms before the sound, and a glottal stop between vowels is creaky all through (timing *ours*).
 
 ## Limits
 

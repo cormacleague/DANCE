@@ -256,7 +256,7 @@ const WordPlan=(()=>{
   const DINE={H:2,L:-2}, LEVELS={nv:DINE,hts:{H:2,L:-2},xh:DINE,yo:{H:2.3,M:0,L:-2.9}}; // Arabic: Abudalbuh (2011) for t and tˤ, 22 speakers.
   // Turkish breath after a release (ms), 30 speakers (Öğüt et al. 2006, abstract).
   const EASE=30; // The folds need about this long to part from a closed glottis and start to sound.
-  const NOSES='mnŋɲɴɳ', isNasal=s=>NOSES.includes(s.replace(/ʲ|ʷ|\u031f|͡m$/,'')), NASAL_START=25, SLACK=2.5, DEPRESS=1.5, isSlack=s=>/ʱ$/.test(s??''); // The last three are ours.
+  const NOSES='mnŋɲɴɳ', isNasal=s=>NOSES.includes(s.replace(/ʲ|ʷ|\u031f|͡m$|^ˀ|ː$/,'')), NASAL_START=25, SLACK=2.5, DEPRESS=1.5, isSlack=s=>/ʱ$/.test(s??''); // The last three are ours.
   const PEAK=70, MIDWAY=-.3; // In an overlong Estonian syllable pitch turns down this long after the vowel begins (set to match, ms).
   const OVER=60; // An overlong consonant that closes a syllable is held this much longer (ours, ms).
   const AHEAD=95; // In a cluster of four, from the first consonant to the next (ours, ms).
@@ -464,8 +464,8 @@ const WordPlan=(()=>{
       }
       const cs=y.onset.slice(head,all).map((s,i)=>{const c=make(s,'onset',at+places[i]-(i?0:twin*DEG),{...(SHUTS.has(lang)&&s==='ʔ'&&{glottis:QUC.shut}),hurry:quick(y),...(y.hum&&{nose:40}),...(timed&&{length:heldFor(s,lang,firm(y,k,all))+leadOf(s,lang,!k&&all===1)+(y.hum?MEET:0),wait:i?0:twin,puff:puffOf(s,k)&&puffOf(s,k)+12}),pace:!i&&!nosy&&wide(syllables[k-1])&&/^[ptkbdɡ]$/.test(s)?BRIEF:1});c.syllable=k;couple(v,c,i||!twin?0:-twin*DEG,STRONG,twin&&!i?'A long consonant starts before its vowel':'Starts with its vowel');
         if(lang==='moh'&&s==='ʔ'&&k){const early=MOHAWK.creak,z=add('K'+(k+1),'creak','creak',c.at-early*DEG,[{...single('creak'+(k+1),'CREAK',1,0,HOLD(s)+early),omega:L.CREAK.omega}],HOLD(s)+early);z.syllable=k;couple(c,z,-early*DEG,STRONG,'The voice turns creaky before its glottal stop (our value)')}
-        // A Triqui consonant that is glottalized starts in creaky voice.
-        if(lang==='trq'&&/^ˀ/.test(s)){const early=TRI.creak,long=early+heldFor(s,lang)*.5,z=add('KO'+(k+1),'creak','creak',c.at-early*DEG,[{...single('creako'+(k+1),'CREAK',1,0,long),omega:L.CREAK.omega}],long);z.syllable=k;couple(c,z,-early*DEG,STRONG,'The voice turns creaky as this consonant starts')}
+        // A Triqui consonant that is glottalized starts in creaky voice, and a glottal stop between vowels is creaky all through.
+        if(lang==='trq'&&(/^ˀ/.test(s)||s==='ʔ')){const early=TRI.creak,long=early+(s==='ʔ'?heldFor(s,lang)+early:heldFor(s,lang)*.5),z=add('KO'+(k+1),'creak','creak',c.at-early*DEG,[{...single('creako'+(k+1),'CREAK',1,0,long),omega:L.CREAK.omega}],long);z.syllable=k;couple(c,z,-early*DEG,STRONG,'The voice turns creaky just before this consonant')}
         return c});twin=0;
       for(let i=1;i<count;i++)couple(cs[i-1],cs[i],count===3?150:HALF,count===3?STRONG:push,count===3?'Kept apart from its neighbor (our value)':'Half a cycle from its neighbor');
       // Polish and Russian words can begin with four consonants. The first ones line up before the last three.
@@ -827,7 +827,7 @@ const WordPlan=(()=>{
       }
       if(nasal){
         // The nose opens once the consonant before is over, so that *bon* does not start like *mon*. It shuts in time for the next one.
-        const own=held.filter(c=>c.syllable===n.syllable&&c.role==='onset'),m=own.at(-1),after=held.filter(c=>when.get(c)>from+60&&!own.includes(c)).sort((a,b)=>when.get(a)-when.get(b))[0];
+        const own=held.filter(c=>c.syllable===n.syllable&&c.role==='onset'),m=own.at(-1),after=held.filter(c=>when.get(c)>from+60&&!own.includes(c)&&!/^[ʔh]$/.test(c.sound)).sort((a,b)=>when.get(a)-when.get(b))[0];
         const isNose=c=>!!c&&isNasal(c.sound),open=m&&!isNose(m)?Math.max(0,when.get(m)+m.long-from):0;
         const shut=isNose(after)?when.get(after)+50:after?Math.min(to,when.get(after)-SHUT*(hurry?fast:1)):to;
         n.gestures.push({...single('nose'+(n.syllable+1)+(n.role==='glide'?'g':'v'),'NAS',10,open,Math.max(open+40,shut-from))});
