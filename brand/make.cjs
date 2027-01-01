@@ -91,12 +91,13 @@ const swing=(()=>{
 const ring=(y,i,c='dot',w=2.6)=>`<ellipse cx="56" cy="${F(y)}" rx="${F(swing[i])}" ry="${F(swing[i]*.27)}" stroke="var(--logo-${c})" stroke-width="${w}"/>`;
 const spindle=()=>'<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+[78,64,36,22].map((y,k)=>ring(y,[1,2,4,5][k])).join('')+
   `<path d="M44 92H68M44 8H68" stroke="var(--logo-wall)" stroke-width="9"/>`+ring(50,3,'tongue',8)+'</g>';
-// PAVANE: the spindle without its end lines, around the stem of a P with the dot of the tract D.
+// PAVANE: a P, with the dot of the tract D, in the middle of the spindle. The air goes all the way around it, and a small ring
+// takes the place of each end line.
 // With move, the P folds into the two end lines, the folds close and open once, and the P comes back. It rests as drawn.
 function pavane({move=false}={}){
-  const X=41, Y=5, R=20, B=X+14, END=96, MID=63, Q=.23, r=swing[3], k=.5523;
+  const X=45, Y=25.5, R=13.5, B=X+7.5, END=80, k=.5523;
   const line=p=>'M'+p[0].map(F).join(' ')+'C'+p.slice(1).flat().map(F).join(' ');
-  // Half of an ellipse: the back of the red ring, or its front.
+  // Half of an ellipse: the back of a ring, or its front.
   const half=(y,a,b,s)=>line([[56-a,y],[56-a,y+s*b*k],[56-a*k,y+s*b],[56,y+s*b],[56+a*k,y+s*b],[56+a,y+s*b*k],[56+a,y]]);
   const bowl=line([[X,Y],[X,Y],[B,Y],[B,Y],[B+R*k,Y],[B+R,Y+R-R*k],[B+R,Y+R],[B+R,Y+R+R*k],[B+R*k,Y+2*R],[B,Y+2*R],[B,Y+2*R],[X,Y+2*R],[X,Y+2*R]]);
   const flat=line([[44,8],[44,8],[62,8],[62,8],[65,8],[68,8],[68,8],[68,8],[65,8],[62,8],[62,8],[44,8],[44,8]]);
@@ -107,14 +108,18 @@ function pavane({move=false}={}){
   const late=(name,v)=>`<animate attributeName="${name}" begin="pavaneTurn.begin" dur="${DUR}" keyTimes="0;.05;.94;1" values="${v};0;0;${v}"/>`;
   const el=(tag,still,states,more='')=>`<${tag} ${still}${Object.entries(states).map(([n,v])=>` ${n}="${v[0]}"`).join('')}`+(move?`>${Object.entries(states).map(([n,v])=>steps(n,v)).join('')}${more}</${tag}>`:'/>');
   const stroke=(c,w)=>`stroke="var(--logo-${c})" stroke-width="${w}"`;
-  const thin=[[1,78],[2,64],[4,36],[5,22]].map(([i,y])=>el('ellipse',`cx="56" ${stroke('dot',2.6)}`,{cy:[MID+(3-i)*13,y,y],rx:[F(swing[i]),F(swing[i]),12],ry:[F(swing[i]*Q),F(swing[i]*.27),1.5]})).join('');
-  const red=s=>el('path',stroke('tongue',8),{d:[half(MID,r,r*Q,s),half(50,r,r*.27,s),half(50,12,1.5,s)]});
-  const a=-.72, dx=F(B+R*Math.cos(a)), dy=F(Y+R+R*Math.sin(a));
+  // The rings stay where they are in the spindle, so only the P moves among them.
+  const halves=s=>[0,1,2,4,5,6,3].map(i=>{
+    const y=92-14*i, end=i%6===0, w=end?13:swing[i], at=(a,b)=>half(y,a,b,s), shut=at(12,1.5);
+    return end?el('path','stroke="var(--logo-dot)"',{d:[at(w,w*.27),shut,shut],'stroke-width':[2.6,0,0]})
+      :el('path',stroke(...i===3?['tongue',8]:['dot',2.6]),{d:[at(w,w*.27),at(w,w*.27),shut]});
+  }).join('');
+    const a=-.72, dx=F(B+R*Math.cos(a)), dy=F(Y+R+R*Math.sin(a));
   const disc=(v,c)=>`<circle cx="${dx}" cy="${dy}" r="${v}" fill="var(--logo-${c})"${move?`>${late('r',v)}</circle>`:'/>'}`;
-  return '<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+thin+red(-1)+
-    (move?`<path d="${bowl}" ${stroke('wall',9)}><animate id="pavaneTurn" attributeName="stroke-opacity" begin="indefinite" dur="${DUR}" values="1;1"/>${steps('d',[bowl,flat,flat])}</path>`:`<path d="${bowl}" ${stroke('wall',9)}/>`)+
-    el('path','stroke="var(--logo-wall)"',{d:[`M${X} ${Y}L${X} ${END}`,'M44 92L68 92','M44 92L68 92'],'stroke-width':[12,9,9]})+
-    red(1)+'</g>'+disc(10.5,'paper')+disc(7.5,'dot');
+  return '<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+halves(-1)+
+    (move?`<path d="${bowl}" ${stroke('wall',8)}><animate id="pavaneTurn" attributeName="stroke-opacity" begin="indefinite" dur="${DUR}" values="1;1"/>${steps('d',[bowl,flat,flat])}${steps('stroke-width',[8,9,9])}</path>`:`<path d="${bowl}" ${stroke('wall',8)}/>`)+
+    el('path','stroke="var(--logo-wall)"',{d:[`M${X} ${Y}L${X} ${END}`,'M44 92L68 92','M44 92L68 92'],'stroke-width':[10,9,9]})+
+    halves(1)+'</g>'+disc(8.6,'paper')+disc(6,'dot');
 }
 // One symbol for each area, in the manner of the small tract: a heavy blue structure, thin amber traces, one bold red part.
 // They are drawings, not model output.
