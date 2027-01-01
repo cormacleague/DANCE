@@ -34,7 +34,7 @@ Faults to look at first. None of them is a matter of taste, and the first three 
 | X2, *isiXhosa* | **The click is lost.** The lips are already rounding for [ɔ] and are all but shut (0.4 mm²) when the click opens behind them. It is 46 dB below the vowel. In the other rows clicks are 0 to 16 below |
 | X4, *amkela* | **The ejective is lost.** The nose is still open after [m̩], so no pressure builds (0 cm H₂O, against 20 in [akʼa]) |
 | E5, [apʼa] | The ejective is weak: 3 cm H₂O, and a burst 26 dB below the vowel |
-| X1, *iqanda* | An extra tick, 11 dB below the vowel, as the tip of the tongue touches, 92 ms before the click itself |
+| X1, *iqanda* | An extra tick, 11 dB below the vowel, as the tip of the tongue touches, 92 ms before the click itself. *Ixhego* has one too, at the same moment |
 | E3, [atʼa] | The burst is louder than the vowel, by 2 dB |
 | C1, C3 to C5 | The low pop: [ǀ] and [ǁ] are strongest at 500 to 825 Hz, and what lies above 1 kHz is 16 to 20 dB weaker |
 
