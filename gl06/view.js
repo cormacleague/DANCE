@@ -82,7 +82,7 @@ const View=(()=>{
   }
   const voice=VoiceSwitch.add($('play'),()=>{stop();forget();message('');if(shape)Motion.revoice()});
   function forget(){if(url){URL.revokeObjectURL(url);url=null}}
-  // The samples, or a promise of them in the second voice.
+  // The samples, or a promise of them in a voice that takes its time.
   function samples(){
     return voice.now()!=='pt'?VoiceSwitch.sing(voice.now(),TractVoice.gaps(rows.map(r=>shape(r).gap),MotionBridge.walls,MotionBridge.areaAt,135))
       :DanceAudio.render(rows.map(r=>shape(r).areas),135);

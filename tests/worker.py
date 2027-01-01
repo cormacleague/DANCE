@@ -128,7 +128,7 @@ with sync_playwright() as pw:
     page.evaluate('() => Motion.open()')
     page.wait_for_function('Motion.sample() === 321')
 
-    # 8. The second voice. Its core is fetched only when it sings, both workers agree with the page, and files remember the choice.
+    # 8. The VocalTractLab voice. Its core is fetched only when it sings, both workers agree with the page, and files remember the choice.
     asked = []
     page.on('request', lambda r: asked.append(r.url))
     say(page, 'en', 'papa')

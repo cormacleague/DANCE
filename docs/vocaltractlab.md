@@ -1,10 +1,10 @@
 # The VocalTractLab voice · VTL-2.4.2/1
 
-Every page that plays a sound has two voices. **Pink Trombone** is the [adapted engine](synthesis.md), and the first choice because it is lighter. **VocalTractLab** sends the same tract through the acoustic core of [VocalTractLab](https://www.vocaltractlab.de) by Peter Birkholz.
+Every page with a player has three voices. **PAVANE** is [DANCE's own](pavane.md), and first in the list. **Pink Trombone** is the [adapted engine](synthesis.md), and the default because it is the fastest. **VocalTractLab** sends the same tract through the acoustic core of [VocalTractLab](https://www.vocaltractlab.de) by Peter Birkholz.
 
 The shapes and their timing stay DANCE's. Only what turns them into sound changes, so a difference that you hear comes from the acoustic model.
 
-**Status.** Synthetic. No listener has judged either voice. This is not VocalTractLab's own speech: its speaker, its tongue and its gestures are not used.
+**Status.** Synthetic. No listening test has judged any of the voices. This is not VocalTractLab's own speech: its speaker, its tongue and its gestures are not used.
 
 ## What is used
 
