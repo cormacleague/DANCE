@@ -104,6 +104,7 @@ jobs:
       - run: node tests/hadza.cjs
       - run: node tests/tagalog.cjs
       - run: node tests/nungon.cjs
+      - run: node tests/basque.cjs
       - run: node tests/guarani.cjs
       - run: node tests/mongolian.cjs
       - run: node tests/dinka.cjs

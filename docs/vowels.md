@@ -590,6 +590,21 @@ Two numbers can be used. Tables 8 and 10 estimate the second resonance of [ɨ] a
 
 Ours keep the order of the vowels in Figure 7 of the thesis. Nasal vowels share these postures, with the nose open. All six land within 1 percent. These are fits, not predictions.
 
+## Basque vowels
+
+Six postures serve [typed words](text.md) and are not on the chart. They are the means for Mixean in Egurtzegi & Carignan ([2020](https://doi.org/10.1121/10.0000996), [free copy](https://discovery.ucl.ac.uk/10096647/1/JASA_MixeanBasque-preprint.pdf)), Table VII, from ten speakers, seven men and three women. The authors evened the values out across speakers and turned them back into Hz.
+
+| Vowel | Hz |
+| --- | --- |
+| i | 404, 2170 |
+| e | 507, 1838 |
+| a | 679, 1450 |
+| o | 531, 1110 |
+| u | 442, 1057 |
+| y | 438, 1612 |
+
+[y] lies between French [y] and a central vowel, and the authors also write it [ʉ]. All six land within 1 percent. These are fits, not predictions.
+
 ## Nungon vowels
 
 Six postures serve [typed words](text.md) and are not on the chart. The references are the means of two men telling stories (Sarvasy, Li, Elvin & Escudero [2022](https://doi.org/10.3389/fpsyg.2022.805447), Table 6), over all places in a word and over short and long vowels together. Vowels beside a nasal were left out there.

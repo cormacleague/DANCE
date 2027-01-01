@@ -185,6 +185,12 @@ const LanguageSources=(()=>{
       ['Stops','How long [p t k] are closed before a stressed vowel, and their breath ([Walker 1998](https://roa.rutgers.edu/files/405-0800/roa-405-walker-5.pdf)).'],
       ['Pitch','Two words of one woman, read by eye from [Jun & Zubizarreta 2022](https://www.isca-archive.org/interspeech_2022/jun22_interspeech.html), Figures 1 and 2.']],
       ours:'The places of [e a o u], the height of [i] and [ɨ], the length of every vowel, and the fall in a last stressed vowel.'},
+    eu:{voice:'Mixean, an eastern variety of the French Basque Country. Most Basque speakers use other varieties.',rows:[
+      ['Spelling','Spelling rules, written by us, with eastern stress after [Egurtzegi 2025](https://egurtzegi.github.io/static/files/2-Zuberoan&Mixean.pdf).'],
+      ['Vowels','Means of seven men and three women, evened out across speakers ([Egurtzegi & Carignan 2020](https://doi.org/10.1121/10.0000996)).'],
+      ['Stops','How long the voice waits after each stop, from the same study.'],
+      ['Two kinds of s','*Z* and *s* are kept apart as in the description of [Egurtzegi and others 2024](https://doi.org/10.1017/S0025100324000045).']],
+      ours:'The pitch, the length of each consonant, the longer last vowel, and the exact shapes of the consonants.'},
     yuw:{voice:'Nungon of the village of Towet, in the Uruwa valley of Papua New Guinea.',rows:[
       ['Sounds and stress','Spelling rules, written by us from the grammar of [Sarvasy 2014](https://doi.org/10.25903/7d6p-6746). Words with stress elsewhere are in a list taken from it.'],
       ['Vowels','Two men telling stories ([Sarvasy and others 2022](https://doi.org/10.3389/fpsyg.2022.805447)).'],

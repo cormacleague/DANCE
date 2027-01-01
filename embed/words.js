@@ -5,6 +5,7 @@
 const WeWords={
   ar:{name:'Arabic',words:[["نحن","ˈnaħ.nu"]]},
   hy:{name:'Armenian',words:[["մենք","meŋkʰ"]]},
+  eu:{name:'Basque',words:[["gu","ɡu"]]},
   zh:{name:'Chinese',words:[["我们","wo˨˩.mən","With or without you"],["咱们","t͡san˧˥.mən","You included"]],
     note:"*我们* may include you or not. *咱们* includes you, and is a word of northern Mandarin.",source:["Wikipedia, Clusivity","https://en.wikipedia.org/wiki/Clusivity"]},
   da:{name:'Danish',words:[["vi","vi"]]},

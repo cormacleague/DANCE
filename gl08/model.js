@@ -213,6 +213,8 @@ const Vowels=(()=>{
   // Guaraní. The second resonance of [i] and [ɨ] is from estimates for women in Fernández Barrera (2015), Tables 8 and 10, divided by 1.15 for this tract.
   // The thesis gives no Hz that can be compared for the other vowels, so they are ours, laid out as in its Figure 7. See docs/vowels.md.
   const guarani=from('our value, F2 after Fernández Barrera 2015',[['i',[320,1950],0,1,16,109,0,0,0],['ɨ',[380,1515],0,0,16,98,1,0,0]]).concat(from('our value',[['e',[470,1850],2,5,15,112,1,4,0],['a',[720,1390],5,-4,10,85,0,9,0],['o',[480,950],2,2,13,76,5,5,2],['u',[400,1015],-1,-4,13,89,4,2,2]]));
-  return {MODEL,HOLD,guarani,mongolian,dinka,mapudungun,triqui,armenian,kabardian,nungon,tagalog,hadza,pitjantjatjara,kazakh,danish,greenlandic,vietnamese,indonesian,mohawk,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  // Mixean Basque, seven men and three women, evened out across speakers (Egurtzegi & Carignan 2020, Table VII). See docs/vowels.md.
+  const basque=from('Egurtzegi & Carignan 2020',[['i',[404,2170],2,3,16,119,0,1,0],['e',[507,1838],0,6,11,111,3,1,0],['a',[679,1450],2,-2,8,70,0,3,0],['o',[531,1110],3,5,11,79,8,2,3],['u',[442,1057],1,7,12,72,2,4,2],['y',[438,1612],-1,0,8,116,5,0,2]]);
+  return {MODEL,HOLD,basque,guarani,mongolian,dinka,mapudungun,triqui,armenian,kabardian,nungon,tagalog,hadza,pitjantjatjara,kazakh,danish,greenlandic,vietnamese,indonesian,mohawk,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

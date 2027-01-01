@@ -1,6 +1,6 @@
 # WORD/5 · From spelling to movement
 
-Type one Arabic, Armenian, Chinese, Danish, Dinka, English, Estonian, Finnish, French, Georgian, German, Greek, Greenlandic, Guaraní, Hadza, Hawaiian, Hindi, Indonesian, Italian, Japanese, Kabardian, Kazakh, K’iche’, Korean, Māori, Mapudungun, Mohawk, Mongolian, Navajo, Nungon, Pitjantjatjara, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Tagalog, Tashlhiyt Berber, Thai, Triqui, Turkish, Vietnamese, Xhosa, or Yoruba word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a word that shows something the others here lack, such as *Apfelstrudel* or *떡볶이*. Buttons under the word offer three to five more, many of them sets that differ in one sound, such as Thai *มา*, *ม้า*, *หมา* (come, horse, dog). They are listed in `gl04/demos.js`, one line for each word, and `tests/demos.cjs` checks that every sound a description names is in the word. The meanings and descriptions are ours.
+Type one Arabic, Armenian, Basque, Chinese, Danish, Dinka, English, Estonian, Finnish, French, Georgian, German, Greek, Greenlandic, Guaraní, Hadza, Hawaiian, Hindi, Indonesian, Italian, Japanese, Kabardian, Kazakh, K’iche’, Korean, Māori, Mapudungun, Mohawk, Mongolian, Navajo, Nungon, Pitjantjatjara, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Tagalog, Tashlhiyt Berber, Thai, Triqui, Turkish, Vietnamese, Xhosa, or Yoruba word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a word that shows something the others here lack, such as *Apfelstrudel* or *떡볶이*. Buttons under the word offer three to five more, many of them sets that differ in one sound, such as Thai *มา*, *ม้า*, *หมา* (come, horse, dog). They are listed in `gl04/demos.js`, one line for each word, and `tests/demos.cjs` checks that every sound a description names is in the word. The meanings and descriptions are ours.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -541,6 +541,30 @@ No speaker of Mongolian has checked these rules or listened to a word.
 
 No speaker of Guaraní has checked these rules or listened to a word.
 
+**Basque** here is Mixean, from the east of the French Basque Country. Type standard spelling, or the eastern letters *ü ph th kh*, which standard spelling leaves out.
+
+| Rule | Example |
+| --- | --- |
+| Stress is on the second-to-last syllable, unless an accent shows another | *gizon* [ˈɡison] man, *alhabá* [alhaˈβ̞a] the daughter |
+| *z tz* are [s t͡s], with the blade of the tongue | *atzo* [ˈat͡so] yesterday |
+| *s ts* are [s̺ t͡s̺], with the tip, farther back | *atso* [ˈat͡s̺o] old woman |
+| *x tx* are [ʃ t͡ʃ], and *j* is [ʒ] | *etxe* [ˈet͡ʃe] house, *jan* [ʒan] eat |
+| *ph th kh* have breath | *ethorri* [eˈtʰori] come |
+| *tt dd ll ñ* are [c ɟ ʎ ɲ] | *onddo* [ˈonɟo] mushroom |
+| *b d g* soften after a vowel, or after *r s z l*, but *d* stays a stop after *l* | *lagun* [ˈlaɣ̞un] friend |
+| *s z x* have voice before a voiced consonant | *esne* [ˈez̺ne] milk |
+| *r* is [ɾ], and *rr* is [r] | *gorri* [ˈɡori] red |
+| *i u* after *a e o* end the syllable | *lau* [lau̯] four |
+
+The stress rule and several examples are in Egurtzegi ([2025, slides](https://egurtzegi.github.io/static/files/2-Zuberoan&Mixean.pdf)). That source says some words have stress on the last syllable, such as plurals in *-ek*. Spelling does not show which, so write an accent.
+
+- Egurtzegi and others ([2024](https://doi.org/10.1017/S0025100324000045)) found that [s̺] and [ʃ] are not reliably apart in Mixean, while the blade [s] is apart from both. The model gives [s̺] the shape of its [ʂ].
+- The sounds of *in il* between vowels are not changed, as they are in the south.
+- The nasal [h̃] of the east is said as [h].
+- Standard spelling shows no breath, so *etorri* typed without *h* has none.
+
+No speaker of Basque has checked these rules or listened to a word.
+
 **Nungon** is spoken in villages of the Uruwa valley in Papua New Guinea. Its spelling shows every sound but not the stress. Rules and examples are from Sarvasy ([2014](https://doi.org/10.25903/7d6p-6746), chapter 2), in the speech of the village of Towet. Other villages speak differently.
 
 | Rule | Example |
@@ -973,6 +997,10 @@ Breath follows Jatteau & Hejná ([2018](https://doi.org/10.2218/pihph.3.2018.282
 
 The model closes within 11 ms of these, and its breath is within 8. We found no lengths of vowels in any study. All are *ours*: 190 ms under stress at the end of a word, 150 under stress before that, and 90 without stress.
 
+**Basque** vowels have the mean lengths of Mixean speech in Egurtzegi & Carignan ([2020](https://doi.org/10.1121/10.0000996), [free copy](https://discovery.ucl.ac.uk/10096647/1/JASA_MixeanBasque-preprint.pdf)), Table VIII: [i] 81 ms, [e] 76, [a] 88, [o] 98, [u] 85, [y] 79. They come from running speech. The last vowel of a word is 1.6 times longer, and a gliding vowel 1.5 times. Both are *ours*.
+
+The voice waits after each stop as in Table IX: [p t] 19 ms, [k] 26, [pʰ] 30, [tʰ] 33, [kʰ] 36. The model is within 8 ms of these, except for [p], which has 8 in place of 19. The two kinds are close in Mixean, and the same study found that speakers often mix them. In Zuberoan, farther east, they are 20 to 28 against 61 to 83. The study gives a lead of 28 to 41 ms for voice in [b d ɡ], which the model does not use. No lengths of consonants were found, so those are *ours*.
+
 **Nungon** has measured lengths for its vowels (Sarvasy, Li, Elvin & Escudero [2022](https://doi.org/10.3389/fpsyg.2022.805447), Table 7). Seven people telling stories had means of 89 ms for short vowels and 175 for long ones, with much spread (46 and 79). In conversation long ones were shorter, 134 against 82. The model takes the stories, and gives 89 and 175 in *bot* and *bööt*.
 
 A glide counts as a long vowel (*ours*). The paper does not give lengths by stress, so stress changes none in the model. We found no measured breath after stops. The thesis says that *p t k* have it, and 52, 39, and 56 ms are *ours*. In two plots of the thesis, each of one word, the [t.d] of *hönggot-du-ng* is shut for about 153 ms and that of *wet-du-ng* for about 96. That is too little to set a length, so the consonants are *ours* too.
@@ -1314,7 +1342,7 @@ These are set, not predicted. They are read by eye from plots of one man (Kirby,
 
 `node tests/korean.cjs` checks 171 examples from the Standard Pronunciation, 19 with hidden tense consonants, the vowels, closures, and voicing of 8 words, and the values above. `node tests/portuguese.cjs` checks 53 spellings, the vowels, 12 words from start to sound, and the length of nasal vowels. `node tests/chinese.cjs` checks 20 pinyin spellings, that Zhuyin can spell every pinyin syllable we know, the vowels, 10 words from start to sound, the order of consonant, vowel, and tone, and the shape of each tone.
 
-`node tests/polish.cjs`, `node tests/hindi.cjs`, `node tests/hawaiian.cjs`, `node tests/tashlhiyt.cjs`, `node tests/kiche.cjs`, `node tests/mohawk.cjs`, `node tests/indonesian.cjs`, `node tests/tagalog.cjs`, `node tests/nungon.cjs`, `node tests/guarani.cjs`, `node tests/mongolian.cjs`, `node tests/dinka.cjs`, `node tests/mapudungun.cjs`, `node tests/triqui.cjs`, `node tests/armenian.cjs`, `node tests/kabardian.cjs`, `node tests/vietnamese.cjs`, `node tests/greenlandic.cjs`, `node tests/danish.cjs`, `node tests/kazakh.cjs`, `node tests/pitjantjatjara.cjs`, `node tests/hadza.cjs`, `node tests/russian.cjs`, `node tests/georgian.cjs`, `node tests/estonian.cjs`, `node tests/thai.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
+`node tests/polish.cjs`, `node tests/hindi.cjs`, `node tests/hawaiian.cjs`, `node tests/tashlhiyt.cjs`, `node tests/kiche.cjs`, `node tests/mohawk.cjs`, `node tests/indonesian.cjs`, `node tests/tagalog.cjs`, `node tests/nungon.cjs`, `node tests/basque.cjs`, `node tests/guarani.cjs`, `node tests/mongolian.cjs`, `node tests/dinka.cjs`, `node tests/mapudungun.cjs`, `node tests/triqui.cjs`, `node tests/armenian.cjs`, `node tests/kabardian.cjs`, `node tests/vietnamese.cjs`, `node tests/greenlandic.cjs`, `node tests/danish.cjs`, `node tests/kazakh.cjs`, `node tests/pitjantjatjara.cjs`, `node tests/hadza.cjs`, `node tests/russian.cjs`, `node tests/georgian.cjs`, `node tests/estonian.cjs`, `node tests/thai.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
 
 `node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/arabic.cjs` checks Arabic spelling, lengths, and emphatic consonants. `node tests/italian.cjs` checks Italian spelling, that a sample of the list can be planned, the vowels, lengths, and pitch. `node tests/navajo.cjs` checks Navajo spelling, vowels, lengths, ejectives, and tones. `node tests/maori-yoruba.cjs` checks spelling, vowels, lengths, double stops, and pitch in those two languages. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
 

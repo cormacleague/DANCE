@@ -141,6 +141,13 @@ const Demos={
     ['mbarakaja','Cat','It means “cat.” It begins with [ᵐb], one sound that starts in the nose.'],
     ['yvy','Earth','It means “earth.” *Y* is [ɨ], with the tongue high and farther back than in *i*.'],
     ['ñe\'ẽ','Language','It means “language” or “word.” The apostrophe is a catch in the throat, [ʔ], and both vowels are nasal.']],
+  eu:[
+    ['zu','You','It means “you.” *Z* is a hiss made with the blade of the tongue. Compare *su*.'],
+    ['su','Fire','It means “fire.” *S* is made with the tip of the tongue, farther back. Compare *zu*.'],
+    ['atzo','Yesterday','It means “yesterday.” With *ts* in place of *tz* it is *atso*, an old woman.'],
+    ['ikhusi','See','It means “see.” *Kh* has more breath than *k*. Only the easternmost varieties keep this.'],
+    ['hürrün','Far','It means “far.” *Ü* is a vowel of the easternmost varieties, near French *u*.'],
+    ['alhaba','Daughter','It means “daughter.” With the stress on the last vowel, *alhabá*, it is “the daughter.”']],
   yuw:[
     ['yaarop','Moon','It means “moon” and “month.” The first vowel is long, [ˈjaː], and takes the stress. The last [p̚] closes without a puff.'],
     ['bot','Pig','It means “pig.” The vowel is the open [ɔ], and it is short. Compare *bööt*.'],
