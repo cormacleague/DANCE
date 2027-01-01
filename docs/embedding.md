@@ -13,9 +13,13 @@ The address must begin with `https`. A blog on `https` cannot show a page from `
 | Add to the address | To |
 | --- | --- |
 | `?lang=mi` | Open on a language, by its code on the vocal tract page |
+| `?pick=list` | Open on the list of languages instead of the globe. A switch on the page changes between them |
+| `?voice=pavane` | Start with PAVANE instead of Pink Trombone |
 | `?theme=dark` | Match the blog: `default`, `aqua`, `warm`, `sage`, `earth`, `dark`, `contrast`, or `contrast-dark`. The theme that a reader chose on this site is not used |
 
-Join two with `&`, as in `?lang=mi&theme=dark`. The page fills its frame at any width from 320 pixels. Another height works too, from about 600 pixels, because only the list scrolls. Nothing plays until the reader taps.
+Join two with `&`, as in `?lang=mi&theme=dark`. The page fills its frame at any width from 320 pixels. Another height works too, from about 600 pixels, because only the list scrolls. Over the globe, the wheel and a finger that moves up or down still scroll the post. A finger that moves sideways turns the globe. Nothing plays until the reader taps.
+
+The voice is Pink Trombone, because it is the fastest. A switch at the bottom changes to PAVANE, which is in development, and says the word again. Her model is fetched only then. We timed all 72 words on one computer on 1 January 2027, from the choice to the sound: about 0.2 seconds, and about 0.6 with PAVANE, or 1 for the longest words. We have not timed a phone.
 
 ## The words
 

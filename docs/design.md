@@ -182,10 +182,10 @@ A methods article can report software verification and clearly bounded benchmark
 
 | Design | Role | Where |
 | --- | --- | --- |
-| Tract D, `brand/logo.svg` and `brand/icon.svg` | Identity | Beside the home page title, navigation bar, tab icon, README |
+| Tract D, `brand/logo.svg` and `brand/icon.svg` | Identity | Beside the home page title, navigation bar, tab icon, README, the page for blogs |
 | Tongue in motion, `brand/tongue.svg` | Articulation | Top of the home page. Small, with fewer and heavier lines, at the right end of the bar on the Vocal Tract page |
 | Symbols, `brand/ipa.svg`, `prosody.svg`, `voices.svg`, `languages.svg`, `ema.svg` and `experiments.svg` | One for each area | Beside its entry on the home page and at the right end of the bar on its pages |
-| PAVANE, `brand/pavane.svg` | The PAVANE voice | On the Voice engines page. Small, with a heavier P, on the voice button |
+| PAVANE, `brand/pavane.svg` | The PAVANE voice | On the Voice engines page. Small, with a heavier P, on the voice button and on the page for blogs |
 | Falling into step, `brand/settling.svg` | Dynamics | Bottom of the home page. Small at the foot of other pages |
 
 `node brand/make.cjs` draws all of them. On the site their colors follow the theme.
