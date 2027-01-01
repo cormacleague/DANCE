@@ -179,6 +179,12 @@ const LanguageSources=(()=>{
       ['Breath','Means of eight speakers ([Jatteau & Hejná 2018](https://doi.org/10.2218/pihph.3.2018.2821)).'],
       ['Pitch','Two words of one speaker, read by eye from [slides by Karlsson](https://konferens.ht.lu.se/fileadmin/user_upload/conference/waatisp/presentations/karlsson/karlsson.pdf).']],
       ours:'The exact places of [æː] and the weak vowel, the length of vowels after the first syllable, and the pitch of words with one syllable or more than two.'},
+    gn:{voice:'Paraguayan Guaraní. Most of its speakers also speak Spanish.',rows:[
+      ['Spelling','Spelling rules, written by us. How nasal sounds spread follows [Walker 1998](https://roa.rutgers.edu/files/405-0800/roa-405-walker-5.pdf) and [Fernández Barrera 2015](https://hdl.handle.net/1887/35007).'],
+      ['Vowels','How far back [ɨ] and [i] are comes from estimates for women ([Fernández Barrera 2015](https://hdl.handle.net/1887/35007), Tables 8 and 10), lowered for a larger tract.'],
+      ['Stops','How long [p t k] are closed before a stressed vowel, and their breath ([Walker 1998](https://roa.rutgers.edu/files/405-0800/roa-405-walker-5.pdf)).'],
+      ['Pitch','Two words of one woman, read by eye from [Jun & Zubizarreta 2022](https://www.isca-archive.org/interspeech_2022/jun22_interspeech.html), Figures 1 and 2.']],
+      ours:'The places of [e a o u], the height of [i] and [ɨ], the length of every vowel, and the fall in a last stressed vowel.'},
     yuw:{voice:'Nungon of the village of Towet, in the Uruwa valley of Papua New Guinea.',rows:[
       ['Sounds and stress','Spelling rules, written by us from the grammar of [Sarvasy 2014](https://doi.org/10.25903/7d6p-6746). Words with stress elsewhere are in a list taken from it.'],
       ['Vowels','Two men telling stories ([Sarvasy and others 2022](https://doi.org/10.3389/fpsyg.2022.805447)).'],

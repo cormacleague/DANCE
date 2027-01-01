@@ -134,6 +134,13 @@ const Demos={
     ['баг','Team','It means “team.” It ends in [ɡ], at the soft palate. Compare *бага*.'],
     ['бага','Small','It means “small.” The last letter is silent, and *г* is made farther back, [ɢ]. Compare *баг*.'],
     ['сайн','Good','It means “good.” *Ай* is a long [æː], and the last *н* is [ŋ].']],
+  gn:[
+    ['tupa','Bed','It means “bed.” Stress is on the last vowel, as in most words. Compare *tupã*.'],
+    ['tupã','God','It means “god.” The tilde marks a nasal vowel, and it turns the vowel before it nasal too. Compare *tupa*.'],
+    ['aguara','Fox','It means “fox.” Pitch starts high, dips just before the stressed syllable, and rises in it. *Gu* is [ɣʷ].'],
+    ['mbarakaja','Cat','It means “cat.” It begins with [ᵐb], one sound that starts in the nose.'],
+    ['yvy','Earth','It means “earth.” *Y* is [ɨ], with the tongue high and farther back than in *i*.'],
+    ['ñe\'ẽ','Language','It means “language” or “word.” The apostrophe is a catch in the throat, [ʔ], and both vowels are nasal.']],
   yuw:[
     ['yaarop','Moon','It means “moon” and “month.” The first vowel is long, [ˈjaː], and takes the stress. The last [p̚] closes without a puff.'],
     ['bot','Pig','It means “pig.” The vowel is the open [ɔ], and it is short. Compare *bööt*.'],
