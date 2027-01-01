@@ -18,7 +18,7 @@ with sync_playwright() as pw:
     ready()
     # Every example plays, with and without focus. The first French one lasts more than 3 seconds.
     longest = 0
-    for lang in ['ko', 'fr', 'en', 'es', 'el', 'ja', 'zh']:
+    for lang in ['ko', 'fr', 'en', 'es', 'el', 'de', 'ja', 'zh']:
         page.select_option('#language', lang)
         ready()
         for example in range(3):
@@ -110,7 +110,7 @@ with sync_playwright() as pw:
     page.wait_for_function("!/Working|Loading/.test(document.querySelector('#status').textContent)")
     expect(page.locator('#status')).not_to_have_text('')
     # ToBI labels: every language has both rows, and each label explains itself and names its source. They follow the prosody.
-    for lang, system in [('ko', 'K-ToBI'), ('fr', 'F_ToBI'), ('en', 'MAE_ToBI'), ('es', 'Sp_ToBI'), ('el', 'GRToBI'), ('ja', 'J_ToBI'), ('zh', 'Pan-Mandarin ToBI')]:
+    for lang, system in [('ko', 'K-ToBI'), ('fr', 'F_ToBI'), ('en', 'MAE_ToBI'), ('es', 'Sp_ToBI'), ('el', 'GRToBI'), ('de', 'GToBI'), ('ja', 'J_ToBI'), ('zh', 'Pan-Mandarin ToBI')]:
         page.select_option('#language', lang)
         ready()
         expect(page.locator('#tobiSystem')).to_contain_text(system)
@@ -140,7 +140,21 @@ with sync_playwright() as pw:
     expect(page.locator('#tobi .tone').last).to_have_text('H\u2011H%')
     page.select_option('#kind', '')
     ready()
-    expect(page.locator('#guides li')).to_have_count(7)
+    expect(page.locator('#guides li')).to_have_count(8)
+    # German: typed, from its dictionary, and a question.
+    page.select_option('#language', 'de')
+    ready()
+    page.fill('#sentence', 'Der Lehrer wohnt in Berlin?')
+    page.click('#typed button')
+    page.wait_for_function("document.querySelectorAll('#words .word').length === 5")
+    ready()
+    assert [t.replace('\u2011', '-') for t in page.locator('#tobi .tone').all_inner_texts()][-2:] == ['L*', 'H-^H%']
+    page.locator('#words .word').nth(1).click()
+    ready()
+    expect(page.locator('#said')).to_contain_text('stays high and nearly flat')
+    page.fill('#sentence', 'Manuela')
+    page.click('#typed button')
+    expect(page.locator('#status')).to_contain_text('not in the German dictionary')
     # Greek: typed in Latin letters, and a question that asks about its verb.
     page.select_option('#language', 'el')
     ready()
@@ -170,7 +184,7 @@ with sync_playwright() as pw:
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), width
     # The menus hold long names, and still fit on the narrowest screen in every language.
     page.set_viewport_size({'width': 320, 'height': 800})
-    for lang in ['ko', 'fr', 'en', 'es', 'el', 'ja', 'zh']:
+    for lang in ['ko', 'fr', 'en', 'es', 'el', 'de', 'ja', 'zh']:
         page.select_option('#language', lang)
         ready()
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), lang

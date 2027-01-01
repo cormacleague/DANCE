@@ -1,13 +1,13 @@
 # Prosody Studio
 
-GL-10. How speakers group words into phrases and put one word in focus, in Korean, French, English, Spanish, Greek, Japanese, and Chinese. The words of one language can take the prosody of another, except where pitch is part of the word. It also has a demonstration of speech rhythm. Code: `text/phrase.js`, `text/tobi.js` (PHRASE/3), `gl10/rhythm.js` (RHYTHM/1), `gl10/`.
+GL-10. How speakers group words into phrases and put one word in focus, in Korean, French, English, Spanish, Greek, German, Japanese, and Chinese. The words of one language can take the prosody of another, except where pitch is part of the word. It also has a demonstration of speech rhythm. Code: `text/phrase.js`, `text/tobi.js` (PHRASE/3), `gl10/rhythm.js` (RHYTHM/1), `gl10/`.
 
 **Status.** The lengths and the size of focus were set from published studies, so they match those studies by construction. Tests check the arithmetic. Nothing here has been compared with recordings of our own, and no listener has judged the sound.
 
 ## Words we use
 
 - **Accentual phrase (AP).** A small group of words with its own rise in pitch. Marked `|`.
-- **Intermediate phrase (ip).** The small group in English, Spanish, and Greek. It has at least one stressed word. Also marked `|`.
+- **Intermediate phrase (ip).** The small group in English, Spanish, Greek, and German. It has at least one stressed word. Also marked `|`.
 - **Intonational phrase (IP).** A larger group, made of small ones, with a longer end and a final fall or rise. Marked `‖`.
 - **Phonological phrase.** The small group in Chinese. Also marked `|`.
 - **Fall.** In Japanese, the place where the pitch of a word drops. Each word has one place or none. Studies call such words accented and unaccented.
@@ -95,6 +95,26 @@ We read all of these in full except those marked †, which we read as abstracts
 
 We found sizes of Greek pitch movements in hertz or semitones only for the two rises. All other sizes are ours.
 
+### German
+
+| Topic | Finding | Source and speakers | In the model |
+| --- | --- | --- | --- |
+| Stress and length | The same verb prefix 140 ms with stress and 117 without, or 1.20 times, in accented verbs | [Samlowski et al. (2014, Table 3)](https://doi.org/10.3389/fpsyg.2014.00500), 30 | × 1.2, on top of what the sounds do by themselves, because the study compared like with like |
+| Main stress | Vowels 170 against 154 ms, and 136 against 124, with an accent and without one. Ratio 1.10 both times | [Roessig et al. (2022, Table 1)](https://doi.org/10.3389/frai.2022.842546), 27 | × 1.32, which is 1.2 × 1.1 |
+| End of a sentence | Separated prefixes 229 ms, against 140 for stressed ones inside. Ratio 1.63 | Samlowski et al. (2014), 30 | × 1.63 |
+| Two sizes of phrase | Last syllables of short words 1.10, 1.17, 1.20, and 1.20 times as long at a big boundary as at a small one. Radio news | [Yuen et al. (2024, Table 2)](https://doi.org/10.5281/zenodo.13383799), 9 | × 1.40 at a small one, which is 1.63 / 1.17. No study here measured it directly |
+| Neutral sentence | First peak 263 Hz, last one 236, or 1.9 st lower | [Kügler and Gollrad (2015, Table 3)](https://doi.org/10.3389/fpsyg.2015.01254), 8 women | Targets 1.9 st apart. Peaks between them come down in even steps (*ours*) |
+| Focus and pitch | Peak above the low end of the sentence: 2.9 and 4.4 st neutral, 4.4 and 5.8 in a contrast. Mean difference 1.5 | Roessig et al. (2022, Table 1), 27 | + 1.5 st |
+| | The same peak 236 and 241 Hz, or only 0.3 st apart, and some speakers did not raise it | Kügler and Gollrad (2015), 8 | We took the larger study |
+| Before a contrast | First peak 234 Hz instead of 263, or 2 st lower | Kügler and Gollrad (2015), 8 | − 2 st |
+| Focus and length | Stressed syllable 261 against 247 ms | Kügler and Gollrad (2015), 8 | × 1.06 |
+| After or outside the focus | Vowels without an accent 0.1 and 0.8 st above the low end | Roessig et al. (2022), 27 | Target 0.6 above it |
+| | Small peaks can remain, in a very narrow range | [Kügler and Féry (2017)](https://doi.org/10.1177/0023830916647204), abstract only, through PubMed | Not modeled |
+| Yes-no questions | Mostly `H-^H%`, a high rise | [Braun et al. (2019)](https://doi.org/10.1177/0023830918816351), abstract only, through PubMed | Low accent, then high, then a steep rise. Sizes are ours |
+| Place of the peak | `L*+H` is low in the stressed syllable and peaks in the next one or later | [Grice and Baumann (2002)](https://ifl.phil-fak.uni-koeln.de/sites/linguistik/Phonetik/pdf-publications/2002/Grice_Baumann-Deutsche_Intonation_und_GToBI_2002.pdf), labelling guide | The same |
+
+Two things are simpler than in speech. Many speakers give a neutral sentence an early peak (Roessig et al. report a mean movement of −0.8 and +0.4 st into the accented vowel). The model stays up from the peak before, as in the hat pattern that the same guide describes. And the peak of a contrast came 103 and 125 ms after its syllable began. Here it comes later, near the end of the syllable. We did not set this.
+
 ### Japanese (Tokyo)
 
 | Topic | Finding | Source and speakers | In the model |
@@ -141,6 +161,8 @@ English words come from the CMU dictionary, in General American, although the le
 
 Greek words come from spelling rules, where the written accent marks the stress. They can also be typed in Latin letters. Small words such as *το*, *και*, and *μου* have no stress, except in focus. We did not build the changes of sound between words, such as /n/ plus /p/ becoming [mb].
 
+German words come from the same dictionary as on the [vocal tract page](text.md). It has no words of more than four syllables and few names. Where it lists several pronunciations, we take the first, but not one where a last *n* became [m] or [ŋ], and we give *die*, *in*, *im*, *an*, *am*, and *es* by hand. Small words keep their full vowels, without stress. Those with a diphthong, such as *mein*, run at three quarters of their length (*ours*), or they would last as long as a stressed word. Consonants do not move to the next word, since German starts a word afresh.
+
 Japanese words come with their fall from the Kanjium dictionary, and particles such as が take the pitch of their word. Without an entry a word gets no fall, unless you mark it with ↓. Verb forms that are not in the dictionary need kana. Words joined into one small phrase keep only the first fall.
 
 Chinese sentences are cut into the longest words of CC-CEDICT, which can be wrong. A low tone rises before another low tone unless a boundary comes between, counted from the end of the sentence, so in a row every second one rises. Inside a word the same rule comes from the word planner. 不 and 一 change before the next tone. A low tone turns up at its end only before a big boundary. The order from the end and that limit are ours.
@@ -149,11 +171,11 @@ Chinese sentences are cut into the longest words of CC-CEDICT, which can be wron
 
 | Prosody | Words it can take | Rule |
 | --- | --- | --- |
-| Korean, French | Korean, French, English, Spanish, Greek | Every word that is not a small word makes a small phrase, unless you change it |
+| Korean, French | Korean, French, English, Spanish, Greek, German | Every word that is not a small word makes a small phrase, unless you change it |
 | Japanese, Chinese | Only their own | Pitch is part of their words, so they take no other model, and other words lack the pitch that these models need |
-| English, Spanish, Greek | English, Spanish, Greek, French | They need stressed syllables. French words take stress on their last full syllable. Korean words have none, so they are left out |
+| English, Spanish, Greek, German | English, Spanish, Greek, German, French | They need stressed syllables. French words take stress on their last full syllable. Korean words have none, so they are left out |
 | Every syllable equal | All | Each syllable gets the mean length of the sentence |
-| Every stress group equal | English, Spanish, Greek, French | Each stretch from one stressed syllable to the next gets the same time |
+| Every stress group equal | English, Spanish, Greek, German, French | Each stretch from one stressed syllable to the next gets the same time |
 
 Strict timing keeps the melody of the words' own language, and boundaries and focus then change pitch only. A mix is a demonstration. No study here measured such speech, and it is not a model of an accent: sounds do not change, and unstressed English vowels stay weak.
 
@@ -163,16 +185,16 @@ Strict timing keeps the melody of the words' own language, and boundaries and fo
 
 **Pitch.** Each tone is a pitch gesture tied to the vowel of its syllable. It aims at a target and holds it until the next tone. Within a language all pitch gestures have the same speed, so in short syllables pitch falls short of its target. This lowers neutral peaks more than focused ones. We set the Korean focus target 2.8 st higher so that the peak you hear is about 3.8 st higher.
 
-| Target, in st from the speaker's middle | French | Korean | English | Spanish | Greek |
-| --- | --- | --- | --- | --- | --- |
-| Low | −2 | −2 | −1 | −1.5 | −2 |
-| High start (Korean) or early high (French), in the first phrase. Later ones shrink with the other highs, and focus raises them too | 2 | 2 | – | – | – |
-| First high of the sentence | 3 | 3.5 | 2.5 | 3 | 3 |
-| Each later high, as a share of the one before, measured from the low | 0.8 | 0.45 | 0.85 | 0.8 | 0.8 |
-| Added by focus | 3.2 | 2.8 | 1.5 | 1 | 1.5 |
-| Level after focus | −5 | −3 | −3 | −3 | −3.5 |
-| End of a statement, of a question | −5, +5 | −5, +5 | −4, +5 | −4, +6 | −4.5, and +4 before the same low end |
-| End of a small and a big group inside the sentence | | | | | 2.5, 4.5 |
+| Target, in st from the speaker's middle | French | Korean | English | Spanish | Greek | German |
+| --- | --- | --- | --- | --- | --- | --- |
+| Low | −2 | −2 | −1 | −1.5 | −2 | −1.5 |
+| High start (Korean) or early high (French), in the first phrase. Later ones shrink with the other highs, and focus raises them too | 2 | 2 | – | – | – | – |
+| First high of the sentence | 3 | 3.5 | 2.5 | 3 | 3 | 3 |
+| Each later high, as a share of the one before, measured from the low | 0.8 | 0.45 | 0.85 | 0.8 | 0.8 | 0.58 over the whole sentence |
+| Added by focus | 3.2 | 2.8 | 1.5 | 1 | 1.5 | 1.5 |
+| Level after focus | −5 | −3 | −3 | −3 | −3.5 | −2.5 |
+| End of a statement, of a question | −5, +5 | −5, +5 | −4, +5 | −4, +6 | −4.5, and +4 before the same low end | −3.1, +6 |
+| End of a small and a big group inside the sentence | | | | | 2.5, 4.5 | 2, or after a focus −2.5 and 1 |
 
 | Target, in st | Japanese |
 | --- | --- |
@@ -191,7 +213,7 @@ In Japanese and Chinese sentences, pitch moves 1.25 times as fast as in single w
 
 In a Korean statement the final fall starts 60 ms into the last vowel, or 150 ms when a focused word of two syllables ends the sentence, to leave room for its rise. Both are ours, at the speed before slowing.
 
-Limits: 15 syllables and 6 s. No pauses, no strengthening of consonants at the start of a phrase, and no change in loudness or voice quality. French, English, Spanish, and Greek are slower here than in the studies (about 220 to 250 ms for an ordinary syllable, against 140 to 150), so compare the proportions, not the milliseconds.
+Limits: 15 syllables and 6 s. No pauses, no strengthening of consonants at the start of a phrase, and no change in loudness or voice quality. French, English, Spanish, Greek, and German are slower here than in the studies (about 220 to 250 ms for an ordinary syllable, against 140 to 150), so compare the proportions, not the milliseconds.
 
 ## ToBI labels
 
@@ -203,6 +225,7 @@ The labels follow the prosody, not the words, so English words with Spanish pros
 | --- | --- | --- | --- | --- |
 | English | MAE_ToBI | [Beckman, Hirschberg, and Shattuck-Hufnagel (2005)](https://www.cs.columbia.edu/speech/PaperFiles/2004/BeckHirschShattuckToBI.pdf), authors' draft | 1, 3, 4 | 0 |
 | Spanish | Sp_ToBI | [Estebas-Vilaplana and Prieto (2008)](https://clt.uab.cat/publicacions_clt/reports/pdf/GGT-08-03.pdf) | 1, 3, 4. It gives no numbers, so these are the English ones | 0 |
+| German | GToBI | [Grice and Baumann (2002)](https://ifl.phil-fak.uni-koeln.de/sites/linguistik/Phonetik/pdf-publications/2002/Grice_Baumann-Deutsche_Intonation_und_GToBI_2002.pdf); [Baumann et al. (2001)](https://www.cs.columbia.edu/~julia/papers/baumannetal.pdf) | 1, 3, 4. The guide writes only 3 and 4 | – |
 | Greek | GRToBI | [Arvaniti and Baltazani (2005)](https://ora.ox.ac.uk/objects/uuid:18ed537e-ffe8-4964-9146-8e3ed3ab86a3) | 1, 2, 3 | 0, also before a small word that ends a group |
 | French | F_ToBI | [Delais-Roussarie and others (2015)](https://sunahjun.humspace.ucla.edu/pdf/FrenchToBI2014.pdf), authors' draft | 1, 2, 4. 3 is a middle size that the lab lacks | 0 |
 | Korean | K-ToBI 3.1, phonetic tier | [Jun (2000)](https://sunahjun.humspace.ucla.edu/ktobi/K-tobi.html) | 1, 2, 3 | |
@@ -220,6 +243,10 @@ From target to label:
 | | Low accent and end of a question | `L* HH%` |
 | | End of a statement, and a big group that rises, straight or after a dip | `L%`, `H%`, `LH%` |
 | | End of a small group | `H-` |
+| German | Low, then a peak in the next syllable. A peak inside the syllable, if the next accent follows at once | `L*+H`, `L+H*` |
+| | Last peak of a neutral sentence after another one, or alone. Peak in focus. Low accent of a question | `!H*`, `H*`, `L+H*`, `L*` |
+| | End of a statement, of a question, of a big group, of a big group after focus | `L-%`, `H-^H%`, `H-%`, `L-H%` |
+| | End of a small group, and after focus | `H-`, `L-` |
 | Greek | Low, then a peak in the next syllable. The same with an early peak, if the next accent follows at once | `L*+H`, `>L*+H` |
 | | Last peak, peak in focus, low accent of a question or before a rise | `H*`, `L+H*`, `L*` |
 | | End of a statement, of a question, of a big group, of a big group after focus | `L-L%`, `H-L%`, `H-H%`, `L-H%` |
@@ -238,6 +265,7 @@ Where the fit is not exact:
 - **English `H*` and `L+H*`.** Beckman and others report that this distinction is controversial, and that labelers disagree on it more than on any other pair.
 - **The last Spanish accent of a neutral statement.** The guide of 2008 has a low accent, `L*`. Our model keeps a peak, as older descriptions do, so the label is `L+H*` or `H*`. In focus the label can be the same, and only the height differs.
 - **Spanish `H-`.** The guide finds this sign unnecessary. We use it to tell a small group from a big one.
+- **German early peaks.** The guide also has `H+L*` and `H+!H*`, where the high comes before the stressed syllable. The model does not make them.
 - **Greek `H*+L`.** The guide has a fifth accent, for stating the obvious. The model does not make it.
 - **Greek `H-` in questions.** The guide writes it where the peak is. Here it stands with `L%` at the end, as `H-L%`, and the explanation says where the peak is.
 - **French focus.** The guide has a low accent at the end of the focused word (`Hi L* L-`). Our model has no target there, so there is no label.
@@ -287,6 +315,7 @@ When they lock, the time from stress to stress is *a* + *b n*, with *r* = *a*/*b
 - that focus raises the peak, adds a boundary, and flattens what follows;
 - the average length of stressed syllables, for each pair of words and prosody that is allowed;
 - strict timing, where all syllables or all stress groups must be equal to within 1 ms;
+- in German, stress on top of the sounds' own length, a last peak below the first, lower peaks before a contrast, and a question that is low and then high;
 - in Greek, late peaks, focus without extra length, and the low accent, late peak, and fall of questions;
 - late peaks in Spanish and early ones in focus;
 - tones in statements, questions, and phrases of each length;

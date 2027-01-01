@@ -15,7 +15,7 @@ const DancePlanner=(()=>{
     if(g.schema!==SCHEMA)fail('Unsupported schema '+g.schema);
     if(g.model!==MODEL)fail('Unsupported model '+g.model);
     finite(g.lead_ms,0,10000,'lead_ms');
-    if(!Array.isArray(g.oscillators)||!g.oscillators.length||g.oscillators.length>50)fail('Invalid oscillators');
+    if(!Array.isArray(g.oscillators)||!g.oscillators.length||g.oscillators.length>80)fail('Invalid oscillators');
     if(!Array.isArray(g.couplings)||g.couplings.length>500)fail('Invalid couplings');
     // `tempo` runs the settled plan faster or slower between two phases, as stress does. Phases count from the first oscillator.
     if(!Array.isArray(g.tempo??[])||g.tempo?.length>200)fail('Invalid tempo');

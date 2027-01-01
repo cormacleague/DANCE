@@ -1,11 +1,12 @@
 'use strict';
 const get=id=>document.getElementById(id), esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'), signed=v=>(v<-.05?'−':v>.05?'+':'')+Math.abs(v).toFixed(1);
-const MARKS=['·','|','‖'], NAME={ko:'Korean',fr:'French',en:'English',es:'Spanish',el:'Greek',ja:'Japanese',zh:'Chinese'};
+const MARKS=['·','|','‖'], NAME={ko:'Korean',fr:'French',en:'English',es:'Spanish',el:'Greek',de:'German',ja:'Japanese',zh:'Chinese'};
 const tuneOf=s=>Phrases.tuneOf(s.lang,s.prosody),smallOf=s=>Phrases.PROSODY[tuneOf(s)].small,kindOf=(s,n)=>['no boundary',smallOf(s),'intonational phrase'][n];
 // What each prosodic model does, in short. Sources are in the table further down.
 const ABOUT={
   en:'Stressed syllables are about one and a half times as long as the others, and pitch peaks on them. Focus raises the peak of its word, and pitch then stays low.',
   es:'Stressed syllables are only about a fifth longer than the others. Before the last stressed word, pitch peaks after the stressed syllable. In focus the peak moves into that syllable, and pitch then stays low.',
+  de:'Stressed syllables are about a fifth longer than the same ones without stress, and the main one a third. Before the main stress, pitch peaks after the stressed syllable. Focus raises the peak of its word and lowers the peaks before it, and pitch then stays low. A yes-no question is low on the main stress and then goes high.',
   el:'Stressed syllables are about one and a half times as long as the others. Before the last stressed word, pitch peaks after the stressed syllable. Focus raises the peak of its word but does not make it longer, and pitch then stays low. A yes-no question is low on the word it asks about, and rises and falls at the end.',
   fr:'Words join into small phrases. Pitch rises at the end of each one, and its last syllable is longer. A focused word is higher and longer, and pitch then stays low.',
   ko:'Words join into small phrases that go low, high, low, high. Length changes only at a big boundary and in focus.',
@@ -16,6 +17,7 @@ const ABOUT={
 // How to type where the spelling alone is not enough.
 const SPELLING={
   el:'Type Greek with its accents, as in <span lang="el">Πάμε σινεμά</span>, or in Latin letters, as in <i>Páme sinemá</i>. The accent shows which syllable is stressed.',
+  de:'Type German in its usual spelling, as in <span lang="de">Der Lehrer wohnt in Berlin</span>. A dictionary gives the sounds. It has few names and no words of more than four syllables, and some words have several pronunciations, of which the lab takes the first that fits.',
   ja:'To type Japanese, put a space after each particle, as in <span lang="ja">姉が 水を 飲む</span>. Kanji are safer, since kana can stand for several words. Write verbs as in a dictionary, or in kana. If the dictionary does not know where the pitch falls, mark it with ↓, as in <span lang="ja">たべ↓た</span>. Without a mark it does not fall.',
   zh:'Type Chinese in characters, or in pinyin with a space between words, as in <span lang="zh">mā·ma hē chá</span>. Characters are cut into words by a dictionary. Spaces between words override that.'};
 // The sentence as the person set it. The plan may add a boundary before the focus.
@@ -155,10 +157,10 @@ function summary(){
   }
   const mine=cells.map((c,k)=>k).filter(k=>cells[k].word===plan.focus),span=list=>list.reduce((a,c)=>a+c.to-c.from,0);
   // A Chinese word of low tones shows its focus at the bottom.
-  const deep=tuneOf(state)==='el'&&plan.question||plan.lang==='zh'&&mine.every(k=>/^T21/.test(plan.tones[k].name)),top=x=>deep?Math.min(...mine.map(k=>x.cells[k].low)):Phrases.peak(x.plan,plan.focus,x.tune,x.air.can);
+  const deep=/el|de/.test(tuneOf(state))&&plan.question||plan.lang==='zh'&&mine.every(k=>/^T21/.test(plan.tones[k].name)),top=x=>deep?Math.min(...mine.map(k=>x.cells[k].low)):Phrases.peak(x.plan,plan.focus,x.tune,x.air.can);
   const now=mine.map(k=>cells[k]),was=mine.map(k=>plain.cells[k]),grow=Math.round(100*(span(now)/span(was)-1)),lift=top(shown)-top(plain),name='<b lang="'+plan.lang+'">'+esc(plan.words[plan.focus])+'</b>';
   s+='In focus, '+name+' is '+(Math.abs(grow)<2?'about as long as before':grow+'% longer')+', and its '+(deep?'lowest':'highest')+' pitch is '+(Math.abs(lift)<.15?'about the same':Math.abs(lift).toFixed(1)+' semitones '+(lift<0?'lower':'higher'))+'. ';
-  if(plan.focus<plan.words.length-1)s+=tuneOf(state)==='zh'?plan.question?'After it, the tones are smaller.':'After it, high tones are much lower.':tuneOf(state)==='ja'?'The words after it keep their own pitch'+(shown.plan.tones.length&&falls(plan)?', but lower.':'.'):tuneOf(state)==='ko'&&plan.after==='keep'?'The words after it keep their own rises.':plan.question&&tuneOf(state)==='el'?'After it, pitch stays low, and then rises and falls at the end.':plan.question&&/fr|en/.test(tuneOf(state))?'After it, pitch stays high and nearly flat.':'After it, pitch stays low and nearly flat.';
+  if(plan.focus<plan.words.length-1)s+=tuneOf(state)==='zh'?plan.question?'After it, the tones are smaller.':'After it, high tones are much lower.':tuneOf(state)==='ja'?'The words after it keep their own pitch'+(shown.plan.tones.length&&falls(plan)?', but lower.':'.'):tuneOf(state)==='ko'&&plan.after==='keep'?'The words after it keep their own rises.':plan.question&&tuneOf(state)==='el'?'After it, pitch stays low, and then rises and falls at the end.':plan.question&&/fr|en|de/.test(tuneOf(state))?'After it, pitch stays high and nearly flat.':'After it, pitch stays low and nearly flat.';
   return s;
 }
 get('language').onchange=()=>{const lang=get('language').value;get('sentence').value='';update(follow(sentences[lang]??pick(lang,0)))};
@@ -175,6 +177,7 @@ get('kind').onchange=()=>update({...state,question:!!get('kind').value});
 get('after').onchange=()=>update({...state,after:get('after').value});
 get('plot').onclick=e=>{sound.stop();const r=get('plot').getBoundingClientRect(),c=shown.cells,w=+get('plot').getAttribute('viewBox').split(' ')[2],px=(e.clientX-r.left)*w/r.width;cursor=c[0].from+(px-box.left)*(c.at(-1).to-c[0].from)/(w-box.left-box.right);needle()};
 const loaded={},BOOKS={fr:{file:'../text/lexique.js?v=auto',get:()=>typeof Lexique==='undefined'?null:Lexique},en:{file:'../text/cmudict.js?v=auto',get:()=>typeof CMUDict==='undefined'?null:CMUDict},
+  de:{file:'../text/german.js?v=auto',get:()=>typeof GermanWords==='undefined'?null:GermanWords},
   ja:{file:'../text/japanese.js?v=auto',get:()=>typeof JapaneseWords==='undefined'?null:JapaneseWords},zh:{file:'../text/mandarin.js?v=auto',get:()=>typeof ChineseWords==='undefined'?null:ChineseWords}};
 const load=lang=>loaded[lang]??=BOOKS[lang].get()?Promise.resolve():new Promise((done,fail)=>{
   const s=document.createElement('script');s.src=BOOKS[lang].file;s.onload=done;s.onerror=()=>{loaded[lang]=null;s.remove();fail(RangeError('The '+NAME[lang]+' dictionary did not load'))};document.head.append(s)});
@@ -217,6 +220,16 @@ STUDIES.push(['English'],
   ['What does focus do to length?','Stressed syllables 6% longer (204 and 216 ms) in adjectives, in Cuzco. In Yucatán 4% longer, too little to be sure. Studies of Madrid and Mexico City that we know only from reviews found more',RM+'; '+MU,'6% longer. Set. Probably too little for Madrid'],
   ['What happens after the focus?','A smaller range of pitch, sometimes with no peaks',FP,'No peaks']);
 const GB=link('https://ora.ox.ac.uk/objects/uuid:18ed537e-ffe8-4964-9146-8e3ed3ab86a3','Arvaniti and Baltazani, 2005'),BF=link('https://glossologia.phil.uoa.gr/documents/161/05_botinis.pdf','Botinis and others, 2001'),BN=link('https://doi.org/10.21437/SpeechProsody.2022-182','Baltazani and Nicolaidis, 2022'),BQ=link('https://doi.org/10.21437/Eurospeech.2003-58','Baltazani, 2003'),AK=link('https://doi.org/10.1353/lan.2024.a929737','Arvaniti, Katsika, and Hu, 2024'),KA=link('https://doi.org/10.1016/j.wocn.2021.101085','Katsika and Tsai, 2021');
+const SA=link('https://doi.org/10.3389/fpsyg.2014.00500','Samlowski and others, 2014'),RO=link('https://doi.org/10.3389/frai.2022.842546','Roessig and others, 2022'),KG=link('https://doi.org/10.3389/fpsyg.2015.01254','Kügler and Gollrad, 2015'),YN=link('https://doi.org/10.5281/zenodo.13383799','Yuen and others, 2024'),G1=link('https://www.cs.columbia.edu/~julia/papers/baumannetal.pdf','Baumann and others, 2001');
+STUDIES.push(['German'],
+  ['Are stressed syllables longer?','The same prefix took 140 ms with stress and 117 without, or 1.20 times as long. 30 speakers',SA,'1.2 times as long as by their sounds alone. Set'],
+  ['And the main stress?','Vowels were 10% longer with an accent than without one. 27 speakers',RO,'10% longer than other stressed syllables. Set'],
+  ['Is the end longer?','Prefixes at the end of a sentence took 229 ms, against 140 inside. 30 speakers. In radio news the last syllable of a word was 10 to 20% longer at a big boundary than at a small one. 9 speakers',SA+'; '+YN,'63% longer at a big boundary. 40% at a small one, worked out from both studies'],
+  ['How does a neutral sentence go?','The last peak was 1.9 semitones lower than the first. Eight women',KG,'Set to that'],
+  ['What does focus do to pitch?','A contrast raised the peak by 1.5 semitones, measured from the low end of the sentence. The peak before it was 2 semitones lower than in a neutral sentence',RO+'; '+KG,'The targets are set to both. What you hear differs a little'],
+  ['And to length?','The stressed syllable took 261 ms in a contrast and 247 in a neutral sentence, or 6% longer. Eight women',KG,'6% longer. Set'],
+  ['What happens after the focus?','Without an accent, pitch was .1 to .8 semitones above its lowest level on average. Small peaks can remain',RO+'; '+link('https://doi.org/10.1177/0023830916647204','Kügler and Féry, 2017')+' (abstract)','It stays low, without peaks'],
+  ['How does a yes-no question sound?','Low on the main stress, then high, and a steep rise at the very end',G1+'; '+link('https://doi.org/10.1177/0023830918816351','Braun and others, 2019')+' (abstract)','The same. Sizes are ours']);
 STUDIES.push(['Greek'],
   ['Are stressed syllables longer?','242 ms with stress and 164 without, or 1.48 times as long. Four women from Athens, made-up words',BF,'Set to that, on average in each sentence. The main stress adds nothing more'],
   ['Is the end longer?','The last syllable of a phrase was 54 and 63% longer in two sets of sentences, and the stressed vowel before it 25%. Eight speakers, normal rate',BN,'The last syllable 58% longer, in small and big groups alike. The vowel before it does not change'],

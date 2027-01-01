@@ -4,7 +4,7 @@
 const Phrases=(()=>{
   const node=typeof module!=='undefined';
   const P=node?require('./pronounce.js'):Pronounce, W=node?require('./plan.js'):WordPlan;
-  const MODEL='PHRASE/3', LONGEST=6000, MOST=15;
+  const MODEL='PHRASE/3', LONGEST=6000, MOST=15, RISE=210;
   const fail=m=>{throw new RangeError(m)};
   // Lengths are ratios to a syllable with nothing special about it. Pitch is in semitones from the speaker's middle.
   const LENGTH={
@@ -24,6 +24,11 @@ const Phrases=(()=>{
     // stress further either (Katsika & Tsai 2021). Ends: mean of 177 to 115 ms and 212 to 130, without stress (Baltazani & Nicolaidis 2022,
     // Table 3, normal rate, eight speakers). They did not tell the two sizes of phrase apart, so both get the same here.
     el:{pace:1.5,stress:1.48,nuclear:1.48,accentual:1.58,intonational:1.58,focus:1,after:1},
+    // German. Stress: the same prefix with and without it, 140 to 117 ms (Samlowski et al. 2014, Table 3, 30 speakers), so `same` keeps what
+    // the sounds themselves add. The accent: vowels 10% longer than without one (Roessig et al. 2022, Table 1, 27 speakers). Sentence end: 229 to
+    // 140 ms (Samlowski et al.). A small phrase: that, less the 17% by which last syllables are longer at big ones (Yuen et al. 2024,
+    // Table 2, mean of four ratios, news, 9 speakers). Contrast: 247 to 261 ms (Kügler & Gollrad 2015, eight speakers).
+    de:{pace:1.5,stress:1.2,nuclear:1.32,accentual:1.4,intonational:1.63,focus:1.06,after:1,same:true},
     // Our means over the 14 speakers in the open data of Seo, Kim & Cho (2021). The last syllable of a big phrase against the same one
     // inside, as [one beat, more], in words without a fall and with one. Focus: first and last syllables. The inner value is ours.
     // Words after the focus: Lee & Xu (2012), Figure 5, by eye.
@@ -36,6 +41,7 @@ const Phrases=(()=>{
     en:{name:'English',stress:true,small:'intermediate phrase'},
     es:{name:'Spanish',stress:true,small:'intermediate phrase'},
     el:{name:'Greek',stress:true,small:'intermediate phrase'},
+    de:{name:'German',stress:true,small:'intermediate phrase'},
     fr:{name:'French',small:'accentual phrase'},
     ko:{name:'Korean',small:'accentual phrase'},
     ja:{name:'Japanese',pitch:true,small:'accentual phrase'},
@@ -65,6 +71,12 @@ const Phrases=(()=>{
     // phrases inside a sentence, 30 Hz apart (the same chapter, four speakers), or 2 semitones at 230 Hz. Focus peaks are higher (Arvaniti, Katsika
     // & Hu 2024, 13 speakers), but the study has no semitones. `ask`: the late peak of a question. The sizes, but for that step of 2, are ours.
     el:{low:-2,high:3,step:.8,end:-4.5,raise:1.5,after:-3.5,small:2.5,big:4.5,ask:4},
+    // German: which tones there are follows GToBI (Grice & Baumann 2002). `step`: the last peak is 1.9 lower than the first in a neutral sentence,
+    // and `hush`: peaks before a contrast are 2 lower (Kügler & Gollrad 2015, Table 3, eight women, 263 to 236 and 263 to 234 Hz). `raise`: a contrast
+    // against a neutral last peak. That peak's height above the end, and the low level after the focus, .5 above it: Roessig et al. (2022,
+    // Table 1), means of two vowels, 27 speakers. `mid` and `level`: ends inside a
+    // sentence, after a focus and without one. Those, `rise` and the low before a peak are ours.
+    de:{low:-1.5,high:3,step:.58,end:-3.1,rise:6,raise:1.5,hush:-2,after:-2.5,mid:1,level:2},
     // Lee & Xu (2012, Figures 1 and 3), seven speakers, by eye. `high` and `flat`: words with and without a fall, 1.6 semitones apart.
     // `step`: after a word with a fall, later ones are 3.9 lower. `fade`: each step without one. Focus undoes the step and adds `raise`, or `lift`
     // without a fall. `hush`: what later falls lose after a focused word with a fall. `reach`: a fall after the first beat leaves
@@ -76,10 +88,11 @@ const Phrases=(()=>{
     // syllable wins back. The study has 2.8 and about .2. Pitch is also slow to climb back from the low tone, so less is needed. `ask`: questions, and their last low tone (Juhasz & Bartos 2023; Yuan et al. 2002).
     zh:{focus:[2.6,-1.5],after:[-3.5,0],down:1.5,back:.2,ask:[2.7,2.7],half:6.5}};
   // The last French syllable already lasts 400 ms on its own clock, against 333 for the others.
-  const LAST={fr:333/400,ko:1/1.5,en:1,es:1,el:1,ja:1,zh:1};
+  const LAST={fr:333/400,ko:1/1.5,en:1,es:1,el:1,de:1,ja:1,zh:1};
   // Small words that lean on the next one and have no stress. The lists are ours.
   const LEAN={ko:new Set(),ja:new Set(),zh:new Set(),fr:new Set("le la les un une des du de au aux ce cet cette ces mon ma mes ton ta tes son sa ses notre nos votre vos leur leurs je tu il elle on nous vous ils elles ne se me te en dans sur sous par pour avec sans et ou à chez a ont est sont".split(' ')),
     en:new Set("the a an of to in on at for from with by and or but as is are was were be been am has have had do does did can will would could should must my your his her its our their he she it we they i you me him us them that this who than it's he's she's i'm".split(' ')),
+    de:new Set("der die das den dem des ein eine einen einem einer eines und oder aber dass wenn ich du er sie es wir ihr mich dich ihn ihm uns euch sich man mein meine meinen dein deine sein seine ihre unser unsere in im an am auf aus bei mit nach von vom vor zu zum zur für um über unter ist sind war hat haben habe wird werden will kann ja als wie".split(' ')),
     es:new Set("el la los las un una unos unas de del al a en con por para sin y e o u que se me te le lo les nos mi tu su mis tus sus es son".split(' '))};
   // Greek small words are known by their sound, so that they count in Latin letters too.
   // One syllable with a written accent is a full word, such as πού (where) next to που (that). Only ή (or) is small.
@@ -107,6 +120,10 @@ const Phrases=(()=>{
     el:[{words:['Η','Μαρίνα','μου','δωρίζει','μήλα'],breaks:[0,0,1,0],means:'My Marina offers apples'},
       {words:['Μυρίζουν','τα','λουλούδια'],breaks:[0,0],means:'The flowers smell'},
       {words:['Πάμε','σινεμά'],breaks:[0],means:'We are going to the movies'}],
+    // German: the second is the neutral statement in the guide to GToBI. The others are ours.
+    de:[{words:['Maria','malt','eine','Blume'],sounds:['maˈʁiː.a','ˈmaːlt','ˈaɪ.nə','ˈbluː.mə'],breaks:[0,0,0],means:'Maria is painting a flower'},
+      {words:['Mein','Zahn','tut','weh'],sounds:['maɪn','ˈt͡saːn','ˈtʰuːt','ˈveː'],breaks:[0,0,0],means:'My tooth hurts'},
+      {words:['Oma','kauft','Bananen','und','Limonade'],sounds:['ˈoː.ma','ˈkʰaʊft','baˈnaː.nən','ʊnt','li.moˈnaː.də'],breaks:[0,0,0,0],means:'Grandma buys bananas and lemonade'}],
     // The two sentences of Lee & Xu (2012): every word falls after its first beat, or none does.
     ja:[{words:['緒方が','来るまで','任期を','書いてる'],sounds:['oꜜ.ɡa.ta.ɡa','kɯꜜ.ɾɯ.ma.de','ɲiꜜŋ.ki.o','kaꜜ.i.te.ɾɯ'],breaks:[1,1,1],means:'Ogata is writing the term of office until they come. It was made up for a study, for its pitch'},
       {words:['岡田が','車で','人気を','欠いてる'],sounds:['o.ka.da.ɡa','kɯ.ɾɯ.ma.de','ɲiŋ.ki.o','ka.i.te.ɾɯ'],breaks:[1,1,1],means:'Okada is lacking popularity by car. It was made up for a study, for its pitch'},
@@ -133,10 +150,18 @@ const Phrases=(()=>{
   const WEAK={the:'ðə',a:'ə',an:'ən',of:'əv',to:'tə',and:'ən',for:'fəɹ',at:'ət',from:'fɹəm',was:'wəz',were:'wəɹ',can:'kən',as:'əz',but:'bət',that:'ðət',than:'ðən',them:'ðəm',has:'həz',have:'həv',had:'həd',are:'əɹ'};
   // Their full forms, said when the word itself is in focus.
   const FULL={the:'ði',a:'eɪ',an:'æn',of:'ʌv',to:'tu',and:'ænd',for:'fɔɹ',at:'æt',from:'fɹʌm',was:'wʌz',were:'wɜɹ',can:'kæn',as:'æz',but:'bʌt',that:'ðæt',than:'ðæn',them:'ðɛm',has:'hæz',have:'hæv',had:'hæd',are:'ɑɹ'};
+  const PLAIN={die:'diː',in:'ɪn',im:'ɪm',an:'an',am:'am',es:'ɛs'};
   function sounds(words,lang,dictionary){
     if(lang==='fr')return frenchSounds(words,dictionary);
     if(lang==='es')return words.map(w=>{const x=P.spanish(w)[0];if(!x)fail('“'+w+'” cannot be read');return x});
     if(lang==='el')return words.map(w=>P.greek(w)[0]);
+    if(lang==='de'){
+      if(!dictionary)fail('Typed German needs its dictionary');
+      return words.map(w=>{
+        // The dictionary lists some forms that belong to other words or to fast speech, such as [iˈʔɛn], for i. N., and [ˈhaː.bəm].
+        const all=P.german(w,dictionary),x=PLAIN[w.toLowerCase()]??all.find(x=>!/n$/i.test(w)||!/[mŋ]$/.test(x))??all[0];
+        if(!x)fail('“'+w+'” is not in the German dictionary');return x});
+    }
     if(lang==='ja')return words.map(w=>P.japanesePhrase(w,dictionary));
     if(lang==='zh')return words.map(w=>/^(ma|de|le|ba|ne|a|zhe)$/i.test(w)?P.chinese(w,true)[0]:P.chineseWord(w,dictionary)[0].ipa); // Particles have no tone.
     if(lang==='en'&&!dictionary)fail('Typed English needs its dictionary');
@@ -194,11 +219,11 @@ const Phrases=(()=>{
       syllables.push(...list);i=j+1;
     }else words.forEach((w,i)=>{
       const small=leans(w,lang)&&i!==focus,list=P.read(lang==='en'&&i===focus&&FULL[w.toLowerCase()]||spoken[i],lang);
-      if(!small&&list.length===1&&/^e[nsl]$/.test(lang))list[0].stress=1;
+      if(!small&&list.length===1&&/^(e[nsl]|de)$/.test(lang))list[0].stress=1;
       if(small)for(const y of list)y.stress=0;
       // A last consonant moves to a word that starts with a vowel, unless a big boundary comes between.
       const prior=syllables.at(-1);
-      if(!/^(en|ja|zh)$/.test(lang)&&prior&&B[i-1]!==2&&isV(list[0])&&prior.coda.length)list[0].onset=[prior.coda.pop()];
+      if(!/^(en|de|ja|zh)$/.test(lang)&&prior&&B[i-1]!==2&&isV(list[0])&&prior.coda.length)list[0].onset=[prior.coda.pop()];
       // Spanish b, d and g soften after a vowel, inside a phrase.
       if(lang==='es'&&prior&&!B[i-1]&&!prior.coda.length&&!isV(list[0]))list[0].onset[0]={b:'β̞',d:'ð̞','ɡ':'ɣ̞'}[list[0].onset[0]]??list[0].onset[0];
       syllables.push(...list);for(const _ of list)owner.push(i);
@@ -219,6 +244,8 @@ const Phrases=(()=>{
     const beaten=k=>heavy[k]&&(lang==='fr'||syllables[k].stress===1),after1=k=>focus!==null&&k>of[1]&&owner[k]<reach,accents=syllables.map((_,k)=>k).filter(k=>beaten(k)&&!after1(k));
     const mainOf=p=>{const list=accents.filter(k=>k>=p.from&&k<=p.to),mine=focus===null?-1:list.findLast(k=>owner[k]===focus)??-1;return mine>=0?mine:list.at(-1)??-1};
     if(heads){
+      // German small words with a diphthong, such as mein, would be as long as stressed ones by their sounds alone (ours).
+      if(lang==='de')syllables.forEach((y,k)=>{if(y.nucleus.length>1&&!y.stress&&leans(words[owner[k]],lang)&&owner[k]!==focus)slow[k]=.75});
       heavy.forEach((x,k)=>{if(x)slow[k]=T.stress});
       for(const p of phrases){const k=mainOf(p);if(k>=0&&k<p.to&&owner[k]!==focus)slow[k]=T.nuclear}
       if(focus!==null){
@@ -278,6 +305,33 @@ const Phrases=(()=>{
         else if(loud||tail||mine){if(end){if(same)put(z,'L-',Q.after,90);put(z,'H%',Q.small,same?200:main===z-1?90:0)}else put(z,'L-',Q.after,same?110:0)}
         else put(z,end?'H%':'H-',end?Q.big:Q.small,same?120:0);
         if(end)place=0;return;
+      }
+      if(own==='de'){
+        const list=accents.filter(k=>k>=a&&k<=z),main=mainOf(p),asked=asks||question&&mine&&reach===n;
+        // The stressed syllables of the big phrase. Peaks come down in even steps, so that the last one is always as low as in the study.
+        const big=phrases.slice(0,at).findLastIndex(x=>x.end===2),whole=syllables.map((_,k)=>k).filter(k=>beaten(k)&&k>=(big<0?0:phrases[big].to+1)&&k<=phrases.slice(at).find(x=>x.end===2).to);
+        const peakOf=k=>Q.low+(Q.high-Q.low)*Q.step**(whole.indexOf(k)/Math.max(1,whole.length-1));
+        if(!list.includes(a))put(a,tail?question&&reach===n?'H-':'L-':'L',tail?question&&reach===n?Q.high:Q.after:Q.low);
+        list.forEach((k,i)=>{
+          const loud=k===main&&owner[k]===focus,next=list[i+1]??z+1,ahead=focus!==null&&k<of[0]&&owner[k]<focus;
+          const high=!final&&k===main&&!loud&&!ahead?Q.level:peakOf(k)+(loud?Q.raise:ahead?Q.hush:0);
+          if(k!==main){
+            // Before the main accent, pitch rises from late in the stressed syllable to a peak in the next one. If the next accent follows at
+            // once, it peaks earlier. RISE is ours.
+            put(k,'L*+H',Q.low);put(k,'H',high,k+1<next?RISE:90);
+            // Pitch stays up before a neutral last peak, as in the hat pattern, and comes down before the other accents.
+            if(next-k>2&&(next!==main||asked||owner[next]===focus||!final))put(next-1,'L',Q.low);
+          }else if(asked){put(k,'L*',Q.low-1);if(k<z&&(k+1<z||!end))put(k+1,'H-',Q.high)} // Low, then up, and it stays up.
+          else if(!final&&!loud)put(k,'H*',ahead?Q.level+Q.hush:high); // Then level, which says that more is to come.
+          else{put(k,loud?'L+H*':'H*',high);if(k<z)put(k+1,'L-',loud?Q.after:Q.after+.5)}
+        });
+        const same=main===z,level=focus!==null&&z<of[0]?Q.level+Q.hush:Q.level;
+        if(asks)put(z,'H%',Q.rise,same?130:0);
+        else if(final)put(z,'L%',Q.end,same?120:0);
+        else if(asked||tail&&question&&reach===n)put(z,'H-',Q.high,same?110:0);
+        else if(mine||tail){if(end){if(same)put(z,'L-',Q.after,90);put(z,'H%',Q.mid,same?200:main===z-1?90:0)}else put(z,'L-',Q.after,same?110:0)}
+        else put(z,'H-',level,same?110:0);
+        return;
       }
       if(heads){
         const list=accents.filter(k=>k>=a&&k<=z),main=mainOf(p),low=tail?Q.after:Q.low;
@@ -355,7 +409,7 @@ const Phrases=(()=>{
         starts.forEach((k,i)=>{const sum=plain.slice(k,ends[i]).reduce((a,b)=>a+b);for(let j=k;j<ends[i];j++)slow[j]=one/sum});
       }
     }
-    else if((heads||/^e[nsl]$/.test(lang))&&m>1){
+    else if((heads||/^(e[nsl]|de)$/.test(lang))&&m>1){
       // Sounds alone already make some syllables longer. So plan once without prosody, measure, and set stress so that stressed
       // syllables are longer than the others by the chosen amount on average. The planner also gives the last vowel of a word
       // extra time. Here the boundary does that, so the last syllable starts from the usual length.
@@ -363,8 +417,14 @@ const Phrases=(()=>{
       const mean=test=>{const list=plain.filter((_,k)=>k<m-1&&test(k));return list.length?list.reduce((a,b)=>a+b)/list.length:0};
       const light=mean(k=>!heavy[k]),strong=mean(k=>heavy[k]),usual=heads&&light?light:mean(()=>true);
       slow.splice(0,m,...keep[0]);stretch.splice(0,m,...keep[1]);
-      if(heads&&light&&strong)heavy.forEach((x,k)=>{if(x&&k<m-1)slow[k]*=light/strong});
-      stretch[m-1]=T.intonational*usual/plain[m-1];
+      if(heads&&light&&strong&&!T.same)heavy.forEach((x,k)=>{if(x&&k<m-1)slow[k]*=light/strong});
+      // For German the study compared like with like. So the last syllable starts from the length it has with another syllable after it.
+      let base=usual;
+      if(T.same){
+        const tail=[...syllables.slice(-3),{onset:['n'],nucleus:['ə'],coda:[],stress:0}],n=tail.length,even=Array(n).fill(1);
+        const t=W.graph(tail,'',lang,{phrase:{pace:options.pace,slow:even,stretch:even,tones:[{syllable:0,name:'L',target:0,lag:0}],ready:0,longest:LONGEST}}).starts;base=t[n-1]-t[n-2];
+      }
+      stretch[m-1]=T.intonational*base/plain[m-1];
     }
     else if(own==='ja'||own==='zh'){
       // The planner gives the last syllable of a word extra time. Here the boundary does that, so the last syllable starts from the length it
