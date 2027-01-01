@@ -69,4 +69,6 @@ This is not an ethics approval. Before you present the judgments as research dat
 | `feedback/commit.js` | The commit, filled in when the site is published |
 | `.github/ISSUE_TEMPLATE/speaker-feedback.yml` | The form on GitHub |
 
+The feedback button in the bottom corner of every page comes from `nav.js`. On narrow screens it stands under the page.
+
 Checks: `node tests/feedback.cjs` and `python feedback/browser.py`.

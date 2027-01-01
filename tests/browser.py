@@ -33,7 +33,7 @@ def open_lab(name):
     page.goto((ROOT / name / 'index.html').as_uri())
     page.wait_for_selector('#inspect:not(:empty)' if name == 'gl04' else '#read:not(:empty)')
     expect(page.locator('.lab-home')).to_have_attribute('href','../index.html')
-    expect(page.locator('.lab-links a').last).to_have_text('Feedback')
+    expect(page.locator('.lab-links a').last).to_have_text('Experiments')
     # The logo is the same size on every page.
     logo = page.locator('header .logo:visible').bounding_box()
     assert 30 <= logo['height'] <= 32 and logo['width'] > 25, (name, logo)
@@ -157,7 +157,7 @@ with sync_playwright() as pw:
     page.set_viewport_size({'width': 390, 'height': 844})
     page.goto((ROOT / 'index.html').as_uri())
     expect(page.locator('main')).to_contain_text('Dynamic Articulatory Network and Coordination Environment')
-    assert page.locator('.start a').all_inner_texts() == ['Vocal Tract', 'IPA Chart', 'Prosody Studio', 'Voice engines', 'Languages', 'Speaker Feedback', 'EMA Viewer', 'Experiments']
+    assert page.locator('.start a').all_inner_texts() == ['Vocal Tract', 'IPA Chart', 'Prosody Studio', 'Voice engines', 'Languages', 'EMA Viewer', 'Experiments', 'Speaker Feedback']
     expect(page.locator('footer #labTheme select')).to_have_count(1)
     page.click('.lab-menu')
     page.click('header a[href="#about"]')

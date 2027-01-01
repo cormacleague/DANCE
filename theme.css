@@ -133,8 +133,16 @@ header.lab-bar {
 }
 .lab-bar .lab-menu:hover,.lab-bar.open .lab-menu {background:var(--hover)}
 .lab-bar .lab-links .lab-start {display:none}
+/* Feedback and contact, in the bottom corner of the window. */
+a.lab-feedback {
+  position:fixed; right:12px; bottom:12px; z-index:4; padding:6px 12px; border:1px solid var(--grid); border-radius:18px;
+  font:600 13px/1.5 system-ui; color:var(--accent,#006e63); background:var(--surface); text-decoration:none; box-shadow:0 2px 8px #091b1e30;
+}
+a.lab-feedback:hover {background:var(--hover)}
+@media print {a.lab-feedback {display:none}}
 /* In em, so that larger text also brings the menu before the links crowd. System fonts differ in width, so there is room to spare. */
 @media(max-width:58em) {
+  a.lab-feedback {position:static; display:table; margin:0 0 20px auto; box-shadow:none}
   header.lab-bar {padding:0 16px}
   .lab-bar .lab-menu {display:flex}
   .lab-bar .lab-home,.lab-bar svg.signature {display:none}
