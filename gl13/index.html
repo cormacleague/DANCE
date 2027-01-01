@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DANCE · Minimal Pair Bench</title>
+<link rel="icon" type="image/svg+xml" href="../brand/icon.svg"><link rel="stylesheet" href="../theme.css?v=auto"><script src="../theme.js?v=auto"></script>
+<link rel="stylesheet" href="bench.css?v=auto"></head>
+<body><header class="lab-bar" data-page="gl13"><a class="lab-home" href="../index.html" aria-label="DANCE home">DANCE</a></header><script src="../nav.js?v=auto"></script>
+<main>
+<h1>Minimal Pair Bench</h1>
+<p class="intro"><i>Pat</i> or <i>bat</i>? You hear one word and choose between two that differ in a single sound. The score shows how clearly a synthetic voice tells them apart.</p>
+<section id="setup" aria-labelledby="setupTitle"><h2 id="setupTitle">Take the test</h2>
+<div class="tools"><label>Language <select id="language"></select></label>
+<label>Voice <select id="voice"><option value="">Hidden until the end</option><option value="pavane">PAVANE</option><option value="pt">Pink Trombone</option><option value="vtl">VocalTractLab</option></select></label></div>
+<ul><li>Choose a language you speak well.</li><li>Use headphones if you can, in a quiet place.</li><li>Each word plays once. If you are not sure, guess.</li><li>Judge each word by itself, whatever you heard before.</li></ul>
+<p class="tools"><button type="button" id="start" class="main">Start</button><button type="button" id="try">▶ Check your volume</button><span id="length"></span></p>
+<p id="setupStatus" role="status"></p></section>
+<section id="trial" aria-labelledby="ask" hidden><div class="top"><span id="count"></span><button type="button" id="stop">Stop here</button></div>
+<progress id="progress" value="0" max="1" aria-hidden="true"></progress>
+<h2 id="ask" tabindex="-1">Which word do you hear?</h2>
+<div class="choices"><button type="button" class="choice" disabled></button><button type="button" class="choice" disabled></button></div>
+<p class="keys">You can also press <kbd>1</kbd> or <kbd>2</kbd>.</p>
+<p id="status" role="status"></p><button type="button" id="again" hidden>Try this sound again</button></section>
+<section id="result" aria-labelledby="resultTitle" hidden><h2 id="resultTitle" tabindex="-1"></h2>
+<p class="score"><b id="score"></b> <span id="right"></span></p>
+<p class="key">100 is perfect, and 0 is what guessing gives. Below 0 is worse than guessing.</p>
+<table><thead><tr><th scope="col">What differs</th><th scope="col">Right</th><th scope="col">Score</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="apart" hidden>* DANCE is known to be weak at these. They do not count in the score.</p>
+<div id="missedBox"><h3>Heard as the other word</h3><p class="key">Play both to compare.</p><ul id="missed"></ul></div>
+<p class="tools"><button type="button" id="restart" class="main">Take it again</button><button type="button" id="save">Download answers</button></p>
+<p class="key">This is one listener’s result. It takes about ten to compare voices. Your answers stay in this tab and are not sent anywhere.</p>
+<p id="resultStatus" role="status"></p></section>
+<details><summary>About the test</summary>
+<p>Two words that differ in one sound are a minimal pair. Tests of telephones and speech synthesis have used such pairs for decades, as in the Modified Rhyme Test (House and others, 1965) and the Diagnostic Rhyme Test (Voiers). Those are for English. Here each language is tested on what matters in it, such as tone in Mandarin and Thai, pitch in Japanese, and <i>stød</i> in Danish.</p>
+<p>Both words of each pair play once, in a new random order every time. The score is right answers minus wrong ones, divided by all of them, times 100. Scores of different languages cannot be compared, because the pairs are not equally hard.</p>
+<p><b>The pairs still need speakers.</b> Claude picked them and checked them against dictionaries. No language user or expert has looked them over. Some speakers say some pairs alike, such as 三 and 山 in parts of China. If a pair does not work in your language, <a href="https://github.com/cormacleague/DANCE/issues">tell us</a>.</p>
+<p>The words have no recordings by a person yet, so we do not know the best score that a listener can reach.</p>
+<p><a href="https://github.com/cormacleague/DANCE/blob/main/experiments/minimal-pairs/README.md">Method</a> · <a href="../experiments/minimal-pairs/pairs.tsv" download="minimal-pairs.tsv">Download all pairs</a>, to test another voice · <a href="../voices/index.html#bench">Tongue Twister Bench</a> asks how speech sounds</p></details>
+<details id="evidence" data-lab="gl13"><summary>How far can you trust this?</summary></details>
+</main>
+<footer>DANCE · Research preview</footer>
+<script src="../audio/engine.js?v=auto"></script><script src="../audio/switch.js?v=auto"></script>
+<script src="../engine/airflow.js?v=auto"></script><script src="../audio/vtl.js?v=auto"></script><script src="../audio/pavane-voice.js?v=auto"></script><script src="../gl04/voice.js?v=auto"></script><script src="../audio/flow.js?v=auto"></script><script src="../engine/planner.js?v=auto"></script><script src="../engine/dynamics.js?v=auto"></script>
+<script src="../gl04/geometry.js?v=auto"></script><script src="../gl04/link.js?v=auto"></script><script src="../gl04/run.js?v=auto"></script><script src="../gl04/jobs.js?v=auto"></script><script src="../gl08/model.js?v=auto"></script><script src="../text/pronounce.js?v=auto"></script><script src="../text/plan.js?v=auto"></script>
+<script src="pairs.js?v=auto"></script><script src="bench.js?v=auto"></script><script src="app.js?v=auto"></script><script src="../evidence.js?v=auto"></script></body></html>

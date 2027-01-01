@@ -32,6 +32,7 @@ Each page gives the equations or method, the assumptions, the sources, and the l
 - [Articulatory setting](setting.md). Measured resting postures, a simulated pause, and a test of one explanation (GL-07)
 - [Phonemes and phones](phonemes.md). Which sounds of each language are variants of another (GL-11)
 - [Symmetry](symmetry.md). A score for how evenly the sounds of a language line up, and a ranking (GL-12)
+- [Minimal Pair Bench](../experiments/minimal-pairs/README.md). A listening test with a score, in eight languages (GL-13)
 
 ## Recordings
 

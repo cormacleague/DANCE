@@ -8,7 +8,7 @@
     ['IPA Chart', 'gl08', ['gl08', 'gl09', 'charts']],
     ['Prosody Studio', 'gl10', ['gl10']]
   ];
-  const experiments = ['gl02', 'gl03', 'gl05', 'gl06', 'gl07', 'gl11', 'gl12'];
+  const experiments = ['gl02', 'gl03', 'gl05', 'gl06', 'gl07', 'gl11', 'gl12', 'gl13'];
   const link = (name, href, current) => `<a href="${href}"${current ? ` aria-current="${current}"` : ''}>${name}</a>`;
   const main = tools.map(([name, id, pages]) => link(name, `${root}${id}/index.html`, pages.includes(page) && 'page')).join('');
   const more = home
