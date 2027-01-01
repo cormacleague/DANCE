@@ -145,6 +145,7 @@ const languages={
   sw:{name:'Swahili',from:'from Swahili spelling.',look:w=>Pronounce.swahili(w)},
   xh:{name:'Xhosa',from:'from Xhosa spelling, which leaves out the tones.',look:w=>Pronounce.xhosa(w)},
   kk:{name:'Kazakh',from:'from Kazakh spelling, in Cyrillic or Latin letters.',look:w=>Pronounce.kazakh(w)},
+  hts:{name:'Hadza',from:'from our spelling of Hadza, where c q x are clicks and accents show high and low tones.',look:w=>Pronounce.hadza(w)},
   pjt:{name:'Pitjantjatjara',from:'from Pitjantjatjara spelling, where a line under a letter shows a curled tongue.',look:w=>Pronounce.pitjantjatjara(w)},
   quc:{name:'K’iche’',from:'from K’iche’ spelling as in Chichicastenango, where two dots mark a lax vowel.',look:w=>Pronounce.kiche(w)},
   shi:{name:'Tashlhiyt Berber',from:'from Tashlhiyt spelling, in Latin letters or Tifinagh.',look:w=>Pronounce.tashlhiyt(w)},

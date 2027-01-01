@@ -7,7 +7,7 @@ const fs=require('node:fs'),crypto=require('node:crypto'),files=process.argv.sli
 files.forEach((f,i)=>{if(crypto.createHash('sha256').update(f).digest('hex')!==SUMS[i])throw Error('Not the expected version of file '+(i+1))});
 // Code on the site, name on the site, Glottocode, and the branch to show between the family and the language. The branch is our choice from Glottolog's path.
 const LANGUAGES=[['ar','Arabic','stan1318','Semitic'],['zh','Chinese','mand1415','Sinitic'],['da','Danish','dani1285','Germanic'],['en','English','stan1293','Germanic'],['et','Estonian','esto1258','Finnic'],['fi','Finnish','finn1318','Finnic'],['fr','French','stan1290','Romance'],
-  ['ka','Georgian','nucl1302','Georgian-Zan'],['de','German','stan1295','Germanic'],['el','Greek','mode1248','Greek'],['kl','Greenlandic','kala1399','Inuit'],['haw','Hawaiian','hawa1245','Polynesian'],['hi','Hindi','hind1269','Indo-Aryan'],['id','Indonesian','indo1316','Malayic'],['it','Italian','ital1282','Romance'],['ja','Japanese','nucl1643','Japanesic'],
+  ['ka','Georgian','nucl1302','Georgian-Zan'],['de','German','stan1295','Germanic'],['el','Greek','mode1248','Greek'],['kl','Greenlandic','kala1399','Inuit'],['hts','Hadza','hadz1240',null],['haw','Hawaiian','hawa1245','Polynesian'],['hi','Hindi','hind1269','Indo-Aryan'],['id','Indonesian','indo1316','Malayic'],['it','Italian','ital1282','Romance'],['ja','Japanese','nucl1643','Japanesic'],
   ['kk','Kazakh','kaza1248','Kipchak'],['quc','K’iche’','kich1262','Core Quichean'],['ko','Korean','kore1280',null],['mi','Māori','maor1246','Polynesian'],['moh','Mohawk','moha1258','Northern Iroquoian'],['nv','Navajo','nava1243','Athabaskan'],['pjt','Pitjantjatjara','pitj1243','Wati'],['pl','Polish','poli1260','Slavic'],['pt','Portuguese','port1283','Romance'],['qu','Quechua','sout2991','Southern Quechua'],['ru','Russian','russ1263','Slavic'],
   ['es','Spanish','stan1288','Romance'],['sw','Swahili','swah1253','Narrow Bantu'],['shi','Tashlhiyt Berber','tach1250','Berber'],['th','Thai','thai1261','Southwestern Tai'],['tr','Turkish','nucl1301','Oghuz'],['vi','Vietnamese','viet1252','Vietic'],['xh','Xhosa','xhos1239','Narrow Bantu'],['yo','Yoruba','yoru1245','Yoruboid']];
 function csv(text){
@@ -24,7 +24,7 @@ for(const r of csv(files[1].toString('utf8'))){
   if(r.Parameter_ID==='category'&&r.Value==='Spoken_L1_Language')spoken.push(entries.get(r.Language_ID));
 }
 const languages=LANGUAGES.map(([id,name,code,branch])=>{
-  const e=entries.get(code),line=path.get(code).map(g=>entries.get(g).Name);
+  const e=entries.get(code),line=path.get(code)?.map(g=>entries.get(g).Name)??(e.Family_ID?[]:[name+' (isolate)']); // Glottolog gives no levels for a language without known relatives.
   if(!e||branch&&!line.includes(branch))throw Error(name+': '+line);
   return {id,name,code,family:line[0],branch,line,area:e.Macroarea,at:[+(+e.Longitude).toFixed(1),+(+e.Latitude).toFixed(1)]};
 });

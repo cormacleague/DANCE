@@ -82,7 +82,7 @@ const WordPlan=(()=>{
   const besideAny=(y,next)=>{const s=plainOf(y.coda[0]??next?.onset[0]??'');return /^[sʃfçxχhɕʂɬ]$/.test(s)?30:s==='ɾ'?20:/^([pkcqʈ]|t̪?|[tʈ]͡.)[ʰʼ]?$/.test(s)?15:0}, stressed=(y,all)=>y.stress===1||all.length===1;
   // The parts of a symbol: a nasal start, as in [ᵐb], what the back of the tongue does in a click, and marks for breath and larynx.
   const isSoft=s=>/ʲ$|^(j|t͡ɕ|d͡ʑ|ɕː?)$/.test(s??''); // Russian consonants made with the tongue near the palate.
-  const START=/^[ᵐⁿᶮᵑᶬ]/, ACCOMPANY=/^[kɡŋ]͡(?=[ǀǃǁ])/, MARKS=/[ʰʼʱ\u0348\u031a]/g, isClick=s=>/[ǀǃǁ]/.test(s), coreOf=s=>s.replace(START,''),
+  const START=/^[ᵐⁿᶮᵑᶬ]/, ACCOMPANY=/^[kɡŋ]\u030a?͡(?=[ǀǃǁ])/, MARKS=/[ʰʼʱˀ\u0348\u031a]/g, isClick=s=>/[ǀǃǁ]/.test(s), coreOf=s=>s.replace(START,''),
     baseOf=s=>coreOf(s).replace(ACCOMPANY,'').replace(MARKS,''), humOf=s=>/^[mnŋɲ]\u0329$/.test(s??'')?s[0]:null;
   // Estonian feet: which syllable of its foot this is, whether that is short (0), long (1) or overlong (2), and whether it has the main stress.
   const footOf=(all,k)=>{let at=k;while(at>0&&!all[at].stress)at--;const y=all[at];
@@ -114,6 +114,8 @@ const WordPlan=(()=>{
     // Danish: see DAN.
     da:(y,k,all)=>{const end=k===all.length-1,long=+!!y.long,own=DAN.vowel[y.nucleus[0]]??[110,160],open=end&&!y.coda.length;
       return (stressed(y,all)||y.stress===2?own[long]*(y.stress===2?DAN.second:1)*(long&&y.cut==='vowel'?DAN.cut:1):open?DAN.end:own[long]*DAN.weak)+(y.nucleus[1]?DAN.glide+(y.cut==='vowel'&&!long?DAN.more:0):0)+(DAN.own[y.nucleus[0]]??0)+DAN.after(y.onset.at(-1)??'')+DAN.before(y.coda[0]??all[k+1]?.onset[0]??'')},
+    // Hadza: see HAD.
+    hts:(y,k,all)=>HAD.vowel[+!!y.long][y.nucleus[0][0]]+HAD.before(all[k+1]?.onset[0]??'',y.nucleus[0][0]),
     // Pitjantjatjara: see PIT.
     pjt:(y,k,all)=>PIT.vowel*(k?1:PIT.first)*(k===all.length-1?PIT.end:1)*(y.long||y.nucleus[1]?PIT.long:1)+PIT.before(y.coda[0]??all[k+1]?.onset[0]??'')-(k?0:8)+(y.onset.length?0:PIT.bare),
     // Kazakh: see KAZ.
@@ -170,9 +172,9 @@ const WordPlan=(()=>{
   // Hindi: set so that single consonants between vowels come out as measured, from 107 ms for s down to 46 for d͡ʒ (Ohala & Ohala 1992, Figure 4, by eye).
   // Voiced and breathy stops at the lips, the soft palate and with the tongue curled back were not measured there, so theirs are ours.
   const HINDI={'t̪':109,p:151,'ʈ':134,k:129,s:92,n:101,'t̪ʰ':96,'ʈʰ':108,'pʰ':130,'kʰ':112,'t͡ʃ':200,'t͡ʃʰ':195,'d͡ʒ':169,'d͡ʒʱ':169,l:95,'d̪':91,'d̪ʱ':96,b:125,'ɖ':106,'ɖʱ':106,'ɡ':106,'ɡʱ':106,m:128,'ɳ':112}, PRESS=50; // Of t͡ʃ, this much more is closure (ms).
-  const heldFor=(s,lang,strong)=>lang==='pjt'?PIT.held[PIT.kind(s)][strong===1?0:strong===2?1:2]+(PIT.fix[s]?.[0]??0):lang==='da'?(strong?DAN.strong[s]:null)??DAN.held[s]??HOLD(s):lang==='kl'?KAL.held[s]??HOLD(s):lang==='hi'?HINDI[s]??HOLD(s):lang==='ru'?heldRu(s):lang==='et'?ESTONIAN[s]??HOLD(s):lang==='ar'?{r:75,q:138,n:105,m:105,l:85,d:95}[plainOf(s)]??HOLD(plainOf(s)):lang==='it'?ITALIAN[s]??HOLD(s):lang==='moh'?MOHAWK.held[s]??HOLD(s):lang==='ka'&&/^[szʃʒxɣfv]$/.test(s)?115:lang==='pl'?{r:75}[s]??(/^[ɕʑʂʐ]$/.test(s)?85:HOLD(s)):lang==='qu'||lang==='quc'?/ʼ$/.test(s)&&!/͡/.test(s)?115:/^q$/.test(s)?125:/^[χʁ]$/.test(s)?85:HOLD(s):HOLD(s);
+  const heldFor=(s,lang,strong)=>lang==='hts'?HAD.held[s]??HOLD(s):lang==='pjt'?PIT.held[PIT.kind(s)][strong===1?0:strong===2?1:2]+(PIT.fix[s]?.[0]??0):lang==='da'?(strong?DAN.strong[s]:null)??DAN.held[s]??HOLD(s):lang==='kl'?KAL.held[s]??HOLD(s):lang==='hi'?HINDI[s]??HOLD(s):lang==='ru'?heldRu(s):lang==='et'?ESTONIAN[s]??HOLD(s):lang==='ar'?{r:75,q:138,n:105,m:105,l:85,d:95}[plainOf(s)]??HOLD(plainOf(s)):lang==='it'?ITALIAN[s]??HOLD(s):lang==='moh'?MOHAWK.held[s]??HOLD(s):lang==='ka'&&/^[szʃʒxɣfv]$/.test(s)?115:lang==='pl'?{r:75}[s]??(/^[ɕʑʂʐ]$/.test(s)?85:HOLD(s)):lang==='qu'||lang==='quc'?/ʼ$/.test(s)&&!/͡/.test(s)?115:/^q$/.test(s)?125:/^[χʁ]$/.test(s)?85:HOLD(s):HOLD(s);
   const EARLY=40; // Set from the measured lengths below.
-  const LEVEL=new Set(['pjt','kk','da','kl','moh','id','mi','yo','sw','xh','qu','pl','ka','et','ru','hi','haw','quc']); // Here a vowel right after another gets that time back, or it would be cut short.
+  const LEVEL=new Set(['hts','pjt','kk','da','kl','moh','id','mi','yo','sw','xh','qu','pl','ka','et','ru','hi','haw','quc']); // Here a vowel right after another gets that time back, or it would be cut short.
   // Russian: 18, 20 and 38 ms at the start of a word, 14 speakers (Ringen & Kulikov 2012). They did not separate soft stops, so those are ours.
   // The hiss of a soft t comes on top.
   const RU_VOT={p:18,t:18,k:38,'pʲ':18,'tʲ':19,'kʲ':45,'t͡s':30,'t͡ɕ':30,'ʈ͡ʂ':30};
@@ -180,21 +182,21 @@ const WordPlan=(()=>{
   // Georgian: p t k with breath 70, 73 and 83 ms, twelve speakers (Beguš 2020). Ejectives 33 over all places, five speakers (Vicenik 2008).
   // Hindi: p t̪ ʈ k 17, 17, 9 and 36 ms, and with breath 80, 78, 81 and 98 (Ohala & Ohala 1992, Figure 6, by eye). After a breathy stop the vowel is about
   // 90 ms longer, for its breathy part. Affricates are ours. Hawaiian: p 38 and k 52 (Parker Jones 2018, one speaker).
-  const VOTS={pjt:{p:18,t:24,'ʈ':15,c:34,k:37},kk:{p:38,'t̪':35,k:36,q:33,'t͡ʃ':25,'t͡s':20},da:{p:14,t:31,k:30,'pʰ':54,'t͡sʰ':67,'kʰ':81},kl:{p:12,t:18,k:28,q:30,'t͡s':20},id:{p:10,'t̪':15,k:25,'t͡ʃ':25},hi:{p:17,'t̪':17,'ʈ':9,k:36,'t͡ʃ':20,'pʰ':66,'t̪ʰ':78,'ʈʰ':81,'kʰ':98,'t͡ʃʰ':50,'bʱ':105,'d̪ʱ':105,'ɖʱ':105,'ɡʱ':105,'d͡ʒʱ':60,'ɽʱ':60},haw:{p:26,k:50,t:26},moh:{d:15,'ɡ':30,'ɡʷ':30,'d͡ʒ':40,'d͡z':40,'tʰ':77,'kʰ':92,t:15,k:30},quc:{p:17,t:28,k:36,q:30,'t͡s':20,'t͡ʃ':20,'tʼ':35,'kʼ':40,'qʼ':35,'t͡sʼ':30,'t͡ʃʼ':30},ka:{'pʰ':58,'tʰ':76,'kʰ':83,'pʼ':10,'tʼ':25,'kʼ':22,'qʼ':22,'t͡sʼ':20,'t͡ʃʼ':20,'t͡sʰ':40,'t͡ʃʰ':40},sw:{p:20,t:40,k:50,'t͡ʃ':20},pl:{p:20,t:28,k:53,c:53},ru:RU_VOT,
+  const VOTS={hts:{p:24,t:24,k:24,'kʷ':24,'pʰ':33,'tʰ':51,'kʰ':45,'kʷʰ':45,'ᵐpʰ':32,'ⁿtʰ':44,'ᵑkʰ':36,'pʼ':26,'kʼ':37,'kʷʼ':38,'t͡sʼ':40,'t͡ʃʼ':40,'t͡ɬʼ':31,'t͡ɬʰ':12,'t͡sʰ':12,'t͡ʃʰ':12,'ⁿt͡sʰ':12,'ⁿt͡ʃʰ':12,'t͡ɬ':5,'t͡s':5,'t͡ʃ':5,'k͡ǀ':30,'k͡ǃ':30,'k͡ǁ':30,'k͡ǀʰ':55,'k͡ǃʰ':55,'k͡ǁʰ':55,'ŋ\u030a͡ǀˀ':51,'ŋ\u030a͡ǃˀ':51,'ŋ\u030a͡ǁˀ':51},pjt:{p:18,t:24,'ʈ':15,c:34,k:37},kk:{p:38,'t̪':35,k:36,q:33,'t͡ʃ':25,'t͡s':20},da:{p:14,t:31,k:30,'pʰ':54,'t͡sʰ':67,'kʰ':81},kl:{p:12,t:18,k:28,q:30,'t͡s':20},id:{p:10,'t̪':15,k:25,'t͡ʃ':25},hi:{p:17,'t̪':17,'ʈ':9,k:36,'t͡ʃ':20,'pʰ':66,'t̪ʰ':78,'ʈʰ':81,'kʰ':98,'t͡ʃʰ':50,'bʱ':105,'d̪ʱ':105,'ɖʱ':105,'ɡʱ':105,'d͡ʒʱ':60,'ɽʱ':60},haw:{p:26,k:50,t:26},moh:{d:15,'ɡ':30,'ɡʷ':30,'d͡ʒ':40,'d͡z':40,'tʰ':77,'kʰ':92,t:15,k:30},quc:{p:17,t:28,k:36,q:30,'t͡s':20,'t͡ʃ':20,'tʼ':35,'kʼ':40,'qʼ':35,'t͡sʼ':30,'t͡ʃʼ':30},ka:{'pʰ':58,'tʰ':76,'kʰ':83,'pʼ':10,'tʼ':25,'kʼ':22,'qʼ':22,'t͡sʼ':20,'t͡ʃʼ':20,'t͡sʰ':40,'t͡ʃʰ':40},sw:{p:20,t:40,k:50,'t͡ʃ':20},pl:{p:20,t:28,k:53,c:53},ru:RU_VOT,
     xh:{'pʰ':39,'tʰ':80,'kʰ':85,'cʰ':85,'pʼ':8,'tʼ':35,'kʼ':47,'cʼ':47,'t͡sʼ':40,'t͡ʃʼ':40,'t͡ʃʰ':70,'t͡sʰ':70},qu:{p:15,t:15,k:25,q:20,'pʰ':70,'tʰ':70,'kʰ':80,'qʰ':80,'pʼ':66,'tʼ':84,'kʼ':79,'qʼ':81,'t͡ʃʼ':60},ar:{'tʰ':59,'kʰ':59,'tˤ':28,q:28},tr:{'pʰ':41,'tʰ':50,'kʰ':69,'cʰ':69},nv:{t:6,k:45,'tʰ':130,'kʰ':154,'tʼ':108,'kʼ':94,'t͡sʼ':55,'t͡ʃʼ':55,'t͡ɬʼ':55,'t͡sʰ':50,'t͡ʃʰ':50,'t͡ɬʰ':50}};
   // Navajo: McDonough & Ladefoged (1993, in Palakurthy), seven speakers. The affricates are ours, and count from the end of the hiss.
   // Two tones, 4 semitones apart, as in McDonough's (2019) Figure 2.
   // Yoruba: high, mid and low for one man and one woman, at the same places (intrinsic pitch study, Table 3). See docs/pitch.md.
   const ACCENT={high:{H:5,LH:4.5,HL:4},low:-4,early:110,turn:{H:.9,LH:.7,HL:.35}}; // Mohawk, in semitones from the vowel before the stress. See docs/pitch.md.
-  const DINE={H:2,L:-2}, LEVELS={nv:DINE,xh:DINE,yo:{H:2.3,M:0,L:-2.9}}; // Arabic: Abudalbuh (2011) for t and tˤ, 22 speakers.
+  const DINE={H:2,L:-2}, LEVELS={nv:DINE,hts:{H:2,L:-2},xh:DINE,yo:{H:2.3,M:0,L:-2.9}}; // Arabic: Abudalbuh (2011) for t and tˤ, 22 speakers.
   // Turkish breath after a release (ms), 30 speakers (Öğüt et al. 2006, abstract).
   const EASE=30; // The folds need about this long to part from a closed glottis and start to sound.
-  const NOSES='mnŋɲɴɳ', isNasal=s=>NOSES.includes(s.replace(/ʲ|\u031f|͡m$/,'')), NASAL_START=25, SLACK=2.5, DEPRESS=1.5, isSlack=s=>/ʱ$/.test(s??''); // The last three are ours.
+  const NOSES='mnŋɲɴɳ', isNasal=s=>NOSES.includes(s.replace(/ʲ|ʷ|\u031f|͡m$/,'')), NASAL_START=25, SLACK=2.5, DEPRESS=1.5, isSlack=s=>/ʱ$/.test(s??''); // The last three are ours.
   const PEAK=70, MIDWAY=-.3; // In an overlong Estonian syllable pitch turns down this long after the vowel begins (set to match, ms).
   const OVER=60; // An overlong consonant that closes a syllable is held this much longer (ours, ms).
   const AHEAD=95; // In a cluster of four, from the first consonant to the next (ours, ms).
   // In the languages added last, a nasal is held this much longer (ms), so that it does not open before the next closure.
-  const CLOSE=new Set(['pjt','kk','da','kl','moh','id','pl','sw','xh','qu','ka','ru','hi','quc']), MEET=40;
+  const CLOSE=new Set(['hts','pjt','kk','da','kl','moh','id','pl','sw','xh','qu','ka','ru','hi','quc']), MEET=40;
   // Georgian: how long after one consonant lets go the next one is told to form (ms). Longer when the second is more open than the first,
   // so that the lags come out as in Crouch et al. (2023a, Table 7).
   const loud=s=>/^[lɾ]/.test(s)?2:/^[mnŋ]/.test(s)?1:/^v/.test(s)?1.5:0, LAGS={rise:14,flat:-40,fall:-48}, lagOf=(a,b)=>LAGS[loud(b)>loud(a)?'rise':loud(b)<loud(a)?'fall':'flat'];
@@ -223,6 +225,11 @@ const WordPlan=(()=>{
   // `before`, `bare`, `last` and `fix` (added to the closure, and to the start of the vowel) are set so that the right lengths sound. `sooner`: the last fall starts so long before its vowel ends (ours).
   const PIT={vowel:66,first:1.132,end:1.103,long:1.408,bare:8,last:-29,held:{stop:[95,97,88],nose:[105,93,93],glide:[90,75,75],tap:[50,50,50]},later:{p:13,t:24,'ʈ':15,c:22,k:24},
     kind:s=>/^[ptʈck]$/.test(s)?'stop':isNasal(s)?'nose':s==='ɾ'?'tap':'glide',before:s=>({t:5,n:11,'ɾ':30,p:11,'ʈ':8,'ŋ':5,'ɲ':5,'ɳ':5})[s]??0,fix:{p:[26,4],m:[42,38],t:[0,3],n:[12,30],'ŋ':[29,37],'ɲ':[29,37],'ɳ':[29,37],'ʈ':[14,21],c:[14,14],k:[14,14],'ɾ':[0,16]},tones:[.7,0,-1.6],sooner:110};
+  // Hadza (docs/text.md). `vowel`: short and long, medians of three men (Harvey, Griscom & Coburn 2026, Figure 3, by eye). `before` and `held` are set so that
+  // the right lengths sound.
+  const HAD={vowel:[{a:125,e:105,i:95,o:108,u:120},{a:292,e:288,i:288,o:268,u:255}],held:Object.fromEntries(['t͡ɬ','t͡ɬʰ','t͡s','t͡sʰ','t͡ʃ','t͡ʃʰ'].map(s=>[s,157])),press:80,later:{'t͡ɬʼ':8},last:0,
+    before:(s,v)=>/[ʼˀʔ]$/.test(s)?23:/^[fsʃɬ]$/.test(s)?27:/ǀ/.test(s)?17:/^[ᵐⁿᵑ]?(d͡ʒ|t͡ʃ)/.test(s)?/d/.test(s)?1:/ʰ/.test(s)?-5:3:/^ⁿ?(d|n$)/.test(s)?9:/^ⁿ?t/.test(s)?4:/^ᵑ?ɡ|^[ŋɲ]ʷ?$/.test(s)?0:/^ᵐ?[pbm]/.test(s)?v==='u'?20:-7:-6,
+    after:s=>/^ⁿ?d͡/.test(s)?/ʒ/.test(s)?-85:-74:/^t͡[sʃɬ]$/.test(s)?/ɬ/.test(s)?-20:-45:/ʼ$/.test(s)?12:s==='ʔ'?29:/^[bm]$/.test(s)?-10:/^[dn]$/.test(s)?10:/^(ᵑɡʷ?|ⁿd|ɡʷ)$/.test(s)?20:/^[ɡŋɲ]ʷ?$|^[fsʃɬ]$/.test(s)?4:0};
   const KAL={vowel:[[91,99],[220,205]],held:{p:135,t:113,k:113,q:118,m:152,n:117,'ɬ':80,'t͡s':125},twice:{p:118,t:97,k:86,q:95,other:99},before:s=>({p:1,t:4,k:-7,q:-5,n:7,'ŋ':-2,m:-9})[s]??(/^[sfxχɬ]$/.test(s)?25:/^t͡s/.test(s)?4:0),tones:[3.3,-2.6,5.6],sooner:[60,40,40]};
   // Danish (docs/text.md). `vowel`: short and long under stress, means of five speakers in a sentence (Bundgaard 1980). `cut`: a long vowel with stød
   // against one without. `weak`: without stress. `glide`: what a second part adds, as much as l. `more`: what stød adds to a consonant or a glide.
@@ -266,7 +273,7 @@ const WordPlan=(()=>{
       const own=[symbol+(long?'ː':''),symbol,symbol+'ː'].map(s=>V[lang==='de'?'german':'danish'].find(v=>v.symbol===s)).find(Boolean);
       if(own)return {posture:own.posture,nasal:false};
     }
-    if(TIMED[lang]&&!/^(sw|xh|da)$/.test(lang)){const own=V[{ka:'georgian',pl:'polish',qu:'quechua',mi:'maori',yo:'yoruba',nv:'navajo',it:'italian',ar:'arabic',tr:'turkish',fi:'finnish',et:'estonian',hi:'hindi',haw:'hawaiian',shi:'berber',quc:'kiche',moh:'mohawk',id:'indonesian',kl:'greenlandic',kk:'kazakh',pjt:'pitjantjatjara'}[lang]].find(v=>v.symbol===symbol.replace('\u0303','')+(y?.ends&&/^[ɑə]$/.test(symbol)?'\u031f':'')+(/^(ar|shi)$/.test(lang)&&back?'ˤ':'')+(/^(ar|nv|mi|hi|haw|pjt)$/.test(lang)&&long?'ː':''))??(lang==='haw'||lang==='hi'?V[lang==='hi'?'hindi':'hawaiian'].find(v=>v.symbol.replace('ː','')===symbol[0]):null)??(lang==='nv'?V.navajo.find(v=>v.symbol==={i:'ɪ',e:'ɛ'}[symbol[0]]):null);if(own)return {posture:own.posture,nasal:symbol.endsWith('\u0303')}}
+    if(TIMED[lang]&&!/^(sw|xh|da)$/.test(lang)){const own=V[{ka:'georgian',pl:'polish',qu:'quechua',mi:'maori',yo:'yoruba',nv:'navajo',it:'italian',ar:'arabic',tr:'turkish',fi:'finnish',et:'estonian',hi:'hindi',haw:'hawaiian',shi:'berber',quc:'kiche',moh:'mohawk',id:'indonesian',kl:'greenlandic',kk:'kazakh',pjt:'pitjantjatjara',hts:'hadza'}[lang]].find(v=>v.symbol===symbol.replace('\u0303','')+(y?.ends&&/^[ɑə]$/.test(symbol)?'\u031f':'')+(/^(ar|shi)$/.test(lang)&&back?'ˤ':'')+(/^(ar|nv|mi|hi|haw|pjt|hts)$/.test(lang)&&long?'ː':''))??(lang==='haw'||lang==='hi'?V[lang==='hi'?'hindi':'hawaiian'].find(v=>v.symbol.replace('ː','')===symbol[0]):null)??(lang==='nv'?V.navajo.find(v=>v.symbol==={i:'ɪ',e:'ɛ'}[symbol[0]]):null);if(own)return {posture:own.posture,nasal:symbol.endsWith('\u0303')}}
     if(symbol==='ə'&&lang==='fr')return {posture:V.frenchSchwa.posture,nasal:false};
     if(lang==='vi')symbol={a:'aː','ə':long?'əː':'ə'}[symbol]??symbol;
     if(/^(zh|ko|th|vi)$/.test(lang)){const own=V[{zh:'mandarin',ko:'korean',th:'thai',vi:'vietnamese'}[lang]].find(v=>v.symbol===symbol);if(own)return {posture:own.posture,nasal:false}}
@@ -290,7 +297,7 @@ const WordPlan=(()=>{
       return {...y,hum:true,onset:[...y.onset,m],like:near?.nucleus[0]??'ə'}});
     if(lang==='kk'&&syllables.length>1)syllables=syllables.map((y,k)=>({...y,ends:k===syllables.length-1}));
     if(lang==='da')syllables=syllables.map(y=>({...y,cut:y.stod?'vowel':(i=>i<0?null:i)(y.coda.findIndex(s=>s.endsWith('ˀ'))),onset:danes(y.onset),coda:danes(y.coda)}));
-    const marked=syllables.some(y=>y.stress),fast=rateOf(lang),timed=TIMED[lang],VOT=VOTS[lang]??{},puffOf=(s,k)=>lang==='pjt'&&k?PIT.later[s]:VOT[s],firm=(y,k,all)=>lang==='pjt'?k===0?1:k===1?2:0:y.stress&&all===1,quick=timed?()=>false:lang==='fr'?y=>!!phrase||y!==syllables.at(-1):y=>!!phrase||marked&&!y.stress;
+    const marked=syllables.some(y=>y.stress),fast=rateOf(lang),timed=TIMED[lang],VOT=VOTS[lang]??{},puffOf=(s,k)=>lang==='pjt'&&k?PIT.later[s]:lang==='hts'&&k?HAD.later[s]??VOT[s]:VOT[s],firm=(y,k,all)=>lang==='pjt'?k===0?1:k===1?2:0:y.stress&&all===1,quick=timed?()=>false:lang==='fr'?y=>!!phrase||y!==syllables.at(-1):y=>!!phrase||marked&&!y.stress;
     const weak=y=>phrase&&lang!=='fr'?!timed&&marked&&!y.stress:quick(y); // Vowels without stress stop short, also in a phrase.
     const nodes=[],edges=[];let consonant=0,pose=0,lastSound='',tempo;
     // `at` is where the node should land, in degrees, if every coupling were met. It only sets the starting phases.
@@ -303,14 +310,14 @@ const WordPlan=(()=>{
       const n=++consonant,index=L.sounds.indexOf(baseOf(symbol)),known=L.sounds.indexOf(symbol),i=known<0?index:known,base=baseOf(symbol),ejective=symbol.endsWith('ʼ'),gentle=base in L.soft||lang==='es'&&'bdɡ'.includes(base);
       // After a nasal, or d after l, the closure simply goes on. At the start of a word it is held longer.
       const joined=gentle&&!(base in L.soft)&&!!lastSound&&(isNasal(lastSound)?'nose':base==='d'&&lastSound==='l'&&'l'),natural=gentle&&!(base in L.soft)?joined?80:180:lasts(symbol),long=(length??natural*(hurry?Math.max(1,fast/QUICK):1)*pace)+wait,hard=lang==='ru'&&HARDENED.test(base),lips=!hard&&/^[pbm]$/.test(base)||base==='β̞';
-      if(lang==='hi'&&/^t͡ʃ/.test(symbol))wait+=PRESS;if(lang==='da'&&symbol==='t͡sʰ')wait+=DAN.press;
+      if(lang==='hi'&&/^t͡ʃ/.test(symbol))wait+=PRESS;if(lang==='da'&&symbol==='t͡sʰ')wait+=DAN.press;if(lang==='hts'&&/^t͡.ʰ?$/.test(symbol))wait+=HAD.press;
       const prior=lastSound;lastSound=base;
       const glottal='hɦʔ'.includes(symbol),held={h:8,'ɦ':2,'ʔ':glottis??-2}[symbol];
       const id=lips?'con'+n+'_'+(ejective?10:base==='β̞'?9:'pbm'.indexOf(base)):'fri'+n+'_'+i;
       let list=glottal?[]:lips?[single(id,'LC',gentle?L.GAP+.5:13,0,long)]:L.segment(id,i===known?symbol:base,0,long,{gentle,joined,wait,hard,...(hurry&&{beat:36*fast})});
       if(lang==='da'&&base==='ð̞')list=list.map(g=>g.task==='S2_dental'?{...g,target:DAN.loose}:g); // A glide, so the tongue never touches (how near it comes is ours).
       const open=(target,on,off)=>list.push(single('air'+n+'_'+i,'GLW',target,on,off));
-      const stop=/^([pkcqʈ]|t̪?|k\u031f|k͡p)[ʰ\u0348\u031aˤʲ]?$/.test(symbol),blend=symbol.includes('͡')&&!(symbol in L.twofold)&&!click;
+      const stop=/^([pkcqʈ]|t̪?|k\u031f|k͡p)[ʰ\u0348\u031aˤʲ]?$/.test(symbol),blend=symbol.includes('͡')&&!(symbol in L.twofold)&&!click,little=lang==='hts'&&blend?20:30;
       if(glottal)open(SHUTS.has(lang)&&final?-2:held,0,final&&(symbol==='h'||SHUTS.has(lang))?long+FADE:long); // A last h runs on, or the voice would come back.
       // After ɬ the sides of the tongue must close again, or no stop could form.
       const beside=/^[ɬɮ]$/.test(prior)&&/^[td]/.test(base)&&L.fricatives.find(f=>f.symbol===prior).side;
@@ -321,13 +328,16 @@ const WordPlan=(()=>{
       else if(base in L.implosives)list.push(...L.implode('air'+n+'_'+i,0,long));
       // Slack voice: the folds part a little as the closure opens (ours).
       else if(drawl)open(SLACK,long-10,long+(lang==='hi'?95:75));
+      // Hadza [ŋ̊ǀˀ]: the folds shut as the click forms and part well after its pop. The nose stays open all the while (Sands et al. 1996).
+      else if(click&&symbol.endsWith('ˀ'))open(-2,0,long+(puff??51)-EASE-12);
+      else if(click&&puff!=null)open(puff>40?8:3.7,puff>40?90:0,long+puff-(puff>40?42:64));
       else if(click&&voiceless(symbol))open(symbol.endsWith('ʰ')?8:3.7,symbol.endsWith('ʰ')?90:0,symbol.endsWith('ʰ')?long+18:long-45);
       // Mohawk [d ɡ d͡ʒ]: voice stops in the closure and comes back a little after the release. At the start of a word it waits for the release.
       else if(lang==='moh'&&MOHAWK.puff[symbol])open(3.7,n===1?0:MOHAWK.hush,long+MOHAWK.puff[symbol]-45);
       else if(voiceless(symbol)){
         // Breath after the release, or a small early opening without it. At the end of a word the glottis stays open.
         if(symbol.endsWith(HELD))open(4,long*.4,long); // Held shut, so nothing is released.
-        else if(puff!=null)open(puff>30?8:3.7,puff>30?(blend?55:long-70):0,puff>30?long+puff-40:blend?long-60:long-(lang==='ru'?EAGER[base]??45:45));
+        else if(puff!=null)open(puff>little?8:3.7,puff>little?(blend?55:long-70):0,puff>little?long+puff-40:blend?long-(lang==='hts'?53:60):long-(lang==='ru'?EAGER[base]??45:45));
         else if(final)open(8,blend?55:stop?40:0,long+FADE);
         else if(symbol.endsWith('ʰ'))open(8,55,blend?long+60:166);
         else if(stop)open(3.7,0,wait+80*pace);
@@ -369,10 +379,10 @@ const WordPlan=(()=>{
       }
       if(timed){
         // The next consonant forms when this vowel has sounded for its time. EARLY makes up for the closing and opening movements.
-        const done=(places.at(-1)??0)/DEG+(lang==='pjt'&&count?(([a,b])=>b-a)(PIT.fix[y.onset[all-1]]??[0,0]):0)+(count?heldFor(y.onset[all-1],lang,firm(y,k,all))+leadOf(y.onset[0],lang,!k&&all===1)+(lang!=='nv'&&/^(t͡s|t͡ʃ)$/.test(y.onset[all-1])?35:lang==='ar'&&y.onset[all-1]==='ʔ'?45:lang==='nv'&&y.onset[all-1]==='ʔ'?25:/^([sʃfçxhħθɬʂ]ˤ?ʲ?|ɕː)$/.test(y.onset[all-1])?25:(puffOf(y.onset[all-1],k)??0)):k?LEVEL.has(lang)?EARLY:0:110),heard=timed(y,k,syllables);
+        const done=(places.at(-1)??0)/DEG+(lang==='hts'?HAD.after(y.onset[0]??''):0)+(lang==='pjt'&&count?(([a,b])=>b-a)(PIT.fix[y.onset[all-1]]??[0,0]):0)+(count?heldFor(y.onset[all-1],lang,firm(y,k,all))+leadOf(y.onset[0],lang,!k&&all===1)+(lang!=='nv'&&/^(t͡s|t͡ʃ)$/.test(y.onset[all-1])?35:lang==='ar'&&y.onset[all-1]==='ʔ'?45:lang==='nv'&&y.onset[all-1]==='ʔ'?25:/^([sʃfçxhħθɬʂ]ˤ?ʲ?|ɕː)$/.test(y.onset[all-1])?25:(puffOf(y.onset[all-1],k)??0)):k?LEVEL.has(lang)?EARLY:0:110),heard=timed(y,k,syllables);
         v.done=done;v.heard=heard;v.gap=Math.min(359,(done+heard-EARLY)*DEG);
         if(second){v.slide=(done+heard*.4)*DEG;v.after=v.gap-v.slide}
-        v.hold=done+(lang==='nv'?heard-15:lang==='moh'||lang==='id'?Math.max(20,heard+MOHAWK.last):lang==='da'?heard+DAN.rest:lang==='kk'?Math.max(20,heard+KAZ.last):lang==='pjt'?Math.max(20,heard+PIT.last):heard*LASTING);
+        v.hold=done+(lang==='nv'?heard-15:lang==='moh'||lang==='id'?Math.max(20,heard+MOHAWK.last):lang==='da'?heard+DAN.rest:lang==='kk'?Math.max(20,heard+KAZ.last):lang==='pjt'?Math.max(20,heard+PIT.last):lang==='hts'?Math.max(20,heard+HAD.last):heard*LASTING);
       }
       const wide=y=>lang==='pt'&&!!y&&y.nucleus.length===1&&y.nucleus[0].endsWith('\u0303'),nosy=isNasal(y.onset[0]??'-');
       if(wide(y)&&!isNasal(syllables[k+1]?.onset[0]??'-'))v.gap=SYLLABLE+WIDE*DEG;

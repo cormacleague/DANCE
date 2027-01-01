@@ -1,12 +1,12 @@
 'use strict';
 // From spelling to IPA with syllables, for one word. Rules, sources and limits: docs/text.md
-// General American English comes from the CMU dictionary, French from Lexique, German from Wiktionary, and Danish from the lexicon of NST. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul, Brazilian Portuguese, Italian, Polish, Georgian, Kazakh, Pitjantjatjara, Turkish, Finnish, Navajo, Quechua, Māori, Hawaiian, Hindi, Vietnamese, Greenlandic, Yoruba, Tashlhiyt, Swahili and Xhosa come from spelling rules, with word lists for what spelling hides.
+// General American English comes from the CMU dictionary, French from Lexique, German from Wiktionary, and Danish from the lexicon of NST. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul, Brazilian Portuguese, Italian, Polish, Georgian, Kazakh, Pitjantjatjara, Hadza, Turkish, Finnish, Navajo, Quechua, Māori, Hawaiian, Hindi, Vietnamese, Greenlandic, Yoruba, Tashlhiyt, Swahili and Xhosa come from spelling rules, with word lists for what spelling hides.
 const Pronounce=(()=>{
   const fail=m=>{throw new RangeError(m)};
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
   // Prenasalized stops, stops with slack voice, implosives and clicks. ᵐb is one closure whose first part is nasal.
-  const clicks=['ǀ','ǃ','ǁ'].flatMap(c=>['ᵑk͡'+c+'ʼ','k͡'+c+'ʰ','k͡'+c,'ɡ͡'+c+'ʱ','ŋ͡'+c+'ʱ','ŋ͡'+c,c]);
-  const consonants=[...clicks,'ɕː','ɫ','kʷ','ɡʷ','qʷ','χʷ','ʁʷ','zˤ','ʒˤ','ɾˤ','rˤ',...['p','b','t','d','k','ɡ','m','n','f','v','s','z','x','ɣ','l','r'].map(c=>c+'ʲ'),'ᵐpʼ','ᵐb','ⁿt͡sʼ','ⁿt͡ʃʼ','ⁿt͡ɬʼ','ⁿtʼ','ⁿd͡ʒ','ⁿd͡ɮ','ⁿd','ⁿz','ᶮcʼ','ᶮɟ','ᵑkʼ','ᵑɡ','ᶬv','d͡ʒʱ','bʱ','dʱ','ɡʱ','ɟʱ','qʰ','p͡f','k͡p','ɡ͡b','t͡sʼ','t͡ʃʼ','t͡ɬʼ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡ɬʰ','t͡ɬ','d͡ɮ','β̞','ð̞','ɣ̞','ɰ̃','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡ɕʰ','tˤ','dˤ','sˤ','ðˤ','lˤ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','t͡ɕ','d͡ʑ','t̪ʰ','d̪ʱ','ʈʰ','ɖʱ','ɽʱ','t̪','d̪','ʈ','ɖ','ɳ','ɽ','ɭ','ɻ','pʰ','tʰ','kʰ','cʰ',...'ɓɗʄɠpbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟɕʑɴʔʋqɬɮ'];
+  const clicks=['ǀ','ǃ','ǁ'].flatMap(c=>['ŋ\u030a͡'+c+'ˀ','ᵑk͡'+c+'ʼ','k͡'+c+'ʰ','k͡'+c,'ɡ͡'+c+'ʱ','ŋ͡'+c+'ʱ','ŋ͡'+c,c]);
+  const consonants=[...clicks,'ɕː','ɫ','kʷʰ','kʷʼ','ᵑɡʷ','ŋʷ','ᵐpʰ','ⁿtʰ','ᵑkʰ','ⁿt͡sʰ','ⁿt͡ʃʰ','ⁿd͡z','kʷ','ɡʷ','qʷ','χʷ','ʁʷ','zˤ','ʒˤ','ɾˤ','rˤ',...['p','b','t','d','k','ɡ','m','n','f','v','s','z','x','ɣ','l','r'].map(c=>c+'ʲ'),'ᵐpʼ','ᵐb','ⁿt͡sʼ','ⁿt͡ʃʼ','ⁿt͡ɬʼ','ⁿtʼ','ⁿd͡ʒ','ⁿd͡ɮ','ⁿd','ⁿz','ᶮcʼ','ᶮɟ','ᵑkʼ','ᵑɡ','ᶬv','d͡ʒʱ','bʱ','dʱ','ɡʱ','ɟʱ','qʰ','p͡f','k͡p','ɡ͡b','t͡sʼ','t͡ʃʼ','t͡ɬʼ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡ɬʰ','t͡ɬ','d͡ɮ','β̞','ð̞','ɣ̞','ɰ̃','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡ɕʰ','tˤ','dˤ','sˤ','ðˤ','lˤ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','t͡ɕ','d͡ʑ','t̪ʰ','d̪ʱ','ʈʰ','ɖʱ','ɽʱ','t̪','d̪','ʈ','ɖ','ɳ','ɽ','ɭ','ɻ','pʰ','tʰ','kʰ','cʰ',...'ɓɗʄɠpbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟɕʑɴʔʋqɬɮ'];
   // Written without a mark, these count as one vowel that glides. Any vowel can also carry the mark ̯ on its second part.
   const pairs=['aɪ','aʊ','ɔɪ','eɪ','oʊ'], GLIDE='\u032f', NASAL='\u0303', QUIET='\u0325', LONG='ː', DROP='ꜜ';
   // Tense and unreleased consonants, and consonants that serve as a vowel. Tone letters run from 1, low, to 5, high.
@@ -64,7 +64,7 @@ const Pronounce=(()=>{
     if(lang==='moh')return s.length<2||/^[hʔ]$/.test(s[0])===false&&(s.length===2&&/^[jw]$/.test(s[1])||s[0]==='n'&&/^(h|ɾ|hɾ)$/.test(s.slice(1).join('')));
     // Danish: one consonant, or s, a stop and a glide or l or ʁ, in any part. Not ð ŋ, nor anything with stød.
     if(lang==='da')return !list.length||/^(s|ɕ|[bd]\u0325|ɡ\u030a|[pk]ʰ|tˢ|[fvhmnljʁwtɡkbdp])?([bd]\u0325|ɡ\u030a|[mnv])?[lʁjvn]?$/.test(list.join('').normalize('NFD'))&&list.join('')!=='ŋ'&&(list.length<2||!/^[lʁjw]/.test(list[0]))&&list.every((c,i)=>!i||c!==list[i-1]);
-    if(lang==='kk'||lang==='pjt')return s.length<2;
+    if(lang==='kk'||lang==='pjt'||lang==='hts')return s.length<2;
     if(lang==='fr')s=s.map(c=>c==='χ'?'ʁ':c);
     if(lang==='el'&&s.length>1){
       // A palatal that comes from i, as in [matça], can follow any beginning.
@@ -116,7 +116,7 @@ const Pronounce=(()=>{
       }
       const own=(lang==='zh'?[...hums,'ɚ']:lang==='ko'?seoul:lang==='th'?siam:lang==='vi'?viet:lang==='id'?java:lang==='da'?danes:[]).find(c=>s.startsWith(c.normalize('NFD')));
       const c=own??hummed(s)??consonants.find(c=>s.startsWith(c.normalize('NFD')))??vowels.find(v=>s.startsWith(v));
-      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|da|tr|fi|ar|it|nv|mi|haw|hi|xh|th|vi|moh|kl|pjt)$/.test(lang)?'The mark ː goes after a vowel':lang==='ru'?'Russian has one long consonant, ɕː. Write others twice':'Length marks work only in Arabic, Danish, German, Greenlandic, Italian, Hawaiian, Hindi, Māori, Mohawk, Navajo, Turkish, Finnish, Estonian, Thai, Vietnamese, Xhosa, and Japanese for now, and pitch marks only in Japanese');
+      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|da|tr|fi|ar|it|nv|mi|haw|hi|xh|th|vi|moh|kl|pjt|hts)$/.test(lang)?'The mark ː goes after a vowel':lang==='ru'?'Russian has one long consonant, ɕː. Write others twice':'Length marks work only in Arabic, Danish, German, Greenlandic, Hadza, Italian, Hawaiian, Hindi, Māori, Mohawk, Navajo, Turkish, Finnish, Estonian, Thai, Vietnamese, Xhosa, and Japanese for now, and pitch marks only in Japanese');
       if(c==='ɰ̃'.normalize('NFC')&&lang!=='ja')fail('No gestures yet for “ɰ̃” outside Japanese');
       if(!c)fail('No gestures yet for “'+s.match(/^.\p{M}*/u)[0]+'”');
       s=s.slice(c.normalize('NFD').length);
@@ -134,13 +134,13 @@ const Pronounce=(()=>{
         pieces.at(-1).push({s:c});continue;
       }
       const t={s:c};if(isVowel(c)&&s[0]===NASAL){t.s+=NASAL;s=s.slice(1)}
-      if((lang==='nv'||lang==='yo')&&isVowel(c)){
+      if((lang==='nv'||lang==='yo'||lang==='hts')&&isVowel(c)){
         const m=/^[\u0300-\u0304\u030c]*/.exec(s)[0],k=Object.keys(TONED).find(k=>m.includes(TONED[k]));
         if(!t.s.endsWith(NASAL)&&m.includes(NASAL))t.s+=NASAL;
         t.tone=k??(lang==='yo'?'M':'L');s=s.slice(m.length);
-        if(lang==='yo'?t.tone.length>1:t.tone==='M')fail(lang==='yo'?'A Yoruba vowel is high, mid, or low':'A Navajo vowel is high or low');
+        if(lang==='yo'?t.tone.length>1:t.tone==='M')fail(lang==='yo'?'A Yoruba vowel is high, mid, or low':'A '+(lang==='hts'?'Hadza':'Navajo')+' vowel is high or low');
         if(s[0]===LONG){t.long=true;s=s.slice(1)}
-        if(!t.long&&t.tone.length>1&&s[1]!==GLIDE)fail('Only a long vowel can rise or fall in Navajo');
+        if(!t.long&&t.tone.length>1&&s[1]!==GLIDE)fail('Only a long vowel can rise or fall in '+(lang==='hts'?'Hadza':'Navajo'));
       }
       // Xhosa tones are optional, because its spelling leaves them out.
       if(lang==='xh'&&isVowel(c)){
@@ -656,6 +656,41 @@ const Pronounce=(()=>{
       out.push({s});
     });
     const list=syllables(out,'pjt');list[0].stress=1;return [write(list)];
+  }
+  // --- Hadza ----------------------------------------------------------------------------------------------------
+  // Hadza has no agreed spelling. These Latin letters are ours, with c q x for the clicks as in Xhosa. The click letters of the IPA work too.
+  const HADZA=(()=>{
+    const t={p:'p',ph:'pʰ',b:'b',t:'t',th:'tʰ',d:'d',k:'k',kh:'kʰ',g:'ɡ',kw:'kʷ',khw:'kʷʰ',kwh:'kʷʰ',gw:'ɡʷ',"p'":'pʼ',"k'":'kʼ',"kw'":'kʷʼ',"k'w":'kʷʼ',mph:'ᵐpʰ',mb:'ᵐb',nth:'ⁿtʰ',nd:'ⁿd',nkh:'ᵑkʰ',ng:'ᵑɡ',ngw:'ᵑɡʷ',
+      m:'m',n:'n',ny:'ɲ',"ng'":'ŋ',"ng'w":'ŋʷ',ts:'t͡s',tsh:'t͡sʰ',"ts'":'t͡sʼ',dz:'d͡z',tc:'t͡ʃ',tch:'t͡ʃʰ',"tc'":'t͡ʃʼ',j:'d͡ʒ',tl:'t͡ɬ',tlh:'t͡ɬʰ',"tl'":'t͡ɬʼ',ntsh:'ⁿt͡sʰ',ndz:'ⁿd͡z',ntch:'ⁿt͡ʃʰ',nj:'ⁿd͡ʒ',
+      f:'f',s:'s',sh:'ʃ',hl:'ɬ',h:'ɦ',l:'l',r:'ɾ',w:'w',y:'j',"'":'ʔ'};
+    for(const [c,s] of [['c','ǀ'],['q','ǃ'],['x','ǁ'],['ǀ','ǀ'],['ǃ','ǃ'],['ǁ','ǁ']])Object.assign(t,{[c]:'k͡'+s,[c+'h']:'k͡'+s+'ʰ',['n'+c]:'ŋ͡'+s,[c+"'"]:'ŋ\u030a͡'+s+'ˀ'});
+    return t;
+  })();
+  // Words whose tones are printed in Harvey, Griscom & Coburn (2026) or Coburn (2024), so that they can be typed without marks.
+  const TUNED=new Map(`hàdzà hàdzàné hàdzàbé'é bàáwà 'áyàkó 'òlà wá'à 'òóbà 'ákwhákó 'úkwhákó 'úphúkwà 'ínthàwè 'áhà 'áhù hátl'èbé'é nkhòlòkó pápàsà kwátlákó tlhákwákó tl'òdzò 'ìdíígá
+    xhá'ànò kàxhà ché'áá qhákùù céléé púché tsìpìtí tcàtcà wèts'á'íkó ts'òkwànà dóngókó tc'ábákó yàmù'á nqánà nxá'à nxú'ù tác'è x'ò'ó q'òyé háq'ákó sémé mànàkó bà'àlákó tìítì séétá ntshàkó ts'ìfí 'átí khélá kámú
+    bòné sàmàkà píyè 'ítchààmè bòthánó 'ònó 'ònókó té tékó bámí bóókó 'ùníbì'ì 'ònébè'è 'ùúbì'ì 'òóbè'è kwétl'è ngàthá mbàlàtàkó bísòkò pákápá'á k'ùmí hàká kháhá máthé khò'ò 'áthò ts'àkè`
+    .split(/\s+/).map(w=>[w.normalize('NFD').replace(/[\u0300\u0301]/g,'').replace(/^'/,''),w]));
+  function hadza(word){
+    let w=word.trim().toLowerCase().normalize('NFD').replace(/[’ʼ‘`ʔˀ]/g,"'").replace(/ɡ/g,'g').replace(/ɬ/g,'hl').replace(/ʃ/g,'sh').replace(/ɦ/g,'h').replace(/\|\|/g,'ǁ').replace(/\|/g,'ǀ').replace(/!/g,'ǃ').replace(/-/g,'');
+    if(!w)fail('Type a word');
+    if(!/[\u0300\u0301]/.test(w))w=(TUNED.get(w.replace(/^'/,''))??w).normalize('NFD');
+    if(/^[aeiou]/.test(w))w="'"+w; // Every syllable begins with a consonant, if only a glottal stop.
+    const out=[];
+    while(w){
+      const v=/^([aeiou])([\u0300\u0301\u0303]*)(?:\1([\u0300\u0301\u0303]*))?/.exec(w);
+      if(v){
+        const tone=m=>m.includes('\u0301')?'H':'L',a=tone(v[2]),b=v[3]==null?a:tone(v[3]);
+        if(out.length&&isVowel(out.at(-1).s))fail('Two vowels in a row need a consonant between them, such as \' y or w');
+        out.push({s:v[1]+((v[2]+(v[3]??'')).includes(NASAL)?NASAL:''),tone:a===b?a:a+b,...(v[3]!=null&&{long:true})});w=w.slice(v[0].length);continue;
+      }
+      const k=[4,3,2,1].map(n=>w.slice(0,n)).find(k=>Object.hasOwn(HADZA,k));
+      if(!k)fail('“'+w.match(/^.\p{M}*/u)[0].normalize('NFC')+'” is not used here for Hadza');
+      if(out.length&&!isVowel(out.at(-1).s))fail('In Hadza every consonant needs a vowel after it');
+      out.push({s:HADZA[k]});w=w.slice(k.length);
+    }
+    const list=syllables(out,'hts');if(list.at(-1).coda.length)fail('Every Hadza syllable ends in a vowel');
+    return [write(list)];
   }
   // --- Kazakh ------------------------------------------------------------------------------------------------
   // From its spelling, in Cyrillic or in the Latin letters of 2021. Sounds after McCollum & Chen 2021. See docs/text.md.
@@ -1930,6 +1965,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {pitjantjatjara,kazakh,danish,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {hadza,pitjantjatjara,kazakh,danish,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

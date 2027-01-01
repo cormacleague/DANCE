@@ -113,6 +113,12 @@ const Demos={
     ['күн','Sun','It means “sun” or “day.” It is a front word, with [k] and a front vowel. Compare *құн*.'],
     ['рахмет','Thanks','It means “thank you.” It came from Arabic, and mixes a back vowel with a front one.'],
     ['Qazaqstan','Kazakhstan','The name of the country, in the Latin letters of 2021. In Cyrillic it is *Қазақстан*.']],
+  hts:[
+    ["háq'ákó",'Stone','It means “stone.” In the click [ŋ̊͡ǃˀ] air goes out through the nose before it and the glottis is shut, so the vowel before it sounds nasal. Hadza is related to no other language we know of.'],
+    ["tl'òdzò",'Language','It means “language.” [t͡ɬʼ] hisses at the sides of the tongue for a moment, and then there is silence until the vowel. It is pushed out by the larynx.'],
+    ["xhá'ànò",'Dog','It means “dog.” The click [k͡ǁʰ] lets go at the sides of the tongue, and breath follows it. The first syllable is high, and the rest are low.'],
+    ["nxá'à",'Scavenge','It means “to scavenge.” The voice goes on through the nose while the mouth makes the click [ŋ͡ǁ].'],
+    ['hàdzà','Human','It means “human,” and is where the name of the language comes from. Both syllables are low.']],
   pjt:[
     ['aṉangu','Person','It means “person,” and is what people of this region call themselves. The line under n marks [ɳ], with the tip of the tongue curled back. In [ŋ] the back of the tongue closes instead.'],
     ['wanka','Awake','It means “awake.” Its [n] is made just behind the teeth. Compare *waṉka* and *wangka*.'],

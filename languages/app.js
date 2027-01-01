@@ -31,7 +31,7 @@
     const l=chosen.language,p=el('p','links'),open=el('a','open','Hear it in Vocal Tract →'),chart=el('a','chart','IPA chart →'),more=el('a','','Glottolog ↗');
     open.href='../gl04/index.html?lang='+l.id;chart.href='../charts/index.html#'+l.id;more.href='https://glottolog.org/resource/languoid/id/'+l.code;p.append(open,chart,more);
     const kin=members(l.family).filter(x=>x!==l);
-    box.append(el('h2','',l.name),el('p','path',l.line.join(' › ')),el('p','','Model: '+LanguageSources[l.id].voice+' '+(kin.length?'Related here: '+kin.map(x=>x.name).join(', ')+'.':'It has no relatives here.')),p);
+    box.append(el('h2','',l.name),el('p','path',l.line.join(' › ')),el('p','','Model: '+LanguageSources[l.id].voice+' '+(kin.length?'Related here: '+kin.map(x=>x.name).join(', ')+'.':l.line[0].endsWith('(isolate)')?'It has no known relatives anywhere.':'It has no relatives here.')),p);
   }
 
   // --- How the sample leans ---

@@ -189,6 +189,8 @@ const Vowels=(()=>{
     ['æ',[776,1768],5,-2,5,112,2,1,0],['e',[415,2065],1,1,16,126,3,1,0],['ɵ',[453,1339],2,-6,6,88,2,5,3],['ɪ',[527,1744],1,6,11,100,0,0,0],['ʏ',[454,1633],1,3,9,118,0,3,2],['i',[309,2174],0,1,15,120,0,0,0]]);
   // Pitjantjatjara, fitted to three women, read from a plot (Tabain & Butcher 2014, Figure 3), divided by 1.17 for the tract of a man.
   const pitjantjatjara=from('Tabain & Butcher 2014, read from a plot and divided by 1.17',[['a',[588,1438],3,8,10,83,0,5,0],['aː',[662,1424],4,-4,13,93,1,6,0],['i',[383,2117],0,3,13,126,1,1,0],['iː',[391,2224],2,7,16,118,0,1,0],['u',[409,965],1,6,12,74,12,2,3],['uː',[415,889],2,2,15,75,1,6,1]]);
-  return {MODEL,HOLD,pitjantjatjara,kazakh,danish,greenlandic,vietnamese,indonesian,mohawk,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  // Hadza. F1 and F2 at the middle of short and long vowels in verbs, three men (Harvey, Griscom & Coburn 2026, Figure 2), read by eye. See docs/vowels.md.
+  const hadza=from('Harvey et al. 2026, three men, read from a plot',[['i',[315,2057],1,-1,16,124,0,1,0],['iː',[302,2205],0,7,16,118,1,1,0],['e',[474,1715],2,6,15,107,1,4,0],['eː',[453,1812],2,3,15,112,0,5,0],['a',[662,1374],4,1,10,79,0,7,0],['aː',[688,1249],6,-4,13,78,3,5,0],['o',[459,1018],1,-4,14,89,0,2,3],['oː',[440,865],2,5,15,72,6,5,1],['u',[323,890],1,4,14,91,2,9,1],['uː',[312,725],0,-2,15,84,3,6,2]]);
+  return {MODEL,HOLD,hadza,pitjantjatjara,kazakh,danish,greenlandic,vietnamese,indonesian,mohawk,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;
