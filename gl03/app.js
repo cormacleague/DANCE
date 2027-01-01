@@ -55,7 +55,7 @@ function update(){
   result=sharedJaw(p);
   Motion.set({...MotionData.sharing(result.rows),time:+el('time').value,stop:()=>sound.stop(),
     seek:t=>{el('time').value=t;inspect()},
-    audio:()=>DanceAudio.render(result.rows.map(r=>DanceAudio.proxy(r.lip,r.tip)),+el('pitch').value)});
+    audio:()=>sound.samples(false)});
   el('difference').textContent='Released vs always controlled · '+result.controllerRMSE.toFixed(3)+' mm jaw RMSE';
   for(const k of fields) el('o'+k).textContent=(k==='lag'&&p.lag>0?'+':'')+p[k]+(k==='cost'?'':' ms');
   for(const button of document.querySelectorAll('[data-lag]')) button.setAttribute('aria-pressed',+button.dataset.lag===p.lag);
@@ -108,6 +108,7 @@ const sound=soundPanel({
   lab:'GL03', comparison:'Released',
   note:'Trial = always controlled. Both previews use the same vocal tract geometry. The upper plot shows controlled tasks.',
   frames:other=>result.rows.map(r=>other?DanceAudio.proxy(r.freeLip,r.freeTip):DanceAudio.proxy(r.lip,r.tip)),
+  voices:(other,hz)=>TractVoice.gaps(result.rows.map(r=>(other?MotionBridge.moving(r.freeLip,r.freeTip):MotionBridge.moving(r.lip,r.tip)).rows.map(r=>r.gap)),MotionBridge.walls,MotionBridge.areaAt,hz),
   seek:t=>{el('time').value=t;inspect()}
 });
 update();

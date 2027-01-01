@@ -14,6 +14,6 @@ const MotionBridge=(()=>{
     return {rows,areas:rows.map(r=>Math.max(Math.PI/16,r.area))};
   }
   function moving(lip,tip=0){return fixedFrame({...g.neutral,lip:3+lip,tip:9+tip})}
-  return {fixedFrame,moving,neutral:g.neutral,areaAt:g.areaAt,shape:g.shape};
+  return {fixedFrame,moving,walls:base.map(r=>r.wall),neutral:g.neutral,areaAt:g.areaAt,shape:g.shape};
 })();
 if(typeof module!=='undefined')module.exports=MotionBridge;

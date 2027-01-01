@@ -26,6 +26,7 @@ function solve(s){
 }
 const sound=soundPanel({lab:'GL10',comparison:()=>!plain?'Flat pitch':state.focus!==null?'Without focus':NAME[state.lang]+' prosody',
   note:'No listener has judged this voice.',
+  voices(other,hz){const {run,air,tune}=other&&plain?plain:shown;return TractVoice.moving({...run,air},other&&!plain?hz:tune.map(st=>hz*2**(st/12)))},
   flow:other=>(other&&plain?plain:shown).air.flow,frames:other=>(other&&plain?plain:shown).run.frames.map(f=>f.areas),
   melody:other=>other&&!plain?null:(other?plain:shown).tune,seek:t=>{cursor=t;needle()}});
 const say=t=>{get('status').textContent=t};

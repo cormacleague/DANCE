@@ -58,6 +58,10 @@ with sync_playwright() as pw:
     for part in [block,'#start','#trace','#play','#shape','#stats','.foot:not(#evidence)']:
         assert inside(part),part
     assert page.evaluate(ALIGNED)
+    # A wider font must not make the title bar taller, even with every button on show.
+    wide=page.add_style_tag(content='body *{letter-spacing:.09em!important}')
+    assert page.locator('#restore').is_visible() and page.locator('.title').evaluate('e=>e.offsetHeight')==46
+    wide.evaluate('e=>e.remove()')
     edited=saved()
     assert edited['events'][tip]=={**original['events'][tip],'start':start}
     page.uncheck('#compare')
