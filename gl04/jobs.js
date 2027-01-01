@@ -67,21 +67,11 @@ const TractJobs=(()=>{
   }
   // One pitch at a time, in both voices, so that switching between them is quick.
   function keepPitch(all,hz){for(const k of all.keys())if(k!==hz&&k!=='vtl'+hz)all.delete(k)}
-  // The VocalTractLab voice. It takes about as long as half the sound lasts, so it has a worker of its own.
-  let singer,lost=false,calls=0;const asked=new Map();
-  function sing(input){
-    if(!singer&&!lost&&typeof Worker!=='undefined'&&/^https?:$/.test(location.protocol))try{
-      singer=new Worker('../vtl/worker.js?v=2');
-      singer.onmessage=({data:{id,pcm,error}})=>{const job=asked.get(id);if(!job)return;asked.delete(id);if(pcm)job.yes(pcm);else job.no(Error(error))};
-      singer.onerror=singer.onmessageerror=()=>{lost=true;singer.terminate();singer=null;for(const job of asked.values())VtlAudio.render(job.input).then(job.yes,job.no);asked.clear()};
-    }catch{lost=true}
-    if(!singer)return VtlAudio.render(input);
-    return new Promise((yes,no)=>{asked.set(++calls,{input,yes,no});singer.postMessage({id:calls,input})});
-  }
+  // The VocalTractLab voice has a worker of its own (audio/vtl.js).
   function other(all,hz,make){
     const key='vtl'+hz;
     if(!all.has(key)){
-      const pcm=sing(make()).then(x=>{if(all.has(key))all.set(key,x);return x},e=>{all.delete(key);throw e});
+      const pcm=VtlAudio.sing(make()).then(x=>{if(all.has(key))all.set(key,x);return x},e=>{all.delete(key);throw e});
       keepPitch(all,hz);all.set(key,pcm);
     }
     return all.get(key);

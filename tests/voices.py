@@ -1,0 +1,117 @@
+"""The switch between the two voices, on every page that plays a sound, and in the movement viewer."""
+import functools
+import http.server
+import sys
+import threading
+import wave
+from pathlib import Path
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).parents[1]
+PAGES = sys.argv[1:] or ['gl02', 'gl03', 'gl04', 'gl05', 'gl06', 'gl08', 'gl09', 'gl10', 'charts']
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=ROOT))
+threading.Thread(target=server.serve_forever, daemon=True).start()
+# Note every sound that reaches an audio buffer, and every one that the other voice makes.
+SPY = '''() => {window.heard = []; window.made = []; const o = AudioBuffer.prototype.copyToChannel, p = HTMLMediaElement.prototype.play;
+  AudioBuffer.prototype.copyToChannel = function (a, ...r) {heard.push([a.length, Math.max(...a.map(Math.abs))]); return o.call(this, a, ...r)};
+  HTMLMediaElement.prototype.play = function () {heard.push([this.src, 1]); return p.call(this)};
+  const s = VtlAudio.sing; VtlAudio.sing = x => {made.push(x); return s(x)}}'''
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
+    for name in PAGES:
+        page = browser.new_page(viewport={'width': 1280, 'height': 800})
+        errors, asked = [], []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.on('request', lambda r: asked.append(r.url))
+        page.goto(f'http://127.0.0.1:{server.server_port}/{name}/index.html')
+        page.wait_for_load_state('networkidle')
+        if name == 'charts':
+            page.click('[data-sound="cs"]')
+            page.click('#hear')
+        host, play = page.locator('[data-voice]'), '#play' if name in ('gl05', 'gl06') else '#hear'
+        page.wait_for_function("!/orking/.test(document.getElementById('status')?.textContent)")
+        expect(host).to_have_attribute('data-voice', 'pt')
+        assert not any('vtl/core.js' in u or 'vtl/worker.js' in u for u in asked), name + ' fetched the second voice early'
+        page.evaluate(SPY)
+        # The switch changes the color of Play, and the other voice reaches the speakers.
+        before = page.evaluate(f"getComputedStyle(document.querySelector('{play}')).backgroundColor")
+        page.click('.voices label:has([value=vtl])')
+        expect(host).to_have_attribute('data-voice', 'vtl')
+        page.wait_for_timeout(400)
+        assert page.evaluate(f"getComputedStyle(document.querySelector('{play}')).backgroundColor") != before, name
+        page.click(play)
+        page.wait_for_function('heard.length && made.length', timeout=20000)
+        assert page.evaluate('heard[0][1] > .03'), name
+        assert not page.evaluate("typeof VtlCore !== 'undefined'"), name + ' did the work itself'
+        if play == '#hear':
+            page.click('.voices label:has([value=vtl])')
+            page.evaluate('() => {heard.length = 0}')
+            page.click('#compare')
+            page.wait_for_function('heard.length', timeout=20000)
+            expect(page.locator('#soundStatus')).to_have_text('')
+        # Switching back stops the sound, and a file says which voice made it.
+        page.click('.voices label:has([value=pt])')
+        expect(page.locator(play)).to_contain_text('▶')
+        page.click('.voices label:has([value=vtl])')
+        if name == 'gl06':
+            page.click('#exportMenu')
+        with page.expect_download() as got:
+            page.click('#wav')
+        assert 'VTL' in got.value.suggested_filename, got.value.suggested_filename
+        with wave.open(str(got.value.path())) as w:
+            assert w.getnframes() > 4000, name
+        # The switch fits a phone.
+        page.set_viewport_size({'width': 320, 'height': 700})
+        page.wait_for_function('document.documentElement.scrollWidth <= innerWidth')
+        box = page.locator('.voices').bounding_box()
+        assert box['x'] >= 0 and box['x'] + box['width'] <= 320, name
+        assert not errors, (name, errors)
+        page.close()
+
+    # The movement viewer follows the voice of its page.
+    for name in [p for p in PAGES if p in ('gl02', 'gl03', 'gl04', 'gl05', 'gl06')]:
+        page = browser.new_page(viewport={'width': 1280, 'height': 900})
+        errors = []
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.goto(f'http://127.0.0.1:{server.server_port}/{name}/index.html')
+        page.wait_for_load_state('networkidle')
+        page.evaluate(SPY)
+        page.evaluate('() => Motion.open()')
+        # The score editor has its own playback, so its viewer shows only the spectrum.
+        if name != 'gl06':
+            page.wait_for_selector('#go')
+            page.click('#go')
+            page.wait_for_function('heard.length')
+            assert page.evaluate('made.length') == 0, name
+            page.click('.voices label:has([value=vtl])')
+            expect(page.locator('#go')).to_have_text('▶ Play')
+            page.evaluate('() => {heard.length = 0}')
+            page.click('#go')
+            page.wait_for_function('heard.length && made.length')
+            expect(page.locator('#go')).to_have_text('Pause')
+            expect(page.locator('#scopeStatus')).to_have_text('')
+        page.click('.voices label:has([value=vtl])')
+        # Its spectrum is of the same voice, and changes with it.
+        ink = "(Motion.panel.shadowRoot ?? Motion.panel.getRootNode()).querySelector('#heat').toDataURL()"
+        page.select_option('#mode', 'audio')
+        expect(page.locator('#scopeStatus')).to_have_text('', timeout=20000)
+        other = page.evaluate(ink)
+        page.click('.voices label:has([value=pt])')
+        expect(page.locator('#scopeStatus')).to_have_text('', timeout=20000)
+        first = page.evaluate(ink)
+        page.click('.voices label:has([value=vtl])')
+        expect(page.locator('#scopeStatus')).to_have_text('', timeout=20000)
+        assert other != first and page.evaluate(ink) == other, name
+        expect(page.locator('#scopeStatus')).to_have_text('')
+        assert not errors, (name, errors)
+        page.close()
+    browser.close()
+print('PASS the two voices on ' + ', '.join(PAGES) + ' and in the movement viewer')

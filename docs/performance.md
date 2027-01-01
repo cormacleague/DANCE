@@ -18,7 +18,7 @@ How [the vocal tract page](../gl04/index.html) turns a score into movement and s
 - Sound is kept with its run, at one pitch. A changed score is a new run, so old sound cannot be heard. The movement viewer renders its own sound, because it plays scores at a flat pitch.
 - A closed movement viewer does nothing until it opens.
 
-- The [VocalTractLab voice](vocaltractlab.md) has its own worker, `vtl/worker.js`, because it takes longer. Its 310 KB core is fetched when that voice first plays.
+- The [VocalTractLab voice](vocaltractlab.md) has its own worker, `vtl/worker.js`, because it takes longer. Its 310 KB core is fetched when that voice first plays. All pages share it through `VtlAudio.sing`, which keeps the last four sounds.
 
 ## What makes the calculation shorter
 

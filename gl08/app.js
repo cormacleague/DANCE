@@ -19,6 +19,12 @@ function air(){
 const sound=soundPanel({
   lab:'GL08',comparison:'Neutral',
   note:'<span id="soundNote"></span>',
+  voices(other,hz){
+    if(other)return TractVoice.held(Geometry.shape(Geometry.neutral),span(true)+1,hz);
+    const list=glide?glide.frames:Array(still()+1).fill(results.get(chosen).tract),fill=x=>list.map(()=>x);
+    const tune=levels().length&&!mute()?Vowels.tone(levels(),span()).map(st=>hz*2**(st/12)):hz;
+    return TractVoice.shapes(list,tune,{...(open()&&{port:fill(100)}),...(mute()&&{glottis:fill(DanceFlow.BASE.peak)})});
+  },
   seek:t=>{if(glide)show(t)},
   prepare:()=>{if(glide)show(0)},
   flow:other=>other?undefined:air(),

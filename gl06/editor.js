@@ -10,7 +10,7 @@ function download(name,body,type='text/csv'){
 const View=(()=>{
   const keys=Object.keys(Score.tracks),short={lip:'Lip',tip:'Tip',body:'Body'};
   const color=k=>Score.tracks[k][2];
-  let score,rows,baseline,end,span,shape,surface,pcm,timer=null,ctx,player,picked=-1;
+  let score,rows,baseline,end,span,shape,surface,pcm,plays=0,timer=null,ctx,player,picked=-1;
   try{
     shape=Score.tract(MotionBridge);
     surface=MotionBridge.fixedFrame(MotionBridge.neutral).rows;
@@ -21,20 +21,27 @@ const View=(()=>{
   if(!canSound)$('sound').checked=false;
 
   const time=()=>+$('seek').value;
-  const samples=()=>pcm??=DanceAudio.render(rows.map(r=>shape(r).areas),135);
+  const voice=VoiceSwitch.add($('restore'),()=>{stop();pcm=null;message('');if(shape)Motion.revoice()},document.querySelector('main'));
+  document.querySelector('.voices').disabled=!canSound;
+  // The samples, or a promise of them in the second voice.
+  function samples(){
+    if(voice.now()==='vtl')return VtlAudio.sing(TractVoice.gaps(rows.map(r=>shape(r).gap),MotionBridge.walls,MotionBridge.areaAt,135));
+    return pcm??=DanceAudio.render(rows.map(r=>shape(r).areas),135);
+  }
   function buttons(){
     $('soundText').textContent=!canSound?'No sound':$('sound').checked?'Sound on':'Sound off';
-    $('play').innerHTML=timer!=null?'Pause':'▶ Play<span class="from"> from '+(time()>=end?0:time())+' ms</span>';
+    $('play').innerHTML=timer===0?'Making sound…':timer!=null?'Pause':'▶ Play<span class="from"> from '+(time()>=end?0:time())+' ms</span>';
     $('now').textContent=time()+' ms';
     $('back').disabled=$('first').disabled=time()<=0;
     $('next').disabled=time()>=end;
   }
   function stop(){
-    cancelAnimationFrame(timer); timer=null;
+    plays++;cancelAnimationFrame(timer); timer=null;
     if(player){player.stop();player.disconnect();player=null}
     if(rows)buttons();
   }
-  function play(){
+  // `made` is the sound, if it had to be waited for.
+  function play(made){
     if(timer!=null){stop();return}
     if(time()>=end)seek(0);
     const from=time(),speed=+$('speed').value,then=performance.now();
@@ -42,7 +49,14 @@ const View=(()=>{
     message('');
     if($('sound').checked)try{
       ctx??=new AudioContext();
-      const data=samples(),buffer=ctx.createBuffer(1,data.length,44100);
+      const data=made??samples();
+      if(data instanceof Promise){
+        ctx.resume().catch(()=>{});timer=0;buttons();
+        const mine=plays,end=next=>x=>{if(plays===mine){stop();next(x)}};
+        data.then(end(play),end(()=>message('This sound could not be made.')));
+        return;
+      }
+      const buffer=ctx.createBuffer(1,data.length,44100);
       buffer.copyToChannel(data,0);
       const source=ctx.createBufferSource();
       source.buffer=buffer; source.playbackRate.value=speed; source.connect(ctx.destination);
@@ -172,7 +186,7 @@ const View=(()=>{
     if(w&&w!==width){width=w;if(!$('timeline').contains(document.activeElement))lanes(rebind)}
   }).observe($('trace'));
 
-  $('play').onclick=play;
+  $('play').onclick=()=>play();
   $('first').onclick=()=>{stop();seek(0)};
   $('back').onclick=()=>{stop();seek(time()-1)};
   $('next').onclick=()=>{stop();seek(time()+1)};
@@ -213,7 +227,10 @@ const View=(()=>{
     }catch(err){message(err.message)}
     finally{e.target.value=''}
   };
-  $('wav').onclick=()=>download('score.wav',DanceAudio.wav(samples()),'audio/wav');
+  $('wav').onclick=async()=>{
+    const name=voice.now()==='vtl'?'score-VTL.wav':'score.wav';
+    try{download(name,DanceAudio.wav(await samples()),'audio/wav')}catch{message('This sound could not be made.')}
+  };
   $('csv').onclick=()=>{
     const names=Object.keys(rows[0]);
     download('movement.csv',[names.map(k=>k==='t'?'time_ms':/Velocity/.test(k)?k+'_mm_s':/active|conflicts/.test(k)?k:k+'_mm').join(','),
