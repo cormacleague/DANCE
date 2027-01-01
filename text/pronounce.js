@@ -1,6 +1,6 @@
 'use strict';
 // From spelling to IPA with syllables, for one word. Rules, sources and limits: docs/text.md
-// General American English comes from the CMU dictionary, French from Lexique, German from Wiktionary, and Danish from the lexicon of NST. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul, Brazilian Portuguese, Italian, Polish, Georgian, Armenian, Kabardian, Kazakh, Pitjantjatjara, Hadza, Turkish, Finnish, Navajo, Quechua, Māori, Hawaiian, Hindi, Vietnamese, Tagalog, Nungon, Greenlandic, Yoruba, Tashlhiyt, Swahili and Xhosa come from spelling rules, with word lists for what spelling hides.
+// General American English comes from the CMU dictionary, French from Lexique, German from Wiktionary, and Danish from the lexicon of NST. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul, Brazilian Portuguese, Italian, Polish, Georgian, Armenian, Kabardian, Kazakh, Pitjantjatjara, Hadza, Turkish, Finnish, Navajo, Quechua, Māori, Balsas Nahuatl, Hawaiian, Hindi, Vietnamese, Tagalog, Nungon, Greenlandic, Yoruba, Tashlhiyt, Swahili and Xhosa come from spelling rules, with word lists for what spelling hides.
 const Pronounce=(()=>{
   const fail=m=>{throw new RangeError(m)};
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
@@ -72,6 +72,7 @@ const Pronounce=(()=>{
     // Guaraní: one consonant, or h and w.
     // Basque: one consonant, or a stop or f with ɾ or l.
     if(lang==='eu')return s.length<2||s.length===2&&/^[lɾ]$/.test(s[1])&&/^[ptkbdɡfβðɣ]/.test(s[0])&&!/^[td]$/.test(s[0]+(s[1]==='l'?'':'.'));
+    if(lang==='ngu')return s.length<2; // Balsas Nahuatl: one consonant.
     if(lang==='gn')return s.length<2||s.join('')==='hw';
     if(lang==='yuw')return s.length<2||s.length===2&&!more&&/^(kʰ|b)$/.test(list[0])&&s[1]==='ɾ';
     if(lang==='trq')return s.length<2||s.length===2&&/^[sʃɾ]$/.test(s[0])&&!/^[jsʃɾ]$/.test(s[1])||s.length===2&&s[1]==='j';
@@ -130,7 +131,7 @@ const Pronounce=(()=>{
       }
       const own=(lang==='zh'?[...hums,'ɚ']:lang==='ko'?seoul:lang==='th'||lang==='yuw'?siam:lang==='vi'?viet:lang==='id'||lang==='tl'?java:lang==='da'?danes:[]).find(c=>s.startsWith(c.normalize('NFD')));
       const c=own??hummed(s)??consonants.find(c=>s.startsWith(c.normalize('NFD')))??vowels.find(v=>s.startsWith(v));
-      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|da|tr|fi|ar|it|nv|mi|haw|hi|xh|th|vi|moh|kl|pjt|hts|yuw|kbd|din|mn)$/.test(lang)?'The mark ː goes after a vowel':lang==='trq'?'The mark ː goes after a consonant in Triqui, whose vowels have no long and short kinds':lang==='ru'?'Russian has one long consonant, ɕː. Write others twice':'Length marks work only in Arabic, Danish, Dinka, German, Greenlandic, Hadza, Italian, Hawaiian, Hindi, Kabardian, Māori, Mohawk, Mongolian, Navajo, Nungon, Turkish, Finnish, Estonian, Thai, Vietnamese, Xhosa, and Japanese for now, and pitch marks only in Japanese');
+      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|da|tr|fi|ar|it|nv|mi|haw|hi|xh|th|vi|moh|kl|pjt|hts|yuw|kbd|din|mn|ngu)$/.test(lang)?'The mark ː goes after a vowel':lang==='trq'?'The mark ː goes after a consonant in Triqui, whose vowels have no long and short kinds':lang==='ru'?'Russian has one long consonant, ɕː. Write others twice':'Length marks work only in Arabic, Danish, Dinka, German, Greenlandic, Hadza, Italian, Hawaiian, Hindi, Kabardian, Māori, Mohawk, Mongolian, Navajo, Nungon, Turkish, Finnish, Estonian, Thai, Vietnamese, Xhosa, and Japanese for now, and pitch marks only in Japanese');
       if(c==='ɰ̃'.normalize('NFC')&&lang!=='ja')fail('No gestures yet for “ɰ̃” outside Japanese');
       if(!c)fail('No gestures yet for “'+s.match(/^.\p{M}*/u)[0]+'”');
       s=s.slice(c.normalize('NFD').length);
@@ -169,6 +170,8 @@ const Pronounce=(()=>{
         if(m.includes(BREATHY))t.s+=BREATHY;
         if(k==='M')fail('A Dinka syllable is low, high, rising or falling');if(k)t.tone=k;
       }
+      // Balsas Nahuatl: some vowels have a high tone, and the others have none.
+      if(lang==='ngu'&&isVowel(c)&&s[0]===TONED.H){t.tone='H';s=s.slice(1)}
       // Mohawk: the stressed vowel is high if short, and rises or falls if long.
       if(lang==='moh'&&isVowel(c)){
         const k=Object.keys(TONED).find(k=>s.startsWith(TONED[k]));if(k){t.tone=k;s=s.slice(1)}
@@ -180,7 +183,7 @@ const Pronounce=(()=>{
         if(s[0]===QUIET){t.s+=QUIET;s=s.slice(1)}
         for(;s[0]===LONG||s[0]===DROP;s=s.slice(1))t[s[0]===LONG?'long':'drop']=true;
       }
-      if(/^(de|da|tr|fi|et|ar|it|mi|haw|hi|xh|th|vi|kl|pjt|yuw|kbd|din|mn)$/.test(lang)&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1);if(/^(et|din)$/.test(lang)&&s[0]===LONG){t.over=1;s=s.slice(1)}}
+      if(/^(de|da|tr|fi|et|ar|it|mi|haw|hi|xh|th|vi|kl|pjt|yuw|kbd|din|mn|ngu)$/.test(lang)&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1);if(/^(et|din)$/.test(lang)&&s[0]===LONG){t.over=1;s=s.slice(1)}}
       const next=s[0],wavy=isVowel(next??'')&&s[1]===GLIDE&&s[2]===NASAL; // A nasal glide, as in *ão*.
       if(wavy&&isVowel(c)){t.glide=next+NASAL;s=s.slice(3)}
       else if(isVowel(c)&&next&&isVowel(next)&&(!hums.includes(s.slice(0,2)))&&(s[1]===GLIDE||!t.long&&pairs.includes(c+next))){t.glide=next;s=s.slice(s[1]===GLIDE?2:1);if(lang==='et'&&s[0]===LONG){t.over=1;s=s.slice(1)}}
@@ -1098,6 +1101,38 @@ const Pronounce=(()=>{
     });
     const list=syllables(tokens,'eu');list[main<0?Math.max(0,list.length-2):main].stress=1;
     if(list.slice(0,-1).some(y=>y.onset.length>2)||list.some(y=>y.onset.length>2||y.coda.length>3))fail('Too many consonants together for Basque');
+    return [write(list)];
+  }
+  // --- Balsas Nahuatl ----------------------------------------------------------------------------------------
+  // San Agustín Oapan, Guerrero. The spelling keeps the h that other villages say at the end of a syllable. Here it is lost, and left a high tone.
+  // Rules after Guion, Amith, Doty & Shport (2010) and Amith's handout on reduplication. See docs/text.md.
+  const BALSAS={kw:'kʷ',tl:'t͡ɬ',ts:'t͡s',tz:'t͡s',ch:'t͡ʃ',x:'ʃ',k:'k',p:'p',t:'t',s:'s',h:'h',m:'m',n:'n',l:'l',w:'w',y:'j'};
+  function nahuatl(word){
+    let w=word.trim().toLowerCase().normalize('NFD').replace(/:/g,'\u0304').replace(/-/g,'');
+    if(!w)fail('Type a word');
+    // The older spelling, as in *nahuatl*: hu and uh are w, cu and uc are kw, qu is k, c is s before e i and k elsewhere, z is s, and j is h.
+    w=w.replace(/hu(?=[aeio])/g,'w').replace(/uh(?![aeio])/g,'w').replace(/cu(?=[aeio])|uc(?![haeio])/g,'kw').replace(/qu(?=[ei])/g,'k').replace(/c(?=[ei])/g,'s').replace(/c(?!h)/g,'k').replace(/(?<!t)z/g,'s').replace(/j/g,'h');
+    const tokens=[];
+    while(w){
+      const v=/^([aeio])([\u0301\u0304]*)/.exec(w);
+      if(v){tokens.push({s:v[1],...(v[2].includes('\u0304')&&{long:true}),...(v[2].includes('\u0301')&&{tone:'H'})});w=w.slice(v[0].length);continue}
+      const c=/^(kw|tl|ts|tz|ch|.\p{M}*)/u.exec(w)[0];
+      tokens.push({s:BALSAS[c]??fail('“'+c.normalize('NFC')+'” is not a letter of the Nahuatl spelling used here')});w=w.slice(c.length);
+    }
+    const list=syllables(tokens,'ngu'),n=list.length,marked=list.some(y=>y.tone);
+    if(list.some(y=>y.coda.length>1||y.onset.length>1))fail('A Nahuatl syllable begins and ends with one consonant at most');
+    // The high tone is on the syllable before the one that had h, or on that one if it is the first. H stays at the end of a word.
+    const lost=list.findIndex((y,k)=>k<n-1&&y.coda[0]==='h');
+    if(lost>=0&&!marked)list[Math.max(0,lost-1)].tone='H';
+    list.forEach((y,k)=>{
+      const c=y.coda[0],next=list[k+1]?.onset[0];if(!c)return;
+      if(k===n-1)y.coda=[{l:'ɬ',w:/[ei]/.test(y.nucleus[0])?'ç':'h','kʷ':'k'}[c]??c];
+      else if(c==='h')y.coda=[];
+      else y.coda=[/^[kw]/.test(c)?'h':c==='l'?'ɬ':c==='n'&&/^k/.test(next)?'ŋ':c==='n'&&next==='p'?'m':/^[mnwjl]$/.test(next)?c:{'t͡s':'s','t͡ʃ':'ʃ'}[c]??c];
+    });
+    // Stress is on the second-to-last syllable. A high tone just before it, or on it, moves it to the last. A long vowel keeps it against a tone before it.
+    const main=Math.max(0,n-2);
+    list[n>1&&(list[main].tone||list[main-1]?.tone&&!list[main].long)?n-1:main].stress=1;
     return [write(list)];
   }
   // --- Guaraní -----------------------------------------------------------------------------------------------
@@ -2451,6 +2486,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {basque,guarani,mongolian,dinka,mapudungun,triqui,armenian,armenianSounds,kabardian,nungon,tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {nahuatl,basque,guarani,mongolian,dinka,mapudungun,triqui,armenian,armenianSounds,kabardian,nungon,tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

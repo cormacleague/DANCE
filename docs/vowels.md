@@ -605,6 +605,19 @@ Six postures serve [typed words](text.md) and are not on the chart. They are the
 
 [y] lies between French [y] and a central vowel, and the authors also write it [ʉ]. All six land within 1 percent. These are fits, not predictions.
 
+## Nahuatl vowels
+
+Four postures serve [typed words](text.md) and are not on the chart. Long and short vowels share them. Only [a] is measured. Guion, Amith, Doty & Shport ([2010](https://doi.org/10.1016/j.wocn.2009.03.006)) give its mean for six Oapan speakers, three women and three men, in four sets: 621, 1568 with stress, 643, 1547 without, 658, 1486 with a high tone, and 665, 1495 without one. Neither stress nor tone made a reliable difference, so we took the mean of all four.
+
+| Vowel | Hz | From |
+| --- | --- | --- |
+| a | 647, 1524 | the study |
+| i | 340, 2120 | *ours* |
+| e | 470, 1830 | *ours* |
+| o | 480, 985 | *ours* |
+
+All four land within 1 percent. These are fits, not predictions.
+
 ## Nungon vowels
 
 Six postures serve [typed words](text.md) and are not on the chart. The references are the means of two men telling stories (Sarvasy, Li, Elvin & Escudero [2022](https://doi.org/10.3389/fpsyg.2022.805447), Table 6), over all places in a word and over short and long vowels together. Vowels beside a nasal were left out there.

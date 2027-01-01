@@ -148,6 +148,13 @@ const Demos={
     ['ikhusi','See','It means “see.” *Kh* has more breath than *k*. Only the easternmost varieties keep this.'],
     ['hürrün','Far','It means “far.” *Ü* is a vowel of the easternmost varieties, near French *u*.'],
     ['alhaba','Daughter','It means “daughter.” With the stress on the last vowel, *alhabá*, it is “the daughter.”']],
+  ngu:[
+    ['kamohtli','Sweet potato','It means “sweet potato.” The *h* is lost in Oapan and left a high tone on the first vowel. Stress moves to the end. Compare *kamaktli*.'],
+    ['kamaktli','Mouth','It means “mouth.” It has no high tone, and stress is on the second-to-last syllable. Here *k* is said as [h].'],
+    ['ahmōlli','Jujube tree','It is the name of a tree with small fruit. The first vowel has a high tone, and the long vowel after it keeps the stress.'],
+    ['tlapechtli','Bed','It means “bed.” *Tl* is [t͡ɬ]: a *t* that opens at the sides of the tongue. Before it, *ch* is [ʃ].'],
+    ['malakatetl','Spindle stone','It is the stone weight of a spindle, for spinning thread. Words like this often end in [t͡ɬ].'],
+    ['tōnalli','Sun','It means “sun.” The first *l* has no voice: [ɬ].']],
   yuw:[
     ['yaarop','Moon','It means “moon” and “month.” The first vowel is long, [ˈjaː], and takes the stress. The last [p̚] closes without a puff.'],
     ['bot','Pig','It means “pig.” The vowel is the open [ɔ], and it is short. Compare *bööt*.'],

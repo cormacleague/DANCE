@@ -274,6 +274,16 @@ With only one syllable before the stress, pitch starts lower, at +2.8. In a word
 
 **Basque** pitch is *ours*. It starts at 0, rises by 3 semitones to the stressed syllable, and ends 3 below the start. We found no measured pitch for Mixean or its neighbors. Studies of pitch exist for western and central varieties, which place their accents by other rules.
 
+**Nahuatl** of Oapan has both stress and high tones. Guion, Amith, Doty & Shport ([2010](https://doi.org/10.1016/j.wocn.2009.03.006)) give the mean pitch of six speakers in words of three syllables (Figure 4b, at the end of a phrase). We read it by eye, in semitones from 140 Hz at the middle of each vowel.
+
+| Word | Read | Model |
+| --- | --- | --- |
+| No tone, as *kokoxki* | −0.9, +1.5, −1.0 | −0.9, +1.5, −1.0 |
+| Tone, then a short vowel, as *montahtli* | +0.9, −0.6, +0.8 | +0.9, −0.8, +0.8 |
+| Tone, then a long vowel, as *kihkīskētl* | +0.9, +1.4, −0.3 | +0.9, +1.3, −0.4 |
+
+The steps are small because they are means over women and men. Longer words use the same levels, which is *ours*, and so is the fall in a word of one syllable. In the middle of a phrase, pitch moves less on the last syllable, which the model leaves out.
+
 **Nungon** pitch is highest on the stressed syllable, and statements fall (Sarvasy [2014](https://doi.org/10.25903/7d6p-6746), chapter 2). The size is from one plot there, read by eye: *yuugok* goes from about 221 Hz to about 171, which is 4.4 semitones, and starts high on its stressed first syllable. The model goes from about +2 to −2.6 in such words. In a last stressed vowel the fall begins once the vowel sounds, so a short one before a stop is cut off on the way down. That, and how the fall carries over to other words, is *ours*.
 
 **Tashlhiyt** has no word stress. Pitch rises to one peak near the end of a phrase and then falls. Grice and others ([2011](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2011/OnlineProceedings/RegularSession/Grice/Grice.pdf)) and Röttger and others ([2012](https://www.isca-archive.org/speechprosody_2012/rottger12_speechprosody.pdf)), with three speakers each, find it on the center of a syllable that is a vowel, nasal, *l*, or *r*. Open sounds, heavy syllables, and the right edge attract it, and speakers differ. The model takes the simplest rule that fits: the last vowel, or in a word without one the last center that is a nasal, *l*, or *r*. In words with none of these the speakers' peaks were on the word before, on a short vowel between consonants, or missing. The model puts it on the last voiced center (*ours*). A word without voice has no pitch. The sizes, +3 and −3 semitones, are *ours*. When voiceless consonants end the word, the fall is cut off, as in the second study.

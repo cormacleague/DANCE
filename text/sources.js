@@ -191,6 +191,13 @@ const LanguageSources=(()=>{
       ['Stops','How long the voice waits after each stop, from the same study.'],
       ['Two kinds of s','*Z* and *s* are kept apart as in the description of [Egurtzegi and others 2024](https://doi.org/10.1017/S0025100324000045).']],
       ours:'The pitch, the length of each consonant, the longer last vowel, and the exact shapes of the consonants.'},
+    ngu:{voice:'Balsas Nahuatl of San Agustín Oapan, in Guerrero, Mexico. Nahuatl has many varieties, and most have no tone.',rows:[
+      ['Sounds and words','Word lists and rules for four villages ([Guion and others 2010](https://doi.org/10.1016/j.wocn.2009.03.006), Tables 2 to 4).'],
+      ['Tone and stress','The same study, and [Amith, abstract](https://bpb-us-w2.wpmucdn.com/campuspress.yale.edu/dist/4/1207/files/2015/10/Amith_SSMCA-1m6684e.pdf).'],
+      ['Vowels','[a] is the mean of three women and three men of Oapan ([Guion and others 2010](https://doi.org/10.1016/j.wocn.2009.03.006)).'],
+      ['Lengths and pitch','Short [a], and pitch in three syllables, read by eye from Figures 4, 9 and 10 of that study.'],
+      ['“We” and “I”','A message by Jonathan Amith to a [mailing list](https://listserv.linguistlist.org/pipermail/nahuat-l/2006-February/003114.html), 2006.']],
+      ours:'The vowels [i e o], the length of long vowels and consonants, breath after stops, and pitch in words of one syllable.'},
     yuw:{voice:'Nungon of the village of Towet, in the Uruwa valley of Papua New Guinea.',rows:[
       ['Sounds and stress','Spelling rules, written by us from the grammar of [Sarvasy 2014](https://doi.org/10.25903/7d6p-6746). Words with stress elsewhere are in a list taken from it.'],
       ['Vowels','Two men telling stories ([Sarvasy and others 2022](https://doi.org/10.3389/fpsyg.2022.805447)).'],

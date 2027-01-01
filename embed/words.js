@@ -41,6 +41,7 @@ const WeWords={
   arn:{name:'Mapudungun',words:[["iñchiñ","ɪɲˈt͡ʃɪɲ"]]},
   moh:{name:'Mohawk',words:[["í:’i","ˈǐː.ʔi"]]},
   mn:{name:'Mongolian',words:[["бид","pit"]]},
+  ngu:{name:'Nahuatl',words:[["tṓméh","tóːˈméh"]]},
   nv:{name:'Navajo',words:[["nihí","nɪ̀.hɪ́"]]},
   yuw:{name:'Nungon',words:[["non","nɔn"]]},
   pjt:{name:'Pitjantjatjara',words:[["ngali","ˈŋa.li","Two of us"],["nganaṉa","ˈŋa.na.ɳa","Three or more"]],
