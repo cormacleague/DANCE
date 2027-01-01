@@ -7,11 +7,12 @@ const languages=new Function('Pronounce',app.slice(from,to)+'\n};return language
 assert.deepEqual(Object.keys(E).sort(),Object.keys(languages).sort(),'Add the word for "we" to embed/words.js');
 const names=Object.values(E).map(x=>x.name);assert.deepEqual(names,[...names].sort((a,b)=>a.localeCompare(b,'en')));
 let count=0;
-for(const [lang,{name,note,words}] of Object.entries(E)){
+for(const [lang,{name,note,source,words}] of Object.entries(E)){
   const {file,look,...page}=languages[lang],dictionary=file&&require(path.join(__dirname,'../gl04',file.replace(/\?.*/,'')));
-  assert.equal(name,page.name);assert(/[.]”?$/.test(note),lang);
+  assert.equal(name,page.name);assert.equal(!!note,words.length>1,lang);assert(!note||/[.]”?$/.test(note),lang);assert(!source||source[0]&&/^https:/.test(source[1]),lang);
   for(const [word,ipa,means] of words){
-    const found=look(word,dictionary).map(x=>P.write(P.read(x.ipa??x,lang)));
+    // Two words are read one by one.
+    const found=word.split(' ').map(w=>look(w,dictionary).map(x=>x.ipa??x)).reduce((a,b)=>a.flatMap(x=>b.map(y=>x+'.'+y))).map(x=>P.write(P.read(x,lang)));
     assert(found.includes(ipa),word+' ['+ipa+']: '+found);assert.equal(!!means,words.length>1,word);
     const run=R.build(W.graph(P.read(ipa,lang),word,lang).graph);assert(run.last>0&&run.last<=3000,word);count++;
   }

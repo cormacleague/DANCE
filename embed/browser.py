@@ -1,4 +1,4 @@
-"""The page for blogs, in a frame on a page from another address: playing, the tour, links, and fit from wide to narrow."""
+"""The page for blogs, in a frame on a page from another address: playing, the bubble, links, and fit from wide to narrow."""
 import functools
 import http.server
 import threading
@@ -67,27 +67,20 @@ with sync_playwright() as pw:
     expect(frame.locator('#hear')).to_contain_text('Stop')
     expect(frame.locator('#hear')).to_contain_text('Play')
     assert inside.evaluate('started') == [['biz', True]], inside.evaluate('started')
-    # The slider shows a moment without sound.
-    frame.locator('#time').fill('0')
-    rest = frame.locator('#tract').inner_html()
-    frame.locator('#time').fill('300')
-    assert frame.locator('#tract').inner_html() != rest
-    # The tour goes in order, and leaves the blog post where it is.
-    inside.evaluate('started.length=0')
-    at = page.evaluate('scrollY')
-    frame.locator('#all').click()
-    inside.wait_for_function('started.length>=4')
-    frame.locator('#all').click()
-    expect(frame.locator('#all')).to_contain_text('Hear them all')
-    assert [w for w, loud in inside.evaluate('started') if loud] == inside.evaluate('Object.values(WeWords).slice(0,4).map(x=>x.words[0][0])')
-    page.wait_for_timeout(600)
-    assert inside.evaluate('started.length') == 4 and page.evaluate('scrollY') == at
+    # A bubble tells several forms apart, with its source. One form needs none.
+    expect(frame.locator('#note')).to_be_hidden()
+    frame.locator('[data-lang=ko]').click()
+    expect(frame.locator('#note')).to_contain_text('humble')
+    expect(frame.locator('#note a')).to_have_attribute('href', 'https://en.wikipedia.org/wiki/Korean_pronouns')
+    frame.locator('[data-lang=pt]').click()
+    frame.locator('#forms button', has_text='a gente').click()
+    expect(frame.locator('#more')).to_have_attribute('href', '../gl04/index.html?lang=pt')
     # Every language fits at every width: nothing runs off sideways, and the list keeps room for at least two rows.
     heights = {inside.evaluate('l=>{document.querySelector(`[data-lang=${l}]`).click();return tract.clientHeight}', lang) for lang in ['en', 'haw', 'zh']}
     assert len(heights) == 1, heights  # The picture does not jump between languages.
     for width in [1000, 768, 600, 390, 320]:
         page.set_viewport_size({'width': width, 'height': 800})
-        for lang in ['en', 'haw', 'zh', 'ja', 'shi', 'ar', 'qu']:
+        for lang in inside.evaluate('Object.keys(WeWords)'):
             inside.evaluate('l=>document.querySelector(`[data-lang=${l}]`).click()', lang)
             expect(frame.locator('#list [aria-pressed=true]')).to_have_attribute('data-lang', lang)
             fits = inside.evaluate('''()=>{const d=document.documentElement,m=document.querySelector('main');

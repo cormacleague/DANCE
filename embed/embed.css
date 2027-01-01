@@ -3,26 +3,28 @@
 html,body{height:100%;margin:0}html{background:none}
 body{color:var(--ink);font:15px/1.45 system-ui,sans-serif}
 main{height:100%;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1fr);gap:10px 16px;padding:14px;background:var(--surface);border:1px solid var(--grid);border-radius:14px;overflow:hidden}
-header,footer{grid-column:1/-1}header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1,footer{grid-column:1/-1}
 h1{font-size:18px;line-height:1.25;letter-spacing:-.3px;margin:0}p{margin:0}a{color:var(--accent)}
 footer,small{font-size:12px;color:var(--mute)}
 button{font:600 13px system-ui;color:inherit;background:var(--surface);border:1px solid var(--grid);border-radius:8px;padding:8px 10px;cursor:pointer}
 button:hover{background:var(--hover)}
 button[aria-pressed=true],#hear{background:var(--action);border-color:var(--action);color:var(--on-action)}#hear:hover{background:var(--pressed)}
-#all,#hear{white-space:nowrap}#hear{min-width:82px;min-height:40px}
+#hear{white-space:nowrap;min-width:82px;min-height:40px}
 #card{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}
-#tract{display:block;flex:0 1 300px;min-height:130px;width:100%;background:var(--soft);border-radius:10px;font:13px system-ui;fill:var(--mute)}
-#time{width:100%;margin:0;flex:none}
+#tract{display:block;flex:none;height:240px;width:100%;background:var(--soft);border-radius:10px;font:13px system-ui;fill:var(--mute)}
 .say{display:flex;align-items:center;gap:12px}.say small{display:block}
 #word{font-size:24px;line-height:1.3}#ipa{color:var(--mute);font:500 17px "Charis SIL","Doulos SIL","Noto Sans",system-ui,sans-serif;white-space:nowrap}
 #forms{display:grid;grid-template-columns:1fr 1fr;gap:6px}#forms:empty,#status:empty{display:none}
 #forms button{text-align:left;padding:5px 9px}#forms small{display:block;font-weight:400;color:inherit}
-#note{font-size:14px}#status{font-size:13px;color:var(--rose)}
+/* A speech bubble under the forms. */
+#note{position:relative;margin-top:6px;padding:8px 11px;font-size:13px;background:var(--highlight);border:1px solid var(--grid);border-radius:10px}#note small{display:block;color:inherit}
+#note::before{content:"";position:absolute;top:-6px;left:22px;width:10px;height:10px;background:inherit;border:solid var(--grid);border-width:1px 0 0 1px;transform:rotate(45deg)}
+#status{font-size:13px;color:var(--rose)}
 #list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:6px;min-height:0;overflow-y:auto;padding:3px}
 #list button{display:flex;flex-direction:column;min-width:0;min-height:44px;padding:4px 7px;text-align:left;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
 #list small{color:inherit;font-size:11px;font-weight:400;overflow-wrap:normal}
 :focus-visible{outline-offset:1px}
 @media(max-width:559px){
   main{grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr);padding:10px;gap:8px}
-  #card{overflow:visible}#tract{flex:none;height:150px}h1{font-size:16px}#note{font-size:13px}
+  #card{overflow:visible}#tract{height:130px}h1{font-size:16px}
 }
