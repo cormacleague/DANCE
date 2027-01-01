@@ -76,6 +76,7 @@ jobs:
       - run: node tests/russian.cjs
       - run: node tests/hindi.cjs
       - run: node tests/hawaiian.cjs
+      - run: node tests/tashlhiyt.cjs
       - run: node tests/quechua.cjs
       - run: node tests/georgian.cjs
       - run: node tests/estonian.cjs

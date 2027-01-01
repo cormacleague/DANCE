@@ -1,19 +1,19 @@
 'use strict';
 // From spelling to IPA with syllables, for one word. Rules, sources and limits: docs/text.md
-// General American English comes from the CMU dictionary, French from Lexique, and German from Wiktionary. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul, Brazilian Portuguese, Italian, Polish, Georgian, Turkish, Finnish, Navajo, Quechua, Māori, Hawaiian, Hindi, Yoruba, Swahili and Xhosa come from spelling rules, with word lists for what spelling hides.
+// General American English comes from the CMU dictionary, French from Lexique, and German from Wiktionary. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul, Brazilian Portuguese, Italian, Polish, Georgian, Turkish, Finnish, Navajo, Quechua, Māori, Hawaiian, Hindi, Yoruba, Tashlhiyt, Swahili and Xhosa come from spelling rules, with word lists for what spelling hides.
 const Pronounce=(()=>{
   const fail=m=>{throw new RangeError(m)};
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
   // Prenasalized stops, stops with slack voice, implosives and clicks. ᵐb is one closure whose first part is nasal.
   const clicks=['ǀ','ǃ','ǁ'].flatMap(c=>['ᵑk͡'+c+'ʼ','k͡'+c+'ʰ','k͡'+c,'ɡ͡'+c+'ʱ','ŋ͡'+c+'ʱ','ŋ͡'+c,c]);
-  const consonants=[...clicks,'ɕː','ɫ',...['p','b','t','d','k','ɡ','m','n','f','v','s','z','x','ɣ','l','r'].map(c=>c+'ʲ'),'ᵐpʼ','ᵐb','ⁿt͡sʼ','ⁿt͡ʃʼ','ⁿt͡ɬʼ','ⁿtʼ','ⁿd͡ʒ','ⁿd͡ɮ','ⁿd','ⁿz','ᶮcʼ','ᶮɟ','ᵑkʼ','ᵑɡ','ᶬv','d͡ʒʱ','bʱ','dʱ','ɡʱ','ɟʱ','qʰ','p͡f','k͡p','ɡ͡b','t͡sʼ','t͡ʃʼ','t͡ɬʼ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡ɬʰ','t͡ɬ','d͡ɮ','β̞','ð̞','ɣ̞','ɰ̃','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡ɕʰ','tˤ','dˤ','sˤ','ðˤ','lˤ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','t͡ɕ','d͡ʑ','t̪ʰ','d̪ʱ','ʈʰ','ɖʱ','ɽʱ','t̪','d̪','ʈ','ɖ','ɳ','ɽ','pʰ','tʰ','kʰ','cʰ',...'ɓɗʄɠpbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟɕʑɴʔʋqɬɮ'];
+  const consonants=[...clicks,'ɕː','ɫ','kʷ','ɡʷ','qʷ','χʷ','ʁʷ','zˤ','ʒˤ','ɾˤ','rˤ',...['p','b','t','d','k','ɡ','m','n','f','v','s','z','x','ɣ','l','r'].map(c=>c+'ʲ'),'ᵐpʼ','ᵐb','ⁿt͡sʼ','ⁿt͡ʃʼ','ⁿt͡ɬʼ','ⁿtʼ','ⁿd͡ʒ','ⁿd͡ɮ','ⁿd','ⁿz','ᶮcʼ','ᶮɟ','ᵑkʼ','ᵑɡ','ᶬv','d͡ʒʱ','bʱ','dʱ','ɡʱ','ɟʱ','qʰ','p͡f','k͡p','ɡ͡b','t͡sʼ','t͡ʃʼ','t͡ɬʼ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡ɬʰ','t͡ɬ','d͡ɮ','β̞','ð̞','ɣ̞','ɰ̃','t͡ʃʰ','t͡sʰ','ʈ͡ʂʰ','t͡ɕʰ','tˤ','dˤ','sˤ','ðˤ','lˤ','t͡s','d͡z','t͡ʃ','d͡ʒ','ʈ͡ʂ','ɖ͡ʐ','t͡ɕ','d͡ʑ','t̪ʰ','d̪ʱ','ʈʰ','ɖʱ','ɽʱ','t̪','d̪','ʈ','ɖ','ɳ','ɽ','pʰ','tʰ','kʰ','cʰ',...'ɓɗʄɠpbmtdnkɡŋɲɾrlʎɹjwɥɸβfvθðszʃʒʂʐçʝxɣχʁħʕhɦcɟɕʑɴʔʋqɬɮ'];
   // Written without a mark, these count as one vowel that glides. Any vowel can also carry the mark ̯ on its second part.
   const pairs=['aɪ','aʊ','ɔɪ','eɪ','oʊ'], GLIDE='\u032f', NASAL='\u0303', QUIET='\u0325', LONG='ː', DROP='ꜜ';
   // Tense and unreleased consonants, and consonants that serve as a vowel. Tone letters run from 1, low, to 5, high.
-  const TENSE='\u0348', HELD='\u031a', hums=['ɹ\u0329','ɻ\u0329'], LETTERS='˩˨˧˦˥';
+  const SYLLABIC='\u0329', TENSE='\u0348', HELD='\u031a', hums=['ɹ\u0329','ɻ\u0329'], LETTERS='˩˨˧˦˥';
   const seoul=[...['t͡ɕ','p','t','k','s','ɕ'].map(s=>s+TENSE),...['p','t','k'].map(s=>s+HELD)];
   const siam=['p','t','k'].map(s=>s+HELD);
-  const isVowel=s=>s==='ɚ'||/^[mnŋɲ]\u0329$/.test(s)||hums.includes(s)||vowels.includes(s.replace(/[\u0303\u0325]/,'')), soft={b:'β̞',d:'ð̞','ɡ':'ɣ̞'},
+  const isVowel=s=>s==='ɚ'||/^[mnŋɲ]\u0329$/.test(s)||s.length>1&&s.endsWith(SYLLABIC)||hums.includes(s)||vowels.includes(s.replace(/[\u0303\u0325]/,'')), soft={b:'β̞',d:'ð̞','ɡ':'ɣ̞'},
     bare=s=>Object.keys(soft).find(k=>soft[k]===s)??s.replace(/[ʰʼʱ]/,'').replace(/^[ᵐⁿᶮᵑᶬ]/,'');
   // Consonants that may begin a syllable. A longer legal beginning wins.
   const set=text=>new Set(text.split(' '));
@@ -81,7 +81,7 @@ const Pronounce=(()=>{
   // Navajo tones: high, low, falling and rising, written over the vowel. Yoruba has high, mid and low.
   const TONED={H:'\u0301',L:'\u0300',M:'\u0304',HL:'\u0302',LH:'\u030c'}, toneMark=y=>typeof y.tone==='string'?TONED[y.tone]:'';
   const write=list=>list.map((y,i)=>(list.length>1&&mark[y.stress]||(i?'.':''))+y.onset.join('')+
-    y.nucleus[0]+toneMark(y)+(y.drop?DROP:'')+(y.long?LONG:'')+(y.over===1&&!y.nucleus[1]?LONG:'')+(y.nucleus[1]?(y.nucleus[1].endsWith(NASAL)?y.nucleus[1][0]+GLIDE+NASAL:y.nucleus[1]+(!y.long&&pairs.includes(y.nucleus.join(''))?'':GLIDE)):'')+(y.over===1&&y.nucleus[1]?LONG:'')+y.coda.join('')+(y.over===2?LONG:'')+(Array.isArray(y.tone)?y.tone:[]).map(l=>LETTERS[l-1]).join('')).join('');
+    y.nucleus[0]+toneMark(y)+(y.drop?DROP:'')+(y.long?LONG:'')+(y.over===1&&!y.nucleus[1]?LONG:'')+(y.nucleus[1]?(y.nucleus[1].endsWith(NASAL)?y.nucleus[1][0]+GLIDE+NASAL:y.nucleus[1]+(!y.long&&pairs.includes(y.nucleus.join(''))?'':GLIDE)):'')+(y.over===1&&y.nucleus[1]?LONG:'')+y.coda.join('')+(y.over===2?LONG:'')+(Array.isArray(y.tone)?y.tone:[]).map(l=>LETTERS[l-1]).join('')).join('').replace(/([ʷˤ])\u0329/g,SYLLABIC+'$1');
   // Read IPA. Dots and stress marks set the syllables. Without them the rules above do.
   const hummed=s=>/^[mnŋɲ]\u0329/.exec(s)?.[0];
   function read(text,lang='en'){
@@ -89,6 +89,7 @@ const Pronounce=(()=>{
       .replace(/ʧ/g,'t͡ʃ').replace(/ʤ/g,'d͡ʒ').replace(/tʃ/g,'t͡ʃ').replace(/dʒ/g,'d͡ʒ');
     if(!s)fail('Type a word or its IPA');
     if(/\s/.test(s))fail('One word at a time');
+    if(lang==='shi')return readBerber(s);
     if(lang==='th')s=s.replace(/r/g,'ɾ'); // Thai /r/ is most often a tap (Tingsabadh & Abramson 1993).
     const pieces=[[]],stress=[0],tones=[],asian=lang==='zh'||lang==='ko'||lang==='th';
     while(s){
@@ -466,6 +467,89 @@ const Pronounce=(()=>{
     const heavy=y=>y.long||y.nucleus[1],n=out.length,main=heavy(out[n-1])||n===1?n-1:n-2;
     out.forEach((y,k)=>{y.stress=k===main?1:heavy(y)&&k<main?2:0});
     const first=out.findIndex(y=>y.stress);if(first===2&&!out[0].stress)out[0].stress=2;
+    return [write(out)];
+  }
+  // --- Tashlhiyt Berber --------------------------------------------------------------------------------------------
+  // Any consonant can be the center of a syllable. A syllable begins with at most one consonant and ends in at most one, only the first can begin
+  // without one (Ridouane 2014), and the most open sounds make the centers (Dell & Elmedlaoui 1985, as told by Ridouane 2008). How we weigh one
+  // division against another is ours, set to give Ridouane's own divisions. See docs/text.md.
+  const openness=s=>/^[aiu]/.test(s)?7:/^[lrɾ]/.test(s)?6:/^[mn]/.test(s)?5:/^[zʒʁʕɦ]/.test(s)?4:/^[fsʃχħ]/.test(s)?3:/^[bdɡ]/.test(s)?2:1;
+  // `slots` holds single sounds. A long consonant is two of the same.
+  // `loose` lets the halves of a long consonant share a syllable, only when nothing else fits.
+  function center(slots,loose=false){
+    const n=slots.length,vowel=i=>/^[aiu]/.test(slots[i]),glide=i=>/^[jw]/.test(slots[i]),twin=i=>i>=0&&i+1<n&&slots[i]===slots[i+1],memo=new Map;
+    // The most open center counts first. If two divisions tie on it, one that begins with a bare stop loses. Then the other centers are compared, from the most open down. Then one more center is better if it is at least a fricative. Then fewer endings, then more open centers early.
+    const better=(a,b)=>{
+      if(!b)return true;const x=[...a.tops].sort((p,q)=>q-p),y=[...b.tops].sort((p,q)=>q-p),k=Math.min(x.length,y.length);
+      for(let i=0;i<k;i++){if(x[i]!==y[i])return x[i]>y[i];if(!i&&a.bare!==b.bare)return b.bare}
+      if(x.length!==y.length)return x.length>y.length===(x.length>y.length?x:y)[k]>2;
+      if(a.ends!==b.ends)return a.ends<b.ends;
+      for(let i=0;i<k;i++)if(a.tops[i]!==b.tops[i])return a.tops[i]>b.tops[i];
+      return false;
+    };
+    const from=at=>{
+      if(at===n)return {bare:false,tops:[],ends:0,list:[]};if(memo.has(at))return memo.get(at);let best=null;
+      // Beginnings: none or a long consonant at the start of the word, one consonant elsewhere.
+      for(const o of at?[1]:[0,1,...(twin(0)?[2]:[])]){
+        const c=at+o;if(c>=n||glide(c)||[...slots.slice(at,c)].some((_,i)=>vowel(at+i)))continue;
+        if(!loose&&o===1&&slots[at]===slots[c])continue; // Both halves of a long consonant cannot begin and fill one syllable.
+                for(const e of [0,1,...(c+3===n&&twin(c+1)?[2]:[])]){
+          const end=c+1+e;if(end>n||[...slots.slice(c+1,end)].some((_,i)=>vowel(c+1+i)))continue;
+          if(!loose&&e&&twin(c)&&!vowel(c))continue; // Nor can they fill and end one.
+          const rest=from(end);if(!rest)continue;
+          const own={bare:!o&&!vowel(c)&&openness(slots[c])<3,tops:[openness(slots[c]),...rest.tops],ends:rest.ends+(+!!e),list:[[slots.slice(at,c),slots[c],slots.slice(c+1,end)],...rest.list]};
+          if(better(own,best))best=own;
+        }
+      }
+      memo.set(at,best);return best;
+    };
+    const found=from(0);if(!found&&!loose)return center(slots,true);if(!found)fail('This word has no division into Tashlhiyt syllables that we know');
+    const long=a=>a.length===2&&a[0]===a[1]?[a[0]+LONG]:a;
+    return trill(found.list.map(([o,c,e])=>({onset:long(o),nucleus:[/^[aiu]/.test(c)?c:c+SYLLABIC],coda:long(e),stress:0})));
+  }
+  // A short r is most often a tap and a long one a trill (Ridouane 2014). One at the center of a syllable is a short trill (ours).
+  function trill(list){
+    const all=list.flatMap(y=>[...y.onset,...y.nucleus,...y.coda]),out=all.map((s,i)=>/^[rɾ]/.test(s)?(s.includes(LONG)||s.includes(SYLLABIC)||[all[i-1],all[i+1]].some(t=>t&&/^[rɾ]/.test(t))?'r':'ɾ')+s.slice(1):s);let i=0;
+    return list.map(y=>({...y,onset:y.onset.map(()=>out[i++]),nucleus:y.nucleus.map(()=>out[i++]),coda:y.coda.map(()=>out[i++])}));
+  }
+  const BERBER=new Set('b t tˤ d dˤ k ɡ kʷ ɡʷ q qʷ f s sˤ z zˤ ʃ ʒ ʒˤ χ ʁ χʷ ʁʷ ħ ʕ ɦ m n r ɾ rˤ ɾˤ l lˤ j w p a i u'.split(' '));
+  // Read IPA. Dots and the mark ̩ under a center set the syllables. Without them the rule above does.
+  function readBerber(text){
+    let s=text.replace(/(\u0329)([ʷˤ])/g,'$2$1').replace(/\u0361/g,'').replace(/χ|x/g,'χ').replace(/ɣ/g,'ʁ');const marked=/[.\u0329]/.test(s),pieces=[[]];
+    while(s){
+      if(s[0]==='.'){pieces.push([]);s=s.slice(1);continue}
+      if('ˈˌ'.includes(s[0]))fail('Tashlhiyt words have no stress');
+      const c=consonants.find(c=>s.startsWith(c))??s[0];if(!BERBER.has(c))fail('“'+c+'” is not a Tashlhiyt sound here');
+      s=s.slice(c.length);const m=/^[\u0329ː]*/.exec(s)[0];s=s.slice(m.length);
+      if(/^[aiu]/.test(c)&&m)fail('Tashlhiyt vowels are all short');
+      if(m.length>1)fail('The center of a syllable cannot be a long consonant. Write the sound twice, as in tk̩.kst');
+      pieces.at(-1).push(c+m);
+    }
+    if(!marked)return center(pieces[0].flatMap(c=>c.endsWith(LONG)?[c.slice(0,-1),c.slice(0,-1)]:[c]).map(c=>c.replace('ɾ','r')));
+    return trill(pieces.map((p,k)=>{
+      const tops=p.filter(isVowel);if(tops.length!==1)fail(tops.length?'Put a dot between syllables':'Mark the center of each syllable that has no vowel, as in tf̩.tk̩t, or leave out all dots and marks');
+      const at=p.findIndex(isVowel),y={onset:p.slice(0,at),nucleus:[p[at]],coda:p.slice(at+1),stress:0};
+      if(y.onset.length>1||y.coda.length>1)fail('A Tashlhiyt syllable begins and ends with at most one consonant');
+      if(k&&!y.onset.length)fail('Only the first syllable can begin without a consonant');
+      return y;
+    }));
+  }
+  const AMAZIGH={ḍ:'dˤ',ṭ:'tˤ',ṣ:'sˤ',ẓ:'zˤ',ṛ:'rˤ',ḷ:'lˤ',ḥ:'ħ',ɛ:'ʕ','ε':'ʕ','ʕ':'ʕ',ɣ:'ʁ','γ':'ʁ',x:'χ',c:'ʃ',š:'ʃ',j:'ʒ',ž:'ʒ',g:'ɡ',h:'ɦ',y:'j',...Object.fromEntries([...'abdfiklmnpqrstuwz'].map(c=>[c,c]))},
+    TIFINAGH={'ⴰ':'a','ⴱ':'b','ⴳ':'g','ⴷ':'d','ⴹ':'ḍ','ⴻ':'e','ⴼ':'f','ⴽ':'k','ⵀ':'h','ⵃ':'ḥ','ⵄ':'ɛ','ⵅ':'x','ⵇ':'q','ⵉ':'i','ⵊ':'j','ⵍ':'l','ⵎ':'m','ⵏ':'n','ⵓ':'u','ⵔ':'r','ⵕ':'ṛ','ⵖ':'ɣ','ⵙ':'s','ⵚ':'ṣ','ⵛ':'c','ⵜ':'t','ⵟ':'ṭ','ⵡ':'w','ⵢ':'y','ⵣ':'z','ⵥ':'ẓ','ⵯ':'ʷ'};
+  // Latin letters as in most work on Berber, or Tifinagh. A letter written twice is a long consonant. The letter e stands for no sound of its own.
+  function tashlhiyt(word){
+    const w=[...word.toLowerCase().normalize('NFC')].map(c=>TIFINAGH[c]??c).join('').replace(/[-=]/g,'').replace(/gh/g,'ɣ').replace(/kh/g,'x').replace(/e/g,'').replace(/ʷʷ/g,'ʷ').replace(/([kgqxɣ])\1ʷ/g,'$1ʷ$1ʷ').replace(/([kgqxɣ])ʷ\1(?!ʷ)/g,'$1ʷ$1ʷ');
+    if(!w)fail('Type a word');
+    const list=[];
+    for(const c of w){
+      if(c==='ʷ'){if(!/^[kɡqχʁ]$/.test(list.at(-1)??''))fail('Only k g q x ɣ can be rounded');list.push(list.pop()+c);continue}
+      if(!AMAZIGH[c])fail('“'+c+'” is not a Tashlhiyt letter');list.push(AMAZIGH[c]);
+    }
+    // Two vowels never meet: i and u next to another vowel become [j] and [w].
+    for(let i=1;i<list.length;i++)if(/^[aiu]$/.test(list[i])&&/^[aiu]$/.test(list[i-1])){const k=list[i]==='a'?i-1:i;if(list[k]==='a')fail('Two vowels cannot meet in a Tashlhiyt word');list[k]={i:'j',u:'w'}[list[k]]}
+    const out=center(list),flat=out.flatMap((y,k)=>['onset','nucleus','coda'].flatMap(part=>y[part].map((s,i)=>({y,part,i,s})))),mute={b:'p',d:'t','ɡ':'k',z:'s','ʒ':'ʃ','ʁ':'χ',dˤ:'tˤ',zˤ:'sˤ','ɡʷ':'kʷ','ʁʷ':'χʷ'};
+    // A voiced stop or fricative loses its voice right before a voiceless one (Ridouane 2014). Not at the center of a syllable (ours), nor if long.
+    flat.forEach((x,k)=>{const next=flat[k+1]?.s;if(x.part!=='nucleus'&&mute[x.s]&&next&&/^(tˤ?|kʷ?|qʷ?|f|sˤ?|ʃ|χʷ?|ħ)[\u0329ː]?$/.test(next)&&flat[k-1]?.s.replace(SYLLABIC,'')!==x.s)x.y[x.part][x.i]=mute[x.s]});
     return [write(out)];
   }
   // --- Hindi -------------------------------------------------------------------------------------------------------
@@ -1540,6 +1624,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

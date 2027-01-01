@@ -168,6 +168,8 @@ const Vowels=(()=>{
   // Georgian vowels of one man from Tbilisi, in 30 nonsense words (Shosted & Chikovani 2006, Figure 6). The centers of the ellipses, read by
   // eye. The figure gives F1 and the distance from F1 to F2.
   const georgian=from('Shosted & Chikovani 2006',[['i',[324,2134],1,1,16,122,0,0,0],['ɛ',[408,1948],0,1,15,110,1,0,0],['ɑ',[697,1242],6,-1,12,73,3,5,0],['ɔ',[482,899],5,8,14,73,3,9,2],['u',[442,1013],2,5,12,75,2,4,3]]);
-  return {MODEL,HOLD,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  // Tashlhiyt vowels of five speakers from Agadir, next to a plain consonant and, with ˤ, next to an emphatic one (Ridouane 2014, Figure 1, read by eye).
+  const berber=from('Ridouane 2014, by eye',[['i',[330,2065],1,-1,16,122,0,3,0],['u',[390,1200],3,7,9,94,0,8,3],['a',[700,1560],5,1,7,97,3,7,0],['iˤ',[430,1900],0,-5,12,124,0,1,0],['uˤ',[515,1100],3,1,11,75,4,7,2],['aˤ',[810,1370],4,-10,9,93,6,3,0]]);
+  return {MODEL,HOLD,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

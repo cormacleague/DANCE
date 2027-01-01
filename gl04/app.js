@@ -138,6 +138,7 @@ const languages={
   yo:{name:'Yoruba',from:'from Yoruba spelling.',look:w=>Pronounce.yoruba(w)},
   sw:{name:'Swahili',from:'from Swahili spelling.',look:w=>Pronounce.swahili(w)},
   xh:{name:'Xhosa',from:'from Xhosa spelling, which leaves out the tones.',look:w=>Pronounce.xhosa(w)},
+  shi:{name:'Tashlhiyt Berber',from:'from Tashlhiyt spelling, in Latin letters or Tifinagh.',look:w=>Pronounce.tashlhiyt(w)},
   th:{name:'Thai',from:'from Wiktionary, in Standard Thai.',
     file:'../text/thai.js?v=1',words:()=>typeof ThaiWords==='undefined'?null:ThaiWords,look:(w,d)=>Pronounce.thai(w,d)},
   ko:{name:'Korean',from:'from Korean spelling, in a Seoul accent.',look:w=>Pronounce.korean(w)}

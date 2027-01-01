@@ -23,15 +23,15 @@ const ScoreEditor=(()=>{
   const groupOf=g=>/^(pose\d+|fri\d+_\d+)_\w+$/.exec(g.id)?.[1], isFric=g=>/^fri\d+_\d+_/.test(g.id);
   const isPose=g=>!!L.poseOf(g.id), laneOf=g=>isPose(g)?'POSE':isFric(g)?'FRIC':g.task;
   const glottal={h:8,'ɦ':2,'ʔ':-2}, blends=(L?.affricates??[]).map(c=>c.symbol), sounds=L?.sounds??[];
-  const others={l:110,'ɹ':120,j:120,w:120,'ɾ':50,r:130,'ɲ':111,'β̞':90,'ð̞':90,'ɣ̞':80,c:111,'ɟ':111,'ʎ':110,'ɥ':120,'ɴ':111,'ʔ':90,'ʋ':90,q:111,'tˤ':111,'dˤ':111,'sˤ':150,'ðˤ':150,'lˤ':110,'pʼ':140,'tʼ':140,'kʼ':140,'qʼ':140,'cʼ':140,'t͡sʼ':165,'t͡ʃʼ':165,'t͡ɬʼ':165,'k͡p':140,'ɡ͡b':140,'ɓ':130,'ɗ':130,'ʄ':130,'ɠ':130,'ǀ':175,'ǃ':175,'ǁ':175,'ɫ':110,'t̪':111,'d̪':111,'ʈ':111,'ɖ':111,'ɳ':111,'ɽ':50,...Object.fromEntries(sounds.filter(s=>s.endsWith('ʲ')).map(s=>[s,/^[fvszx]/.test(s)?150:/^r/.test(s)?70:120]))}, hissing=sounds.filter(c=>!blends.includes(c)&&!L.extras.includes(c)&&!(c in others));
-  const kinds={l:'Approximant','ɹ':'Approximant',j:'Approximant',w:'Approximant','ɾ':'Tap',r:'Trill','ɲ':'Nasal','β̞':'Approximant','ð̞':'Approximant','ɣ̞':'Approximant','ʎ':'Approximant','ɥ':'Approximant','ɴ':'Nasal','ʔ':'Stop','ʋ':'Approximant',q:'Stop','tˤ':'Stop','dˤ':'Stop','sˤ':'Fricative','ðˤ':'Fricative','lˤ':'Approximant','k͡p':'Stop','ɡ͡b':'Stop','ɫ':'Approximant','t̪':'Stop','d̪':'Stop','ʈ':'Stop','ɖ':'Stop','ɳ':'Nasal','ɽ':'Tap'};
+  const others={l:110,'ɹ':120,j:120,w:120,'ɾ':50,r:130,'ɲ':111,'β̞':90,'ð̞':90,'ɣ̞':80,c:111,'ɟ':111,'ʎ':110,'ɥ':120,'ɴ':111,'ʔ':90,'ʋ':90,q:111,'tˤ':111,'dˤ':111,'sˤ':150,'ðˤ':150,'lˤ':110,'pʼ':140,'tʼ':140,'kʼ':140,'qʼ':140,'cʼ':140,'t͡sʼ':165,'t͡ʃʼ':165,'t͡ɬʼ':165,'k͡p':140,'ɡ͡b':140,'ɓ':130,'ɗ':130,'ʄ':130,'ɠ':130,'ǀ':175,'ǃ':175,'ǁ':175,'ɫ':110,'t̪':111,'d̪':111,'ʈ':111,'ɖ':111,'ɳ':111,'ɽ':50,'zˤ':150,'ʒˤ':150,'ɾˤ':50,'rˤ':130,'kʷ':111,'ɡʷ':111,'qʷ':111,'χʷ':150,'ʁʷ':150,...Object.fromEntries(sounds.filter(s=>s.endsWith('ʲ')).map(s=>[s,/^[fvszx]/.test(s)?150:/^r/.test(s)?70:120]))}, hissing=sounds.filter(c=>!blends.includes(c)&&!L.extras.includes(c)&&!(c in others));
+  const kinds={l:'Approximant','ɹ':'Approximant',j:'Approximant',w:'Approximant','ɾ':'Tap',r:'Trill','ɲ':'Nasal','β̞':'Approximant','ð̞':'Approximant','ɣ̞':'Approximant','ʎ':'Approximant','ɥ':'Approximant','ɴ':'Nasal','ʔ':'Stop','ʋ':'Approximant',q:'Stop','tˤ':'Stop','dˤ':'Stop','sˤ':'Fricative','ðˤ':'Fricative','lˤ':'Approximant','k͡p':'Stop','ɡ͡b':'Stop','ɫ':'Approximant','t̪':'Stop','d̪':'Stop','ʈ':'Stop','ɖ':'Stop','ɳ':'Nasal','ɽ':'Tap','zˤ':'Fricative','ʒˤ':'Fricative','ɾˤ':'Tap','rˤ':'Trill','kʷ':'Stop','ɡʷ':'Stop','qʷ':'Stop','χʷ':'Fricative','ʁʷ':'Fricative'};
   for(const s of sounds)if(s.endsWith('ʲ'))kinds[s]={m:'Nasal',n:'Nasal',l:'Approximant',r:'Tap'}[s[0]]??(/^[fvszx]/.test(s)?'Fricative':'Stop');else if(s.endsWith('ʼ'))kinds[s]='Ejective';else if(s in L.implosives)kinds[s]='Implosive';else if(s in L.clicks)kinds[s]='Click';
   const kindOf=s=>blends.includes(s)?'Affricate':kinds[s]??(L.extras.includes(s)?'ŋnm'.includes(s)?'Nasal':'Stop':hissing.includes(s)?'Fricative':'Consonant');
   // The vowel whose posture this is, if any.
   const vowels=typeof Vowels==='undefined'?[]:[...Vowels.list,...Vowels.nasals];
   const vowelOf=p=>vowels.find(v=>L&&Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
   const vowelNear=p=>vowelOf(p)??vowels.find(v=>[L.REDUCE,.12].some(by=>{const r=L.reduce(v.posture,Vowels.find('ə').posture,by);return Object.keys(L.parts).every(k=>r[k]===p[k])}))??
-    [Vowels.frenchSchwa,...Vowels.japanese,...Vowels.german,...Vowels.mandarin,...Vowels.korean,...Vowels.brazilian,...Vowels.turkish,...Vowels.finnish,...Vowels.arabic,...Vowels.italian,...Vowels.navajo,...Vowels.maori,...Vowels.yoruba,...Vowels.polish,...Vowels.russian,...Vowels.quechua,...Vowels.georgian,...Vowels.estonian,...Vowels.thai,...Vowels.hindi,...Vowels.hawaiian].find(v=>Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
+    [Vowels.frenchSchwa,...Vowels.japanese,...Vowels.german,...Vowels.mandarin,...Vowels.korean,...Vowels.brazilian,...Vowels.turkish,...Vowels.finnish,...Vowels.arabic,...Vowels.italian,...Vowels.navajo,...Vowels.maori,...Vowels.yoruba,...Vowels.polish,...Vowels.russian,...Vowels.quechua,...Vowels.georgian,...Vowels.estonian,...Vowels.thai,...Vowels.hindi,...Vowels.hawaiian,...Vowels.berber].find(v=>Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
   const $=id=>document.getElementById(id);
   const copy=x=>structuredClone(x);
   // apply(score, preview) runs a score and shows it, or throws and leaves the page unchanged.
@@ -267,8 +267,8 @@ const ScoreEditor=(()=>{
           const all=what==='β̞'||what==='pʼ'?[{...L.segment('x',what,0,long)[0],id:'con'+n+'_'+(what==='pʼ'?10:9)}]:L.segment('fri'+n+'_'+sounds.indexOf(what),what,0,long);
           score=L.extendWith(score,all);arrange(all,times(all),t,long);
           score.gestures.push(...all);g=all[0];
-          // The glottis opens a little for an unaspirated stop, and wide for [sˤ].
-          if(/^(q|t̪|ʈ|tˤ|sˤ|k͡p|ǀ|ǃ|ǁ|[ptkfsx]ʲ)$/.test(what)){const s=/^[fsx]/.test(what)||what==='sˤ';push('GLW',s?8:3.7,g.on,s?long:80,'air'+n+'_'+sounds.indexOf(what))}
+          // The glottis opens a little for an unaspirated stop, and wide for [sˤ χʷ].
+          if(/^(q|t̪|ʈ|tˤ|sˤ|kʷ|qʷ|χʷ|k͡p|ǀ|ǃ|ǁ|[ptkfsx]ʲ)$/.test(what)){const s=/^[fsx]/.test(what)||what==='sˤ'||what==='χʷ';push('GLW',s?8:3.7,g.on,s?long:80,'air'+n+'_'+sounds.indexOf(what))}
           // An ejective also shuts the glottis and raises the larynx.
           if(what.endsWith('ʼ'))for(const e of L.eject('air'+n+'_'+sounds.indexOf(what),0,long))Object.assign(push(e.task,e.target,g.on+e.on,e.off-e.on,e.id),{omega:e.omega});
           // The larynx of an implosive moves down.
