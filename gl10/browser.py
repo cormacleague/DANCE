@@ -109,6 +109,38 @@ with sync_playwright() as pw:
     expect(page.locator('#status')).not_to_have_text('')
     page.wait_for_function("!/Working|Loading/.test(document.querySelector('#status').textContent)")
     expect(page.locator('#status')).not_to_have_text('')
+    # ToBI labels: every language has both rows, and each label explains itself and names its source. They follow the prosody.
+    for lang, system in [('ko', 'K-ToBI'), ('fr', 'F_ToBI'), ('en', 'MAE_ToBI'), ('es', 'Sp_ToBI'), ('ja', 'J_ToBI'), ('zh', 'Pan-Mandarin ToBI')]:
+        page.select_option('#language', lang)
+        ready()
+        expect(page.locator('#tobiSystem')).to_contain_text(system)
+        expect(page.locator('#tobi .break')).to_have_count(page.locator('#words .word').count())
+        labels = page.locator('#tobi button')
+        for i in range(labels.count()):
+            labels.nth(i).click()
+            expect(labels.nth(i)).to_have_attribute('aria-pressed', 'true')
+            said = page.locator('#tobiWhy').inner_text().replace('\u2011', '-')
+            assert said.startswith(labels.nth(i).inner_text().replace('\u2011', '-')), said
+            assert page.locator('#tobiWhy a').count(), said
+        boxes = page.evaluate("[...document.querySelectorAll('#tobi button')].map(b => { const r = b.getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom] })")
+        for i, a in enumerate(boxes):
+            for b in boxes[:i]:
+                assert a[1] <= b[0] or b[1] <= a[0] or a[3] <= b[2] or b[3] <= a[2], (lang, a, b)
+    page.select_option('#language', 'en')
+    ready()
+    page.select_option('#prosody', 'es')
+    ready()
+    expect(page.locator('#tobiSystem')).to_contain_text('Sp_ToBI')
+    expect(page.locator('#tobiSystem')).to_contain_text('not the English words')
+    page.select_option('#prosody', 'en')
+    ready()
+    expect(page.locator('#tobi .tone').last).to_have_text('L\u2011L%')
+    page.select_option('#kind', '1')
+    ready()
+    expect(page.locator('#tobi .tone').last).to_have_text('H\u2011H%')
+    page.select_option('#kind', '')
+    ready()
+    expect(page.locator('#guides li')).to_have_count(6)
     # The beat.
     page.click('#strictSyllable')
     expect(page.locator('#reading')).to_contain_text('Every syllable is equal')

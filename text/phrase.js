@@ -332,7 +332,7 @@ const Phrases=(()=>{
       stretch[k]=keep*(own==='ja'?W.BEAT*beatsOf(y)/options.pace/now:y.tone?(now*options.pace-W.RHYME.zh[5]+W.RHYME.mid)/(now*options.pace):1);
     }
     const made=make();
-    return {...made,model:MODEL,lang,prosody,heavy,words,breaks:B.slice(0,-1),focus,question,after,ipa:syllables.map(y=>P.write([y])),owner,phrases,options,tones,
+    return {...made,model:MODEL,lang,prosody,heavy,words,leans:words.map(w=>leans(w,lang)),breaks:B.slice(0,-1),focus,question,after,ipa:syllables.map(y=>P.write([y])),owner,phrases,options,tones,
       text:phrases.map(p=>P.write(syllables.slice(p.from,p.to+1))+(p.end===2?' ‖':' |')).join(' ')};
   }
   return {MODEL,LONGEST,MOST,LENGTH,PITCH,PROSODY,EXAMPLES,allowed,refuse,tuneOf,guess,split,divide,beatsOf,sounds,frenchSounds,peak,plan};

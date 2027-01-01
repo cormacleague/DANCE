@@ -100,6 +100,7 @@ jobs:
       - run: node tests/prosody.cjs
       - run: node tests/mixes.cjs
       - run: node tests/east.cjs
+      - run: node tests/tobi.cjs
   pages:
     runs-on: ubuntu-latest
     timeout-minutes: 15
