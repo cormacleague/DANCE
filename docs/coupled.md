@@ -12,7 +12,7 @@ One calculation runs from the lungs to the air outside the lips. Pressure, flow,
 
 | Part | How | From |
 | --- | --- | --- |
-| Air in the tract | Pressures in sections and flows between them, on a staggered grid. The step is half the time sound needs to cross a section, within the limit Δt ≤ Δz/2c | [Titze, Palaparthi & Smith 2014](https://doi.org/10.1121/1.4900563) |
+| Air in the tract | Pressures in sections and flows between them, on a staggered grid. See [stability](#stability) | [Titze, Palaparthi & Smith 2014](https://doi.org/10.1121/1.4900563) |
 | Friction and heat | Grow with √frequency, as a sum of three branches that can only take energy. Multiplied by 4, fitted to men | [Hanna, Smith & Wolfe 2016](https://doi.org/10.1121/1.4948754) |
 | Walls | 1.5 g/cm² and 800 dyn·s/cm³ (Titze et al. 2014). Their total mass, 0.014 g/cm⁴, equals the 1.4 × 10³ kg/m⁴ measured by Hanna et al. Give from AIR/1 | |
 | Jets | Pressure is lost where the tract widens again, in either direction (Borda and Carnot) | Textbook |
@@ -55,6 +55,14 @@ Also: the same input gives the same samples, and rendering takes less than half 
 8. **Two speakers.** For the six example postures, the first three resonances of the female speaker are on average 8 to 20% higher. Her alternating airflow through the glottis is smaller at the same lung pressure (the direction in Holmberg et al. 1988). Targets 3 to 6 hold for both speakers, except that the comparison with AIR/1 and VocalTractLab was designed for the male one.
 
 **Go or stop.** Stop if 5 or 6 fails after calibration of the three noise levels, or if it is not possible to run it on every page. Passing says that the engine does what it was designed to do. It does not say that it sounds better.
+
+## Stability
+
+Titze et al. give Δt ≤ Δz/2c. The male tract sits exactly on it, with cΔt/Δz = 0.50. The sections of the female throat are shorter, so there it is 0.60, above that limit.
+
+On this grid the limit is wider. Half of each section's air belongs to each of its two flows, so 1/L ≤ 2A/(ρΔz) on both sides of every section, whatever the areas. Without losses, the largest eigenvalue is then at most 8c²/Δz², and the scheme is stable while cΔt/Δz ≤ 1/√2 = 0.71. Losses are solved for the new flow and only take energy.
+
+This covers fixed shapes without the nose. Moving shapes and the joint with the nose were stable in every test, which is not a proof.
 
 ## Results
 
