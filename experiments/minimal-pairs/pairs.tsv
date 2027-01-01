@@ -1,0 +1,122 @@
+lang	differs	a	say_a	ipa_a	b	say_b	ipa_b
+en	Voice	pat		pʰæt	bat		bæt
+en	Voice	time		tʰaɪm	dime		daɪm
+en	Voice	coat		kʰoʊt	goat		ɡoʊt
+en	Voice	fan		fæn	van		væn
+en	Voice	sue		su	zoo		zu
+en	Nose	bat		bæt	mat		mæt
+en	Nose	dot		dɑt	knot		nɑt
+en	Nose	bad		bæd	mad		mæd
+en	Nose	deal		dil	kneel		nil
+en	Place	pie		pʰaɪ	tie		tʰaɪ
+en	Place	tea		tʰi	key		kʰi
+en	Place	map		mæp	nap		næp
+en	Place	fin		fɪn	thin		θɪn
+en	Place	sip		sɪp	ship		ʃɪp
+en	Manner	tip		tʰɪp	sip		sɪp
+en	Manner	chip		t͡ʃɪp	ship		ʃɪp
+en	Manner	pat		pʰæt	fat		fæt
+en	Manner	late		leɪt	rate		ɹeɪt
+en	Manner	wet		wɛt	yet		jɛt
+en	Last consonant	cap		kʰæp	cab		kʰæb
+en	Last consonant	back		bæk	bag		bæɡ
+en	Last consonant	ran		ɹæn	rang		ɹæŋ
+en	Last consonant	ram		ɹæm	ran		ɹæn
+en	Last consonant	wash		wɑʃ	watch		wɑt͡ʃ
+en	Vowel	bit		bɪt	beat		bit
+en	Vowel	bet		bɛt	bat		bæt
+en	Vowel	pull		pʰʊl	pool		pʰul
+en	Vowel	cut		kʰʌt	cot		kʰɑt
+en	Vowel	cot		kʰɑt	coat		kʰoʊt
+en	After a nasal	sent		sɛnt	send		sɛnd
+en	After a nasal	bent		bɛnt	bend		bɛnd
+en	After a nasal	wink		wɪŋk	wing		wɪŋ
+en	After a nasal	lamp		læmp	lamb		læm
+en	Hiss by [u]	sue		su	shoe		ʃu
+en	Hiss by [u]	suit		sut	shoot		ʃut
+en	Hiss by [u]	two		tʰu	chew		t͡ʃu
+zh	Tone	妈		ma˥	马		ma˨˩˦
+zh	Tone	妈		ma˥	骂		ma˥˩
+zh	Tone	买		maɪ˨˩˦	卖		maɪ˥˩
+zh	Tone	糖		tʰɑŋ˧˥	躺		tʰɑŋ˨˩˦
+zh	Tone	梨		li˧˥	里		li˨˩˦
+zh	Breath	八		pa˥	趴		pʰa˥
+zh	Breath	狗		koʊ˨˩˦	口		kʰoʊ˨˩˦
+zh	Breath	猪		ʈ͡ʂu˥	出		ʈ͡ʂʰu˥
+zh	Breath	鸡		t͡ɕi˥	七		t͡ɕʰi˥
+zh	Place	三		san˥	山		ʂan˥
+zh	Place	新		ɕin˥	星		ɕiŋ˥
+zh	Place	今		t͡ɕin˥	京		t͡ɕiŋ˥
+zh	Vowel	路		lu˥˩	绿		ly˥˩
+zh	Manner	书		ʂu˥	猪		ʈ͡ʂu˥
+hi	Breath	ताल		t̪aːl	थाल		t̪ʰaːl
+hi	Breath	काल		kaːl	खाल		kʰaːl
+hi	Breath	चाल		t͡ʃaːl	छाल		t͡ʃʰaːl
+hi	Breathy voice	बात		baːt̪	भात		bʱaːt̪
+hi	Breathy voice	डाल		ɖaːl	ढाल		ɖʱaːl
+hi	Breathy voice	गोल		ɡoːl	घोल		ɡʱoːl
+hi	Voice	बाल		baːl	पाल		paːl
+hi	Voice	दाल		d̪aːl	ताल		t̪aːl
+hi	Voice	काल		kaːl	गाल		ɡaːl
+hi	Voice	जाल		d͡ʒaːl	चाल		t͡ʃaːl
+hi	Curled tongue	दाल		d̪aːl	डाल		ɖaːl
+hi	Curled tongue	टाल		ʈaːl	ताल		t̪aːl
+hi	Vowel	दिन		d̪ɪn	दीन		d̪iːn
+hi	Vowel	कम		kəm	काम		kaːm
+hi	Vowel	मिल		mɪl	मील		miːl
+th	Tone	ไกล		klaj˧	ใกล้		klaj˥˩
+th	Tone	เสือ		sɯa̯˩˩˦	เสื้อ		sɯa̯˥˩
+th	Tone	มา		maː˧	ม้า		maː˦˥
+th	Tone	มา		maː˧	หมา		maː˩˩˦
+th	Tone	ขาว		kʰaːw˩˩˦	ข่าว		kʰaːw˨˩
+th	Breath	ตา		taː˧	ทา		tʰaː˧
+th	Breath	ปา		paː˧	พา		pʰaː˧
+th	Breath	กา		kaː˧	คา		kʰaː˧
+th	Breath	จาน		t͡ɕaːn˧	ชาน		t͡ɕʰaːn˧
+th	Voice	บ้า		baː˥˩	ป้า		paː˥˩
+th	Voice	ดาว		daːw˧	ตาว		taːw˧
+th	Voice	ดำ		dam˧	ตำ		tam˧
+th	Long vowel	ตัก		tak̚˨˩	ตาก		taːk̚˨˩
+th	Long vowel	วัน		wan˧	วาน		waːn˧
+ja	Long vowel	地図	ちず	t͡ɕiꜜ.zɯ	チーズ		t͡ɕiꜜː.zɯ
+ja	Long vowel	ビル		biꜜ.ɾɯ	ビール		biꜜː.ɾɯ
+ja	Long vowel	黒	くろ	kɯꜜ.ɾo	苦労	くろう	kɯꜜ.ɾoː
+ja	Long consonant	来て	きて	kiꜜ.te	切って	きって	kiꜜt.te
+ja	Long consonant	肩	かた	kaꜜ.ta	勝った	かった	kaꜜt.ta
+ja	Voice	垣	かき	ka.kiꜜ	鍵	かぎ	ka.ɡiꜜ
+ja	Voice	糸	いと	iꜜ.to	井戸	いど	iꜜ.do
+ja	Voice	蚊	か	ka	蛾	が	ɡa
+ja	Manner	石	いし	i.ɕiꜜ	一	いち	i.t͡ɕiꜜ
+ja	Manner	好き	すき	sɯ̥.kiꜜ	月	つき	t͡sɯ̥.kiꜜ
+ja	Pitch accent	箸	はし	haꜜ.ɕi	橋	はし	ha.ɕiꜜ
+ja	Pitch accent	雨	あめ	aꜜ.me	飴	あめ	a.me
+it	Long consonant	papa		ˈpaː.pa	pappa		ˈpap.pa
+it	Long consonant	pena		ˈpeː.na	penna		ˈpen.na
+it	Long consonant	copia		ˈkɔː.pja	coppia		ˈkɔp.pja
+it	Long consonant	pala		ˈpaː.la	palla		ˈpal.la
+it	Long consonant	nono		ˈnɔː.no	nonno		ˈnɔn.no
+it	Long consonant	fato		ˈfaː.to	fatto		ˈfat.to
+it	Long consonant	caro		ˈkaː.ro	carro		ˈkar.ro
+it	Long consonant	note		ˈnɔː.te	notte		ˈnɔt.te
+it	Voice	pere		ˈpeː.re	bere		ˈbeː.re
+it	Voice	fino		ˈfiː.no	vino		ˈviː.no
+it	Voice	pollo		ˈpol.lo	bollo		ˈbol.lo
+it	Place	pane		ˈpaː.ne	cane		ˈkaː.ne
+ru	Soft consonant	брат		brat	брать		bratʲ
+ru	Soft consonant	мат		mat	мать		matʲ
+ru	Soft consonant	угол		ˈu.ɡəɫ	уголь		ˈu.ɡəlʲ
+ru	Soft consonant	кон		kon	конь		konʲ
+ru	Voice	дом		dom	том		tom
+ru	Voice	кот		kot	год		ɡot
+ru	Voice	суп		sup	зуб		zup
+ru	Voice	бить		bʲitʲ	пить		pʲitʲ
+ru	Voice	жар		ʐar	шар		ʂar
+da	Stød	hun		hun	hund		hunˀ
+da	Stød	man		man	mand		manˀ
+da	Stød	ven		vɛn	vend		vɛnˀ
+da	Stød	bønner		ˈb̥œ.nɐ	bønder		ˈb̥œnˀ.ɐ
+da	Long vowel	læse		ˈlɛː.sə	læsse		ˈlɛ.sə
+da	Long vowel	hyle		ˈhyː.lə	hylde		ˈhy.lə
+da	Breath	dyr		d̥yɐ̯ˀ	tyr		tˢyɐ̯ˀ
+da	Breath	bil		b̥iːˀl	pil		pʰiːˀl
+da	Breath	gul		ɡ̊uːˀl	kul		kʰuːˀl

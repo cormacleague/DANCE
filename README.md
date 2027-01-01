@@ -30,6 +30,7 @@ Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue ca
 | [Articulatory setting](http://dance.cormacleague.com/gl07/) (GL-07) | See measured French and English resting postures, simulate a pause, and test an explanation | [Setting](docs/setting.md) |
 | [Phonemes and phones](http://dance.cormacleague.com/gl11/) (GL-11) | Compare how many sounds tell words apart in each language with how many ways they are said | [Phonemes](docs/phonemes.md) |
 | [Symmetry of sound systems](http://dance.cormacleague.com/gl12/) (GL-12) | See all the languages ranked by how symmetrical their sounds are, with the gaps of each | [Symmetry](docs/symmetry.md) |
+| [Minimal Pair Bench](http://dance.cormacleague.com/gl13/) (GL-13) | Hear one word in one of eight languages, choose between two that differ in one sound, and get a score for the voice | [Method](experiments/minimal-pairs/README.md) |
 | [EMA recording viewer](http://dance.cormacleague.com/scope/) | Explore your own articulography file. It stays on your device | [Measuring](docs/measuring.md) |
 
 GL-01 has no page. It is a [small C++ experiment](docs/design.md#4-executable-reference-experiment-gl-01) with a known exact answer.
