@@ -11,7 +11,7 @@
 <section aria-labelledby="t1">
 <h2 id="t1">Phrases and focus</h2>
 <form class="row" id="typed">
-<label>Words <select id="language"><option value="ko">Korean</option><option value="fr">French</option><option value="en">English</option><option value="es">Spanish</option><option value="ja">Japanese</option><option value="zh">Chinese</option></select></label>
+<label>Words <select id="language"><option value="ko">Korean</option><option value="fr">French</option><option value="en">English</option><option value="es">Spanish</option><option value="el">Greek</option><option value="ja">Japanese</option><option value="zh">Chinese</option></select></label>
 <label>Example <select id="example"></select></label>
 <label class="wide">Or type a sentence <input id="sentence" autocomplete="off" spellcheck="false" maxlength="90"></label>
 <button>Use it</button>
@@ -66,17 +66,18 @@
 <ul id="guides"></ul>
 <p>We left out the sign for a lowered peak (!). In the model, most later peaks are a little lower than the first. The guides differ on when to mark that.</p>
 <h3>Words and prosody apart</h3>
-<p>The words supply the sounds and say which syllables are stressed. The prosodic model supplies the pitch targets and says how much longer stressed syllables, focused words, and phrase ends are. By sounds alone, English stressed syllables are already longer in our sentences than the others. So for English and Spanish prosody the lab first measures the sentence, and then sets the average difference to the measured one.</p>
-<p>A mix shows what one model does to other words. It is not a model of a foreign accent, which also changes the sounds. English vowels stay weak in unstressed syllables, whatever the prosody. For English or Spanish prosody, we stress French words on their last full syllable. Korean words have no stressed syllable to use, so they do not take these models.</p>
+<p>The words supply the sounds and say which syllables are stressed. The prosodic model supplies the pitch targets and says how much longer stressed syllables, focused words, and phrase ends are. By sounds alone, English stressed syllables are already longer in our sentences than the others. So for English, Spanish, and Greek prosody the lab first measures the sentence, and then sets the average difference to the measured one.</p>
+<p>A mix shows what one model does to other words. It is not a model of a foreign accent, which also changes the sounds. English vowels stay weak in unstressed syllables, whatever the prosody. For English, Spanish, or Greek prosody, we stress French words on their last full syllable. Korean words have no stressed syllable to use, so they do not take these models.</p>
 <p>In Japanese and Chinese, pitch is part of the word. A Japanese word falls after one of its beats or does not fall, and a Chinese syllable has a tone. So these words keep their own prosody, and words of other languages cannot take it. Here focus and questions move the word’s own pitch up or down.</p>
 <p>Strict timing gives every syllable, or every stretch between stresses, the same length. Pitch then follows the language of the words.</p>
 <h3>Left out</h3>
 <ul>
 <li>Pauses. Speakers often pause at a big boundary.</li>
 <li>Stronger consonants at the start of a phrase, found in Korean and French. In focus, the first consonant gets longer than the rest of its syllable. Here all of it stretches alike.</li>
-<li>Loudness, voice quality, and speech rate. The French, English, and Spanish sentences are slower than in the studies.</li>
+<li>Loudness, voice quality, and speech rate. The French, English, Spanish, and Greek sentences are slower than in the studies.</li>
 <li>In Japanese, longer words at the ends of small phrases, and any extra length on single sounds. In Chinese, the jump in pitch after a low tone in focus, and the creaky voice of low tones.</li>
 <li>French liaison, as in <i>les amis</i>. A final consonant that is always said does move to the next word.</li>
+<li>In Greek, sound changes between words, such as <i>n</i> plus <i>p</i> becoming <i>mb</i>, the extra length just before the last syllable of a phrase, and the tunes of questions with a word such as <i>who</i>, of sentences with <i>not</i>, and of calls.</li>
 <li>Meaning. The lab cannot tell which phrasing suits a sentence.</li>
 </ul>
 <h3>The two clocks</h3>

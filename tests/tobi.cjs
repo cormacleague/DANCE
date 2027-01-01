@@ -6,7 +6,7 @@ const F=require('../text/phrase.js'),T=require('../text/tobi.js'),read=f=>fs.rea
 const LANGS=Object.keys(F.EXAMPLES),make=(lang,i,more={})=>{const p=F.plan({lang,...structuredClone(F.EXAMPLES[lang][i]),...more});return {p,...T.label(p,F.tuneOf(lang,p.prosody))}};
 const row=x=>x.tones.map(t=>t.label).join(' '),numbers=x=>x.breaks.map(b=>b.label).join('');
 // What each system allows, from its guide.
-const INVENTORY={en:/^(H\*|L\*|L\+H\*|L-L%|H-H%|L-H%|H-)$/,es:/^(H\*|L\*|L\+H\*|L\+>H\*|L%|H%|HH%|LH%|H-)$/,fr:/^(aL|Hi|L|H\*|L\* L%|H\* H%)$/,ko:/^(L|H|\+H|L\+|Ha|L%|H%)$/,ja:/^(%L|H-|H\*\+L|L%|H%|L%H%)$/,zh:/^%(reset|q-raise|e-prom|compressed)$/};
+const INVENTORY={en:/^(H\*|L\*|L\+H\*|L-L%|H-H%|L-H%|H-)$/,es:/^(H\*|L\*|L\+H\*|L\+>H\*|L%|H%|HH%|LH%|H-)$/,el:/^(>?L\*\+H|L\+H\*|H\*|L\*|L-L%|H-L%|H-H%|L-H%|H-|L-)$/,fr:/^(aL|Hi|L|H\*|L\* L%|H\* H%)$/,ko:/^(L|H|\+H|L\+|Ha|L%|H%)$/,ja:/^(%L|H-|H\*\+L|L%|H%|L%H%)$/,zh:/^%(reset|q-raise|e-prom|compressed)$/};
 let count=0,long=0;
 for(const lang of LANGS)F.EXAMPLES[lang].forEach((x,i)=>{
   const n=x.words.length,sets=[x.breaks,x.breaks.map((_,j)=>j%3),x.breaks.map((_,j)=>(j+1)%3),x.breaks.map((_,j)=>(j+2)%3)];
@@ -25,7 +25,7 @@ for(const lang of LANGS)F.EXAMPLES[lang].forEach((x,i)=>{
       if(q.end===2&&last)assert.equal(ends[0].label.at(-2),last.name[0],at);
     });
     // Accents stand on stressed syllables that carry a target, one for each, and none follow the focus in its big group.
-    if(own==='en'||own==='es'){
+    if(own==='en'||own==='es'||own==='el'){
       const marked=tones.filter(t=>t.edge==='mid').map(t=>t.syllable);assert.deepEqual(marked,p.tones.filter(t=>/\*/.test(t.name)).map(t=>t.syllable).sort((a,b)=>a-b),at);assert(marked.every(k=>p.heavy[k]),at);
       if(f>=0&&!question){const mine=marked.filter(k=>p.owner[k]===f);assert(mine.length,at);const mark=tones.find(t=>t.edge==='mid'&&t.syllable===mine.at(-1));assert.equal(mark.label,'L+H*',at)}
     }
@@ -37,6 +37,8 @@ assert(count>400&&long<count/10,count+' '+long);
 assert.equal(row(make('en',0)),'H* H* H* L-L%');assert.equal(numbers(make('en',0)),'0101004');
 assert.equal(row(make('en',0,{question:true})),'H* H* L* H-H%');assert.equal(row(make('en',2,{focus:0})),'L+H* L-L%');
 assert.equal(row(make('es',0)),'L+>H* L+>H* L+H* L%');assert.equal(row(make('es',0,{question:true})),'L+>H* L+>H* L* HH%');
+assert.equal(row(make('el',0)),'L* H- L*+H H* L-L%');assert.equal(numbers(make('el',0)),'00213');assert.equal(numbers(make('el',0,{breaks:[0,1,0,0]})),'02013'); // μου goes with one neighbor or the other.
+assert.equal(row(make('el',1,{focus:0})),'L+H* L-L%');assert.equal(row(make('el',1,{question:true,focus:0})),'L* H-L%');assert.equal(row(make('el',1,{question:true})),'L*+H L* H-L%');assert.equal(row(make('el',0,{breaks:[0,0,2,0]})).slice(0,7),'L* H-H%');
 assert.equal(row(make('fr',0)),'aL H* aL H* aL Hi L* L%');assert.equal(numbers(make('fr',0)),'22014');
 assert.equal(row(make('ko',0)),'L +H L+ Ha L +H L+ Ha L +H L%');assert.equal(numbers(make('ko',0)),'223');assert(row(make('ko',2)).startsWith('H +H L+ Ha'));
 assert.equal(row(make('ja',0)),'H*+L L% H*+L L% H*+L L% H*+L L%');assert(row(make('ja',2)).startsWith('%L H- H*+L L%'));assert.equal(numbers(make('ja',0)),'2223');
