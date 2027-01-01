@@ -3,7 +3,7 @@ on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  # Three jobs side by side, so that a slow machine does not reach the time limit.
+  # Four jobs side by side, so that a slow machine does not reach the time limit.
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -76,6 +76,19 @@ jobs:
       - run: node tests/charts.cjs
       - run: node tests/demos.cjs
       - run: node tests/embed.cjs
+  more-words:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - run: node tests/polish.cjs
       - run: node tests/russian.cjs
       - run: node tests/hindi.cjs
