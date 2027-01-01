@@ -433,6 +433,21 @@ These postures serve [typed words](text.md) and are not on the chart. The refere
 
 These are fits, not predictions. The second value of [i] is 4% low, because this tract cannot make it higher. Long and short vowels share a posture. Tingsabadh & Abramson ([1993](https://doi.org/10.1017/S0025100300004746)) call the difference between them small.
 
+## Greenlandic vowels
+
+These postures serve [typed words](text.md) and are not on the chart. The references are 29 stressed vowels in carefully said words of one man, 3 to 7 for each vowel (Wood [1971](https://journals.lub.lu.se/LWPL/en/article/view/16691), Figure 3). Wood gives no table, so we measured the marks in the scan of the plot.
+
+| Vowel | Reference F1, F2 | Model |
+| --- | --- | --- |
+| i | 343, 2065 | 343, 2069 |
+| a | 632, 1512 | 633, 1513 |
+| u | 345, 1026 | 345, 1026 |
+| ə, for *i* before [q ʁ χ] | 505, 1358 | 505, 1359 |
+| ɑ, for *a* there | 724, 1208 | 723, 1207 |
+| o, for *u* there | 434, 855 | 434, 854 |
+
+These are fits, not predictions. Long vowels share the postures of short ones (*ours*). Wood says that his speaker’s [a] and [ɑ] run into each other, without a gap. Here there are only the two means.
+
 ## Vietnamese vowels
 
 These postures serve [typed words](text.md) and are not on the chart. The references are the means of two men who spoke the Hanoi dialect at home, each saying words of the form *t–n* with a level tone (Han [1968](https://files.eric.ed.gov/fulltext/ED082552.pdf), Tables 1 and 5). One man has 20 values for each vowel and the other 3, and each man counts the same.

@@ -128,6 +128,13 @@ const Demos={
     ['iẓi','Bile','It means “bile.” [zˤ] is emphatic, made with the root of the tongue drawn back, and lowers both vowels. Compare *izi*.'],
     ['tidi','Sweat','It means “sweat.” The [d] is short. Compare *tiddi*.'],
     ['tiddi','Size','It means “size.” The [d] is long, closed almost three times as long as a short one. Compare *tidi*.']],
+  kl:[
+    ['qajaq','Kayak','It means “kayak,” which English took from the Inuit languages. [q] is like a *k* made further back, and it darkens the vowel before it.'],
+    ['ataata','Father','It means “father.” It has four beats, because the long vowel counts as two. Compare *ataataa*.'],
+    ['ataataa','His father','It means “his father” or “her father.” One more beat at the end is the only difference. Compare *ataata*.'],
+    ['illu','House','It means “house.” Long *l* has no voice. It is [ɬ], a hiss at the sides of the tongue.'],
+    ['nanoq','Polar bear','It means “polar bear.” The *u* sound is [o] before [q], and is written *o*.'],
+    ['illoqarpoq','Has a house','One word for a whole sentence: “He or she has a house.” The *r* is not heard by itself. It makes the [p] long. Compare *illu*.']],
   haw:[
     ['ʻāina','Glottal stop','It means “land.” The ʻ is a consonant of its own, [ʔ], made by shutting the vocal folds. The stressed vowel is long and glides, [aːi̯].'],
     ['aloha','A greeting','Three open syllables, with the stress on the second. The [h] is only breath.'],

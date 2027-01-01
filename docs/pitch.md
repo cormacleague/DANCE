@@ -68,6 +68,18 @@ Each syllable has one of five tones, in semitones from the mid tone. The tone st
 
 The turns are those of one man in Mixdorff and others ([2002](https://www.isca-archive.org/icslp_2002/mixdorff02_icslp.pdf), Table 2). The sizes lie between two studies, because they differ. In Mixdorff the falling tone rises by about 3.3 semitones and returns to the middle. In Prom-on & Xu ([2012](https://www.isca-archive.org/tal_2012/promon12_tal.pdf), Table 3, three men and two women) it only falls, to about −4. Their targets, run through their own equation after a mid tone, end at −2.6, −4.1, +3.6, and +2.8 for the low, falling, high, and rising tone, if a syllable lasts 250 ms (*ours*). The high tone follows both. The rising tone of the model dips lower than theirs first, as in Mixdorff. **These are choices, not predictions.** A tone does not change before another one here, and each word is a flat statement.
 
+## Greenlandic
+
+No syllable is stressed. In a word said alone, pitch is high, low, and high on the last three beats, where a long vowel has two beats. The values are means of three words of one woman, in semitones from the start of the word, read by eye from a plot (Nagano-Madsen [1993](https://journals.lub.lu.se/LWPL/en/article/view/2510), Figure 1).
+
+| Place | Measured | Model |
+| --- | --- | --- |
+| High, on the third beat from the end | +2.3 | +2.6 |
+| Low, on the next | −1.4 | −1.4 |
+| High, at the end | +4.5 | +5.0 |
+
+That is a fit, not a prediction. Words with one or two beats keep the end of the pattern (*ours*). Inside a phrase the last rise is missing, and at the end of a sentence it is weak (same paper). The page says only single words, so neither is here.
+
 ## Vietnamese
 
 Each syllable has one of six tones, or of two before a last stop. The values are in semitones from 158 Hz, the level tone of the one man in Kirby ([2011](https://doi.org/10.1017/S0025100311000181), Figure 2), read by eye. The tone starts 50 ms after the vowel, as in Thai.
