@@ -174,9 +174,9 @@ const WordPlan=(()=>{
   const loud=s=>/^[lɾ]/.test(s)?2:/^[mnŋ]/.test(s)?1:/^v/.test(s)?1.5:0, LAGS={rise:14,flat:-40,fall:-48}, lagOf=(a,b)=>LAGS[loud(b)>loud(a)?'rise':loud(b)<loud(a)?'fall':'flat'];
   const TAP=55; // The next consonant starts at least this long after a tap, or the tap would be lost in it (ours, ms).
   const LEAD=150, FINAL=300, FADE=200, HEAD=110;
-  // A sibilant shorter than FULL forms its slit faster in proportion, so that it gets as far as one of FULL ms. At one speed for all, an 80 ms
+  // A fricative shorter than FULL forms its slit faster in proportion, so that it gets as far as one of FULL ms. At one speed for all, an 80 ms
   // one covered 86% of the way and made little hiss. Only the speed changes, never a length. The rule is ours. See docs/text.md.
-  const FULL=150, SIBILANT=/^S[01]_(alveolar|postalveolar|retroflex|alveolopalatal)$/, isSlit=g=>SIBILANT.test(g.task)&&g.target===1&&g.omega===50;
+  const FULL=150, SLITS=new Set(L.fricatives.filter(f=>!f.side).map(f=>f.part)), isSlit=g=>SLITS.has(g.task)&&g.target===1&&g.omega===50;
   // How long each constriction is held (ms).
   const lasts=s=>{
     if(isClick(s))return L.CLICK;if(START.test(s))return HOLD(s);

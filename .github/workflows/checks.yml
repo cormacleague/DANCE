@@ -62,7 +62,7 @@ jobs:
       - run: node tests/korean.cjs
       - run: node tests/portuguese.cjs
       - run: node tests/words.cjs
-      - run: node tests/sibilants.cjs
+      - run: node tests/fricatives.cjs
       - run: node tests/stress.cjs
       - run: node tests/turkish-finnish.cjs
       - run: node tests/arabic.cjs
