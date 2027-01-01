@@ -1,5 +1,6 @@
 """Check the chart by language: the choice and its address, sounds and lengths, playing, links, and fit on a phone."""
 from pathlib import Path
+from unicodedata import normalize
 from playwright.sync_api import sync_playwright, expect
 
 root = Path(__file__).resolve().parents[1]
@@ -14,7 +15,7 @@ with sync_playwright() as pw:
     language, name, pressed = page.locator('#language'), page.locator('#name'), page.locator('[data-sound][aria-pressed=true]')
     expect(language).to_have_value('en')
     names = page.locator('#language option').all_inner_texts()
-    assert names == sorted(names, key=lambda n: n.replace('’', '')) and len(names) == page.evaluate('Object.keys(LanguageSounds).length'), names
+    assert names == sorted(names, key=lambda n: normalize('NFD', n).replace('\u0304', '').replace('’', '')) and len(names) == page.evaluate('Object.keys(LanguageSounds).length'), names
     # Every sound of every language has exactly one button, counting the lengths of a vowel as one, and nothing runs off a phone.
     for lang in page.evaluate('Object.keys(LanguageSounds)'):
         page.set_viewport_size({'width': 1200, 'height': 900})
