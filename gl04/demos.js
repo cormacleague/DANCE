@@ -139,6 +139,12 @@ const Demos={
     ['babat','Held ending','It means “tripe.” The last stop is held shut and never released.'],
     ['teras','Porch','It means “porch,” with [e]. Written the same, it is also “heartwood,” with [ə].','ˈt̪e.ɾas'],
     ['keenam','Sixth','It means “sixth.” A glottal stop [ʔ], not written, keeps the prefix *ke-* apart from *enam*, “six.”']],
+  tl:[
+    ['ngitî','Smile','It means “smile.” It begins with [ŋ], the sound that ends English *sing*. The accent *î* marks stress and a glottal stop, [ʔ], at the end. Everyday spelling leaves it out.'],
+    ['bása','Read','It means “read.” The first vowel is stressed and long, and pitch falls right after it. Everyday spelling is *basa*. Compare *basâ*.'],
+    ['basâ','Wet','It means “wet.” The last vowel is stressed, and a glottal stop cuts it off. The first vowel is half as long as in *bása*.'],
+    ['babáe','Woman','It means “woman.” No syllable begins with a vowel, so a glottal stop that the spelling never shows stands before *e*.'],
+    ['nakakapagpabagabag','Troubling','It means “troubling.” Prefixes pile up before the root *bagabag*, “trouble.”']],
   moh:[
     ["kanien'kéha",'The language','It is the name of the language. The accent marks a short vowel with high pitch. Here *ni* is [ɲ].'],
     ['kaná:ta','Town','It means “town.” Before a vowel, *k* and *t* are [ɡ] and [d]. The accent and the colon mark a long vowel with rising pitch.'],

@@ -457,6 +457,23 @@ For [ɪ ɛ ɔ ʊ] we found no table. We measured them in recordings of Soderberg
 
 These are fits, not predictions.
 
+## Tagalog vowels
+
+Six postures serve [typed words](text.md) and are not on the chart. We found no table in Hz that we could open. Intlekofer ([2012](https://dgintlekofer.ws.gc.cuny.edu/files/2021/08/Intlekofer_TagalogLowering.pdf), Appendices C and D) measured three men and three women speaking freely, and gives means without units, scaled so that speakers can be compared. To turn them back into Hz we need two vowels to hold on to. We took [i] and [a] of the Indonesian men above, a related language. So those two are Indonesian values, and the others lie where Intlekofer’s numbers put them between the two.
+
+| Vowel | Scaled F1, F2 | In Hz, for a man | Model |
+| --- | --- | --- | --- |
+| i | −1.12, 1.79 | 298, 2210 | 298, 2212 |
+| ɛ | 0.27, 1.09 | 500, 1807 | 500, 1808 |
+| a | 1.98, 0.32 | 748, 1363 | 748, 1362 |
+| ɔ, *o* before the last syllable | 0.39, −0.54 | 517, 867 | 517, 868 |
+| o, *o* in the last syllable | 0.03, −0.63 | 465, 816 | 466, 815 |
+| u | −0.70, −0.67 | 359, 793 | 359, 793 |
+
+One check is possible. [u] lands at 359 and 793, and the same Indonesian men had 348 and 806. That supports the scale, but it does not test the other vowels.
+
+These are fits, not predictions.
+
 ## Russian vowels
 
 These postures serve [typed words](text.md) and are not on the chart. The references are for one man of 19 from Moscow, the only man among the nine speakers of Padgett & Tabain ([2005](https://doi.org/10.1159/000087223)). They are the middle of each vowel in the paper's Figure 2, read from where its labels stand and turned from ERB into Hz. A Russian vowel depends on the consonant before it, so most have two postures.
