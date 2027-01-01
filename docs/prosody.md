@@ -2,7 +2,7 @@
 
 GL-10. How speakers group words into phrases and put one word in focus, in Korean, French, English, Spanish, Greek, Japanese, and Chinese. The words of one language can take the prosody of another, except where pitch is part of the word. It also has a demonstration of speech rhythm. Code: `text/phrase.js`, `text/tobi.js` (PHRASE/3), `gl10/rhythm.js` (RHYTHM/1), `gl10/`.
 
-**Status.** The lengths and the size of focus were set from published studies, so they match those studies by construction. Tests check the arithmetic. Nothing here has been compared with recordings of our own, and no listener has judged the sound.
+**Status.** The lengths and the size of focus were set from published studies, so they match those studies by construction. Tests check the arithmetic. Nothing here has been compared with recordings of our own, and no language user or expert has judged the sound.
 
 ## Words we use
 

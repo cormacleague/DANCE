@@ -1,7 +1,7 @@
 # First session
 **Tongue Twister Bench 0.1 · PAVANE, high voice · 1 January 2027**
 
-The baseline for later versions. All 66 rows were rendered, 8 of them as separate words. The reel has all 37 cues and lasts 67 seconds. [baseline.json](baseline.json) has the versions, the timings and every measurement. Nobody has listened yet, so this says nothing about what people hear.
+The baseline for later versions. All 66 rows were rendered, 8 of them as separate words. The reel has all 37 cues and lasts 67 seconds. [baseline.json](baseline.json) has the versions, the timings and every measurement. No language user or expert has listened yet, so this says nothing about what people hear.
 
 ## Make it again
 

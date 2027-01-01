@@ -5,7 +5,7 @@
   const list=items=>'<ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
   document.getElementById('aboutChart').innerHTML='<summary>About this chart: methods and sources</summary>'+
   '<p>This chart is a computer model, not a set of recordings. Each symbol is a set of positions and movements of one simplified vocal tract. The shape of the airway sets its resonances, estimated air pressure decides when there is voice or noise, and a digital tube turns the result into sound. The same tract makes every symbol, and it stands for no real person or language.</p>'+
-  '<p><b>No listener has tested these sounds.</b> A symbol here means that the model makes the movement described, not that the result would be recognized.</p>'+
+  '<p><b>No language user or expert has tested these sounds.</b> A symbol here means that the model makes the movement described, not that the result would be recognized.</p>'+
   '<h3>How each part was made</h3><table class="how"><thead><tr><th>Part</th><th>Method</th><th>What that means</th></tr></thead><tbody>'+
   [['Vowel shapes','Searched for postures that give published values of the first two resonances','Fitted. A good match is built in'],
    ['Places of consonants','Set from each symbol’s name, such as lips or soft palate','Chosen by us'],

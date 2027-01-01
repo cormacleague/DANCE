@@ -5,7 +5,7 @@ Type one Arabic, Armenian, Chinese, Danish, English, Estonian, Finnish, French, 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
 
-**What this is evidence for.** The tests verify that the rules below are applied as written. They do not show that people time words this way, or that listeners recognize the words. No listener has judged one. Every value marked *ours* is a choice, not a measurement.
+**What this is evidence for.** The tests verify that the rules below are applied as written. They do not show that people time words this way, or that listeners recognize the words. No language user or expert has judged one. Every value marked *ours* is a choice, not a measurement.
 
 ## 1. Pronunciation
 

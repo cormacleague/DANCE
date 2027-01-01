@@ -28,7 +28,7 @@ It was done by the same AI assistant that helped write DANCE. It is not peer rev
 
 ## Problems found, most serious first
 
-1. **No listener has heard any of the sounds.** This limits GL-04, GL-08, and GL-09 more than anything else. *Open.* It needs a listening test with people.
+1. **No language user or expert has judged any of the sounds.** This limits GL-04, GL-08, and GL-09 more than anything else. *Open.* It needs a listening test with people.
 2. **GL-07 simulated something no study describes.** The earlier page showed how a speaker might switch between two resting postures. There was nothing to compare it with. *Fixed.* It now simulates a pause, which has been measured, and tests an explanation.
 3. **GL-07 showed one study as if it settled the matter.** Two group studies disagree on the lower lip, and a recent one found no systematic difference in bilinguals. *Fixed.* The page now shows them.
 4. **GL-07 called an explanation a failure too soon.** The lip estimate changes sign with small changes to how rounding is modeled. The page had tested only changes in frequency. It also understated the evidence for two settings in bilinguals, because it used two of twelve measures. *Fixed.* See [the lip estimate](setting.md#do-the-sounds-of-a-language-explain-its-posture).
