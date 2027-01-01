@@ -157,7 +157,7 @@ with sync_playwright() as pw:
     page.set_viewport_size({'width': 390, 'height': 844})
     page.goto((ROOT / 'index.html').as_uri())
     expect(page.locator('main')).to_contain_text('Dynamic Articulatory Network and Coordination Environment')
-    assert page.locator('.start a').all_inner_texts() == ['Vocal Tract', 'IPA Chart', 'Prosody Studio', 'Languages', 'EMA Viewer', 'Experiments']
+    assert page.locator('.start a').all_inner_texts() == ['Vocal Tract', 'IPA Chart', 'Prosody Studio', 'Voices', 'Languages', 'EMA Viewer', 'Experiments']
     expect(page.locator('footer #labTheme select')).to_have_count(1)
     page.click('.lab-menu')
     page.click('header a[href="#about"]')
@@ -371,7 +371,7 @@ with sync_playwright() as pw:
         expect(page.locator('#ipa')).to_have_value(ipa, timeout=20000)
     expect(page.locator('#variants button')).to_have_count(2)
     page.locator('#typing summary').click()
-    expect(page.locator('#typing tbody tr')).to_have_count(32)
+    expect(page.locator('#typing tbody tr')).to_have_count(33)
     page.select_option('#language', 'en')
     page.fill('#spelling', 'tomato')
     page.click('#sayWord')
