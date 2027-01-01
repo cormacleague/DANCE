@@ -1,8 +1,8 @@
 'use strict';
-// DANCE's own voice on the pages. The model (audio/coupled.js) is fetched, in a worker, only when someone chooses it.
+// PAVANE, DANCE's own voice, on the pages. The model (audio/pavane.js) is fetched, in a worker, only when someone chooses it.
 // Input is that of audio/vtl.js. A high voice, 175 Hz or more on average, gets the high voice.
-const OwnVoice=(()=>{
-  const MODEL='coupled/0',KEEP=4,here=document.currentScript.src,kept=[],asked=new Map();let worker,calls=0;
+const PavaneVoice=(()=>{
+  const MODEL='PAVANE/0',KEEP=4,here=document.currentScript.src,kept=[],asked=new Map();let worker,calls=0;
   // Creak is slow in either voice, so it does not count, unless there is nothing else.
   function speaker({hz,creak}){
     if(typeof hz==='number')return hz>=175?'high':'low';
@@ -20,7 +20,7 @@ const OwnVoice=(()=>{
     return new Promise((yes,no)=>{asked.set(++calls,{yes,no});worker.postMessage({id:calls,input:x,speaker:speaker(x)})});
   }
   function start(){
-    const w=new Worker(new URL('coupled-worker.js?v=3',here));
+    const w=new Worker(new URL('pavane-worker.js?v=1',here));
     w.onmessage=({data:{id,pcm,error}})=>{const job=asked.get(id);if(!job)return;asked.delete(id);if(pcm)job.yes(pcm);else job.no(Error(error))};
     w.onerror=w.onmessageerror=()=>{w.terminate();worker=null;for(const job of asked.values())job.no(Error('This voice could not be loaded'));asked.clear()};
     return w;

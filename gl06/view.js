@@ -134,7 +134,7 @@ const View=(()=>{
     finally{e.target.value=''}
   };
   $('wav').onclick=async()=>{
-    const name={vtl:'score-VTL.wav',own:'score-own.wav'}[voice.now()]??'score.wav';
+    const name={vtl:'score-VTL.wav',pavane:'score-PAVANE.wav'}[voice.now()]??'score.wav';
     try{download(name,DanceAudio.wav(await samples()),'audio/wav')}catch{message('This sound could not be made.')}
   };
   $('csv').onclick=()=>{

@@ -17,6 +17,7 @@ Each page gives the equations or method, the assumptions, the sources, and the l
 - [Creaky voice](creak.md). A slow, uneven, tight voice, and where K’iche’ and Mohawk have it
 - [Sound](synthesis.md). The adapted Pink Trombone engine, noise, and voicing
 - [The VocalTractLab voice](vocaltractlab.md). The same tract through a second acoustic engine, and how the two compare
+- [PAVANE](pavane.md). DANCE’s own engine, a prototype that solves pressure, airflow, voice, and noise together
 - [Airflow](airflow.md). Lip contact, air pressure, and voice onset time
 
 ## Timing and movement

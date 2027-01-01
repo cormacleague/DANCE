@@ -1,14 +1,14 @@
-# The coupled voice · prototype `coupled/0`
+# PAVANE · Pressure, Airflow, Voice And Noise Engine
 
-A third engine, written for DANCE. The name is a working title. On the pages it is the third choice of voice, "DANCE beta". It is not the default.
+DANCE's own sound engine, a prototype (`PAVANE/0`). A pavane is a slow court dance of the Renaissance. Until 31 December 2026 it was called "the coupled voice". On the pages it is the third choice of voice, "PAVANE beta". It is not the default.
 
 **Status.** Synthetic. No listener has judged it. It contains no code from Pink Trombone or VocalTractLab.
 
-    node tests/coupled.cjs
+    node tests/pavane.cjs
 
 ## What it does
 
-One calculation runs from the lungs to the air outside the lips. Pressure, flow, voicing, noise and resonance are solved together at 176.4 kHz, in [audio/coupled.js](../audio/coupled.js).
+One calculation runs from the lungs to the air outside the lips. Pressure, flow, voicing, noise and resonance are solved together at 176.4 kHz, in [audio/pavane.js](../audio/pavane.js).
 
 | Part | How | From |
 | --- | --- | --- |
@@ -118,12 +118,12 @@ This is not the first model of its kind.
 
 ## On the pages
 
-[audio/own.js](../audio/own.js) fetches the model only when someone chooses it, and runs it in a worker. The menu of pitches becomes Low (135 Hz) and High (216 Hz). For a held vowel of 0.9 s, in one browser on one machine:
+[audio/pavane-voice.js](../audio/pavane-voice.js) fetches the model only when someone chooses it, and runs it in a worker. The menu of pitches becomes Low (135 Hz) and High (216 Hz). For a held vowel of 0.9 s, in one browser on one machine:
 
 | | Time | Code to fetch |
 | --- | ---: | ---: |
 | Pink Trombone | 25 ms | 13 kB |
-| DANCE | 290 to 360 ms | 19 kB |
+| PAVANE | 290 to 360 ms | 19 kB |
 | VocalTractLab | 400 to 430 ms | 310 kB |
 
 ## Changes after the review of #47

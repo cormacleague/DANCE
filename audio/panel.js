@@ -6,8 +6,8 @@
 // With `voices: true`, `render` gets the voice as its third argument and makes them all. `comparison` gets the voice too.
 function soundPanel({lab,comparison,frames,flow,melody,seek,prepare,note,render,ready,voices}){
   const panel=document.getElementById('sound');
-  // DANCE's own voice has a low and a high version, each with its own pitch, in place of the three pitches.
-  const heights={100:'100 Hz',135:'135 Hz',200:'200 Hz'},own={135:'Low · 135 Hz',216:'High · 216 Hz'},offered=v=>v==='own'?own:heights;
+  // PAVANE has a low and a high version, each with its own pitch, in place of the three pitches.
+  const heights={100:'100 Hz',135:'135 Hz',200:'200 Hz'},two={135:'Low · 135 Hz',216:'High · 216 Hz'},offered=v=>v==='pavane'?two:heights;
   const pitches=(v,hz=135)=>Object.entries(offered(v)).map(([k,name])=>`<option value="${k}"${+k===hz?' selected':''}>${name}</option>`).join('');
   panel.innerHTML=`<div class="soundrow"><b>Listen</b>
     <button type="button" id="hear">▶ Play trial</button>${voices?VoiceSwitch.html:''}
@@ -15,17 +15,17 @@ function soundPanel({lab,comparison,frames,flow,melody,seek,prepare,note,render,
     <label for="pitch">F0</label><select id="pitch" aria-label="Source frequency">
     ${pitches('pt')}</select>
     <button type="button" id="wav">↓ Trial WAV</button></div>
-    <small>${note} <a href="https://github.com/cormacleague/DANCE/blob/main/docs/synthesis.md">Pink Trombone adaptation</a> · © 2017 Neil Thapen${voices?' · <a href="https://github.com/cormacleague/DANCE/blob/main/docs/vocaltractlab.md">VocalTractLab core</a> · © 2020 Peter Birkholz · <a href="https://github.com/cormacleague/DANCE/blob/main/docs/coupled.md">DANCE’s own voice, a beta</a>':''}</small>
+    <small>${note} <a href="https://github.com/cormacleague/DANCE/blob/main/docs/synthesis.md">Pink Trombone adaptation</a> · © 2017 Neil Thapen${voices?' · <a href="https://github.com/cormacleague/DANCE/blob/main/docs/vocaltractlab.md">VocalTractLab core</a> · © 2020 Peter Birkholz · <a href="https://github.com/cormacleague/DANCE/blob/main/docs/pavane.md">PAVANE</a>, DANCE’s own voice, a beta':''}</small>
     <span id="soundStatus" role="status"></span>`;
   const get=id=>panel.querySelector('#'+id),other=()=>typeof comparison==='function'?comparison(choice.now()):comparison;
   const play=get('hear'),compare=get('compare'),pitch=get('pitch'),status=get('soundStatus');
   // The name of the first voice in saved files is older than the choice.
-  const names={pt:'PT-oral/1',...(voices&&{vtl:VtlAudio.MODEL,own:OwnVoice.MODEL})};
+  const names={pt:'PT-oral/1',...(voices&&{vtl:VtlAudio.MODEL,pavane:PavaneVoice.MODEL})};
   const choice=voices?VoiceSwitch.wire(panel,()=>{fit();stop();if(typeof Motion!=='undefined')Motion.revoice()}):{now:()=>'pt',set(){}};
   // A change of voice keeps the nearest pitch.
   let shown='pt';
   function fit(hz=+pitch.value){
-    const v=choice.now();if((v==='own')===(shown==='own'))return;
+    const v=choice.now();if((v==='pavane')===(shown==='pavane'))return;
     shown=v;const near=Object.keys(offered(v)).map(Number).reduce((a,b)=>Math.abs(b-hz)<Math.abs(a-hz)?b:a);
     pitch.innerHTML=pitches(v,near);
   }
@@ -108,7 +108,7 @@ function soundPanel({lab,comparison,frames,flow,melody,seek,prepare,note,render,
       let pcm=samples(false);if(pcm instanceof Promise)pcm=await pcm;
       const bytes=DanceAudio.wav(pcm);
       const a=document.createElement('a');
-      a.download='DANCE-'+lab+({vtl:'-VTL-',own:'-own-'}[by]??'-')+hz+'Hz.wav';
+      a.download='DANCE-'+lab+({vtl:'-VTL-',pavane:'-PAVANE-'}[by]??'-')+hz+'Hz.wav';
       a.href=URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}));
       a.click();
       setTimeout(()=>URL.revokeObjectURL(a.href),5000);

@@ -66,8 +66,8 @@ const TractJobs=(()=>{
     return all.get(hz);
   }
   // One pitch at a time, in every voice, so that switching between them is quick.
-  function keepPitch(all,hz){for(const k of all.keys())if(k!==hz&&k!=='vtl'+hz&&k!=='own'+hz)all.delete(k)}
-  // The other voices have workers of their own (audio/vtl.js, audio/own.js).
+  function keepPitch(all,hz){for(const k of all.keys())if(k!==hz&&k!=='vtl'+hz&&k!=='pavane'+hz)all.delete(k)}
+  // The other voices have workers of their own (audio/vtl.js, audio/pavane-voice.js).
   function other(all,hz,make,voice){
     const key=voice+hz;
     if(!all.has(key)){

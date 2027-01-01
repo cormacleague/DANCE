@@ -48,7 +48,7 @@ for(const id of ['contrast','contrast-dark']){
 }
 // The three voices of the sound panel (audio/switch.css) have colors of their own. Their text must stay readable in every theme.
 const panel=fs.readFileSync(path.join(root,'audio/switch.css'),'utf8'),full=h=>h.length===4?'#'+[...h.slice(1)].map(c=>c+c).join(''):h;
-for(const id in themes)for(const voice of ['pt','vtl','own']){
+for(const id in themes)for(const voice of ['pt','vtl','pavane']){
   const base=voice==='pt'?'[data-voice]{':'[data-voice='+voice+']{',own=':root[data-theme='+id+'] [data-voice='+voice+']{',from=panel.includes(own)?own:'\n'+base;
   const body=panel.slice(panel.indexOf(from)+from.length).split('}')[0],v=Object.fromEntries([...body.matchAll(/--([\w-]+):(#[0-9a-f]+)/g)].map(m=>[m[1],full(m[2])]));
   const least=id.startsWith('contrast')?7:4.5;

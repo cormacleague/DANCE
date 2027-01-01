@@ -1,11 +1,11 @@
 'use strict';
-// PROTOTYPE. A voice in which air pressure, voicing, noise and resonance come from one calculation, from the lungs to the lips.
-// Written for DANCE from published equations. No code from Pink Trombone or VocalTractLab. Sources and limits: docs/coupled.md.
+// PAVANE: Pressure, Airflow, Voice And Noise Engine. PROTOTYPE. A voice in which air pressure, voicing, noise and resonance come from one calculation, from the lungs to the lips.
+// Written for DANCE from published equations. No code from Pink Trombone or VocalTractLab. Sources and limits: docs/pavane.md.
 // Units inside: cm, g, s, dyn/cm2. Input is that of audio/vtl.js: areas in square mm, one list per ms.
-const CoupledAudio=(()=>{
+const PavaneModel=(()=>{
   const node=typeof module!=='undefined';
   const F=node?require('../engine/airflow.js'):DanceAirflow,D=node?require('./engine.js'):DanceAudio,B=F.BASE;
-  const MODEL='coupled/0',RATE=44100,OVER=4,FS=RATE*OVER,DT=1/FS,PI=Math.PI;
+  const MODEL='PAVANE/0',RATE=44100,OVER=4,FS=RATE*OVER,DT=1/FS,PI=Math.PI;
   const CGS=980.665,RHO=B.density,C=35000,MU=1.86e-4,NU=MU/RHO,DX=35/88.2;
   // Two prototypes, not two people: measurements of men for the low voice and of women for the high one. `throat` and `mouth` stretch the tube, `windpipe` is a length in cm. Folds: length and
   // thickness in cm, widest swing in cm2, and how late the upper edge follows, in cycles.
@@ -208,4 +208,4 @@ const CoupledAudio=(()=>{
   function moving(run,hz,T){const x=T.moving(run,hz),{squeeze}=run.air.drive;return {...x,...(squeeze&&{squeeze}),holds:x.holds.filter(q=>q.pressure<0)}}
   return {MODEL,SPEAKERS,LOSS,NOISE,render,moving};
 })();
-if(typeof module!=='undefined')module.exports=CoupledAudio;
+if(typeof module!=='undefined')module.exports=PavaneModel;

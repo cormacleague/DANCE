@@ -1,8 +1,8 @@
 'use strict';
-// Scores the prototype voice against the targets in docs/coupled.md, which were committed before it was run.
+// Scores the prototype voice against the targets in docs/pavane.md, which were committed before it was run.
 // A missed target is printed, not hidden. The check fails only when the outcome differs from the one written down in `MISSED`.
 const {assert,G,make}=require('./spoken.cjs'),R=require('../gl04/run.js'),T=require('../gl04/voice.js');
-const C=require('../audio/coupled.js'),V=require('../audio/vtl.js'),D=require('../audio/engine.js');
+const C=require('../audio/pavane.js'),V=require('../audio/vtl.js'),D=require('../audio/engine.js');
 const MISSED=new Set(process.env.MISSED?.split(',')??['1b','3a','7']);
 const got={};const target=(id,ok,what)=>{(got[id]??=[]).push([ok,what])};
 const db=(x,a,b)=>{let s=0,n=0;for(let i=Math.max(0,Math.round(a*44.1));i<Math.min(x.length,b*44.1);i++,n++)s+=x[i]**2;return 10*Math.log10(s/n+1e-12)};
@@ -82,5 +82,5 @@ function say(o,speaker,options){const t=performance.now(),pcm=C.render(C.moving(
   }
   let odd=0;for(const [id,list] of Object.entries(got)){const ok=list.every(x=>x[0]);if(id!=='9'&&ok===MISSED.has(id))odd++;console.log((ok?'met    ':'MISSED ')+id+'\n         '+list.map(([k,w])=>(k?'':'✗ ')+w).join('\n         '))}
   assert.equal(odd,0,'an outcome differs from the notes');
-  console.log('PASS coupled voice: outcomes as written in docs/coupled.md');
+  console.log('PASS PAVANE: outcomes as written in docs/pavane.md');
 })().catch(e=>{console.error(e.message);process.exit(1)});
