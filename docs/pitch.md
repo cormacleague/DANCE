@@ -68,6 +68,23 @@ Each syllable has one of five tones, in semitones from the mid tone. The tone st
 
 The turns are those of one man in Mixdorff and others ([2002](https://www.isca-archive.org/icslp_2002/mixdorff02_icslp.pdf), Table 2). The sizes lie between two studies, because they differ. In Mixdorff the falling tone rises by about 3.3 semitones and returns to the middle. In Prom-on & Xu ([2012](https://www.isca-archive.org/tal_2012/promon12_tal.pdf), Table 3, three men and two women) it only falls, to about −4. Their targets, run through their own equation after a mid tone, end at −2.6, −4.1, +3.6, and +2.8 for the low, falling, high, and rising tone, if a syllable lasts 250 ms (*ours*). The high tone follows both. The rising tone of the model dips lower than theirs first, as in Mixdorff. **These are choices, not predictions.** A tone does not change before another one here, and each word is a flat statement.
 
+## Vietnamese
+
+Each syllable has one of six tones, or of two before a last stop. The values are in semitones from 158 Hz, the level tone of the one man in Kirby ([2011](https://doi.org/10.1017/S0025100311000181), Figure 2), read by eye. The tone starts 50 ms after the vowel, as in Thai.
+
+| Tone | Start | Measured path | End |
+| --- | --- | --- | --- |
+| Level ˧ | 0 | Flat | 0 |
+| Mid falling ˨˩ | −2.3 | −1.7 in the middle | −3.4 |
+| Rising ˧˦ | −2 | Flat for half, then up | +2.2 |
+| Low falling ˧˩ | −2.6 | Down throughout | −6.4 |
+| Broken ˦ˀ˥ | +1.5 | +.4 in the middle, then up | +6 |
+| Low glottalized ˧˨ˀ | −1.2 | Nearly flat, then creak | |
+| Before a stop ˦˥ | +1 | +5.8 after 145 ms | +5.7 |
+| Before a stop ˧˨ | −1.7 | Down slowly | −3.1 |
+
+The model stays within .6 semitones of these paths on [maː] and [maːt̚]. That is a fit, not a prediction. In careful speech the low falling tone can rise again at its end (Kirby), which it does not do here. Real tones also pull on their neighbors. Here they do not. Two tones have [creaky voice](creak.md#vietnamese).
+
 ## Korean
 
 Korean has no tones, but a phrase has a melody, and its start depends on the first consonant. Here a word is one phrase with a falling end.

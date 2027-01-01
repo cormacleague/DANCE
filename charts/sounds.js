@@ -17,6 +17,9 @@ const ChartSounds=(()=>{
     if(s==='ɰ\u0303')return {symbol:s,place:'velar',manner:'approximant',name:'nasal velar approximant'};
     const open={'β\u031e':['bilabial','β'],'ð\u031e':['dental','ð'],'ɣ\u031e':['velar','ɣ']}[s];
     if(open)return {symbol:s,place:open[0],manner:'approximant',name:'voiced '+open[0]+' approximant'};
+    // Vietnamese: a velar made further forward, and one closed at the lips as well.
+    if(/^[kŋ]\u031f/.test(s))return {symbol:s,place:'velar',manner:s[0]==='k'?'plosive':'nasal',name:s[0]==='k'?'unreleased voiceless velar plosive, further forward':'voiced velar nasal, further forward'};
+    if(s==='ŋ͡m')return {symbol:s,place:'labial-velar',manner:'nasal',name:'voiced labial-velar nasal'};
     let base=s,pre='';const how=[];
     if(C.find(s)&&!/[ʰʼʱ]/.test(s)&&!/^[ᵐⁿᵑᶮ]/.test(s)){const c=C.find(s);return {symbol:s,place:c.place,manner:kind(c),name:c.name}}
     if(/^[ᵐⁿᵑᶬᶮ]/.test(base)){pre='prenasalized ';base=base.slice(1)}
@@ -37,11 +40,11 @@ const ChartSounds=(()=>{
   const LENGTHS=['Short','Long','Overlong'];
   // The open vowel of a language, to stand around its consonants, and the tone it has there.
   const around=sounds=>['a','ɑ','aː','ɑː'].map(s=>sounds.v.find(x=>x[0]===s)).find(Boolean)[0].replace('ː','');
-  const LEVEL={zh:[3,3],th:[3],yo:'M',nv:'L'};
+  const LEVEL={zh:[3,3],th:[3],vi:[3],yo:'M',nv:'L'};
   const syllable=(lang,onset,nucleus,coda,more)=>({onset,nucleus,coda,stress:0,...(LEVEL[lang]&&{tone:LEVEL[lang]}),...more});
   // The syllables that show one sound: a vowel alone, a consonant between two vowels or after one, a tone on a long vowel.
   function show(lang,sounds,kind,sound,ends){
-    if(kind==='t')return [syllable(lang,[],[around(sounds)],[],{long:true,stress:1,tone:/\d/.test(sound)?[...sound].map(Number):sound})];
+    if(kind==='t')return [syllable(lang,[],[around(sounds)],[],{long:true,stress:1,...(sound.includes('ˀ')&&{creak:sound.indexOf('ˀ')}),tone:/\d/.test(sound)?[...sound.replace('ˀ','')].map(Number):sound})];
     // A whispered vowel exists only between voiceless consonants.
     if(kind==='v'&&/\u0325/.test(sound))return [syllable(lang,['k'],[sound],[]),syllable(lang,['t'],[around(sounds)],[],{stress:1})];
     // In Tashlhiyt a consonant that fills a syllable follows another one, and here [a] stands on both sides.
@@ -63,8 +66,8 @@ const ChartSounds=(()=>{
   const TONES={H:'High',M:'Mid',L:'Low',HL:'Falling',LH:'Rising'};
   function tone(t){
     if(TONES[t])return {mark:{H:'˥',M:'˧',L:'˩',HL:'˥˩',LH:'˩˥'}[t],name:TONES[t]+' tone'};
-    const l=[...t].map(Number),[a,b]=[l[0],l.at(-1)],low=Math.min(...l);
-    return {mark:l.map(x=>'˩˨˧˦˥'[x-1]).join(''),name:(a<3&&b<3?'Low':new Set(l).size===1?(a>3?'High':a<3?'Low':'Mid'):low<a?low<b?'Dipping':'Falling':a>3?'High rising':'Rising')+' tone'};
+    const creak=t.indexOf('ˀ'),l=[...t.replace('ˀ','')].map(Number),[a,b]=[l[0],l.at(-1)],low=Math.min(...l);
+    return {mark:l.map((x,i)=>'˩˨˧˦˥'[x-1]+(creak===i+1?'ˀ':'')).join(''),name:(a<3&&b<3?'Low':new Set(l).size===1?(a>3?'High':a<3?'Low':'Mid'):low<a?low<b?'Dipping':'Falling':a>3?'High rising':'Rising')+' tone'+(creak<0?'':', creaky')};
   }
   return {PLACES,MANNERS,LENGTHS,consonant,vowel,show,graph,origin,tone,around};
 })();

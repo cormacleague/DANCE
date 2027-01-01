@@ -1,6 +1,6 @@
 'use strict';
 // From spelling to IPA with syllables, for one word. Rules, sources and limits: docs/text.md
-// General American English comes from the CMU dictionary, French from Lexique, and German from Wiktionary. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul, Brazilian Portuguese, Italian, Polish, Georgian, Turkish, Finnish, Navajo, Quechua, Māori, Hawaiian, Hindi, Yoruba, Tashlhiyt, Swahili and Xhosa come from spelling rules, with word lists for what spelling hides.
+// General American English comes from the CMU dictionary, French from Lexique, and German from Wiktionary. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul, Brazilian Portuguese, Italian, Polish, Georgian, Turkish, Finnish, Navajo, Quechua, Māori, Hawaiian, Hindi, Vietnamese, Yoruba, Tashlhiyt, Swahili and Xhosa come from spelling rules, with word lists for what spelling hides.
 const Pronounce=(()=>{
   const fail=m=>{throw new RangeError(m)};
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
@@ -10,9 +10,11 @@ const Pronounce=(()=>{
   // Written without a mark, these count as one vowel that glides. Any vowel can also carry the mark ̯ on its second part.
   const pairs=['aɪ','aʊ','ɔɪ','eɪ','oʊ'], GLIDE='\u032f', NASAL='\u0303', QUIET='\u0325', LONG='ː', DROP='ꜜ';
   // Tense and unreleased consonants, and consonants that serve as a vowel. Tone letters run from 1, low, to 5, high.
-  const SYLLABIC='\u0329', TENSE='\u0348', HELD='\u031a', hums=['ɹ\u0329','ɻ\u0329'], LETTERS='˩˨˧˦˥';
+  const SYLLABIC='\u0329', TENSE='\u0348', HELD='\u031a', hums=['ɹ\u0329','ɻ\u0329'], LETTERS='˩˨˧˦˥', CREAKY='ˀ';
   const seoul=[...['t͡ɕ','p','t','k','s','ɕ'].map(s=>s+TENSE),...['p','t','k'].map(s=>s+HELD)];
   const siam=['p','t','k'].map(s=>s+HELD), java=['p','t̪','k'].map(s=>s+HELD);
+  // Vietnamese: k and ŋ made further forward after i e ɛ, and together with the lips after u o ɔ.
+  const FRONTED='\u031f', viet=['k͡p'+HELD,'ŋ͡m','k'+FRONTED+HELD,'ŋ'+FRONTED,...siam];
   const isVowel=s=>s==='ɚ'||/^[mnŋɲ]\u0329$/.test(s)||s.length>1&&s.endsWith(SYLLABIC)||hums.includes(s)||vowels.includes(s.replace(/[\u0303\u0325]/,'')), soft={b:'β̞',d:'ð̞','ɡ':'ɣ̞'},
     bare=s=>Object.keys(soft).find(k=>soft[k]===s)??s.replace(/[ʰʼʱ]/,'').replace(/^[ᵐⁿᶮᵑᶬ]/,'');
   // Consonants that may begin a syllable. A longer legal beginning wins.
@@ -40,6 +42,8 @@ const Pronounce=(()=>{
     if(lang==='zh'||lang==='ko')return !list.length||!/^ŋ|\u031a/.test(list[0].normalize('NFD'))&&(list.length===1||list.length===2&&/^[jwɥ]$/.test(list[1])&&!/^[jwɥ]$/.test(list[0]));
     // A Thai syllable begins with one consonant, or a stop or f with l, ɾ or w after it.
     if(lang==='th')return !list.length||!list[0].endsWith(HELD)&&(list.length===1||list.length===2&&/^[lɾw]$/.test(list[1])&&/^([ptk]ʰ?|[bdf])$/.test(list[0]));
+    // A Vietnamese syllable begins with one consonant, or a consonant and w.
+    if(lang==='vi')return !list.length||!/[\u031a\u031f]|͡m/.test(list[0].normalize('NFD'))&&(list.length===1||list.length===2&&list[1]==='w'&&list[0]!=='w');
     let s=list.map(bare);
     // In Swahili and Xhosa a syllable begins with one consonant, or a consonant and w or j. Swahili loans can add l, r or a stop after s.
     if(lang==='sw'||lang==='xh')return !s.length||s.length===1||s.length===2&&(/^[wj]$/.test(s[1])||s[0]==='s'&&s[1]==='t'||lang==='sw'&&(/^[lɾ]$/.test(s[1])&&/^([ptkɓɗɠfs]|[bdɡ])$/.test(s[0])||s[0]==='s'&&/^[ptkm]$/.test(s[1])));
@@ -85,7 +89,7 @@ const Pronounce=(()=>{
   // Navajo tones: high, low, falling and rising, written over the vowel. Yoruba has high, mid and low.
   const TONED={H:'\u0301',L:'\u0300',M:'\u0304',HL:'\u0302',LH:'\u030c'}, toneMark=y=>typeof y.tone==='string'?TONED[y.tone]:'';
   const write=list=>list.map((y,i)=>(list.length>1&&mark[y.stress]||(i?'.':''))+y.onset.join('')+
-    y.nucleus[0]+toneMark(y)+(y.drop?DROP:'')+(y.long?LONG:'')+(y.over===1&&!y.nucleus[1]?LONG:'')+(y.nucleus[1]?(y.nucleus[1].endsWith(NASAL)?y.nucleus[1][0]+GLIDE+NASAL:y.nucleus[1]+(!y.long&&pairs.includes(y.nucleus.join(''))?'':GLIDE)):'')+(y.over===1&&y.nucleus[1]?LONG:'')+y.coda.join('')+(y.over===2?LONG:'')+(Array.isArray(y.tone)?y.tone:[]).map(l=>LETTERS[l-1]).join('')).join('').replace(/([ʷˤ])\u0329/g,SYLLABIC+'$1');
+    y.nucleus[0]+toneMark(y)+(y.drop?DROP:'')+(y.long?LONG:'')+(y.over===1&&!y.nucleus[1]?LONG:'')+(y.nucleus[1]?(y.nucleus[1].endsWith(NASAL)?y.nucleus[1][0]+GLIDE+NASAL:y.nucleus[1]+(!y.long&&pairs.includes(y.nucleus.join(''))?'':GLIDE)):'')+(y.over===1&&y.nucleus[1]?LONG:'')+y.coda.join('')+(y.over===2?LONG:'')+(Array.isArray(y.tone)?y.tone:[]).map((l,i)=>LETTERS[l-1]+(y.creak===i+1?CREAKY:'')).join('')).join('').replace(/([ʷˤ])\u0329/g,SYLLABIC+'$1');
   // Read IPA. Dots and stress marks set the syllables. Without them the rules above do.
   const hummed=s=>/^[mnŋɲ]\u0329/.exec(s)?.[0];
   function read(text,lang='en'){
@@ -95,23 +99,23 @@ const Pronounce=(()=>{
     if(/\s/.test(s))fail('One word at a time');
     if(lang==='shi')return readBerber(s);
     if(lang==='th')s=s.replace(/r/g,'ɾ'); // Thai /r/ is most often a tap (Tingsabadh & Abramson 1993).
-    const pieces=[[]],stress=[0],tones=[],asian=lang==='zh'||lang==='ko'||lang==='th';
+    const pieces=[[]],stress=[0],tones=[],creaks=[],asian=/^(zh|ko|th|vi)$/.test(lang);
     while(s){
       const m='ˈˌ'.indexOf(s[0]);
       if(m>=0||s[0]==='.'){if(pieces.at(-1).length){pieces.push([]);stress.push(0)}if(m>=0)stress[stress.length-1]=m+1;s=s.slice(1);continue}
       if(LETTERS.includes(s[0])){
-        if(lang!=='zh'&&lang!=='th')fail('Tone letters work only in Chinese and Thai for now');
-        const [run]=/^[˩˨˧˦˥]+/.exec(s);if(!pieces.at(-1).length)fail('Tone letters go after a syllable');
+        if(lang!=='zh'&&lang!=='th'&&lang!=='vi')fail('Tone letters work only in Chinese, Thai and Vietnamese for now');
+        const [all]=(lang==='vi'?/^[˩˨˧˦˥ˀ]+/:/^[˩˨˧˦˥]+/).exec(s),run=all.replace(/ˀ/g,'');if(all!==run)creaks[pieces.length-1]=all.indexOf(CREAKY);if(!pieces.at(-1).length)fail('Tone letters go after a syllable');
         if(run.length>3)fail('A tone has at most three letters');
-        tones[pieces.length-1]=[...run].map(l=>LETTERS.indexOf(l)+1);s=s.slice(run.length);if(s&&s[0]!=='.'){pieces.push([]);stress.push(0)}continue;
+        tones[pieces.length-1]=[...run].map(l=>LETTERS.indexOf(l)+1);s=s.slice(all.length);if(s&&s[0]!=='.'){pieces.push([]);stress.push(0)}continue;
       }
-      const own=(lang==='zh'?[...hums,'ɚ']:lang==='ko'?seoul:lang==='th'?siam:lang==='id'?java:[]).find(c=>s.startsWith(c.normalize('NFD')));
+      const own=(lang==='zh'?[...hums,'ɚ']:lang==='ko'?seoul:lang==='th'?siam:lang==='vi'?viet:lang==='id'?java:[]).find(c=>s.startsWith(c.normalize('NFD')));
       const c=own??hummed(s)??consonants.find(c=>s.startsWith(c.normalize('NFD')))??vowels.find(v=>s.startsWith(v));
-      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|tr|fi|ar|it|nv|mi|haw|hi|xh|th|moh)$/.test(lang)?'The mark ː goes after a vowel':lang==='ru'?'Russian has one long consonant, ɕː. Write others twice':'Length marks work only in Arabic, German, Italian, Hawaiian, Hindi, Māori, Mohawk, Navajo, Turkish, Finnish, Estonian, Thai, Xhosa, and Japanese for now, and pitch marks only in Japanese');
+      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|tr|fi|ar|it|nv|mi|haw|hi|xh|th|vi|moh)$/.test(lang)?'The mark ː goes after a vowel':lang==='ru'?'Russian has one long consonant, ɕː. Write others twice':'Length marks work only in Arabic, German, Italian, Hawaiian, Hindi, Māori, Mohawk, Navajo, Turkish, Finnish, Estonian, Thai, Vietnamese, Xhosa, and Japanese for now, and pitch marks only in Japanese');
       if(c==='ɰ̃'.normalize('NFC')&&lang!=='ja')fail('No gestures yet for “ɰ̃” outside Japanese');
       if(!c)fail('No gestures yet for “'+s.match(/^.\p{M}*/u)[0]+'”');
       s=s.slice(c.normalize('NFD').length);
-      if(s[0]===TENSE||s[0]===HELD)fail(lang==='ko'?'“'+c+s[0]+'” is not a Korean sound':'Tense consonants work only in Korean for now, and unreleased ones only in Korean, Thai, and Indonesian');
+      if(s[0]===TENSE||s[0]===HELD)fail(lang==='ko'?'“'+c+s[0]+'” is not a Korean sound':'Tense consonants work only in Korean for now, and unreleased ones only in Korean, Thai, Vietnamese, and Indonesian');
       // In Estonian ː after a consonant makes it long between vowels, and ːː overlong. Before a dot, a consonant or the end, ː means overlong.
       if(lang==='et'&&!isVowel(c)&&s[0]===LONG){
         const n=/^ː+/.exec(s)[0].length,last=pieces.at(-1).findLast(t=>isVowel(t.s));s=s.slice(n);
@@ -144,16 +148,17 @@ const Pronounce=(()=>{
         if(s[0]===QUIET){t.s+=QUIET;s=s.slice(1)}
         for(;s[0]===LONG||s[0]===DROP;s=s.slice(1))t[s[0]===LONG?'long':'drop']=true;
       }
-      if(/^(de|tr|fi|et|ar|it|mi|haw|hi|xh|th)$/.test(lang)&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1);if(lang==='et'&&s[0]===LONG){t.over=1;s=s.slice(1)}}
+      if(/^(de|tr|fi|et|ar|it|mi|haw|hi|xh|th|vi)$/.test(lang)&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1);if(lang==='et'&&s[0]===LONG){t.over=1;s=s.slice(1)}}
       const next=s[0],wavy=isVowel(next??'')&&s[1]===GLIDE&&s[2]===NASAL; // A nasal glide, as in *ão*.
       if(wavy&&isVowel(c)){t.glide=next+NASAL;s=s.slice(3)}
       else if(isVowel(c)&&next&&isVowel(next)&&(!hums.includes(s.slice(0,2)))&&(s[1]===GLIDE||!t.long&&pairs.includes(c+next))){t.glide=next;s=s.slice(s[1]===GLIDE?2:1);if(lang==='et'&&s[0]===LONG){t.over=1;s=s.slice(1)}}
       pieces.at(-1).push(t);
     }
-    const out=pieces.filter(p=>p.length).flatMap((p,i)=>{const y=syllables(p,lang);y[0].stress=stress[i];if(tones[i]){if(y.length>1)fail('Put a dot between syllables. Each has its own tone');y[0].tone=tones[i]}return y});
+    const out=pieces.filter(p=>p.length).flatMap((p,i)=>{const y=syllables(p,lang);y[0].stress=stress[i];if(tones[i]){if(y.length>1)fail('Put a dot between syllables. Each has its own tone');y[0].tone=tones[i];if(creaks[i])y[0].creak=creaks[i]}return y});
     if(lang==='xh'&&out.some(y=>y.tone))for(const y of out)y.tone??='L';
     if(lang==='th')siamese(out);
-    if(asian&&out.some(y=>y.stress))fail(lang==='ko'?'Korean has no stress marks':(lang==='zh'?'Chinese':'Thai')+' words here have tones, not stress marks');
+    if(lang==='vi')hanoi(out);
+    if(asian&&out.some(y=>y.stress))fail(lang==='ko'?'Korean has no stress marks':({zh:'Chinese',th:'Thai',vi:'Vietnamese'})[lang]+' words here have tones, not stress marks');
     return out;
   }
   // --- English -------------------------------------------------------------------------------------------------
@@ -1558,6 +1563,49 @@ const Pronounce=(()=>{
     }
     return list.map(t=>({ipa:write(read(say(t),'th')),label:'',joined}));
   }
+  // --- Vietnamese ----------------------------------------------------------------------------------------------
+  // Hanoi. The spelling shows every sound and tone. Each syllable is written apart. Symbols are those of Wiktionary for Hanoi, except that
+  // final velars follow Kirby (2011), and that a tone with creak has ˀ where the creak is.
+  const HANOI={'':'˧','\u0300':'˨˩','\u0301':'˧˦','\u0309':'˧˩','\u0303':'˦ˀ˥','\u0323':'˧˨ˀ'}, CHECKED={'\u0301':'˦˥','\u0323':'˧˨'},
+    INITIALS={b:'ɓ',c:'k',k:'k',q:'k',ch:'t͡ɕ',tr:'t͡ɕ',d:'z',gi:'z',r:'z','đ':'ɗ',g:'ɣ',gh:'ɣ',h:'h',kh:'x',l:'l',m:'m',n:'n',ng:'ŋ',ngh:'ŋ',nh:'ɲ',p:'p',ph:'f',s:'s',x:'s',t:'t',th:'tʰ',v:'v','':'ʔ'},
+    RIMES={ia:'iə̯','iê':'iə̯',ya:'iə̯','yê':'iə̯','ưa':'ɨə̯','ươ':'ɨə̯',ua:'uə̯','uô':'uə̯',oo:'ɔː','ôô':'oː',a:'aː','ă':'a','â':'ə','ơ':'əː',e:'ɛ','ê':'e',i:'i',y:'i',o:'ɔ','ô':'o',u:'u','ư':'ɨ'},
+    TAILS={p:'p\u031a',t:'t\u031a',c:'k\u031a',ch:'k\u031f\u031a',m:'m',n:'n',ng:'ŋ',nh:'ŋ\u031f',i:'j',y:'j',o:'w',u:'w','':''};
+  function hanoi(list){
+    for(const y of list){
+      const t=Array.isArray(y.tone)?y.tone.map((l,i)=>LETTERS[l-1]+(y.creak===i+1?CREAKY:'')).join(''):'',[tail]=y.coda,stop=!!tail?.endsWith(HELD);
+      if(!Object.values(stop?CHECKED:HANOI).includes(t))fail(stop?'A Vietnamese syllable that ends in a stop has the tone ˦˥ or ˧˨':'Every Vietnamese syllable ends in one of the tones ˧ ˨˩ ˧˦ ˧˩ ˦ˀ˥ ˧˨ˀ');
+      if(y.coda.length>1||tail&&!/^([mnŋwj]|ŋ\u031f|ŋ͡m|([ptk]|k\u031f|k͡p)\u031a)$/.test(tail))fail('A Vietnamese syllable can end only in m n ŋ w j, or p̚ t̚ k̚');
+      if(!'iɨueəoɛɔa'.includes(y.nucleus[0]))fail('“'+y.nucleus[0]+'” is not a Vietnamese vowel');
+      if(y.nucleus[1]&&(y.nucleus[1]!=='ə'||!'iɨu'.includes(y.nucleus[0])))fail('Vietnamese vowels glide only in iə̯, ɨə̯ and uə̯');
+      if(y.long&&!'aəɛɔo'.includes(y.nucleus[0]))fail('Only a ə ɛ ɔ o can be long in Vietnamese');
+      y.mark=t;
+    }
+  }
+  function vietnamese(word){ // *quốc* alone has [uə̯] after q.
+    const parts=word.normalize('NFC').toLowerCase().trim().split(/[\s-]+/).filter(Boolean);
+    if(!parts.length)fail('Type a word or its IPA');
+    return [parts.map(part=>{
+      let w=part.normalize('NFD');const marks=w.match(/[\u0300\u0301\u0303\u0309\u0323]/g)??[],mark=marks[0]??'';
+      w=w.replace(/[\u0300\u0301\u0303\u0309\u0323]/g,'').normalize('NFC');
+      const odd=/[^abcdeghiklmnopqrstuvxyđăâêôơư]/.exec(w);if(odd)fail('“'+odd[0]+'” is not a Vietnamese letter');
+      const no=()=>fail('“'+part+'” is not a Vietnamese syllable');if(marks.length>1)no();
+      let [,first,rest]=/^(ngh|ng|nh|gh|ph|th|tr|ch|kh|[bcdđghklmnpqrstvx]?)(.*)$/.exec(w),medial='';
+      // gi is one letter for z. Its i is also the vowel in *gì*, and part of the vowel in *giếng*.
+      if(first==='g'&&rest[0]==='i'){first='gi';if(/^i[aăâeoôơuư]/.test(rest))rest=rest.slice(1)}
+      if(first==='q'){if(rest[0]!=='u')no();if(rest!=='uôc'){medial='w';rest=rest.slice(1)}}
+      else if(/^o[aăe]|^u[êyâơ]/.test(rest)){medial='w';rest=rest.slice(1)}
+      const m=/^(iê|yê|ươ|uô|oo|ôô|ia|ya|ưa|ua|[aăâeêioôơuưy])(ch|ng|nh|[ptcmniyou]?)$/.exec(rest);if(!m)no();
+      let [,v,end]=m,nucleus=RIMES[v],coda=TAILS[end];
+      if(/^(ă|â|iê|yê|ươ|uô|oo|ôô)$/.test(v)&&!end||/^(ia|ya|ưa|ua)$/.test(v)&&end||/^(ch|nh)$/.test(end)&&!/^[aêiy]$/.test(v))no();
+      // In ay and au the vowel is the short one. a is [ɛ] before ch and nh.
+      if(v==='a'&&/^[yu]$/.test(end))nucleus='a';
+      if(v==='a'&&/^(ch|nh)$/.test(end))nucleus='ɛ';
+      if(/^(c|ng)$/.test(end)){if(v==='e')nucleus='ɛː';if(/^[uoô]$/.test(v))coda=end==='c'?'k͡p\u031a':'ŋ͡m'}
+      const stop=/^(p|t|c|ch)$/.test(end),tone=(stop?CHECKED:HANOI)[mark];
+      if(!tone)fail('“'+part+'” ends in a stop, so it needs the tone mark of á or ạ');
+      return (first===''&&medial?'':INITIALS[first])+medial+nucleus+coda+tone;
+    }).join('.')].map(x=>write(read(x,'vi')));
+  }
   // --- Russian -------------------------------------------------------------------------------------------------
   // The spelling shows every sound except stress, ё written as е, and consonants that stay hard before е in loans. Those come from a list.
   const RUSSIAN={б:'b',в:'v',г:'ɡ',д:'d',ж:'ʐ',з:'z',й:'j',к:'k',л:'l',м:'m',н:'n',п:'p',р:'r',с:'s',т:'t',ф:'f',х:'x',ц:'t͡s',ч:'t͡ɕ',ш:'ʂ',щ:'ɕː'},
@@ -1750,6 +1798,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

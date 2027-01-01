@@ -31,6 +31,7 @@ const WORDS={
   sw:"kidogo jambo ng'ombe nyumba mtu paka chai shule samaki baba dada gari njia nzuri mbwa ndege ngoma thamani dhahabu ghali vita zawadi habari rafiki leo mama kuku tatu fisi wewe yeye choo moja simba hodi maji mvua kheri",
   xh:"icici ucango iqanda uxolo isiXhosa molo umntu inja ikati ubisi amanzi ihashe imoto itafile indlu ingca inqwelo ukutya utata umama ilanga inyama isitya usana intombi ihlathi indoda igama incwadi iqhude iphepha ithanga ikhaya idlala ityala inkosi intaba igqirha ixesha inxeba uchuku umgca intsimi itshomi umthi impala usapho ivila izulu ijezi umqa ibhasi ingqele ipapa ingxelo intloko inkcazo imvula inkqubo ilori idyasi intshontsho gxotha intyatyambo",
   th:"มา ม้า หมา ข้าว ปลา บ้าน พ่อ แม่ ไทย ดี ตา นก น้ำ งู กา ไก่ ขา คน จาน ช้าง เสือ หัว ฟัน ฝน ลม รถ วัว ยา ยักษ์ อา เธอ เด็ก โต๊ะ เกาะ หู มือ เปิด เมีย เนื้อ สบู่ ผม ผึ้ง กิน คุณ กบ โต เลข และ เงิน",
+  vi:"ba bà má mạ mả mã đi ta thu cha chị da gà ngà nhà không khi là nam năm mẹ hôm nay cơm cá phố về xe hoa oan ăn đẹp mát mạt học sách bánh kênh kinh thích ếch ông ong ung tư từ thơm tâm lớp tem to tô tu xoong xẻng bia mưa mua biên người uống mới mây tay tai áo sau sâu chịu hiểu rượu bưu núi môi nói gửi bơi kêu kéo mắt một bút việt nước quốc sức sắp tập yêu",
   ko:"달 탈 딸 밥 빵 파 가다 까치 칼 사람 쌀 자다 짜다 차 하늘 나무 물 말 라면 강 눈 비 게 개 코 무 그림 어머니 우유 여자 야구 요리 예 왕 원 위 의자 돼지 귀 시간 전화 아버지 옷 향기 아저씨",
   qu:"wasi qiru qincha mama tayta chakra llama q'uñi qucha qhari quri p'unchay punku phuyu tanta thanta t'anta kay khipu k'aspi chay chhulla ch'uspi runa sara ñawi luna hatun hanaq sunqu warmi yaku iskay mayu simi allqu wawa rit'i qam niña kimsa huq ñan pacha rumi mikhuy",
   zh:"bā pà mā fàn dà tā nǐ lái gē kàn hē jī qī xī zhī chī shī rì zì cì sì ér yú wǒ yuè lǜ gǒu hǎo hēi bái wǔ xué shuǐ liù jiǔ yī yě yào yīn yīng yún yòng zhōng rén fēng wáng guā guāng huài māma"
@@ -50,7 +51,7 @@ function chart(lang){
       y.onset.forEach((s,i)=>{starts.add(s);note('c',s,k||i?1.5:0)});y.coda.forEach(s=>note('c',s,1.6));
       const long=y.over||y.long===2?'ːː':y.long?'ː':'',weak=k&&!y.stress?1:0;
       if(y.nucleus.length===1)note('v',y.nucleus[0]+long,weak);else note('g',y.nucleus.join(' ')+long,weak);
-      if(y.tone!==undefined&&y.tone!==null)note('t',Array.isArray(y.tone)?y.tone.join(''):String(y.tone),k+(lang==='yo'||lang==='nv'?0:y.coda.length/2));
+      if(y.tone!==undefined&&y.tone!==null)note('t',Array.isArray(y.tone)?y.tone.map((l,i)=>l+(y.creak===i+1?'ˀ':'')).join(''):String(y.tone),k+(lang==='yo'||lang==='nv'?0:y.coda.length/2));
     });
   });
   return Object.fromEntries(Object.entries(found).map(([k,m])=>[k,[...m].map(([s,{word,text}])=>k==='c'&&!starts.has(s)?[s,word,text,1]:[s,word,text]).sort((a,b)=>a[0]<b[0]?-1:1)]));

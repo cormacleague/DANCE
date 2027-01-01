@@ -42,12 +42,21 @@ Where creak starts within the vowel is *ours*.
 
 A vowel before a glottal stop is creaky, as in *raksá:’a*. Renard ([2023](https://www.wailconference.org/proceedings)) describes this for one man, and then a silence of about 101 ms. In the model the voice creaks for the last 60 ms before the stop (*ours*), always in the same way.
 
+## Vietnamese
+
+Two of the six tones of Hanoi have creak. The model follows two words of one woman (Kirby [2011](https://doi.org/10.1017/S0025100311000181), Figure 3, read by eye).
+
+- The broken tone, as in *mã*, turns creaky about 75 ms into the vowel, for about 70 ms. Then the voice is plain again and high.
+- The low glottalized tone, as in *mạ*, has about 100 ms of plain voice, then creak. At the end of a word the folds then shut.
+
+Before a last *p t c ch* the low tone has no creak, as in Michaud (2004), cited by Kirby. Kirby also sees some uneven cycles late in the low falling tone, as in *mả*, and says that speakers differ. That tone has no creak here.
+
 ## Limits
 
 - **One kind of creak.** No regular fry, no doubled pulses, and no creak with an open glottis, as at the end of many English sentences.
 - **Airflow does not change.** The [airflow model](airflow.md) sees only the opening of the glottis, so it does not know that creak lets less air through.
 - **The pitch line** on the page has a gap where the voice creaks, because creak has no steady pitch.
-- **Only K’iche’ and Mohawk use it so far.** The low Chinese tone is creaky for many speakers, and is not here.
+- **Only K’iche’, Mohawk, and Vietnamese use it so far.** The low Chinese tone is creaky for many speakers, and is not here.
 - No listener has judged it.
 
 `node tests/creak.cjs` runs the checks.
