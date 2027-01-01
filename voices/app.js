@@ -48,5 +48,11 @@
   for(const s of SOUNDS){const b=document.createElement('button'),i=document.createElement('span');b.type='button';b.sound=s;b.append(s.name+' ');i.textContent='['+s.ipa.replace('.','')+']';b.append(i);b.onclick=()=>choose(s);$('sounds').append(b)}
   for(const b of document.querySelectorAll('[data-play]'))b.onclick=()=>play(b.dataset.play);
   for(const r of document.querySelectorAll('[name=height]'))r.onchange=stop;
+  // PAVANE's logo turns into the spindle and back when it comes into view, and again under the pointer or at a tap. It is not a loop.
+  const logo=document.querySelector('#pavane .symbol'),motion=$('pavaneTurn'),still=matchMedia('(prefers-reduced-motion: reduce)');let moving=false;
+  const turnOver=()=>{if(still.matches||moving)return;moving=true;motion.beginElement()};
+  motion.addEventListener('endEvent',()=>{moving=false});
+  for(const e of ['pointerenter','click'])logo.addEventListener(e,turnOver);
+  new IntersectionObserver((seen,watch)=>{if(!seen.some(e=>e.isIntersecting))return;watch.disconnect();setTimeout(turnOver,600)},{threshold:.6}).observe(logo);
   addEventListener('pagehide',stop);choose(now);
 })();

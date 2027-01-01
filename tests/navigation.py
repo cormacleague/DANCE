@@ -105,14 +105,24 @@ with sync_playwright() as pw:
     # Each area has its own symbol: the same drawing beside its entry on the home page and in the bar on its pages.
     drawn = lambda s: page.locator(s).evaluate('e => [...e.querySelectorAll("path,circle")].map(p => p.getAttribute("d") || p.getAttribute("cx")).join()')
     page.goto(url(''))
-    area = {k: drawn(f'#{k} h2 .symbol') for k in ['prosody', 'voices', 'languages', 'ema', 'experiments']}
-    # The vocal tract and the vowel space are large on the home page, and only the vocal tract moves.
-    assert all(page.locator(s).bounding_box()['width'] > 300 for s in ['.intro .art svg', '#ipa .art svg'])
+    area = {k: drawn(f'#{k} h2 .symbol') for k in ['ipa', 'prosody', 'voices', 'languages', 'ema', 'experiments']}
+    # Only the vocal tract and the closing picture are large on the home page. The symbols are one size and line up.
+    assert page.locator('.art svg').count() == 2 and page.locator('.intro .art svg').bounding_box()['width'] > 300
+    boxes = [s.bounding_box() for s in page.locator('.symbol').all()]
+    assert len({(b['x'], b['width'], b['height']) for b in boxes}) == 1 and boxes[0]['width'] == 104, boxes
     assert page.locator('animate').count() == page.locator('.intro .art animate').count() == 1
+    # No symbol covers the text or the button of its entry.
+    for width in [320, 599, 600, 820, 1280]:
+        page.set_viewport_size({'width': width, 'height': 800})
+        assert page.evaluate('''() => [...document.querySelectorAll('.symbol')].every(s => {
+          const a = s.getBoundingClientRect(), n = s.closest('section');
+          return [n.querySelector('p'), n.querySelector('a')].map(e => e.getBoundingClientRect())
+            .every(b => b.right <= a.left || b.bottom <= a.top || b.top >= a.bottom);
+        })'''), width
     page.goto(url('gl04'))
     area['tract'] = drawn('.signature')
     page.goto(url('gl08'))
-    area['ipa'] = drawn('.signature')
+    assert drawn('.signature') == area['ipa']
     assert len(set(area.values())) == 7
     for name, key in {'gl08': 'ipa', 'gl09': 'ipa', 'charts': 'ipa', 'gl10': 'prosody', 'languages': 'languages', 'voices': 'voices', 'scope': 'ema', 'experiments': 'experiments', **{e: 'experiments' for e in EXPERIMENTS}}.items():
         page.goto(url(name))
@@ -151,6 +161,26 @@ with sync_playwright() as pw:
     calm.locator('.intro .art svg').hover()
     calm.wait_for_timeout(300)
     assert calm.evaluate(shape) == rest
+
+    # Falling into step waits at its start, draws itself once when seen, and ends as drawn. With reduced motion it is always complete.
+    still = (ROOT / 'brand/settling.svg').read_text()
+    whole = [*re.findall(r'<path d="([^"]+)"', still), re.search(r'<circle cx="([^"]+)"', still)[1]]
+    orbit = '''() => [...document.querySelectorAll('#coordination .art :is(path,circle)')]
+      .filter(e => getComputedStyle(e).visibility !== 'hidden').map(e => e.getAttribute('d') || e.getAttribute('cx'))'''
+    assert calm.evaluate(orbit) == whole
+    page.goto(url(''))
+    page.wait_for_timeout(600)
+    assert len(page.evaluate(orbit)) == 2
+    picture = page.locator('#coordination .art svg')
+    picture.scroll_into_view_if_needed()
+    page.wait_for_function(f'() => {{const n = ({orbit})().length; return n > 6 && n < 20}}')
+    page.wait_for_function(f'whole => JSON.stringify(({orbit})()) === JSON.stringify(whole)', arg=whole, timeout=8000)
+    page.mouse.move(0, 0)
+    picture.hover()
+    page.wait_for_function(f'() => ({orbit})().length < 20')
+    page.emulate_media(reduced_motion='reduce')
+    page.wait_for_function(f'whole => JSON.stringify(({orbit})()) === JSON.stringify(whole)', arg=whole, timeout=1000)
+    page.emulate_media(reduced_motion='no-preference')
 
     # On a phone the picture starts below the fold, so it waits to be seen.
     low = browser.new_page(viewport={'width': 390, 'height': 500})

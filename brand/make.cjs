@@ -1,6 +1,6 @@
 'use strict';
 // Draws the DANCE logo, tab icon and two pictures. Run: node brand/make.cjs
-// It rewrites brand/*.svg and the marked copies in nav.js and index.html.
+// It rewrites brand/*.svg and the marked copies in nav.js, index.html and voices/index.html.
 // The spaces in the logo are transparent. Small copies have heavier lines and a larger dot.
 // With --check it changes nothing and fails if a copy is out of date.
 const fs=require('node:fs'), path=require('node:path'), root=path.join(__dirname,'..');
@@ -61,8 +61,8 @@ function settling(){
 // The vowel space, with the corners of the IPA chart, and glides from an open back vowel to the close ones.
 // The last glide, to a close front vowel, is the bold one. A drawing on the chart's layout, not measured or simulated paths.
 const LEAN=86/180; // Chart units to drawing units.
-const chart=(x,y)=>[7+(x-96)*98/254,7+(y-30)*LEAN]; // The home page chart once ran from 96 to 350 across and 30 to 210 down.
-function vowels({lines=6,thin:light=1.5,bold=5,wall=6,dot=5,letters=true}={}){
+const chart=(x,y)=>[7+(x-96)*98/254,7+(y-30)*LEAN]; // An early chart ran from 96 to 350 across and 30 to 210 down.
+function vowels({lines=4,thin:light=2.6,bold=8,wall=8,dot=8}={}){
   const [i,u,back,front]=[[96,30],[350,30],[350,210],[186,210]].map(c=>chart(...c));
   const from=[back[0]-13,back[1]-12], ends=[[u[0]-13,u[1]+13],[i[0]+22,i[1]+14]];
   const glide=k=>{
@@ -76,10 +76,51 @@ function vowels({lines=6,thin:light=1.5,bold=5,wall=6,dot=5,letters=true}={}){
     Array.from({length:lines},(_,j)=>{
       const k=j/(lines-1);
       return `<path d="${glide(k)}" stroke="color-mix(in srgb,var(--logo-tongue) ${F(100*k)}%,var(--logo-dot))" stroke-width="${j===lines-1?bold:light}"/>`;
-    }).join('')+'</g>'+`<circle cx="${F(end[0])}" cy="${F(end[1])}" r="${dot}" fill="var(--logo-dot)"/>`+
-    (letters?`<g fill="var(--ink)" font-size="11" text-anchor="middle">${[['i',i[0]-10,i[1]+3],['u',u[0]+11,u[1]+3],['ɑ',back[0]+11,back[1]+3],['a',front[0]-11,front[1]+3]].map(([t,x,y])=>`<text x="${F(x)}" y="${F(y)}">${t}</text>`).join('')}</g>`:'');
+    }).join('')+'</g>'+`<circle cx="${F(end[0])}" cy="${F(end[1])}" r="${dot}" fill="var(--logo-dot)"/>`;
 }
-const VBOX='-10 0 134 100';
+// The spindle: one swing of the vocal folds in PAVANE's low voice, stacked in time. Closed, wide open, closed again.
+// The width of a ring follows the area between the folds. Its depth is drawn to suit the eye.
+const PAVANE=require('../audio/pavane.js').SPEAKERS.low, MODAL=require('../engine/airflow.js').BASE.modal;
+const swing=(()=>{
+  // The area between the folds at full swing, as in `step` of audio/pavane.js. u is time in cycles.
+  const area=u=>{const a=2*Math.PI*u, raw=.7*MODAL+PAVANE.swing*Math.min(Math.sin(a),Math.sin(a-2*Math.PI*PAVANE.lag));return Math.max(0,.5*(raw+Math.sqrt(raw*raw+1.6e-5))-.0008)};
+  const all=Array.from({length:1000},(_,i)=>area(i/1000-.25)), top=Math.max(...all), open=all.flatMap((v,i)=>v>.012?[i/1000-.25]:[]);
+  const from=open[0], to=open.at(-1);
+  return Array.from({length:7},(_,i)=>4+40*area(from+(to-from)*i/6)/top);
+})();
+const ring=(y,i,c='dot',w=2.6)=>`<ellipse cx="56" cy="${F(y)}" rx="${F(swing[i])}" ry="${F(swing[i]*.27)}" stroke="var(--logo-${c})" stroke-width="${w}"/>`;
+const spindle=()=>'<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+[78,64,36,22].map((y,k)=>ring(y,[1,2,4,5][k])).join('')+
+  `<path d="M44 92H68M44 8H68" stroke="var(--logo-wall)" stroke-width="9"/>`+ring(50,3,'tongue',8)+'</g>';
+// PAVANE: a P, with the dot of the tract D, in the middle of the spindle. The air goes all the way around it, and a small ring
+// takes the place of each end line.
+// With move, the P folds into the two end lines, the folds close and open once, and the P comes back. It rests as drawn.
+function pavane({move=false}={}){
+  const X=45, Y=25.5, R=13.5, B=X+7.5, END=80, k=.5523;
+  const line=p=>'M'+p[0].map(F).join(' ')+'C'+p.slice(1).flat().map(F).join(' ');
+  // Half of an ellipse: the back of a ring, or its front.
+  const half=(y,a,b,s)=>line([[56-a,y],[56-a,y+s*b*k],[56-a*k,y+s*b],[56,y+s*b],[56+a*k,y+s*b],[56+a,y+s*b*k],[56+a,y]]);
+  const bowl=line([[X,Y],[X,Y],[B,Y],[B,Y],[B+R*k,Y],[B+R,Y+R-R*k],[B+R,Y+R],[B+R,Y+R+R*k],[B+R*k,Y+2*R],[B,Y+2*R],[B,Y+2*R],[X,Y+2*R],[X,Y+2*R]]);
+  const flat=line([[44,8],[44,8],[62,8],[62,8],[65,8],[68,8],[68,8],[68,8],[65,8],[62,8],[62,8],[44,8],[44,8]]);
+  // Each part has three states: the P, the open spindle and the closed one.
+  const DUR='4.6s', EASE='.45 0 .55 1';
+  const steps=(name,[p,open,shut])=>`<animate attributeName="${name}" begin="pavaneTurn.begin" dur="${DUR}" calcMode="spline" keyTimes="0;.22;.38;.56;.66;1" keySplines="${Array(5).fill(EASE).join(';')}" values="${[p,open,shut,open,open,p].join(';')}"/>`;
+  // What only the P has comes last and leaves first.
+  const late=(name,v)=>`<animate attributeName="${name}" begin="pavaneTurn.begin" dur="${DUR}" keyTimes="0;.05;.94;1" values="${v};0;0;${v}"/>`;
+  const el=(tag,still,states,more='')=>`<${tag} ${still}${Object.entries(states).map(([n,v])=>` ${n}="${v[0]}"`).join('')}`+(move?`>${Object.entries(states).map(([n,v])=>steps(n,v)).join('')}${more}</${tag}>`:'/>');
+  const stroke=(c,w)=>`stroke="var(--logo-${c})" stroke-width="${w}"`;
+  // The rings stay where they are in the spindle, so only the P moves among them.
+  const halves=s=>[0,1,2,4,5,6,3].map(i=>{
+    const y=92-14*i, end=i%6===0, w=end?13:swing[i], at=(a,b)=>half(y,a,b,s), shut=at(12,1.5);
+    return end?el('path','stroke="var(--logo-dot)"',{d:[at(w,w*.27),shut,shut],'stroke-width':[2.6,0,0]})
+      :el('path',stroke(...i===3?['tongue',8]:['dot',2.6]),{d:[at(w,w*.27),at(w,w*.27),shut]});
+  }).join('');
+    const a=-.72, dx=F(B+R*Math.cos(a)), dy=F(Y+R+R*Math.sin(a));
+  const disc=(v,c)=>`<circle cx="${dx}" cy="${dy}" r="${v}" fill="var(--logo-${c})"${move?`>${late('r',v)}</circle>`:'/>'}`;
+  return '<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+halves(-1)+
+    (move?`<path d="${bowl}" ${stroke('wall',8)}><animate id="pavaneTurn" attributeName="stroke-opacity" begin="indefinite" dur="${DUR}" values="1;1"/>${steps('d',[bowl,flat,flat])}${steps('stroke-width',[8,9,9])}</path>`:`<path d="${bowl}" ${stroke('wall',8)}/>`)+
+    el('path','stroke="var(--logo-wall)"',{d:[`M${X} ${Y}L${X} ${END}`,'M44 92L68 92','M44 92L68 92'],'stroke-width':[10,9,9]})+
+    halves(1)+'</g>'+disc(8.6,'paper')+disc(6,'dot');
+}
 // One symbol for each area, in the manner of the small tract: a heavy blue structure, thin amber traces, one bold red part.
 // They are drawings, not model output.
 const symbols=(()=>{
@@ -89,16 +130,14 @@ const symbols=(()=>{
   // Pitch over two phrases. The amber lines are the same melody with a smaller range.
   const pitch=k=>curve([[7,58],[19,46],[31,18],[43,30],[55,60],[67,50],[80,24],[92,38],[106,66]].map(([x,y])=>[x,52+(y-52)*k]));
   const rise=k=>curve([[7,90],[13,63],[24,43],[39,25],[55,17],[73,21],[89,33],[106,54]].map(([x,y])=>[x,90-(90-y)*k]));
-  const wave=(y,a)=>curve([0,1,2,3,4,5,6].map(i=>[7+16.5*i,y+(i%2?-1:1)*a*(i===0||i===6?.35:1)]));
   return {
-    ipa:vowels({lines:4,thin:2.6,bold:8,wall:8,dot:8,letters:false}),
+    ipa:vowels(),
     prosody:g([.15,.45,.75].map(k=>p(pitch(k),'dot',2.6)).join('')+p('M7 91H49M64 91H106','wall',8)+p(pitch(1),'tongue',8)),
     // A globe with one language chosen.
     languages:g(p('M56 7C36 24 36 76 56 93M56 7C76 24 76 76 56 93M14 50H98','dot',2.6)+'<circle cx="56" cy="50" r="43" stroke="var(--logo-wall)" stroke-width="8"/>')+dot(41,38,10,'tongue'),
     // Three sensors on a rising tongue. The amber lines are its earlier positions.
     ema:g([.4,.6,.8].map(k=>p(rise(k),'dot',2.6)).join('')+p(rise(1),'wall',8))+[[24,43],[55,17],[89,33]].map(([x,y])=>dot(x,y,10,'tongue')).join(''),
-    // One movement, three voices.
-    voices:g(p(wave(22,10),'dot',2.6)+p(wave(50,15),'tongue',8)+p(wave(80,10),'wall',8)),
+    voices:spindle(),
     // A gestural score: overlapping gestures on their tiers.
     experiments:g(p('M27 21H106M27 50H106M27 79H106','dot',2.6)+p('M7 8V92','wall',8)+p('M34 21H60M80 79H98','tongue',15)+p('M52 50H86','wall',15))
   };
@@ -131,11 +170,14 @@ if(require.main===module){
   put('brand/tongue.svg',file(TBOX,tongue()));
   put('brand/settling.svg',file(SBOX,settling()));
   between('nav.js','/*symbols*/','/*end*/','{tract:\''+signature+'\''+Object.entries(symbols).map(([k,v])=>`,\n    ${k}:'<svg class="signature" viewBox="${YBOX}" aria-hidden="true">${v}</svg>'`).join('')+'}');
-  between('index.html','<!--vowels-->','<!--end-->',`<svg viewBox="${VBOX}" aria-hidden="true">${vowels()}</svg>`);
   for(const k in symbols){
     put(`brand/${k}.svg`,file(YBOX,symbols[k]));
-    if(k!=='ipa')between('index.html',`<!--${k}-->`,'<!--end-->',`<svg class="symbol" viewBox="${YBOX}" aria-hidden="true">${symbols[k]}</svg>`);
+    between('index.html',`<!--${k}-->`,'<!--end-->',`<svg class="symbol" viewBox="${YBOX}" aria-hidden="true">${symbols[k]}</svg>`);
   }
+  put('brand/pavane.svg',file(YBOX,pavane()));
+  // The page about the voices. The other two have the spindle in their own colors.
+  for(const [k,body] of [['pavane',pavane({move:true})],['pt',spindle()],['vtl',spindle()]])
+    between('voices/index.html',`<!--${k}-->`,'<!--end-->',`<svg class="symbol" viewBox="${YBOX}" aria-hidden="true">${body}</svg>`);
   between('nav.js','/*logo*/','/*end*/',"'"+mark+"'");
   between('index.html','<!--logo-->','<!--end-->',large);
   between('nav.js','/*settling*/','/*end*/',"'"+picture.replace('<svg','<svg class="settling"')+"'");
