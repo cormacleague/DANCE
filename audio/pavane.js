@@ -13,7 +13,7 @@ const PavaneModel=(()=>{
     low:{hz:135,throat:1,mouth:1,windpipe:19.5,long:1.6,thick:.3,swing:.115,lag:.13},
     high:{hz:216,throat:.84,mouth:.95,windpipe:16,long:1,thick:.225,swing:.06,lag:.0975}
   };
-  // Between them, and measured from no one: every size is the geometric mean of the two. Its `hz` is that of the menu.
+  // The midpoint between the two: every size is the geometric mean of the two. Its `hz` is that of the menu.
   SPEAKERS.middle={...Object.fromEntries(Object.keys(SPEAKERS.low).map(k=>[k,Math.sqrt(SPEAKERS.low[k]*SPEAKERS.high[k])])),hz:135};
   const SHUT=2e-4;   // Below this area (cm2) nothing flows. This is a real seal.
   const FLOOR=.005;  // A closed section keeps the volume of a gap of this area (cm2), so that its pressure stays finite.

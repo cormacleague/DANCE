@@ -262,7 +262,7 @@ function showSources(){
   };
   get('sources').replaceChildren(rich('p',x.voice),document.createElement('dl'));
   for(const [name,text] of [...x.rows,['Our own choices',x.ours]])get('sources').lastChild.append(rich('dt',name),rich('dd',text));
-  get('sources').append(rich('p','No listener has judged these words. [All numbers and sources](https://github.com/cormacleague/DANCE/blob/main/docs/text.md)'));
+  get('sources').append(rich('p','No language user or expert has judged these words. [All numbers and sources](https://github.com/cormacleague/DANCE/blob/main/docs/text.md)'));
 }
 const original=()=>build(word.from); // The unedited run, for listening.
 // From the editor. A preview has fewer frames and leaves the movement viewer alone.

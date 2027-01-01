@@ -67,6 +67,29 @@ with sync_playwright() as pw:
     page.locator('#pavane .symbol').scroll_into_view_if_needed()
     page.wait_for_function(f'rest => ({state})() !== rest', arg=rest, timeout=3000)
     page.wait_for_function(f'rest => ({state})() === rest', arg=rest, timeout=8000)
+    # The bench: closed at first, and each of its 37 sounds plays in the chosen engine with the movement viewer under it.
+    page.evaluate('''() => {window.long = []; const o = AudioBuffer.prototype.copyToChannel;
+      AudioBuffer.prototype.copyToChannel = function (a, ...r) {long.push([a.length / 44100, a.reduce((m, v) => Math.max(m, Math.abs(v)), 0)]); return o.call(this, a, ...r)}}''')
+    assert not page.locator('.cue button').first.is_visible() and page.locator('.cue li').count() == 37
+    assert page.locator('[name=engine][value=pt]').is_checked()
+    page.click('.bench summary')
+    for cue, engine, least in [(18, 'pt', 1.5), (10, 'pavane', .5), (1, 'vtl', 2.5)]:
+        page.check(f'[name=engine][value={engine}]')
+        page.evaluate('() => {long.length = 0}')
+        button = page.locator(f'.cue li[value="{cue}"] button')
+        button.click()
+        page.wait_for_function('long.length', timeout=60000)
+        seconds, peak = page.evaluate('long[0]')
+        assert least < seconds < 6 and .05 < peak <= .96, (cue, seconds, peak)
+        assert page.evaluate('''n => document.querySelector(`.cue li[value="${n}"]`).closest('.cue').nextElementSibling.id''', cue) == 'viewer'
+        expect(button).to_have_attribute('aria-label', f'Play {cue}', timeout=20000)
+    # It stops when pressed again, when a player above starts, and when the list closes.
+    for stop in ['.cue li[value="1"] button', '[data-play=pt]', '.bench summary']:
+        page.locator('.cue li[value="1"] button').click()
+        expect(page.locator('.cue li[value="1"] button')).to_have_text('■')
+        page.click(stop)
+        expect(page.locator('.cue li[value="1"] button')).to_have_text('▶')
+    page.click('.bench summary')
     page.set_viewport_size({'width': 320, 'height': 700})
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert not errors, errors

@@ -2,7 +2,7 @@
 
 DANCE's own sound engine, a prototype (`PAVANE/0`). A pavane is a slow court dance of the Renaissance. Until 31 December 2026 it was called "the coupled voice". On the pages it is "PAVANE in development". It is first in the list. The default is Pink Trombone, for now, because it is faster.
 
-**Status.** Synthetic. No listening test has judged it. It contains no code from Pink Trombone or VocalTractLab.
+**Status.** Synthetic. No language user or expert has judged it. It contains no code from Pink Trombone or VocalTractLab.
 
     node tests/pavane.cjs
 
@@ -29,7 +29,7 @@ For an ejective, the score gives a change of volume, and the pressure follows. *
 
 The low voice uses measurements of men, and the high one of women. In the results, "male" and "female" are these two. They are prototypes, not people, and not the range of either sex.
 
-The **middle** voice lies halfway. Each size below is the geometric mean of the other two, so the folds are 1.26 cm long. It is measured from no one and is not an average person. The targets are for the low and high voices, which have data behind them.
+The **middle** voice lies halfway. Each size below is the geometric mean of the other two, so the folds are 1.26 cm long. It is a midpoint between the two models, not an average person. The targets are for the low and high voices, which have data behind them.
 
 | | Low | High | Why |
 | --- | ---: | ---: | --- |

@@ -79,7 +79,7 @@ function say(o,speaker,options){const t=performance.now(),pcm=C.render(C.moving(
   const men=modes(flat,'low',false),women=modes(flat,'high',false);
   target('7',women.every((x,i)=>Math.abs(x[1]-[70,75,75][i])<=25),`men ${men.map(x=>x[1])} Hz (measured 45,60,65), women ${women.map(x=>x[1])} (measured 70,75,75, SD 25,25,25)`);
   const up=100*mean(rise,x=>x);target('8a',up>8&&up<20,`resonances of the high voice, ${up.toFixed(1)}% higher`);
-  // The middle voice is measured from no one, so it has no targets. It must lie between the other two.
+  // The middle voice is the midpoint between the other two, so it has no targets of its own. It must lie between the other two.
   {const [a,b,c]=['low','middle','high'].map(s=>modes(G.shape(G.neutral).areas,s));b.forEach(([f],i)=>assert(f>a[i][0]&&f<c[i][0],`middle voice, resonance ${i+1}: ${a[i][0]}, ${f}, ${c[i][0]}`));
     console.log('info   neutral, low, middle and high: '+[a,b,c].map(m=>m.map(x=>x[0]).join(' ')).join(' | ')+' Hz')}
   const ac=s=>{C.render(T.held(G.shape(G.neutral),401,C.SPEAKERS[s].hz),{speaker:s});const f=C.render.trace.flow.slice(8000,16000);return Math.max(...f)-Math.min(...f)};

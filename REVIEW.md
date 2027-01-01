@@ -16,7 +16,7 @@ For each finding, give the file and section, how to reproduce it, what you expec
 
 ## Listen to the sounds
 
-This is where help is needed most. No listener has judged any sound in DANCE.
+This is where help is needed most. No language user or expert has judged any sound in DANCE.
 
 - Have someone play sounds from the [vowel](http://dance.cormacleague.com/gl08/) and [consonant](http://dance.cormacleague.com/gl09/) charts while you look away. Write down what you hear before you check.
 - Report which symbols sound wrong and what they sound like instead. Name your headphones or speakers and the languages you speak.
