@@ -20,7 +20,7 @@ function render(span=0){
   $('remove').disabled=score.events.length===1;
   $('copy').disabled=$('add').disabled=score.events.length===48;
   const edited=JSON.stringify(score.events)!==JSON.stringify(original.events);
-  $('origin').textContent=(source?source+' · ':'')+(score.origin?'Coordination '+score.origin.mode+', '+score.origin.hz+' Hz':'Manual score');
+  $('origin').textContent=$('origin').title=(source?source+' · ':'')+(score.origin?'Coordination '+score.origin.mode+', '+score.origin.hz+' Hz':'Manual score');
   $('state').textContent=edited?'Edited':'As opened';
   $('restore').hidden=!edited;
   View.draw(score,index,bind,span,$('compare').checked?original:null);

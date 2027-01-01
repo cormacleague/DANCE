@@ -28,6 +28,8 @@ input[type=checkbox]{width:16px;height:16px;margin:0}
 .title .voices::before{inset:2px 50% 2px 2px}
 .title .voices label{flex:1 0 0;padding-block:5px;white-space:nowrap}
 .title .voices+#files,.title .voices+.phone+#files{margin-left:6px}
+/* One line on a laptop, whatever the font: the name of the score gives way first. */
+@media(min-width:1181px){.title>*{flex-shrink:0;white-space:nowrap}.title #origin{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis}}
 #files{display:flex;gap:8px;margin-left:auto;position:relative}
 #exportMenu:after,#fileMenu:after{content:'';display:inline-block;width:5px;height:5px;margin-left:8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-3px) rotate(45deg)}
 #exports{display:none;position:absolute;right:0;top:calc(100% + 5px);z-index:6;padding:6px;background:var(--surface,#fff);border:1px solid var(--grid);border-radius:8px;box-shadow:0 8px 24px #091b1e24}
