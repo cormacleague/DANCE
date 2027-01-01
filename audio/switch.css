@@ -34,4 +34,12 @@
   [data-voice=own] .voices::before{transform:translateY(200%)}
   .voices label{justify-content:flex-start;min-height:26px;padding:3px 12px}
 }
+/* So do they on the narrowest phones, where a wide font would not fit three in a row. */
+@media(max-width:360px){
+  .voices{flex:1 1 100%;flex-direction:column;padding:2px;border-radius:11px}
+  .voices::before{inset:2px 2px auto 2px;width:auto;height:calc((100% - 4px)/3);border-radius:8px}
+  [data-voice=vtl] .voices::before{transform:translateY(100%)}
+  [data-voice=own] .voices::before{transform:translateY(200%)}
+  .voices label{justify-content:flex-start;min-height:26px;padding:3px 12px}
+}
 @media(prefers-reduced-motion:reduce){.voices::before,.voices label{transition:none}}

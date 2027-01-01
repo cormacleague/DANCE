@@ -24,11 +24,11 @@ One calculation runs from the lungs to the air outside the lips. Pressure, flow,
 
 For an ejective, the score gives a change of volume, and the pressure follows. **For a click, the score gives a pressure**, and the pocket is enlarged by the volume that would reach it if sealed. So the pressure in the pocket is largely built in. Only the release follows from the physics: the pop, the air that rushes in and its hiss. The pressure asked for starts from −120 cm H₂O, which is DANCE's own choice ([consonants](consonants.md)), not a measurement.
 
-## Two speakers
+## Two voices, low and high
 
-They are prototypes, not people, and not the range of either sex.
+The low voice uses measurements of men, and the high one of women. In the results, "male" and "female" are these two. They are prototypes, not people, and not the range of either sex.
 
-| | Male | Female | Why |
+| | Low | High | Why |
 | --- | ---: | ---: | --- |
 | F0 (Hz) | 135 | 216 | DANCE's default, times 1.6: [Titze 1989](https://doi.org/10.1121/1.397959) (abstract) |
 | Length of the folds (cm) | 1.6 | 1.0 | The same factor of 1.6 |
@@ -118,7 +118,7 @@ This is not the first model of its kind.
 
 ## On the pages
 
-[audio/own.js](../audio/own.js) fetches the model only when someone chooses it, and runs it in a worker. A pitch of 175 Hz or more gets the female speaker. For a held vowel of 0.9 s, in one browser on one machine:
+[audio/own.js](../audio/own.js) fetches the model only when someone chooses it, and runs it in a worker. The menu of pitches becomes Low (135 Hz) and High (216 Hz). For a held vowel of 0.9 s, in one browser on one machine:
 
 | | Time | Code to fetch |
 | --- | ---: | ---: |

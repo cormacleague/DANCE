@@ -25,29 +25,29 @@ let spent=0,length=0;
 function say(o,speaker,options){const t=performance.now(),pcm=C.render(C.moving(o.run,pitch(o,C.SPEAKERS[speaker].hz),T),{speaker,...options});spent+=performance.now()-t;length+=o.run.last;return {pcm,...C.render.trace}}
 (async()=>{
   const flat=Array(44).fill(300),long=44*350/88.2/10,mean=(x,f)=>x.reduce((s,v)=>s+f(v),0)/x.length;
-  {const r=Math.sqrt(3/Math.PI),e=8*r/(3*Math.PI),m=modes(flat,'male');
-    modes(flat,'male',true,true).forEach(([f],i)=>{const want=(2*i+1)*35000/(4*(long+e));target('1a',Math.abs(f/want-1)<.015,`R${i+1} ${f}, theory ${want.toFixed(0)}`)});
+  {const r=Math.sqrt(3/Math.PI),e=8*r/(3*Math.PI),m=modes(flat,'low');
+    modes(flat,'low',true,true).forEach(([f],i)=>{const want=(2*i+1)*35000/(4*(long+e));target('1a',Math.abs(f/want-1)<.015,`R${i+1} ${f}, theory ${want.toFixed(0)}`)});
     const b=mean(m,x=>x[1]);target('2',b>40&&b<130,`mean bandwidth ${b.toFixed(0)} Hz`)}
   const rise=[];
   for(const [name,p] of Object.entries(G.presets)){
-    const {areas}=G.shape(p),want=G.resonances(areas,2),m=modes(areas,'male'),w=modes(areas,'female');
+    const {areas}=G.shape(p),want=G.resonances(areas,2),m=modes(areas,'low'),w=modes(areas,'high');
     target('1b',Math.abs(m[0][0]/want[0]-1)<.1&&m[1][0]/want[1]>.84&&m[1][0]/want[1]<1.03,`${name} F1 ${m[0][0]} (${want[0]|0}), F2 ${m[1][0]} (${want[1]|0})`);
     m.forEach((x,i)=>rise.push(w[i][0]/x[0]-1));
   }
-  for(const s of ['male','female'])for(const [i,l] of [['a.pʰa','xh'],['a.tʰa','xh'],['a.ka','fr']]){
+  for(const s of ['low','high'])for(const [i,l] of [['a.pʰa','xh'],['a.tʰa','xh'],['a.ka','fr']]){
     const o=open(i,l),x=say(o,s),[a,b]=o.air.spans[0],mid=(a+b)>>1;let v=b,w=b;while(x.swing[v]<.5)v++;while(!o.air.can[w])w++;
-    if(s==='male')target('3a',Math.abs(x.pressure[mid]-o.air.mouth[mid])<.8&&x.pressure[mid]>7,`${i} ${x.pressure[mid].toFixed(1)}, AIR/1 ${o.air.mouth[mid].toFixed(1)} cm H2O`);
+    if(s==='low')target('3a',Math.abs(x.pressure[mid]-o.air.mouth[mid])<.8&&x.pressure[mid]>7,`${i} ${x.pressure[mid].toFixed(1)}, AIR/1 ${o.air.mouth[mid].toFixed(1)} cm H2O`);
     const quiet=db(x.pcm,a+15,b-3)-vowel(x.pcm);target('3b',quiet<-30,`${s} ${i} closure ${quiet.toFixed(0)} dB`);
     target('3c',Math.abs(v-w)<25,`${s} ${i} voice after ${v-b} ms, AIR/1 ${w-b}`);
   }
-  for(const s of ['male','female']){
+  for(const s of ['low','high']){
     const h={};for(const [i,l,k] of [['a.sa','en','s'],['a.ʃa','en','ʃ'],['a.fa','en','f'],['a.ʂa','zh','ʂ'],['a.ɕa','zh','ɕ']]){
       const o=open(i,l),{pcm}=say(o,s),n=o.air.flow.hiss,top=Math.max(...n),a=n.findIndex(v=>v>.7*top),b=n.findLastIndex(v=>v>.7*top);h[k]=[db(pcm,a,b)-vowel(pcm),bright(pcm,a,b)]}
     target('4a',h.s[0]<-4&&h.s[0]>-16,`${s} s ${h.s[0].toFixed(1)} dB`);
     target('4b',['ʃ','ʂ','ɕ'].every(k=>h.s[1]>h[k][1]+300),s+' '+Object.entries(h).map(([k,v])=>`${k} ${v[1]|0} Hz`).join(', '));
     target('4c',h.s[0]>h.f[0]+8,`${s} s over f ${(h.s[0]-h.f[0]).toFixed(0)} dB`);
     const o=open('a.tʼa','xh'),t=o.air.spans[0][1],x=say(o,s),burst=p=>db(p,t-2,t+18)-vowel(p);
-    if(s==='male')target('5a',Math.abs(x.pressure[t-2]-o.air.mouth[t-2])<3,`tʼ ${x.pressure[t-2].toFixed(1)}, AIR/1 ${o.air.mouth[t-2].toFixed(1)} cm H2O`);
+    if(s==='low')target('5a',Math.abs(x.pressure[t-2]-o.air.mouth[t-2])<3,`tʼ ${x.pressure[t-2].toFixed(1)}, AIR/1 ${o.air.mouth[t-2].toFixed(1)} cm H2O`);
     const other=burst(await V.render(T.moving(o.run,pitch(o,135))));target('5b',burst(x.pcm)>=other,`${s} tʼ burst ${burst(x.pcm).toFixed(1)} dB, VocalTractLab ${other.toFixed(1)}`);
     const tone={};
     for(const c of ['ǀ','ǃ','ǁ']){
@@ -59,13 +59,13 @@ function say(o,speaker,options){const t=performance.now(),pcm=C.render(C.moving(
     }
     target('6d',tone['ǀ']>tone['ǃ'],`${s} ǀ ${tone['ǀ']|0} Hz, ǃ ${tone['ǃ']|0} Hz`);
   }
-  const men=modes(flat,'male',false),women=modes(flat,'female',false);
+  const men=modes(flat,'low',false),women=modes(flat,'high',false);
   target('7',women.every((x,i)=>Math.abs(x[1]-[70,75,75][i])<=25),`men ${men.map(x=>x[1])} Hz (measured 45,60,65), women ${women.map(x=>x[1])} (measured 70,75,75, SD 25,25,25)`);
-  const up=100*mean(rise,x=>x);target('8a',up>8&&up<20,`female resonances ${up.toFixed(1)}% higher`);
+  const up=100*mean(rise,x=>x);target('8a',up>8&&up<20,`resonances of the high voice, ${up.toFixed(1)}% higher`);
   const ac=s=>{C.render(T.held(G.shape(G.neutral),401,C.SPEAKERS[s].hz),{speaker:s});const f=C.render.trace.flow.slice(8000,16000);return Math.max(...f)-Math.min(...f)};
-  {const [a,b]=[ac('male'),ac('female')];target('8b',b<a,`alternating flow ${a|0} and ${b|0} ml/s`)}
+  {const [a,b]=[ac('low'),ac('high')];target('8b',b<a,`alternating flow ${a|0} and ${b|0} ml/s`)}
   // With nothing to feed it, sound must die away, whatever the opening to the nose. It once grew without limit (review of #47).
-  for(const s of ['male','female'])for(const port of [0,1,10,100,300])for(const lo of [300,30]){
+  for(const s of ['low','high'])for(const port of [0,1,10,100,300])for(const lo of [300,30]){
     const areas=Array.from({length:401},(_,t)=>Array(44).fill(t%2?lo:300)),y=C.render({areas,port:areas.map(()=>port),walls:areas[0].map((_,i)=>2+4*i),hz:135},{impulse:true,noise:false,speaker:s});
     assert(db(y,370,390)<db(y,0,10)-100,`${s}, opening ${port}: the sound does not die away`);
   }
@@ -74,7 +74,7 @@ function say(o,speaker,options){const t=performance.now(),pcm=C.render(C.moving(
   for(const bad of [{...x,hz:20},{...x,areas:[x.areas[0]]},{...x,port:[1]}])assert.throws(()=>C.render(bad),RangeError);
   // Not a target, since it was added after the results: where the sound of each click is strongest, in the 10 ms from 1 ms before
   // the release, over 12 seeds. Hadza speakers: 2 kHz for [ǃ], 6 kHz for [ǀ], 4 to 5 kHz for [ǁ]. See the notes.
-  for(const c of ['ǀ','ǃ','ǁ'])for(const s of ['male','female']){
+  for(const c of ['ǀ','ǃ','ǁ'])for(const s of ['low','high']){
     const o=open('a.k͡'+c+'a','xh'),at=Math.round((o.air.clicks[0].ms-1)*44.1),p=new Float64Array(240);
     for(let k=0;k<12;k++){const {pcm}=say(o,s,{seed:100+7*k});for(let j=4;j<240;j++){const w=2*Math.PI*j*50/44100;let re=0,im=0;for(let i=0;i<441;i++){const h=(.54-.46*Math.cos(2*Math.PI*i/440))*pcm[at+i];re+=h*Math.cos(w*i);im+=h*Math.sin(w*i)}p[j]+=re*re+im*im}}
     const top=(a,b)=>{let m=a;for(let j=a;j<b;j++)if(p[j]>p[m])m=j;return m},all=top(4,240),up=top(30,240);

@@ -7,11 +7,11 @@ const CoupledAudio=(()=>{
   const F=node?require('../engine/airflow.js'):DanceAirflow,D=node?require('./engine.js'):DanceAudio,B=F.BASE;
   const MODEL='coupled/0',RATE=44100,OVER=4,FS=RATE*OVER,DT=1/FS,PI=Math.PI;
   const CGS=980.665,RHO=B.density,C=35000,MU=1.86e-4,NU=MU/RHO,DX=35/88.2;
-  // Two prototypes, not two people. `throat` and `mouth` stretch the tube, `windpipe` is a length in cm. Folds: length and
+  // Two prototypes, not two people: measurements of men for the low voice and of women for the high one. `throat` and `mouth` stretch the tube, `windpipe` is a length in cm. Folds: length and
   // thickness in cm, widest swing in cm2, and how late the upper edge follows, in cycles.
   const SPEAKERS={
-    male:{hz:135,throat:1,mouth:1,windpipe:19.5,long:1.6,thick:.3,swing:.115,lag:.13},
-    female:{hz:216,throat:.84,mouth:.95,windpipe:16,long:1,thick:.225,swing:.06,lag:.0975}
+    low:{hz:135,throat:1,mouth:1,windpipe:19.5,long:1.6,thick:.3,swing:.115,lag:.13},
+    high:{hz:216,throat:.84,mouth:.95,windpipe:16,long:1,thick:.225,swing:.06,lag:.0975}
   };
   const SHUT=2e-4;   // Below this area (cm2) nothing flows. This is a real seal.
   const FLOOR=.005;  // A closed section keeps the volume of a gap of this area (cm2), so that its pressure stays finite.
@@ -53,7 +53,7 @@ const CoupledAudio=(()=>{
   // Each step: flows between sections from the pressures, then pressures in the sections from the flows (a staggered grid).
   // Losses are solved for the new flow, so they can only slow it. `impulse` closes the glottis and clicks it once, for resonances.
   // `radiate` can leave out the air outside the lips, and `ideal` the friction and the give of the walls.
-  function render(input,{speaker='male',noise=true,impulse=false,radiate=true,ideal=false,seed=11}={}){
+  function render(input,{speaker='low',noise=true,impulse=false,radiate=true,ideal=false,seed=11}={}){
     check(input);const who=SPEAKERS[speaker];if(!who)throw RangeError('Unknown speaker');
     const {areas,walls,hz,glottis,port,squeeze,effort,wall,sides,teeth,holds=[]}=input;
     const count=areas.length,n=areas[0].length,V=D.VELUM-1,m=D.nose.length,total=Math.round((count-1)*RATE/1000);

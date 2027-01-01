@@ -189,3 +189,4 @@ footer{padding:14px 20px 30px}
 @media(max-width:820px) and (min-width:480px){.fields{max-width:480px}}
 @media(max-width:360px){.transport #now{display:none}}
 @media print{.transport,.history,#files,#views,.actions,#restore{display:none!important}}
+@media(max-width:360px){.title .voices::before{inset:2px 2px auto;width:auto;height:calc((100% - 4px)/3)}}

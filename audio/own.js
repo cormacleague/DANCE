@@ -1,9 +1,9 @@
 'use strict';
 // DANCE's own voice on the pages. The model (audio/coupled.js) is fetched, in a worker, only when someone chooses it.
-// Input is that of audio/vtl.js. A high voice, 175 Hz or more on average, gets the female speaker.
+// Input is that of audio/vtl.js. A high voice, 175 Hz or more on average, gets the high voice.
 const OwnVoice=(()=>{
   const MODEL='coupled/0',KEEP=4,here=document.currentScript.src,kept=[],asked=new Map();let worker,calls=0;
-  const speaker=hz=>(typeof hz==='number'?hz:Array.from(hz).reduce((a,b)=>a+b,0)/hz.length)>=175?'female':'male';
+  const speaker=hz=>(typeof hz==='number'?hz:Array.from(hz).reduce((a,b)=>a+b,0)/hz.length)>=175?'high':'low';
   const list=x=>x&&Float32Array.from(x);
   function plain(x){
     const out={areas:x.areas.map(a=>Float32Array.from(a)),walls:Array.from(x.walls),hz:typeof x.hz==='number'?x.hz:list(x.hz),holds:(x.holds??[]).filter(q=>q.pressure<0)};
@@ -16,7 +16,7 @@ const OwnVoice=(()=>{
     return new Promise((yes,no)=>{asked.set(++calls,{yes,no});worker.postMessage({id:calls,input:x,speaker:speaker(x.hz)})});
   }
   function start(){
-    const w=new Worker(new URL('coupled-worker.js?v=1',here));
+    const w=new Worker(new URL('coupled-worker.js?v=2',here));
     w.onmessage=({data:{id,pcm,error}})=>{const job=asked.get(id);if(!job)return;asked.delete(id);if(pcm)job.yes(pcm);else job.no(Error(error))};
     w.onerror=w.onmessageerror=()=>{w.terminate();worker=null;for(const job of asked.values())job.no(Error('This voice could not be loaded'));asked.clear()};
     return w;

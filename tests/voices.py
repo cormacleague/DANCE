@@ -51,6 +51,15 @@ with sync_playwright() as pw:
         page.wait_for_function('heard.length && made.length', timeout=20000)
         assert page.evaluate('heard[0][1] > .03'), (name, v)
         assert not page.evaluate("typeof VtlCore !== 'undefined'"), name + ' did the work itself'
+        if play == '#hear' and v == 'own':
+            assert page.locator('#pitch option').all_text_contents() == ['Low · 135 Hz', 'High · 216 Hz'], name
+            page.evaluate('() => {made.length = 0; heard.length = 0}')
+            page.select_option('#pitch', '216')
+            page.click(play)
+            page.wait_for_function('heard.length && made.length', timeout=20000)
+            page.click('.voices label:has([value=pt])')
+            expect(page.locator('#pitch')).to_have_value('200')
+            page.click('.voices label:has([value=own])')
         if play == '#hear':
             page.click(f'.voices label:has([value={v}])')
             page.evaluate('() => {heard.length = 0}')
