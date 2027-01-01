@@ -490,6 +490,21 @@ Seven postures serve [typed words](text.md) and are not on the chart. The refere
 
 Neighbors color the short vowels strongly, and one posture each leaves that out. What the tongue and lips do on the way from a consonant still moves them. These are fits, not predictions.
 
+## Armenian vowels
+
+Six postures serve [typed words](text.md) and are not on the chart. The references are the means of three men of Yerevan, from the thesis of Toparlak (2019) as given by Seyfarth and others ([2024](https://doi.org/10.1017/S0025100323000130)) in Table 2, rounded there to 10 Hz.
+
+| Vowel | Men, Hz | Model |
+| --- | --- | --- |
+| i | 290, 2240 | 291, 2243 |
+| e | 430, 1790 | 430, 1791 |
+| ə | 460, 1440 | 459, 1440 |
+| ɑ | 570, 1210 | 570, 1211 |
+| o | 420, 1020 | 420, 1019 |
+| u | 320, 950 | 319, 951 |
+
+The paper says that [ɑ o u] are about 200 Hz further forward after voiced stops and after stops with breath. The model leaves that out. These are fits, not predictions.
+
 ## Nungon vowels
 
 Six postures serve [typed words](text.md) and are not on the chart. The references are the means of two men telling stories (Sarvasy, Li, Elvin & Escudero [2022](https://doi.org/10.3389/fpsyg.2022.805447), Table 6), over all places in a word and over short and long vowels together. Vowels beside a nasal were left out there.

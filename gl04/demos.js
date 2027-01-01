@@ -99,6 +99,13 @@ const Demos={
     ['къуэ','Son','It means “son.” It begins with [qʷʼ], an ejective with rounded lips. Compare *кхъуэ*.'],
     ['кхъуэ','Pig','It means “pig.” It begins with [qʷʰ], which ends in breath. Compare *къуэ*.'],
     ['мафӏэ','Fire','It means “fire.” [fʼ] is an ejective made with the lip and the teeth. Few languages have one.']],
+  hy:[
+    ['խնձոր','Apple','It means “apple.” The spelling begins with three consonants. A short [ə] that is not written comes after the first one, and the stress is on the last vowel.'],
+    ['դուռ','Door','It means “door.” It begins with [d]. The last letter, *ռ*, is the rolled [r]. Armenian also has a short tap, written *ր*.'],
+    ['տուն','House','It means “house.” [t] has no voice and almost no breath. Compare *դուռ* and *թութ*.'],
+    ['թութ','Mulberry','It means “mulberry.” [tʰ] has a strong puff of breath, at the end of the word too. Compare *տուն*.'],
+    ['ծառ','Tree','It means “tree.” [t͡s] has no breath. Compare the last sound of *հաց*, bread, which has it.'],
+    ['աղջիկ','Girl','It means “girl.” The letters *ղ* and *ջ* stand for voiced sounds in other words. Here they are [χ] and [t͡ʃʰ], without voice.']],
   yuw:[
     ['yaarop','Moon','It means “moon” and “month.” The first vowel is long, [ˈjaː], and takes the stress. The last [p̚] closes without a puff.'],
     ['bot','Pig','It means “pig.” The vowel is the open [ɔ], and it is short. Compare *bööt*.'],

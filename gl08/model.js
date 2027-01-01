@@ -198,6 +198,8 @@ const Vowels=(()=>{
   const nungon=from('Sarvasy et al. 2022, two men telling stories',[['i',[338,2242],0,4,15,122,1,0,0],['ɛ',[444,2038],2,0,16,113,0,2,0],['a',[656,1486],2,-5,6,85,2,5,0],['ɔ',[522,1146],2,6,14,73,4,2,0],['o',[432,927],2,5,14,78,0,3,3],['u',[332,1177],-1,2,9,76,6,1,3]]);
   // Kabardian, from the means of five men (Gordon & Applebaum 2006, Table 15). Every vowel there is stressed, next to consonants made with the tip of the tongue.
   const kabardian=from('Gordon & Applebaum 2006, five men',[['ə',[483,1571],0,8,12,95,1,0,0],['ɐ',[627,1440],3,3,10,88,2,5,0],['aː',[734,1271],4,-4,10,71,3,6,0],['iː',[369,1996],0,-4,15,121,1,1,0],['eː',[485,1950],1,8,11,117,1,3,0],['oː',[535,966],5,-2,14,76,0,7,2],['uː',[399,947],1,4,14,85,0,7,1]]);
-  return {MODEL,HOLD,kabardian,nungon,tagalog,hadza,pitjantjatjara,kazakh,danish,greenlandic,vietnamese,indonesian,mohawk,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  // Eastern Armenian, from the means of three men of Yerevan (Seyfarth and others 2024, Table 2, after Toparlak 2019).
+  const armenian=from('Seyfarth and others 2024, three men',[['i',[290,2240],0,6,15,120,0,1,0],['e',[430,1790],0,-8,14,122,1,0,0],['ə',[460,1440],1,0,15,92,0,1,0],['ɑ',[570,1210],4,3,14,69,2,1,0],['o',[420,1020],3,4,15,96,0,6,3],['u',[320,950],-2,-1,13,72,0,3,1]]);
+  return {MODEL,HOLD,armenian,kabardian,nungon,tagalog,hadza,pitjantjatjara,kazakh,danish,greenlandic,vietnamese,indonesian,mohawk,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

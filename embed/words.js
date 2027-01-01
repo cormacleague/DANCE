@@ -4,6 +4,7 @@
 // The IPA is what the page's own rules and dictionaries give, kept here so that no dictionary has to load. tests/embed.cjs compares them.
 const WeWords={
   ar:{name:'Arabic',words:[["نحن","ˈnaħ.nu"]]},
+  hy:{name:'Armenian',words:[["մենք","meŋkʰ"]]},
   zh:{name:'Chinese',words:[["我们","wo˨˩.mən","With or without you"],["咱们","t͡san˧˥.mən","You included"]],
     note:"*我们* may include you or not. *咱们* includes you, and is a word of northern Mandarin.",source:["Wikipedia, Clusivity","https://en.wikipedia.org/wiki/Clusivity"]},
   da:{name:'Danish',words:[["vi","vi"]]},

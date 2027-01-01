@@ -1,6 +1,6 @@
 'use strict';
 // From spelling to IPA with syllables, for one word. Rules, sources and limits: docs/text.md
-// General American English comes from the CMU dictionary, French from Lexique, German from Wiktionary, and Danish from the lexicon of NST. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul, Brazilian Portuguese, Italian, Polish, Georgian, Kabardian, Kazakh, Pitjantjatjara, Hadza, Turkish, Finnish, Navajo, Quechua, Māori, Hawaiian, Hindi, Vietnamese, Tagalog, Nungon, Greenlandic, Yoruba, Tashlhiyt, Swahili and Xhosa come from spelling rules, with word lists for what spelling hides.
+// General American English comes from the CMU dictionary, French from Lexique, German from Wiktionary, and Danish from the lexicon of NST. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul, Brazilian Portuguese, Italian, Polish, Georgian, Armenian, Kabardian, Kazakh, Pitjantjatjara, Hadza, Turkish, Finnish, Navajo, Quechua, Māori, Hawaiian, Hindi, Vietnamese, Tagalog, Nungon, Greenlandic, Yoruba, Tashlhiyt, Swahili and Xhosa come from spelling rules, with word lists for what spelling hides.
 const Pronounce=(()=>{
   const fail=m=>{throw new RangeError(m)};
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
@@ -69,6 +69,7 @@ const Pronounce=(()=>{
     // Nungon: one consonant. Only words that imitate a sound begin with k or b and ɾ.
     if(lang==='yuw')return s.length<2||s.length===2&&!more&&/^(kʰ|b)$/.test(list[0])&&s[1]==='ɾ';
     if(lang==='kk'||lang==='pjt'||lang==='hts'||lang==='kbd')return s.length<2; // In Kabardian longer groups begin only words (ours).
+    if(lang==='hy')return s.length<2||s.length===2&&s[1]==='j';
     if(lang==='fr')s=s.map(c=>c==='χ'?'ʁ':c);
     if(lang==='el'&&s.length>1){
       // A palatal that comes from i, as in [matça], can follow any beginning.
@@ -710,6 +711,69 @@ const Pronounce=(()=>{
     });
     const list=syllables(out,'pjt');list[0].stress=1;return [write(list)];
   }
+  // --- Armenian -------------------------------------------------------------------------------------------------
+  // Eastern Armenian as in Yerevan, from the reformed spelling (Seyfarth and others 2024). See docs/text.md.
+  const ARMENIAN={'ա':'ɑ','բ':'b','գ':'ɡ','դ':'d','ե':'e','զ':'z','է':'e','ը':'ə','թ':'tʰ','ժ':'ʒ','ի':'i','լ':'l','խ':'χ','ծ':'t͡s','կ':'k','հ':'h','ձ':'d͡z','ղ':'ʁ','ճ':'t͡ʃ','մ':'m','յ':'j','ն':'n','շ':'ʃ','ո':'o','չ':'t͡ʃʰ','պ':'p','ջ':'d͡ʒ',
+    'ռ':'r','ս':'s','վ':'v','տ':'t','ր':'ɾ','ց':'t͡sʰ','փ':'pʰ','ք':'kʰ','օ':'o','ֆ':'f','ւ':'v'},PUFFED={b:'pʰ','ɡ':'kʰ',d:'tʰ','d͡z':'t͡sʰ','d͡ʒ':'t͡ʃʰ'},MUTED={'ʁ':'χ',z:'s','ʒ':'ʃ',v:'f'};
+  // Sounds from the spelling alone, as a list, with the place of the stress. text/build-hy.cjs uses it to find the words it gets wrong.
+  function armenianSounds(word){
+    const w=word.replace(/ու/g,'U'),V=s=>/^[ɑeəiou]/.test(s??''),breathy=s=>/^([ptk]ʰ?|t͡[sʃ]ʰ?|[fsʃχh])$/.test(s??'');
+    let out=[];
+    for(let i=0;i<w.length;i++){
+      const c=w[i],was=out.at(-1),first=!was||V(was);
+      if(c==='U'){out.push('u');continue}
+      if(c==='և'){out.push(...(first?['j']:[]),'e','v');continue}
+      if(!ARMENIAN[c])fail('“'+w.slice(i).match(/^.\p{M}*/u)[0]+'” is not a letter of Armenian spelling');
+      if(c==='ե'&&first&&was!=='i')out.push('j');
+      if(c==='ո'&&!was&&w[1]!=='վ')out.push('v');
+      // After a consonant well inside a word, ի before ա ո ու is only the glide, as in most loans. Elsewhere a [j] comes between them.
+      if(was==='i'&&/[աոօU]/.test(c)){if(out.length>2&&!V(out.at(-2))&&out.at(-2)!=='j'&&w.length>4)out[out.length-1]='j';else out.push('j')}
+      // հ after ր is silent, as in *աշխարհ*.
+      if(c==='հ'&&was==='ɾ')continue;
+      out.push(ARMENIAN[c]);
+    }
+    // բ գ դ ձ ջ after ր have a puff of breath in most words, and so has թ with the hiss of ց before [j].
+    out=out.map((s,i)=>out[i-1]==='ɾ'?PUFFED[s]??s:s==='tʰ'&&out[i+1]==='j'&&V(out[i+2])?'t͡sʰ':s);
+    // Vowels that are not written: [ə] between consonants that cannot stand together.
+    const all=[];
+    for(let i=0,j;i<out.length;i=j){
+      for(j=i;j<out.length&&!V(out[j]);)j++;
+      if(j>i)all.push(...(!i?opening:j===out.length?ending:between)(out.slice(i,j)));
+      if(j<out.length)all.push(out[j++]);
+    }
+    out=all.map((s,i)=>s==='n'&&/^[kɡ]/.test(all[i+1]??'')?'ŋ':breathy(all[i+1])&&!(s==='v'&&all[i+1]==='h')?PUFFED[s]??MUTED[s]??s:s);
+    // Stress is on the last vowel that is not [ə].
+    const places=out.map((s,i)=>V(s)?i:-1).filter(i=>i>=0),full=places.filter(i=>out[i]!=='ə');
+    return {sounds:out,stress:(full.length?full:places).at(-1)};
+  }
+  const ranks=[/^[ptkbdɡ]|͡/,/^[fsʃχh]$/,/^[vzʒʁ]$/,/^[mnŋ]$/,/^l$/,/^[rɾ]$/,/^j$/],rank=s=>ranks.findIndex(r=>r.test(s)),sharp=s=>/^[sʃzʒ]$/.test(s),hardStop=s=>/^[ptk]ʰ?$/.test(s);
+  // Two consonants that can end a syllable together.
+  const closes=(a,b)=>!(a==='r'&&b==='n')&&a!==b&&(rank(a)>rank(b)||sharp(a)&&hardStop(b)||/^[χs]$/.test(b)&&rank(a)<2||b==='m'&&/^[zʁsʃ]$/.test(a));
+  const between=g=>g.length<3||g.length===3&&g[2]==='j'?g:closes(g[0],g[1])?[g[0],g[1],...between(g.slice(2))]:[g[0],'ə',...between(g.slice(1))];
+  const opening=g=>g.length<2||g.length===2&&g[1]==='j'||(sharp(g[0])&&hardStop(g[1])||g[0]==='ʃ'&&g[1]==='n')&&(g.length===2||g[2]==='j')?g:sharp(g[0])&&hardStop(g[1])?[g[0],g[1],'ə',...between(g.slice(2))]:[g[0],'ə',...between(g.slice(1))];
+  function ending(g){
+    const plural=g.length>1&&g.at(-1)==='kʰ',n=plural?g.slice(0,-1):g,t=plural?['kʰ']:[];
+    if(n.length<2||n.length===2&&closes(...n))return g;
+    return closes(n[0],n[1])?[n[0],n[1],'ə',...n.slice(2),...t]:[n[0],'ə',...n.slice(1),...t];
+  }
+  function armenian(word,dictionary){
+    const all=word.trim().toLowerCase().normalize('NFC').replace(/[-՞՜]/g,''),w=all.replace(/[\u0301՛]/g,'');
+    if(!w)fail('Type a word');
+    const at=dictionary?dictionary.text.indexOf('\n'+w+' '):-1;
+    const found=at<0?[armenianSounds(w)]:dictionary.text.slice(at+w.length+2,dictionary.text.indexOf('\n',at+1)).split(' ').map(t=>{
+      const sounds=[];let stress=-1;
+      for(let r=t;r;){const s=ARMENIAN_SOUNDS.find(s=>r.startsWith(s));if(!s)throw RangeError('Armenian list: '+t);sounds.push(s);r=r.slice(s.length);if(r[0]==='\u0301'){stress=sounds.length-1;r=r.slice(1)}}
+      const v=sounds.map((s,i)=>/^[ɑeəiou]/.test(s)?i:-1).filter(i=>i>=0);return {sounds,stress:stress<0?v.at(-1):stress};
+    });
+    // A typed mark moves the stress. It counts the written vowels.
+    const mark=all.search(/[\u0301՛]/);
+    return [...new Set(found.map(({sounds,stress})=>{
+      if(mark>=0){const n=(all.slice(0,mark).replace(/ու/g,'U').match(/[աեէիոօUև]/g)??[]).length,full=sounds.map((s,i)=>/^[ɑeiou]/.test(s)?i:-1).filter(i=>i>=0);if(!n)fail('The mark of stress goes after a vowel');stress=full[Math.min(n,full.length)-1]}
+      if(stress===undefined)fail('This word has no vowel');
+      return write(syllables(sounds.map((s,i)=>({s,...(i===stress&&{stress:1})})),'hy'));
+    }))];
+  }
+  const ARMENIAN_SOUNDS=[...new Set([...Object.values(ARMENIAN),'u','ŋ'])].sort((a,b)=>b.length-a.length);
   // --- Kabardian ------------------------------------------------------------------------------------------------
   // Standard Cyrillic spelling, read with the sounds of Kabardian in Turkey (Gordon & Applebaum 2006). See docs/text.md.
   const CIRCASSIAN={'кхъу':'qʷʰ','кхъ':'qʰ','къу':'qʷʼ','къ':'qʼ','кӏу':'kʷʼ','кӏ':'kʲʼ','ку':'kʷʰ','к':'kʰ','гъу':'ʁʷ','гъ':'ʁ','гу':'ɣʷ','г':'ʝ','хъу':'χʷ','хъ':'χ','хь':'ħ','ху':'xʷ','х':'ç','лъ':'ɬ','лӏ':'ɬʼ','л':'l',
@@ -2155,6 +2219,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {kabardian,nungon,tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {armenian,armenianSounds,kabardian,nungon,tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

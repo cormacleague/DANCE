@@ -91,6 +91,7 @@ jobs:
       - run: node tests/hadza.cjs
       - run: node tests/tagalog.cjs
       - run: node tests/nungon.cjs
+      - run: node tests/armenian.cjs
       - run: node tests/kabardian.cjs
       - run: node tests/vietnamese.cjs
       - run: node tests/creak.cjs

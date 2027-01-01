@@ -136,6 +136,8 @@ const languages={
   fi:{name:'Finnish',from:'from Finnish spelling.',look:w=>Pronounce.finnish(w)},
   et:{name:'Estonian',from:'from Estonian spelling.',look:w=>Pronounce.estonian(w)},
   kbd:{name:'Kabardian',from:'from Cyrillic spelling, with the sounds of Kabardian in Turkey. Type ӏ as it is, or as I, 1, or |. An accent shows stress where you want to choose it.',look:w=>Pronounce.kabardian(w)},
+  hy:{name:'Armenian',from:'from Armenian spelling, in the pronunciation of Yerevan, with exceptions from Wiktionary.',
+    file:'../text/armenian.js?v=auto',optional:true,words:()=>typeof ArmenianWords==='undefined'?null:ArmenianWords,look:(w,d)=>Pronounce.armenian(w,d)},
   yuw:{name:'Nungon',from:'from Nungon spelling, as in the village of Towet. An accent shows stress where you want to choose it.',look:w=>Pronounce.nungon(w)},
   nv:{name:'Navajo',from:'from Navajo (Diné Bizaad) spelling.',look:w=>Pronounce.navajo(w)},
   ka:{name:'Georgian',from:'from Georgian spelling.',look:w=>Pronounce.georgian(w)},
