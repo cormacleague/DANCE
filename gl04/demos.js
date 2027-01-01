@@ -18,6 +18,13 @@ const Demos={
     ['vin','Wine','It means “wine.” Its nasal vowel is [ɛ̃]. Compare *vent* and *vont*.'],
     ['vent','Wind','It means “wind.” Its nasal vowel is [ɑ̃], and the t is silent. Compare *vin* and *vont*.'],
     ['vont','They go','It means “(they) go.” Its nasal vowel is [ɔ̃], with rounded lips. Compare *vin* and *vent*.']],
+  da:[
+    ['rødgrød','Berry pudding','It means “berry pudding.” *Rødgrød med fløde* is a well-known test for foreigners. Each *d* is soft, [ð̞]: the tongue comes near the teeth and never closes.'],
+    ['hun','She','It means “she.” Compare *hund*, which has the same sounds and stød.'],
+    ['hund','Dog','It means “dog.” The *d* is silent. The word differs from *hun* only in its stød, a short creak of the voice, marked ˀ.'],
+    ['læser','Reader','It means “reader,” and has no stød. Compare the verb.','ˈlɛː.sɐ'],
+    ['læser','Reads','It means “reads.” It is spelled like “reader,” but its vowel has stød.','ˈlɛːˀ.sɐ'],
+    ['tak','Thanks','It means “thanks.” The *t* ends in a hiss, [tˢ]. The *k* has no breath here, so it is [ɡ̊].']],
   de:[
     ['Apfelstrudel','Big clusters','The sound [p͡f], a syllable that begins with three consonants, [ʃtʁ], and a long [uː] next to short vowels.'],
     ['ich','Front ch','It means “I.” After a front vowel, ch is [ç], made at the palate. Compare *Buch*.'],

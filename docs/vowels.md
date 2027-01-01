@@ -126,6 +126,31 @@ Five more postures serve Japanese [typed words](text.md). They are not on the ch
 
 This is a fit, not a prediction. Many postures give the same two resonances. The lips of /ɯ/ are nearly neutral, which is *ours*.
 
+## Danish vowels
+
+Twenty-two postures serve Danish [typed words](text.md). They are not on the chart. We fitted them to the means of eight men saying words with long and short vowels (Fischer-Jørgensen [1972](https://tidsskrift.dk/ARIPUC/article/view/130908), table on page 52).
+
+| Vowel | Reference F1, F2 | Model | | Vowel | Reference F1, F2 | Model |
+| --- | --- | --- | --- | --- | --- | --- |
+| iː | 219, 2169 | 227, 2250 | | i | 239, 2208 | 237, 2190 |
+| eː | 286, 2231 | 286, 2232 | | e | 295, 2200 | 294, 2205 |
+| ɛː | 373, 2099 | 374, 2096 | | ɛ | 386, 2007 | 386, 2008 |
+| æː | 598, 1831 | 597, 1830 | | a | 734, 1594 | 734, 1594 |
+| ɑː | 750, 1185 | 750, 1185 | | yː | 240, 1903 | 240, 1911 |
+| y | 256, 1756 | 257, 1755 | | øː | 283, 1694 | 282, 1695 |
+| ø | 303, 1594 | 303, 1594 | | œː | 384, 1563 | 384, 1565 |
+| œ | 403, 1556 | 403, 1555 | | uː | 254, 781 | 254, 781 |
+| u | 273, 819 | 273, 821 | | oː | 308, 659 | 308, 659 |
+| ɔː | 376, 912 | 376, 912 | | ɔ | 399, 969 | 399, 970 |
+| ʌ | 588, 1126 | 588, 1126 | | ɒː | 540, 900 (*ours*) | 540, 899 |
+
+These are fits, not predictions. The largest miss is [iː], 4% in both. Danish has many vowels close together at the front: [i e ɛ] and [y ø œ] each span less than 170 Hz in F1.
+
+- Her short /o/ and /ɔ/ are the vowels now written [ɔ] and [ʌ], as in *ost* and *konge*.
+- She gives no short [ɑ], [o], or [ɒ]. They use the postures of the long ones. She gives no [ɒː] at all, as in *år*, so that value is *ours*.
+- [ə] and [ɐ] use the postures of the chart.
+- Danish *r* changes the vowels beside it. That is here only as far as the lexicon writes a different vowel.
+
 ## German vowels
 
 Sixteen postures serve German [typed words](text.md). They are not on the chart. We fitted them to the medians of Pätzold & Simpson ([1997](https://www.ipds.uni-kiel.de/kjk/pub_exx/aipuk32/mpas.pdf), Table 2b, table read), from twelve recordings of men reading sentences and stories.
