@@ -96,6 +96,7 @@ jobs:
       - run: node tests/sources.cjs
       - run: node tests/prosody.cjs
       - run: node tests/mixes.cjs
+      - run: node tests/east.cjs
   pages:
     runs-on: ubuntu-latest
     timeout-minutes: 15

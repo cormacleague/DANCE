@@ -30,9 +30,9 @@ assert.deepEqual(F.plan({lang:'en',words:F.EXAMPLES.en[1].words,sounds:F.EXAMPLE
 for(const lang of ['en','es','fr','ko'])for(const more of [{},{focus:1},{breaks:undefined}]){
   const d=lens(of(lang,0,{prosody:'even',...more}));for(const x of d)near(x,d[0],1,lang+' even');
   if(lang==='ko')continue;const p=of(lang,0,{prosody:'beats',...more}),starts=p.heavy.flatMap((x,k)=>x?[k]:[]),at=[...starts.map(k=>p.starts[k]),p.starts.at(-1)],gaps=at.slice(1).map((t,i)=>t-at[i]);for(const g of gaps)near(g,gaps[0],1,lang+' beats')}
-// Every allowed pair runs, and Korean words refuse prosody that needs stress.
+// Every allowed pair runs. Korean words refuse prosody that needs stress, and Japanese and Chinese words keep their own pitch.
 {let pairs=0;for(const lang of Object.keys(F.EXAMPLES))for(const prosody of Object.keys(F.PROSODY)){const make=()=>of(lang,1,{prosody,breaks:undefined});
-  if(!F.allowed(lang,prosody)){assert.throws(make,/needs stressed/);continue}pairs++;const p=make(),h=hear(p);p.ipa.forEach((s,k)=>assert(h.top(k)>-99,lang+prosody+s))}assert.equal(pairs,21)}
+  if(!F.allowed(lang,prosody)){assert.throws(make,/needs (stressed|words with)|Pitch is part of/);continue}pairs++;const p=make(),h=hear(p);p.ipa.forEach((s,k)=>assert(h.top(k)>-99,lang+prosody+s))}assert.equal(pairs,25)}
 // Typed words.
 {const C=require('../text/cmudict.js');assert.deepEqual(F.sounds(['The','cat'],'en',C)[0],'ðə');assert.throws(()=>F.sounds(['xqzt'],'en',C),/not in/);assert.throws(()=>F.sounds(['cat'],'en'),RangeError);assert.deepEqual(F.sounds(['mañana'],'es'),['maˈɲa.na']);
   assert.deepEqual(F.split('¿Vienes mañana?').words,['Vienes','mañana']);assert.deepEqual(of('es',0).ipa.slice(3,4),['ð̞e'])}
