@@ -25,6 +25,15 @@ The same version makes the same clips, so sound is not kept here. The manifest h
 - **赤い花** is one small phrase. With a boundary between the words the planner stops with an error, because 花 has no fall in pitch here.
 - **Pauses in the reel** are counted from sound to sound. Silence at the ends of clips is cut first.
 
+## Since then
+
+The two lost sounds were fixed the same day, in the plan, so in every voice. `baseline.json` and the table below show how it was before.
+
+- **X2.** A click raises the jaw, which carried the lips of a rounded vowel shut. The lips now keep the opening of that vowel, as in the consonant chart. The click is 16 dB below the vowel, not 46. This was so in every click before [ɔ] and [u] in isiXhosa, and before [u] in Hadza.
+- **X4.** The nose now shuts as the ejective forms. The pressure before the release is 21 cm H₂O, not 0. This was so for every nasal before an ejective in isiXhosa, Hadza, K'iche' and Georgian.
+
+The other 64 clips did not change. Still open: after a nasal, plain [t] and [k] in English, German, Spanish and others are also released with the nose a little open, so their bursts are weaker than they should be.
+
 ## What the measurements show
 
 Faults to look at first. None of them is a matter of taste, and the first three come from the plan, so the other voices have them too.

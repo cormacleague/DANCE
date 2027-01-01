@@ -759,7 +759,12 @@ const WordPlan=(()=>{
     poses.forEach((n,i)=>{
       const from=when.get(n),to=i+1<poses.length?when.get(poses[i+1])+20:total;
       const {posture,nasal,quiet}=vowelFor(lang==='de'&&n.role==='glide'&&n.sound==='ɪ'&&syllables[n.syllable].nucleus[0]==='ɔ'?'ʏ':n.like??n.sound,lang,n.role==='vowel'&&!!syllables[n.syllable].long,n.deep||[...syllables[n.syllable].onset,...syllables[n.syllable].coda].some(s=>s.endsWith('ˤ')),syllables.length>1?syllables[n.syllable]:{...syllables[n.syllable],alone:true}),hurry=weak(syllables[n.syllable]),short=SHORT[lang];
-      n.gestures=L.pose(++pose,hurry?L.reduce(posture,V.find('ə').posture,short):posture,0,to-from);n.long=to-from;
+      const own=hurry?L.reduce(posture,V.find('ə').posture,short):posture;n.gestures=L.pose(++pose,own,0,to-from);n.long=to-from;
+      // A click raises the jaw. The lips of a rounded vowel then open by as much, or the click would sound behind closed lips.
+      if(n.role==='vowel'&&own.extension>0)for(const c of held)if(c.syllable===n.syllable&&c.role==='onset'&&isClick(c.sound)){
+        const jaw=c.gestures.find(g=>g.task===L.taskOf('jaw'));
+        c.gestures.push({...jaw,id:jaw.id.replace(/jaw$/,'lip'),task:L.taskOf('lip'),target:L.toPart('lip',L.keepLips(own))});
+      }
       if(blocky&&posture.tip){
         // The raised tip of ɻ̩ and ɹ̩ is let go as the next consonant starts, or both together would close the airway (ours).
         const next=Math.min(...held.map(c=>when.get(c)-from).filter(t=>t>60)),tip=n.gestures.find(g=>g.task==='P_tip');
@@ -778,6 +783,13 @@ const WordPlan=(()=>{
         n.gestures.push({...single('nose'+(n.syllable+1)+(n.role==='glide'?'g':'v'),'NAS',10,open,Math.max(open+40,shut-from))});
       }
     });
+    // An ejective after a nasal needs a shut nose, or no pressure could build. So the nose shuts as the ejective forms, as fast as in [ᵑkʼ].
+    for(const n of held)if(isNasal(n.sound)&&!START.test(n.sound)){
+      const open=nodes.find(o=>o.id==='N'+n.id.slice(1)),next=held.filter(c=>when.get(c)>when.get(n)).sort((a,b)=>when.get(a)-when.get(b))[0];
+      if(!open||!next||!next.sound.endsWith('ʼ')||START.test(next.sound))continue;
+      const at=when.get(next)-when.get(open),g=open.gestures[0];if(at>=g.off+50)continue;
+      open.gestures=[{...g,off:Math.min(g.off,at)},{...single(g.id+'_shut','NAS',-1,Math.min(g.off,at),at+next.long),omega:90}];
+    }
     const root=n=>nodes.find(v=>v.id==='V'+(n.syllable+1));
     const tones=nodes.filter(n=>n.role==='tone').sort((a,b)=>when.get(a)-when.get(b));
     // Chinese and Japanese pitch in a phrase moves faster by as much as the syllables are shorter, so that they keep their shape (ours).

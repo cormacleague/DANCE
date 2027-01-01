@@ -22,4 +22,7 @@ const span=id=>{const {can}=made[id].parts[0].air;return can.lastIndexOf(can.fin
 near(span('A2')/span('A1'),.8,.03,'slow');near(span('A2')/span('A3'),1.25,.04,'fast');
 // 5. Four clicks, in this order.
 assert.deepEqual(made.T3.parts.flatMap(o=>(o.air.clicks??[]).map(c=>c.symbol)),['ǃ','ǀ','ǁ','ǃ']);
+// 6. The page lists the reel as it stands in the score.
+const page=require('node:fs').readFileSync(X.top+'/voices/index.html','utf8'),list=[...page.matchAll(/<li value="(\d+)" data-id="(\w+)" data-lang="(\w+)">.*?<span class="ipa">\[(.*?)\]<\/span>/g)].map(m=>m.slice(1,5).join(' '));
+assert.deepEqual(list,rows.filter(r=>r.reel!=='-').sort((a,b)=>a.reel-b.reel).map(r=>[+r.reel,r.id,r.lang,r.ipa_words].join(' ')));
 console.log('PASS '+rows.length+' rows plan. /i/ of League '+short.voiced+' and '+long.voiced+' ms. Rates, and four clicks in T3.');

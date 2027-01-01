@@ -57,7 +57,7 @@ with sync_playwright() as pw:
             assert page.locator('.lab-bar').inner_text().split('\n') == ['DANCE'], (name, width)
             # Pages with a player have the voice button there, and no other choice of voice.
             assert page.get_by_role('button', name='Voice: Pink Trombone').count() == (name in PLAYERS), (name, width)
-            assert page.locator('[value=vtl]').count() == (name in PLAYERS), (name, width)
+            assert page.locator('.voices [value=vtl]').count() == (name in PLAYERS), (name, width)
             expect(page.locator('.lab-home')).to_be_hidden()
             assert not page.locator('.signature').count() or page.locator('.signature').is_hidden(), (name, width)
             expect(links.first).to_be_hidden()

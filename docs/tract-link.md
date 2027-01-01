@@ -100,6 +100,8 @@ The times in 1 and 2 are for Zulu, a close relative of Xhosa (Thomas-Vilakati [2
 
 A voiced, nasal, breathy, or ejective click is the same movement with other gestures of the nose and the vocal folds.
 
+The raised jaw would close the lips of a rounded vowel, and the click would sound behind them. So the lips then move to keep the opening that the vowel has with its own jaw, as in the consonant chart. This is *ours*. In the same way, the nose shuts at once when an ejective follows a nasal, as in *amkela*, because pressure cannot build while it is open.
+
 ## Editing the score
 
 The page turns the word's coupling graph into a score, and edits change that score. Drag a gesture to move it, or drag its right edge to resize it. Both snap to 5 ms. The arrow keys move the selected gesture by 5 ms, and Shift with an arrow key resizes it. Target and stiffness are typed in. Every edit runs the full engine again, so blending and jaw sharing apply as they do in the original word.
