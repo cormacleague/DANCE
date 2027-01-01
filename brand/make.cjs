@@ -120,7 +120,8 @@ function pavane({move=false,bowl:round=8,stem=10,thin=2.6,bold=8,dot=6,clear=0}=
   return '<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+halves(-1)+
     (move?`<path d="${bowl}" ${stroke('wall',8)}><animate id="pavaneTurn" attributeName="stroke-opacity" begin="indefinite" dur="${DUR}" values="1;1"/>${steps('d',[bowl,flat,flat])}${steps('stroke-width',[8,9,9])}</path>`:`${clear?`<path d="M${X} ${END}L${X} ${Y}${bowl}" ${stroke('paper',stem+2*clear)}/>`:''}<path d="${bowl}" ${stroke('wall',round)}/>`)+
     el('path','stroke="var(--logo-wall)"',{d:[`M${X} ${Y}L${X} ${END}`,'M44 92L68 92','M44 92L68 92'],'stroke-width':[stem,9,9]})+
-    halves(1)+'</g>'+disc(dot+2.6,'paper')+disc(dot,'dot');
+    // The dot sits on the P, and the front of the rings goes over both.
+    disc(dot+2.6,'paper')+disc(dot,'dot')+halves(1)+'</g>';
 }
 const SMALL={bowl:9.5,stem:13.5,thin:2.2,bold:6,dot:7.5,clear:2};
 // One symbol for each area, in the manner of the small tract: a heavy blue structure, thin amber traces, one bold red part.
