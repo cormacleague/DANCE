@@ -67,6 +67,14 @@ function say(o,speaker,options){const t=performance.now(),pcm=C.render(C.moving(
   const x=T.held(G.shape(G.neutral),201,135);assert.deepEqual(C.render(x),C.render(x),'the same input gives the same sound');
   target('9',spent/length<.5,`takes ${(spent/length).toFixed(2)} of the length of the sound`);
   for(const bad of [{...x,hz:20},{...x,areas:[x.areas[0]]},{...x,port:[1]}])assert.throws(()=>C.render(bad),RangeError);
+  // Not a target, since it was added after the results: where the sound of each click is strongest, in the 10 ms from 1 ms before
+  // the release, over 12 seeds. Hadza speakers: 2 kHz for [ǃ], 6 kHz for [ǀ], 4 to 5 kHz for [ǁ]. See the notes.
+  for(const c of ['ǀ','ǃ','ǁ'])for(const s of ['male','female']){
+    const o=open('a.k͡'+c+'a','xh'),at=Math.round((o.air.clicks[0].ms-1)*44.1),p=new Float64Array(240);
+    for(let k=0;k<12;k++){const {pcm}=say(o,s,{seed:100+7*k});for(let j=4;j<240;j++){const w=2*Math.PI*j*50/44100;let re=0,im=0;for(let i=0;i<441;i++){const h=(.54-.46*Math.cos(2*Math.PI*i/440))*pcm[at+i];re+=h*Math.cos(w*i);im+=h*Math.sin(w*i)}p[j]+=re*re+im*im}}
+    const top=(a,b)=>{let m=a;for(let j=a;j<b;j++)if(p[j]>p[m])m=j;return m},all=top(4,240),up=top(30,240);
+    console.log(`info   ${s} ${c} strongest at ${all*50} Hz, and above 1.5 kHz at ${up*50} Hz (${(10*Math.log10(p[up]/p[all])).toFixed(0)} dB)`);
+  }
   let odd=0;for(const [id,list] of Object.entries(got)){const ok=list.every(x=>x[0]);if(id!=='9'&&ok===MISSED.has(id))odd++;console.log((ok?'met    ':'MISSED ')+id+'\n         '+list.map(([k,w])=>(k?'':'✗ ')+w).join('\n         '))}
   assert.equal(odd,0,'an outcome differs from the notes');
   console.log('PASS coupled voice: outcomes as written in docs/coupled.md');

@@ -22,7 +22,7 @@ One calculation runs from the lungs to the air outside the lips. Pressure, flow,
 | Lips and nostrils | A resistance beside a mass, 128ρc/9π² and 8ρr/3π | Titze et al. 2014, after Flanagan |
 | Nose and sinuses | The measurements already in `audio/engine.js` | Dang & Honda |
 
-Ejectives get the change of volume from the score, and clicks get the size of their pocket. No pressure is ever set.
+For an ejective, the score gives a change of volume, and the pressure follows. **For a click, the score gives a pressure**, and the pocket is enlarged by the volume that would reach it if sealed. So the pressure in the pocket is largely built in. Only the release follows from the physics: the pop, the air that rushes in and its hiss. The pressure asked for starts from −120 cm H₂O, which is DANCE's own choice ([consonants](consonants.md)), not a measurement.
 
 ## Two speakers
 
@@ -75,7 +75,7 @@ This covers fixed shapes without the nose. Moving shapes and the joint with the 
 | 3 Silent closure, voicing | Met. Voicing restarts 5 to 6 ms after AIR/1 |
 | 4 [s] | Met |
 | 5 Ejective | Met. 19.2 cm H₂O against 17.8 |
-| 6 Clicks | Met. −88 to −99 cm H₂O |
+| 6 Clicks | Met. The pressure, −88 to −99 cm H₂O, is largely built in and is weak evidence. **The sound does not match speakers**, see below |
 | 7 Losses in women | **Missed.** 41 Hz for the first resonance against 70 ± 25. The other two are met |
 | 8 Two speakers | Met. Resonances 9% higher. Alternating flow 281 and 226 ml/s |
 | Speed | About a third of the length of the sound on one machine, once the code is warm. The first sound takes about as long as it lasts |
@@ -92,6 +92,29 @@ This covers fixed shapes without the nose. Moving shapes and the joint with the 
 - **Click hiss** is an average over 12 noise seeds. With a single seed, the hiss of [ǃ] can cancel part of the pop and miss.
 - **The give of the walls** is that of the space behind the first closure, as in AIR/1. When it was spread over the whole tract, the ejective reached 22 cm H₂O and missed. This change was made after seeing that result.
 - The burst of the ejective is 3 dB above the vowel. That passes, but it may be too strong. No published level was used.
+
+## Against speakers
+
+Added on 31 December 2026, after the results above. These are not targets. The papers were read as automatic summaries.
+
+| | Speakers | Model |
+| --- | --- | --- |
+| Strongest frequency of [ǀ], 10 ms at the release | About 6 kHz, Hadza, 4 speakers ([ICPhS 2023, paper 916](https://guarant.cz/icphs2023/916.pdf)) | **700 Hz.** Above 1.5 kHz it is over 30 dB weaker |
+| The same for [ǃ] | About 2 kHz | **1000 to 1050 Hz** |
+| The same for [ǁ] | 4 to 5 kHz | **250 to 300 Hz** |
+| Peak pressure of ejectives, three places | 31.3 and 26.1 cm H₂O, two phoneticians ([Solé 2023](https://guarant.cz/icphs2023/391.pdf)) | 19.2, [tʼ] |
+| Pressure of [pʼ] | Up to 8.3 hPa above a lung pressure of about 9.4 hPa, one Amharic speaker ([Demolin 2020](https://issp2020.yale.edu/S08/demolin_08_16_172_abstract.pdf)) | Not run |
+
+So the clicks are far too dull. Target 6d passed because it took a mean from 1 to 12 kHz, which leaves out where most of the energy is. The order of [ǀ] and [ǃ] is right only above 1 kHz. Our window starts 1 ms before the release, and theirs may be placed differently.
+
+We found no open source with pressures measured in the pocket of a click. Thomas-Vilakati (2010) measured them in Zulu. We have not read that book.
+
+## Earlier work
+
+This is not the first model of its kind.
+
+- [Boersma 1995](https://www.fon.hum.uva.nl/paul/papers/boersma_icphs1995.pdf) solved lungs, folds, tract and walls together, and made a bilabial click from **muscle activity**, with no pressure given. It reached −1500 Pa, about −15 cm H₂O. Seven listeners heard a click. His [1998 book](https://www.fon.hum.uva.nl/paul/diss/ch5/) also simulates ejectives and has a section on clicks. We have not read those sections. The model is in Praat.
+- [Moisik & Dediu 2017](https://doi.org/10.1093/jole/lzx004) simulated the muscles and movement of a click in three dimensions, without air pressure or sound.
 
 ## Limits
 
