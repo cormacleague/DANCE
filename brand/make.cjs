@@ -186,6 +186,8 @@ if(require.main===module){
   // The voice button. Pink Trombone and VocalTractLab share the spindle, and audio/switch.css gives it their colors.
   between('audio/switch.js','/*marks*/','/*end*/',`{spindle:'<svg class="symbol" viewBox="${YBOX}" aria-hidden="true">${spindle()}</svg>',\n    pavane:'<svg class="symbol" viewBox="${YBOX}" aria-hidden="true">${pavane(SMALL)}</svg>'}`);
   between('nav.js','/*logo*/','/*end*/',"'"+mark+"'");
+  between('embed/index.html','<!--logo-->','<!--end-->',mark);
+  between('embed/index.html','<!--pavane-->','<!--end-->',`<svg class="symbol" viewBox="${YBOX}" aria-hidden="true">${pavane(SMALL)}</svg>`);
   between('index.html','<!--logo-->','<!--end-->',large);
   between('nav.js','/*settling*/','/*end*/',"'"+picture.replace('<svg','<svg class="settling"')+"'");
   between('index.html','<!--tongue-->','<!--end-->',`<svg viewBox="${TBOX}" aria-hidden="true">${tongue({move:true})}</svg>`);

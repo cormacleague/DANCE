@@ -54,4 +54,4 @@ For its chart, add everyday words to `WORDS` in `charts/build.cjs` and run it. `
 
 ## The globe
 
-It is drawn as if seen from far away (an orthographic projection), without a library. Where land passes behind the globe, its shape is closed along the edge. The test asks for land or sea at 19 known places, seen from many sides.
+It is drawn as if seen from far away (an orthographic projection), without a library, by `languages/globe.js` and `languages/view.js`. The [page for blogs](embedding.md) uses the same two. Where land passes behind the globe, its shape is closed along the edge. The test asks for land or sea at 19 known places, seen from many sides.
