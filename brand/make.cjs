@@ -107,16 +107,13 @@ function pavane({move=false}={}){
   const late=(name,v)=>`<animate attributeName="${name}" begin="pavaneTurn.begin" dur="${DUR}" keyTimes="0;.05;.94;1" values="${v};0;0;${v}"/>`;
   const el=(tag,still,states,more='')=>`<${tag} ${still}${Object.entries(states).map(([n,v])=>` ${n}="${v[0]}"`).join('')}`+(move?`>${Object.entries(states).map(([n,v])=>steps(n,v)).join('')}${more}</${tag}>`:'/>');
   const stroke=(c,w)=>`stroke="var(--logo-${c})" stroke-width="${w}"`;
-  // At rest the top ring lies on the one below it, to leave the bowl clear.
-  const thin=[[1,1,78],[2,2,64],[4,4,36],[5,4,22]].map(([i,rest,y])=>el('ellipse',`cx="56" ${stroke('dot',2.6)}`,{cy:[MID+(3-rest)*13,y,y],rx:[F(swing[rest]),F(swing[i]),12],ry:[F(swing[rest]*Q),F(swing[i]*.27),1.5]})).join('');
+  const thin=[[1,78],[2,64],[4,36],[5,22]].map(([i,y])=>el('ellipse',`cx="56" ${stroke('dot',2.6)}`,{cy:[MID+(3-i)*13,y,y],rx:[F(swing[i]),F(swing[i]),12],ry:[F(swing[i]*Q),F(swing[i]*.27),1.5]})).join('');
   const red=s=>el('path',stroke('tongue',8),{d:[half(MID,r,r*Q,s),half(50,r,r*.27,s),half(50,12,1.5,s)]});
-  const at=x=>F(MID+r*Q*Math.sqrt(1-((x-56)/r)**2)), a=-.72, dx=F(B+R*Math.cos(a)), dy=F(Y+R+R*Math.sin(a));
+  const a=-.72, dx=F(B+R*Math.cos(a)), dy=F(Y+R+R*Math.sin(a));
   const disc=(v,c)=>`<circle cx="${dx}" cy="${dy}" r="${v}" fill="var(--logo-${c})"${move?`>${late('r',v)}</circle>`:'/>'}`;
   return '<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+thin+red(-1)+
     (move?`<path d="${bowl}" ${stroke('wall',9)}><animate id="pavaneTurn" attributeName="stroke-opacity" begin="indefinite" dur="${DUR}" values="1;1"/>${steps('d',[bowl,flat,flat])}</path>`:`<path d="${bowl}" ${stroke('wall',9)}/>`)+
     el('path','stroke="var(--logo-wall)"',{d:[`M${X} ${Y}L${X} ${END}`,'M44 92L68 92','M44 92L68 92'],'stroke-width':[12,9,9]})+
-    // A clear gap where the ring passes in front of the stem.
-    `<path d="M${X-6.5} ${at(X-6)}L${X+6.5} ${at(X+6)}" stroke-linecap="butt" ${stroke('paper',13)}${move?`>${late('stroke-width',13)}</path>`:'/>'}`+
     red(1)+'</g>'+disc(10.5,'paper')+disc(7.5,'dot');
 }
 // One symbol for each area, in the manner of the small tract: a heavy blue structure, thin amber traces, one bold red part.
