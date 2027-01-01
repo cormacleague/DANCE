@@ -1,6 +1,6 @@
 'use strict';
 // From spelling to IPA with syllables, for one word. Rules, sources and limits: docs/text.md
-// General American English comes from the CMU dictionary, French from Lexique, German from Wiktionary, and Danish from the lexicon of NST. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul, Brazilian Portuguese, Italian, Polish, Georgian, Kazakh, Pitjantjatjara, Hadza, Turkish, Finnish, Navajo, Quechua, Māori, Hawaiian, Hindi, Vietnamese, Tagalog, Greenlandic, Yoruba, Tashlhiyt, Swahili and Xhosa come from spelling rules, with word lists for what spelling hides.
+// General American English comes from the CMU dictionary, French from Lexique, German from Wiktionary, and Danish from the lexicon of NST. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul, Brazilian Portuguese, Italian, Polish, Georgian, Kazakh, Pitjantjatjara, Hadza, Turkish, Finnish, Navajo, Quechua, Māori, Hawaiian, Hindi, Vietnamese, Tagalog, Nungon, Greenlandic, Yoruba, Tashlhiyt, Swahili and Xhosa come from spelling rules, with word lists for what spelling hides.
 const Pronounce=(()=>{
   const fail=m=>{throw new RangeError(m)};
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
@@ -66,6 +66,8 @@ const Pronounce=(()=>{
     if(lang==='moh')return s.length<2||/^[hʔ]$/.test(s[0])===false&&(s.length===2&&/^[jw]$/.test(s[1])||s[0]==='n'&&/^(h|ɾ|hɾ)$/.test(s.slice(1).join('')));
     // Danish: one consonant, or s, a stop and a glide or l or ʁ, in any part. Not ð ŋ, nor anything with stød.
     if(lang==='da')return !list.length||/^(s|ɕ|[bd]\u0325|ɡ\u030a|[pk]ʰ|tˢ|[fvhmnljʁwtɡkbdp])?([bd]\u0325|ɡ\u030a|[mnv])?[lʁjvn]?$/.test(list.join('').normalize('NFD'))&&list.join('')!=='ŋ'&&(list.length<2||!/^[lʁjw]/.test(list[0]))&&list.every((c,i)=>!i||c!==list[i-1]);
+    // Nungon: one consonant. Only words that imitate a sound begin with k or b and ɾ.
+    if(lang==='yuw')return s.length<2||s.length===2&&!more&&/^(kʰ|b)$/.test(list[0])&&s[1]==='ɾ';
     if(lang==='kk'||lang==='pjt'||lang==='hts')return s.length<2;
     if(lang==='fr')s=s.map(c=>c==='χ'?'ʁ':c);
     if(lang==='el'&&s.length>1){
@@ -116,9 +118,9 @@ const Pronounce=(()=>{
         if(run.length>3)fail('A tone has at most three letters');
         tones[pieces.length-1]=[...run].map(l=>LETTERS.indexOf(l)+1);s=s.slice(all.length);if(s&&s[0]!=='.'){pieces.push([]);stress.push(0)}continue;
       }
-      const own=(lang==='zh'?[...hums,'ɚ']:lang==='ko'?seoul:lang==='th'?siam:lang==='vi'?viet:lang==='id'||lang==='tl'?java:lang==='da'?danes:[]).find(c=>s.startsWith(c.normalize('NFD')));
+      const own=(lang==='zh'?[...hums,'ɚ']:lang==='ko'?seoul:lang==='th'||lang==='yuw'?siam:lang==='vi'?viet:lang==='id'||lang==='tl'?java:lang==='da'?danes:[]).find(c=>s.startsWith(c.normalize('NFD')));
       const c=own??hummed(s)??consonants.find(c=>s.startsWith(c.normalize('NFD')))??vowels.find(v=>s.startsWith(v));
-      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|da|tr|fi|ar|it|nv|mi|haw|hi|xh|th|vi|moh|kl|pjt|hts)$/.test(lang)?'The mark ː goes after a vowel':lang==='ru'?'Russian has one long consonant, ɕː. Write others twice':'Length marks work only in Arabic, Danish, German, Greenlandic, Hadza, Italian, Hawaiian, Hindi, Māori, Mohawk, Navajo, Turkish, Finnish, Estonian, Thai, Vietnamese, Xhosa, and Japanese for now, and pitch marks only in Japanese');
+      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|da|tr|fi|ar|it|nv|mi|haw|hi|xh|th|vi|moh|kl|pjt|hts|yuw)$/.test(lang)?'The mark ː goes after a vowel':lang==='ru'?'Russian has one long consonant, ɕː. Write others twice':'Length marks work only in Arabic, Danish, German, Greenlandic, Hadza, Italian, Hawaiian, Hindi, Māori, Mohawk, Navajo, Nungon, Turkish, Finnish, Estonian, Thai, Vietnamese, Xhosa, and Japanese for now, and pitch marks only in Japanese');
       if(c==='ɰ̃'.normalize('NFC')&&lang!=='ja')fail('No gestures yet for “ɰ̃” outside Japanese');
       if(!c)fail('No gestures yet for “'+s.match(/^.\p{M}*/u)[0]+'”');
       s=s.slice(c.normalize('NFD').length);
@@ -127,7 +129,7 @@ const Pronounce=(()=>{
         let d=DANES[c]??c;if(s[0]===CREAKY){if(!/^([mnŋlʁjwv]|ð\u031e)$/.test(c)||!isVowel(pieces.at(-1).at(-1)?.s??''))fail('Stød, ˀ, goes after a long vowel, a glide, or a voiced consonant that follows its vowel');d+=CREAKY;s=s.slice(1)}
         pieces.at(-1).push({s:d});continue;
       }
-      if(s[0]===TENSE||s[0]===HELD)fail(lang==='ko'?'“'+c+s[0]+'” is not a Korean sound':'Tense consonants work only in Korean for now, and unreleased ones only in Korean, Thai, Vietnamese, Indonesian, and Tagalog');
+      if(s[0]===TENSE||s[0]===HELD)fail(lang==='ko'?'“'+c+s[0]+'” is not a Korean sound':'Tense consonants work only in Korean for now, and unreleased ones only in Korean, Thai, Vietnamese, Indonesian, Tagalog, and Nungon');
       // In Estonian ː after a consonant makes it long between vowels, and ːː overlong. Before a dot, a consonant or the end, ː means overlong.
       if(lang==='et'&&!isVowel(c)&&s[0]===LONG){
         const n=/^ː+/.exec(s)[0].length,last=pieces.at(-1).findLast(t=>isVowel(t.s));s=s.slice(n);
@@ -160,7 +162,7 @@ const Pronounce=(()=>{
         if(s[0]===QUIET){t.s+=QUIET;s=s.slice(1)}
         for(;s[0]===LONG||s[0]===DROP;s=s.slice(1))t[s[0]===LONG?'long':'drop']=true;
       }
-      if(/^(de|da|tr|fi|et|ar|it|mi|haw|hi|xh|th|vi|kl|pjt)$/.test(lang)&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1);if(lang==='et'&&s[0]===LONG){t.over=1;s=s.slice(1)}}
+      if(/^(de|da|tr|fi|et|ar|it|mi|haw|hi|xh|th|vi|kl|pjt|yuw)$/.test(lang)&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1);if(lang==='et'&&s[0]===LONG){t.over=1;s=s.slice(1)}}
       const next=s[0],wavy=isVowel(next??'')&&s[1]===GLIDE&&s[2]===NASAL; // A nasal glide, as in *ão*.
       if(wavy&&isVowel(c)){t.glide=next+NASAL;s=s.slice(3)}
       else if(isVowel(c)&&next&&isVowel(next)&&(!hums.includes(s.slice(0,2)))&&(s[1]===GLIDE||!t.long&&pairs.includes(c+next))){t.glide=next;s=s.slice(s[1]===GLIDE?2:1);if(lang==='et'&&s[0]===LONG){t.over=1;s=s.slice(1)}}
@@ -707,6 +709,56 @@ const Pronounce=(()=>{
       out.push({s});
     });
     const list=syllables(out,'pjt');list[0].stress=1;return [write(list)];
+  }
+  // --- Nungon ---------------------------------------------------------------------------------------------------
+  // The spelling and sounds of Towet village, after Sarvasy 2014. Spelling leaves out the stress, which an accent can show: *óbu*. See docs/text.md.
+  const TOWET={ngg:'ᵑɡ',mb:'ᵐb',nd:'ⁿd',ng:'ŋ',p:'pʰ',t:'tʰ',k:'kʰ',b:'b',d:'d',g:'ɡ',m:'m',n:'n',f:'f',s:'s',h:'h',w:'β',y:'j',r:'ɾ',l:'l'},
+    // Words whose stress the rules would misplace, with the syllable that has it. All are printed with stress in the thesis.
+    LOUD=new Map(Object.entries({ketket:2,akka:2,dogu:2,imu:2,ittu:2,muyu:2,ewek:1,emok:1,omok:1,towet:1,worin:1,yawan:1,nungon:1,inggun:1,gamop:1,hinom:1,yangam:1,awang:1,bangan:1,taman:1,tanman:1,bongon:1,bising:1,ubit:1,'yöröm':1,nogon:1,
+      kondong:2,indin:2,kondok:2,undip:2,onding:2,'imöndim':2,hanggamba:2,hambambi:2,imbange:2,imbogo:2,isuna:2,isunon:3,'orongmök':2,pahamit:2,apmano:2,uyego:2,moano:2,udoni:2,somokoyo:3,sowewerang:4,'yembönggire':2,'söndanggie':2,hesienare:4,dirienare:4,'kurawiöng':4,ibason:3,balus:1,balusi:1,hagimo:1,awango:2,omese:2,oesit:2,oeamna:2,tanmano:1,'sisiyö':3}));
+  function nungon(word){
+    const w=word.trim().toLowerCase().replace(/[!?.]$/,'').normalize('NFD').replace(/o\u0301?\u0308\u0301?/g,m=>m.includes('\u0301')?'ö\u0301':'ö').replace(/=/g,'-').replace(/^-+|-+$/g,'');
+    if(!w)fail('Type a word');
+    const bare=w.replace(/[-\u0301]/g,''),bad=/[^aeioöumnptkbdgfshwyrl]/.exec(bare);if(bad)fail('“'+bad[0]+'” is not a letter of Nungon spelling');
+    // A hyphen before -na, -ya, -no, -o, -ni or -mo marks an ending that draws the stress to the syllable before it.
+    const ending=/^[^-]+-(na|ya|no|o|ni|mo)$/.exec(w.replace(/\u0301/g,'')),V=c=>/^[aeioöu]/.test(c??''),parts=[];
+    // Between the halves of a doubled word a nasal and a stop stay apart, as in *bumbum-ni*.
+    for(let s=w.replace(/^(.{2,}[mn])(?=\1)/,'$1-');s;){
+      if(s[0]==='-'){s=s.slice(1);continue}
+      const m=/^(?:ngg(?=[aeioöu])|mb(?=[aeioöu])|nd(?=[aeioöu])|ng|([aeioöu])(\u0301?)\1?(\u0301?)|[pbtdkgmnfshwyrl])/.exec(s);
+      parts.push({c:m[1]??m[0],...(m[1]&&{v:true,long:m[0].replace(/\u0301/g,'').length>1,...((m[2]||m[3])&&{loud:true})})});s=s.slice(m[0].length);
+    }
+    const out=[],SOUND={e:'ɛ',o:'ɔ','ö':'o'};
+    for(let i=0;i<parts.length;i++){
+      const p=parts[i],was=parts[i-1],next=parts[i+1],t=out.at(-1);
+      if(p.v){
+        if(was?.v){
+          // i after another vowel, and u or ö after a or o, belong to the same syllable. Between any other two vowels a glide is heard, which spelling leaves out.
+          if(!p.long&&!t.glide&&(p.c==='i'||/^[ao]$/.test(was.c)&&/^[uö]$/.test(p.c))){t.glide=SOUND[p.c]??p.c;delete t.long;if(p.loud)t.stress=1;continue}
+          // The word *oe*, woman, is one syllable at the start of a longer word, as in *oesit*, girl.
+          if(i===1&&was.c==='o'&&p.c==='e'&&!p.long&&next){t.glide='i';continue}
+          if(!t.glide)out.push({s:/^[ei]$/.test(was.c)?'j':'w'});
+        }
+        out.push({s:SOUND[p.c]??p.c,...(p.long&&{long:true}),...(p.loud&&{stress:1})});continue;
+      }
+      let s=TOWET[p.c];
+      if(!next?.v){
+        // At the end of a syllable: p t k without a release, or a nasal. Loans can end in s.
+        if(/^[ptk]$/.test(p.c))s=p.c==='k'&&!was&&next?.c==='r'?'kʰ':p.c+HELD;
+        else if(!/^(m|n|ng)$/.test(p.c)&&!(p.c==='s'&&!next)&&!(p.c==='b'&&!was&&next?.c==='r'))fail('“'+p.c+'” needs a vowel after it');
+      }else if(was?.v){
+        // Between vowels g is soft, except beside i.
+        if(p.c==='g'&&was.c!=='i'&&next.c!=='i')s='ɣ';
+      }else if(!was&&p.c==='y'&&next.c==='i')s='ʑ';
+      out.push({s});
+    }
+    const list=syllables(out,'yuw'),n=list.length,big=y=>!!(y.long||y.nucleus[1]);
+    if(list.some(y=>y.stress))return [write(list)];
+    const known=LOUD.get(bare),two=n===2&&list[1].coda.length>0,twin=w.length%2===0&&w.slice(0,w.length/2)===w.slice(w.length/2);
+    // Long vowels and glides draw the stress. Then come the endings above, and other words with hyphens, which are mostly verbs, have it first.
+    const still=/^[^aeioöu]?a(ng|[^aeioöu])?a[^aeioöu]*-/.test(w),late=n===2&&/[aeioöu]-(gu-?ng|nung)$/.test(w);
+    const k=known?known-1:list.some(big)?list.findIndex(big):ending&&n>1?still?0:n-2:late?1:!w.includes('-')&&two&&!twin&&!/^[ᵐⁿ]/.test(list[1].onset[0]??'')?1:0;
+    list[k].stress=1;return [write(list)];
   }
   // --- Hadza ----------------------------------------------------------------------------------------------------
   // Hadza has no agreed spelling. These Latin letters are ours, with c q x for the clicks as in Xhosa. The click letters of the IPA work too.
@@ -2053,6 +2105,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {nungon,tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

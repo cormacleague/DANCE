@@ -194,6 +194,8 @@ const Vowels=(()=>{
   // Tagalog, from the means of three men and three women in running speech, which were published without units (Intlekofer 2012, Appendixes C and D). We turned them
   // into Hz with the i and a of the Indonesian men above as the ruler. o is the vowel of a last syllable, and ɔ one before it. See docs/vowels.md.
   const tagalog=from('Intlekofer 2012, scaled to i and a of van Zanten & van Heuven 1984',[['i',[298,2210],0,8,15,118,0,1,0],['ɛ',[500,1807],4,5,16,118,1,9,0],['a',[748,1363],5,-2,9,76,4,6,0],['o',[465,816],2,1,14,72,10,5,2],['ɔ',[517,867],3,-3,14,75,5,8,1],['u',[359,793],2,-8,16,90,4,8,3]]);
-  return {MODEL,HOLD,tagalog,hadza,pitjantjatjara,kazakh,danish,greenlandic,vietnamese,indonesian,mohawk,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  // Nungon, from the means of two men telling stories (Sarvasy and others 2022, Table 6), which mix long and short vowels. ɛ ɔ o are e o ö in spelling.
+  const nungon=from('Sarvasy et al. 2022, two men telling stories',[['i',[338,2242],0,4,15,122,1,0,0],['ɛ',[444,2038],2,0,16,113,0,2,0],['a',[656,1486],2,-5,6,85,2,5,0],['ɔ',[522,1146],2,6,14,73,4,2,0],['o',[432,927],2,5,14,78,0,3,3],['u',[332,1177],-1,2,9,76,6,1,3]]);
+  return {MODEL,HOLD,nungon,tagalog,hadza,pitjantjatjara,kazakh,danish,greenlandic,vietnamese,indonesian,mohawk,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;
