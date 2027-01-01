@@ -6,7 +6,7 @@ main{height:100%;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr
 header,footer{grid-column:1/-1}header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 footer{display:flex;align-items:end;justify-content:space-between;gap:6px 14px}
 /* The logos are drawn by brand/make.cjs. PAVANE's stands on a tile of her own color, so that it reads on the chosen button too. */
-#home{flex:none;display:block;border-radius:6px}#home svg{display:block;width:27px;height:31px}header h1{flex:1;min-width:0;padding:0}
+#home{flex:none;display:block;border-radius:6px}#home svg{display:block;width:27px;height:31px;margin:0}header h1{flex:1;min-width:0;padding:0}
 #voices button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:34px}#voices .symbol{flex:none;width:29px;height:26px;padding:2px;border-radius:6px;background:var(--voice-soft);--logo-paper:var(--voice-soft)}
 #ways,#voices{display:flex;flex:none}#ways button,#voices button{padding:5px 11px;border-radius:8px 0 0 8px}#ways button+button,#voices button+button{border-radius:0 8px 8px 0;border-left:0}#voices button{padding:3px 9px;font-size:12px}#voices small{font-size:11px;font-weight:400;color:inherit}
 h1{font-size:18px;line-height:1.25;letter-spacing:-.3px;margin:0}p{margin:0}a{color:var(--accent)}
