@@ -132,6 +132,7 @@ This is not the first model of its kind.
 - **Speed in Chrome.** With a pitch that moves, a word could take 5 to 10 seconds, because the browser got stuck in slow code. The work for one sample is now a function of its own, and the same words take about a second or less. Every sample is the same as before.
 - The noise followed v/∛A, a misreading of the formula in Birkholz (2014). It is v³√A. Both levels were fitted again. The ejective burst fell from +3 to −1 dB. In Georgian it is about −11.5 ± 3.1 dB against the vowel that follows (Vicenik 2008, from the review, not read by us), so it is probably still too strong.
 - Targets 5a and 6a are calibration, not prediction. 6d depends on leaving out what is below 1 kHz.
+- Nasal pops. When the lips shut, the model cut off air that was still moving. Now the flow falls as the passage narrows, because momentum is kept. In "mama", the click at the second closure fell from about 100 to 9 times the sound around it, and "nana" and "man" have none left. Widening is left alone. With it, a tract that changes wildly every ms died away more slowly.
 - Still open: the low pop of clicks, energy from moving shapes, the end of the nose, and the closest vowels.
 
 ## Limits
