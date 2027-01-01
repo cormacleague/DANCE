@@ -5,12 +5,12 @@ from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ['Vocal Tract', 'IPA Chart', 'Prosody Studio']
-PLAYERS = ['gl02', 'gl03', 'gl04', 'gl05', 'gl06', 'gl08', 'gl09', 'gl10', 'charts']
+PLAYERS = ['gl02', 'gl03', 'gl04', 'gl05', 'gl06', 'gl08', 'gl09', 'gl10', 'charts', 'feedback']
 EXPERIMENTS = ['gl02', 'gl03', 'gl05', 'gl06', 'gl07']
 CURRENT = {'gl04': 'Vocal Tract', 'gl08': 'IPA Chart', 'gl09': 'IPA Chart', 'charts': 'IPA Chart', 'gl10': 'Prosody Studio',
            'languages': 'Vocal Tract', 'voices': 'Vocal Tract',
            'experiments': 'Experiments', **{e: 'Experiments' for e in EXPERIMENTS}}
-PAGES = ['', *CURRENT, 'scope']
+PAGES = ['', *CURRENT, 'scope', 'feedback']
 THEMES = ['default', 'aqua', 'warm', 'sage', 'earth', 'dark', 'contrast', 'contrast-dark']
 url = lambda p: (ROOT / p / 'index.html').as_uri()
 BAR = '''() => {
@@ -33,6 +33,12 @@ with sync_playwright() as pw:
         marked = [a.inner_text() for a in page.locator('.lab-links a[aria-current]').all() if a.is_visible()]
         assert marked == ([CURRENT[name]] if name in CURRENT else []), (name, marked)
         expect(page.locator('footer #labTheme select')).to_have_count(1)
+        # A small button to feedback in the bottom corner, except where feedback already is.
+        corner = page.locator('.lab-feedback')
+        expect(corner).to_have_count(0 if name in ('', 'feedback') else 1)
+        if corner.count():
+            at = corner.bounding_box()
+            assert at['x']+at['width'] == 1268 and abs(at['y']+at['height']-788) < 1, (name, at)
         # Small pictures everywhere but home, which has them large. The closing one is centered under everything else.
         expect(page.locator('.lab-bar .signature')).to_have_count(1 if name else 0)
         expect(page.locator('.settling')).to_have_count(1 if name else 0)
@@ -52,6 +58,7 @@ with sync_playwright() as pw:
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (name, width)
         for width in [320, 390, 900]:
             page.set_viewport_size({'width': width, 'height': 800})
+            assert not corner.count() or corner.evaluate('e=>getComputedStyle(e).position') == 'static', (name, width)
             assert page.evaluate(BAR)[:4] == [0, 0, width, 47], (name, width)
             # Only DANCE shows, which is the menu button, and the voice on a page with a player.
             assert page.locator('.lab-bar').inner_text().split('\n') == ['DANCE'], (name, width)

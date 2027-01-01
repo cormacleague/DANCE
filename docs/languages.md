@@ -44,6 +44,7 @@ A vowel's card says whether its posture was fitted to speakers of the language o
 
 1. Add a line to `LANGUAGES` in `languages/build.cjs`: the code and name used on the vocal tract page, the Glottocode, and the branch to show.
 2. Run the script on the three files that it names.
+3. Run `node feedback/build.cjs`, so that the [feedback page](feedback.md) has its words.
 
 The globe, tree, card, counts, and text on the page follow from that. `tests/languages.cjs` fails when a language is in the menu of the vocal tract page and not here.
 

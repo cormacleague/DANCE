@@ -35,7 +35,7 @@ function solve(s){
   return {plan,run,air,tune,cells};
 }
 const sound=soundPanel({lab:'GL10',comparison:()=>!plain?'Flat pitch':state.focus!==null?'Without focus':NAME[state.lang]+' prosody',
-  note:'No language user or expert has judged this voice.',
+  note:'<span id="judged"></span>',
   voices(other,hz){const {run,air,tune}=other&&plain?plain:shown;return TractVoice.moving({...run,air},other&&!plain?hz:tune.map(st=>hz*2**(st/12)))},
   flow:other=>(other&&plain?plain:shown).air.flow,frames:other=>(other&&plain?plain:shown).run.frames.map(f=>f.areas),
   melody:other=>other&&!plain?null:(other?plain:shown).tune,seek:t=>{cursor=t;needle()}});
@@ -61,6 +61,7 @@ function controls(){
   get('about').innerHTML=ABOUT[state.prosody]+(own?'':' <span class="mix"><b>A demonstration:</b> '+NAME[state.lang]+' words with '+(strict?'their own melody and strict timing.':Phrases.PROSODY[state.prosody].name+' prosody. It does not model an accent.')+'</span>');
   get('small').textContent=smallOf(state);get('small').parentElement.title=smallOf(state);
 get('sentence').lang=state.lang;
+  const heard=Feedback.judged(FeedbackLog,state.lang,['gl10']);get('judged').innerHTML=heard?heard+'. <a href="../feedback/index.html#log">Read them</a>.':'No language user or expert has judged this voice.';
   const hint=SPELLING[state.lang];get('spelling').hidden=!hint;get('spelling').innerHTML=hint??'';
   get('example').replaceChildren(...L.map((x,i)=>new Option(x.words.join(' '),i)),...(state.example===null?[new Option('Your sentence','own')]:[]));
   get('example').value=state.example??'own';get('kind').value=state.question?'1':'';get('after').value=state.after;
@@ -313,4 +314,26 @@ function moras(){
 }
 let wide=0;
 addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;if(shown)draw();timing()}});
-timing();moras();update(pick('ko',0));
+// What a language user can judge, with an address that brings the sentence back as it was heard.
+get('feedback').append(Feedback.button(()=>{
+  if(!shown||get('status').textContent)throw RangeError('Wait until the sentence is ready');
+  if(state.prosody!==state.lang)throw RangeError('This mixes two languages on purpose. Choose '+NAME[state.lang]+' prosody to judge the model');
+  const {lang,words,breaks,focus,question,after}=state;
+  return {lang,name:NAME[lang],page:'gl10',sound:sound.settings(),item:{word:words.map((w,i)=>i===focus?'*'+w+'*':w).join(' ')+(question?'?':''),blind:false,
+    replay:'gl10/index.html?'+new URLSearchParams({say:JSON.stringify({lang,words,breaks,focus,question,after})})}};
+}));
+// The sentence that such an address asks for. Anything unusual in it is refused.
+async function replay(text){
+  const {lang,words,breaks,focus,question,after}=JSON.parse(text),whole=(x,top)=>Number.isInteger(x)&&x>=0&&x<=top;
+  if(!Object.hasOwn(NAME,lang)||!Array.isArray(words)||!words.length||words.some(w=>typeof w!=='string'||!w)||words.join(' ').length>90||!Array.isArray(breaks)||breaks.length!==words.length-1||breaks.some(b=>!whole(b,2))
+    ||focus!==null&&!whole(focus,words.length-1)||typeof question!=='boolean'||!['join','keep'].includes(after))throw RangeError('This link does not hold a sentence');
+  const i=Phrases.EXAMPLES[lang].findIndex(x=>x.words.join(' ')===words.join(' '));
+  if(i>=0)return {...pick(lang,i),breaks,focus,question,after};
+  if(BOOKS[lang]){say('Loading the '+NAME[lang]+' dictionary…');await load(lang)}
+  return {lang,prosody:lang,words,sounds:Phrases.sounds(words,lang,BOOKS[lang]?.get()),breaks,example:null,focus,question,after};
+}
+timing();moras();
+{
+  const asked=new URLSearchParams(location.search).get('say'),usual=why=>update(pick('ko',0)).then(()=>{if(why)say(why)});
+  if(asked)replay(asked).then(update).catch(e=>usual(e instanceof RangeError?e.message+'.':'This link could not be read.'));else usual();
+}
