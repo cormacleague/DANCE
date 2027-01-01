@@ -7,13 +7,14 @@
 function soundPanel({lab,comparison,frames,flow,melody,seek,prepare,note,render,ready,voices}){
   const panel=document.getElementById('sound'),usual=()=>voices?VoiceSwitch.usual():'pt';
   const pitches=[100,135,200];
+  // With a choice of voices, the button in the bar names them and links to the page that credits them.
   panel.innerHTML=`<div class="soundrow"><b>Listen</b>
     <button type="button" id="hear">▶ Play trial</button>
     <button type="button" id="compare"></button>
     <label for="pitch">F0</label><select id="pitch" aria-label="Source frequency">
     ${pitches.map(hz=>`<option value="${hz}"${hz===135?' selected':''}>${hz} Hz</option>`).join('')}</select>
     <button type="button" id="wav">↓ Trial WAV</button></div>
-    <small>${note} ${voices?'<a href="https://github.com/cormacleague/DANCE/blob/main/docs/pavane.md">PAVANE</a>, DANCE’s own voice, in development · ':''}<a href="https://github.com/cormacleague/DANCE/blob/main/docs/synthesis.md">Pink Trombone adaptation</a> · © 2017 Neil Thapen${voices?' · <a href="https://github.com/cormacleague/DANCE/blob/main/docs/vocaltractlab.md">VocalTractLab core</a> · © 2020 Peter Birkholz':''}</small>
+    <small>${note}${voices?'':' <a href="https://github.com/cormacleague/DANCE/blob/main/docs/synthesis.md">Pink Trombone adaptation</a> · © 2017 Neil Thapen'}</small>
     <span id="soundStatus" role="status"></span>`;
   const get=id=>panel.querySelector('#'+id),other=()=>typeof comparison==='function'?comparison(choice.now()):comparison;
   const play=get('hear'),compare=get('compare'),pitch=get('pitch'),status=get('soundStatus');

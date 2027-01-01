@@ -34,6 +34,8 @@ def pick(page, v):
     expect(page.locator('#voiceList')).to_be_hidden()
     expect(page.locator('.voice-now')).to_have_accessible_name('Voice: ' + {'pavane': 'PAVANE', 'pt': 'Pink Trombone', 'vtl': 'VocalTractLab'}[v])
     expect(page.locator('.voice-corner')).to_have_attribute('data-voice', v)
+    # PAVANE has a logo of its own, the only one with dots. The other two share one.
+    expect(page.locator('.voice-now svg circle')).to_have_count(2 if v == 'pavane' else 0)
 
 
 with sync_playwright() as pw:
@@ -170,6 +172,15 @@ with sync_playwright() as pw:
     # The keyboard opens the list, moves through it and closes it, and so does a click elsewhere.
     page.goto(home + 'gl04/index.html')
     button = page.locator('.voice-now')
+    # The logo on it is as large as the symbol beside it, and each voice colors it differently.
+    size = "s => {const b = document.querySelector(s).getBoundingClientRect(); return [b.width, b.height, b.y]}"
+    assert page.evaluate(size, '.voice-now svg') == page.evaluate(size, 'svg.signature')
+    inks = []
+    for v in ('pt', 'vtl', 'pavane'):
+        pick(page, v)
+        inks.append(page.evaluate("getComputedStyle(document.querySelector('.voice-now [stroke=\"var(--logo-tongue)\"]')).stroke"))
+    assert len(set(inks)) == 3, inks
+    pick(page, 'pt')
     button.focus()
     page.keyboard.press('Enter')
     expect(button).to_have_attribute('aria-expanded', 'true')

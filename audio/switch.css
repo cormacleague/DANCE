@@ -1,5 +1,5 @@
-/* Each voice has its own colors: petrol green for PAVANE, rose for Pink Trombone, sea blue for VocalTractLab. They color the button in the navigation bar and the Play button.
-   The name on the button and the dot in the list also tell the voice, so it never rests on color alone. */
+/* Each voice has its own colors: petrol green for PAVANE, rose for Pink Trombone, sea blue for VocalTractLab. They color the logo on the button in the navigation bar and the Play button.
+   The name and the dot in the list, and the name under the pointer, also tell the voice, so it never rests on color alone. */
 [data-voice]{--voice:#a3265c;--on-voice:#fff;--voice-soft:#fdeaf1;--voice-edge:#a3265c}
 [data-voice=vtl]{--voice:#0f5a75;--on-voice:#fff;--voice-soft:#e1f1f7;--voice-edge:#0f5a75}
 [data-voice=pavane]{--voice:#00665a;--on-voice:#fff;--voice-soft:#dff3ee;--voice-edge:#00665a}
@@ -14,17 +14,17 @@
 :root[data-theme=contrast-dark] [data-voice=pavane]{--voice:#6fdcc0;--on-voice:#000;--voice-soft:#000;--voice-edge:#6fdcc0}
 [data-voice] #play{background:var(--voice);border-color:var(--voice);color:var(--on-voice)}
 .voice-corner{position:relative;flex:none;margin-left:auto;font:600 13px/1.2 system-ui}
-.voice-corner+svg.signature{margin-left:16px!important}
-.voice-corner .voice-now{display:flex;align-items:center;gap:7px;width:auto;min-height:32px;margin:0;padding:5px 12px;border:1px solid var(--voice);border-radius:999px;background:var(--voice);color:var(--on-voice);font:700 13px/1.2 system-ui;white-space:nowrap;cursor:pointer;transition:background .25s,border-color .25s}
-/* Pages have hover colors of their own, which would hide the name. */
-.voice-corner .voice-now:hover:not(:disabled){background:color-mix(in srgb,var(--voice) 88%,var(--on-voice));color:var(--on-voice)}
-.voice-now::after{content:'';flex:none;width:5px;height:5px;margin-left:1px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
-.voice-now[aria-expanded=true]::after{transform:translateY(1px) rotate(225deg)}
-.voice-short{display:none}
-/* After the bar has scrolled away: shorter, and still in the corner. */
-.voice-corner.away{position:fixed;top:8px;right:8px}
-.away .voice-name{display:none}.away .voice-short{display:inline}
-.voice-corner.away .voice-now{padding-inline:10px;font-size:12px;box-shadow:0 2px 8px #091b1e40}
+.voice-corner+svg.signature{margin-left:10px!important}
+/* The logo is as large as the symbol beside it (theme.css). The button adds a soft tile, so it reads as one. */
+.voice-corner .voice-now{display:block;box-sizing:border-box;width:47px;height:40px;min-height:0;margin:0;padding:2px 3px;border:1px solid transparent;border-radius:9px;background:var(--voice-soft);cursor:pointer;transition:background .25s,border-color .25s}
+/* Pages have hover colors of their own, which would hide the logo. */
+.voice-corner .voice-now:hover:not(:disabled),.voice-corner .voice-now[aria-expanded=true]{background:var(--voice-soft);border-color:var(--voice-edge)}
+.voice-now svg.symbol{display:block;width:39px;height:34px;margin:0;padding:0;background:none;border:0;cursor:inherit;overflow:visible;--logo-paper:var(--voice-soft)}
+/* The spindle in the colors of Pink Trombone and VocalTractLab. PAVANE's logo has the colors of DANCE. */
+[data-voice]:not([data-voice=pavane]) .voice-now .symbol{--logo-wall:color-mix(in srgb,var(--voice) 60%,var(--ink));--logo-tongue:var(--voice);--logo-dot:color-mix(in srgb,var(--voice) 65%,var(--surface))}
+/* After the bar has scrolled away: still in the corner. */
+.voice-corner.away{position:fixed;top:4px;right:8px}
+.voice-corner.away .voice-now{box-shadow:0 2px 8px #091b1e40}
 html:has(.voice-corner){scroll-padding-top:48px}
 #voiceList{position:absolute;top:calc(100% + 7px);right:0;box-sizing:border-box;width:230px;max-width:calc(100vw - 32px);padding:8px;border:1px solid var(--voice-edge);border-radius:12px;background:var(--surface,#fff);color:var(--ink,#183b3c);box-shadow:0 8px 24px #091b1e33}
 #voiceList[hidden]{display:none}
