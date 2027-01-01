@@ -12,6 +12,7 @@ Each page gives the equations or method, the assumptions, the sources, and the l
 - [From score to vocal tract](tract-link.md). Moving the tract with gestures, and editing the score (LINK/5)
 - [From spelling to movement](text.md). Typed Arabic, Chinese, English, Estonian, Finnish, French, Georgian, German, Greek, Hawaiian, Hindi, Italian, Japanese, Korean, Māori, Navajo, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Tashlhiyt Berber, Thai, Turkish, Xhosa, and Yoruba words, and every timing rule (WORD/5)
 - [Languages](languages.md). Where the languages come from, how they are related, how to add one to the globe and tree, and where their IPA charts come from
+- [In a blog post](embedding.md). “We” in every language, in a frame to paste into a post
 - [Pitch](pitch.md). Pitch as a gesture, stress, Japanese accent, Chinese tones, and Korean phrases
 - [Sound](synthesis.md). The adapted Pink Trombone engine, noise, and voicing
 - [The VocalTractLab voice](vocaltractlab.md). The same tract through a second acoustic engine, and how the two compare

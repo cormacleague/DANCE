@@ -92,6 +92,7 @@ DANCE is independent of TaDA and Haskins Laboratories. It contains no TaDA code 
 | `engine`, `core` | Score engine, oscillator planner, airflow model, and example files |
 | `text` | Spelling to IPA, the English dictionary, and the timing rules for words |
 | `charts` | The IPA chart of each language, and the script that lists its sounds |
+| `embed` | “We” in every language, as a small page to [put in a blog post](docs/embedding.md) |
 | `audio` | Sound synthesis, and the rules that turn air pressure into noise and voicing |
 | `vtl` | The acoustic core of [VocalTractLab](docs/vocaltractlab.md), the second voice of the vocal tract page, with its source and build script |
 | `tests` | Checks that cover more than one folder |
