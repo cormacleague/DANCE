@@ -73,7 +73,7 @@ const LanguageSources=(()=>{
     kl:{voice:'West Greenlandic (Kalaallisut).',rows:[
       ['Sounds','Spelling rules, written by us after Wikipedia ([Greenlandic phonology](https://en.wikipedia.org/wiki/Greenlandic_phonology), [Inuit phonology](https://en.wikipedia.org/wiki/Inuit_phonology)) and compared with [WikiPron](https://github.com/CUNY-CL/wikipron), a list made from Wiktionary.'],
       ['Vowels','29 stressed vowels of one man, read off a plot ([Wood 1971](https://journals.lub.lu.se/LWPL/en/article/view/16691), Figure 3).'],
-      ['Lengths','Vowels and whole words: one woman ([Nagano-Madsen 1988](https://journals.lub.lu.se/LWPL/en/article/view/17132)). Stops, single and long: two speakers ([Nagano-Madsen 1990](https://journals.lub.lu.se/LWPL/en/article/view/2590)).'],
+      ['Lengths','Vowels from one woman, and single and long stops from two speakers ([Nagano-Madsen 1990](https://journals.lub.lu.se/LWPL/en/article/view/2590)). Whole words ([Nagano-Madsen 1988](https://journals.lub.lu.se/LWPL/en/article/view/17132)).'],
       ['Pitch','Three words of one woman, read by eye from a plot ([Nagano-Madsen 1993](https://journals.lub.lu.se/LWPL/en/article/view/2510)).']],
       ours:'Breath after stops, the lengths of consonants other than stops, and the pitch of words with fewer than three beats.'},
     haw:{voice:'Hawaiian. The vowels are those of one man, a native speaker.',rows:[
