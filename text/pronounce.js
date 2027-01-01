@@ -1,6 +1,6 @@
 'use strict';
 // From spelling to IPA with syllables, for one word. Rules, sources and limits: docs/text.md
-// General American English comes from the CMU dictionary, French from Lexique, German from Wiktionary, and Danish from the lexicon of NST. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul, Brazilian Portuguese, Italian, Polish, Georgian, Turkish, Finnish, Navajo, Quechua, Māori, Hawaiian, Hindi, Vietnamese, Greenlandic, Yoruba, Tashlhiyt, Swahili and Xhosa come from spelling rules, with word lists for what spelling hides.
+// General American English comes from the CMU dictionary, French from Lexique, German from Wiktionary, and Danish from the lexicon of NST. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul, Brazilian Portuguese, Italian, Polish, Georgian, Kazakh, Turkish, Finnish, Navajo, Quechua, Māori, Hawaiian, Hindi, Vietnamese, Greenlandic, Yoruba, Tashlhiyt, Swahili and Xhosa come from spelling rules, with word lists for what spelling hides.
 const Pronounce=(()=>{
   const fail=m=>{throw new RangeError(m)};
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
@@ -64,6 +64,7 @@ const Pronounce=(()=>{
     if(lang==='moh')return s.length<2||/^[hʔ]$/.test(s[0])===false&&(s.length===2&&/^[jw]$/.test(s[1])||s[0]==='n'&&/^(h|ɾ|hɾ)$/.test(s.slice(1).join('')));
     // Danish: one consonant, or s, a stop and a glide or l or ʁ, in any part. Not ð ŋ, nor anything with stød.
     if(lang==='da')return !list.length||/^(s|ɕ|[bd]\u0325|ɡ\u030a|[pk]ʰ|tˢ|[fvhmnljʁwtɡkbdp])?([bd]\u0325|ɡ\u030a|[mnv])?[lʁjvn]?$/.test(list.join('').normalize('NFD'))&&list.join('')!=='ŋ'&&(list.length<2||!/^[lʁjw]/.test(list[0]))&&list.every((c,i)=>!i||c!==list[i-1]);
+    if(lang==='kk')return s.length<2;
     if(lang==='fr')s=s.map(c=>c==='χ'?'ʁ':c);
     if(lang==='el'&&s.length>1){
       // A palatal that comes from i, as in [matça], can follow any beginning.
@@ -630,6 +631,45 @@ const Pronounce=(()=>{
   // West Greenlandic spelling. The rules are those of Wikipedia's *Greenlandic phonology* and *Inuit phonology*, after Fortescue, Rischel and others. See docs/text.md.
   // Two consonants are one long one, and r before another consonant shows only in the vowel before it. Long v, l, g and r have no voice.
   const LONGER={v:'f',l:'ɬ','ɣ':'x','ʁ':'χ'};
+  // --- Kazakh ------------------------------------------------------------------------------------------------
+  // From its spelling, in Cyrillic or in the Latin letters of 2021. Sounds after McCollum & Chen 2021. See docs/text.md.
+  const STEPPE={'а':'ɑ','ә':'æ','о':'o','ө':'ɵ','ұ':'ʊ','ү':'ʏ','ы':'ə','і':'ɪ','э':'e','б':'b','в':'v','г':'ɡ','ғ':'ʁ','д':'d̪','ж':'ʒ','з':'z','й':'j','к':'k','қ':'q','л':'l','м':'m','н':'n','ң':'ŋ','п':'p','р':'r','с':'s','т':'t̪','ф':'f','х':'χ','һ':'h','ц':'t͡s','ч':'t͡ʃ','ш':'ʃ'},
+    LATIN={a:'а','ä':'ә',b:'б',d:'д',e:'е',f:'ф',g:'г','ğ':'ғ',h:'х','ı':'і',j:'ж',k:'к',l:'л',m:'м',n:'н','ñ':'ң',o:'о','ö':'ө',p:'п',q:'қ',r:'р',s:'с','ş':'ш',t:'т',u:'у','ū':'ұ','ü':'ү',v:'в',y:'ы',z:'з'},
+    VOICES={p:'b','t̪':'d̪',k:'ɡ',q:'ʁ',s:'z','ʃ':'ʒ'},MUTES=Object.fromEntries(Object.entries(VOICES).map(([a,b])=>[b,a]));
+  function kazakh(word){
+    let w=word.trim().replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase().normalize('NFC').replace(/-/g,'');
+    if(!w)fail('Type a word');
+    if(/[a-zäğıñöşūü]/.test(w)){
+      if(/[а-яё]/.test(w))fail('Use Cyrillic or Latin letters, not both');
+      w=w.replace(/i/g,(c,i)=>/[aäeıoöuūüyi]/.test(w[i-1]??'')?'й':'и').replace(/[^ий]/g,c=>LATIN[c]??c);
+    }
+    const bad=/[^абвгдеёжзийклмнопрстуфхцчшщъыьэюяәғқңөұүһі]/.exec(w);if(bad)fail('“'+bad[0]+'” is not a letter of Kazakh spelling');
+    const open=c=>/[аәоөұүыіэеёюяиу]/.test(c??''),front=/[әөүікге]/.test(w)&&!/[аоұықғ]/.test(w),out=[];
+    for(let i=0;i<w.length;i++){
+      const c=w[i],next=w[i+1],was=w[i-1],glide=was==='у'&&out.at(-1)==='w',after=open(was)&&!glide;
+      if(c==='ъ'||c==='ь')continue;
+      if(c==='щ'){out.push('ʃ','ʃ');continue}
+      // *у* is [w] beside a vowel, and [u] between consonants. Before a vowel, after a consonant, it is both, and so is *и* with [j].
+      if(c==='у'){if(after||!i&&open(next))out.push('w');else{out.push('u');if(open(next)&&next!=='у')out.push('w')}continue}
+      if(c==='и'){out.push('i');if(open(next)&&!/[уеюяё]/.test(next))out.push('j');continue}
+      if(c==='е'){if(!i||open(was)&&!glide||was==='ь'||was==='ъ')out.push('j');out.push('e');continue}
+      if('ёюя'.includes(c)){out.push('j',c==='ё'?'o':c==='ю'?'u':front?'æ':'ɑ');continue}
+      out.push(STEPPE[c]);
+    }
+    // Neighbors inside a word: from right to left, since each follows the next.
+    const noise=s=>s in VOICES||s in MUTES||/^(f|χ|h|t͡s|t͡ʃ)$/.test(s??''),loud=s=>s in MUTES;
+    for(let i=out.length-2;i>=0;i--){
+      const a=out[i],b=out[i+1];
+      if(a==='n'){if(/^[kɡqʁ]$/.test(b))out[i]='ŋ';else if(/^[pbm]$/.test(b))out[i]='m';continue}
+      if(!noise(a)||!noise(b))continue;
+      if(/^[sz]$/.test(a)&&/^[ʃʒ]$/.test(b)){out[i]=a==='s'?'ʃ':b;if(a==='s')out[i+1]='ʃ';continue}
+      out[i]=loud(b)?/^[sʃ]$/.test(a)?a:VOICES[a]??a:MUTES[a]??a;
+    }
+    if(/^(b|d̪|ɡ|ʁ)$/.test(out.at(-1)))out[out.length-1]=MUTES[out.at(-1)];
+    // *л* is dark beside a back vowel: the next one, or else the one before.
+    const back=s=>/^[ɑoəʊ]$/.test(s)||/^[iu]$/.test(s)&&!front;
+    return [write(syllables(out.map((s,i)=>({s:s==='l'&&back(isVowel(out[i+1]??'')?out[i+1]:out.slice(0,i).findLast(isVowel)??out.slice(i).find(isVowel)??'')?'ɫ':s})),'kk'))];
+  }
   function greenlandic(word){
     let w=word.toLowerCase().normalize('NFC').replace(/-/g,'');
     if(!w)fail('Type a word');
@@ -1864,6 +1904,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {danish,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {kazakh,danish,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

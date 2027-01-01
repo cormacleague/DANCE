@@ -68,6 +68,18 @@ Each syllable has one of five tones, in semitones from the mid tone. The tone st
 
 The turns are those of one man in Mixdorff and others ([2002](https://www.isca-archive.org/icslp_2002/mixdorff02_icslp.pdf), Table 2). The sizes lie between two studies, because they differ. In Mixdorff the falling tone rises by about 3.3 semitones and returns to the middle. In Prom-on & Xu ([2012](https://www.isca-archive.org/tal_2012/promon12_tal.pdf), Table 3, three men and two women) it only falls, to about −4. Their targets, run through their own equation after a mid tone, end at −2.6, −4.1, +3.6, and +2.8 for the low, falling, high, and rising tone, if a syllable lasts 250 ms (*ours*). The high tone follows both. The rising tone of the model dips lower than theirs first, as in Mixdorff. **These are choices, not predictions.** A tone does not change before another one here, and each word is a flat statement.
 
+## Kazakh
+
+Kazakh is often said to have a pitch accent on its last syllable. One woman saying 271 words in a sentence did not have one: pitch was highest in the first syllable and lower after it (McCollum & Chen [2021](https://doi.org/10.1017/S0025100319000185), Table 14).
+
+| Syllable | Measured, *ы* and *а* | In semitones, mean | Model |
+| --- | --- | --- | --- |
+| First | 252, 236 Hz | 0 | 0 |
+| Middle | 219, 234 Hz | −1.3 | −1.3 |
+| Last | 227, 219 Hz | −1.6 | −1.6 |
+
+This is a fit, not a prediction. A word of one syllable sinks by the same amount within its vowel (*ours*). Her words stood inside a sentence. A word said alone may fall further.
+
 ## Danish
 
 In Copenhagen the stressed syllable is low, and pitch jumps up to the next one. The values are read by eye from plots of words in a sentence (Fischer-Jørgensen [1987](https://tidsskrift.dk/ARIPUC/article/view/131884), Appendix IV, Figures 1a to 2c), three speakers.

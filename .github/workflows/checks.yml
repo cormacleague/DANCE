@@ -84,6 +84,7 @@ jobs:
       - run: node tests/indonesian.cjs
       - run: node tests/greenlandic.cjs
       - run: node tests/danish.cjs
+      - run: node tests/kazakh.cjs
       - run: node tests/vietnamese.cjs
       - run: node tests/creak.cjs
       - run: node tests/quechua.cjs
