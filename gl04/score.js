@@ -10,7 +10,7 @@ const ScoreEditor=(()=>{
   const consonants={p:['LC',3,'GLW'],b:['LC',3],m:['LC',3,'NAS'],t:['TTE',2,'GLW'],d:['TTE',2],n:['TTE',2,'NAS'],k:['TBH',1,'GLW'],'ɡ':['TBH',1],'ŋ':['TBH',1,'NAS']};
   const colors={FRIC:'var(--rose,#953b61)',POSE:'var(--blue,#4c5f9e)',NAS:'var(--accent)',LC:'var(--accent)',TBH:'var(--gold)',TBF:'var(--violet,#7a4a9a)',TTE:'var(--rose,#953b61)',GLW:'var(--mute)',LARYNX:'var(--mute)',CREAK:'var(--gold)',PITCH:'var(--violet,#7a4a9a)'};
   // Displacement limits in mm. Negative values open the lips or move the tongue down or back.
-  const limits={LC:[-6,14],TBH:[-15,26],TBF:[-12,12],TTE:[-15,26],GLW:[-2,12],NAS:[0,20],BREATH:[0,1],LARYNX:[-15,15],CREAK:[0,1],PITCH:[-12,12]};
+  const limits={LC:[-6,14],TBH:[-15,26],TBF:[-12,12],TTE:[-15,26],GLW:[-2,12],NAS:[0,20],BREATH:[0,1],LARYNX:[-15,15],CREAK:[-1,1],PITCH:[-12,12]};
   const range=(task,target=0)=>{const [a,b]=limits[task]??[-20,20];return [Math.min(a,target),Math.max(b,target)]};
   // An empty score. Its lips and tongue let go faster than in *pie*, and the upper lip moves less: our choices.
   function blank(score){
@@ -31,7 +31,7 @@ const ScoreEditor=(()=>{
   const vowels=typeof Vowels==='undefined'?[]:[...Vowels.list,...Vowels.nasals];
   const vowelOf=p=>vowels.find(v=>L&&Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
   const vowelNear=p=>vowelOf(p)??vowels.find(v=>[L.REDUCE,.12].some(by=>{const r=L.reduce(v.posture,Vowels.find('ə').posture,by);return Object.keys(L.parts).every(k=>r[k]===p[k])}))??
-    [Vowels.frenchSchwa,...Vowels.japanese,...Vowels.german,...Vowels.mandarin,...Vowels.korean,...Vowels.brazilian,...Vowels.turkish,...Vowels.finnish,...Vowels.arabic,...Vowels.italian,...Vowels.navajo,...Vowels.maori,...Vowels.yoruba,...Vowels.polish,...Vowels.russian,...Vowels.quechua,...Vowels.georgian,...Vowels.estonian,...Vowels.thai,...Vowels.vietnamese,...Vowels.greenlandic,...Vowels.danish,...Vowels.kazakh,...Vowels.pitjantjatjara,...Vowels.hadza,...Vowels.tagalog,...Vowels.nungon,...Vowels.kabardian,...Vowels.armenian,...Vowels.triqui,...Vowels.mapudungun,...Vowels.hindi,...Vowels.hawaiian,...Vowels.berber,...Vowels.kiche,...Vowels.mohawk,...Vowels.indonesian].find(v=>Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
+    [Vowels.frenchSchwa,...Vowels.japanese,...Vowels.german,...Vowels.mandarin,...Vowels.korean,...Vowels.brazilian,...Vowels.turkish,...Vowels.finnish,...Vowels.arabic,...Vowels.italian,...Vowels.navajo,...Vowels.maori,...Vowels.yoruba,...Vowels.polish,...Vowels.russian,...Vowels.quechua,...Vowels.georgian,...Vowels.estonian,...Vowels.thai,...Vowels.vietnamese,...Vowels.greenlandic,...Vowels.danish,...Vowels.kazakh,...Vowels.pitjantjatjara,...Vowels.hadza,...Vowels.tagalog,...Vowels.nungon,...Vowels.kabardian,...Vowels.armenian,...Vowels.triqui,...Vowels.mapudungun,...Vowels.dinka,...Vowels.hindi,...Vowels.hawaiian,...Vowels.berber,...Vowels.kiche,...Vowels.mohawk,...Vowels.indonesian].find(v=>Object.keys(L.parts).every(k=>v.posture[k]===p[k]));
   const $=id=>document.getElementById(id);
   const copy=x=>structuredClone(x);
   // apply(score, preview) runs a score and shows it, or throws and leaves the page unchanged.
@@ -104,7 +104,7 @@ const ScoreEditor=(()=>{
       if(isPose(g)){const v=vowelNear(L.readPose(mates(g)));return v?'/'+v.symbol+'/':'posture'}
       if(g.task==='BREATH')return 'breath';
       if(g.task==='PITCH')return signed(g.target);
-      if(g.task==='CREAK')return 'creaky';
+      if(g.task==='CREAK')return g.target<0?'breathy':'creaky';
       if(/^voiceless\d/.test(g.id))return 'voiceless';
       if(/^nose\d/.test(g.id))return 'open';
       const f=/^(?:fri|air)\d+_(\d+)/.exec(g.id);if(f)return sounds[f[1]]??'fricative';
@@ -186,7 +186,7 @@ const ScoreEditor=(()=>{
       for(const id of ['gTask','gVowel','gOn','gLong','gTarget','gOmega','gCopy','gRemove'])$(id).disabled=off;
       $('gAdd').disabled=$('gWhat').disabled=$('gLength').disabled=!!locked;
       $('gTask').replaceChildren(...score.tasks.filter(t=>!/^(P|S\d)_/.test(t.id)).map(t=>new Option(names[t.id]??t.id,t.id)));
-      $('gUnit').textContent=g?.task==='PITCH'?'semitones':g?.task==='CREAK'?'0 to 1':'mm';
+      $('gUnit').textContent=g?.task==='PITCH'?'semitones':g?.task==='CREAK'?'−1 breathy to 1 creaky':'mm';
       if(g){
         const [lo,hi]=range(g.task,g.target);
         if(posed)$('gVowel').value=vowelOf(L.readPose(mates(g)))?.symbol??'';else if(!whole)$('gTask').value=g.task;

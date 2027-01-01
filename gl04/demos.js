@@ -120,6 +120,13 @@ const Demos={
     ['trawa','Skin','It means “skin.” *Tr* is [ʈ͡ʂ], a “ch” with the tongue tip drawn back.'],
     ['kagül\'','Phlegm','It means “phlegm.” *Ü* is [ɘ], a vowel in the middle of the mouth, and the word ends in an [l̪] with the tongue at the teeth.'],
     ['elün','Leave','It means “leave.” Compare *elun*, give, which has [ʊ] instead.']],
+  din:[
+    ['cól','Mouse','It means “mouse.” The vowel is short, and the tone is high. *C* is [c], between English “ch” and “k.” Compare *cǒol*.'],
+    ['cǒol','Charcoal','It means “charcoal.” The vowel is half long. The tone is called rising, but at the end of an utterance it stays level. Compare *còool*.'],
+    ['còool','Charcoal, plural','It is the plural of *cǒol*. Three letters mark the longest vowel, and the tone is low.'],
+    ['ròoor','Forest','It means “forest.” The voice is plain. Compare *rö̀oor*.'],
+    ['rö̀oor','Men','It means “men.” The two dots mark breathy voice: the folds stay a little apart, and [o̤] sounds softer. Compare *ròoor*.'],
+    ['ròok','Kidney','It means “kidney.” The tone is low and falls. With a high tone, *róok*, it means “kidneys.”']],
   yuw:[
     ['yaarop','Moon','It means “moon” and “month.” The first vowel is long, [ˈjaː], and takes the stress. The last [p̚] closes without a puff.'],
     ['bot','Pig','It means “pig.” The vowel is the open [ɔ], and it is short. Compare *bööt*.'],

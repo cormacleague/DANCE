@@ -17,7 +17,7 @@ const Pronounce=(()=>{
   const siam=['p','t','k'].map(s=>s+HELD), java=['p','t̪','k'].map(s=>s+HELD);
   // Vietnamese: k and ŋ made further forward after i e ɛ, and together with the lips after u o ɔ.
   const FRONTED='\u031f', viet=['k͡p'+HELD,'ŋ͡m','k'+FRONTED+HELD,'ŋ'+FRONTED,...siam];
-  const isVowel=s=>s==='ɚ'||/^[mnŋɲ]\u0329$/.test(s)||s.length>1&&s.endsWith(SYLLABIC)||hums.includes(s)||vowels.includes(s.replace(/[\u0303\u0325]/,'')), soft={b:'β̞',d:'ð̞','ɡ':'ɣ̞'},
+  const isVowel=s=>s==='ɚ'||/^[mnŋɲ]\u0329$/.test(s)||s.length>1&&s.endsWith(SYLLABIC)||hums.includes(s)||vowels.includes(s.replace(/[\u0303\u0324\u0325]/,'')), soft={b:'β̞',d:'ð̞','ɡ':'ɣ̞'},
     bare=s=>Object.keys(soft).find(k=>soft[k]===s)??s.replace(/[ʰʼʱ]/,'').replace(/^[ᵐⁿᶮᵑᶬ]/,'');
   // Consonants that may begin a syllable. A longer legal beginning wins.
   const set=text=>new Set(text.split(' '));
@@ -69,6 +69,7 @@ const Pronounce=(()=>{
     // Nungon: one consonant. Only words that imitate a sound begin with k or b and ɾ.
     if(lang==='yuw')return s.length<2||s.length===2&&!more&&/^(kʰ|b)$/.test(list[0])&&s[1]==='ɾ';
     if(lang==='trq')return s.length<2||s.length===2&&/^[sʃɾ]$/.test(s[0])&&!/^[jsʃɾ]$/.test(s[1])||s.length===2&&s[1]==='j';
+    if(lang==='din')return s.length<2||/^[^jw]?w?j?$/.test(list.map(c=>c.normalize('NFD')[0]).join(''));
     if(lang==='arn'||lang==='kk'||lang==='pjt'||lang==='hts'||lang==='kbd')return s.length<2; // In Kabardian longer groups begin only words (ours).
     if(lang==='hy')return s.length<2||s.length===2&&s[1]==='j';
     if(lang==='fr')s=s.map(c=>c==='χ'?'ʁ':c);
@@ -156,6 +157,12 @@ const Pronounce=(()=>{
         const k=Object.keys(TONED).find(k=>s.startsWith(TONED[k]));
         if(k){if(k==='M')fail('A Xhosa vowel is high, low, falling, or rising');t.tone=k;s=s.slice(1)}
       }
+      // Dinka: breathy voice, then a tone, on any vowel. Length follows below.
+      if(lang==='din'&&isVowel(c)){
+        const m=/^[\u0300-\u0324]*/.exec(s)[0],k=Object.keys(TONED).find(k=>m.includes(TONED[k]));s=s.slice(m.length);
+        if(m.includes(BREATHY))t.s+=BREATHY;
+        if(k==='M')fail('A Dinka syllable is low, high, rising or falling');if(k)t.tone=k;
+      }
       // Mohawk: the stressed vowel is high if short, and rises or falls if long.
       if(lang==='moh'&&isVowel(c)){
         const k=Object.keys(TONED).find(k=>s.startsWith(TONED[k]));if(k){t.tone=k;s=s.slice(1)}
@@ -167,7 +174,7 @@ const Pronounce=(()=>{
         if(s[0]===QUIET){t.s+=QUIET;s=s.slice(1)}
         for(;s[0]===LONG||s[0]===DROP;s=s.slice(1))t[s[0]===LONG?'long':'drop']=true;
       }
-      if(/^(de|da|tr|fi|et|ar|it|mi|haw|hi|xh|th|vi|kl|pjt|yuw|kbd)$/.test(lang)&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1);if(lang==='et'&&s[0]===LONG){t.over=1;s=s.slice(1)}}
+      if(/^(de|da|tr|fi|et|ar|it|mi|haw|hi|xh|th|vi|kl|pjt|yuw|kbd|din)$/.test(lang)&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1);if(/^(et|din)$/.test(lang)&&s[0]===LONG){t.over=1;s=s.slice(1)}}
       const next=s[0],wavy=isVowel(next??'')&&s[1]===GLIDE&&s[2]===NASAL; // A nasal glide, as in *ão*.
       if(wavy&&isVowel(c)){t.glide=next+NASAL;s=s.slice(3)}
       else if(isVowel(c)&&next&&isVowel(next)&&(!hums.includes(s.slice(0,2)))&&(s[1]===GLIDE||!t.long&&pairs.includes(c+next))){t.glide=next;s=s.slice(s[1]===GLIDE?2:1);if(lang==='et'&&s[0]===LONG){t.over=1;s=s.slice(1)}}
@@ -179,6 +186,7 @@ const Pronounce=(()=>{
     if(lang==='th')siamese(out);
     if(lang==='vi')hanoi(out);
     if(lang==='trq')itunyoso(out);
+    if(lang==='din')luanyjang(out);
     if(asian&&out.some(y=>y.stress))fail(lang==='ko'?'Korean has no stress marks':({zh:'Chinese',th:'Thai',vi:'Vietnamese'})[lang]+' words here have tones, not stress marks');
     return out;
   }
@@ -828,6 +836,41 @@ const Pronounce=(()=>{
       list[last.long||last.coda.length?stem.length-1:Math.max(0,stem.length-2)].stress=1;
     }
     return [write(list)];
+  }
+  // --- Dinka ---------------------------------------------------------------------------------------------------
+  // Luanyjang Dinka, in the letters of Dinka spelling with the tones and three vowel lengths of Remijsen & Manyang (2009). See docs/text.md.
+  // Two dots over a vowel mark breathy voice, and u always has it. Accents mark the tone, which the usual spelling leaves out.
+  const DINKA={th:'t̪',dh:'d̪',nh:'n̪',ny:'ɲ',ng:'ŋ','ŋ':'ŋ',p:'p',b:'b',t:'t',d:'d',c:'c',j:'ɟ',k:'k',g:'ɡ',m:'m',n:'n',r:'r',l:'l',w:'w',y:'j','ɣ':'ɣ'}, BREATHY='\u0324';
+  // What a syllable can be, for spelling and for IPA.
+  function luanyjang(list){
+    list.forEach((y,k)=>{
+      const last=k===list.length-1,v=y.nucleus[0];
+      if(!/^[^jw]?w?j?$/.test(y.onset.map(c=>c.normalize('NFD')[0]).join(''))&&y.onset.join('')!=='ww')fail('A Dinka syllable begins with one consonant, and then w or y can follow');
+      if(k&&!y.onset.length)fail('Two Dinka vowels never stand side by side, and a vowel has at most three letters');
+      if(y.nucleus[1])fail('A glide in Dinka is the consonant j or w');
+      if(y.coda.length>1||/^([bdɡɟ]|d̪|ɣ̞|ɦ)$/.test(y.coda[0]??''))fail('A Dinka syllable ends in at most one consonant, and p t̪ t c k there have no voice');
+      if(v==='ɛ'&&!y.long||v==='ɛ'+BREATHY&&!y.long)fail('[ɛ] is never short in Dinka');
+      if(v==='u')y.nucleus[0]='u'+BREATHY;
+      if(last&&!y.tone)fail('The last syllable needs a tone: à low, á high, ǎ rising, or â falling');
+    });
+    return list;
+  }
+  function dinka(word){
+    const w=word.trim().toLowerCase().normalize('NFD').replace(/[-.!?]/g,'').replace(/ɡ/g,'g'),out=[];
+    for(let s=w;s;){
+      const v=/^([aeɛioɔu])([\u0300-\u030c]*)((?:\1\u0308?){0,2})/.exec(s),c=v?null:/^(?:[td]h|n[hyg]|[pbtdcjkgmnŋrlwyɣ])/.exec(s);
+      if(!v&&!c)fail('“'+s.match(/^.\p{M}*/u)[0]+'” does not fit Dinka spelling here');
+      s=s.slice((v??c)[0].length);
+      if(!v){out.push({s:DINKA[c[0]]});continue}
+      const n=v[3].replace(/\u0308/g,'').length,k=Object.keys(TONED).find(k=>v[2].includes(TONED[k]));
+      if(/[^\u0300-\u0302\u0308\u030c]/.test(v[2]))fail('Tones are à low, á high, ǎ rising, and â falling');
+      out.push({s:v[1]+(v[2].includes('\u0308')||v[1]==='u'?BREATHY:''),...(n&&{long:true}),...(n>1&&{over:1}),...(k&&{tone:k})});
+    }
+    // ɣ is [ɦ] before a front vowel, and elsewhere the back of the tongue only nears the soft palate.
+    out.forEach((t,i)=>{if(t.s==='ɣ')t.s=/^[ieɛ]/.test(out[i+1]?.s??'')?'ɦ':'ɣ̞'});
+    const list=syllables(out,'din'),last=list.at(-1);
+    if(last.tone)return [write(luanyjang(list))];
+    return [['L','Low'],['H','High'],['LH','Rising'],['HL','Falling']].map(([tone,label])=>({ipa:write(luanyjang([...list.slice(0,-1),{...last,tone}])),label}));
   }
   // --- Mapudungun ----------------------------------------------------------------------------------------------
   // The spelling of Zúñiga (2001), with sh, as in Sadowsky and others (2013). Stress: on a last closed syllable, else on the one before. See docs/text.md.
@@ -2288,6 +2331,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {mapudungun,triqui,armenian,armenianSounds,kabardian,nungon,tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {dinka,mapudungun,triqui,armenian,armenianSounds,kabardian,nungon,tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

@@ -16,7 +16,7 @@ const TractLink=(()=>{
   // Height of the larynx in mm. In an ejective it rises behind two closures, one in the mouth and one at the glottis, and squeezes
   // the air between them. 10 mm moves the 5 ml of the consonant chart, and the walls tense as it rises. All ours. See docs/airflow.md.
   const LARYNX={articulator:{id:'LAR',cost:1,omega:50},task:{id:'LARYNX',map:{LAR:1}},raise:10,ml:.5,tense:.2,omega:80};
-  // Creaky voice, from 0 to 1. It is not the opening of the glottis: folds can be tight and creak, or open and creak. See docs/creak.md.
+  // Creaky voice, from 0 to 1, and breathy voice, down to -1. It is not the opening of the glottis: folds can be tight and creak, or open and creak. See docs/creak.md.
   const CREAK={articulator:{id:'CRK',cost:1,omega:50},task:{id:'CREAK',map:{CRK:1}},omega:80};
   const PITCH={articulator:{id:'F0',cost:1,omega:10},task:{id:'PITCH',map:{F0:1}},omega:19};
   // An implosive is a voiced stop whose larynx moves down instead, with the folds pressed to 60% of the usual opening. Together with
@@ -359,7 +359,7 @@ const TractLink=(()=>{
     const walls=raised?{wall:up.map(u=>S.BASE.wall+(LARYNX.tense-S.BASE.wall)*u)}:undefined;
     const breath=run.score.articulators.some(a=>a.id==='LUNG')?at('LUNG').map(x=>Math.max(0,Math.min(1,x))):undefined;
     // Less than 2% is none, so that the voice is its own again soon after a gesture.
-    const creak=run.score.gestures.some(g=>g.task==='CREAK')?at('CRK').map(x=>x<.02?0:Math.min(1,x)):undefined;
+    const creak=run.score.gestures.some(g=>g.task==='CREAK')?at('CRK').map(x=>Math.abs(x)<.02?0:Math.max(-1,Math.min(1,x))):undefined;
     const out=S.run(tight,glottis,nose,voiced.length||raised?squeeze:undefined,walls,breath);
     if(voiced.length)out.flow.walls=run.rows.map((_,t)=>BAR*voiced.reduce((x,[a,b])=>x+S.ease(t,a-10,a)-S.ease(t,b-5,b),0));
     // The jet of a sibilant strikes the teeth.

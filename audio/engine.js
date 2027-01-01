@@ -80,7 +80,8 @@ const DanceAudio=(()=>{
     return ()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296-.5};
   }
   // Creaky voice: the folds stay shut for more of each cycle. 0.4 opens them for 42% of it, against 74%. See docs/creak.md.
-  const MODAL=1.2,CREAKY=.4,SHAPES=16;
+  // Breathy voice, below zero, is the other way: a longer and rounder pulse, with a stronger first harmonic.
+  const MODAL=1.2,CREAKY=.4,BREATHY=1.8,SHAPES=16;
   // Cycles of the voice completed by each ms, when its frequency changes. Between two frames it changes in a straight line.
   const cycles=hz=>{const out=new Float64Array(hz.length);for(let i=1;i<hz.length;i++)out[i]=out[i-1]+(hz[i-1]+hz[i])/2000;return out};
   // Control frames every millisecond, for up to 6 s, the longest phrase in text/phrase.js. Interpolate areas at each half sample.
@@ -105,16 +106,17 @@ const DanceAudio=(()=>{
     const noseR=new Float64Array(m),noseL=new Float64Array(m),nextNR=new Float64Array(m),nextNL=new Float64Array(m);
     // Optional section of the teeth, or 0 in frames without a sibilant. A place between two sections is shared between them. The noise then forms there, as a pressure source, not just past the constriction.
     // Optional level of voicing heard through the walls of a closed mouth.
-    // Optional creak from 0 to 1. It shapes the pulses here. Their slow, uneven rate is in `hz` already (DanceFlow.pitch).
-    if(flow?.creak&&!Array.from(flow.creak).every(v=>v<=1))throw RangeError('Invalid creak');
-    for(const k of ['teeth','walls','creak'])if(flow?.[k]&&(flow[k].length!==frames.length||!Array.from(flow[k]).every(v=>Number.isFinite(v)&&v>=0)))throw RangeError('Invalid '+k);
+    // Optional creak from 0 to 1, or breathy voice down to -1. It shapes the pulses here. Their slow, uneven rate is in `hz` already (DanceFlow.pitch).
+    if(flow?.creak&&!Array.from(flow.creak).every(v=>v>=-1&&v<=1))throw RangeError('Invalid creak');
+    if(flow?.creak&&flow.creak.length!==frames.length)throw RangeError('Invalid creak');
+    for(const k of ['teeth','walls'])if(flow?.[k]&&(flow[k].length!==frames.length||!Array.from(flow[k]).every(v=>Number.isFinite(v)&&v>=0)))throw RangeError('Invalid '+k);
     // Optional pops: a click's pocket of thin air filling when its front closure opens. Each is a short inward flow. Like the
     // voice source, it enters as the rate of change of flow.
     // {ms, at, level, width}, with its center time, section, size and length in ms. It is computed at each half sample.
     const pops=flow?.pops??[];
     for(const q of pops)if(![q.ms,q.at,q.level,q.width].every(Number.isFinite)||q.width<.05||q.width>10||!Number.isInteger(q.at)||q.at<1||q.at>=n||Math.abs(q.level)>5)throw RangeError('Invalid pop');
     const breath=flow&&noise(500,1),hiss=flow&&noise(1000,2),jets=flow?.teeth&&flat(2);let low=0,lower=0;const soft=1-Math.exp(-2*Math.PI*WALLS/(2*rate));
-    const modal=source(),shapes=[modal],creak=flow?.creak&&Array.from(flow.creak).some(v=>v>0)&&flow.creak;let pulse=modal,turn=-1;
+    const modal=source(),shapes=[modal],creak=flow?.creak&&Array.from(flow.creak).some(v=>v)&&flow.creak;let pulse=modal,turn=-1;
     const right=new Float64Array(n),left=new Float64Array(n);
     const nextR=new Float64Array(n),nextL=new Float64Array(n);
     const pcm=new Float32Array(Math.round((frames.length-1)*rate/1000));
@@ -127,7 +129,7 @@ const DanceAudio=(()=>{
         const j=Math.min(frames.length-2,Math.floor(ms)), u=Math.min(1,ms-j);
         const phase=moving?turns[j]+(list[j]*u+(list[j+1]-list[j])*u*u/2)/1000:t*hz;
         // Each cycle keeps the shape it starts with.
-        if(creak&&Math.floor(phase)!==turn){turn=Math.floor(phase);const s=Math.round(SHAPES*(creak[j]+u*(creak[j+1]-creak[j])));pulse=shapes[s]??=source(MODAL*(CREAKY/MODAL)**(s/SHAPES))}
+        if(creak&&Math.floor(phase)!==turn){turn=Math.floor(phase);const s=Math.round(SHAPES*(creak[j]+u*(creak[j+1]-creak[j])));pulse=shapes[s]??=source(MODAL*((s<0?BREATHY:CREAKY)/MODAL)**(Math.abs(s)/SHAPES))}
         const a=frames[j], b=frames[j+1];
         let area=a[0]+u*(b[0]-a[0]);
         nextR[0]=.75*left[0]+(impulse ? +(k===0&&sub===0) : .14*pulse(phase%1)*(flow?mix('voice',j,u):1)+(flow?puff*mix('breath',j,u):0));

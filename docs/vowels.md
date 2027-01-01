@@ -535,6 +535,24 @@ Twelve postures serve [typed words](text.md) and are not on the chart: six for s
 
 All twelve land within 1 percent. The vowels are close together, and much closer than in most languages here. The paper writes the vowels without stress with symbols of their own, such as [ɨ] for [ɘ]. We write one symbol for both, and the posture changes with the stress. A word of one syllable has the stressed ones. These are fits, not predictions.
 
+## Dinka vowels
+
+Twelve postures serve [typed words](text.md) and are not on the chart. Seven are for half long and long vowels, and come from means of one man of another Rek dialect (a master’s thesis at the University of Edinburgh ([2012](https://era.ed.ac.uk/items/7ea4d484-78ed-47b8-8431-eeacac23da2a)), Table 4.2). We took the mean over his tones, and rounded. Breathy and plain vowels differed little there, so each pair shares one posture.
+
+| Vowel | Hz |
+| --- | --- |
+| i | 370, 2100 |
+| e | 460, 1830 |
+| ɛ | 640, 1650 |
+| a | 750, 1310 |
+| ɔ | 630, 1110 |
+| o | 490, 940 |
+| u | 410, 990 |
+
+Short vowels are closer to the center, except [ɔ]. Remijsen & Manyang ([2009](https://doi.org/10.1017/S0025100308003605)) show this in a sketch without numbers, so these five are *ours*: i 430, 1720; e 530, 1500; a 600, 1350; o 530, 1240; u 440, 1250.
+
+All twelve land within 1 percent. These are fits, not predictions.
+
 ## Nungon vowels
 
 Six postures serve [typed words](text.md) and are not on the chart. The references are the means of two men telling stories (Sarvasy, Li, Elvin & Escudero [2022](https://doi.org/10.3389/fpsyg.2022.805447), Table 6), over all places in a word and over short and long vowels together. Vowels beside a nasal were left out there.

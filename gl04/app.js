@@ -140,6 +140,7 @@ const languages={
     file:'../text/armenian.js?v=auto',optional:true,words:()=>typeof ArmenianWords==='undefined'?null:ArmenianWords,look:(w,d)=>Pronounce.armenian(w,d)},
   trq:{name:'Triqui',from:'from Triqui spelling, as in San Martín Itunyoso. A grave accent can stand for two tones.',look:w=>Pronounce.triqui(w)},
   arn:{name:'Mapudungun',from:'from Mapudungun spelling. In words of two syllables that end in a vowel, you can choose the stress.',look:w=>Pronounce.mapudungun(w)},
+  din:{name:'Dinka',from:'from Dinka spelling, with accents for the tones. Without one, you can choose the tone.',look:w=>Pronounce.dinka(w)},
   yuw:{name:'Nungon',from:'from Nungon spelling, as in the village of Towet. An accent shows stress where you want to choose it.',look:w=>Pronounce.nungon(w)},
   nv:{name:'Navajo',from:'from Navajo (Diné Bizaad) spelling.',look:w=>Pronounce.navajo(w)},
   ka:{name:'Georgian',from:'from Georgian spelling.',look:w=>Pronounce.georgian(w)},
@@ -244,7 +245,7 @@ get('spelling').lang=get('language').value;get('spelling').value=Demos[get('lang
 function showRules(){
   showSources();mark();
   const box=get('rulesPanel');box.hidden=!spoken;if(!spoken)return;
-  const {nodes,rules}=spoken,find=id=>nodes.find(n=>n.id===id),name=n=>n.role==='creak'?'Creak':n.role==='tone'?/[HL]/.test(n.sound)?'Pitch '+(n.sound==='H'?'up':'down'):n.sound==='0'?'Weak tone':'Tone '+[...n.sound].map(l=>'˩˨˧˦˥'[l-1]).join(''):(n.role==='nose'?'Nose for ':'')+'/'+n.sound+'/',cells=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+  const {nodes,rules}=spoken,find=id=>nodes.find(n=>n.id===id),name=n=>n.role==='creak'?'Creak':n.role==='breathy'?'Breathy voice':n.role==='tone'?/[HML]/.test(n.sound)?'Pitch '+({H:'up',L:'down',M:'in the middle',HL:'falls',LH:'rises'})[n.sound]:n.sound==='0'?'Weak tone':'Tone '+[...n.sound].map(l=>'˩˨˧˦˥'[l-1]).join(''):(n.role==='nose'?'Nose for ':'')+'/'+n.sound+'/',cells=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
   const cycle=d=>Math.round(d/.72)+' ms';
   get('rules').tBodies[0].innerHTML=rules.map(r=>cells([name(find(r.to)),name(find(r.from)),cycle(r.lag_deg),cycle(r.settled_deg),r.rule])).join('');
 }

@@ -165,6 +165,13 @@ const LanguageSources=(()=>{
       ['Stress','Listeners judged where it falls in [Molineaux 2017](https://doi.org/10.1177/0023830916628899).'],
       ['Lengths and pitch','Four words of one man, read by eye from Figure 1 of [Molineaux 2017](https://doi.org/10.1177/0023830916628899).']],
       ours:'The length of sounds that are not in the four words, the breath of [p t], and the hiss of [t͡ʃ ʈ͡ʂ].'},
+    din:{voice:'Dinka of Luanyjang in South Sudan, one of the Rek dialects.',rows:[
+      ['Sounds and spelling','Spelling rules, written by us after [Remijsen & Manyang 2009](https://doi.org/10.1017/S0025100308003605), who mark tones and a third length that the usual spelling leaves out.'],
+      ['Vowels','Means of one man who speaks another Rek dialect ([a master’s thesis at Edinburgh, 2012](https://era.ed.ac.uk/items/7ea4d484-78ed-47b8-8431-eeacac23da2a), Table 4.2).'],
+      ['Lengths','Means of ten speakers, in [Remijsen & Manyang 2009](https://doi.org/10.1017/S0025100308003605).'],
+      ['Tones','Four words of one man, read by eye from Figure 3 of [Remijsen & Manyang 2009](https://doi.org/10.1017/S0025100308003605).'],
+      ['Breathy voice','How strong it is follows one man in the thesis.']],
+      ours:'The length of consonants, the breath after [p t̪ t c k], and the exact places of the short vowels.'},
     yuw:{voice:'Nungon of the village of Towet, in the Uruwa valley of Papua New Guinea.',rows:[
       ['Sounds and stress','Spelling rules, written by us from the grammar of [Sarvasy 2014](https://doi.org/10.25903/7d6p-6746). Words with stress elsewhere are in a list taken from it.'],
       ['Vowels','Two men telling stories ([Sarvasy and others 2022](https://doi.org/10.3389/fpsyg.2022.805447)).'],
