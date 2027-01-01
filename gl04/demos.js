@@ -92,6 +92,13 @@ const Demos={
     ['linna','Long','It means “of the town,” with a long consonant, [nn]. Written the same, but overlong, it means “to town.”','ˈlin.nɑ'],
     ['linna','Overlong','It means “to town,” with an overlong consonant, [nː]. Written the same, but only long, it means “of the town.”','ˈlinː.nɑ'],
     ['õun','Apple','It means “apple.” In [ɤ] the tongue is back, as for o, but the lips are not rounded.']],
+  yuw:[
+    ['yaarop','Moon','It means “moon” and “month.” The first vowel is long, [ˈjaː], and takes the stress. The last [p̚] closes without a puff.'],
+    ['bot','Pig','It means “pig.” The vowel is the open [ɔ], and it is short. Compare *bööt*.'],
+    ['bööt','Sister’s husband','It means “sister’s husband.” The vowel is [o], written *ö*, and it is long. Compare *bot*.'],
+    ['ombu','Great-grandparent','It means “great-grandparent.” [ᵐb] begins in the nose and ends as a stop. Without it, *obu* is “hand.”'],
+    ['uyego','New','It means “new.” A *g* between vowels is soft, [ɣ], and the tongue does not close. Stress is on the second syllable.'],
+    ['göot','Frog','It means “frog.” Two different vowels meet, and a [w] that is not written comes between them.']],
   nv:[
     ['yáʼátʼééh','Ejective','It is a greeting. [tʼ] is an ejective. The vocal folds shut and the larynx rises, which squeezes the air behind the tongue. Every syllable has a high tone.'],
     ['shimá','My mother','It means “my mother.” The tone is low, then high, [mɑ́].'],

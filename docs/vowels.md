@@ -474,6 +474,21 @@ One check is possible. [u] lands at 359 and 793, and the same Indonesian men had
 
 These are fits, not predictions.
 
+## Nungon vowels
+
+Six postures serve [typed words](text.md) and are not on the chart. The references are the means of two men telling stories (Sarvasy, Li, Elvin & Escudero [2022](https://doi.org/10.3389/fpsyg.2022.805447), Table 6), over all places in a word and over short and long vowels together. Vowels beside a nasal were left out there.
+
+| Vowel, and its spelling | Men, Hz | Model |
+| --- | --- | --- |
+| i | 338, 2242 | 338, 2238 |
+| ɛ, *e* | 444, 2038 | 445, 2039 |
+| a | 656, 1486 | 655, 1486 |
+| ɔ, *o* | 522, 1146 | 522, 1146 |
+| o, *ö* | 432, 927 | 433, 928 |
+| u | 332, 1177 | 331, 1178 |
+
+[u] is further forward than [o]. In conversation the men’s vowels lay closer together. A long vowel has the posture of the short one. These are fits, not predictions.
+
 ## Russian vowels
 
 These postures serve [typed words](text.md) and are not on the chart. The references are for one man of 19 from Moscow, the only man among the nine speakers of Padgett & Tabain ([2005](https://doi.org/10.1159/000087223)). They are the middle of each vowel in the paper's Figure 2, read from where its labels stand and turned from ERB into Hz. A Russian vowel depends on the consonant before it, so most have two postures.
