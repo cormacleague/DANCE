@@ -24,7 +24,7 @@ Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue ca
 | [Gestural score editor](http://dance.cormacleague.com/gl06/) (GL-06) | Drag gestures along a timeline and compare the movements | [Clocks and scores](docs/clocks.md) |
 | [Gestural coordination](http://dance.cormacleague.com/gl05/) (GL-05) | Couple rhythmic clocks and see when each gesture begins | [Clocks and scores](docs/clocks.md) |
 | [Phrase boundaries](http://dance.cormacleague.com/gl02/) (GL-02) | Slow the speech clock near a phrase boundary | [Timing](docs/timing.md) |
-| [Prosody Studio](http://dance.cormacleague.com/gl10/) (GL-10) | Group the words of a Korean, French, English, Spanish, Japanese, or Chinese sentence, put one in focus, give it the prosody of another language, and hear what equal stresses or syllables would sound like | [Prosody](docs/prosody.md) |
+| [Prosody Studio](http://dance.cormacleague.com/gl10/) (GL-10) | Group the words of a Korean, French, English, Spanish, Greek, Japanese, or Chinese sentence, put one in focus, give it the prosody of another language, see its ToBI labels, and hear what equal stresses or syllables would sound like | [Prosody](docs/prosody.md) |
 | [Sharing the jaw](http://dance.cormacleague.com/gl03/) (GL-03) | See how the jaw serves the lips and the tongue tip at once, or push it | [Jaw sharing](docs/sharing.md) |
 | [Articulatory setting](http://dance.cormacleague.com/gl07/) (GL-07) | See measured French and English resting postures, simulate a pause, and test an explanation | [Setting](docs/setting.md) |
 | [EMA recording viewer](http://dance.cormacleague.com/scope/) | Explore your own articulography file. It stays on your device | [Measuring](docs/measuring.md) |

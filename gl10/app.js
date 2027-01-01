@@ -1,11 +1,12 @@
 'use strict';
 const get=id=>document.getElementById(id), esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'), signed=v=>(v<-.05?'−':v>.05?'+':'')+Math.abs(v).toFixed(1);
-const MARKS=['·','|','‖'], NAME={ko:'Korean',fr:'French',en:'English',es:'Spanish',ja:'Japanese',zh:'Chinese'};
+const MARKS=['·','|','‖'], NAME={ko:'Korean',fr:'French',en:'English',es:'Spanish',el:'Greek',ja:'Japanese',zh:'Chinese'};
 const tuneOf=s=>Phrases.tuneOf(s.lang,s.prosody),smallOf=s=>Phrases.PROSODY[tuneOf(s)].small,kindOf=(s,n)=>['no boundary',smallOf(s),'intonational phrase'][n];
 // What each prosodic model does, in short. Sources are in the table further down.
 const ABOUT={
   en:'Stressed syllables are about one and a half times as long as the others, and pitch peaks on them. Focus raises the peak of its word, and pitch then stays low.',
   es:'Stressed syllables are only about a fifth longer than the others. Before the last stressed word, pitch peaks after the stressed syllable. In focus the peak moves into that syllable, and pitch then stays low.',
+  el:'Stressed syllables are about one and a half times as long as the others. Before the last stressed word, pitch peaks after the stressed syllable. Focus raises the peak of its word but does not make it longer, and pitch then stays low. A yes-no question is low on the word it asks about, and rises and falls at the end.',
   fr:'Words join into small phrases. Pitch rises at the end of each one, and its last syllable is longer. A focused word is higher and longer, and pitch then stays low.',
   ko:'Words join into small phrases that go low, high, low, high. Length changes only at a big boundary and in focus.',
   ja:'Every word has its own pitch: it falls after a certain beat, or not at all. Words with their particles form small phrases that start low. After a word that falls, the next ones are lower. Focus undoes that and raises the word.',
@@ -14,6 +15,7 @@ const ABOUT={
   beats:'Every stretch from one stressed syllable to the next lasts equally long. This is stress timing in the strict sense, which measurements do not support.'};
 // How to type where the spelling alone is not enough.
 const SPELLING={
+  el:'Type Greek with its accents, as in <span lang="el">Πάμε σινεμά</span>, or in Latin letters, as in <i>Páme sinemá</i>. The accent shows which syllable is stressed.',
   ja:'To type Japanese, put a space after each particle, as in <span lang="ja">姉が 水を 飲む</span>. Kanji are safer, since kana can stand for several words. Write verbs as in a dictionary, or in kana. If the dictionary does not know where the pitch falls, mark it with ↓, as in <span lang="ja">たべ↓た</span>. Without a mark it does not fall.',
   zh:'Type Chinese in characters, or in pinyin with a space between words, as in <span lang="zh">mā·ma hē chá</span>. Characters are cut into words by a dictionary. Spaces between words override that.'};
 // The sentence as the person set it. The plan may add a boundary before the focus.
@@ -84,12 +86,12 @@ function draw(){
   svg.setAttribute('viewBox','0 0 '+w+' 272');svg.style.height='272px';
   let h='';
   for(const v of [-4,0,4,8])if(v<hi&&v>lo)h+='<path d="M'+box.left+' '+y(v)+'H'+(w-box.right)+'" stroke="var(--grid)"/><text x="'+(box.left-7)+'" y="'+(y(v)+4)+'" text-anchor="end">'+(v?signed(v).replace('.0',''):'0')+'</text>';
-  h+='<text x="'+(box.left+4)+'" y="'+(box.top+2)+'">semitones</text>';
   const trace=(cellsOf,tuneOf,can,at)=>{let d='';cellsOf.forEach((c,k)=>{let pen=false;for(let t=Math.ceil(c.from);t<c.to;t+=4)if(can[t]){d+=(pen?'L':'M')+at(k,(t-c.from)/(c.to-c.from)).toFixed(1)+' '+y(tuneOf[t]).toFixed(1);pen=true}else pen=false;
     // Join voiced syllables that touch.
     const n=cellsOf[k+1];if(pen&&n&&can[Math.ceil(n.from)])d+='L'+at(k,1).toFixed(1)+' '+y(tuneOf[Math.ceil(n.from)]).toFixed(1)});return d};
   const at=(k,s)=>x(cells[k].from+s*(cells[k].to-cells[k].from));
   if(plan.focus!==null){const own=cells.filter(c=>c.word===plan.focus),a=x(own[0].from),b=x(own.at(-1).to);h+='<rect x="'+a+'" y="'+box.top+'" width="'+(b-a)+'" height="'+box.plot+'" fill="var(--hover)"/>'}
+  h+='<text x="'+(box.left+4)+'" y="'+(box.top+2)+'">semitones</text>';
   if(plain)h+='<path d="'+trace(plain.cells,plain.tune,plain.air.can,at)+'" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 4"/>';
   h+='<path d="'+trace(cells,tune,air.can,at)+'" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>';
   cells.forEach((c,k)=>{
@@ -103,9 +105,40 @@ function draw(){
   svg.setAttribute('aria-label',cells.map(c=>c.ipa+' '+Math.round(c.to-c.from)+' ms').join(', '));
   const other=state.focus!==null?'without focus':'with '+NAME[state.lang]+' prosody';
   get('wasKey').hidden=!plain;get('wasKey').textContent='The same sentence '+other+', stretched to line up';get('wasHead').textContent=other[0].toUpperCase()+other.slice(1)+' (ms)';
-  get('said').innerHTML=summary();
+  labels(w,x);get('said').innerHTML=summary();
   get('table').tBodies[0].innerHTML=cells.map((c,k)=>'<tr><td>'+c.ipa+'</td><td>'+Math.round(c.to-c.from)+'</td><td>'+(plain?Math.round(plain.cells[k].to-plain.cells[k].from):'–')+'</td><td>'+(c.voiced?signed(c.low)+' to '+signed(c.high):'no voice')+'</td></tr>').join('');
 }
+// The labels, in two rows that line up with the syllables. Select one to read what it means.
+const sources=list=>'('+list.map(c=>'<a href="'+c.url+'">'+esc(c.text)+'</a>').join('; ')+')';
+let chosen=null;
+function labels(w,x){
+  const {cells,plan}=shown,T=Tobi.label(plan,tuneOf(state)),S=T.system,host=get('tobi'),had=host.contains(document.activeElement);
+  const edge=(t,c)=>t.edge==='start'?x(c.from):t.edge==='end'?x(c.to):(x(c.from)+x(c.to))/2;
+  host.style.width=w+'px';
+  const make=(kind,t,key,at,say)=>{const b=document.createElement('button');b.type='button';b.className=kind+' '+(t.edge??'end');b.textContent=t.label.replace(/-/g,'\u2011');b.dataset.key=key;b.setAttribute('aria-label',say);b.onclick=()=>selectLabel(key);
+    host.append(b);const wide=b.offsetWidth,left=Math.max(0,Math.min(w-wide,t.edge==='start'?at:t.edge==='mid'?at-wide/2:at-wide));b.style.left=left+'px';return {b,left,right:left+wide}};
+  const head=(text,top)=>{const s=document.createElement('span');s.textContent=text;s.style.top=top+'px';host.append(s)};
+  const all=new Map(),show=key=>{const t=all.get(key);get('tobiWhy').innerHTML=t?'<b>'+esc(t.label)+'</b> '+t.where+'. '+esc(t.why)+' '+sources(t.cites):'Select a label to see what it means.'};
+  const selectLabel=key=>{chosen=chosen===key?null:key;for(const b of host.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.key===chosen);show(chosen)};
+  host.replaceChildren();
+  // Labels that would touch go to a lower line.
+  const lines=[],H=32;let n=0;
+  T.tones.forEach((t,i)=>{
+    const c=cells[t.syllable],where='on <span class="ipa">'+c.ipa+'</span>',key='t'+t.syllable+t.edge+t.label,m=make('tone',t,key,edge(t,c),t.label+' on '+c.ipa+', tone');
+    let line=lines.findIndex(r=>r.every(o=>m.right+3<=o.left||m.left>=o.right+3));if(line<0){line=lines.length;lines.push([])}
+    lines[line].push(m);m.b.style.top=line*H+'px';all.set(key,{...t,where});n=Math.max(n,line+1);
+  });
+  const low=n*H+6;
+  T.breaks.forEach(t=>{const c=cells.findLast(c=>c.word===t.word),key='b'+t.word+t.label,word=plan.words[t.word],m=make('break',t,key,x(c.to),t.label+' after '+word+', break');m.b.style.top=low+'px';
+    all.set(key,{...t,where:'after <span lang="'+plan.lang+'">'+esc(word)+'</span>'})});
+  head('tones',5);head('breaks',low+5);host.style.height=low+H+'px';
+  if(!all.has(chosen))chosen=null;
+  for(const b of host.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.key===chosen);show(chosen);
+  if(had)[...host.querySelectorAll('button')].find(b=>b.dataset.key===chosen)?.focus({preventScroll:true});
+  const other=T.own!==plan.lang;
+  get('tobiSystem').innerHTML='<b>'+S.name+'</b>, the ToBI system for '+S.of+' '+sources(S.cites)+'. '+S.note+(other?' The labels follow the '+S.of+' prosody, not the '+NAME[plan.lang]+' words.':'')+' The labels describe what the model was told to do, not a recording.';
+}
+get('guides').innerHTML=Object.values(Tobi.SYSTEMS).map(S=>'<li><b>'+S.of+':</b> '+S.name+' '+sources(S.cites)+'</li>').join('');
 function needle(){const n=get('needle');if(n&&shown){const t=Math.max(shown.cells[0].from,Math.min(shown.cells.at(-1).to,cursor));n.setAttribute('d',cursor?'M'+scale(t)+' '+box.top+'V'+(box.top+box.plot):'')}}
 // Whether the focused word and a later one both have a fall in pitch.
 const falls=plan=>{const list=plan.tones.filter(t=>t.name==='L'&&t.lag).map(t=>plan.owner[t.syllable]);return list.includes(plan.focus)&&list.some(i=>i>plan.focus)};
@@ -114,7 +147,7 @@ function summary(){
   const small=plan.phrases.length,big=plan.phrases.filter(p=>p.end===2).length;
   let s=means+'The sentence has '+count(small)+' '+smallOf(state)+(small===1?'':'s')+(big>1?' in '+count(big)+' intonational phrases':'')+'. ';
   if(plan.focus===null){
-    s+=tuneOf(state)==='zh'?plan.question?'As in a question without 吗, all the tones are higher.':'Each syllable has its own tone.':plan.question?'Pitch rises at the end, as in a question.':'Pitch falls at the end.';
+    s+=tuneOf(state)==='zh'?plan.question?'As in a question without 吗, all the tones are higher.':'Each syllable has its own tone.':plan.question?tuneOf(state)==='el'?'Pitch is low on the last stressed word, and rises and falls at the end. This asks about that word. <b>For a neutral Greek question, put the verb in focus.</b>':'Pitch rises at the end, as in a question.':'Pitch falls at the end.';
     if(!plan.heavy.some(Boolean)||/ko|ja|zh/.test(plan.lang))return s;
     // How much longer the stressed syllables are, without the last syllable of the sentence.
     const ratio=x=>{const m=x.cells.length-1,mean=v=>{const l=x.cells.filter((c,k)=>k<m&&x.plan.heavy[k]===v).map(c=>c.to-c.from);return l.reduce((a,c)=>a+c,0)/l.length};return mean(true)/mean(false)},a=ratio(shown),b=plain&&ratio(plain);
@@ -122,10 +155,10 @@ function summary(){
   }
   const mine=cells.map((c,k)=>k).filter(k=>cells[k].word===plan.focus),span=list=>list.reduce((a,c)=>a+c.to-c.from,0);
   // A Chinese word of low tones shows its focus at the bottom.
-  const deep=plan.lang==='zh'&&mine.every(k=>/^T21/.test(plan.tones[k].name)),top=x=>deep?Math.min(...mine.map(k=>x.cells[k].low)):Phrases.peak(x.plan,plan.focus,x.tune,x.air.can);
+  const deep=tuneOf(state)==='el'&&plan.question||plan.lang==='zh'&&mine.every(k=>/^T21/.test(plan.tones[k].name)),top=x=>deep?Math.min(...mine.map(k=>x.cells[k].low)):Phrases.peak(x.plan,plan.focus,x.tune,x.air.can);
   const now=mine.map(k=>cells[k]),was=mine.map(k=>plain.cells[k]),grow=Math.round(100*(span(now)/span(was)-1)),lift=top(shown)-top(plain),name='<b lang="'+plan.lang+'">'+esc(plan.words[plan.focus])+'</b>';
-  s+='In focus, '+name+' is '+grow+'% longer, and its '+(deep?'lowest':'highest')+' pitch is '+(Math.abs(lift)<.15?'about the same':Math.abs(lift).toFixed(1)+' semitones '+(lift<0?'lower':'higher'))+'. ';
-  if(plan.focus<plan.words.length-1)s+=tuneOf(state)==='zh'?plan.question?'After it, the tones are smaller.':'After it, high tones are much lower.':tuneOf(state)==='ja'?'The words after it keep their own pitch'+(shown.plan.tones.length&&falls(plan)?', but lower.':'.'):tuneOf(state)==='ko'&&plan.after==='keep'?'The words after it keep their own rises.':plan.question&&/fr|en/.test(tuneOf(state))?'After it, pitch stays high and nearly flat.':'After it, pitch stays low and nearly flat.';
+  s+='In focus, '+name+' is '+(Math.abs(grow)<2?'about as long as before':grow+'% longer')+', and its '+(deep?'lowest':'highest')+' pitch is '+(Math.abs(lift)<.15?'about the same':Math.abs(lift).toFixed(1)+' semitones '+(lift<0?'lower':'higher'))+'. ';
+  if(plan.focus<plan.words.length-1)s+=tuneOf(state)==='zh'?plan.question?'After it, the tones are smaller.':'After it, high tones are much lower.':tuneOf(state)==='ja'?'The words after it keep their own pitch'+(shown.plan.tones.length&&falls(plan)?', but lower.':'.'):tuneOf(state)==='ko'&&plan.after==='keep'?'The words after it keep their own rises.':plan.question&&tuneOf(state)==='el'?'After it, pitch stays low, and then rises and falls at the end.':plan.question&&/fr|en/.test(tuneOf(state))?'After it, pitch stays high and nearly flat.':'After it, pitch stays low and nearly flat.';
   return s;
 }
 get('language').onchange=()=>{const lang=get('language').value;get('sentence').value='';update(follow(sentences[lang]??pick(lang,0)))};
@@ -156,7 +189,7 @@ get('typed').onsubmit=async e=>{
 };
 // What studies measured, and what the lab does.
 const link=(url,text)=>'<a href="'+url+'">'+text+'</a>',FR=link('https://sunahjun.humspace.ucla.edu/pdf/Jun_Fougeron%20in%20Botinis.pdf','Jun and Fougeron, 2000'),DL=link('https://doi.org/10.21437/Interspeech.2004-296','Dohen and Lœvenbruck, 2004'),
-  JL=link('https://www.isca-archive.org/icslp_1998/jun98_icslp.pdf','Jun and Lee, 1998'),JN=link('https://clok.uclan.ac.uk/15765/7/LP092_ms_revised6_upload.pdf','Jeon and Nolan, 2017'),KT=link('https://linguistics.ucla.edu/people/jun/ktobi/k-tobi.html','Jun, 2000');
+  JL=link('https://www.isca-archive.org/icslp_1998/jun98_icslp.pdf','Jun and Lee, 1998'),JN=link('https://clok.uclan.ac.uk/15765/7/LP092_ms_revised6_upload.pdf','Jeon and Nolan, 2017'),KT=link('https://sunahjun.humspace.ucla.edu/ktobi/K-tobi.html','Jun, 2000');
 const PR=link('https://doi.org/10.21437/SpeechProsody.2010-44','Prieto and others, 2010'),GS=link('https://doi.org/10.3389/fpsyg.2021.648478','Greif and Skopeteas, 2021'),AR=link('https://doi.org/10.1121/10.0003594','Arnhold, 2021'),GH=link('https://doi.org/10.5565/rev/isogloss.404','Gabriel and Heidinger, 2025'),
   FP=link('https://doi.org/10.5334/jpl.147','Face and Prieto, 2007'),RM=link('https://doi.org/10.1177/1367006912456103','van Rijswijk and Muntendam, 2014'),MU=link('https://doi.org/10.3390/languages4040084','Martínez García and Uth, 2019');
 const STUDIES=[['Korean'],
@@ -183,6 +216,15 @@ STUDIES.push(['English'],
   ['Where is the peak?','In a neutral sentence, after the stressed syllable. In the last stressed word and in focus, inside it',FP+'; '+RM,'The same'],
   ['What does focus do to length?','Stressed syllables 6% longer (204 and 216 ms) in adjectives, in Cuzco. In Yucatán 4% longer, too little to be sure. Studies of Madrid and Mexico City that we know only from reviews found more',RM+'; '+MU,'6% longer. Set. Probably too little for Madrid'],
   ['What happens after the focus?','A smaller range of pitch, sometimes with no peaks',FP,'No peaks']);
+const GB=link('https://ora.ox.ac.uk/objects/uuid:18ed537e-ffe8-4964-9146-8e3ed3ab86a3','Arvaniti and Baltazani, 2005'),BF=link('https://glossologia.phil.uoa.gr/documents/161/05_botinis.pdf','Botinis and others, 2001'),BN=link('https://doi.org/10.21437/SpeechProsody.2022-182','Baltazani and Nicolaidis, 2022'),BQ=link('https://doi.org/10.21437/Eurospeech.2003-58','Baltazani, 2003'),AK=link('https://doi.org/10.1353/lan.2024.a929737','Arvaniti, Katsika, and Hu, 2024'),KA=link('https://doi.org/10.1016/j.wocn.2021.101085','Katsika and Tsai, 2021');
+STUDIES.push(['Greek'],
+  ['Are stressed syllables longer?','242 ms with stress and 164 without, or 1.48 times as long. Four women from Athens, made-up words',BF,'Set to that, on average in each sentence. The main stress adds nothing more'],
+  ['Is the end longer?','The last syllable of a phrase was 54 and 63% longer in two sets of sentences, and the stressed vowel before it 25%. Eight speakers, normal rate',BN,'The last syllable 58% longer, in small and big groups alike. The vowel before it does not change'],
+  ['Where is the peak?','Before the last accent, in the syllable after the stressed one. In the last accent and in focus, inside it',GB,'The same'],
+  ['What does focus do to pitch?','The peak is higher than in a neutral sentence, and pitch dips before it. 13 speakers. The study gives no size in semitones',AK,'The peak is higher. The size is our choice'],
+  ['And to length?','Nothing reliable. Focused syllables took 96% of their usual time. Movements of the lips and tongue were not reliably longer under an accent either',BF+'; '+KA,'No change'],
+  ['How does a yes-no question sound?','Low on the word asked about, which is the verb in a neutral question. A late peak on the last stressed syllable, or near the end if the last word is asked about, and then a fall',BQ+'; '+GB,'The same. You choose the word'],
+  ['What happens after the focus?','No accents. Pitch stays low',GB+'; '+BQ,'The same']);
 const LX=link('https://www.isca-archive.org/speechprosody_2012/lee12_speechprosody.html','Lee and Xu, 2012'),SD=link('https://doi.org/10.17632/ht52gbr4gk.1','data of Seo, Kim, and Cho, 2021'),WK=link('https://doi.org/10.3389/fpsyg.2022.884102','Wang, Kügler, and Genzel, 2022'),LW=link('https://doi.org/10.3389/fpsyg.2016.01058','Lee, Wang, and Liberman, 2016'),CH=link('https://www.isca-archive.org/eurospeech_2003/chen03b_eurospeech.html','Chen, 2003'),
   WQ=link('https://www.isca-archive.org/interspeech_2012/wang12b_interspeech.html','Wang, Li, and others, 2012'),XW=link('https://doi.org/10.1016/j.wocn.2009.08.003','Xu and Wang, 2009'),JB=link('https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2023/full_papers/520.pdf','Juhász and Bartos, 2023'),YU=link('https://www.isca-archive.org/speechprosody_2002/yuan02_speechprosody.html','Yuan and others, 2002');
 STUDIES.push(['Japanese'],

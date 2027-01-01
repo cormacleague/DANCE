@@ -23,8 +23,18 @@ const PavaneModel=(()=>{
   const POLES=[90,1100,12000],K=POLES.length; // Hz. See `branch`.
   const CREAK=.04;   // How far creak moves the folds together, in cm2: ours.
   const GROW=.008,STOP=.005,RE=1800,PIPE=2.5,END=.35; // Folds (s), Reynolds number where noise begins, area of the windpipe (cm2) and what the lungs absorb: ours.
-  // Noise. The shares of teeth, wall and lip are those of Birkholz (2014). The two levels are fitted by us.
-  const NOISE={teeth:10,wall:5,lip:3,level:2e-9,breath:8.8e-10};
+  // Noise. The shares of teeth, wall and lip are those of Birkholz (2014). The levels are fitted by us.
+  // The jet of a sibilant weakens on its way to the teeth, by e every `reach` cm, after Birkholz (2005), who has 1.23. Ours is fitted to the
+  // level of ʃ against s. Above `dull` Hz noise falls faster, the highest corner that Birkholz (2005) found.
+  // How fast a section may close and open, as the change of the fourth root of its area (cm2) per ms, and how long the jet takes to move on.
+  // The limit follows an idea in VocalTractLab. The numbers are ours.
+  const CLOSING=.044,OPENING=.088,LEAST=.1,HAND=.001;
+  const TUNE=10,TIGHT=[.04,.08],MOST=.8,SPARE=[.05,.3]; // Tuning: every so many ms, fading out near closure (cm2), its largest change of log area, and the areas that it spares.
+  // The nose is a pair of narrow slits, so air meets far more wall in it than in a round pipe of the same area. How many times more, from
+  // the port to the nostrils: areas and perimeters of Dang and Honda, in Table 2.3 of Birkholz (2005).
+  const FOLDED=[1.63,2.07,2.72,3.59,4.24,3.26,3.04,3.04,2.72,2.5,2.39,2.39,1.85,.76,1.41,1.74,1.3,1.74,.76].map((a,i)=>[6.67,7.33,8,8,8,9.33,14.67,22.67,24.67,25.33,24.67,26.67,18.67,6.67,12,12,9.33,8,6.67][i]/(2*Math.sqrt(Math.PI*a)));
+  const folded=x=>{const q=x*(FOLDED.length-1),i=Math.min(FOLDED.length-2,Math.floor(q));return FOLDED[i]+(q-i)*(FOLDED[i+1]-FOLDED[i])};
+  const NOISE={teeth:10,wall:5,lip:3,level:2e-9,breath:3.5e-10,jet:2.5,reach:3.5,dull:6000};
   const SCALE=4.6e-7,LEAD=80,WALLS=.05,WALLHZ=250;
   const ease=(t,a,b)=>{const u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*u*(3-2*u)};
   // Friction in a tube grows with the square root of frequency. In time, that is a sum of simple branches, each of which can
@@ -53,29 +63,85 @@ const PavaneModel=(()=>{
     for(const k of ['glottis','port','squeeze','effort','wall','sides','teeth','creak'])if(x[k]&&(x[k].length!==count||!Array.from(x[k]).every(Number.isFinite)))throw RangeError('Invalid '+k);
     for(let t=0;t<count;t++){const f=typeof hz==='number'?hz:hz[t];if(!(f>=40&&f<=600))throw RangeError('Invalid source')}
   }
+  // A constriction that slides along the tract jumps from one section to the next in a ms, and contact can come as fast. Taken at its word,
+  // that slams the air and pops. So the area of each section changes at a limited speed, which is slower near closure.
+  function soften(list){
+    const was=Float64Array.from(list[0],v=>Math.max(LEAST,(v/100)**.25));
+    return list.map((a,t)=>t?Float64Array.from(a,(v,i)=>{
+      const to=Math.max(LEAST,(v/100)**.25),q=was[i]=Math.max(was[i]-CLOSING,Math.min(was[i]+OPENING,to));
+      return q===to?v:100*q**4;
+    }):a);
+  }
+  // DANCE's shapes were fitted to a tube with stiff walls and a plain open end. Soft walls raise F1, and the air before the lips lowers
+  // the rest. So each shape is nudged until its resonances are where they were meant to be, each section by as much as
+  // the resonances depend on it (Story 2006). It fades out as the tract narrows.
+  function tune(list,dx,glottis){
+    const n=dx.length,count=list.length,w=new Float64Array(n),p=new Float64Array(n+1),q=new Float64Array(n+1);
+    const thin=new Float64Array(n);
+    // Pressure and flow along the tube at one frequency, closed at the glottis. The result is zero at a resonance.
+    function along(a,f,real){
+      const o=2*PI*f,m=o*SKIN.mass,soft=SKIN.around*m/(SKIN.drag**2+m*m),root=Math.sqrt(o/2);let x=1,y=0;p[0]=1;q[0]=0;
+      for(let i=0;i<n;i++){const k=o*dx[i]/C,c=Math.cos(k),s=Math.sin(k),z=RHO*C/a[i];if(real)y-=x*soft*dx[i];const t=x*c-z*y*s;y=y*c+x*s/z;x=t;if(real)x-=thin[i]*root*y;p[i+1]=x;q[i+1]=y}
+      return real?x-o*RHO*8/(3*PI*Math.sqrt(PI*a[n-1]))*y:x;
+    }
+    function modes(a,real){
+      const out=[];
+      for(let f=120,u=along(a,f,real);f<4200&&out.length<3;f+=60){
+        const v=along(a,f+60,real);
+        if(u*v<=0){let lo=f,hi=f+60,l=u,h=v;for(let k=0;k<6;k++){const m=Math.max(lo+.02*(hi-lo),Math.min(hi-.02*(hi-lo),lo+(hi-lo)*l/(l-h))),g=along(a,m,real);if(l*g<=0){hi=m;h=g}else{lo=m;l=g}}out.push(Math.abs(l)<Math.abs(h)?lo:hi)}
+        u=v;
+      }
+      return out;
+    }
+    function nudge(shape,t){
+      const a=Float64Array.from(shape,v=>v/100),sum=new Float64Array(n);let least=Infinity;for(let i=3;i<n;i++)if(a[i]<least)least=a[i];
+      const how=ease(least,...TIGHT)*(glottis?1-ease(glottis[t],1.5*B.modal,3*B.modal):1);if(!how)return sum;
+      const want=modes(a,false);if(want.length<3)return sum;
+      const spare=a.map(v=>ease(v,...SPARE));
+      for(let pass=0;pass<4;pass++){
+        for(let i=0;i<n;i++)thin[i]=friction(a[i],dx[i]);
+        const now=modes(a,true);if(now.length<3)break;
+        const S=now.map(f=>{along(a,f,true);let all=0;const s=new Float64Array(n);
+          for(let i=0;i<n;i++){const x=(p[i]+p[i+1])/2,y=(q[i]+q[i+1])/2,e=a[i]*dx[i]/(RHO*C*C)*x*x,k=RHO*dx[i]/a[i]*y*y;s[i]=k-e;all+=k+e}
+          return s.map((v,i)=>v/all*spare[i])});
+        // Three equations: how much of each pattern moves each resonance by what is missing.
+        const m=S.map((s,j)=>[...S.map(t=>s.reduce((z,v,i)=>z+(spare[i]>1e-6?v*t[i]/spare[i]:0),0)),Math.log(want[j]/now[j])]);
+        for(let j=0;j<3;j++){m[j][j]+=1e-5;for(let k=0;k<3;k++)if(k!==j){const r=m[k][j]/m[j][j];for(let c=j;c<4;c++)m[k][c]-=r*m[j][c]}}
+        for(let i=0;i<n;i++){const d=S.reduce((z,s,j)=>z+s[i]*m[j][3]/m[j][j],0),to=Math.max(-MOST,Math.min(MOST,sum[i]+d));a[i]*=Math.exp(to-sum[i]);sum[i]=to}
+      }
+      return sum.map(v=>v*how);
+    }
+    const keys=[];let was,got;
+    const last=Math.ceil((count-1)/TUNE);
+    for(let k=0;k<=last;k++){const t=Math.min(count-1,k*TUNE),a=list[t];if(!was||glottis||a.some((v,i)=>v!==was[i]))got=nudge(a,t);was=a;keys.push(got)}
+    return list.map((a,t)=>{const k=Math.min(last-1,Math.floor(t/TUNE)),u=(t-k*TUNE)/TUNE;return Float64Array.from(a,(v,i)=>v*Math.exp(keys[k][i]+u*(keys[k+1][i]-keys[k][i])))});
+  }
   // Each step: flows between sections from the pressures, then pressures in the sections from the flows (a staggered grid).
   // Losses are solved for the new flow, so they can only slow it. `impulse` closes the glottis and clicks it once, for resonances.
   // `radiate` can leave out the air outside the lips, and `ideal` the friction and the give of the walls.
-  function render(input,{speaker='low',noise=true,impulse=false,radiate=true,ideal=false,seed=11}={}){
+  function render(input,{speaker='low',noise=true,impulse=false,radiate=true,ideal=false,fit=!impulse,seed=11}={}){
     check(input);const who=SPEAKERS[speaker];if(!who)throw RangeError('Unknown speaker');
-    const {areas,walls,hz,glottis,port,squeeze,effort,wall,sides,teeth,creak,holds=[]}=input;
-    const count=areas.length,n=areas[0].length,V=D.VELUM-1,m=D.nose.length,total=Math.round((count-1)*RATE/1000);
+    const {walls,hz,glottis,port,squeeze,effort,wall,sides,teeth,creak,holds=[]}=input;
+    const count=input.areas.length,n=walls.length,V=D.VELUM-1,m=D.nose.length,total=Math.round((count-1)*RATE/1000);
     const pcm=new Float32Array(total),trace={pressure:new Float32Array(count),pocket:new Float32Array(count),swing:new Float32Array(count),flow:new Float32Array(total),jet:new Int16Array(count),strength:new Float32Array(count)};
     const dx=Float64Array.from({length:n},(_,i)=>DX*(i<=V?who.throat:who.mouth)),store=dx.map(x=>x/(RHO*C*C));
+    const areas=impulse?(fit?tune(input.areas,dx):input.areas):tune(soften(input.areas),dx,glottis);
     const A=new Float64Array(n+1),P=new Float64Array(n),U=new Float64Array(n+1),fill=new Float64Array(n),flowIn=new Float64Array(n);
     const inert=new Float64Array(n+1),rub=new Float64Array(n+1),out=new Float64Array(n+1),into=new Float64Array(n+1),push=new Float64Array(n+2),lag=new Float64Array((n+1)*K);
     const skinU=new Float64Array(n),skinY=new Float64Array(n),spring=new Float64Array(n),locked=new Float64Array(n),heavy=dx.map(x=>SKIN.mass/(SKIN.around*x)*FS),damp=dx.map(x=>SKIN.drag/(SKIN.around*x));
     // Nose and sinuses, with the measurements of audio/engine.js, scaled back from units of rho*c per square mm.
     const N=D.nose.map(a=>a/100),nx=DX*who.mouth,nP=new Float64Array(m),nU=new Float64Array(m+1),nLag=new Float64Array((m+1)*K),between=i=>i===m?N[m-1]:2/(1/N[i-1]+1/N[i]);
-    const nL=Float64Array.from({length:m+1},(_,i)=>i?RHO*nx/(i===m?2:1)/between(i)*FS:0),nR=Float64Array.from({length:m+1},(_,i)=>i?friction(between(i),nx):0);
+    const nL=Float64Array.from({length:m+1},(_,i)=>i?RHO*nx/(i===m?2:1)/between(i)*FS:0),nR=Float64Array.from({length:m+1},(_,i)=>i?friction(between(i),nx)*folded(i/m):0);
     const cave=D.sinuses.map(s=>({at:s.at,L:s.mass*RHO*C*100*FS,S:s.stiff*RHO*C*100,R:s.drag*RHO*C*100})),cU=cave.map(()=>0),cY=cave.map(()=>0),cB=cave.map(()=>0),mouths=[...new Set(cave.map(q=>q.at))];for(const q of cave)q.D=q.L+q.R+q.S*DT;
     // Sound leaves through a piston in a wall: a resistance beside a mass (Flanagan 1972).
     const piston=a=>{const R=128*RHO*C/(9*PI*PI*a);return {R,q:DT*R*3*PI*Math.sqrt(PI*a)/(8*RHO)}};
     let mouth={R:0,q:0},mouthI=0,noseI=0;const nostril=piston(N[m-1]);
     const w=Math.round(who.windpipe/DX),wP=new Float64Array(w),wU=new Float64Array(w+1),wL=RHO*DX/PIPE*FS,wR=3*friction(PIPE,DX)*Math.sqrt(PI*1000),wC=DT*RHO*C*C/(DX*PIPE),wEnd=END*RHO*C/PIPE,wTurn=2*PI*200*DT,wSlow=new Float64Array(w+1);
-    const one=random(seed),two=random(seed+1);let hiss=0,puff=0,strength=0,jet=-1,color=.1,where=1,wind=0,wind0=0;
+    const fall=1-Math.exp(-2*PI*NOISE.dull*DT);
+    const one=random(seed),two=random(seed+1);let hiss=0,soft=0,puff=0,strength=0,jet=-1,color=.1,where=1,wind=0,wind0=0;
     // The give of the walls is that of the whole space behind the first closure, as in AIR/1, shared by its sections.
     let behind=n,shutAt=0,phase=0,amp=0,above=0,below=0,before=0,skinLow=0;
+    const gate=new Float64Array(n),back=new Float64Array(n),hand=1-Math.exp(-1/(RATE*HAND));let fresh=true;
     const line=new Float64Array(TAPS*2);let head=0;
     const start=impulse?0:-LEAD*RATE/1000|0,pitch=typeof hz==='number'?null:hz;
     let j=0,u=0;const at=(x,d)=>x?x[j]+u*(x[j+1]-x[j]):d;
@@ -108,12 +174,15 @@ const PavaneModel=(()=>{
         if(i>3){const v=Math.abs(U[i])/lo;if(v>fast){fast=v;next=i}}
       }
       // Where the tract widens again, whichever way the air flows, a jet forms and loses its speed. What it could regain is
-      // set by the widest section in the next 2 cm (Borda and Carnot).
+      // set by the widest section in the next 2 cm (Borda and Carnot). When another section becomes the narrowest, the loss moves there
+      // within a ms or so. Moved at once, it pushed the air in between, which spiked.
       for(let i=0;i<n;i++){
-        const x=A[i];out[i]=into[i]=0;if(x<SHUT)continue;
-        if((!i||x<=A[i-1])&&x<A[i+1]){let y=x;for(let k=i+1;k<=n&&k<=i+5;k++)if(A[k]>y)y=A[k];out[i]=RHO/2*(1/x-1/y)**2}
-        if(i&&x<A[i-1]&&x<=A[i+1]){let y=x;for(let k=i-1;k>=0&&k>=i-5;k--)if(A[k]>y)y=A[k];into[i]=RHO/2*(1/x-1/y)**2}
+        const x=A[i],ahead=(!i||x<=A[i-1])&&x<A[i+1]?1:0,astern=i&&x<A[i-1]&&x<=A[i+1]?1:0;out[i]=into[i]=0;
+        gate[i]+=(ahead-gate[i])*(fresh?1:hand);back[i]+=(astern-back[i])*(fresh?1:hand);if(x<SHUT)continue;
+        if(gate[i]>1e-4){let y=x;for(let k=i+1;k<=n&&k<=i+5;k++)if(A[k]>y)y=A[k];out[i]=gate[i]*RHO/2*(1/x-1/y)**2}
+        if(back[i]>1e-4){let y=x;for(let k=i-1;k>=0&&k>=i-5;k--)if(A[k]>y)y=A[k];into[i]=back[i]*RHO/2*(1/x-1/y)**2}
       }
+      fresh=false;
       if(inert[n]&&radiate)mouth=piston(A[n-1]);
       // The folds swing while the pressure across them is high enough and they are neither held apart nor pressed shut.
       above+=(P[0]-above)*mean;below+=(wP[w-1]-below)*mean;
@@ -127,8 +196,9 @@ const PavaneModel=(()=>{
         const lo=Math.min(A[next-1],A[next]);wind=next===jet?wind+(fast-wind)*smoothing:fast;
         const wide=2*Math.sqrt(lo/PI),re=wind*wide/NU,edge=place(walls,teeth?teeth[j]:163),ahead=(edge-next)*DX,tight=at(sides,0),outward=U[next]>0;
         const lip=outward&&tight<=0&&ahead<.4,strikes=outward&&!lip&&(tight>0||ahead<=2);
+        const sibilant=tight>0&&outward;
         const quiet=tight<0&&next>D.VELUM?Math.max(0,1+tight):1;
-        const want=re>RE?NOISE.level*(1-(RE/re)**2)*quiet*(strikes?NOISE.teeth:lip?NOISE.lip:NOISE.wall)*wind**3*Math.sqrt(lo):0;
+        const want=re>RE?NOISE.level*(1-(RE/re)**2)*quiet*(strikes?NOISE.teeth*(sibilant?NOISE.jet*Math.exp(-ahead/NOISE.reach):1):lip?NOISE.lip:NOISE.wall)*wind**3*Math.sqrt(lo):0;
         const spot=Math.max(1,Math.min(n,strikes?Math.max(next,edge):next+(outward?1:-1)*(lip?.15:.25)/DX));
         where=next===jet?where+(spot-where)*.05:spot;jet=next;
         strength+=(want-strength)*(want>strength?.2:.05);
@@ -157,7 +227,7 @@ const PavaneModel=(()=>{
         wU[w]=U[0];if(!impulse)for(let i=0;i<w;i++)wP[i]+=wC*(wU[i]-wU[i+1]);
         if(noise){
           puff+=.192*(one()-puff);push[4]+=blow*puff;
-          if(strength>1e-3){hiss+=color*(two()-hiss);const x=strength*hiss;push[spot]+=x*(1-share);push[spot+1]+=x*share}
+          if(strength>1e-3){hiss+=color*(two()-hiss);soft+=fall*(hiss-soft);const x=strength*soft;push[spot]+=x*(1-share);push[spot+1]+=x*share}
         }
         for(let i=1;i<=n;i++){
           const L=inert[i];if(L===0)continue;
