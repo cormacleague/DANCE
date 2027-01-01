@@ -315,6 +315,18 @@ The Hawaiian references are for one man, a native speaker who reads a short stor
 
 These are fits, not predictions.
 
+## Tashlhiyt vowels
+
+These postures serve [typed words](text.md) and are not on the chart. The references are the middles of the groups of points for five speakers from Agadir (Ridouane [2014](https://doi.org/10.1017/S0025100313000388), Figure 1), read by eye, so they are rough. The figure compares vowels next to [t] and [tˤ]. The second set is used in every word with an emphatic consonant.
+
+| Vowel | Reference F1, F2 | Model | Emphatic | Model |
+| --- | --- | --- | --- | --- |
+| i | 330, 2065 | 329, 2071 | 430, 1900 | 430, 1901 |
+| u | 390, 1200 | 390, 1201 | 515, 1100 | 515, 1100 |
+| a | 700, 1560 | 700, 1559 | 810, 1370 | 810, 1370 |
+
+These are fits, not predictions. [u] lies far forward because the figure shows it next to [t]. At the end of a word Ridouane hears a further back [ɑ], which the model leaves out.
+
 ## Russian vowels
 
 These postures serve [typed words](text.md) and are not on the chart. The references are for one man of 19 from Moscow, the only man among the nine speakers of Padgett & Tabain ([2005](https://doi.org/10.1159/000087223)). They are the middle of each vowel in the paper's Figure 2, read from where its labels stand and turned from ERB into Hz. A Russian vowel depends on the consonant before it, so most have two postures.

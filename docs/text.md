@@ -1,6 +1,6 @@
 # WORD/5 · From spelling to movement
 
-Type one Arabic, Chinese, English, Estonian, Finnish, French, Georgian, German, Greek, Hawaiian, Hindi, Italian, Japanese, Korean, Māori, Navajo, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Thai, Turkish, Xhosa, or Yoruba word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a word that shows something the others here lack, such as *Apfelstrudel* or *떡볶이*. Buttons under the word offer three to five more, many of them sets that differ in one sound, such as Thai *มา*, *ม้า*, *หมา* (come, horse, dog). They are listed in `gl04/demos.js`, one line for each word, and `tests/demos.cjs` checks that every sound a description names is in the word. The meanings and descriptions are ours.
+Type one Arabic, Chinese, English, Estonian, Finnish, French, Georgian, German, Greek, Hawaiian, Hindi, Italian, Japanese, Korean, Māori, Navajo, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Tashlhiyt Berber, Thai, Turkish, Xhosa, or Yoruba word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a word that shows something the others here lack, such as *Apfelstrudel* or *떡볶이*. Buttons under the word offer three to five more, many of them sets that differ in one sound, such as Thai *มา*, *ม้า*, *หมา* (come, horse, dog). They are listed in `gl04/demos.js`, one line for each word, and `tests/demos.cjs` checks that every sound a description names is in the word. The meanings and descriptions are ours.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -266,6 +266,25 @@ No Russian speaker has checked these rules or listened to a word.
 
 No speaker of Hindi or Hawaiian has checked these rules or listened to a word.
 
+**Tashlhiyt Berber** is spoken in southern Morocco. Any consonant can be the center of a syllable there, so a word can lack vowels, and even voice. Type Latin letters or Tifinagh.
+
+| Rule | Example |
+| --- | --- |
+| *ḍ ṭ ṣ ẓ ṛ ḷ* are emphatic, *ɣ x* are [ʁ χ], *ḥ ɛ* are [ħ ʕ], *c j y* are [ʃ ʒ j]. A small ʷ rounds *k g q x ɣ* | *iẓi* [i.zˤi] |
+| A letter written twice is one long consonant | *ttut* [tːut], *tidi* [ti.di], *tiddi* [tid.di] |
+| A syllable begins with one consonant and ends in one or none. Only the first can begin without one. A long consonant at the edge of a word counts as one | *argaz* [aɾ.ɡaz] |
+| The most open sounds are the centers: vowels, then *l r*, *m n*, voiced and voiceless fricatives, voiced and voiceless stops. The mark ̩ goes under a consonant that is a center | *tammnt* [tam.mn̩t], *tbdgt* [tb̩.dɡ̩t], *tftktstt* [tf̩.tk̩.ts̩tː] |
+| A voiced stop or fricative loses its voice right before a voiceless consonant. Not at a center (*ours*), nor if long | *fiɣt* [fi.χt̩] |
+| *r* is a tap [ɾ]. Long, or at a center, it is a trill (the second is *ours*) | *ẓr* [zˤr̩] |
+
+- The sounds follow Ridouane ([2014](https://doi.org/10.1017/S0025100313000388)). The scale of openness is Dell and Elmedlaoui's, as he and Ridouane ([2008](https://shs.hal.science/halshs-00382862)) describe it. We have not read their own work.
+- One word can often be divided in more than one way. The most open center decides first. In a tie, a division that begins with a bare stop loses, then the other centers count, then the number of consonants that end a syllable. This order is *ours*. It was set to give the divisions of Ridouane, a linguist and native speaker, and it gives all 44 that we took from his two papers, Hermes and others (2011), and Röttger and others (2012). So this is not an independent test. *idqqi* comes out as [i.tq̩.qi], which no source confirms.
+- Of 485 words in [WikiPron](https://github.com/CUNY-CL/wikipron) without [ə], 452 have the same sounds. Most of the others are emphatic or rounded in a way that their spelling does not show, as in *aẓru*. The words it lists with [ə] are left out, because the letter *e* stands for no sound here.
+- Emphasis spreads over the whole word here. Ridouane gives the syllable as its smallest reach and the word as its largest.
+- In IPA, leave out all dots and marks to have syllables found for you, or give all of them.
+
+No speaker of Tashlhiyt has checked these rules or listened to a word.
+
 **Turkish** comes from its spelling, for an Istanbul accent.
 
 | Rule | Example |
@@ -479,6 +498,24 @@ These are fits. The model keeps *p* shorter in breath than *ʈ*, which is the wr
 
 **Hawaiian** *p* and *k* have 38 and 52 ms of breath in one speaker (Parker Jones 2018), and 37 and 50 in the model. In interviews with eight elders, stressed *ai au ei ou* in ordinary words last 125 to 155 ms (Kettig [2023](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2023/full_papers/798.pdf), Figure 4, by eye). In the model a word alone is slower, at 181. All other lengths are *ours*.
 
+**Tashlhiyt** has a timing rule of its own. Each center, vowel or consonant, is timed from the one consonant before it. Every other consonant follows the sound before it. So consonants added at the front push nothing.
+
+| Value (ms) | Measured | Model |
+| --- | --- | --- |
+| Stop between vowels, single and long | 62, 168 (Ridouane 2014, five speakers, all positions) | 67, 172 |
+| Fricative between vowels, single and long | 140, 240 (same) | 140, 240, from the gap in the voice |
+| Release to voice, *t k q ṭ* | 50 to 60, 50 to 60, about 30, 10 to 20 (same) | 54, 61, 30, 11 |
+| *f* to *k* in *fik*, *kfik*, *tkfik* | 134, 127, 123 (Hermes and others [2011](https://shs.hal.science/halshs-00636854), three speakers) | 220, 220, 220 |
+| *f* to *k* in *fnk*, *kfnk*, *tkfnk* | 142, 127, 131 (same) | 207, 207, 207 |
+| Voice between consonants in *tbdgt* | Seen, not measured in the papers we read | 44, 56, 44 |
+
+The first three rows are fits. The next two show the shape of the rule, which we put in: the distance hardly changes when consonants are added, and a consonant in the center takes about as long as a vowel. The model is slower because it says a word alone, and the speakers were in the middle of a sentence.
+
+- **Short vowels that nobody planned.** Between consonants the tongue rests where [ə] is (*ours*). If a stop opens before the next consonant forms and the folds vibrate, that sounds like a short vowel, at about 470 and 1550 Hz. Ridouane finds such vowels next to voiced consonants and not inside voiceless groups. That comes out of the model without a rule. The pause between two consonants made in different places, 12 ms before the second starts to form, is *ours*.
+- **Words without voice.** The folds part once for a whole run of voiceless consonants, as Ridouane (2008) saw in most words of this kind. In *tftktstt* they never sound.
+- **Rounded consonants** take the jaw and lips of [w] until 40 ms after they open (*ours*).
+- Vowels of 75 ms, or 60 before a long consonant and 130 at the end of a word, and the lengths of nasals, *l*, and *r* are *ours*.
+
 **Russian** sets each length directly, and more of it is measured.
 
 | Value (ms) | Measured | Model |
@@ -679,7 +716,7 @@ These are *ours*: syllables before the last are .7 as long, an open long vowel i
 
 `node tests/korean.cjs` checks 171 examples from the Standard Pronunciation, 19 with hidden tense consonants, the vowels, closures, and voicing of 8 words, and the values above. `node tests/portuguese.cjs` checks 53 spellings, the vowels, 12 words from start to sound, and the length of nasal vowels. `node tests/chinese.cjs` checks 20 pinyin spellings, that Zhuyin can spell every pinyin syllable we know, the vowels, 10 words from start to sound, the order of consonant, vowel, and tone, and the shape of each tone.
 
-`node tests/polish.cjs`, `node tests/hindi.cjs`, `node tests/hawaiian.cjs`, `node tests/russian.cjs`, `node tests/georgian.cjs`, `node tests/estonian.cjs`, `node tests/thai.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
+`node tests/polish.cjs`, `node tests/hindi.cjs`, `node tests/hawaiian.cjs`, `node tests/tashlhiyt.cjs`, `node tests/russian.cjs`, `node tests/georgian.cjs`, `node tests/estonian.cjs`, `node tests/thai.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
 
 `node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/arabic.cjs` checks Arabic spelling, lengths, and emphatic consonants. `node tests/italian.cjs` checks Italian spelling, that a sample of the list can be planned, the vowels, lengths, and pitch. `node tests/navajo.cjs` checks Navajo spelling, vowels, lengths, ejectives, and tones. `node tests/maori-yoruba.cjs` checks spelling, vowels, lengths, double stops, and pitch in those two languages. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
 

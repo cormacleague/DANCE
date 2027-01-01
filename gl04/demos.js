@@ -100,6 +100,13 @@ const Demos={
     ['tanta','Together','It means “together.” It begins with a plain [t]. Compare *thanta* and *t\'anta*.'],
     ['thanta','Worn out','It means “worn out.” It begins with [tʰ], with a puff of breath. Compare *tanta* and *t\'anta*.'],
     ['t\'anta','Bread','It means “bread.” It begins with [tʼ], an ejective. Compare *tanta* and *thanta*.']],
+  shi:[
+    ['tbdgt','No vowel','It means “you are wet.” The centers of its two syllables are [b̩] and [ɡ̩]. What sounds like a short vowel is the voice going on while the mouth opens between them.'],
+    ['tftktstt','No vowel, no voice','It means “you sprained it.” It has three syllables, and the vocal folds never sound. The last [tː] is long.'],
+    ['izi','Fly','It means “fly,” the insect. Compare *iẓi*.'],
+    ['iẓi','Bile','It means “bile.” [zˤ] is emphatic, made with the root of the tongue drawn back, and lowers both vowels. Compare *izi*.'],
+    ['tidi','Sweat','It means “sweat.” The [d] is short. Compare *tiddi*.'],
+    ['tiddi','Size','It means “size.” The [d] is long, closed almost three times as long as a short one. Compare *tidi*.']],
   haw:[
     ['ʻāina','Glottal stop','It means “land.” The ʻ is a consonant of its own, [ʔ], made by shutting the vocal folds. The stressed vowel is long and glides, [aːi̯].'],
     ['aloha','A greeting','Three open syllables, with the stress on the second. The [h] is only breath.'],
