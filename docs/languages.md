@@ -1,6 +1,6 @@
 # Languages
 
-The [languages page](../languages/index.html) shows where the 31 languages of the vocal tract page are from and how they are related. A globe, a family tree, and a card share one choice.
+The [languages page](../languages/index.html) shows where the 32 languages of the vocal tract page are from and how they are related. A globe, a family tree, and a card share one choice.
 
 ## Sources
 
@@ -22,7 +22,7 @@ A dot is not a map of where a language is spoken. It gives no idea of how far th
 
 ## How the sample leans
 
-20 of the 31 languages are from Eurasia, 65 percent, while Eurasia has 23 percent of the world’s languages. 10 are Indo-European, 32 percent against 8. We chose languages with published measurements of their speakers, and those are not spread evenly. No language of Australia or of New Guinea is here yet.
+20 of the 32 languages are from Eurasia, 63 percent, while Eurasia has 23 percent of the world’s languages. 10 are Indo-European, 31 percent against 8. We chose languages with published measurements of their speakers, and those are not spread evenly. No language of Australia or of New Guinea is here yet.
 
 The comparison counts languages, not speakers.
 

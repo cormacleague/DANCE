@@ -1,6 +1,6 @@
 'use strict';
 // From spelling to IPA with syllables, for one word. Rules, sources and limits: docs/text.md
-// General American English comes from the CMU dictionary, French from Lexique, and German from Wiktionary. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul, Brazilian Portuguese, Italian, Polish, Georgian, Turkish, Finnish, Navajo, Quechua, Māori, Hawaiian, Hindi, Vietnamese, Yoruba, Tashlhiyt, Swahili and Xhosa come from spelling rules, with word lists for what spelling hides.
+// General American English comes from the CMU dictionary, French from Lexique, and German from Wiktionary. Spanish, Greek, Japanese kana, Chinese pinyin, Korean Hangul, Brazilian Portuguese, Italian, Polish, Georgian, Turkish, Finnish, Navajo, Quechua, Māori, Hawaiian, Hindi, Vietnamese, Greenlandic, Yoruba, Tashlhiyt, Swahili and Xhosa come from spelling rules, with word lists for what spelling hides.
 const Pronounce=(()=>{
   const fail=m=>{throw new RangeError(m)};
   const vowels=[...'iyɯueøɤoɛœʌɔaɶɑɒɪʏʊæɨʉəɜɐɘɵɞ'];
@@ -111,7 +111,7 @@ const Pronounce=(()=>{
       }
       const own=(lang==='zh'?[...hums,'ɚ']:lang==='ko'?seoul:lang==='th'?siam:lang==='vi'?viet:lang==='id'?java:[]).find(c=>s.startsWith(c.normalize('NFD')));
       const c=own??hummed(s)??consonants.find(c=>s.startsWith(c.normalize('NFD')))??vowels.find(v=>s.startsWith(v));
-      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|tr|fi|ar|it|nv|mi|haw|hi|xh|th|vi|moh)$/.test(lang)?'The mark ː goes after a vowel':lang==='ru'?'Russian has one long consonant, ɕː. Write others twice':'Length marks work only in Arabic, German, Italian, Hawaiian, Hindi, Māori, Mohawk, Navajo, Turkish, Finnish, Estonian, Thai, Vietnamese, Xhosa, and Japanese for now, and pitch marks only in Japanese');
+      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|tr|fi|ar|it|nv|mi|haw|hi|xh|th|vi|moh|kl)$/.test(lang)?'The mark ː goes after a vowel':lang==='ru'?'Russian has one long consonant, ɕː. Write others twice':'Length marks work only in Arabic, German, Greenlandic, Italian, Hawaiian, Hindi, Māori, Mohawk, Navajo, Turkish, Finnish, Estonian, Thai, Vietnamese, Xhosa, and Japanese for now, and pitch marks only in Japanese');
       if(c==='ɰ̃'.normalize('NFC')&&lang!=='ja')fail('No gestures yet for “ɰ̃” outside Japanese');
       if(!c)fail('No gestures yet for “'+s.match(/^.\p{M}*/u)[0]+'”');
       s=s.slice(c.normalize('NFD').length);
@@ -148,7 +148,7 @@ const Pronounce=(()=>{
         if(s[0]===QUIET){t.s+=QUIET;s=s.slice(1)}
         for(;s[0]===LONG||s[0]===DROP;s=s.slice(1))t[s[0]===LONG?'long':'drop']=true;
       }
-      if(/^(de|tr|fi|et|ar|it|mi|haw|hi|xh|th|vi)$/.test(lang)&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1);if(lang==='et'&&s[0]===LONG){t.over=1;s=s.slice(1)}}
+      if(/^(de|tr|fi|et|ar|it|mi|haw|hi|xh|th|vi|kl)$/.test(lang)&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1);if(lang==='et'&&s[0]===LONG){t.over=1;s=s.slice(1)}}
       const next=s[0],wavy=isVowel(next??'')&&s[1]===GLIDE&&s[2]===NASAL; // A nasal glide, as in *ão*.
       if(wavy&&isVowel(c)){t.glide=next+NASAL;s=s.slice(3)}
       else if(isVowel(c)&&next&&isVowel(next)&&(!hums.includes(s.slice(0,2)))&&(s[1]===GLIDE||!t.long&&pairs.includes(c+next))){t.glide=next;s=s.slice(s[1]===GLIDE?2:1);if(lang==='et'&&s[0]===LONG){t.over=1;s=s.slice(1)}}
@@ -599,6 +599,46 @@ const Pronounce=(()=>{
     out.forEach((y,k)=>{y.stress=k===main?1:heavy(y)&&k<main?2:0});
     const first=out.findIndex(y=>y.stress);if(first===2&&!out[0].stress)out[0].stress=2;
     return [write(out)];
+  }
+  // --- Greenlandic -------------------------------------------------------------------------------------------------
+  // West Greenlandic spelling. The rules are those of Wikipedia's *Greenlandic phonology* and *Inuit phonology*, after Fortescue, Rischel and others. See docs/text.md.
+  // Two consonants are one long one, and r before another consonant shows only in the vowel before it. Long v, l, g and r have no voice.
+  const LONGER={v:'f',l:'ɬ','ɣ':'x','ʁ':'χ'};
+  function greenlandic(word){
+    let w=word.toLowerCase().normalize('NFC').replace(/-/g,'');
+    if(!w)fail('Type a word');
+    const bad=/[^abdefghijklmnopqrstuv]/.exec(w);if(bad)fail('“'+bad[0]+'” is not a letter of Greenlandic spelling');
+    if(/([aeiou])\1\1/.test(w))fail('A Greenlandic vowel has one letter or two');
+    // b and d, in words from Danish, are [p] and [t], and so is g a [k] where a word starts with it.
+    w=w.replace(/^g/,'k').replace(/b/g,'p').replace(/d/g,'t');
+    const out=[];
+    while(w){
+      const v=/^(aa|ee|ii|oo|uu|[aeiou])/.exec(w);
+      if(v){
+        w=w.slice(v[0].length);const deep=/^[qr]/.test(w),s={a:['a','ɑ'],e:['i','ə'],i:['i','ə'],o:['u','o'],u:['u','o']}[v[0][0]][+deep];
+        if(w==='i'&&s==='a'){out.push({s,long:v[0].length>1,glide:'i'});w='';continue} // The one pair that glides, at the end of a word.
+        out.push({s,long:v[0].length>1});continue;
+      }
+      // r before a consonant gives way to it. It has done its work on the vowel.
+      let k=/^r(?=[^aeiour])/.test(w)&&out.length?1:0;const own=k;w=w.slice(k);
+      const m=/^(nng|ng|ts|(.)\2|.)/.exec(w)[0];w=w.slice(m.length);
+      const one={nng:'ŋ',ng:'ŋ',ts:'t͡s',g:'ɣ',r:'ʁ'}[m]??{g:'ɣ',r:'ʁ'}[m[0]]??m[0],twin=own||m==='nng'||m==='ts'&&out.length>0||m[1]===m[0];
+      const s=one==='t'&&/^[ie]/.test(w)?'t͡s':one; // t is [t͡s] before i.
+      if(!twin){out.push({s});continue}
+      const z=LONGER[s]??s;out.push({s:z==='t͡s'?'t':z,half:true},{s:z});
+    }
+    // A long consonant is shared by two syllables.
+    const list=[];let wait=[];
+    for(const t of out){if(!isVowel(t.s)){wait.push(t);continue}
+      if(list.length){const cut=Math.max(0,wait.length-1);list.at(-1).coda.push(...wait.slice(0,cut).map(x=>x.s));wait=wait.slice(cut)}
+      else if(wait.some(x=>x.half))fail('A word cannot start with a long consonant');
+      list.push({onset:wait.map(x=>x.s),nucleus:t.glide?[t.s,t.glide]:[t.s],coda:[],stress:0,...(t.long&&{long:true})});wait=[];
+    }
+    if(!list.length)fail('A word needs a vowel');
+    if(wait.some(x=>x.half))fail('A word cannot end in a long consonant');
+    list.at(-1).coda.push(...wait.map(x=>x.s));
+    if(list[0].onset.length>3||list.some(y=>y.coda.length>3))fail('Too many consonants in a row');
+    return [write(list)];
   }
   // --- Tashlhiyt Berber --------------------------------------------------------------------------------------------
   // Any consonant can be the center of a syllable. A syllable begins with at most one consonant and ends in at most one, only the first can begin
@@ -1798,6 +1838,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;
