@@ -1,0 +1,3339 @@
+{
+ "title": "Tongue Twister Bench, by Cormac League",
+ "bench": "0.1",
+ "source_sha": "70b423c164546f65a0f349a38e1a85f953ef5aa5",
+ "changed_files": [],
+ "engine_sha256": "b86b42db8625204b15e40baf7137bea86f4166d5f5b755c4ad3483cc7fa25564",
+ "node": "v22.24.0",
+ "models": {
+  "words": "WORD/5",
+  "phrases": "PHRASE/3",
+  "link": "LINK/5"
+ },
+ "voice": "PAVANE",
+ "pavane": "PAVANE/0",
+ "speaker": "high",
+ "hz": 216,
+ "seed": 11,
+ "rate": 44100,
+ "added": {
+  "long_i_ms": 80,
+  "between_words_ms": 70
+ },
+ "reel": {
+  "file": "reel.wav",
+  "sha256": "23948a009579661fbb82f50f123c4708d241f3194c9d656a54921eef4f9b95a8",
+  "seconds": 66.7,
+  "gain_db": 1.41,
+  "partial": false
+ },
+ "rows": [
+  {
+   "id": "O1",
+   "status": "rendered",
+   "input": "tʌŋ ˈtwɪs.təɹ bɛnt͡ʃ baɪ ˈkɔɹ.mək liɡ, breaks 0 0 1 0 0",
+   "connected": true,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 3690,
+     "loudest_db": -14.2,
+     "sharpest": {
+      "ratio": 2,
+      "ms": 2817,
+      "level_re_vowel_db": -24.5
+     },
+     "closures_ms": [
+      [
+       200,
+       287
+      ],
+      [
+       438,
+       505
+      ],
+      [
+       525,
+       611
+      ],
+      [
+       915,
+       989
+      ],
+      [
+       1174,
+       1230
+      ],
+      [
+       1529,
+       1716
+      ],
+      [
+       1719,
+       1841
+      ],
+      [
+       2044,
+       2055
+      ],
+      [
+       2317,
+       2388
+      ],
+      [
+       2639,
+       2665
+      ],
+      [
+       2817,
+       2857
+      ],
+      [
+       3435,
+       3680
+      ]
+     ],
+     "syllables_per_s": 2.35,
+     "words": [
+      {
+       "ms": 325,
+       "f0_top_hz": 248,
+       "f0_end_hz": 248
+      },
+      {
+       "ms": 650,
+       "f0_top_hz": 249,
+       "f0_end_hz": 205
+      },
+      {
+       "ms": 855,
+       "f0_top_hz": 236,
+       "f0_end_hz": 235
+      },
+      {
+       "ms": 278,
+       "f0_top_hz": 292,
+       "f0_end_hz": 205
+      },
+      {
+       "ms": 573,
+       "f0_top_hz": 231,
+       "f0_end_hz": 211
+      },
+      {
+       "ms": 832,
+       "f0_top_hz": 218,
+       "f0_end_hz": 172
+      }
+     ],
+     "league_i": {
+      "from_ms": 2944,
+      "to_ms": 3435,
+      "voiced_ms": 491
+     },
+     "said": "tʌŋ.twɪs.təɹ.bɛnt͡ʃ.baɪ.kɔɹ.mək.liɡ",
+     "length_ms": 3863
+    }
+   ],
+   "sha256": "c322a2b40bd95ce6d48e0c0325c08d3d634efe1a02219726f417e0bd439649be",
+   "peak": 0.528,
+   "duration_ms": 3863,
+   "ipa": "tʌŋ ˈtwɪs.təɹ bɛnt͡ʃ baɪ ˈkɔɹ.mək liːɡ",
+   "reel_from_s": 0.2,
+   "reel_to_s": 3.657,
+   "reel_cut_ms": 281.9
+  },
+  {
+   "id": "N1",
+   "status": "word sequence",
+   "input": "ˈkɔɹ.mək liɡ",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 290,
+     "offset_ms": 905,
+     "loudest_db": -18.1,
+     "sharpest": {
+      "ratio": 2.8,
+      "ms": 756,
+      "level_re_vowel_db": -24.2
+     },
+     "closures_ms": [
+      [
+       210,
+       289
+      ],
+      [
+       554,
+       590
+      ],
+      [
+       755,
+       801
+      ]
+     ],
+     "mac_vowel": {
+      "ms": 165,
+      "f1_f2_hz": [
+       490,
+       1470
+      ]
+     },
+     "said": "ˈkɔɹ.mək",
+     "length_ms": 1043
+    },
+    {
+     "start_ms": 1113,
+     "onset_ms": 225,
+     "offset_ms": 565,
+     "loudest_db": -22,
+     "sharpest": {
+      "ratio": 2.4,
+      "ms": 454,
+      "level_re_vowel_db": -21.6
+     },
+     "closures_ms": [
+      [
+       454,
+       528
+      ]
+     ],
+     "league_i": {
+      "from_ms": 260,
+      "to_ms": 454,
+      "voiced_ms": 194
+     },
+     "said": "liɡ",
+     "length_ms": 711
+    }
+   ],
+   "sha256": "6f75b3ef36646c408dd804f0325b785b30f0bef22a2edcbd36d2270141d28a48",
+   "peak": 0.289,
+   "duration_ms": 1824,
+   "ipa": "ˈkɔɹ.mək liɡ"
+  },
+  {
+   "id": "N2",
+   "status": "word sequence",
+   "input": "ˈkɔɹ.mæk liɡ",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 290,
+     "offset_ms": 925,
+     "loudest_db": -18,
+     "sharpest": {
+      "ratio": 1.5,
+      "ms": 846,
+      "level_re_vowel_db": -14.8
+     },
+     "closures_ms": [
+      [
+       210,
+       289
+      ],
+      [
+       554,
+       591
+      ],
+      [
+       754,
+       801
+      ]
+     ],
+     "mac_vowel": {
+      "ms": 163,
+      "f1_f2_hz": [
+       640,
+       1780
+      ]
+     },
+     "said": "ˈkɔɹ.mæk",
+     "length_ms": 1043
+    },
+    {
+     "start_ms": 1113,
+     "onset_ms": 225,
+     "offset_ms": 645,
+     "loudest_db": -22,
+     "sharpest": {
+      "ratio": 2.9,
+      "ms": 535,
+      "level_re_vowel_db": -22.2
+     },
+     "closures_ms": [
+      [
+       534,
+       608
+      ]
+     ],
+     "league_i": {
+      "from_ms": 260,
+      "to_ms": 534,
+      "voiced_ms": 274
+     },
+     "said": "liɡ",
+     "length_ms": 791
+    }
+   ],
+   "sha256": "6f5a51b4174f04d4c45a330dfce13c3695f19086db808bcb919e8e523e449f9a",
+   "peak": 0.294,
+   "duration_ms": 1904,
+   "ipa": "ˈkɔɹ.mæk liːɡ"
+  },
+  {
+   "id": "N3",
+   "status": "word sequence",
+   "input": "ˈkɔɹ.mæk liɡ",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 290,
+     "offset_ms": 925,
+     "loudest_db": -18,
+     "sharpest": {
+      "ratio": 1.5,
+      "ms": 846,
+      "level_re_vowel_db": -14.8
+     },
+     "closures_ms": [
+      [
+       210,
+       289
+      ],
+      [
+       554,
+       591
+      ],
+      [
+       754,
+       801
+      ]
+     ],
+     "mac_vowel": {
+      "ms": 163,
+      "f1_f2_hz": [
+       640,
+       1780
+      ]
+     },
+     "said": "ˈkɔɹ.mæk",
+     "length_ms": 1043
+    },
+    {
+     "start_ms": 1113,
+     "onset_ms": 225,
+     "offset_ms": 565,
+     "loudest_db": -22,
+     "sharpest": {
+      "ratio": 2.4,
+      "ms": 454,
+      "level_re_vowel_db": -21.6
+     },
+     "closures_ms": [
+      [
+       454,
+       528
+      ]
+     ],
+     "league_i": {
+      "from_ms": 260,
+      "to_ms": 454,
+      "voiced_ms": 194
+     },
+     "said": "liɡ",
+     "length_ms": 711
+    }
+   ],
+   "sha256": "7a0408dfbd0e48dc536c901e7b4d3f838e38a815ac0e337c69c2905153803bf3",
+   "peak": 0.294,
+   "duration_ms": 1824,
+   "ipa": "ˈkɔɹ.mæk liɡ"
+  },
+  {
+   "id": "N4",
+   "status": "word sequence",
+   "input": "ˈkɔɹ.mək liɡ",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 290,
+     "offset_ms": 905,
+     "loudest_db": -18.1,
+     "sharpest": {
+      "ratio": 2.8,
+      "ms": 756,
+      "level_re_vowel_db": -24.2
+     },
+     "closures_ms": [
+      [
+       210,
+       289
+      ],
+      [
+       554,
+       590
+      ],
+      [
+       755,
+       801
+      ]
+     ],
+     "mac_vowel": {
+      "ms": 165,
+      "f1_f2_hz": [
+       490,
+       1470
+      ]
+     },
+     "said": "ˈkɔɹ.mək",
+     "length_ms": 1043
+    },
+    {
+     "start_ms": 1113,
+     "onset_ms": 225,
+     "offset_ms": 645,
+     "loudest_db": -22,
+     "sharpest": {
+      "ratio": 2.9,
+      "ms": 535,
+      "level_re_vowel_db": -22.2
+     },
+     "closures_ms": [
+      [
+       534,
+       608
+      ]
+     ],
+     "league_i": {
+      "from_ms": 260,
+      "to_ms": 534,
+      "voiced_ms": 274
+     },
+     "said": "liɡ",
+     "length_ms": 791
+    }
+   ],
+   "sha256": "a9659d82cf9acf59cfe2b157b98791976420bfcd628c18673e5d100189eaebdf",
+   "peak": 0.289,
+   "duration_ms": 1904,
+   "ipa": "ˈkɔɹ.mək liːɡ"
+  },
+  {
+   "id": "V1",
+   "status": "rendered",
+   "input": "i",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 260,
+     "offset_ms": 505,
+     "loudest_db": -26.4,
+     "sharpest": {
+      "ratio": 1.2,
+      "ms": 347,
+      "level_re_vowel_db": 3
+     },
+     "closures_ms": [],
+     "f1_f2_hz": [
+      310,
+      2560
+     ],
+     "longest_voice_gap_ms": 0,
+     "f0_hz": 242,
+     "f0_range_hz": [
+      217,
+      249
+     ],
+     "said": "i",
+     "length_ms": 650
+    }
+   ],
+   "sha256": "42ae4b3ad0507d5b1ceb5f6b16cb25e1ae5cec17109df44295d19d15c3c45ff2",
+   "peak": 0.11,
+   "duration_ms": 650,
+   "ipa": "i"
+  },
+  {
+   "id": "V2",
+   "status": "rendered",
+   "input": "a",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 500,
+     "loudest_db": -12,
+     "sharpest": {
+      "ratio": 1.1,
+      "ms": 403,
+      "level_re_vowel_db": 1.1
+     },
+     "closures_ms": [],
+     "f1_f2_hz": [
+      920,
+      1850
+     ],
+     "longest_voice_gap_ms": 0,
+     "f0_hz": 241,
+     "f0_range_hz": [
+      216,
+      249
+     ],
+     "said": "a",
+     "length_ms": 650
+    }
+   ],
+   "sha256": "a2389162a16606414ff418e9792eb062aeda858b3b8a2fda59d51450ec063d30",
+   "peak": 0.62,
+   "duration_ms": 650,
+   "ipa": "a"
+  },
+  {
+   "id": "V3",
+   "status": "rendered",
+   "input": "u",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 260,
+     "offset_ms": 505,
+     "loudest_db": -26.7,
+     "sharpest": {
+      "ratio": 1.1,
+      "ms": 347,
+      "level_re_vowel_db": 3.5
+     },
+     "closures_ms": [],
+     "f1_f2_hz": [
+      320,
+      760
+     ],
+     "longest_voice_gap_ms": 0,
+     "f0_hz": 241,
+     "f0_range_hz": [
+      214,
+      249
+     ],
+     "said": "u",
+     "length_ms": 650
+    }
+   ],
+   "sha256": "125475ce8caa7c3b4a9c5078793f453d07b5d257f77b099c8d01971d196ceb68",
+   "peak": 0.11,
+   "duration_ms": 650,
+   "ipa": "u"
+  },
+  {
+   "id": "M1",
+   "status": "rendered",
+   "input": "a.ma",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 835,
+     "loudest_db": -14.7,
+     "sharpest": {
+      "ratio": 1.1,
+      "ms": 432,
+      "level_re_vowel_db": 1.6
+     },
+     "closures_ms": [
+      [
+       555,
+       596
+      ]
+     ],
+     "nose_most_cm2": 1,
+     "closure_re_vowels_db": -3.7,
+     "said": "a.ma",
+     "length_ms": 984
+    }
+   ],
+   "sha256": "31eb5e16432b2aeb67a739a1fadac09154df533a1f40f05e8d813acad896bc42",
+   "peak": 0.513,
+   "duration_ms": 984,
+   "ipa": "a.ma",
+   "reel_from_s": 4.357,
+   "reel_to_s": 4.959,
+   "reel_cut_ms": 252.2
+  },
+  {
+   "id": "M2",
+   "status": "rendered",
+   "input": "a.na",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 835,
+     "loudest_db": -14.7,
+     "sharpest": {
+      "ratio": 1.1,
+      "ms": 710,
+      "level_re_vowel_db": 1.2
+     },
+     "closures_ms": [
+      [
+       529,
+       617
+      ]
+     ],
+     "nose_most_cm2": 1,
+     "closure_re_vowels_db": -4.4,
+     "said": "a.na",
+     "length_ms": 984
+    }
+   ],
+   "sha256": "fa5930aac53a8b08eeac19f4ec9d4be36b92d6e8a81cd8d1f5cc5271b142347f",
+   "peak": 0.513,
+   "duration_ms": 984,
+   "ipa": "a.na",
+   "reel_from_s": 5.309,
+   "reel_to_s": 5.911,
+   "reel_cut_ms": 252.2
+  },
+  {
+   "id": "M3",
+   "status": "rendered",
+   "input": "a.ŋa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 835,
+     "loudest_db": -14.7,
+     "sharpest": {
+      "ratio": 1.1,
+      "ms": 710,
+      "level_re_vowel_db": 1.4
+     },
+     "closures_ms": [
+      [
+       538,
+       611
+      ]
+     ],
+     "nose_most_cm2": 1,
+     "closure_re_vowels_db": -5.2,
+     "said": "a.ŋa",
+     "length_ms": 984
+    }
+   ],
+   "sha256": "c6800216419993b121914770b15d2bc6c544ccbf7fca4926da5f9a32c0ad4449",
+   "peak": 0.513,
+   "duration_ms": 984,
+   "ipa": "a.ŋa",
+   "reel_from_s": 6.261,
+   "reel_to_s": 6.863,
+   "reel_cut_ms": 252.2
+  },
+  {
+   "id": "M4",
+   "status": "rendered",
+   "input": "a.ɲa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 835,
+     "loudest_db": -14.7,
+     "sharpest": {
+      "ratio": 1.1,
+      "ms": 710,
+      "level_re_vowel_db": 1.2
+     },
+     "closures_ms": [
+      [
+       538,
+       611
+      ]
+     ],
+     "nose_most_cm2": 1,
+     "closure_re_vowels_db": -5,
+     "said": "a.ɲa",
+     "length_ms": 984
+    }
+   ],
+   "sha256": "d524d6fd00d4fd7d595d4c183e09777f1135d822c8c7f1a6e95be8d22a0d7613",
+   "peak": 0.513,
+   "duration_ms": 984,
+   "ipa": "a.ɲa"
+  },
+  {
+   "id": "M5",
+   "status": "rendered",
+   "input": "a.ba",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 835,
+     "loudest_db": -13.8,
+     "sharpest": {
+      "ratio": 1.1,
+      "ms": 710,
+      "level_re_vowel_db": 0.7
+     },
+     "closures_ms": [
+      [
+       555,
+       596
+      ]
+     ],
+     "nose_most_cm2": null,
+     "closure_re_vowels_db": -37.2,
+     "said": "a.ba",
+     "length_ms": 984
+    }
+   ],
+   "sha256": "aca6dda79aa08ac8623560db23286f186d49a4a2d4e8ba5c66e8ca7d70cb75ed",
+   "peak": 0.525,
+   "duration_ms": 984,
+   "ipa": "a.ba"
+  },
+  {
+   "id": "M6",
+   "status": "rendered",
+   "input": "a.da",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 835,
+     "loudest_db": -13.7,
+     "sharpest": {
+      "ratio": 1.1,
+      "ms": 492,
+      "level_re_vowel_db": 0.5
+     },
+     "closures_ms": [
+      [
+       529,
+       617
+      ]
+     ],
+     "nose_most_cm2": null,
+     "closure_re_vowels_db": -36.3,
+     "said": "a.da",
+     "length_ms": 984
+    }
+   ],
+   "sha256": "f1b5d671b3d03decde85ee0d613efc6a56f663745c5bab6191a3d30a56f2dd2c",
+   "peak": 0.578,
+   "duration_ms": 984,
+   "ipa": "a.da"
+  },
+  {
+   "id": "M7",
+   "status": "rendered",
+   "input": "a.ɡa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 835,
+     "loudest_db": -14.7,
+     "sharpest": {
+      "ratio": 1.1,
+      "ms": 492,
+      "level_re_vowel_db": 1.6
+     },
+     "closures_ms": [
+      [
+       538,
+       611
+      ]
+     ],
+     "nose_most_cm2": null,
+     "closure_re_vowels_db": -37.3,
+     "said": "a.ɡa",
+     "length_ms": 984
+    }
+   ],
+   "sha256": "5be1349a27e875f3cc6fca52703466168410a8c760afdd151500a0f911733ed7",
+   "peak": 0.536,
+   "duration_ms": 984,
+   "ipa": "a.ɡa"
+  },
+  {
+   "id": "B1",
+   "status": "rendered",
+   "input": "a.ba",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 645,
+     "loudest_db": -14.1,
+     "sharpest": {
+      "ratio": 1.6,
+      "ms": 321,
+      "level_re_vowel_db": -0.4
+     },
+     "closures_ms": [
+      [
+       376,
+       432
+      ]
+     ],
+     "closure_ms": 56,
+     "voiced_share": 1,
+     "pressure_before_release_cmH2O": -2.6,
+     "lowest_pressure_cmH2O": -3.5,
+     "said": "a.ba",
+     "length_ms": 795
+    }
+   ],
+   "sha256": "71fc000b5fffc48c1af900e6b5bc875295aae83ec5fc06dbe98fdd6845f0d832",
+   "peak": 0.524,
+   "duration_ms": 795,
+   "ipa": "a.ba",
+   "reel_from_s": 7.563,
+   "reel_to_s": 7.975,
+   "reel_cut_ms": 252.2
+  },
+  {
+   "id": "B2",
+   "status": "rendered",
+   "input": "a.ɓa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 650,
+     "loudest_db": -13.6,
+     "sharpest": {
+      "ratio": 1.6,
+      "ms": 326,
+      "level_re_vowel_db": 0.7
+     },
+     "closures_ms": [
+      [
+       376,
+       437
+      ]
+     ],
+     "closure_ms": 61,
+     "voiced_share": 1,
+     "pressure_before_release_cmH2O": -7.2,
+     "lowest_pressure_cmH2O": -7.7,
+     "said": "a.ɓa",
+     "length_ms": 800
+    }
+   ],
+   "sha256": "26e3d69e07a772f1c2ffe2bdfa8b3de22cc84641a6f29701837bafecc784a32d",
+   "peak": 0.538,
+   "duration_ms": 800,
+   "ipa": "a.ɓa",
+   "reel_from_s": 8.325,
+   "reel_to_s": 8.742,
+   "reel_cut_ms": 252.2
+  },
+  {
+   "id": "B3",
+   "status": "rendered",
+   "input": "a.da",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 645,
+     "loudest_db": -13.6,
+     "sharpest": {
+      "ratio": 1.6,
+      "ms": 326,
+      "level_re_vowel_db": 0.6
+     },
+     "closures_ms": [
+      [
+       350,
+       453
+      ]
+     ],
+     "closure_ms": 103,
+     "voiced_share": 1,
+     "pressure_before_release_cmH2O": -0.1,
+     "lowest_pressure_cmH2O": -3.3,
+     "said": "a.da",
+     "length_ms": 795
+    }
+   ],
+   "sha256": "f1c9e1ecd85932f23ac243afa02848ab238453569ee216a408e9246a68c3ba87",
+   "peak": 0.579,
+   "duration_ms": 795,
+   "ipa": "a.da"
+  },
+  {
+   "id": "B4",
+   "status": "rendered",
+   "input": "a.ɗa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 650,
+     "loudest_db": -13.5,
+     "sharpest": {
+      "ratio": 1.7,
+      "ms": 326,
+      "level_re_vowel_db": 0.8
+     },
+     "closures_ms": [
+      [
+       350,
+       458
+      ]
+     ],
+     "closure_ms": 108,
+     "voiced_share": 1,
+     "pressure_before_release_cmH2O": -6.2,
+     "lowest_pressure_cmH2O": -9.5,
+     "said": "a.ɗa",
+     "length_ms": 800
+    }
+   ],
+   "sha256": "3cddb677f5fab3ae478e71ab994df899772fd11e2e36d7b1514658891bda502c",
+   "peak": 0.585,
+   "duration_ms": 800,
+   "ipa": "a.ɗa"
+  },
+  {
+   "id": "B5",
+   "status": "rendered",
+   "input": "a.ɡa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 645,
+     "loudest_db": -13.9,
+     "sharpest": {
+      "ratio": 2,
+      "ms": 326,
+      "level_re_vowel_db": -0.2
+     },
+     "closures_ms": [
+      [
+       359,
+       447
+      ]
+     ],
+     "closure_ms": 88,
+     "voiced_share": 1,
+     "pressure_before_release_cmH2O": -0.9,
+     "lowest_pressure_cmH2O": -5.4,
+     "said": "a.ɡa",
+     "length_ms": 795
+    }
+   ],
+   "sha256": "1da13a9e9ee7143dd4a4780f7f7978556f7707bdad1904c7edb065207c8d60c9",
+   "peak": 0.555,
+   "duration_ms": 795,
+   "ipa": "a.ɡa"
+  },
+  {
+   "id": "B6",
+   "status": "rendered",
+   "input": "a.ɠa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 650,
+     "loudest_db": -13.7,
+     "sharpest": {
+      "ratio": 1.4,
+      "ms": 330,
+      "level_re_vowel_db": 0.3
+     },
+     "closures_ms": [
+      [
+       359,
+       452
+      ]
+     ],
+     "closure_ms": 93,
+     "voiced_share": 1,
+     "pressure_before_release_cmH2O": -6.4,
+     "lowest_pressure_cmH2O": -11.7,
+     "said": "a.ɠa",
+     "length_ms": 800
+    }
+   ],
+   "sha256": "6619c8f5b9d3e5d23da65e403092b58dc9bcf531c1a5e0425bb9823e8c7ca3f9",
+   "peak": 0.566,
+   "duration_ms": 800,
+   "ipa": "a.ɠa"
+  },
+  {
+   "id": "E1",
+   "status": "rendered",
+   "input": "a.ta",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 610,
+     "loudest_db": -17.4,
+     "sharpest": {
+      "ratio": 1.2,
+      "ms": 329,
+      "level_re_vowel_db": 1.8
+     },
+     "closures_ms": [
+      [
+       380,
+       488
+      ]
+     ],
+     "closure_ms": 108,
+     "vot_ms": 16,
+     "burst_re_vowel_db": -10.1,
+     "pressure_before_release_cmH2O": 8,
+     "said": "a.ta",
+     "length_ms": 758
+    }
+   ],
+   "sha256": "30129e0da79156f486de2664632ea6bffc8d6a5652b8ef4c1859e34bbea6aecc",
+   "peak": 0.442,
+   "duration_ms": 758,
+   "ipa": "a.ta",
+   "reel_from_s": 9.442,
+   "reel_to_s": 9.819,
+   "reel_cut_ms": 251.5
+  },
+  {
+   "id": "E2",
+   "status": "rendered",
+   "input": "a.tʰa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 690,
+     "loudest_db": -16,
+     "sharpest": {
+      "ratio": 1.4,
+      "ms": 524,
+      "level_re_vowel_db": -11.9
+     },
+     "closures_ms": [
+      [
+       380,
+       488
+      ]
+     ],
+     "closure_ms": 108,
+     "vot_ms": 81,
+     "burst_re_vowel_db": -8,
+     "pressure_before_release_cmH2O": 8,
+     "said": "a.tʰa",
+     "length_ms": 838
+    }
+   ],
+   "sha256": "d1ad3b7732880c1c9959b4602e33b4c84645259b47ef0e6be0f07ee359f57c19",
+   "peak": 0.487,
+   "duration_ms": 838,
+   "ipa": "a.tʰa",
+   "reel_from_s": 10.169,
+   "reel_to_s": 10.627,
+   "reel_cut_ms": 252.1
+  },
+  {
+   "id": "E3",
+   "status": "rendered",
+   "input": "a.tʼa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 620,
+     "loudest_db": -17.1,
+     "sharpest": {
+      "ratio": 1.2,
+      "ms": 339,
+      "level_re_vowel_db": 2
+     },
+     "closures_ms": [
+      [
+       380,
+       460
+      ]
+     ],
+     "closure_ms": 80,
+     "vot_ms": 40,
+     "burst_re_vowel_db": 1.9,
+     "pressure_before_release_cmH2O": 19.5,
+     "said": "a.tʼa",
+     "length_ms": 766
+    }
+   ],
+   "sha256": "7c009e8c392d798c198040409c946f5997b835da1b7e134772f4564fbf987c73",
+   "peak": 0.469,
+   "duration_ms": 766,
+   "ipa": "a.tʼa",
+   "reel_from_s": 10.977,
+   "reel_to_s": 11.358,
+   "reel_cut_ms": 252.1
+  },
+  {
+   "id": "E4",
+   "status": "rendered",
+   "input": "a.pa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 610,
+     "loudest_db": -16.8,
+     "sharpest": {
+      "ratio": 1.3,
+      "ms": 329,
+      "level_re_vowel_db": 1.2
+     },
+     "closures_ms": [
+      [
+       401,
+       470
+      ]
+     ],
+     "closure_ms": 69,
+     "vot_ms": 11,
+     "burst_re_vowel_db": -11.4,
+     "pressure_before_release_cmH2O": 8,
+     "said": "a.pa",
+     "length_ms": 758
+    }
+   ],
+   "sha256": "5357542926bc40e285568b73e97d55c6466e90be4fdadbc7addf13e8beac2a12",
+   "peak": 0.448,
+   "duration_ms": 758,
+   "ipa": "a.pa"
+  },
+  {
+   "id": "E5",
+   "status": "rendered",
+   "input": "a.pʼa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 590,
+     "loudest_db": -17,
+     "sharpest": {
+      "ratio": 1.3,
+      "ms": 339,
+      "level_re_vowel_db": 1.9
+     },
+     "closures_ms": [
+      [
+       401,
+       443
+      ]
+     ],
+     "closure_ms": 42,
+     "vot_ms": 29,
+     "burst_re_vowel_db": -25.9,
+     "pressure_before_release_cmH2O": 3.2,
+     "said": "a.pʼa",
+     "length_ms": 739
+    }
+   ],
+   "sha256": "09ea153ef92db0505eda287ff8d5731b914f568c2e089c69db7583bb5546d692",
+   "peak": 0.441,
+   "duration_ms": 739,
+   "ipa": "a.pʼa"
+  },
+  {
+   "id": "E6",
+   "status": "rendered",
+   "input": "a.ka",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 610,
+     "loudest_db": -16.7,
+     "sharpest": {
+      "ratio": 1.3,
+      "ms": 390,
+      "level_re_vowel_db": -24.3
+     },
+     "closures_ms": [
+      [
+       390,
+       482
+      ]
+     ],
+     "closure_ms": 92,
+     "vot_ms": 23,
+     "burst_re_vowel_db": -23.9,
+     "pressure_before_release_cmH2O": 8,
+     "said": "a.ka",
+     "length_ms": 758
+    }
+   ],
+   "sha256": "1c2f1aa0df457438b57c448b3d6404b31a033357f98577f7bd78f03e3732f168",
+   "peak": 0.461,
+   "duration_ms": 758,
+   "ipa": "a.ka"
+  },
+  {
+   "id": "E7",
+   "status": "rendered",
+   "input": "a.kʼa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 630,
+     "loudest_db": -17.3,
+     "sharpest": {
+      "ratio": 25.9,
+      "ms": 469,
+      "level_re_vowel_db": -21.6
+     },
+     "closures_ms": [
+      [
+       390,
+       454
+      ]
+     ],
+     "closure_ms": 64,
+     "vot_ms": 58,
+     "burst_re_vowel_db": -17.9,
+     "pressure_before_release_cmH2O": 20.4,
+     "said": "a.kʼa",
+     "length_ms": 778
+    }
+   ],
+   "sha256": "78c69cbf4ea36754e894766cf467a7b1fcad3845958870318a21db7ca357b9a8",
+   "peak": 0.45,
+   "duration_ms": 778,
+   "ipa": "a.kʼa"
+  },
+  {
+   "id": "C1",
+   "status": "rendered",
+   "input": "a.k͡ǀa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 635,
+     "loudest_db": -18.6,
+     "sharpest": {
+      "ratio": 1.5,
+      "ms": 321,
+      "level_re_vowel_db": 2.8
+     },
+     "closures_ms": [
+      [
+       353,
+       504
+      ]
+     ],
+     "clicks": [
+      {
+       "symbol": "ǀ",
+       "front_release_ms": 474,
+       "rear_release_ms": 504,
+       "voice_ms": 529,
+       "narrowest_way_out_mm2": 76.1,
+       "peak_full": 825,
+       "peak_1_12k": 8525,
+       "centroid_1_12k": 5735,
+       "above_1k_db": -19.2,
+       "level_re_vowel_db": -4
+      }
+     ],
+     "said": "a.k͡ǀa",
+     "length_ms": 780
+    }
+   ],
+   "sha256": "7bb2b3577818a893a52785da1771363b2ba9ff3146bb28e15d375488a25b4142",
+   "peak": 0.394,
+   "duration_ms": 780,
+   "ipa": "a.k͡ǀa",
+   "reel_from_s": 12.058,
+   "reel_to_s": 12.46,
+   "reel_cut_ms": 251.3
+  },
+  {
+   "id": "C2",
+   "status": "rendered",
+   "input": "a.k͡ǃa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 635,
+     "loudest_db": -18.6,
+     "sharpest": {
+      "ratio": 1.3,
+      "ms": 375,
+      "level_re_vowel_db": -25.5
+     },
+     "closures_ms": [
+      [
+       375,
+       504
+      ]
+     ],
+     "clicks": [
+      {
+       "symbol": "ǃ",
+       "front_release_ms": 469,
+       "rear_release_ms": 504,
+       "voice_ms": 529,
+       "narrowest_way_out_mm2": 83.6,
+       "peak_full": 1025,
+       "peak_1_12k": 1025,
+       "centroid_1_12k": 1081,
+       "above_1k_db": 1.4,
+       "level_re_vowel_db": -8.4
+      }
+     ],
+     "said": "a.k͡ǃa",
+     "length_ms": 780
+    }
+   ],
+   "sha256": "862b1c695d33aac5464dda4ef0783538cf04bd1d7678de7a3505efd735eaef97",
+   "peak": 0.394,
+   "duration_ms": 780,
+   "ipa": "a.k͡ǃa",
+   "reel_from_s": 12.81,
+   "reel_to_s": 13.212,
+   "reel_cut_ms": 251.3
+  },
+  {
+   "id": "C3",
+   "status": "rendered",
+   "input": "a.k͡ǁa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 635,
+     "loudest_db": -18.6,
+     "sharpest": {
+      "ratio": 1.2,
+      "ms": 321,
+      "level_re_vowel_db": 2.8
+     },
+     "closures_ms": [
+      [
+       375,
+       504
+      ]
+     ],
+     "clicks": [
+      {
+       "symbol": "ǁ",
+       "front_release_ms": 474,
+       "rear_release_ms": 504,
+       "voice_ms": 529,
+       "narrowest_way_out_mm2": 83.3,
+       "peak_full": 500,
+       "peak_1_12k": 2275,
+       "centroid_1_12k": 2283,
+       "above_1k_db": -16.2,
+       "level_re_vowel_db": -13.5
+      }
+     ],
+     "said": "a.k͡ǁa",
+     "length_ms": 780
+    }
+   ],
+   "sha256": "b6dead5a344439eace894fe297cf5eb575fb3a36283f60b4ed2c6a85e08ae0cc",
+   "peak": 0.394,
+   "duration_ms": 780,
+   "ipa": "a.k͡ǁa",
+   "reel_from_s": 13.562,
+   "reel_to_s": 13.963,
+   "reel_cut_ms": 251.3
+  },
+  {
+   "id": "C4",
+   "status": "rendered",
+   "input": "a.k͡ǀʰa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 635,
+     "loudest_db": -19.5,
+     "sharpest": {
+      "ratio": 1.7,
+      "ms": 321,
+      "level_re_vowel_db": 3.9
+     },
+     "closures_ms": [
+      [
+       353,
+       504
+      ]
+     ],
+     "clicks": [
+      {
+       "symbol": "ǀ",
+       "front_release_ms": 474,
+       "rear_release_ms": 504,
+       "voice_ms": 556,
+       "narrowest_way_out_mm2": 76.1,
+       "peak_full": 825,
+       "peak_1_12k": 4700,
+       "centroid_1_12k": 5456,
+       "above_1k_db": -20.3,
+       "level_re_vowel_db": -3.3
+      }
+     ],
+     "said": "a.k͡ǀʰa",
+     "length_ms": 780
+    }
+   ],
+   "sha256": "4fa76805b4607277248c874a8c1b52fc93d9950c7224b7b39e0312ac4bf30de5",
+   "peak": 0.407,
+   "duration_ms": 780,
+   "ipa": "a.k͡ǀʰa"
+  },
+  {
+   "id": "C5",
+   "status": "rendered",
+   "input": "a.ŋ͡ǀa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 635,
+     "loudest_db": -21,
+     "sharpest": {
+      "ratio": 1.7,
+      "ms": 321,
+      "level_re_vowel_db": 3.3
+     },
+     "closures_ms": [
+      [
+       353,
+       504
+      ]
+     ],
+     "clicks": [
+      {
+       "symbol": "ǀ",
+       "front_release_ms": 474,
+       "rear_release_ms": 504,
+       "voice_ms": 475,
+       "narrowest_way_out_mm2": 76.1,
+       "peak_full": 825,
+       "peak_1_12k": 3325,
+       "centroid_1_12k": 5637,
+       "above_1k_db": -18,
+       "level_re_vowel_db": 0.3
+      }
+     ],
+     "said": "a.ŋ͡ǀa",
+     "length_ms": 780
+    }
+   ],
+   "sha256": "38d39187daa26531e35c96f3d0ab0364bf6b7a835641b88ff4c7f8b7bf8264e7",
+   "peak": 0.344,
+   "duration_ms": 780,
+   "ipa": "a.ŋ͡ǀa"
+  },
+  {
+   "id": "S1",
+   "status": "rendered",
+   "input": "a.sa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 855,
+     "loudest_db": -14.7,
+     "sharpest": {
+      "ratio": 1.3,
+      "ms": 537,
+      "level_re_vowel_db": -16.6
+     },
+     "closures_ms": [],
+     "center_ms": 618,
+     "peak_1_12k": 6994,
+     "centroid_1_12k": 6840,
+     "level_re_vowel_db": -11.8,
+     "closure_before_ms": 0,
+     "said": "a.sa",
+     "length_ms": 1004
+    }
+   ],
+   "sha256": "601a71559c9f1c6f9d4da5510527b24ed45e806692a963037a37fecce6935dd1",
+   "peak": 0.527,
+   "duration_ms": 1004,
+   "ipa": "a.sa",
+   "reel_from_s": 14.663,
+   "reel_to_s": 15.284,
+   "reel_cut_ms": 252.2
+  },
+  {
+   "id": "S2",
+   "status": "rendered",
+   "input": "a.ʃa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 855,
+     "loudest_db": -13.9,
+     "sharpest": {
+      "ratio": 1.3,
+      "ms": 616,
+      "level_re_vowel_db": -15.1
+     },
+     "closures_ms": [],
+     "center_ms": 613,
+     "peak_1_12k": 2288,
+     "centroid_1_12k": 3270,
+     "level_re_vowel_db": -12.2,
+     "closure_before_ms": 0,
+     "said": "a.ʃa",
+     "length_ms": 1004
+    }
+   ],
+   "sha256": "f9122153739b21f28d584448187722a0c23b328ce5ebd820a0dd1a1837eb575e",
+   "peak": 0.548,
+   "duration_ms": 1004,
+   "ipa": "a.ʃa",
+   "reel_from_s": 15.634,
+   "reel_to_s": 16.254,
+   "reel_cut_ms": 252.2
+  },
+  {
+   "id": "S3",
+   "status": "rendered",
+   "input": "a.fa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 855,
+     "loudest_db": -14.7,
+     "sharpest": {
+      "ratio": 1.1,
+      "ms": 526,
+      "level_re_vowel_db": -18.2
+     },
+     "closures_ms": [],
+     "center_ms": 616,
+     "peak_1_12k": 5206,
+     "centroid_1_12k": 5350,
+     "level_re_vowel_db": -30,
+     "closure_before_ms": 0,
+     "said": "a.fa",
+     "length_ms": 1004
+    }
+   ],
+   "sha256": "cbeb45bc965d1c55465409e02dcba149ada875110c0414eface220010f2f49ee",
+   "peak": 0.513,
+   "duration_ms": 1004,
+   "ipa": "a.fa"
+  },
+  {
+   "id": "S4",
+   "status": "rendered",
+   "input": "a.t͡ʃa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 895,
+     "loudest_db": -13.9,
+     "sharpest": {
+      "ratio": 1.1,
+      "ms": 708,
+      "level_re_vowel_db": -18.4
+     },
+     "closures_ms": [
+      [
+       543,
+       587
+      ]
+     ],
+     "center_ms": 643,
+     "peak_1_12k": 2244,
+     "centroid_1_12k": 3406,
+     "level_re_vowel_db": -11,
+     "closure_before_ms": 44,
+     "said": "a.t͡ʃa",
+     "length_ms": 1044
+    }
+   ],
+   "sha256": "19997a9b4f99943aefddc0d60c6aa1182ac3b9b85b81acd80029c172d49b9bc2",
+   "peak": 0.555,
+   "duration_ms": 1044,
+   "ipa": "a.t͡ʃa"
+  },
+  {
+   "id": "R1",
+   "status": "rendered",
+   "input": "ˈpe.ɾo",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 275,
+     "offset_ms": 765,
+     "loudest_db": -18.2,
+     "sharpest": {
+      "ratio": 1.2,
+      "ms": 569,
+      "level_re_vowel_db": -2.1
+     },
+     "closures_ms": [
+      [
+       211,
+       276
+      ],
+      [
+       510,
+       546
+      ]
+     ],
+     "interruptions": 1,
+     "said": "ˈpe.ɾo",
+     "length_ms": 912
+    }
+   ],
+   "sha256": "d7f1e9a47777542731c9cd3ebba84f73e2f1eb91b44aebfb682586099df9c391",
+   "peak": 0.29,
+   "duration_ms": 912,
+   "ipa": "ˈpe.ɾo"
+  },
+  {
+   "id": "R2",
+   "status": "rendered",
+   "input": "ˈpe.ro",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 275,
+     "offset_ms": 765,
+     "loudest_db": -18.2,
+     "sharpest": {
+      "ratio": 1.1,
+      "ms": 464,
+      "level_re_vowel_db": -0.4
+     },
+     "closures_ms": [
+      [
+       211,
+       276
+      ],
+      [
+       494,
+       510
+      ],
+      [
+       527,
+       543
+      ],
+      [
+       560,
+       576
+      ]
+     ],
+     "interruptions": 3,
+     "said": "ˈpe.ro",
+     "length_ms": 912
+    }
+   ],
+   "sha256": "34d9fdf3ef272872845b08193a26e0d390ec6cbc8f00bf8839fe153a98fd02da",
+   "peak": 0.317,
+   "duration_ms": 912,
+   "ipa": "ˈpe.ro"
+  },
+  {
+   "id": "J1",
+   "status": "rendered",
+   "input": "ki̥.te",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 265,
+     "offset_ms": 635,
+     "loudest_db": -17.6,
+     "sharpest": {
+      "ratio": 2.1,
+      "ms": 359,
+      "level_re_vowel_db": -7.5
+     },
+     "closures_ms": [
+      [
+       210,
+       263
+      ],
+      [
+       362,
+       431
+      ]
+     ],
+     "closure_ms": 69,
+     "said": "ki̥.te",
+     "length_ms": 782
+    }
+   ],
+   "sha256": "5e2bc4b8e050218e16e20fd962dd3cc9a469e3aa22115be56f13073f59af4a48",
+   "peak": 0.246,
+   "duration_ms": 782,
+   "ipa": "ki̥.te",
+   "reel_from_s": 16.954,
+   "reel_to_s": 17.372,
+   "reel_cut_ms": 257.6
+  },
+  {
+   "id": "J2",
+   "status": "rendered",
+   "input": "ki̥t.te",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 265,
+     "offset_ms": 800,
+     "loudest_db": -16.8,
+     "sharpest": {
+      "ratio": 2.3,
+      "ms": 361,
+      "level_re_vowel_db": -10.3
+     },
+     "closures_ms": [
+      [
+       210,
+       263
+      ],
+      [
+       362,
+       594
+      ]
+     ],
+     "closure_ms": 232,
+     "said": "ki̥t.te",
+     "length_ms": 944
+    }
+   ],
+   "sha256": "c9dedb2a28aa7626f30c7c0653edf516ffb95e831b28f2a45225fda1efb8cf03",
+   "peak": 0.272,
+   "duration_ms": 944,
+   "ipa": "ki̥t.te",
+   "reel_from_s": 17.722,
+   "reel_to_s": 18.297,
+   "reel_cut_ms": 257.6
+  },
+  {
+   "id": "X1",
+   "status": "rendered",
+   "input": "i.k͡ǃaː.ⁿda",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 945,
+     "loudest_db": -15.2,
+     "sharpest": {
+      "ratio": 9.5,
+      "ms": 377,
+      "level_re_vowel_db": -11.4
+     },
+     "closures_ms": [
+      [
+       375,
+       504
+      ],
+      [
+       713,
+       825
+      ]
+     ],
+     "clicks": [
+      {
+       "symbol": "ǃ",
+       "front_release_ms": 469,
+       "rear_release_ms": 504,
+       "voice_ms": 529,
+       "narrowest_way_out_mm2": 97.5,
+       "peak_full": 1075,
+       "peak_1_12k": 1075,
+       "centroid_1_12k": 1104,
+       "above_1k_db": 2.9,
+       "level_re_vowel_db": -11.9
+      }
+     ],
+     "said": "i.k͡ǃaː.ⁿda",
+     "length_ms": 1092
+    }
+   ],
+   "sha256": "3dd3ce7853e3fde8d3377363957ad451eaa73dd46751002cb2875551d9590589",
+   "peak": 0.526,
+   "duration_ms": 1092,
+   "ipa": "i.k͡ǃaː.ⁿda"
+  },
+  {
+   "id": "X2",
+   "status": "rendered",
+   "input": "i.si.k͡ǁʰɔː.sa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 1135,
+     "loudest_db": -16.6,
+     "sharpest": {
+      "ratio": 1.5,
+      "ms": 985,
+      "level_re_vowel_db": -12.6
+     },
+     "closures_ms": [
+      [
+       565,
+       694
+      ]
+     ],
+     "clicks": [
+      {
+       "symbol": "ǁ",
+       "front_release_ms": 664,
+       "rear_release_ms": 694,
+       "voice_ms": 746,
+       "narrowest_way_out_mm2": 0.4,
+       "peak_full": 175,
+       "peak_1_12k": 1150,
+       "centroid_1_12k": 6606,
+       "above_1k_db": -32.9,
+       "level_re_vowel_db": -45.5
+      }
+     ],
+     "said": "i.si.k͡ǁʰɔː.sa",
+     "length_ms": 1282
+    }
+   ],
+   "sha256": "cdf525842775a0a17f56c320b7bbf91a03816469f6cf95273fe8720a872ac3ce",
+   "peak": 0.404,
+   "duration_ms": 1282,
+   "ipa": "i.si.k͡ǁʰɔː.sa"
+  },
+  {
+   "id": "X3",
+   "status": "rendered",
+   "input": "ɡ͡ǃʱiː.ɓa",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 290,
+     "offset_ms": 775,
+     "loudest_db": -17.6,
+     "sharpest": {
+      "ratio": 1.2,
+      "ms": 403,
+      "level_re_vowel_db": -10.2
+     },
+     "closures_ms": [
+      [
+       210,
+       339
+      ],
+      [
+       560,
+       634
+      ]
+     ],
+     "clicks": [
+      {
+       "symbol": "ǃ",
+       "front_release_ms": 304,
+       "rear_release_ms": 339,
+       "voice_ms": 305,
+       "narrowest_way_out_mm2": 171.1,
+       "peak_full": 1375,
+       "peak_1_12k": 1375,
+       "centroid_1_12k": 1337,
+       "above_1k_db": 6,
+       "level_re_vowel_db": -9.3
+      }
+     ],
+     "said": "ɡ͡ǃʱiː.ɓa",
+     "length_ms": 923
+    }
+   ],
+   "sha256": "bced1a96aaef104f20152528463076c7eba3e79703910be69ed93da4342e7ed8",
+   "peak": 0.432,
+   "duration_ms": 923,
+   "ipa": "ɡ͡ǃʱiː.ɓa"
+  },
+  {
+   "id": "X4",
+   "status": "rendered",
+   "input": "a.m̩.kʼɛː.la",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 990,
+     "loudest_db": -17.5,
+     "sharpest": {
+      "ratio": 1.4,
+      "ms": 436,
+      "level_re_vowel_db": -2.1
+     },
+     "closures_ms": [
+      [
+       387,
+       544
+      ]
+     ],
+     "ejective": {
+      "nose_open_cm2": 0.11,
+      "vot_ms": 58,
+      "pressure_before_release_cmH2O": 0
+     },
+     "said": "a.m̩.kʼɛː.la",
+     "length_ms": 1140
+    }
+   ],
+   "sha256": "181a12621c9ea790f1668c0ed8d2beac4ff461a2d5d61e547f048127fbcb94c3",
+   "peak": 0.388,
+   "duration_ms": 1140,
+   "ipa": "a.m̩.kʼɛː.la"
+  },
+  {
+   "id": "P1",
+   "status": "rendered",
+   "input": "mi maˈma me ˈmi.ma, breaks 0 0 0",
+   "connected": true,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 260,
+     "offset_ms": 1895,
+     "loudest_db": -17.5,
+     "sharpest": {
+      "ratio": 1.2,
+      "ms": 356,
+      "level_re_vowel_db": -2.6
+     },
+     "closures_ms": [
+      [
+       245,
+       258
+      ],
+      [
+       464,
+       480
+      ],
+      [
+       698,
+       721
+      ],
+      [
+       1193,
+       1246
+      ],
+      [
+       1543,
+       1560
+      ]
+     ],
+     "syllables_per_s": 3.67,
+     "words": [
+      {
+       "ms": 256,
+       "f0_top_hz": 202,
+       "f0_end_hz": 198
+      },
+      {
+       "ms": 498,
+       "f0_top_hz": 200,
+       "f0_end_hz": 198
+      },
+      {
+       "ms": 222,
+       "f0_top_hz": 251,
+       "f0_end_hz": 251
+      },
+      {
+       "ms": 719,
+       "f0_top_hz": 252,
+       "f0_end_hz": 172
+      }
+     ],
+     "said": "mi.ma.ma.me.mi.ma",
+     "length_ms": 2045
+    }
+   ],
+   "sha256": "67062e852d07dd4405ee490336ce64acb7070e79e13d3fd9bd73ffb07bd82f68",
+   "peak": 0.473,
+   "duration_ms": 2045,
+   "ipa": "mi maˈma me ˈmi.ma",
+   "reel_from_s": 18.997,
+   "reel_to_s": 20.682,
+   "reel_cut_ms": 225.5
+  },
+  {
+   "id": "P2",
+   "status": "word sequence",
+   "input": "m̩ˈtɔ.tɔ m̩ˈɗɔ.ɠɔ",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 295,
+     "offset_ms": 990,
+     "loudest_db": -17.9,
+     "sharpest": {
+      "ratio": 2.1,
+      "ms": 425,
+      "level_re_vowel_db": -23.5
+     },
+     "closures_ms": [
+      [
+       261,
+       461
+      ],
+      [
+       651,
+       754
+      ]
+     ],
+     "said": "m̩ˈtɔ.tɔ",
+     "length_ms": 1141
+    },
+    {
+     "start_ms": 1211,
+     "onset_ms": 295,
+     "offset_ms": 880,
+     "loudest_db": -18.3,
+     "sharpest": {
+      "ratio": 1.4,
+      "ms": 737,
+      "level_re_vowel_db": 2.7
+     },
+     "closures_ms": [
+      [
+       261,
+       457
+      ],
+      [
+       589,
+       682
+      ]
+     ],
+     "said": "m̩ˈɗɔ.ɠɔ",
+     "length_ms": 1030
+    }
+   ],
+   "sha256": "13981d28518b5cd2be6fea7f5e4ba2302d6f5d91903e50930d92b46a1c40c557",
+   "peak": 0.322,
+   "duration_ms": 2241,
+   "ipa": "m̩ˈtɔ.tɔ m̩ˈɗɔ.ɠɔ",
+   "reel_from_s": 21.032,
+   "reel_to_s": 22.89,
+   "reel_cut_ms": 262
+  },
+  {
+   "id": "P3",
+   "status": "word sequence",
+   "input": "vuː.la u.k͡ǀaː.ᵑɡɔ",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 220,
+     "offset_ms": 645,
+     "loudest_db": -17.9,
+     "sharpest": {
+      "ratio": 1.2,
+      "ms": 269,
+      "level_re_vowel_db": -1.2
+     },
+     "closures_ms": [],
+     "said": "vuː.la",
+     "length_ms": 792
+    },
+    {
+     "start_ms": 862,
+     "onset_ms": 285,
+     "offset_ms": 940,
+     "loudest_db": -14.6,
+     "sharpest": {
+      "ratio": 1.8,
+      "ms": 763,
+      "level_re_vowel_db": -26
+     },
+     "closures_ms": [
+      [
+       350,
+       504
+      ],
+      [
+       721,
+       819
+      ]
+     ],
+     "clicks": [
+      {
+       "symbol": "ǀ",
+       "front_release_ms": 474,
+       "rear_release_ms": 504,
+       "voice_ms": 529,
+       "narrowest_way_out_mm2": 42.4,
+       "peak_full": 725,
+       "peak_1_12k": 4525,
+       "centroid_1_12k": 6191,
+       "above_1k_db": -20,
+       "level_re_vowel_db": -10.1
+      }
+     ],
+     "said": "u.k͡ǀaː.ᵑɡɔ",
+     "length_ms": 1092
+    }
+   ],
+   "sha256": "53da58c5a5a936c27b86ee8f60dfb6eda46e744778694226480bb0ceff464dd6",
+   "peak": 0.529,
+   "duration_ms": 1954,
+   "ipa": "vuː.la u.k͡ǀaː.ᵑɡɔ",
+   "reel_from_s": 23.24,
+   "reel_to_s": 24.878,
+   "reel_cut_ms": 182.5
+  },
+  {
+   "id": "P4",
+   "status": "rendered",
+   "input": "a.ka.i ha.na, breaks 0",
+   "connected": true,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 265,
+     "offset_ms": 940,
+     "loudest_db": -17.1,
+     "sharpest": {
+      "ratio": 1.9,
+      "ms": 314,
+      "level_re_vowel_db": -9
+     },
+     "closures_ms": [
+      [
+       340,
+       370
+      ],
+      [
+       713,
+       750
+      ]
+     ],
+     "syllables_per_s": 7.41,
+     "words": [
+      {
+       "ms": 389,
+       "f0_top_hz": 244,
+       "f0_end_hz": 244
+      },
+      {
+       "ms": 349,
+       "f0_top_hz": 252,
+       "f0_end_hz": 178
+      }
+     ],
+     "said": "a.ka.i.ha.na",
+     "length_ms": 1088
+    }
+   ],
+   "sha256": "ba36dab479b7de82c69ac2d890ee5da73997b9c27a2d71ea230a1b2d8891424f",
+   "peak": 0.356,
+   "duration_ms": 1088,
+   "ipa": "a.ka.i ha.na",
+   "reel_from_s": 25.228,
+   "reel_to_s": 25.992,
+   "reel_cut_ms": 231.3
+  },
+  {
+   "id": "D1",
+   "status": "rendered",
+   "input": "hun",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 185,
+     "offset_ms": 490,
+     "loudest_db": -22.6,
+     "sharpest": {
+      "ratio": 2,
+      "ms": 248,
+      "level_re_vowel_db": -15.5
+     },
+     "closures_ms": [
+      [
+       388,
+       630
+      ]
+     ],
+     "longest_voice_gap_ms": 52,
+     "f0_lowest_hz": 202,
+     "creak_most": 0,
+     "said": "hun",
+     "length_ms": 629
+    }
+   ],
+   "sha256": "c2b532e78ca2c36d9e904870da03c53a51af7acc6659f8d182706fe7f81e5cc5",
+   "peak": 0.164,
+   "duration_ms": 629,
+   "ipa": "hun",
+   "reel_from_s": 26.692,
+   "reel_to_s": 27.054,
+   "reel_cut_ms": 179.4
+  },
+  {
+   "id": "D2",
+   "status": "rendered",
+   "input": "hunˀ",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 185,
+     "offset_ms": 515,
+     "loudest_db": -24.2,
+     "sharpest": {
+      "ratio": 1.1,
+      "ms": 269,
+      "level_re_vowel_db": -13.5
+     },
+     "closures_ms": [
+      [
+       388,
+       660
+      ]
+     ],
+     "longest_voice_gap_ms": 52,
+     "f0_lowest_hz": 179,
+     "creak_most": 1,
+     "said": "hunˀ",
+     "length_ms": 659
+    }
+   ],
+   "sha256": "9866b4b2f3ed2ecbb3f946be11e60c7e644432d14e4ad9fcfab599b5478f985a",
+   "peak": 0.172,
+   "duration_ms": 659,
+   "ipa": "hunˀ",
+   "reel_from_s": 27.404,
+   "reel_to_s": 27.792,
+   "reel_cut_ms": 179.5
+  },
+  {
+   "id": "D3",
+   "status": "rendered",
+   "input": "ˈb̥œ.nɐ",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 345,
+     "offset_ms": 705,
+     "loudest_db": -18.4,
+     "sharpest": {
+      "ratio": 1.2,
+      "ms": 469,
+      "level_re_vowel_db": -1
+     },
+     "closures_ms": [
+      [
+       212,
+       348
+      ],
+      [
+       489,
+       552
+      ]
+     ],
+     "longest_voice_gap_ms": 0,
+     "f0_lowest_hz": 199,
+     "creak_most": 0,
+     "said": "ˈb̥œ.nɐ",
+     "length_ms": 848
+    }
+   ],
+   "sha256": "a3513156c6a8bea9e041769f6752fd22f5d25f2e274100e6f8603d483481be7f",
+   "peak": 0.278,
+   "duration_ms": 848,
+   "ipa": "ˈb̥œ.nɐ",
+   "reel_from_s": 28.142,
+   "reel_to_s": 28.537,
+   "reel_cut_ms": 341.4
+  },
+  {
+   "id": "D4",
+   "status": "rendered",
+   "input": "ˈb̥œnˀ.ɐ",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 345,
+     "offset_ms": 745,
+     "loudest_db": -20.4,
+     "sharpest": {
+      "ratio": 1.2,
+      "ms": 679,
+      "level_re_vowel_db": 4.8
+     },
+     "closures_ms": [
+      [
+       212,
+       348
+      ],
+      [
+       489,
+       582
+      ]
+     ],
+     "longest_voice_gap_ms": 0,
+     "f0_lowest_hz": 183,
+     "creak_most": 1,
+     "said": "ˈb̥œnˀ.ɐ",
+     "length_ms": 887
+    }
+   ],
+   "sha256": "1919b4b71d22ca0166875383b19ac4db484aacf00a7debffd5564846c3f04315",
+   "peak": 0.249,
+   "duration_ms": 887,
+   "ipa": "ˈb̥œnˀ.ɐ",
+   "reel_from_s": 28.887,
+   "reel_to_s": 29.325,
+   "reel_cut_ms": 341.4
+  },
+  {
+   "id": "F1",
+   "status": "rendered",
+   "input": "ʁɔ.mɛ̃ ʁa.ni.ma la ʒɔ.li ma.mɑ̃, breaks 1 1 0 0",
+   "connected": true,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 215,
+     "offset_ms": 3110,
+     "loudest_db": -12.9,
+     "sharpest": {
+      "ratio": 1.2,
+      "ms": 832,
+      "level_re_vowel_db": -1
+     },
+     "closures_ms": [
+      [
+       459,
+       484
+      ],
+      [
+       1023,
+       1083
+      ],
+      [
+       1283,
+       1310
+      ],
+      [
+       2357,
+       2383
+      ],
+      [
+       2617,
+       2634
+      ]
+     ],
+     "syllables_per_s": 3.45,
+     "words": [
+      {
+       "ms": 580,
+       "f0_top_hz": 255,
+       "f0_end_hz": 255
+      },
+      {
+       "ms": 827,
+       "f0_top_hz": 255,
+       "f0_end_hz": 241
+      },
+      {
+       "ms": 247,
+       "f0_top_hz": 241,
+       "f0_end_hz": 195
+      },
+      {
+       "ms": 494,
+       "f0_top_hz": 224,
+       "f0_end_hz": 223
+      },
+      {
+       "ms": 760,
+       "f0_top_hz": 223,
+       "f0_end_hz": 162
+      }
+     ],
+     "said": "ʁɔ.mɛ̃.ʁa.ni.ma.la.ʒɔ.li.ma.mɑ̃",
+     "length_ms": 3259
+    }
+   ],
+   "sha256": "f7f18bfee5209d23aa0f3022c52f81d476b8a02ba67a3c69f40e05e7859fb6fc",
+   "peak": 0.598,
+   "duration_ms": 3259,
+   "ipa": "ʁɔ.mɛ̃ ʁa.ni.ma la ʒɔ.li ma.mɑ̃",
+   "reel_from_s": 30.025,
+   "reel_to_s": 32.975,
+   "reel_cut_ms": 175.2
+  },
+  {
+   "id": "A1",
+   "status": "rendered",
+   "input": "ˈmaɪ.ə sɔ ˈni.nə, breaks 0 0, rate 0.8",
+   "connected": true,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 310,
+     "offset_ms": 2395,
+     "loudest_db": -13.1,
+     "sharpest": {
+      "ratio": 1.6,
+      "ms": 1364,
+      "level_re_vowel_db": -5.9
+     },
+     "closures_ms": [
+      [
+       267,
+       335
+      ],
+      [
+       1386,
+       1520
+      ],
+      [
+       1855,
+       1926
+      ]
+     ],
+     "syllables_per_s": 2.4,
+     "words": [
+      {
+       "ms": 810,
+       "f0_top_hz": 249,
+       "f0_end_hz": 205
+      },
+      {
+       "ms": 380,
+       "f0_top_hz": 242,
+       "f0_end_hz": 242
+      },
+      {
+       "ms": 1007,
+       "f0_top_hz": 242,
+       "f0_end_hz": 172
+      }
+     ],
+     "said": "maɪ.ə.sɔ.ni.nə",
+     "length_ms": 2548
+    }
+   ],
+   "sha256": "632c1fd9859be5960cbcafe176c2d47654c72b0b3b4371b8414f0cf97f7cc805",
+   "peak": 0.598,
+   "duration_ms": 2548,
+   "ipa": "ˈmaɪ.ə sɔ ˈni.nə",
+   "reel_from_s": 33.675,
+   "reel_to_s": 35.805,
+   "reel_cut_ms": 278.8
+  },
+  {
+   "id": "A2",
+   "status": "rendered",
+   "input": "ˈmaɪ.ə sɔ ˈni.nə, breaks 0 0",
+   "connected": true,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 1955,
+     "loudest_db": -13.9,
+     "sharpest": {
+      "ratio": 1.6,
+      "ms": 1125,
+      "level_re_vowel_db": -3.8
+     },
+     "closures_ms": [
+      [
+       256,
+       298
+      ],
+      [
+       1148,
+       1250
+      ],
+      [
+       1523,
+       1573
+      ]
+     ],
+     "syllables_per_s": 2.99,
+     "words": [
+      {
+       "ms": 648,
+       "f0_top_hz": 249,
+       "f0_end_hz": 208
+      },
+      {
+       "ms": 304,
+       "f0_top_hz": 241,
+       "f0_end_hz": 241
+      },
+      {
+       "ms": 805,
+       "f0_top_hz": 241,
+       "f0_end_hz": 172
+      }
+     ],
+     "said": "maɪ.ə.sɔ.ni.nə",
+     "length_ms": 2108
+    }
+   ],
+   "sha256": "b5debd3420ea87881fc11d5e033ea0fb0b3c3b97658d1b4da1310b80782738fa",
+   "peak": 0.602,
+   "duration_ms": 2108,
+   "ipa": "ˈmaɪ.ə sɔ ˈni.nə",
+   "reel_from_s": 36.155,
+   "reel_to_s": 37.873,
+   "reel_cut_ms": 253.7
+  },
+  {
+   "id": "A3",
+   "status": "rendered",
+   "input": "ˈmaɪ.ə sɔ ˈni.nə, breaks 0 0, rate 1.25",
+   "connected": true,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 265,
+     "offset_ms": 1605,
+     "loudest_db": -14.3,
+     "sharpest": {
+      "ratio": 1.5,
+      "ms": 806,
+      "level_re_vowel_db": -20.6
+     },
+     "closures_ms": [
+      [
+       247,
+       268
+      ],
+      [
+       958,
+       1034
+      ],
+      [
+       1257,
+       1289
+      ]
+     ],
+     "syllables_per_s": 3.73,
+     "words": [
+      {
+       "ms": 518,
+       "f0_top_hz": 249,
+       "f0_end_hz": 211
+      },
+      {
+       "ms": 243,
+       "f0_top_hz": 240,
+       "f0_end_hz": 240
+      },
+      {
+       "ms": 644,
+       "f0_top_hz": 241,
+       "f0_end_hz": 172
+      }
+     ],
+     "said": "maɪ.ə.sɔ.ni.nə",
+     "length_ms": 1757
+    }
+   ],
+   "sha256": "fc89dc772ec2619a0cc5e94fa299e070b1b5f243c50d3a19a9de8d71b30aac32",
+   "peak": 0.583,
+   "duration_ms": 1757,
+   "ipa": "ˈmaɪ.ə sɔ ˈni.nə",
+   "reel_from_s": 38.223,
+   "reel_to_s": 39.611,
+   "reel_cut_ms": 233.2
+  },
+  {
+   "id": "I1",
+   "status": "rendered",
+   "input": "ˈmaɪ.ə sɔ ˈni.nə, breaks 0 0",
+   "connected": true,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 1955,
+     "loudest_db": -13.9,
+     "sharpest": {
+      "ratio": 1.6,
+      "ms": 1125,
+      "level_re_vowel_db": -3.8
+     },
+     "closures_ms": [
+      [
+       256,
+       298
+      ],
+      [
+       1148,
+       1250
+      ],
+      [
+       1523,
+       1573
+      ]
+     ],
+     "syllables_per_s": 2.99,
+     "words": [
+      {
+       "ms": 648,
+       "f0_top_hz": 249,
+       "f0_end_hz": 208
+      },
+      {
+       "ms": 304,
+       "f0_top_hz": 241,
+       "f0_end_hz": 241
+      },
+      {
+       "ms": 805,
+       "f0_top_hz": 241,
+       "f0_end_hz": 172
+      }
+     ],
+     "said": "maɪ.ə.sɔ.ni.nə",
+     "length_ms": 2108
+    }
+   ],
+   "sha256": "b5debd3420ea87881fc11d5e033ea0fb0b3c3b97658d1b4da1310b80782738fa",
+   "peak": 0.602,
+   "duration_ms": 2108,
+   "ipa": "ˈmaɪ.ə sɔ ˈni.nə",
+   "reel_from_s": 40.311,
+   "reel_to_s": 42.028,
+   "reel_cut_ms": 253.7
+  },
+  {
+   "id": "I2",
+   "status": "rendered",
+   "input": "ˈmaɪ.ə sɔ ˈni.nə, breaks 0 0, question",
+   "connected": true,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 1960,
+     "loudest_db": -13.9,
+     "sharpest": {
+      "ratio": 1.6,
+      "ms": 928,
+      "level_re_vowel_db": -10.6
+     },
+     "closures_ms": [
+      [
+       256,
+       298
+      ],
+      [
+       1148,
+       1250
+      ],
+      [
+       1523,
+       1573
+      ]
+     ],
+     "syllables_per_s": 2.99,
+     "words": [
+      {
+       "ms": 648,
+       "f0_top_hz": 249,
+       "f0_end_hz": 208
+      },
+      {
+       "ms": 304,
+       "f0_top_hz": 241,
+       "f0_end_hz": 241
+      },
+      {
+       "ms": 805,
+       "f0_top_hz": 288,
+       "f0_end_hz": 288
+      }
+     ],
+     "said": "maɪ.ə.sɔ.ni.nə",
+     "length_ms": 2108
+    }
+   ],
+   "sha256": "bb0946ea95fa159d7192c5a1e579b911b14398127cc02cb9885ca949241639f2",
+   "peak": 0.602,
+   "duration_ms": 2108,
+   "ipa": "ˈmaɪ.ə sɔ ˈni.nə",
+   "reel_from_s": 42.378,
+   "reel_to_s": 44.099,
+   "reel_cut_ms": 253.7
+  },
+  {
+   "id": "I3",
+   "status": "rendered",
+   "input": "ˈmaɪ.ə sɔ ˈni.nə, breaks 0 0, focus on Maya",
+   "connected": true,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 300,
+     "offset_ms": 1900,
+     "loudest_db": -13.4,
+     "sharpest": {
+      "ratio": 1.9,
+      "ms": 901,
+      "level_re_vowel_db": -19.4
+     },
+     "closures_ms": [
+      [
+       262,
+       319
+      ],
+      [
+       1196,
+       1268
+      ],
+      [
+       1486,
+       1532
+      ]
+     ],
+     "syllables_per_s": 3.13,
+     "words": [
+      {
+       "ms": 707,
+       "f0_top_hz": 272,
+       "f0_end_hz": 188
+      },
+      {
+       "ms": 292,
+       "f0_top_hz": 188,
+       "f0_end_hz": 181
+      },
+      {
+       "ms": 703,
+       "f0_top_hz": 182,
+       "f0_end_hz": 172
+      }
+     ],
+     "said": "maɪ.ə.sɔ.ni.nə",
+     "length_ms": 2053
+    }
+   ],
+   "sha256": "c15a9fd9ba1f7ebc354146ccff40c90345c180ab9a1bfed95386a81516ee1284",
+   "peak": 0.568,
+   "duration_ms": 2053,
+   "ipa": "ˈmaɪ.ə sɔ ˈni.nə",
+   "reel_from_s": 44.449,
+   "reel_to_s": 46.098,
+   "reel_cut_ms": 267.6
+  },
+  {
+   "id": "I4",
+   "status": "rendered",
+   "input": "ˈmaɪ.ə sɔ ˈni.nə, breaks 0 0, focus on Nina",
+   "connected": true,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 285,
+     "offset_ms": 2010,
+     "loudest_db": -13.9,
+     "sharpest": {
+      "ratio": 1.6,
+      "ms": 928,
+      "level_re_vowel_db": -10.6
+     },
+     "closures_ms": [
+      [
+       256,
+       298
+      ],
+      [
+       1149,
+       1268
+      ],
+      [
+       1576,
+       1626
+      ]
+     ],
+     "syllables_per_s": 2.9,
+     "words": [
+      {
+       "ms": 648,
+       "f0_top_hz": 249,
+       "f0_end_hz": 208
+      },
+      {
+       "ms": 304,
+       "f0_top_hz": 241,
+       "f0_end_hz": 241
+      },
+      {
+       "ms": 858,
+       "f0_top_hz": 258,
+       "f0_end_hz": 172
+      }
+     ],
+     "said": "maɪ.ə.sɔ.ni.nə",
+     "length_ms": 2161
+    }
+   ],
+   "sha256": "99a71039bf8cd4f9e6977805c1c15835c325427b26c2561ff1e37f128f3d635b",
+   "peak": 0.602,
+   "duration_ms": 2161,
+   "ipa": "ˈmaɪ.ə sɔ ˈni.nə",
+   "reel_from_s": 46.448,
+   "reel_to_s": 48.217,
+   "reel_cut_ms": 253.7
+  },
+  {
+   "id": "L1",
+   "status": "rendered",
+   "input": "ðə ˈmʌ.ðəɹ əv suˈzæ.nə ɪz fɹəm bæ.dəˈloʊ.nə, breaks 0 0 0 0 0 0",
+   "connected": true,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 205,
+     "offset_ms": 3985,
+     "loudest_db": -15.9,
+     "sharpest": {
+      "ratio": 2,
+      "ms": 2277,
+      "level_re_vowel_db": -18.2
+     },
+     "closures_ms": [
+      [
+       435,
+       488
+      ],
+      [
+       1810,
+       1858
+      ],
+      [
+       2504,
+       2587
+      ],
+      [
+       2778,
+       2827
+      ],
+      [
+       3526,
+       3574
+      ]
+     ],
+     "syllables_per_s": 3.44,
+     "words": [
+      {
+       "ms": 222,
+       "f0_top_hz": 210,
+       "f0_end_hz": 204
+      },
+      {
+       "ms": 575,
+       "f0_top_hz": 252,
+       "f0_end_hz": 249
+      },
+      {
+       "ms": 257,
+       "f0_top_hz": 251,
+       "f0_end_hz": 249
+      },
+      {
+       "ms": 783,
+       "f0_top_hz": 248,
+       "f0_end_hz": 242
+      },
+      {
+       "ms": 257,
+       "f0_top_hz": 242,
+       "f0_end_hz": 242
+      },
+      {
+       "ms": 267,
+       "f0_top_hz": 246,
+       "f0_end_hz": 242
+      },
+      {
+       "ms": 1425,
+       "f0_top_hz": 244,
+       "f0_end_hz": 172
+      }
+     ],
+     "said": "ðə.mʌ.ðəɹ.əv.su.zæ.nə.ɪz.fɹəm.bæ.də.loʊ.nə",
+     "length_ms": 4137
+    }
+   ],
+   "sha256": "46751fbd38864d9535ac022e422ea45ff9933af26901a00258843a0e083560dd",
+   "peak": 0.362,
+   "duration_ms": 4137,
+   "ipa": "ðə ˈmʌ.ðəɹ əv suˈzæ.nə ɪz fɹəm bæ.dəˈloʊ.nə",
+   "reel_from_s": 48.917,
+   "reel_to_s": 52.758,
+   "reel_cut_ms": 171.5
+  },
+  {
+   "id": "L2",
+   "status": "rendered",
+   "input": "la ˈma.ð̞ɾe de suˈsa.na es de ba.ð̞aˈlo.na, breaks 0 0 0 0 0 0",
+   "connected": true,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 225,
+     "offset_ms": 3560,
+     "loudest_db": -14.1,
+     "sharpest": {
+      "ratio": 1.7,
+      "ms": 1190,
+      "level_re_vowel_db": -14.4
+     },
+     "closures_ms": [
+      [
+       442,
+       474
+      ],
+      [
+       734,
+       764
+      ],
+      [
+       1663,
+       1711
+      ],
+      [
+       2207,
+       2214
+      ],
+      [
+       3200,
+       3248
+      ]
+     ],
+     "syllables_per_s": 3.9,
+     "words": [
+      {
+       "ms": 222,
+       "f0_top_hz": 210,
+       "f0_end_hz": 199
+      },
+      {
+       "ms": 502,
+       "f0_top_hz": 251,
+       "f0_end_hz": 251
+      },
+      {
+       "ms": 222,
+       "f0_top_hz": 256,
+       "f0_end_hz": 256
+      },
+      {
+       "ms": 743,
+       "f0_top_hz": 256,
+       "f0_end_hz": 238
+      },
+      {
+       "ms": 257,
+       "f0_top_hz": 244,
+       "f0_end_hz": 235
+      },
+      {
+       "ms": 222,
+       "f0_top_hz": 246,
+       "f0_end_hz": 244
+      },
+      {
+       "ms": 1192,
+       "f0_top_hz": 245,
+       "f0_end_hz": 172
+      }
+     ],
+     "said": "la.ma.ð̞ɾe.ð̞e.su.sa.na.es.de.β̞a.ð̞a.lo.na",
+     "length_ms": 3712
+    }
+   ],
+   "sha256": "82ede479768aae45aabd8e16aa1f26869a92bb64e270f4344a028cc79eb1b99e",
+   "peak": 0.571,
+   "duration_ms": 3712,
+   "ipa": "la ˈma.ð̞ɾe de suˈsa.na es de ba.ð̞aˈlo.na",
+   "reel_from_s": 53.108,
+   "reel_to_s": 56.493,
+   "reel_cut_ms": 192.9
+  },
+  {
+   "id": "T1",
+   "status": "rendered",
+   "input": "tɾes ˈtɾis.tes ˈti.ɣ̞ɾes, breaks 0 0",
+   "connected": true,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 265,
+     "offset_ms": 1855,
+     "loudest_db": -18.5,
+     "sharpest": {
+      "ratio": 1.8,
+      "ms": 791,
+      "level_re_vowel_db": -9.6
+     },
+     "closures_ms": [
+      [
+       200,
+       264
+      ],
+      [
+       304,
+       341
+      ],
+      [
+       537,
+       624
+      ],
+      [
+       663,
+       700
+      ],
+      [
+       895,
+       970
+      ],
+      [
+       1154,
+       1269
+      ],
+      [
+       1515,
+       1549
+      ]
+     ],
+     "syllables_per_s": 3.14,
+     "words": [
+      {
+       "ms": 359,
+       "f0_top_hz": 233,
+       "f0_end_hz": 230
+      },
+      {
+       "ms": 615,
+       "f0_top_hz": 235,
+       "f0_end_hz": 227
+      },
+      {
+       "ms": 645,
+       "f0_top_hz": 237,
+       "f0_end_hz": 176
+      }
+     ],
+     "said": "tɾes.tɾis.tes.ti.ɣ̞ɾes",
+     "length_ms": 1969
+    }
+   ],
+   "sha256": "0690956bffe6c6df30b39e9a6b9d574d0fb9d218b7b09d794af4f49aa9a9d962",
+   "peak": 0.266,
+   "duration_ms": 1969,
+   "ipa": "tɾes ˈtɾis.tes ˈti.ɣ̞ɾes",
+   "reel_from_s": 57.193,
+   "reel_to_s": 58.9,
+   "reel_cut_ms": 258.4
+  },
+  {
+   "id": "T2",
+   "status": "word sequence",
+   "input": "ˈʁøð̞ˌɡ̊ʁøð̞ˀ mɛð̞ ˈfløːð̞.ə",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 190,
+     "offset_ms": 870,
+     "loudest_db": -22.9,
+     "sharpest": {
+      "ratio": 2.8,
+      "ms": 472,
+      "level_re_vowel_db": -29.3
+     },
+     "closures_ms": [
+      [
+       471,
+       563
+      ]
+     ],
+     "said": "ˈʁøð̞ˌɡ̊ʁøð̞ˀ",
+     "length_ms": 1012
+    },
+    {
+     "start_ms": 1082,
+     "onset_ms": 275,
+     "offset_ms": 525,
+     "loudest_db": -21.6,
+     "sharpest": {
+      "ratio": 1.3,
+      "ms": 427,
+      "level_re_vowel_db": 2.7
+     },
+     "closures_ms": [
+      [
+       261,
+       313
+      ]
+     ],
+     "said": "mɛð̞",
+     "length_ms": 670
+    },
+    {
+     "start_ms": 1822,
+     "onset_ms": 190,
+     "offset_ms": 725,
+     "loudest_db": -19.3,
+     "sharpest": {
+      "ratio": 1.2,
+      "ms": 266,
+      "level_re_vowel_db": -17.4
+     },
+     "closures_ms": [],
+     "said": "ˈfløːð̞.ə",
+     "length_ms": 874
+    }
+   ],
+   "sha256": "1d1dc43619c8adfe967c19fc0ca71e14b98b92a6269ce915f6a67b87dfa3daf3",
+   "peak": 0.237,
+   "duration_ms": 2696,
+   "ipa": "ˈʁøð̞ˌɡ̊ʁøð̞ˀ mɛð̞ ˈfløːð̞.ə",
+   "reel_from_s": 59.25,
+   "reel_to_s": 61.659,
+   "reel_cut_ms": 181.1
+  },
+  {
+   "id": "T3",
+   "status": "word sequence",
+   "input": "ⁿdi.k͡ǃʰɛː.lɛ u.kʼu.k͡ǀʰɛː.ɓa i.k͡ǁʰɛː.ɡʱɔ i.ᵑk͡ǃʼaː.ji",
+   "connected": false,
+   "parts": [
+    {
+     "start_ms": 0,
+     "onset_ms": 290,
+     "offset_ms": 980,
+     "loudest_db": -17.6,
+     "sharpest": {
+      "ratio": 5337.1,
+      "ms": 296,
+      "level_re_vowel_db": -29
+     },
+     "closures_ms": [
+      [
+       245,
+       359
+      ],
+      [
+       450,
+       579
+      ]
+     ],
+     "clicks": [
+      {
+       "symbol": "ǃ",
+       "front_release_ms": 544,
+       "rear_release_ms": 579,
+       "voice_ms": 631,
+       "narrowest_way_out_mm2": 147.8,
+       "peak_full": 1200,
+       "peak_1_12k": 1200,
+       "centroid_1_12k": 1196,
+       "above_1k_db": 4.9,
+       "level_re_vowel_db": -9.4
+      }
+     ],
+     "said": "ⁿdi.k͡ǃʰɛː.lɛ",
+     "length_ms": 1128
+    },
+    {
+     "start_ms": 1198,
+     "onset_ms": 285,
+     "offset_ms": 1165,
+     "loudest_db": -17.2,
+     "sharpest": {
+      "ratio": 1.5,
+      "ms": 776,
+      "level_re_vowel_db": -18.1
+     },
+     "closures_ms": [
+      [
+       390,
+       454
+      ],
+      [
+       578,
+       732
+      ],
+      [
+       958,
+       1027
+      ]
+     ],
+     "clicks": [
+      {
+       "symbol": "ǀ",
+       "front_release_ms": 701,
+       "rear_release_ms": 732,
+       "voice_ms": 784,
+       "narrowest_way_out_mm2": 74.3,
+       "peak_full": 850,
+       "peak_1_12k": 1000,
+       "centroid_1_12k": 4102,
+       "above_1k_db": -17.6,
+       "level_re_vowel_db": -7.2
+      }
+     ],
+     "said": "u.kʼu.k͡ǀʰɛː.ɓa",
+     "length_ms": 1315
+    },
+    {
+     "start_ms": 2583,
+     "onset_ms": 285,
+     "offset_ms": 935,
+     "loudest_db": -17.3,
+     "sharpest": {
+      "ratio": 4.6,
+      "ms": 377,
+      "level_re_vowel_db": -21.8
+     },
+     "closures_ms": [
+      [
+       375,
+       504
+      ],
+      [
+       721,
+       814
+      ]
+     ],
+     "clicks": [
+      {
+       "symbol": "ǁ",
+       "front_release_ms": 474,
+       "rear_release_ms": 504,
+       "voice_ms": 556,
+       "narrowest_way_out_mm2": 91.5,
+       "peak_full": 500,
+       "peak_1_12k": 2550,
+       "centroid_1_12k": 4865,
+       "above_1k_db": -20.4,
+       "level_re_vowel_db": -15.5
+      }
+     ],
+     "said": "i.k͡ǁʰɛː.ɡʱɔ",
+     "length_ms": 1087
+    },
+    {
+     "start_ms": 3740,
+     "onset_ms": 285,
+     "offset_ms": 900,
+     "loudest_db": -15,
+     "sharpest": {
+      "ratio": 1.3,
+      "ms": 338,
+      "level_re_vowel_db": -7.9
+     },
+     "closures_ms": [
+      [
+       375,
+       504
+      ]
+     ],
+     "clicks": [
+      {
+       "symbol": "ǃ",
+       "front_release_ms": 469,
+       "rear_release_ms": 504,
+       "voice_ms": 527,
+       "narrowest_way_out_mm2": 97.5,
+       "peak_full": 1075,
+       "peak_1_12k": 1075,
+       "centroid_1_12k": 1111,
+       "above_1k_db": 3.1,
+       "level_re_vowel_db": -12
+      }
+     ],
+     "said": "i.ᵑk͡ǃʼaː.ji",
+     "length_ms": 1052
+    }
+   ],
+   "sha256": "8c1b699ffcfa27be0c7e43c84ffeaeb2f88a6353497503f559e2e32a08591cec",
+   "peak": 0.528,
+   "duration_ms": 4792,
+   "ipa": "ⁿdi.k͡ǃʰɛː.lɛ u.kʼu.k͡ǀʰɛː.ɓa i.k͡ǁʰɛː.ɡʱɔ i.ᵑk͡ǃʼaː.ji",
+   "reel_from_s": 62.009,
+   "reel_to_s": 66.399,
+   "reel_cut_ms": 263
+  }
+ ]
+}

@@ -164,6 +164,10 @@ const TractLink=(()=>{
   // A vowel without stress stops short of its posture, part of the way to the central vowel. See docs/text.md.
   const REDUCE=.23;
   const reduce=(p,center,by=REDUCE)=>Object.fromEntries(Object.keys(p).map(k=>[k,k in center?Math.round(p[k]+by*(center[k]-p[k])):p[k]]));
+  // How far the lips must narrow with the jaw at `jaw`, to leave the opening that posture `p` has with its own. As in the consonant chart,
+  // a raised jaw would otherwise close the lips of a rounded vowel.
+  const keepLips=(p,jaw=0)=>{const gap=(lip,j)=>G.measure({...p,jaw:j,lip}).minima[3].raw,want=gap(p.lip,p.jaw);let a=-20,b=20;
+    for(let i=0;i<30;i++){const x=(a+b)/2;if(gap(x,jaw)>want)a=x;else b=x}return (a+b)/2};
   // Gestures that hold a posture from `on` to `off`. Speed and edges follow the vowels of *pie*.
   const pose=(n,p,on,off,omega=25)=>Object.keys(parts).map(k=>({id:'pose'+n+'_'+k,task:taskOf(k),target:toPart(k,p[k]),
     omega,zeta:1,weight:1,on,off,ramp:Math.min(20,(off-on)/2)}));
@@ -449,6 +453,6 @@ const TractLink=(()=>{
     g.target=Math.round(10*lo)/10;
   }
   const isLab=data=>!!labs[data?.model];
-  return {MODEL,OLD,GAP,PITCH,withPitch,LARYNX,withLarynx,CREAK,withCreak,eject,implode,implosives,clicks,CLICK,melody,isLab,lever,angle,posture,toScore,run,parts,toPart,taskOf,poseOf,extend,extendFor,pose,fricative,fricatives,affricate,affricates,extras,soft,twofold,stops,glides,sounds,segment,extendWith,reduce,REDUCE,readPose,breathe,reach};
+  return {MODEL,OLD,GAP,PITCH,withPitch,LARYNX,withLarynx,CREAK,withCreak,eject,implode,implosives,clicks,CLICK,melody,isLab,lever,angle,posture,toScore,run,parts,toPart,taskOf,poseOf,extend,extendFor,pose,keepLips,fricative,fricatives,affricate,affricates,extras,soft,twofold,stops,glides,sounds,segment,extendWith,reduce,REDUCE,readPose,breathe,reach};
 })();
 if(typeof module!=='undefined')module.exports=TractLink;

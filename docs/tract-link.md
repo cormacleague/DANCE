@@ -49,7 +49,7 @@ The bump is a Gaussian at the place of articulation, with the places and widths 
 - **Place of the noise in /ʃ ʒ/.** Sibilant noise forms at the teeth, 169 mm along the wall. Rounding that up to a whole tube section can move it 4 mm. In /ʃ/ next to /u/ this put 18 dB more of the energy above 16 kHz (−5 against −23 dB). As in the chart, /ʃ ʒ/ use the exact place, shared between the two nearest sections. The strongest frequency is near 1.3 kHz both ways.
 - **The other sibilants keep the rounding.** We tried the exact place for all of them. /ʂ/ then peaked at 8.8 kHz next to /i/, above /ʃ/, when it should be lower. So this is a choice by sound, not a general rule. It shows how much the hiss depends on millimeters in a one-dimensional tube, which is unreliable at these frequencies.
 - **/h/ and /ɦ/** are glottal gestures of 8 and 2 mm.
-- **This is a geometric rule, not control.** The engine does not know the size of the slit, so this is not yet task dynamics on constriction degree. No listener has judged these sounds.
+- **This is a geometric rule, not control.** The engine does not know the size of the slit, so this is not yet task dynamics on constriction degree. No language user or expert has judged these sounds.
 
 **Lateral fricatives.** In /ɬ ɮ/ the tip of the tongue stays in contact, and a second part opens the sides. Tube sections within 14 mm of the contact keep at least 10 mm² (5 mm² in /ɮ/), as in the chart.
 
@@ -100,6 +100,8 @@ The times in 1 and 2 are for Zulu, a close relative of Xhosa (Thomas-Vilakati [2
 
 A voiced, nasal, breathy, or ejective click is the same movement with other gestures of the nose and the vocal folds.
 
+The raised jaw would close the lips of a rounded vowel, and the click would sound behind them. So the lips then move to keep the opening that the vowel has with its own jaw, as in the consonant chart. This is *ours*. In the same way, the nose shuts at once when an ejective follows a nasal, as in *amkela*, because pressure cannot build while it is open.
+
 ## Editing the score
 
 The page turns the word's coupling graph into a score, and edits change that score. Drag a gesture to move it, or drag its right edge to resize it. Both snap to 5 ms. The arrow keys move the selected gesture by 5 ms, and Shift with an arrow key resizes it. Target and stiffness are typed in. Every edit runs the full engine again, so blending and jaw sharing apply as they do in the original word.
@@ -144,7 +146,7 @@ So the tongue body target that the controller believes it has reached is missed 
 
 ## Limits
 
-- **Sound.** F0 is fixed. No listener has judged whether *pie* or an added consonant sounds as intended.
+- **Sound.** F0 is fixed. No language user or expert has judged whether *pie* or an added consonant sounds as intended.
 - **/s/ in *spy*.** Its published score uses a plain tongue tip gesture. The gap stays above 5 mm, far too wide for a fricative, so the hiss is weak. Added fricatives do not have this problem.
 - **Closure.** The acoustic area has a floor of 0.2 mm², so a little sound leaks through closed lips.
 - **One direction.** The tract does not affect the controller. Computing tasks from the geometry would need a changing Jacobian and a new engine model.

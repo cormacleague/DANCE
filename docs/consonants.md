@@ -1,6 +1,6 @@
 # Consonants: GL-09/8
 
-[The consonant chart](http://dance.cormacleague.com/gl09/) models all 59 symbols in the main table of the IPA's consonant chart, plus five clicks, twenty affricates, eleven aspirated sounds, eight ejectives, five implosives, five breathy and four prenasalized stops, four voiceless nasals, three double closures, and /ʍ w ɥ ɕ ʑ ʡ ɺ/, 131 in all. Each plays between two like vowels (for example /aba/). It uses the [vocal tract](geometry.md) (GL-04/2), the [vowels](vowels.md), the [airflow model](airflow.md) (AIR/1), and the [sound engine](synthesis.md). **No listener has tested whether these sound like the intended consonants.** A symbol on the chart means the model makes the described movement, not that the result is right.
+[The consonant chart](http://dance.cormacleague.com/gl09/) models all 59 symbols in the main table of the IPA's consonant chart, plus five clicks, twenty affricates, eleven aspirated sounds, eight ejectives, five implosives, five breathy and four prenasalized stops, four voiceless nasals, three double closures, and /ʍ w ɥ ɕ ʑ ʡ ɺ/, 131 in all. Each plays between two like vowels (for example /aba/). It uses the [vocal tract](geometry.md) (GL-04/2), the [vowels](vowels.md), the [airflow model](airflow.md) (AIR/1), and the [sound engine](synthesis.md). **No language user or expert has tested whether these sound like the intended consonants.** A symbol on the chart means the model makes the described movement, not that the result is right.
 
 How far to trust each group, in our judgment:
 
