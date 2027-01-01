@@ -140,6 +140,19 @@ const LanguageSources=(()=>{
       ['Timing','Vowels from Norlin. Long consonants from four Libyan speakers ([Issa 2023](https://www.isca-archive.org/interspeech_2023/issa23_interspeech.html)). Breath after *t* and *ṭ* from [Abudalbuh 2011](https://journals.ku.edu/kwpl/article/view/17445).'],
       ['Pitch','Egyptian Arabic ([Hellmuth 2006](https://www.sfb632.uni-potsdam.de/downloads/publications/D2_Hellmuth%202006.pdf), [2007](https://eprints.whiterose.ac.uk/43996/)).']],
       ours:'Mixing several countries in one voice, and the time of the pitch peak.'},
+    kbd:{voice:'Kabardian as spoken in Turkey.',rows:[
+      ['Sounds','Ten speakers, nine from Turkey and one from Jordan ([Gordon & Applebaum 2006](https://doi.org/10.1017/S0025100306002532)). Spelling rules, written by us, turn the standard Cyrillic letters into those sounds.'],
+      ['Stress','The rule of [Applebaum & Gordon 2007](https://icphs2007.de/conference/Papers/1279/1279.pdf).'],
+      ['Vowels','Means of five men ([Gordon & Applebaum 2006](https://doi.org/10.1017/S0025100306002532)).'],
+      ['Lengths','How long stops are shut, breath after stops, and the length of six fricatives are means from the same paper. Vowel lengths are read by eye from its spectrograms.'],
+      ['Pitch','Two sentences, read by eye from plots in [Applebaum & Gordon 2007](https://icphs2007.de/conference/Papers/1279/1279.pdf).']],
+      ours:'The long vowels other than [aː], the lengths of all other consonants, which letters a few sounds of loanwords have, and that clusters begin only words.'},
+    hy:{voice:'Eastern Armenian of Yerevan.',rows:[
+      ['Sounds and stress','Spelling rules, written by us after [Seyfarth and others 2024](https://doi.org/10.1017/S0025100323000130). The words that they get wrong come from Wiktionary, through [WikiPron](https://github.com/CUNY-CL/wikipron).'],
+      ['Vowels','Three men of Yerevan (measured by Toparlak, in [Seyfarth and others 2024](https://doi.org/10.1017/S0025100323000130)).'],
+      ['Lengths','Stops and the breath after them are means of eight speakers, read by eye from a plot in the same paper. Vowels are read by eye from its plots and spectrograms, each of one speaker.'],
+      ['Pitch','One speaker, read by eye from a plot in the same paper.']],
+      ours:'The length of fricatives, [l], [ɾ], [r] and nasals, how short [ə] is, the breath of [t͡ʃ] and [t͡ʃʰ], and how low pitch ends.'},
     yuw:{voice:'Nungon of the village of Towet, in the Uruwa valley of Papua New Guinea.',rows:[
       ['Sounds and stress','Spelling rules, written by us from the grammar of [Sarvasy 2014](https://doi.org/10.25903/7d6p-6746). Words with stress elsewhere are in a list taken from it.'],
       ['Vowels','Two men telling stories ([Sarvasy and others 2022](https://doi.org/10.3389/fpsyg.2022.805447)).'],

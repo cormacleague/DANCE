@@ -234,7 +234,8 @@ const TractLink=(()=>{
       return [...segment(id,symbol,on,long,{joined,beat,wait}).filter(g=>!moved.includes(g.task)),...Object.entries(HARD).map(([k,x])=>part(id,k,taskOf(k),toPart(k,x),on,on+long,SHARE,40))];
     }
     // A rounded consonant is its plain partner with the jaw and lips of [w], held past the release (ours).
-    if(symbol.endsWith(ROUND))return [...segment(id,symbol.slice(0,-1),on,long,{joined,beat,wait}).filter(g=>g.task!==taskOf('jaw')),...['jaw','lip','extension'].map(k=>part(id,k,taskOf(k),toPart(k,glides.w[k]),on,on+long+ROUND_PAST,HOLD,40))];
+    // In [ʔʷ] only the lips move.
+    if(symbol.endsWith(ROUND))return [...(symbol==='ʔʷ'?[]:segment(id,symbol.slice(0,-1),on,long,{joined,beat,wait})).filter(g=>g.task!==taskOf('jaw')),...['jaw','lip','extension'].map(k=>part(id,k,taskOf(k),toPart(k,glides.w[k]),on,on+long+ROUND_PAST,HOLD,40))];
     // An emphatic consonant is its plain partner with the root of the tongue drawn back, as in the Arabic vowels beside it.
     if(symbol.endsWith('ˤ')){
       const moved=Object.keys(BACK).map(taskOf);
@@ -301,7 +302,7 @@ const TractLink=(()=>{
   // The larynx of an implosive: pressed folds, and a drop that starts late, as in the consonant chart.
   const implode=(id,on,long)=>[{...part(id,'','GLW',PRESSED,on,on+long),id},{...part(id,'larynx','LARYNX',DROP,on+20,on+long+20,1,25)}];
   // Every sound a score can hold. Saved files name a sound by its place in this list, so new ones go at the end.
-  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol),'ʔ','ʋ','q','tˤ','dˤ','sˤ','ðˤ','lˤ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡sʼ','t͡ʃʼ','t͡ɬʼ','k͡p','ɡ͡b','ɓ','ɗ','ʄ','ɠ','ǀ','ǃ','ǁ','ɫ',...[...'pbmfvtdnszrlkɡx'].map(s=>s+SOFT_SIGN),'t̪','d̪','ʈ','ɖ','ɳ','ɽ','zˤ','ʒˤ','ɾˤ','rˤ','kʷ','ɡʷ','qʷ','χʷ','ʁʷ','ŋ͡m','k̟','ŋ̟','ɭ','ɻ','ŋʷ'];
+  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol),'ʔ','ʋ','q','tˤ','dˤ','sˤ','ðˤ','lˤ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡sʼ','t͡ʃʼ','t͡ɬʼ','k͡p','ɡ͡b','ɓ','ɗ','ʄ','ɠ','ǀ','ǃ','ǁ','ɫ',...[...'pbmfvtdnszrlkɡx'].map(s=>s+SOFT_SIGN),'t̪','d̪','ʈ','ɖ','ɳ','ɽ','zˤ','ʒˤ','ɾˤ','rˤ','kʷ','ɡʷ','qʷ','χʷ','ʁʷ','ŋ͡m','k̟','ŋ̟','ɭ','ɻ','ŋʷ','xʷ','ɣʷ','ʔʷ'];
   // Add pitch to a score that has none.
   function withPitch(score){
     const s=structuredClone(score);
