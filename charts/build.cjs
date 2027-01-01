@@ -24,6 +24,10 @@ const WORDS={
   tr:"kapı su göz gül kız ev at ot dağ çay cam şeker jandarma yol zeytin rüzgar kedi köpek lamba leylek mavi nehir renk para bebek deniz fil hava balık gece kitap Ankara iğne uğur sığır doğru değmek düğün öğle",
   kbd:"бадзэ сабэ пасэ напэ пӏалъэ дамэ фадэ шатэ ятӏэ джанэ бзаджэ кӏапсэ къалэ вакъэ кхъуафэ къуажэ лъакъуэ фыз фӏы псы псэ псалъэ шы щӏалэ мащӏэ хамэ хуабэ унэ гу гъатхэ гъуэгу гъэ хъуэхъу хъыджэбз хьэ ӏэ ӏуэху цы цӏэ дзэ чырбыш кино куэд кхъыӏэ гын псори си сысей бзу дыгъэ тхылъ махуэ мазэ вагъуэ нэху уэшх зауэ",
   hy:"մենք ջուր տուն դուռ թութ լեզու ծառ բարև քար արև հաց ձուկ նուռ ձի շուն մայր հայր սիրտ աչք ձեռք աստղ լուսին ձյուն գարուն մարդ ընկեր սեղան կատու գինի ժամ ֆիլմ լավ յոթ կյանք եղբայր երեխա աղջիկ ճանապարհ փող պանիր օր վարդ ծով չորս հինգ մեկ փիղ դպրոց ճաշ պապիկ խաղող ոսկի վկա քսան երբ ութ զանգ ռուս",
+  trq:"páháj tàhàj kàhànj kwahàj tungwa tsin chi chrinj síj xi man nan nduj nga bin béj lakaj yakoh rakaj tanh ttanj kkanj kwej kkwej mmànj nnanj chunh cchuj chrun cchrùn bbé yyu llíj chuhba ahníj ahmij hyaàn kuhndih ahngaa tohlo che nnee nneè líi yoój yòoj retoo káchíin yúhunj nne nnè=nːe˩",
+  arn:"pura füt'a füta chafon trafon machi mün'a müna tranga lhufu dañe sañwe lhushu rayen kagül' l'a lhud yud trawa pin pen karü korü elun elün wentru kürüf makuñ mawida mapu kura laf foro sañwe",
+  din:"pǎal thǎaal tǎap cáaal kâaal ràal wàl bàaal dhâal dǎal jä̌l gàal lâal yál mâal nhyâaal nǎal nyǎaal ŋâaap ɣǎal tìik kìiir kï̀iir ròoor rö̀oor láŋ làaŋ lǎaaŋ cól cǒol còool róok kàl ajï̀th agö̀r wwɔ̈̀ɔt nhòm ɣòok ɣɛ̀ɛn léeel lë̂eel abɛ̀ɛɛr bɛ̈́ɛɛr pǎaat pä̌aat tɔ̀ɔɔŋ tɔ̈̌ɔɔŋ cɔ̈́ɔɔc cɔ̈̌ɔc à-mèl à-mêl wë́t kḯr wɛ̈́ɛɛr wɛ̈̂ɛɛr kwïn",
+  mn:"бид баг бага абар ном хана монгол хүн морь тал таг татах тос тэр дотор алт найз зураг цагаан жил чоно пүүз кино кафе вагон сар шинэ хонь мянга хялбар сонин сургууль яс юү гэр ээж өр өөр ус уул ул ур ууль нар аав сайн нохой уйлах үйл тийм ирэх",
   yuw:"yaarop bot bööt bok bök obu ombu maa hagam yiip undip gungak ewek ngikngik göot eep eepi yamuk iyep hap mak amna oe eet tektek uyego morö pahuk inggouk yoi yaanhi non kruk dogu waga-no orin usak fö kundip yauk pauk",
   nv:"shimá łóóʼ tłʼízí tsé chʼil dibé dził jish hastiin gah mósí naadą́ą́ʼ tó ashkii atʼééd kǫ́ʼ yaʼ sis tsʼin tłʼoh kʼos gish béeso bilasáana dlǫ́ʼii zas ko hosh yá łeezh shash zhį́ ghąąʼ chidí awééʼ łį́į́ʼ hai akʼéí siláo tłah",
   ka:"დედა მამა ყავა წყალი ძაღლი კატა თევზი პური ფული ბავშვი გული ქალი ცა ჩიტი ჭამა ჯამი სახლი შვილი ჟოლო ხე ღამე ჰაერი ვაშლი ზღვა ლომი ნავი ტყე ორი რძე კაცი სამი",
@@ -50,7 +54,7 @@ const app=fs.readFileSync(path.join(root,'gl04/app.js'),'utf8'),from=app.indexOf
 const languages=new Function('Pronounce',app.slice(from,to)+'\n};return languages')(P);
 function chart(lang){
   const {file,look}=languages[lang],words=file&&require(path.join(root,'gl04',file.replace(/\?.*/,''))),found={v:new Map(),g:new Map(),c:new Map(),t:new Map()};
-  const starts=new Set(),own=[...D[lang].map(([w,,,ipa])=>[w,ipa]),...WORDS[lang].split(' ').map(w=>[w])];
+  const starts=new Set(),own=[...D[lang].map(([w,,,ipa])=>[w,ipa]),...WORDS[lang].split(' ').map(w=>w.split('='))]; // A word can carry its IPA, where its spelling has two readings.
   own.forEach(([word,ipa],n)=>{
     ipa??=look(word,words).map(x=>x.ipa??x)[0];if(!ipa)throw Error(lang+': no reading of '+word);
     const list=P.read(ipa,lang),text=P.write(list);

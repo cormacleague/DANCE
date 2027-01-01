@@ -214,6 +214,53 @@ The falling accent falls further and sooner in the model. That makes the two lon
 
 **Armenian** pitch falls through the stressed vowel (Seyfarth and others ([2024](https://doi.org/10.1017/S0025100323000130))). In their sentences one speaker of Yerevan said *ճակատ*, forehead, with pitch that starts the stressed vowel about 2 semitones above where it ends (Figure 12, read by eye). When the word was the important one, stressed vowels averaged 181 Hz and the others 169, which is 1.2 semitones (Figure 10). Statements end low. The model rises to about +1.3 and ends near −2.3. The word said alone is the whole statement in the model, so it falls further than in the plot. How far is *ours*.
 
+**Triqui** has nine tones. The pitch of each was measured in six speakers ([DiCanio 2008](https://www.acsu.buffalo.edu/~cdicanio/pdfs/DiCanio_dissertation_papersaver.pdf), Chapters 6 and 7), and we read it by eye from the plots. Zero is 168 Hz, between the two middle tones, in semitones.
+
+| Tone | Open vowel | Before [h] | Before [ʔ] |
+| --- | --- | --- | --- |
+| ˦ | +2.7, level | +3.2 falls to +1 | none in plain words |
+| ˧ | +1.7 to +0.8 | +1.5 to 0 | +1.5 to +0.3 |
+| ˨ | −0.5 to −1.1 | 0 to −2 | −1.6 to −3.4 |
+| ˩ | −1.3 to −2.5 | −2.6, level | −2 to −4.7 |
+| ˦˧ | +3.4 falls to +1.1 | | |
+| ˧˨ | +1.8 falls to −0.2 | | |
+| ˧˩ | +0.7 falls to −3.3 by the middle | | |
+| ˧˥ | | +3.9 rises to +5.8, then +4.8 | |
+| ˩˧ | | −1.5 rises to +1.4 | |
+
+On average the model stays within 0.5 semitones of each line while the voice sounds. It has one pitch range for everyone, and a last [h] and [ʔ] get no pitch of their own. Level tones sound the same before the last syllable, which is *ours*. So are ˦ before [ʔ], which the language has only in some verb and noun forms, and ˦˧ and ˧˨ before [h].
+
+**Mapudungun** pitch is highest in the stressed syllable. We read it by eye from four words that one man said alone (Molineaux ([2017](https://doi.org/10.1177/0023830916628899)), Figure 1). Zero is 155 Hz, in semitones.
+
+| Word | Read | Model |
+| --- | --- | --- |
+| *fillkuñ*, last syllable closed | −2 at the start, +8 at the start of the last vowel, falls to −2 by its end | rises from 0 to +7, falls to 0 |
+| *domo*, stress first | −3 at the start, +4 in the first vowel, falls to −6 | +1, +4, falls to −3 |
+| *kofke*, last syllable open and stressed | −1 in the first vowel, +6 to +8 in the last, no fall | 0, +7 to +8 |
+| *mawün*, last syllable closed | 0, +7 early in the last vowel, falls to −3 | 0, +5, falls to −2 |
+
+Over all points the model is off by 2.2 semitones on average, after a shift of the whole line. We follow *kofke* and let pitch stay high in a stressed last vowel with nothing after it, which rests on that one word. In a word of one syllable pitch falls, which is *ours*.
+
+**Dinka** has four tones on the last syllable of a word. Remijsen & Manyang ([2009](https://doi.org/10.1017/S0025100308003605)) draw each as one man says it at the end of an utterance (Figure 3a), and we read the lines by eye. Zero is 110 Hz, in semitones.
+
+| Tone | Read, from the start of the vowel |
+| --- | --- |
+| High | +1, up to +2 after 115 ms, then +1 |
+| Falling | +2, up to +3 after 45 ms, then down to −2 after 190 |
+| Low | +1, level for 90 ms, then down to −3 |
+| Rising | −1, then level just below zero |
+
+The model is within 1 semitone of each line on average. In this place the rising tone does not rise. It is level, in the middle of the voice, and it rises only when other words follow. The model always says a word alone, so it has the level kind.
+
+**Mongolian** has no stress that tells words apart. Pitch rises over the first two beats of a word, and a long vowel has two beats. We follow two words of one speaker, read by eye from [slides by Anastasia Karlsson](https://konferens.ht.lu.se/fileadmin/user_upload/conference/waatisp/presentations/karlsson/karlsson.pdf). Zero is 102 Hz, in semitones.
+
+| First vowel | Read | Model |
+| --- | --- | --- |
+| Long | +3.4 at the start, up to +4.3, then down to −2.5 in the last syllable | +1.5 to +2.3, up to +4.3, then −1.2 to −1.9 |
+| Short | 0, down to −0.7, then +1.8 and down to −2.4 in the last syllable | +0.5, down to −0.6, then +1.3 and −1.8 to −2.2 |
+
+Words of one syllable, and of three or more, are *ours*: the same rise, and a fall in the last vowel. Inside a sentence pitch is different, and often highest in the last syllable of each word.
+
 **Nungon** pitch is highest on the stressed syllable, and statements fall (Sarvasy [2014](https://doi.org/10.25903/7d6p-6746), chapter 2). The size is from one plot there, read by eye: *yuugok* goes from about 221 Hz to about 171, which is 4.4 semitones, and starts high on its stressed first syllable. The model goes from about +2 to −2.6 in such words. In a last stressed vowel the fall begins once the vowel sounds, so a short one before a stop is cut off on the way down. That, and how the fall carries over to other words, is *ours*.
 
 **Tashlhiyt** has no word stress. Pitch rises to one peak near the end of a phrase and then falls. Grice and others ([2011](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2011/OnlineProceedings/RegularSession/Grice/Grice.pdf)) and Röttger and others ([2012](https://www.isca-archive.org/speechprosody_2012/rottger12_speechprosody.pdf)), with three speakers each, find it on the center of a syllable that is a vowel, nasal, *l*, or *r*. Open sounds, heavy syllables, and the right edge attract it, and speakers differ. The model takes the simplest rule that fits: the last vowel, or in a word without one the last center that is a nasal, *l*, or *r*. In words with none of these the speakers' peaks were on the word before, on a short vowel between consonants, or missing. The model puts it on the last voiced center (*ours*). A word without voice has no pitch. The sizes, +3 and −3 semitones, are *ours*. When voiceless consonants end the word, the fall is cut off, as in the second study.

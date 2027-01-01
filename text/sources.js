@@ -153,6 +153,32 @@ const LanguageSources=(()=>{
       ['Lengths','Stops and the breath after them are means of eight speakers, read by eye from a plot in the same paper. Vowels are read by eye from its plots and spectrograms, each of one speaker.'],
       ['Pitch','One speaker, read by eye from a plot in the same paper.']],
       ours:'The length of fricatives, [l], [ɾ], [r] and nasals, how short [ə] is, the breath of [t͡ʃ] and [t͡ʃʰ], and how low pitch ends.'},
+    trq:{voice:'Triqui of San Martín Itunyoso, Oaxaca.',rows:[
+      ['Sounds and spelling','Spelling rules, written by us after [DiCanio 2010](https://doi.org/10.1017/S0025100310000034), who made the spelling with Benigno Cruz Martínez.'],
+      ['Vowels','Three men, read by eye from a plot in [DiCanio 2010](https://doi.org/10.1017/S0025100310000034).'],
+      ['Lengths','Consonants are means of eight speakers, and vowels of six ([DiCanio 2010](https://doi.org/10.1017/S0025100310000034) and [DiCanio 2008](https://www.acsu.buffalo.edu/~cdicanio/pdfs/DiCanio_dissertation_papersaver.pdf)).'],
+      ['Tones','Means of six speakers, read by eye from the plots in [DiCanio 2008](https://www.acsu.buffalo.edu/~cdicanio/pdfs/DiCanio_dissertation_papersaver.pdf).']],
+      ours:'The length of [s], [ʃ], [l], [j], and [ɾ], how long *h* and the glottal stop take, and where creaky voice starts.'},
+    arn:{voice:'Mapudungun of Isla Huapi, by Lake Ranco in Chile.',rows:[
+      ['Sounds and spelling','Spelling rules, written by us after [Sadowsky and others 2013](https://doi.org/10.1017/S0025100312000369).'],
+      ['Vowels','Four women and five men, read by eye from a plot in the same paper.'],
+      ['Stress','Listeners judged where it falls in [Molineaux 2017](https://doi.org/10.1177/0023830916628899).'],
+      ['Lengths and pitch','Four words of one man, read by eye from Figure 1 of [Molineaux 2017](https://doi.org/10.1177/0023830916628899).']],
+      ours:'The length of sounds that are not in the four words, the breath of [p t], and the hiss of [t͡ʃ ʈ͡ʂ].'},
+    din:{voice:'Dinka of Luanyjang in South Sudan, one of the Rek dialects.',rows:[
+      ['Sounds and spelling','Spelling rules, written by us after [Remijsen & Manyang 2009](https://doi.org/10.1017/S0025100308003605), who mark tones and a third length that the usual spelling leaves out.'],
+      ['Vowels','Means of one man who speaks another Rek dialect ([a master’s thesis at Edinburgh, 2012](https://era.ed.ac.uk/items/7ea4d484-78ed-47b8-8431-eeacac23da2a), Table 4.2).'],
+      ['Lengths','Means of ten speakers, in [Remijsen & Manyang 2009](https://doi.org/10.1017/S0025100308003605).'],
+      ['Tones','Four words of one man, read by eye from Figure 3 of [Remijsen & Manyang 2009](https://doi.org/10.1017/S0025100308003605).'],
+      ['Breathy voice','How strong it is follows one man in the thesis.']],
+      ours:'The length of consonants, the breath after [p t̪ t c k], and the exact places of the short vowels.'},
+    mn:{voice:'Halh Mongolian, as in Ulaanbaatar.',rows:[
+      ['Spelling','Spelling rules, written by us. Breath after and before stops follows [Jatteau & Hejná 2018](https://doi.org/10.2218/pihph.3.2018.2821).'],
+      ['Vowels','Svantesson and others 2005, *The Phonology of Mongolian*, Figure 1.3, read by eye as printed again in [Ueta 2021](https://doi.org/10.14943/97224).'],
+      ['Lengths','Means of five speakers ([Kenstowicz 2023](https://doi.org/10.1007/s10831-023-09262-w)).'],
+      ['Breath','Means of eight speakers ([Jatteau & Hejná 2018](https://doi.org/10.2218/pihph.3.2018.2821)).'],
+      ['Pitch','Two words of one speaker, read by eye from [slides by Karlsson](https://konferens.ht.lu.se/fileadmin/user_upload/conference/waatisp/presentations/karlsson/karlsson.pdf).']],
+      ours:'The exact places of [æː] and the weak vowel, the length of vowels after the first syllable, and the pitch of words with one syllable or more than two.'},
     yuw:{voice:'Nungon of the village of Towet, in the Uruwa valley of Papua New Guinea.',rows:[
       ['Sounds and stress','Spelling rules, written by us from the grammar of [Sarvasy 2014](https://doi.org/10.25903/7d6p-6746). Words with stress elsewhere are in a list taken from it.'],
       ['Vowels','Two men telling stories ([Sarvasy and others 2022](https://doi.org/10.3389/fpsyg.2022.805447)).'],

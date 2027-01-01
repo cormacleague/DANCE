@@ -10,7 +10,7 @@ Each page gives the equations or method, the assumptions, the sources, and the l
 - [Consonants](consonants.md). 131 consonants, clicks included, and how far to trust each group (GL-09)
 - [Geometry](geometry.md). From posture to gaps, areas, and resonances (GL-04)
 - [From score to vocal tract](tract-link.md). Moving the tract with gestures, and editing the score (LINK/5)
-- [From spelling to movement](text.md). Typed Arabic, Armenian, Chinese, Danish, English, Estonian, Finnish, French, Georgian, German, Greek, Greenlandic, Hadza, Hawaiian, Hindi, Indonesian, Italian, Japanese, Kabardian, Kazakh, K’iche’, Korean, Māori, Mohawk, Navajo, Nungon, Pitjantjatjara, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Tagalog, Tashlhiyt Berber, Thai, Turkish, Vietnamese, Xhosa, and Yoruba words, and every timing rule (WORD/5)
+- [From spelling to movement](text.md). Typed Arabic, Armenian, Chinese, Danish, Dinka, English, Estonian, Finnish, French, Georgian, German, Greek, Greenlandic, Hadza, Hawaiian, Hindi, Indonesian, Italian, Japanese, Kabardian, Kazakh, K’iche’, Korean, Māori, Mapudungun, Mohawk, Mongolian, Navajo, Nungon, Pitjantjatjara, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Tagalog, Tashlhiyt Berber, Thai, Triqui, Turkish, Vietnamese, Xhosa, and Yoruba words, and every timing rule (WORD/5)
 - [Languages](languages.md). Where the languages come from, how they are related, how to add one to the globe and tree, and where their IPA charts come from
 - [In a blog post](embedding.md). “We” in every language, in a frame to paste into a post
 - [Pitch](pitch.md). Pitch as a gesture, stress, Japanese accent, Chinese tones, and Korean phrases

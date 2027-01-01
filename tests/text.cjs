@@ -111,7 +111,7 @@ assert.deepEqual(Q.plan({...plainGraph,tempo:[{from_deg:0,to_deg:500,rate:1}]}).
 assert.throws(()=>Q.plan({...plainGraph,tempo:[{from_deg:0,to_deg:500,rate:0}]}),RangeError);
 // Saved files name sounds by position. This order must not change.
 assert.equal(L.sounds.indexOf('h'),20);assert.equal(L.sounds.length,new Set(L.sounds).size);
-assert.equal(L.sounds.join(' '),'ɸ β f v θ ð s z ʃ ʒ ʂ ʐ ç ʝ x ɣ χ ʁ ħ ʕ h ɦ ɬ ɮ t͡s d͡z t͡ʃ d͡ʒ ʈ͡ʂ ɖ͡ʐ t͡ɬ d͡ɮ t͡sʰ t͡ʃʰ ʈ͡ʂʰ t͡ɬʰ p b m t d n k ɡ ŋ ɲ l ɹ j w ɾ r β̞ ð̞ ɣ̞ c ɟ ʎ ɥ ɴ ɕ ʑ t͡ɕ d͡ʑ t͡ɕʰ p͡f ʔ ʋ q tˤ dˤ sˤ ðˤ lˤ pʼ tʼ kʼ qʼ cʼ t͡sʼ t͡ʃʼ t͡ɬʼ k͡p ɡ͡b ɓ ɗ ʄ ɠ ǀ ǃ ǁ ɫ pʲ bʲ mʲ fʲ vʲ tʲ dʲ nʲ sʲ zʲ rʲ lʲ kʲ ɡʲ xʲ t̪ d̪ ʈ ɖ ɳ ɽ zˤ ʒˤ ɾˤ rˤ kʷ ɡʷ qʷ χʷ ʁʷ ŋ͡m k̟ ŋ̟ ɭ ɻ ŋʷ xʷ ɣʷ ʔʷ');
+assert.equal(L.sounds.join(' '),'ɸ β f v θ ð s z ʃ ʒ ʂ ʐ ç ʝ x ɣ χ ʁ ħ ʕ h ɦ ɬ ɮ t͡s d͡z t͡ʃ d͡ʒ ʈ͡ʂ ɖ͡ʐ t͡ɬ d͡ɮ t͡sʰ t͡ʃʰ ʈ͡ʂʰ t͡ɬʰ p b m t d n k ɡ ŋ ɲ l ɹ j w ɾ r β̞ ð̞ ɣ̞ c ɟ ʎ ɥ ɴ ɕ ʑ t͡ɕ d͡ʑ t͡ɕʰ p͡f ʔ ʋ q tˤ dˤ sˤ ðˤ lˤ pʼ tʼ kʼ qʼ cʼ t͡sʼ t͡ʃʼ t͡ɬʼ k͡p ɡ͡b ɓ ɗ ʄ ɠ ǀ ǃ ǁ ɫ pʲ bʲ mʲ fʲ vʲ tʲ dʲ nʲ sʲ zʲ rʲ lʲ kʲ ɡʲ xʲ t̪ d̪ ʈ ɖ ɳ ɽ zˤ ʒˤ ɾˤ rˤ kʷ ɡʷ qʷ χʷ ʁʷ ŋ͡m k̟ ŋ̟ ɭ ɻ ŋʷ xʷ ɣʷ ʔʷ n̪ l̪ ɢ');
 // Full effort gives exactly the old pressure, breath and hiss.
 const tight=Array.from({length:300},(_,t)=>({area:t>100&&t<180?0:60,i:20})),glottis=tight.map(()=>.1),nose=glottis;
 const plain=F.run(tight,glottis,nose),full=F.run(tight,glottis,nose,undefined,undefined,tight.map(()=>1));
