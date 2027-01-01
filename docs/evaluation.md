@@ -24,6 +24,8 @@ It was done by the same AI assistant that helped write DANCE. It is not peer rev
 | [GL-07](setting.md) Articulatory setting | Checked | Built on measurements. The tested explanation fits the tongue direction and is undecided for the lips | Very few speakers in the literature |
 | [GL-08](vowels.md) Vowels | Checked | Fitted to published resonances | Fit is not evidence. No listeners |
 | [GL-09](consonants.md) Consonants | Checked | Partly fitted to published values | Trills are imposed. No listeners |
+| [GL-11](phonemes.md) Phonemes and phones | Checked | Does not apply | The phonemes were chosen by us, and the phones depend on our transcriptions |
+| [GL-12](symmetry.md) Symmetry | Checked | Agrees with one study that systems are more symmetrical than chance | The grids and their weights are our choices |
 | [Recording viewer](measuring.md) | Checked on synthetic signals | Does not apply | No smoothing, so noisy data give false peaks |
 
 ## Problems found, most serious first
