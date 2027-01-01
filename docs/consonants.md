@@ -34,7 +34,7 @@ This form is Öhman's ([1967](https://doi.org/10.1121/1.1910340)). `pull` runs f
 
 **Sides of the tongue.** For laterals the tongue touches, but the closed sections keep an opening of 30 mm² (10 or 5 mm² in the fricatives). This stands for channels on both sides. The pocket of air on top of the tongue is left out.
 
-**Sibilants.** For /s z ʃ ʒ ʂ ʐ/ and their affricates, the noise forms where the jet of air strikes the teeth, not just past the tongue. It is flat across frequency. Other fricatives keep the earlier source, which favors 1 kHz. We put the teeth at 169 mm along the wall and the tongue tip of /s/ at 155 mm so that the pitch matches Reilly ([2020](https://doi.org/10.1044/2020_JSLHR-19-00345), Table 1, men): 6376 Hz for /s/ and 2772 Hz for /ʃ/. This is a fit, not a prediction. For retroflex sibilants, the lips are pushed forward 3 sections in place of the missing space under the tongue.
+**Sibilants.** For /s z ʃ ʒ ʂ ʐ/ and their affricates, the noise forms where the jet of air strikes the teeth, not just past the tongue. It is flat across frequency. Other fricatives keep the earlier source, which favors 1 kHz. We put the teeth at 169 mm along the wall and the tongue tip of /s/ at 155 mm so that the pitch matches Reilly ([2020](https://doi.org/10.1044/2020_JSLHR-19-00345), Table 1, men): 6376 Hz for /s/ and 2772 Hz for /ʃ/. This is a fit, not a prediction. PAVANE and VocalTractLab have teeth of their own, at 164 mm ([why](pavane.md#changes-of-1-january-2027)). For retroflex sibilants, the lips are pushed forward 3 sections in place of the missing space under the tongue.
 
 **Larynx.** Stops with the same place share every movement of the tongue and lips. Only the larynx differs:
 
