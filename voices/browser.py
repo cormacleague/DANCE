@@ -40,10 +40,14 @@ with sync_playwright() as pw:
     page.click('[data-play=all]')
     page.wait_for_function('heard.length === 3', timeout=30000)
     expect(page.locator('[data-play=all]')).to_contain_text('▶', timeout=5000)
-    page.check('[value=high]')
-    page.evaluate('() => {heard.length = 0}')
-    page.click('[data-play=pavane]')
-    page.wait_for_function('heard.length', timeout=20000)
+    # PAVANE has a voice for each pitch, and each sounds different.
+    page.evaluate('''() => {window.singers = []; const s = VoiceSwitch.sing; VoiceSwitch.sing = (v, x, hz) => {singers.push([v, hz]); return s(v, x, hz)}}''')
+    for hz in ('100', '200', '135'):
+        page.check(f'[name=height][value="{hz}"]')
+        page.evaluate('() => {heard.length = 0}')
+        page.click('[data-play=pavane]')
+        page.wait_for_function('heard.length', timeout=20000)
+    assert page.evaluate('singers') == [['pavane', 100], ['pavane', 200], ['pavane', 135]]
     page.set_viewport_size({'width': 320, 'height': 700})
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert not errors, errors

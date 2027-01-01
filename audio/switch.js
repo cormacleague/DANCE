@@ -21,7 +21,8 @@ const VoiceSwitch=(()=>{
     return {now,set};
   }
   // The sound of `input` (gl04/voice.js) in a voice other than Pink Trombone, which the pages make themselves.
-  const sing=(voice,input)=>(voice==='pavane'?PavaneVoice:VtlAudio).sing(input);
+  // `base` is the pitch chosen on the page, before any tune. PAVANE picks its voice by it.
+  const sing=(voice,input,base)=>(voice==='pavane'?PavaneVoice:VtlAudio).sing(input,base);
   // For a player without the sound panel: put the switch after `place`.
   function add(place,change,host=place.parentElement){
     place.insertAdjacentHTML('afterend',html);
