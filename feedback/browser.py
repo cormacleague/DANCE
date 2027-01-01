@@ -25,7 +25,7 @@ with sync_playwright() as pw:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('request', lambda r: asked.append(r.url))
     page.goto(base+'feedback/index.html')
-    expect(page.locator('#log')).to_contain_text('no reports yet')
+    assert page.locator('#log tbody tr').count() == page.evaluate('FeedbackLog.reduce((n,r)=>n+r.items.length,0)')
     page.select_option('#language', 'de')
     words = page.evaluate('FeedbackWords.de.words.map(w=>w[0])')
     expect(page.locator('#place')).to_have_text(f'Word 1 of {len(words)}')
@@ -59,7 +59,7 @@ with sync_playwright() as pw:
     page.get_by_label('I grew up with it').check()
     page.get_by_label('Your name').fill('A. Muster')
     page.click('#done .primary')
-    expect(page.locator('#report')).to_contain_text('Nothing has been sent yet.')
+    expect(page.locator('#report')).to_contain_text('Not sent yet.')
     r = report(page.locator('#report .go'))
     assert (r['language'], r['speaker'], r['credit'], r['page'], r['site']) == ('de', 'native', 'A. Muster', 'feedback', 'unpublished copy'), r
     a, b = r['items']

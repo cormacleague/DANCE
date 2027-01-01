@@ -313,6 +313,11 @@ const WordPlan=(()=>{
   const AHEAD=95; // In a cluster of four, from the first consonant to the next (ours, ms).
   // In the languages added last, a nasal is held this much longer (ms), so that it does not open before the next closure.
   const CLOSE=new Set(['eu','gn','mn','din','arn','trq','hy','kbd','yuw','tl','hts','pjt','kk','da','kl','moh','id','pl','sw','xh','qu','ka','ru','hi','quc']), MEET=40;
+  // English: a stop, nasal or fricative that closes a syllable is held TIGHT or MEETS longer (ms) before another consonant, and the sound after a
+  // stop starts SOONER, so that the mouth does not open between them, as in *strengths* (ours). l and r are left alone, [t d] run
+  // into a hiss at the same place as they are, and nothing changes before a vowel, a glide, l or r.
+  const SOLID=/^([ptkbdɡmnŋfvszʃʒ]|[θð])/, HISS=/^[szʃʒθð]/, TIGHT=30, SOONER=30, MEETS=40;
+  const tight=(s,near)=>!SOLID.test(s)||!SOLID.test(near)||/^[td]$/.test(s)&&HISS.test(near)?[0,0]:/^[ptkbdɡ]/.test(s)?[TIGHT,SOONER]:[MEETS,0];
   // Georgian: how long after one consonant lets go the next one is told to form (ms). Longer when the second is more open than the first,
   // so that the lags come out as in Crouch et al. (2023a, Table 7).
   const loud=s=>/^[lɾ]/.test(s)?2:/^[mnŋ]/.test(s)?1:/^v/.test(s)?1.5:0, LAGS={rise:14,flat:-40,fall:-48}, lagOf=(a,b)=>LAGS[loud(b)>loud(a)?'rise':loud(b)<loud(a)?'fall':'flat'];
@@ -537,15 +542,15 @@ const WordPlan=(()=>{
         const last=k===syllables.length-1&&i===y.coda.length-1;
         // A long consonant is one closure, made by the next syllable and held longer.
         if(timed&&i===y.coda.length-1&&!last&&(syllables[k+1].onset[0]??'').replace('ʰ','').startsWith(s)){twin=TWICE(lang==='it'?syllables[k+1].onset[0]:s,lang,y.over===2);return}
-        const near=y.coda[i+1]??syllables[k+1]?.onset[0]??'',meets=CLOSE.has(lang)&&!last&&!(lang==='da'&&!near)&&isNasal(s)&&(!/^[szʃʒfvçxχhɕʂʐʑɬlrɾjw]/.test(near)||/^[tdʈɖ]͡/.test(near))?MEET:0,hold=timed?(lang==='hy'?ARM.coda[s]:lang==='arn'?MAP.coda[s]:lang==='trq'?TRI.long(y,k,syllables)*(1-TRI.part[s]):null)??heldFor(s,lang)+(lang==='da'?(y.cut===i?DAN.more:0)+(last&&!voiceless(s)?DAN.last+FADE:0):0)+(y.over===2&&i===y.coda.length-1?OVER:0):0;
+        const near=y.coda[i+1]??syllables[k+1]?.onset[0]??'',meets=CLOSE.has(lang)&&!last&&!(lang==='da'&&!near)&&isNasal(s)&&(!/^[szʃʒfvçxχhɕʂʐʑɬlrɾjw]/.test(near)||/^[tdʈɖ]͡/.test(near))?MEET:near&&lang==='en'?tight(s,near)[0]:0,hold=timed?(lang==='hy'?ARM.coda[s]:lang==='arn'?MAP.coda[s]:lang==='trq'?TRI.long(y,k,syllables)*(1-TRI.part[s]):null)??heldFor(s,lang)+(lang==='da'?(y.cut===i?DAN.more:0)+(last&&!voiceless(s)?DAN.last+FADE:0):0)+(y.over===2&&i===y.coda.length-1?OVER:0):0;
         const quiet=/^(id|tl|yuw)$/.test(lang)&&last&&s.endsWith(HELD); // Nothing is released at the end of a word.
-        const c=make(s,'coda',end,{...(lang==='quc'&&s==='ʔ'&&{glottis:y.coda[1]?QUC.dip:QUC.shut}),...(/^(moh|id|tl)$/.test(lang)&&s==='ʔ'&&{glottis:MOHAWK.shut}),...(lang==='trq'&&s==='ʔ'&&{glottis:QUC.shut}),final:k===syllables.length-1&&(y.coda.slice(i).every(voiceless)||SHUTS.has(lang)&&s==='ʔ'&&!y.coda[i+1]),hurry:quick(y),...(timed&&{length:hold+meets+(quiet?FADE:0),...(meets&&{nose:60})})});c.syllable=k;if(quiet||lang==='da'&&last&&!voiceless(s))c.tail=FADE;
+        const c=make(s,'coda',end,{...(lang==='quc'&&s==='ʔ'&&{glottis:y.coda[1]?QUC.dip:QUC.shut}),...(/^(moh|id|tl)$/.test(lang)&&s==='ʔ'&&{glottis:MOHAWK.shut}),...(lang==='trq'&&s==='ʔ'&&{glottis:QUC.shut}),final:k===syllables.length-1&&(y.coda.slice(i).every(voiceless)||SHUTS.has(lang)&&s==='ʔ'&&!y.coda[i+1]),hurry:quick(y),...(timed&&{length:hold+meets+(quiet?FADE:0),...(meets&&{nose:60})}),...(!timed&&meets&&{wait:meets,nose:100-meets})});c.syllable=k;if(quiet||lang==='da'&&last&&!voiceless(s))c.tail=FADE;
         couple(link,c,lag,STRONG,rule);link=lastC=c;
         if(lang==='trq'&&s==='ʔ'||lang==='moh'&&s==='ʔ'||lang==='quc'&&s==='ʔ'&&(y.coda[1]?voiceless(y.coda[1]):last)){
           const early=lang==='trq'?TRI.creak:lang==='moh'?MOHAWK.creak:QUC.creak[+last],long=HOLD(s)+early,z=add('K'+(k+1),'creak','creak',end-early*DEG,[{...single('creak'+(k+1),'CREAK',1,0,long),omega:L.CREAK.omega}],long);
           z.syllable=k;couple(c,z,-early*DEG,STRONG,'The voice turns creaky before its glottal stop (our value)');
         }
-        const next=y.coda[i+1]??(last?'':syllables[k+1]?.onset[0]),sooner=s==='m'&&next==='p͡f'?JOINED*DEG:0; // The lips do not part between m and p͡f.
+        const next=y.coda[i+1]??(last?'':syllables[k+1]?.onset[0]),sooner=s==='m'&&next==='p͡f'?JOINED*DEG:lang==='en'&&next?tight(s,next)[1]*DEG:0; // The lips do not part between m and p͡f.
         lag=(c.long-meets)*DEG-OVERLAP*DEG-sooner;rule='Follows the consonant before it (our value)';
         ready=end+(c.long-meets)*DEG-sooner;end+=lag;
       });
