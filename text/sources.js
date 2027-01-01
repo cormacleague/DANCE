@@ -170,6 +170,13 @@ const LanguageSources=(()=>{
       ['Timing','The consonant starts just before the vowel, and the tone about 50 ms after it: eight speakers, with sensors on the tongue ([Burroni & Tilsen 2025](https://doi.org/10.1016/j.wocn.2024.101389)).'],
       ['Breath and voice','Lisker & Abramson 1965, an average over eleven languages, Thai among them.']],
       ours:'How far the falling tone falls, syllables before the last one, groups such as *kr*, breath in *ch*, and one posture for each long and short pair.'},
+    vi:{voice:'Hanoi.',rows:[
+      ['Sounds','Spelling rules after [Kirby 2011](https://doi.org/10.1017/S0025100311000181), checked against [WikiPron](https://github.com/CUNY-CL/wikipron), a list made from Wiktionary.'],
+      ['Vowels','Two men ([Han 1968](https://files.eric.ed.gov/fulltext/ED082552.pdf), Tables 1, 5 and 6).'],
+      ['Tones','The pitch and length of eight tones, read by eye from plots of one man (Kirby, Figure 2).'],
+      ['Creaky voice','Where it starts and how long it lasts, read by eye from two words of one woman (Kirby, Figure 3).'],
+      ['Timing','The order of consonant, vowel and tone is borrowed from Thai ([Burroni & Tilsen 2025](https://doi.org/10.1016/j.wocn.2024.101389)).']],
+      ours:'Syllables before the last one, short vowels before a stop, breath, how a vowel and a last nasal share the syllable, and how far forward [ŋ̟ k̟̚] are.'},
     ja:{voice:'Tokyo.',rows:[
       ['Sounds','Readings and pitch from [Kanjium](https://github.com/mifunetoshiro/kanjium).'],
       ['Vowels','Four men ([Nishi and others 2008](https://doi.org/10.1121/1.2931949)).'],

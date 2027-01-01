@@ -159,6 +159,13 @@ const Demos={
     ['มา','Come','It means “come.” The tone is mid, [˧]. Compare ม้า and หมา.'],
     ['ม้า','Horse','It means “horse.” The tone is high, [˦˥]. Compare มา and หมา.'],
     ['หมา','Dog','It means “dog.” The tone falls a little and then rises, [˩˩˦]. Compare มา and ม้า.']],
+  vi:[
+    ['phở','Noodle soup','It is the noodle soup. The tone falls, [˧˩], and is short. *Ph* is [f].'],
+    ['ma','Level tone','It means “ghost.” The tone is level, [˧]. Compare *mã* and *mạ*.'],
+    ['mã','Broken tone','It means “code.” The voice turns creaky in the middle, marked ˀ, and then pitch rises high. Compare *ma* and *mạ*.'],
+    ['mạ','Creaky ending','It means “rice seedling.” The voice turns creaky at the end, and the vocal folds shut. Compare *ma* and *mã*.'],
+    ['học','Two closures','It means “to study.” The lips and the back of the tongue close together at the end, [k͡p̚], and are held shut.'],
+    ['bánh','Cake','It means “cake” or “bread.” It begins with the implosive [ɓ] and ends with an [ŋ] made further forward than usual.']],
   ko:[
     ['떡볶이','Tense consonants','All three syllables begin with a tense consonant, marked ͈ , with almost no breath. The k in the middle is held shut and never released.'],
     ['달','Moon','It means “moon.” It begins with a plain [t]. Compare 탈 and 딸.'],

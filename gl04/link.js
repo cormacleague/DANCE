@@ -193,7 +193,7 @@ const TractLink=(()=>{
     const open=gapFor(places[k].at,VOICED,0);return [k,1+(open+SOFT)/(open-LIGHT)]})); // The same target for the parts of a full stop.
   const stops={t:'alveolar',d:'alveolar',n:'alveolar',k:'velar','ɡ':'velar','ŋ':'velar','ɲ':'palatal',c:'palatal','ɟ':'palatal','ɴ':'uvular',q:'uvular',
     't̪':'dental','d̪':'dental','ʈ':'retroflex','ɖ':'retroflex','ɳ':'retroflex'}; // Hindi. Places as in the consonant chart.
-  const twofold={'k͡p':'k','ɡ͡b':'ɡ'}, AHEAD=20; // The 20 ms is ours.
+  const twofold={'k͡p':'k','ɡ͡b':'ɡ','ŋ͡m':'ŋ'}, AHEAD=20, FORWARD='\u031f', AHEAD_OF={place:110,front:0}; // The 20 ms is ours.
   const glides={
     'ɹ':{jaw:0,root:-10,body:10,place:72,front:0,tip:14,blade:136,lip:4,extension:3},
     'j':{jaw:0,root:1,body:15,place:126,front:0,tip:0,blade:137,lip:0,extension:0},
@@ -241,6 +241,11 @@ const TractLink=(()=>{
       const mid=long-Math.min(55,.35*(long-wait)),at=t=>on+(t<=0?0:t<=SHUT?t/SHUT*mid:mid+(t-SHUT)/(c.length-SHUT)*(long-mid));
       return affricate(id,plain,0).map(g=>({...g,on:at(g.on),off:at(g.off)}));
     }
+    // Vietnamese k and ŋ after i e ɛ: still velar, but further forward than elsewhere (Kirby 2011). How far is ours, halfway to [c].
+    if(symbol.endsWith(FORWARD)){
+      const moved=Object.keys(AHEAD_OF).map(taskOf);
+      return [...segment(id,symbol[0],on,long,{joined,beat,wait}).filter(g=>!moved.includes(g.task)),...Object.entries(AHEAD_OF).map(([k,x])=>part(id,k,taskOf(k),toPart(k,x),on,on+long,HOLD,40))];
+    }
     if(symbol in implosives)return segment(id,implosives[symbol],on,long,{wait});
     // A click closes the back of the tongue, then the front. The tongue between them sinks, the front opens, and then the back.
     if(symbol in clicks){
@@ -287,7 +292,7 @@ const TractLink=(()=>{
   // The larynx of an implosive: pressed folds, and a drop that starts late, as in the consonant chart.
   const implode=(id,on,long)=>[{...part(id,'','GLW',PRESSED,on,on+long),id},{...part(id,'larynx','LARYNX',DROP,on+20,on+long+20,1,25)}];
   // Every sound a score can hold. Saved files name a sound by its place in this list, so new ones go at the end.
-  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol),'ʔ','ʋ','q','tˤ','dˤ','sˤ','ðˤ','lˤ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡sʼ','t͡ʃʼ','t͡ɬʼ','k͡p','ɡ͡b','ɓ','ɗ','ʄ','ɠ','ǀ','ǃ','ǁ','ɫ',...[...'pbmfvtdnszrlkɡx'].map(s=>s+SOFT_SIGN),'t̪','d̪','ʈ','ɖ','ɳ','ɽ','zˤ','ʒˤ','ɾˤ','rˤ','kʷ','ɡʷ','qʷ','χʷ','ʁʷ'];
+  const sounds=[...fricatives.slice(0,20).map(f=>f.symbol),'h','ɦ',...fricatives.slice(20,22).map(f=>f.symbol),...affricates.slice(0,12).map(c=>c.symbol),...extras,...fricatives.slice(22).map(f=>f.symbol),...affricates.slice(12).map(c=>c.symbol),'ʔ','ʋ','q','tˤ','dˤ','sˤ','ðˤ','lˤ','pʼ','tʼ','kʼ','qʼ','cʼ','t͡sʼ','t͡ʃʼ','t͡ɬʼ','k͡p','ɡ͡b','ɓ','ɗ','ʄ','ɠ','ǀ','ǃ','ǁ','ɫ',...[...'pbmfvtdnszrlkɡx'].map(s=>s+SOFT_SIGN),'t̪','d̪','ʈ','ɖ','ɳ','ɽ','zˤ','ʒˤ','ɾˤ','rˤ','kʷ','ɡʷ','qʷ','χʷ','ʁʷ','ŋ͡m','k̟','ŋ̟'];
   // Add pitch to a score that has none.
   function withPitch(score){
     const s=structuredClone(score);

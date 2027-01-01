@@ -145,6 +145,7 @@ const languages={
   shi:{name:'Tashlhiyt Berber',from:'from Tashlhiyt spelling, in Latin letters or Tifinagh.',look:w=>Pronounce.tashlhiyt(w)},
   th:{name:'Thai',from:'from Wiktionary, in Standard Thai.',
     file:'../text/thai.js?v=1',words:()=>typeof ThaiWords==='undefined'?null:ThaiWords,look:(w,d)=>Pronounce.thai(w,d)},
+  vi:{name:'Vietnamese',from:'from Vietnamese spelling, in a Hanoi accent.',look:w=>Pronounce.vietnamese(w)},
   ko:{name:'Korean',from:'from Korean spelling, in a Seoul accent.',look:w=>Pronounce.korean(w)}
 };
 const typedWords={}; // The last word typed in each language.
@@ -181,7 +182,7 @@ async function say(play=true,want){
   const status=s=>{get('status').textContent=s};
   try{
     if(!w)throw RangeError('Type a word first');
-    if(/\s/.test(w)&&lang!=='zh')throw RangeError('One word at a time for now'); // Pinyin and Zhuyin are often written with spaces.
+    if(/\s/.test(w)&&lang!=='zh'&&lang!=='vi')throw RangeError('One word at a time for now'); // Pinyin and Zhuyin are often written with spaces, and Vietnamese always is.
     if(language.file&&!language.words()&&(!language.needs||language.needs(w))){
       status('Loading the '+language.name+' dictionary…');await loadDictionary(lang).catch(e=>{if(!language.optional)throw e});status('');
       if(mine!==turn||get('language').value!==lang||get('spelling').value.trim()!==w)return; // The choice changed while it loaded.
