@@ -5,6 +5,7 @@ from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ['Vocal Tract', 'IPA Chart', 'Prosody Studio']
+PLAYERS = ['gl02', 'gl03', 'gl04', 'gl05', 'gl06', 'gl08', 'gl09', 'gl10', 'charts']
 EXPERIMENTS = ['gl02', 'gl03', 'gl05', 'gl06', 'gl07']
 CURRENT = {'gl04': 'Vocal Tract', 'gl08': 'IPA Chart', 'gl09': 'IPA Chart', 'charts': 'IPA Chart', 'gl10': 'Prosody Studio',
            'languages': 'Vocal Tract', 'voices': 'Vocal Tract',
@@ -52,8 +53,9 @@ with sync_playwright() as pw:
         for width in [320, 390, 900]:
             page.set_viewport_size({'width': width, 'height': 800})
             assert page.evaluate(BAR)[:4] == [0, 0, width, 47], (name, width)
-            # Only DANCE shows, and it is the menu button.
-            assert page.locator('.lab-bar').inner_text().strip() == 'DANCE', (name, width)
+            # Only DANCE shows, which is the menu button, and the voice on a page with a player.
+            voice = ['Pink Trombone'] if name in PLAYERS else []
+            assert page.locator('.lab-bar').inner_text().split('\n') == ['DANCE', *voice], (name, width)
             expect(page.locator('.lab-home')).to_be_hidden()
             assert not page.locator('.signature').count() or page.locator('.signature').is_hidden(), (name, width)
             expect(links.first).to_be_hidden()

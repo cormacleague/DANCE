@@ -80,7 +80,7 @@ const View=(()=>{
       time:+$('seek').value,seek,stop,audio:samples});
     seek(+$('seek').value);
   }
-  const voice=VoiceSwitch.add($('play'),()=>{stop();forget();message('');if(shape)Motion.revoice()});
+  const voice=VoiceSwitch.wire($('play').parentElement,()=>{stop();forget();message('');if(shape)Motion.revoice()});
   function forget(){if(url){URL.revokeObjectURL(url);url=null}}
   // The samples, or a promise of them in a voice that takes its time.
   function samples(){

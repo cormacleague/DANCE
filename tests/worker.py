@@ -138,6 +138,7 @@ with sync_playwright() as pw:
     page.wait_for_function('started.length')
     page.click('#hear')
     assert not any('vtl/core.js' in u for u in asked)
+    page.click('.voice-now')
     page.click('.voices label:has([value=vtl])')
     page.evaluate('() => {started.length = 0}')
     page.click('#hear')
@@ -157,6 +158,7 @@ with sync_playwright() as pw:
     assert page.locator('#sound').get_attribute('data-voice') == 'pt' and page.input_value('#pitch') == '200'
     page.evaluate('() => sound.restore({engine: "VTL-2.4.2/1", hz: 100})')
     assert page.locator('.voices [value=vtl]').is_checked() and page.input_value('#pitch') == '100'
+    page.click('.voice-now')
     page.locator('.voices [value=vtl]').press('ArrowLeft')
     assert page.locator('#sound').get_attribute('data-voice') == 'pt'
 
