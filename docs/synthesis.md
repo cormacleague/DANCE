@@ -26,7 +26,7 @@ There is no lip radiation differentiator. The minimum acoustic area (a 0.5 mm di
 
 ## Research comparison
 
-The vocal tract page can also send its areas through the acoustic core of VocalTractLab, which computes voicing and noise from its own airflow. See [The VocalTractLab voice](vocaltractlab.md).
+Every page with a player can also send its areas through the acoustic core of VocalTractLab, which computes voicing and noise from its own airflow. See [The VocalTractLab voice](vocaltractlab.md).
 
 ## Before research use
 

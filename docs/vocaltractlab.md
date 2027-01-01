@@ -1,6 +1,6 @@
 # The VocalTractLab voice · VTL-2.4.2/1
 
-[The vocal tract page](http://dance.cormacleague.com/gl04/) has two voices. **Pink Trombone** is the [adapted engine](synthesis.md) that every page uses, and the first choice because it is lighter. **VocalTractLab** sends the same tract through the acoustic core of [VocalTractLab](https://www.vocaltractlab.de) by Peter Birkholz.
+Every page that plays a sound has two voices. **Pink Trombone** is the [adapted engine](synthesis.md), and the first choice because it is lighter. **VocalTractLab** sends the same tract through the acoustic core of [VocalTractLab](https://www.vocaltractlab.de) by Peter Birkholz.
 
 The shapes and their timing stay DANCE's. Only what turns them into sound changes, so a difference that you hear comes from the acoustic model.
 
@@ -32,6 +32,19 @@ Two sounds need help, because the pressure is set and not computed:
 - **Ejectives.** Behind the closure, the air is held at the pressure of our own air model until the release. Its walls give more than ours, so the same squeeze would press the air less.
 - **Clicks.** The pocket is held at the pressure of the [score](tract-link.md) until its front opens. VocalTractLab also slows fast changes of narrow areas. A click is exempt.
 
+### What each page passes
+
+Every page sends its areas. The rest depends on what the page models (`gl04/voice.js`).
+
+| Page | Passed besides the areas |
+| --- | --- |
+| [Vocal tract](http://dance.cormacleague.com/gl04/), Prosody Studio, chart by language | Glottis, nose, volume changes, lung effort, slits and clicks of the score, with its pitch |
+| Consonant chart | The same, from its own timing. Its comparison keeps the vocal folds together, because this voice cannot leave out the noise |
+| Vowel chart | Pitch, an open nose, or the widest glottis for *No voice* |
+| GL-02, GL-03, GL-05, GL-06 | No larynx is modeled. The folds stay together, and the space behind a closure grows by 9 ml, as in [b] |
+
+The movement viewer uses the voice that its page has chosen, at a flat pitch.
+
 One fixed gain serves every sound, followed by the same soft limiter and 10 ms edges as in the other voice. The first shape is held for 60 ms before the sound starts, so that pressure can build.
 
 ## What we measured
@@ -46,7 +59,8 @@ One fixed gain serves every sound, followed by the same soft limiter and 10 ms e
 
 ## Limits
 
-- Only the vocal tract page has this voice. The movement viewer on that page, and all other pages, use Pink Trombone.
+- The [page for blogs](embedding.md) uses Pink Trombone only, to stay small and simple.
+- On the consonant chart, this voice is weakest for [f], [x], [χ] and similar sounds, about 25 dB or more below the vowel. Held voiced fricatives such as [v] and [z] fade by about 20 dB, because the pressure behind them rises until the folds hardly swing.
 - It takes about half as long as the sound lasts on the machine used for development. Phones have not been measured. A page opened from a folder has no worker, so it stands still meanwhile.
 - Neither voice is evidence for the other. They share the areas, the timing and the pressure of the lungs.
 - Where a score leaves a fricative too wide, this voice makes little hiss, because it follows the area strictly. Typed words with short fricatives no longer do so, because [these now move faster](text.md#2-timing).
