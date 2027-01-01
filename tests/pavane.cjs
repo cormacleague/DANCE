@@ -62,10 +62,13 @@ function say(o,speaker,options){const t=performance.now(),pcm=C.render(C.moving(
   const men=modes(flat,'low',false),women=modes(flat,'high',false);
   target('7',women.every((x,i)=>Math.abs(x[1]-[70,75,75][i])<=25),`men ${men.map(x=>x[1])} Hz (measured 45,60,65), women ${women.map(x=>x[1])} (measured 70,75,75, SD 25,25,25)`);
   const up=100*mean(rise,x=>x);target('8a',up>8&&up<20,`resonances of the high voice, ${up.toFixed(1)}% higher`);
+  // The middle voice is measured from no one, so it has no targets. It must lie between the other two.
+  {const [a,b,c]=['low','middle','high'].map(s=>modes(G.shape(G.neutral).areas,s));b.forEach(([f],i)=>assert(f>a[i][0]&&f<c[i][0],`middle voice, resonance ${i+1}: ${a[i][0]}, ${f}, ${c[i][0]}`));
+    console.log('info   neutral, low, middle and high: '+[a,b,c].map(m=>m.map(x=>x[0]).join(' ')).join(' | ')+' Hz')}
   const ac=s=>{C.render(T.held(G.shape(G.neutral),401,C.SPEAKERS[s].hz),{speaker:s});const f=C.render.trace.flow.slice(8000,16000);return Math.max(...f)-Math.min(...f)};
   {const [a,b]=[ac('low'),ac('high')];target('8b',b<a,`alternating flow ${a|0} and ${b|0} ml/s`)}
   // With nothing to feed it, sound must die away, whatever the opening to the nose. It once grew without limit (review of #47).
-  for(const s of ['low','high'])for(const port of [0,1,10,100,300])for(const lo of [300,30]){
+  for(const s of ['low','middle','high'])for(const port of [0,1,10,100,300])for(const lo of [300,30]){
     const areas=Array.from({length:401},(_,t)=>Array(44).fill(t%2?lo:300)),y=C.render({areas,port:areas.map(()=>port),walls:areas[0].map((_,i)=>2+4*i),hz:135},{impulse:true,noise:false,speaker:s});
     assert(db(y,370,390)<db(y,0,10)-100,`${s}, opening ${port}: the sound does not die away`);
   }

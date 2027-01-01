@@ -22,7 +22,7 @@ threading.Thread(target=server.serve_forever, daemon=True).start()
 SPY = '''() => {window.heard = []; window.made = []; const o = AudioBuffer.prototype.copyToChannel, p = HTMLMediaElement.prototype.play;
   AudioBuffer.prototype.copyToChannel = function (a, ...r) {heard.push([a.length, Math.max(...a.map(Math.abs))]); return o.call(this, a, ...r)};
   HTMLMediaElement.prototype.play = function () {heard.push([this.src, 1]); return p.call(this)};
-  for (const V of [VtlAudio, PavaneVoice]) {const s = V.sing; V.sing = x => {made.push(x); return s(x)}}}'''
+  for (const V of [VtlAudio, PavaneVoice]) {const s = V.sing; V.sing = (x, base) => {made.push(x); return s(x, base)}}}'''
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
@@ -147,6 +147,13 @@ with sync_playwright() as pw:
     page.evaluate("localStorage.setItem('dance-voice', 'nobody')")
     page.reload()
     expect(page.locator('#sound')).to_have_attribute('data-voice', 'pt')
+    # PAVANE has a voice for each pitch. A tune does not change it, even one that is high on average.
+    page.goto(home + 'gl04/index.html')
+    page.evaluate('''() => {window.singers = []; const p = Worker.prototype.postMessage; Worker.prototype.postMessage = function (m, ...r) {if (m.speaker) singers.push(m.speaker); return p.call(this, m, ...r)}}''')
+    page.evaluate('''async () => {const x = hz => TractVoice.held(Geometry.shape(Geometry.neutral), 201, hz);
+      for (const hz of [100, 135, 200]) await VoiceSwitch.sing('pavane', x(hz), hz);
+      for (const hz of [100, 135, 200]) await VoiceSwitch.sing('pavane', x(Array(201).fill(hz * 1.3)), hz)}''')
+    assert page.evaluate('singers') == ['low', 'middle', 'high'] * 2, page.evaluate('singers')
     # PAVANE also sings where its worker is missing, and where the page is opened from a folder.
     context.route('**/pavane-worker.js*', lambda r: r.abort())
     for url in (home + 'gl04/index.html', (ROOT / 'gl04/index.html').as_uri()):
