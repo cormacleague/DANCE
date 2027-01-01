@@ -1,5 +1,5 @@
 'use strict';
-// The second voice: DANCE's areas through the acoustic core of VocalTractLab (vtl/core.js).
+// The VocalTractLab voice: DANCE's areas through the acoustic core of VocalTractLab (vtl/core.js).
 // How DANCE's numbers become its settings, and what is ours: docs/vocaltractlab.md
 const VtlAudio=(()=>{
   const node=typeof module!=='undefined';

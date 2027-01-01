@@ -78,7 +78,8 @@ const PavaneModel=(()=>{
     const start=impulse?0:-LEAD*RATE/1000|0,pitch=typeof hz==='number'?null:hz;
     let j=0,u=0;const at=(x,d)=>x?x[j]+u*(x[j+1]-x[j]):d;
     const smoothing=1-Math.exp(-2*PI*500/RATE),mean=1-Math.exp(-1/(RATE*.004));
-    for(let s=start;s<total;s++){
+    // One output sample is one call. As the body of a loop, this was so long that Chrome could get stuck in slow code, ten times slower.
+    const step=s=>{
       // Shapes and settings change once per output sample, the air four times.
       const ms=s>0?1000*s/RATE:0;j=Math.min(count-2,Math.floor(ms));u=Math.min(1,ms-j);
       const a=areas[j],b=areas[j+1],f=pitch?at(pitch):hz;
@@ -194,13 +195,14 @@ const PavaneModel=(()=>{
         skinLow+=2*PI*WALLHZ*DT*(skin-skinLow);
         const all=U[n]+nU[m]+WALLS*skinLow;line[head]=line[head+TAPS]=(all-before)*FS;before=all;head=(head+1)%TAPS;Ug+=U[0]/OVER;
       }
-      if(s<0)continue;
+      if(s<0)return;
       for(let k=0;k<TAPS;k++)sum+=fir[k]*line[head+k];
       if(!(Math.abs(sum)<1e12))throw Error('Nonfinite acoustic output');
       pcm[s]=sum;trace.flow[s]=Ug;
       trace.pressure[j]=above/CGS;trace.swing[j]=amp;trace.jet[j]=jet;trace.strength[j]=strength;
       for(const q of holds)if(ms>=q.from&&ms<=q.to)trace.pocket[j]=P[(q.first+q.last)>>1]/CGS;
-    }
+    };
+    for(let s=start;s<total;s++)step(s);
     render.trace=trace;
     if(impulse)return pcm;
     const last=total-1;
