@@ -8,6 +8,8 @@ const Tobi=(()=>{
     ES=cite('Estebas-Vilaplana and Prieto, 2008','https://clt.uab.cat/publicacions_clt/reports/pdf/GGT-08-03.pdf'),
     GAL=cite('Pérez Castillejo and de la Fuente Iglesias, 2024','https://doi.org/10.3390/languages9020057'),
     EL=cite('Arvaniti and Baltazani, 2005','https://ora.ox.ac.uk/objects/uuid:18ed537e-ffe8-4964-9146-8e3ed3ab86a3'),
+    DE=cite('Grice and Baumann, 2002','https://ifl.phil-fak.uni-koeln.de/sites/linguistik/Phonetik/pdf-publications/2002/Grice_Baumann-Deutsche_Intonation_und_GToBI_2002.pdf'),
+    DB=cite('Baumann, Grice, and Benzmüller, 2001','https://www.cs.columbia.edu/~julia/papers/baumannetal.pdf'),
     FR=cite('Delais-Roussarie and others, 2015','https://sunahjun.humspace.ucla.edu/pdf/FrenchToBI2014.pdf'),
     KO=cite('Jun, 2000','https://sunahjun.humspace.ucla.edu/ktobi/K-tobi.html'),
     JA=cite('Maekawa and others, 2002','https://doi.org/10.21437/ICSLP.2002-468'),
@@ -18,6 +20,7 @@ const Tobi=(()=>{
     en:{name:'MAE_ToBI',of:'English',cites:[EN],marks:[1,3,4,4],close:0,note:'Made for Mainstream American English. The number 2 is kept for cases where pitch and timing disagree, so it does not appear here.'},
     es:{name:'Sp_ToBI',of:'Spanish',cites:[ES],marks:[1,3,4,4],close:0,note:'The revision of 2008, based on speech from Madrid, Seville, and Mexico City. It describes two sizes of phrase but gives no numbers, so the numbers here are the English ones.'},
     el:{name:'GRToBI',of:'Greek',cites:[EL],marks:[1,2,3,3],close:0,note:'For Standard Greek, as spoken in Athens.'},
+    de:{name:'GToBI',of:'German',cites:[DE,DB],marks:[1,3,4,4],note:'For Standard German. Its labelers write only 3 and 4, which follow from the tones. The 1 is the English number for an ordinary boundary.'},
     fr:{name:'F_ToBI',of:'French',cites:[FR],marks:[1,2,4,4],close:0,note:'The number 3 is for a middle size of phrase, which this lab does not have.'},
     ko:{name:'K-ToBI',of:'Korean',cites:[KO],marks:[1,2,3,3],note:'For Seoul Korean. These are the labels of its phonetic tier, which show what pitch does on each syllable.'},
     ja:{name:'J_ToBI',of:'Japanese',cites:[JA,JUN],marks:[1,2,3,3],note:'For Tokyo Japanese. The extended version, X-JToBI, writes A for the fall.'},
@@ -25,6 +28,7 @@ const Tobi=(()=>{
   const BREAKS={
     en:['A close link. A small word leans on the next one.','An ordinary boundary between words.','The end of an intermediate phrase, the small group.','The end of an intonational phrase, the big group.'],
     el:['A close link. A small word forms one unit with its neighbor.','An ordinary boundary between words.','The end of an intermediate phrase, the small group.','The end of an intonational phrase, the big group.'],
+    de:['','An ordinary boundary between words.','The end of an intermediate phrase, the small group.','The end of an intonational phrase, the big group.'],
     fr:['A close link, as between an article and its noun.','A boundary between words inside a small group.','The end of an accentual phrase, the small group.','The end of an intonational phrase, the big group.'],
     ko:['','A boundary between words inside a small group.','The end of an accentual phrase, the small group. No pause is felt.','The end of an intonational phrase, the big group. A pause is felt, even if it is only a longer last syllable.'],
     ja:['','A boundary between words inside a small group.','The end of an accentual phrase, the small group.','The end of an intonational phrase, the big group.'],
@@ -97,6 +101,24 @@ const Tobi=(()=>{
         else if(final)put(z,'end','L-L%',after?'After the focus pitch stays low to the end.':'Pitch falls after the last peak and ends low, as in a statement.');
         else if(end)put(z,'end',peak||after?'L-H%':'H-H%',peak||after?'Pitch falls after the focus and rises at the end. More is to come.':'The big group ends high, higher than a small one. More is to come.');
         else put(z,'end',mineIn(a,z)||after?'L-':'H-',mineIn(a,z)||after?'The small group ends low, after the focus.':'The small group ends high, so more is to come.');
+      }else if(own==='de'){
+        const spoken=focus!==null,last=spoken?owner.lastIndexOf(focus):-1,gone=spoken&&a>last,here=mineIn(a,z),asked=question&&(asks||here||gone)&&!plan.phrases.some(x=>x.end===2&&x.to<m-1&&x.to>=z);
+        let peaks=0;
+        list.forEach((t,i)=>{
+          const k=t.syllable;
+          if(t.name==='L*+H'){const next=list.slice(i+1).find(x=>/\*/.test(x.name)),early=next?.syllable===k+1;peaks++;
+            put(k,'mid',early?'L+H*':'L*+H',early?'Pitch rises and peaks inside the stressed syllable, because the next accent follows at once.':'Pitch is low in the stressed syllable and rises to a peak in the next one.')}
+          else if(t.name==='L*')put(k,'mid','L*','A stressed syllable with low pitch, usual in a neutral yes-no question.');
+          else if(t.name==='L+H*')put(k,'mid','L+H*','The peak of the word in focus, reached by a rise. The guide lists it for contrast.',[DB]);
+          else if(t.name==='H*'){
+            const dip=list.slice(0,i).at(-1)?.name==='L',down=!dip&&peaks&&final;
+            put(k,'mid',down?'!H*':dip?'L+H*':'H*',down?'The last peak of a neutral sentence. The sign ! says that it is lower than the one before.':dip?'A peak after a low point. Pitch then stays up, which says that more is to come.':'A peak of pitch on a stressed syllable.')}
+        });
+        if(asks)put(z,'end','H-^H%','Pitch goes up and then rises steeply at the very end, as in a yes-no question. The sign ^ says that it ends higher still.',[DB]);
+        else if(final)put(z,'end','L-%',gone||here&&last<z?'After the focus pitch stays low to the end. The guide writes one L for both groups.':'Pitch falls after the last peak and ends low, as in a statement. The guide writes one L for both groups.');
+        else if(asked)put(z,'end',end?'H-%':'H-','Pitch stays high after the low accent, because the question goes on.');
+        else if(end)put(z,'end',here||gone?'L-H%':'H-%',here||gone?'Pitch falls after the focus and rises to the middle at the end. More is to come.':'The big group ends level and high. More is to come.');
+        else put(z,'end',here||gone?'L-':'H-',here||gone?'The small group ends low, after the focus.':'The small group ends level and high, so more is to come. Only the strength of the boundary sets it apart from a big group.');
       }else if(own==='fr'){
         const plateau=focus!==null&&a>owner.lastIndexOf(focus);
         for(const t of list){
