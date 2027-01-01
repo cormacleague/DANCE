@@ -89,6 +89,7 @@ const symbols=(()=>{
   // Pitch over two phrases. The amber lines are the same melody with a smaller range.
   const pitch=k=>curve([[7,58],[19,46],[31,18],[43,30],[55,60],[67,50],[80,24],[92,38],[106,66]].map(([x,y])=>[x,52+(y-52)*k]));
   const rise=k=>curve([[7,90],[13,63],[24,43],[39,25],[55,17],[73,21],[89,33],[106,54]].map(([x,y])=>[x,90-(90-y)*k]));
+  const wave=(y,a)=>curve([0,1,2,3,4,5,6].map(i=>[7+16.5*i,y+(i%2?-1:1)*a*(i===0||i===6?.35:1)]));
   return {
     ipa:vowels({lines:4,thin:2.6,bold:8,wall:8,dot:8,letters:false}),
     prosody:g([.15,.45,.75].map(k=>p(pitch(k),'dot',2.6)).join('')+p('M7 91H49M64 91H106','wall',8)+p(pitch(1),'tongue',8)),
@@ -96,6 +97,8 @@ const symbols=(()=>{
     languages:g(p('M56 7C36 24 36 76 56 93M56 7C76 24 76 76 56 93M14 50H98','dot',2.6)+'<circle cx="56" cy="50" r="43" stroke="var(--logo-wall)" stroke-width="8"/>')+dot(41,38,10,'tongue'),
     // Three sensors on a rising tongue. The amber lines are its earlier positions.
     ema:g([.4,.6,.8].map(k=>p(rise(k),'dot',2.6)).join('')+p(rise(1),'wall',8))+[[24,43],[55,17],[89,33]].map(([x,y])=>dot(x,y,10,'tongue')).join(''),
+    // One movement, three voices.
+    voices:g(p(wave(22,10),'dot',2.6)+p(wave(50,15),'tongue',8)+p(wave(80,10),'wall',8)),
     // A gestural score: overlapping gestures on their tiers.
     experiments:g(p('M27 21H106M27 50H106M27 79H106','dot',2.6)+p('M7 8V92','wall',8)+p('M34 21H60M80 79H98','tongue',15)+p('M52 50H86','wall',15))
   };

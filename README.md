@@ -88,6 +88,7 @@ DANCE is independent of TaDA and Haskins Laboratories. It contains no TaDA code 
 | Folder | Contents |
 | --- | --- |
 | `gl01` to `gl10`, `scope` | One folder per tool or experiment, plus the recording viewer. Checks sit beside the code |
+| `voices` | The page that explains the three voices and plays the same sounds in each |
 | `nav.js`, `experiments` | The [navigation bar](docs/design.md#navigation) and the list of experiments |
 | `engine`, `core` | Score engine, oscillator planner, airflow model, and example files |
 | `text` | Spelling to IPA, the English dictionary, and the timing rules for words |
