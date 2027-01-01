@@ -140,6 +140,12 @@ const LanguageSources=(()=>{
       ['Timing','Vowels from Norlin. Long consonants from four Libyan speakers ([Issa 2023](https://www.isca-archive.org/interspeech_2023/issa23_interspeech.html)). Breath after *t* and *ṭ* from [Abudalbuh 2011](https://journals.ku.edu/kwpl/article/view/17445).'],
       ['Pitch','Egyptian Arabic ([Hellmuth 2006](https://www.sfb632.uni-potsdam.de/downloads/publications/D2_Hellmuth%202006.pdf), [2007](https://eprints.whiterose.ac.uk/43996/)).']],
       ours:'Mixing several countries in one voice, and the time of the pitch peak.'},
+    yuw:{voice:'Nungon of the village of Towet, in the Uruwa valley of Papua New Guinea.',rows:[
+      ['Sounds and stress','Spelling rules, written by us from the grammar of [Sarvasy 2014](https://doi.org/10.25903/7d6p-6746). Words with stress elsewhere are in a list taken from it.'],
+      ['Vowels','Two men telling stories ([Sarvasy and others 2022](https://doi.org/10.3389/fpsyg.2022.805447)).'],
+      ['Lengths','Short and long vowels of seven people telling stories, from the same paper.'],
+      ['Pitch','One word, *yuugok*, read by eye from a plot in [Sarvasy 2014](https://doi.org/10.25903/7d6p-6746).']],
+      ours:'How long the puffs of breath and the consonants last, where in the word pitch starts to fall, and that stress does not change the length of a vowel.'},
     nv:{voice:'Navajo (Diné Bizaad).',rows:[
       ['Sounds','Spelling rules. The spelling shows every sound, tone, and length.'],
       ['Vowels','Seven women (McDonough, Ladefoged & George 1993, as listed in [Wikipedia](https://en.wikipedia.org/wiki/Navajo_phonology)), lowered to a man’s range.'],

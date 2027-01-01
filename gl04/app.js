@@ -135,6 +135,7 @@ const languages={
   tr:{name:'Turkish',from:'from Turkish spelling, in an Istanbul accent.',look:w=>Pronounce.turkish(w)},
   fi:{name:'Finnish',from:'from Finnish spelling.',look:w=>Pronounce.finnish(w)},
   et:{name:'Estonian',from:'from Estonian spelling.',look:w=>Pronounce.estonian(w)},
+  yuw:{name:'Nungon',from:'from Nungon spelling, as in the village of Towet. An accent shows stress where you want to choose it.',look:w=>Pronounce.nungon(w)},
   nv:{name:'Navajo',from:'from Navajo (Diné Bizaad) spelling.',look:w=>Pronounce.navajo(w)},
   ka:{name:'Georgian',from:'from Georgian spelling.',look:w=>Pronounce.georgian(w)},
   qu:{name:'Quechua',from:'from Quechua spelling, based on Bolivian and Cuzco Quechua.',look:w=>Pronounce.quechua(w)},
