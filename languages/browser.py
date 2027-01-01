@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     # Choosing in the tree turns the globe to the language, so the middle of the globe is its dot.
     page.click('#tree [data-id=haw]')
     expect(pressed).to_have_text(['Hawaiian'])
-    expect(page.locator('#tree .kin')).to_have_text(['Māori', 'Indonesian'])
+    expect(page.locator('#tree .kin')).to_have_text(['Māori', 'Tagalog', 'Indonesian'])
     expect(page.locator('#card h2')).to_have_text('Hawaiian')
     assert page.url.endswith('#haw')
     page.wait_for_timeout(100)
