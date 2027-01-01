@@ -92,7 +92,7 @@ const ring=(y,i,c='dot',w=2.6)=>`<ellipse cx="56" cy="${F(y)}" rx="${F(swing[i])
 const spindle=()=>'<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+[78,64,36,22].map((y,k)=>ring(y,[1,2,4,5][k])).join('')+
   `<path d="M44 92H68M44 8H68" stroke="var(--logo-wall)" stroke-width="9"/>`+ring(50,3,'tongue',8)+'</g>';
 // PAVANE: a P, with the dot of the tract D, in the middle of the spindle. The air goes all the way around it, and a small ring
-// takes the place of each end line.
+// takes the place of each end line. The thin rings have her own color, which shifts with the theme (audio/switch.css).
 // With move, the P folds into the two end lines, the folds close and open once, and the P comes back. It rests as drawn.
 // Small copies, as on the voice button, have a heavier P that stands clear of the rings behind it.
 function pavane({move=false,bowl:round=8,stem=10,thin=2.6,bold=8,dot=6,clear=0}={}){
@@ -112,8 +112,8 @@ function pavane({move=false,bowl:round=8,stem=10,thin=2.6,bold=8,dot=6,clear=0}=
   // The rings stay where they are in the spindle, so only the P moves among them.
   const halves=s=>[0,1,2,4,5,6,3].map(i=>{
     const y=92-14*i, end=i%6===0, w=end?13:swing[i], at=(a,b)=>half(y,a,b,s), shut=at(12,1.5);
-    return end?el('path','stroke="var(--logo-dot)"',{d:[at(w,w*.27),shut,shut],'stroke-width':[thin,0,0]})
-      :el('path',stroke(...i===3?['tongue',bold]:['dot',thin]),{d:[at(w,w*.27),at(w,w*.27),shut]});
+    return end?el('path','stroke="var(--logo-ring)"',{d:[at(w,w*.27),shut,shut],'stroke-width':[thin,0,0]})
+      :el('path',stroke(...i===3?['tongue',bold]:['ring',thin]),{d:[at(w,w*.27),at(w,w*.27),shut]});
   }).join('');
     const a=-.72, dx=F(B+R*Math.cos(a)), dy=F(Y+R+R*Math.sin(a));
   const disc=(v,c)=>`<circle cx="${dx}" cy="${dy}" r="${v}" fill="var(--logo-${c})"${move?`>${late('r',v)}</circle>`:'/>'}`;
@@ -178,7 +178,7 @@ if(require.main===module){
     put(`brand/${k}.svg`,file(YBOX,symbols[k]));
     between('index.html',`<!--${k}-->`,'<!--end-->',`<svg class="symbol" viewBox="${YBOX}" aria-hidden="true">${symbols[k]}</svg>`);
   }
-  put('brand/pavane.svg',file(YBOX,pavane()));
+  put('brand/pavane.svg',file(YBOX,pavane()).replace('--logo-dot:#c07729','--logo-ring:#00665a;--logo-dot:#c07729').replace('--logo-dot:#ffca74','--logo-ring:#6fdcc0;--logo-dot:#ffca74'));
   // The page about the voices. The other two have the spindle in their own colors.
   for(const [k,body] of [['pavane',pavane({move:true})],['pt',spindle()],['vtl',spindle()]])
     between('voices/index.html',`<!--${k}-->`,'<!--end-->',`<svg class="symbol" viewBox="${YBOX}" aria-hidden="true">${body}</svg>`);
