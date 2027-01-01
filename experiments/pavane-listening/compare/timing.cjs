@@ -14,13 +14,13 @@ function sheet(row){
     const n=run.frames.length,start_ms=at;at+=n+X.PAUSE;
     return {ipa,start_ms,length_ms:n,
       sounds:plan.nodes.filter(k=>!['tone','nose'].includes(k.role)).sort((a,b)=>a.on-b.on).map(k=>({sound:k.sound,role:k.role,syllable:k.syllable+1,from:Math.round(k.on),ms:Math.round(k.long),...(!['vowel','glide'].includes(k.role)&&{tightest:tightest(run,k)})})),
-      shut:air.spans.map(s=>s.map(Math.round)),hiss:stretches(n,t=>air.flow.hiss[t]>.01),voice:stretches(n,t=>air.can[t]),nose:stretches(n,t=>air.flow.port?.[t]>1),
+      shut:air.spans.map(s=>s.map(Math.round)),hiss:stretches(n,t=>air.flow.hiss[t]>.01),voice:stretches(n,t=>air.can[t]),nose:stretches(n,t=>air.flow.port?.[t]>1),...(air.clicks&&{clicks:air.clicks.map(c=>c.ms)}),
       pitch:Array.from({length:Math.floor((n-1)/STEP)+1},(_,i)=>Math.round(100*tune[i*STEP])/100)};
   });
   return {cue:+row.reel,id:row.id,lang:row.lang,prompt:row.prompt,ipa:row.ipa_words,parts};
 }
 const make=()=>({title:'Tongue Twister Bench, by Cormac League: timing sheet',
-  units:'Times in ms from the start of a part. `start_ms` counts from the start of the row. `shut`, `hiss`, `voice` and `nose` are lists of [from, to]. `tightest` is when the mouth is narrowest for a consonant. `pitch` is in semitones from the middle of the speaker, every '+STEP+' ms.',
+  units:'Times in ms from the start of a part. `start_ms` counts from the start of the row. `shut`, `hiss`, `voice` and `nose` are lists of [from, to]. `clicks` is when the front of a click opens. `tightest` is when the mouth is narrowest for a consonant. `pitch` is in semitones from the middle of the speaker, every '+STEP+' ms.',
   models:X.versions,pause_ms:X.PAUSE,pitch_step_ms:STEP,rows:X.rows().filter(r=>r.reel!=='-').sort((a,b)=>a.reel-b.reel).map(sheet)});
 module.exports={sheet,make,STEP};
 if(require.main===module){

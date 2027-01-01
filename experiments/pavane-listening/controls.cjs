@@ -30,4 +30,6 @@ const sheet=require('./compare/timing.json'),moves=require('./compare/movements.
 assert.deepEqual(sheet.rows.map(r=>r.id),rows.filter(r=>r.reel!=='-').sort((a,b)=>a.reel-b.reel).map(r=>r.id));
 for(const r of sheet.rows)for(const p of r.parts)for(const k of ['shut','hiss','voice','nose'])for(const [a,b] of p[k])assert(a<b&&b<=p.length_ms,r.id+' '+k);
 assert.deepEqual([...page.matchAll(/compare\/sounds\/(\w+)\.wav/g)].map(m=>m[1]).sort(),moves.map(r=>r.id).sort());
+// 8. Each [m] of cue 17 shuts the lips.
+{const {plan,run}=made.P1.parts[0];for(const m of plan.nodes.filter(n=>n.sound==='m'&&n.role==='onset'))assert(Math.min(...run.frames.slice(Math.round(m.on),Math.round(m.on+m.long+60)).map(f=>Math.min(...f.areas.slice(-6))))<1,'[m] at '+Math.round(m.on)+' ms')}
 console.log('PASS '+rows.length+' rows plan. /i/ of League '+short.voiced+' and '+long.voiced+' ms. Rates, and four clicks in T3.');

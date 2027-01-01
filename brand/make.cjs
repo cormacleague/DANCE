@@ -92,7 +92,7 @@ const ring=(y,i,c='dot',w=2.6)=>`<ellipse cx="56" cy="${F(y)}" rx="${F(swing[i])
 const spindle=()=>'<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+[78,64,36,22].map((y,k)=>ring(y,[1,2,4,5][k])).join('')+
   `<path d="M44 92H68M44 8H68" stroke="var(--logo-wall)" stroke-width="9"/>`+ring(50,3,'tongue',8)+'</g>';
 // PAVANE: a P, with the dot of the tract D, in the middle of the spindle. The air goes all the way around it, and a small ring
-// takes the place of each end line.
+// takes the place of each end line. The thin rings have her own color, which shifts with the theme (audio/switch.css).
 // With move, the P folds into the two end lines, the folds close and open once, and the P comes back. It rests as drawn.
 // Small copies, as on the voice button, have a heavier P that stands clear of the rings behind it.
 function pavane({move=false,bowl:round=8,stem=10,thin=2.6,bold=8,dot=6,clear=0}={}){
@@ -112,15 +112,16 @@ function pavane({move=false,bowl:round=8,stem=10,thin=2.6,bold=8,dot=6,clear=0}=
   // The rings stay where they are in the spindle, so only the P moves among them.
   const halves=s=>[0,1,2,4,5,6,3].map(i=>{
     const y=92-14*i, end=i%6===0, w=end?13:swing[i], at=(a,b)=>half(y,a,b,s), shut=at(12,1.5);
-    return end?el('path','stroke="var(--logo-dot)"',{d:[at(w,w*.27),shut,shut],'stroke-width':[thin,0,0]})
-      :el('path',stroke(...i===3?['tongue',bold]:['dot',thin]),{d:[at(w,w*.27),at(w,w*.27),shut]});
+    return end?el('path','stroke="var(--logo-ring)"',{d:[at(w,w*.27),shut,shut],'stroke-width':[thin,0,0]})
+      :el('path',stroke(...i===3?['tongue',bold]:['ring',thin]),{d:[at(w,w*.27),at(w,w*.27),shut]});
   }).join('');
     const a=-.72, dx=F(B+R*Math.cos(a)), dy=F(Y+R+R*Math.sin(a));
   const disc=(v,c)=>`<circle cx="${dx}" cy="${dy}" r="${v}" fill="var(--logo-${c})"${move?`>${late('r',v)}</circle>`:'/>'}`;
   return '<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+halves(-1)+
     (move?`<path d="${bowl}" ${stroke('wall',8)}><animate id="pavaneTurn" attributeName="stroke-opacity" begin="indefinite" dur="${DUR}" values="1;1"/>${steps('d',[bowl,flat,flat])}${steps('stroke-width',[8,9,9])}</path>`:`${clear?`<path d="M${X} ${END}L${X} ${Y}${bowl}" ${stroke('paper',stem+2*clear)}/>`:''}<path d="${bowl}" ${stroke('wall',round)}/>`)+
     el('path','stroke="var(--logo-wall)"',{d:[`M${X} ${Y}L${X} ${END}`,'M44 92L68 92','M44 92L68 92'],'stroke-width':[stem,9,9]})+
-    halves(1)+'</g>'+disc(dot+2.6,'paper')+disc(dot,'dot');
+    // The dot sits on the P, and the front of the rings goes over both.
+    disc(dot+2.6,'paper')+disc(dot,'dot')+halves(1)+'</g>';
 }
 const SMALL={bowl:9.5,stem:13.5,thin:2.2,bold:6,dot:7.5,clear:2};
 // One symbol for each area, in the manner of the small tract: a heavy blue structure, thin amber traces, one bold red part.
@@ -178,7 +179,7 @@ if(require.main===module){
     put(`brand/${k}.svg`,file(YBOX,symbols[k]));
     between('index.html',`<!--${k}-->`,'<!--end-->',`<svg class="symbol" viewBox="${YBOX}" aria-hidden="true">${symbols[k]}</svg>`);
   }
-  put('brand/pavane.svg',file(YBOX,pavane()));
+  put('brand/pavane.svg',file(YBOX,pavane()).replace('--logo-dot:#c07729','--logo-ring:#006361;--logo-dot:#c07729').replace('--logo-dot:#ffca74','--logo-ring:#bfd069;--logo-dot:#ffca74'));
   // The page about the voices. The other two have the spindle in their own colors.
   for(const [k,body] of [['pavane',pavane({move:true})],['pt',spindle()],['vtl',spindle()]])
     between('voices/index.html',`<!--${k}-->`,'<!--end-->',`<svg class="symbol" viewBox="${YBOX}" aria-hidden="true">${body}</svg>`);

@@ -1,17 +1,27 @@
-/* Each voice has its own colors: petrol green for PAVANE, rose for Pink Trombone, sea blue for VocalTractLab. They color the logo on the button in the navigation bar and the Play button.
+/* Each voice has its own colors: petrol to olive green for PAVANE, rose for Pink Trombone, sea blue for VocalTractLab. They color the logo on the button in the navigation bar and the Play button.
    The name and the dot in the list, and the name under the pointer, also tell the voice, so it never rests on color alone. */
-[data-voice]{--voice:#a3265c;--on-voice:#fff;--voice-soft:#fdeaf1;--voice-edge:#a3265c}
-[data-voice=vtl]{--voice:#0f5a75;--on-voice:#fff;--voice-soft:#e1f1f7;--voice-edge:#0f5a75}
-[data-voice=pavane]{--voice:#00665a;--on-voice:#fff;--voice-soft:#dff3ee;--voice-edge:#00665a}
+/* PAVANE's green runs from robin's egg and petrol to olive with the theme, so that it stands apart from the P. Her rings have it too (brand/make.cjs). */
+:root{--logo-ring:#006361;--pavane-soft:#daf2ed}
+:root[data-theme=aqua]{--logo-ring:#007f86;--pavane-soft:#def8f6}
+:root[data-theme=warm]{--logo-ring:#586611;--pavane-soft:#f1f4d9}
+:root[data-theme=earth]{--logo-ring:#4b6314;--pavane-soft:#edf1d3}
+:root[data-theme=sage]{--logo-ring:#00605c;--pavane-soft:#dff0ea}
+:root[data-theme=contrast]{--logo-ring:#004f54}
+:root[data-theme=contrast-dark]{--logo-ring:#c3e04a}
+:root[data-theme=dark]{--logo-ring:#bfd069}
+/* The window leans toward the theme too. */
+[data-voice]{--voice:#a3265c;--on-voice:#fff;--tint:#fdeaf1;--voice-soft:color-mix(in srgb,var(--tint) 70%,var(--soft,#f3f5f6));--voice-edge:var(--voice)}
+[data-voice=vtl]{--voice:#0f5a75;--tint:#e1f1f7}
+[data-voice=pavane]{--voice:var(--logo-ring);--voice-soft:var(--pavane-soft)}
 :root[data-theme=dark] [data-voice=pt]{--voice:#ff9cc0;--on-voice:#2b0a18;--voice-soft:#37202b;--voice-edge:#ff9cc0}
 :root[data-theme=dark] [data-voice=vtl]{--voice:#7fd3ee;--on-voice:#06242e;--voice-soft:#14323d;--voice-edge:#7fd3ee}
-:root[data-theme=dark] [data-voice=pavane]{--voice:#6fdcc0;--on-voice:#04251f;--voice-soft:#12352f;--voice-edge:#6fdcc0}
+:root[data-theme=dark] [data-voice=pavane]{--voice:var(--logo-ring);--on-voice:#1d2408;--voice-soft:#26371f;--voice-edge:var(--logo-ring)}
 :root[data-theme=contrast] [data-voice=pt]{--voice:#8a0f48;--on-voice:#fff;--voice-soft:#fff;--voice-edge:#8a0f48}
 :root[data-theme=contrast] [data-voice=vtl]{--voice:#003f5c;--on-voice:#fff;--voice-soft:#fff;--voice-edge:#003f5c}
-:root[data-theme=contrast] [data-voice=pavane]{--voice:#004d43;--on-voice:#fff;--voice-soft:#fff;--voice-edge:#004d43}
+:root[data-theme=contrast] [data-voice=pavane]{--voice:var(--logo-ring);--on-voice:#fff;--voice-soft:#fff;--voice-edge:var(--logo-ring)}
 :root[data-theme=contrast-dark] [data-voice=pt]{--voice:#ff9cc0;--on-voice:#000;--voice-soft:#000;--voice-edge:#ff9cc0}
 :root[data-theme=contrast-dark] [data-voice=vtl]{--voice:#7fd3ee;--on-voice:#000;--voice-soft:#000;--voice-edge:#7fd3ee}
-:root[data-theme=contrast-dark] [data-voice=pavane]{--voice:#6fdcc0;--on-voice:#000;--voice-soft:#000;--voice-edge:#6fdcc0}
+:root[data-theme=contrast-dark] [data-voice=pavane]{--voice:var(--logo-ring);--on-voice:#000;--voice-soft:#000;--voice-edge:var(--logo-ring)}
 [data-voice] #play{background:var(--voice);border-color:var(--voice);color:var(--on-voice)}
 .voice-corner{position:relative;flex:none;margin-left:auto;font:600 13px/1.2 system-ui}
 .voice-corner+svg.signature{margin-left:10px!important}

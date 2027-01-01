@@ -82,7 +82,7 @@
       const first=make('td',{},w,make('br'),FeedbackWords[r.language].name),said=make('td',{},Feedback.NATURAL[x.natural-1]+' natural.'+(x.blind?x.heard?' Heard “'+x.heard+'”.':' Could not tell the word.':'')+(x.off.length?' Off: '+x.off.map(o=>Feedback.OFF[o].toLowerCase()).join(', ')+'.':'')+(x.note?' “'+x.note+'”':''));
       const came=make('td',{},make('b',{textContent:Feedback.STATUS[x.status]}),x.reply?'. '+x.reply+' ':'');
       if(x.link)came.append(make('a',{href:x.link,textContent:'See the change'}));
-      const from=make('td',{},Feedback.SPEAKER[r.speaker].replace(/^I /,'').replace(/^./,c=>c.toUpperCase())+(r.dialect?' ('+r.dialect+')':'')+', '+r.date);
+      const from=make('td',{},Feedback.SPEAKER[r.speaker].replace(/^I /,'').replace(/^./,c=>c.toUpperCase())+(r.dialect?' ('+r.dialect+')':'')+(r.author?', DANCE’s author':'')+', '+r.date);
       if(r.issue)from.append(make('br'),make('a',{href:'https://github.com/cormacleague/DANCE/issues/'+r.issue,textContent:'Report '+r.issue}));
       body.append(make('tr',{},first,said,came,from));
     }
@@ -91,7 +91,7 @@
   function thanks(){
     const people=new Map();
     for(const r of FeedbackLog)if(r.credit){if(!people.has(r.credit))people.set(r.credit,new Set());people.get(r.credit).add(FeedbackWords[r.language].name)}
-    const quiet=FeedbackLog.filter(r=>!r.credit).length;
+    const quiet=FeedbackLog.filter(r=>!r.credit&&!r.author).length;
     $('thanks').append(make('p',{textContent:people.size?'These people listened and told us what they heard:':'Everyone who sends a report and wants to be named is thanked here.'}));
     if(people.size)$('thanks').append(make('ul',{},...[...people].sort((a,b)=>a[0].localeCompare(b[0])).map(([n,l])=>make('li',{},make('b',{textContent:n}),' for '+[...l].join(', ')))));
     if(quiet)$('thanks').append(make('p',{textContent:'We also thank the senders of '+(quiet===1?'one report':quiet+' reports')+' without a name.'}));

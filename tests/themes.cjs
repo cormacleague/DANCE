@@ -46,13 +46,33 @@ for(const id of ['contrast','contrast-dark']){
   }
   console.log(names[id]+': '+out.join(', ')+' apart at least; tracks '+Math.min(...tracks.map(k=>contrast(t[k],page))).toFixed(1)+':1');
 }
-// The three voices of the sound panel (audio/switch.css) have colors of their own. Their text must stay readable in every theme.
+// The three voices of the sound panel (audio/switch.css) have colors of their own, and PAVANE's change with the theme. Their text must stay readable in every theme.
 const panel=fs.readFileSync(path.join(root,'audio/switch.css'),'utf8'),full=h=>h.length===4?'#'+[...h.slice(1)].map(c=>c+c).join(''):h;
-for(const id in themes)for(const voice of ['pt','vtl','pavane']){
-  const base=voice==='pt'?'[data-voice]{':'[data-voice='+voice+']{',own=':root[data-theme='+id+'] [data-voice='+voice+']{',from=panel.includes(own)?own:'\n'+base;
-  const body=panel.slice(panel.indexOf(from)+from.length).split('}')[0],v=Object.fromEntries([...body.matchAll(/--([\w-]+):(#[0-9a-f]+)/g)].map(m=>[m[1],full(m[2])]));
-  const least=id.startsWith('contrast')?7:4.5;
-  assert(contrast(v['on-voice'],v.voice)>=least,id+' '+voice+' switch');assert(contrast(themes[id].ink,v['voice-soft'])>=7,id+' '+voice+' panel');
-  assert(contrast(v['voice-edge'],v['voice-soft'])>=3&&contrast(v.voice,themes[id].surface)>=3,id+' '+voice+' edge');
+// What a browser would show: later and more exact rules win, then variables and mixes are worked out.
+function worn(id,voice){
+  const v={...themes[id]};
+  for(const rule of [':root',':root[data-theme='+id+']','[data-voice]','[data-voice='+voice+']',':root[data-theme='+id+'] [data-voice='+voice+']']){
+    const at=panel.indexOf('\n'+rule+'{');if(at<0)continue;
+    for(const part of panel.slice(at+rule.length+2).split('}')[0].split(';')){const m=/^\s*--([\w-]+):(.+)$/.exec(part);if(m)v[m[1]]=m[2].trim()}
+  }
+  const value=x=>{
+    let m;
+    if(/^#[0-9a-f]+$/.test(x))return full(x);
+    if(m=/^var\(--([\w-]+)(?:,(.+))?\)$/.exec(x)){assert(v[m[1]]||m[2],id+' '+voice+': '+x);return value(v[m[1]]||m[2])}
+    if(m=/^color-mix\(in srgb,(.+?\)|#\w+) (\d+)%,(.+)\)$/.exec(x)){
+      const [a,b]=[value(m[1]),value(m[3])],w=m[2]/100;
+      return '#'+[1,3,5].map(i=>Math.round(w*parseInt(a.slice(i,i+2),16)+(1-w)*parseInt(b.slice(i,i+2),16)).toString(16).padStart(2,'0')).join('');
+    }
+    throw Error(id+' '+voice+': cannot read '+x);
+  };
+  return k=>value(v[k]);
 }
-console.log('PASS themes: names, order, text contrast, track contrast and color-blind separation, and the two voices');
+const rings=new Set;
+for(const id in themes)for(const voice of ['pt','vtl','pavane']){
+  const v=worn(id,voice),least=id.startsWith('contrast')?7:4.5;
+  assert(contrast(v('on-voice'),v('voice'))>=least,id+' '+voice+' switch');assert(contrast(themes[id].ink,v('voice-soft'))>=7,id+' '+voice+' panel');
+  assert(contrast(v('voice-edge'),v('voice-soft'))>=3&&contrast(v('voice'),themes[id].surface)>=3,id+' '+voice+' edge');
+  if(voice==='pavane'){assert(contrast(v('logo-ring'),v('voice-soft'))>=3,id+' rings');rings.add(v('logo-ring'))}
+}
+assert.equal(rings.size,Object.keys(themes).length,'PAVANE has a color of her own in every theme');
+console.log('PASS themes: names, order, text contrast, track contrast and color-blind separation, and the three voices');

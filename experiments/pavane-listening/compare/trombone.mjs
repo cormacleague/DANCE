@@ -13,8 +13,12 @@ const {Synthesizer}=await load('Synthesizer'),{TractUi}=await load('TractUi'),{s
 // The same chance every time.
 let seed=11;const reset=()=>{seed=11;setSeed(11)};Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2**32};
 const TRIAL=['M1','S1','E1','A2','P1'];
+// It cannot make the clicks, ejectives, and implosives of these, so each is the closest that it can do.
+const CLOSEST=['B2','E3','C1','C2','C3','P2','P3','T3'];
 // Where a finger goes for each consonant: [place along the tract, 0 throat to 44 lips; distance from the palate]. Below 0 shuts the mouth. Below -1.65 it only opens the nose. Ours.
-const TOUCH={m:[41,-.28],n:[36,-.28],t:[36,-.28],s:[36,.51]},NOSE=[40,-1.8];
+const TOUCH={m:[41,-.28],n:[36,-.28],t:[36,-.28],s:[36,.51],k:[24,-.28],v:[41,.51],l:[36,.9]},NOSE=[40,-1.8];
+// What takes the place of a sound that it cannot make: the same place, without the pressure. A click is two closures at once, and the front one opens first.
+const INSTEAD=s=>/[ǀǃǁ]/.test(s)?'click':{ɓ:'m',b:'m',ɗ:'t',d:'t',ɠ:'k',ɡ:'k',ŋ:'k','ð̞':'l'}[s=s.replace(/^[ᵐⁿᵑ]/,'').replace(/[ʰʼʱ]$/,'')]??s;
 const VOWELS=JSON.parse(fs.readFileSync(path.join(here,'vowels.json'),'utf8'));
 const TENSE=.6,OPEN=15,SHUT=30; // Its usual voice, and the speed of its tract in its own units per second (TractShaper.js).
 const finger=(ui,id,[index,diameter],time)=>{const {angle,r}=ui.getPolar(index,diameter);return {id,x:340-r*Math.cos(angle),y:449-r*Math.sin(angle),index,diameter,startTime:time,alive:true}};
@@ -31,7 +35,7 @@ function fit(){
   const W=require('../../../text/plan.js'),G=require('../../../gl04/geometry.js'),out={};
   const grid=[];for(let i=12;i<=29;i++)for(const d of [2.05,2.3,2.6,2.9,3.2,3.5])for(const lip of [null,.7,1,1.3])grid.push([[i,d],lip]);
   const made=grid.map(([t,lip])=>({tongue:t,lip,f:resonances([t,...(lip?[[41,lip]]:[])])}));
-  for(const [v,lang,round] of [['a','es'],['i','es'],['e','es'],['ɪ','en'],['ə','en'],['ɔ','en',1]]){
+  for(const [v,lang,round] of [['a','es'],['i','es'],['e','es'],['ɪ','en'],['ə','en'],['ɔ','en',1],['u','es',1],['ɛ','en']]){
     const want=G.resonances(G.shape(W.vowelFor(v,lang,true,false).posture).areas,2),far=m=>Math.hypot(...want.map((f,i)=>Math.log2(m.f[i]/f)));
     const best=made.filter(m=>!!m.lip===!!round).reduce((a,b)=>far(b)<far(a)?b:a);
     out[v]={tongue:best.tongue,...(best.lip&&{lips:best.lip}),hz:best.f,wanted_hz:want.map(Math.round)};console.log(v,JSON.stringify(out[v]));
@@ -40,16 +44,20 @@ function fit(){
 }
 // From the timing sheet to a list of touches: who touches where, from when to when (ms).
 function movements(part){
-  const list=[],v=part.sounds.filter(s=>s.role==='vowel'||s.role==='glide'),c=part.sounds.filter(s=>s.role!=='vowel'&&s.role!=='glide');
-  v.forEach((s,i)=>{const {tongue,lips}=VOWELS[s.sound],a=i?s.from:0,b=i+1<v.length?v[i+1].from:part.length_ms;list.push({for:s.sound,tongue,from:a,to:b});if(lips)list.push({for:s.sound,touch:[41,lips],from:a,to:b})});
+  const list=[],v=part.sounds.filter(s=>['vowel','glide'].includes(s.role)||s.sound==='j'),c=part.sounds.filter(s=>!v.includes(s));
+  v.forEach((s,i)=>{const {tongue,lips}=VOWELS[{j:'i','m̩':'ə'}[s.sound]??s.sound],a=i?s.from:0,b=i+1<v.length?v[i+1].from:part.length_ms;list.push({for:s.sound,tongue,from:a,to:b});if(lips)list.push({for:s.sound,touch:[41,lips],from:a,to:b})});
   // The stretch of a track that holds the narrowest moment of the sound. Where DANCE's own mouth does not quite shut, 20 ms around that moment.
   const near=(track,s)=>track.find(([a,b])=>s.tightest>=a-15&&s.tightest<=b+15)??[s.tightest-10,s.tightest+10];
-  for(const s of c){const touch=TOUCH[s.sound];if(!touch)throw Error('No touch for '+s.sound);
+  for(const s of c){const as=INSTEAD(s.sound),touch=TOUCH[as];
+    if(as==='click'){const [a,b]=near(part.shut,s),pop=part.clicks.find(t=>t>a-60&&t<b+60);if(pop==null)throw Error('No click for '+s.sound);
+      const from=Math.round(a-1000*1.5/SHUT);list.push({for:s.sound,touch:TOUCH.k,from,to:Math.max(b,pop+15)},{for:s.sound,touch:TOUCH.t,from,to:pop});continue}
+    if(!touch)throw Error('No touch for '+s.sound);
     // It starts early by the time that the tract needs to shut. The hiss of Pink Trombone takes 100 ms to come and to go, so both are centered on the sheet.
-    if(s.sound==='s'){const [a,b]=near(part.hiss,s);list.push({for:s.sound,touch,from:a-50,to:b-50})}
+    if(as==='l'){list.push({for:s.sound,touch,from:s.from,to:s.from+s.ms-50});continue}
+    if(as==='s'||as==='v'){const [a,b]=near(part.hiss,s);list.push({for:s.sound,touch,from:a-50,to:b-50})}
     else{const [a,b]=near(part.shut,s);list.push({for:s.sound,touch,from:Math.round(a-1000*1.5/SHUT),to:b})}}
   // Its nose takes 110 ms to open and 270 ms to shut, so it is let go 130 ms early, but never while the mouth is shut for [m] or [n].
-  const nasal=list.filter(x=>x.for==='m'||x.for==='n');
+  const nasal=list.filter(x=>/^[mnŋᵐⁿᵑ]/.test(x.for));
   for(const [a,b] of part.nose)list.push({for:'nose',touch:NOSE,from:a,to:Math.max(b-130,...nasal.filter(x=>x.to>a&&x.from<b).map(x=>x.to+15))});
   return {length_ms:part.length_ms,list:list.sort((a,b)=>a.from-b.from),voice:part.voice,pitch:part.pitch};
 }
@@ -78,7 +86,9 @@ function wav(file,x){const b=Buffer.alloc(44+2*x.length);b.write('RIFF');b.write
 if(process.argv[3]==='fit')fit();
 else{
   const sheet=JSON.parse(fs.readFileSync(path.join(here,'timing.json'),'utf8')),out=process.argv[3],rows=[];fs.mkdirSync(out,{recursive:true});
-  for(const id of TRIAL){const r=sheet.rows.find(r=>r.id===id),m=movements(r.parts[0]),x=play(m,sheet.pitch_step_ms);
-    if(!x.every(Number.isFinite))throw Error('Not finite');const gain=level(x);wav(path.join(out,id+'.wav'),x.map(v=>v*gain));rows.push({cue:r.cue,id,ipa:r.ipa,...m});console.log(id,r.ipa,(x.length/RATE).toFixed(2)+' s, gain '+gain.toFixed(2))}
+  for(const id of [...TRIAL,...CLOSEST]){const r=sheet.rows.find(r=>r.id===id),parts=r.parts.map(movements),made=parts.map(m=>play(m,sheet.pitch_step_ms));
+    // Parts follow each other after the pause of the sheet, and share one loudness.
+    const gap=Math.round(sheet.pause_ms*RATE/1000),x=new Float64Array(made.reduce((t,m)=>t+m.length,0)+(made.length-1)*gap);let at=0;for(const m of made){x.set(m,at);at+=m.length+gap}
+    if(!x.every(Number.isFinite))throw Error('Not finite');const gain=level(x);wav(path.join(out,id+'.wav'),x.map(v=>v*gain));rows.push({cue:r.cue,id,ipa:r.ipa,...(CLOSEST.includes(id)&&{missing:true}),parts});console.log(id,r.ipa,(x.length/RATE).toFixed(2)+' s, gain '+gain.toFixed(2))}
   fs.writeFileSync(path.join(here,'movements.json'),'{\n "engine": "pink-trombone-mod 0.1.0, its own tract",\n "units": "Times in ms. tongue and touch are [place along the tract, distance from the palate] in its own units.",\n "rows": [\n'+rows.map(r=>'  '+JSON.stringify(r)).join(',\n')+'\n ]\n}\n');
 }

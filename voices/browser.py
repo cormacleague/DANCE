@@ -94,7 +94,7 @@ with sync_playwright() as pw:
     lengths = page.evaluate('''() => Promise.all([...document.querySelectorAll('.own audio')].map(async a => {
       const x = await new AudioContext().decodeAudioData(await (await fetch(a.src)).arrayBuffer());
       return [x.duration, x.getChannelData(0).reduce((m, v) => Math.max(m, Math.abs(v)), 0)]}))''')
-    assert len(lengths) == 5 and all(.5 < s < 4 and .1 < p <= .96 for s, p in lengths), lengths
+    assert len(lengths) == 13 and all(.5 < s < 6 and .1 < p <= .96 for s, p in lengths), lengths
     page.set_viewport_size({'width': 320, 'height': 700})
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert not errors, errors
