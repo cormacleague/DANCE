@@ -24,7 +24,7 @@ const gap=(x,hz)=>20*Math.log10(tone(x,hz)/tone(x,2*hz)),flow=creak=>({voice:all
   // At one steady rate, so that only the shape of the pulses differs.
   const same=A.render(frames,all(HZ),flow(all(1)));const drop=gap(was,HZ)-gap(same,HZ);assert(drop>5,'first harmonic '+drop);
   const creaky=A.render(frames,full,flow(all(1))),loss=rms(was)-rms(creaky);assert(loss>2&&loss<8,'quieter '+loss);
-  for(const bad of [all(1.1),all(-.1),[1]])assert.throws(()=>A.render(frames,HZ,flow(bad)),RangeError);
+  for(const bad of [all(1.1),all(-1.1),[1]])assert.throws(()=>A.render(frames,HZ,flow(bad)),RangeError);
   const say=(hz,creak)=>V.render({areas:frames,walls,hz,...(creak&&{creak})}),plain=await say(HZ);
   assert.deepEqual(await say(all(HZ),all(0)),plain,'no creak, no change');
   const other=rms(plain)-rms(await say(full,all(1)));assert(other>5&&other<13,'quieter '+other);

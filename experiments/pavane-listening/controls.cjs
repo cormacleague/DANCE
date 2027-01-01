@@ -25,4 +25,9 @@ assert.deepEqual(made.T3.parts.flatMap(o=>(o.air.clicks??[]).map(c=>c.symbol)),[
 // 6. The page lists the reel as it stands in the score.
 const page=require('node:fs').readFileSync(X.top+'/voices/index.html','utf8'),list=[...page.matchAll(/<li value="(\d+)" data-id="(\w+)" data-lang="(\w+)">.*?<span class="ipa">\[(.*?)\]<\/span>/g)].map(m=>m.slice(1,5).join(' '));
 assert.deepEqual(list,rows.filter(r=>r.reel!=='-').sort((a,b)=>a.reel-b.reel).map(r=>[+r.reel,r.id,r.lang,r.ipa_words].join(' ')));
+// 7. The timing sheet has every cue, and each recording of another engine has its script and its place on the page.
+const sheet=require('./compare/timing.json'),moves=require('./compare/movements.json').rows;
+assert.deepEqual(sheet.rows.map(r=>r.id),rows.filter(r=>r.reel!=='-').sort((a,b)=>a.reel-b.reel).map(r=>r.id));
+for(const r of sheet.rows)for(const p of r.parts)for(const k of ['shut','hiss','voice','nose'])for(const [a,b] of p[k])assert(a<b&&b<=p.length_ms,r.id+' '+k);
+assert.deepEqual([...page.matchAll(/compare\/sounds\/(\w+)\.wav/g)].map(m=>m[1]).sort(),moves.map(r=>r.id).sort());
 console.log('PASS '+rows.length+' rows plan. /i/ of League '+short.voiced+' and '+long.voiced+' ms. Rates, and four clicks in T3.');

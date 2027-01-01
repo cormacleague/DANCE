@@ -55,7 +55,7 @@
     for(const h of ['close','close-mid','open-mid','open']){const y=heights[h];html+='<path vector-effect="non-scaling-stroke" d="M'+left(y)+' '+y+'H'+RIGHT+'"/>'}
     for(const u of [0,.5,1])html+='<path vector-effect="non-scaling-stroke" d="M'+across(9,u)+' 9L'+across(90,u)+' 90"/>';
     box.innerHTML=html+'</g></svg>'+[['close','Close'],['close-mid','Close-mid'],['open-mid','Open-mid'],['open','Open']].map(([h,t])=>'<i style="left:0;top:'+heights[h]+'%">'+t+'</i>').join('');
-    const rest={nasal:[],whispered:[],tip:[],syllabic:[]},plain=[...groups].filter(([b])=>K.vowel(b).kind==='plain');
+    const rest={nasal:[],whispered:[],breathy:[],tip:[],syllabic:[]},plain=[...groups].filter(([b])=>K.vowel(b).kind==='plain');
     for(const [b,items] of groups){
       const v=K.vowel(b),x=button('v',b,items,shown(items.length>1||!v.at?b:items[0][0]),v.name);if(v.kind!=='plain'){rest[v.kind].push(x);continue}
       const y=heights[v.at.height],mate=plain.find(([o])=>o!==b&&K.vowel(o).at.height===v.at.height&&K.vowel(o).at.back===v.at.back);
@@ -84,7 +84,7 @@
   }
   function open(id,note){
     lang=id;const S=LanguageSounds[id],about=LanguageSources[id];buttons.clear();$('language').value=id;$('voice').textContent=about.voice;
-    const rest=vowels(S.v),more=[['Gliding',S.g.map(x=>button('g',x[0],[x],x[0].replace(' ',''),'gliding vowel'))],['Nasal',rest.nasal],['Whispered',rest.whispered],['Tongue tip',rest.tip],['Syllables',rest.syllabic],
+    const rest=vowels(S.v),more=[['Gliding',S.g.map(x=>button('g',x[0],[x],x[0].replace(' ',''),'gliding vowel'))],['Nasal',rest.nasal],['Whispered',rest.whispered],['Breathy',rest.breathy],['Tongue tip',rest.tip],['Syllables',rest.syllabic],
       ['Tones',S.t.map(x=>{const t=K.tone(x[0]);return button('t',x[0],[x],t.mark+' '+t.name.replace(' tone',''),t.name)})]];
     $('more').replaceChildren(...more.filter(([,b])=>b.length).map(([name,b])=>{const d=el('div');d.setAttribute('role','group');d.setAttribute('aria-label',name);d.append(el('span',name),...b);return d}));
     consonants(S.c);

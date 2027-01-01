@@ -505,6 +505,74 @@ Six postures serve [typed words](text.md) and are not on the chart. The referenc
 
 The paper says that [ɑ o u] are about 200 Hz further forward after voiced stops and after stops with breath. The model leaves that out. These are fits, not predictions.
 
+## Triqui vowels
+
+Six postures serve [typed words](text.md) and are not on the chart. The references are means of three men of San Martín Itunyoso, read by eye from a plot in bark (DiCanio ([2010](https://doi.org/10.1017/S0025100310000034)), Figure 3) and rounded to 10 Hz.
+
+| Vowel | Men, Hz | Model |
+| --- | --- | --- |
+| i | 310, 2410 | 313, 2292 |
+| e | 430, 2150 | 430, 2147 |
+| ə | 390, 1620 | 391, 1626 |
+| a | 740, 1670 | 740, 1670 |
+| o | 420, 940 | 419, 941 |
+| u | 290, 980 | 290, 981 |
+
+[ə] is the vowel of nasal [ə̃] and never stands alone. Nasal [ĩ ũ] use the postures of [i u], because the plot puts them close together. The second resonance of [i] stays 5 percent low. These are fits, not predictions.
+
+## Mapudungun vowels
+
+Twelve postures serve [typed words](text.md) and are not on the chart: six for stressed syllables and six for the others. The references are means of four women and five men of Isla Huapi, read by eye from a plot (Sadowsky and others ([2013](https://doi.org/10.1017/S0025100312000369)), Figure 10) and rounded to 10 Hz. The paper adjusted for the size of each speaker and gave one scale for all.
+
+| Vowel | Stressed, Hz | Without stress, Hz |
+| --- | --- | --- |
+| ɪ | 330, 1870 | 320, 1810 |
+| e | 370, 1760 | 350, 1700 |
+| ɐ | 470, 1420 | 450, 1440 |
+| ɘ | 360, 1450 | 340, 1440 |
+| o | 370, 1090 | 360, 1110 |
+| ʊ | 340, 1100 | 330, 1170 |
+
+All twelve land within 1 percent. The vowels are close together, and much closer than in most languages here. The paper writes the vowels without stress with symbols of their own, such as [ɨ] for [ɘ]. We write one symbol for both, and the posture changes with the stress. A word of one syllable has the stressed ones. These are fits, not predictions.
+
+## Dinka vowels
+
+Twelve postures serve [typed words](text.md) and are not on the chart. Seven are for half long and long vowels, and come from means of one man of another Rek dialect (a master’s thesis at the University of Edinburgh ([2012](https://era.ed.ac.uk/items/7ea4d484-78ed-47b8-8431-eeacac23da2a)), Table 4.2). We took the mean over his tones, and rounded. Breathy and plain vowels differed little there, so each pair shares one posture.
+
+| Vowel | Hz |
+| --- | --- |
+| i | 370, 2100 |
+| e | 460, 1830 |
+| ɛ | 640, 1650 |
+| a | 750, 1310 |
+| ɔ | 630, 1110 |
+| o | 490, 940 |
+| u | 410, 990 |
+
+Short vowels are closer to the center, except [ɔ]. Remijsen & Manyang ([2009](https://doi.org/10.1017/S0025100308003605)) show this in a sketch without numbers, so these five are *ours*: i 430, 1720; e 530, 1500; a 600, 1350; o 530, 1240; u 440, 1250.
+
+All twelve land within 1 percent. These are fits, not predictions.
+
+## Mongolian vowels
+
+Fifteen postures serve [typed words](text.md) and are not on the chart. Thirteen are read by eye from Figure 1.3 of Svantesson and others (2005), *The Phonology of Mongolian*. We did not have the book, and used the copy of the figure in Ueta ([2021](https://doi.org/10.14943/97224)).
+
+| Vowel | Long, Hz | Short, Hz |
+| --- | --- | --- |
+| i | 348, 2225 | 353, 1980 |
+| e | 386, 2039 | the same |
+| a | 809, 1343 | 796, 1411 |
+| ɔ | 602, 953 | 561, 1024 |
+| ʊ | 432, 939 | 490, 950 |
+| o, ɵ | 392, 1010 | 361, 1350 |
+| u | 355, 953 | 368, 1017 |
+
+The figure has two marks for short [i], and we took the middle. Ueta measured eleven speakers, and for them [oː] and [ʊː] are closer together.
+
+Two are *ours*. [æː] is at 730, 1590, between [e] and [a], where a chart without Hz in Kenstowicz ([2023](https://doi.org/10.1007/s10831-023-09262-w)) puts it. The weak [ə] is at 490, 1450.
+
+All fifteen land within 1 percent. These are fits, not predictions.
+
 ## Nungon vowels
 
 Six postures serve [typed words](text.md) and are not on the chart. The references are the means of two men telling stories (Sarvasy, Li, Elvin & Escudero [2022](https://doi.org/10.3389/fpsyg.2022.805447), Table 6), over all places in a word and over short and long vowels together. Vowels beside a nasal were left out there.
