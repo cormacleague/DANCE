@@ -61,8 +61,8 @@ function settling(){
 // The vowel space, with the corners of the IPA chart, and glides from an open back vowel to the close ones.
 // The last glide, to a close front vowel, is the bold one. A drawing on the chart's layout, not measured or simulated paths.
 const LEAN=86/180; // Chart units to drawing units.
-const chart=(x,y)=>[7+(x-96)*98/254,7+(y-30)*LEAN]; // The home page chart once ran from 96 to 350 across and 30 to 210 down.
-function vowels({lines=6,thin:light=1.5,bold=5,wall=6,dot=5,letters=true}={}){
+const chart=(x,y)=>[7+(x-96)*98/254,7+(y-30)*LEAN]; // An early chart ran from 96 to 350 across and 30 to 210 down.
+function vowels({lines=4,thin:light=2.6,bold=8,wall=8,dot=8}={}){
   const [i,u,back,front]=[[96,30],[350,30],[350,210],[186,210]].map(c=>chart(...c));
   const from=[back[0]-13,back[1]-12], ends=[[u[0]-13,u[1]+13],[i[0]+22,i[1]+14]];
   const glide=k=>{
@@ -76,10 +76,8 @@ function vowels({lines=6,thin:light=1.5,bold=5,wall=6,dot=5,letters=true}={}){
     Array.from({length:lines},(_,j)=>{
       const k=j/(lines-1);
       return `<path d="${glide(k)}" stroke="color-mix(in srgb,var(--logo-tongue) ${F(100*k)}%,var(--logo-dot))" stroke-width="${j===lines-1?bold:light}"/>`;
-    }).join('')+'</g>'+`<circle cx="${F(end[0])}" cy="${F(end[1])}" r="${dot}" fill="var(--logo-dot)"/>`+
-    (letters?`<g fill="var(--ink)" font-size="11" text-anchor="middle">${[['i',i[0]-10,i[1]+3],['u',u[0]+11,u[1]+3],['ɑ',back[0]+11,back[1]+3],['a',front[0]-11,front[1]+3]].map(([t,x,y])=>`<text x="${F(x)}" y="${F(y)}">${t}</text>`).join('')}</g>`:'');
+    }).join('')+'</g>'+`<circle cx="${F(end[0])}" cy="${F(end[1])}" r="${dot}" fill="var(--logo-dot)"/>`;
 }
-const VBOX='-10 0 134 100';
 // One symbol for each area, in the manner of the small tract: a heavy blue structure, thin amber traces, one bold red part.
 // They are drawings, not model output.
 const symbols=(()=>{
@@ -91,7 +89,7 @@ const symbols=(()=>{
   const rise=k=>curve([[7,90],[13,63],[24,43],[39,25],[55,17],[73,21],[89,33],[106,54]].map(([x,y])=>[x,90-(90-y)*k]));
   const wave=(y,a)=>curve([0,1,2,3,4,5,6].map(i=>[7+16.5*i,y+(i%2?-1:1)*a*(i===0||i===6?.35:1)]));
   return {
-    ipa:vowels({lines:4,thin:2.6,bold:8,wall:8,dot:8,letters:false}),
+    ipa:vowels(),
     prosody:g([.15,.45,.75].map(k=>p(pitch(k),'dot',2.6)).join('')+p('M7 91H49M64 91H106','wall',8)+p(pitch(1),'tongue',8)),
     // A globe with one language chosen.
     languages:g(p('M56 7C36 24 36 76 56 93M56 7C76 24 76 76 56 93M14 50H98','dot',2.6)+'<circle cx="56" cy="50" r="43" stroke="var(--logo-wall)" stroke-width="8"/>')+dot(41,38,10,'tongue'),
@@ -131,10 +129,9 @@ if(require.main===module){
   put('brand/tongue.svg',file(TBOX,tongue()));
   put('brand/settling.svg',file(SBOX,settling()));
   between('nav.js','/*symbols*/','/*end*/','{tract:\''+signature+'\''+Object.entries(symbols).map(([k,v])=>`,\n    ${k}:'<svg class="signature" viewBox="${YBOX}" aria-hidden="true">${v}</svg>'`).join('')+'}');
-  between('index.html','<!--vowels-->','<!--end-->',`<svg viewBox="${VBOX}" aria-hidden="true">${vowels()}</svg>`);
   for(const k in symbols){
     put(`brand/${k}.svg`,file(YBOX,symbols[k]));
-    if(k!=='ipa')between('index.html',`<!--${k}-->`,'<!--end-->',`<svg class="symbol" viewBox="${YBOX}" aria-hidden="true">${symbols[k]}</svg>`);
+    between('index.html',`<!--${k}-->`,'<!--end-->',`<svg class="symbol" viewBox="${YBOX}" aria-hidden="true">${symbols[k]}</svg>`);
   }
   between('nav.js','/*logo*/','/*end*/',"'"+mark+"'");
   between('index.html','<!--logo-->','<!--end-->',large);
