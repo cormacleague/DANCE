@@ -121,6 +121,18 @@ Two gestures do this, both timed with the stressed vowel. The first raises pitch
 
 **K’iche’** pitch rises into the stressed syllable and then falls. Wood ([2020](https://elizabethawood.github.io/files/Wood2020.pdf)) reports that Baird (2014) measured a rise there in three other dialects. We have not read that study. In Chichicastenango a phrase that is finished ends low ([Wood 2024](https://elizabethawood.github.io/files/Dissertation_Wood_final.pdf)). The sizes, +3 and −3 semitones, are *ours*.
 
+**Mohawk** writes the pitch of its stressed vowel. We measured 18 words said by Tekahawáhkwen Onwá:ri McDonald in the recordings of the [Kanien’kéha language profile](https://languageprofiles.ca/home/kanienkeha/), six for each accent. Numbers are medians in semitones from the vowel before the stress. We have not heard from anyone whether our readings are right.
+
+| Accent | At 5, 50, and 95 percent of the vowel | Last vowel | Model |
+| --- | --- | --- | --- |
+| Rising, *á:* | 2.8, 3.7, 2.0 | −3.5 | 3.4, 4.3, 0.8, then −3.8 |
+| Falling, *à:* | 1.1, 2.4, −0.8 | −4.1 | 3.0, 1.4, −3.1, then −4.0 |
+| High, *á* | 2.3, 4.2, 4.7 | see below | 3.6, 4.4, 4.4, then −3.9 |
+
+The falling accent falls further and sooner in the model. That makes the two long accents easier to tell apart, and is *ours*. After a high accent the last vowel was even higher in three of the six words, and low in the others. The model always ends low.
+
+**Indonesian** pitch is *ours*: 2 semitones up on the syllable before the last, or on the last if the one before has [ə], and 4 down at the end, as in a statement. The man in the recordings of Soderberg & Olson ([2008](https://doi.org/10.1017/S0025100308003320)) mostly lets his pitch rise through each word instead, which may be how he reads a list. Studies disagree on whether Indonesian words have any stress.
+
 **Tashlhiyt** has no word stress. Pitch rises to one peak near the end of a phrase and then falls. Grice and others ([2011](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2011/OnlineProceedings/RegularSession/Grice/Grice.pdf)) and Röttger and others ([2012](https://www.isca-archive.org/speechprosody_2012/rottger12_speechprosody.pdf)), with three speakers each, find it on the center of a syllable that is a vowel, nasal, *l*, or *r*. Open sounds, heavy syllables, and the right edge attract it, and speakers differ. The model takes the simplest rule that fits: the last vowel, or in a word without one the last center that is a nasal, *l*, or *r*. In words with none of these the speakers' peaks were on the word before, on a short vowel between consonants, or missing. The model puts it on the last voiced center (*ours*). A word without voice has no pitch. The sizes, +3 and −3 semitones, are *ours*. When voiceless consonants end the word, the fall is cut off, as in the second study.
 
 **Hawaiian** uses the pitch of Māori, a relative, with the peak on the main stress (*ours*). We found no measurements of Hawaiian pitch.
@@ -165,7 +177,7 @@ The rise of about 3.5 and the end 4.5 below the start also follow that contour, 
 - **No downward drift** through a word, and no effect of consonants or vowels on pitch.
 - **Voice quality does not change** with pitch.
 - **Neighboring tones affect each other** only because pitch takes time to move. Speakers also raise a high tone before a low one.
-- **No creaky voice** in the low Chinese tone, although many speakers have it. The model can [creak](creak.md), but only K’iche’ uses it so far.
+- **No creaky voice** in the low Chinese tone, although many speakers have it. The model can [creak](creak.md), but only K’iche’ and Mohawk use it so far.
 - **One accent pattern for Japanese, Tokyo.** Other regions differ.
 - **One melody for stress,** that of a word said alone as a statement.
 

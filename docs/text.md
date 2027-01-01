@@ -1,6 +1,6 @@
 # WORD/5 · From spelling to movement
 
-Type one Arabic, Chinese, English, Estonian, Finnish, French, Georgian, German, Greek, Hawaiian, Hindi, Italian, Japanese, K’iche’, Korean, Māori, Navajo, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Tashlhiyt Berber, Thai, Turkish, Xhosa, or Yoruba word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a word that shows something the others here lack, such as *Apfelstrudel* or *떡볶이*. Buttons under the word offer three to five more, many of them sets that differ in one sound, such as Thai *มา*, *ม้า*, *หมา* (come, horse, dog). They are listed in `gl04/demos.js`, one line for each word, and `tests/demos.cjs` checks that every sound a description names is in the word. The meanings and descriptions are ours.
+Type one Arabic, Chinese, English, Estonian, Finnish, French, Georgian, German, Greek, Hawaiian, Hindi, Indonesian, Italian, Japanese, K’iche’, Korean, Māori, Mohawk, Navajo, Polish, Portuguese, Quechua, Russian, Spanish, Swahili, Tashlhiyt Berber, Thai, Turkish, Xhosa, or Yoruba word on the [vocal tract page](http://dance.cormacleague.com/gl04/). DANCE turns it into IPA, then into a timing graph, then into a gestural score that moves the tract and makes the sound. You can correct the IPA or edit the score at any step. Each language opens with a word that shows something the others here lack, such as *Apfelstrudel* or *떡볶이*. Buttons under the word offer three to five more, many of them sets that differ in one sound, such as Thai *มา*, *ม้า*, *หมา* (come, horse, dog). They are listed in `gl04/demos.js`, one line for each word, and `tests/demos.cjs` checks that every sound a description names is in the word. The meanings and descriptions are ours.
 
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
@@ -304,6 +304,45 @@ No speaker of Tashlhiyt has checked these rules or listened to a word.
 
 No speaker of K’iche’ has checked these rules or listened to a word.
 
+**Mohawk** (Kanien’kéha) is an Iroquoian language of Quebec, Ontario, and New York. Its spelling shows almost every sound. Type *y* as in the west or *i* as in the east.
+
+| Rule | Example |
+| --- | --- |
+| *t k* are [d ɡ] before a vowel or [j], and [t k] elsewhere. *th kh* before a vowel have a puff of breath, and *kw* is [ɡʷ] | *kaná:ta* [ɡaˈnǎː.da] town |
+| *tsi tsy ty* are [d͡ʒ], and *ts* before other vowels is [d͡z] | *otsikhè:ta’* [o.d͡ʒiˈkʰêː.da] sugar |
+| *en on* are the nasal vowels [ʌ̃ ũ], unless a vowel follows | *akwé:kon* [aˈɡʷěː.ɡũ] all |
+| *s* is [z] before a vowel, at the start of a word or after a vowel | *sakón:ne* [zaˈɡũ̌ː.ne] |
+| *á* is short and high, *á:* long and rising, *à:* long and falling. The accent also shows the stress | *onón:ta* [oˈnũ̌ː.da] mountain, *onòn:ta* [oˈnũ̂ː.da] milk |
+| A glottal stop that ends a word of two or more syllables is dropped | *kátshe’* [ˈɡáts.he] bottle |
+
+- The rules follow Renard ([2023](https://www.wailconference.org/proceedings)) and the [Kanien’kéha language profile](https://languageprofiles.ca/home/kanienkeha/) (McFadden, Ozburn, Renard & Venegas Guillen 2025).
+- **Dialects.** *r* is [ɾ] as in the east. In the center it is [l], and in the west usually [ɻ]. *tsi* is [d͡ʒ] as in the west and center. In the east it is [d͡z].
+- **Without an accent** in what you type, the vowel before the last is stressed. It is high before two consonants or *h*, and rising elsewhere. The same rule holds for most words, but it cannot know which vowels should fall.
+- **Where syllables divide is ours.** A short high accent stands before two consonants, as if the first closed the syllable, so they are split here. Renard argues that both start the next syllable.
+- A vowel before a glottal stop is [creaky](creak.md), as Renard describes. The short [n] that the paper reports between a nasal vowel and a stop is left out.
+
+No speaker of Mohawk has checked these rules or listened to a word.
+
+**Indonesian** comes from its spelling, except for one letter: *e* is [e] in some words and [ə] in most.
+
+| Rule | Example |
+| --- | --- |
+| *e* is [ə] unless a list says [e]. Typing *é* makes it [e] | *belum* [bəˈlʊm] not yet, *becak* [ˈbe.t͡ʃaʔ] pedicab |
+| *c j ny ng sy kh* are [t͡ʃ d͡ʒ ɲ ŋ ʃ x] | *nganga*, *syarat* [ˈʃa.ɾat̪̚] condition |
+| *p t* that close a syllable are not released, and *k* is a glottal stop at the end of a word | *babat* [ˈba.bat̪̚] tripe |
+| *i u e o* are [ɪ ʊ ɛ ɔ] in a last syllable that ends in a consonant. The vowel before changes too if both are high or both are mid | *kucing* [ˈkʊ.t͡ʃɪŋ] cat, *bobot* [ˈbɔ.bɔt̪̚] weight |
+| *b d g* that close a syllable lose their voice | *murid* [ˈmʊ.ɾɪt̪̚] student |
+| A glottal stop keeps two *a* apart, and *ke- se-* from a vowel | *maaf* [ˈma.ʔaf] sorry, *keenam* [kə.ʔəˈnam] sixth |
+| *ai au oi* at the end of a longer word glide | *pantai* [ˈpan.t̪ai̯] beach |
+| The syllable before the last stands out, or the last if that one has [ə] | *bahasa*, *benar* [bəˈnar] correct |
+
+- The rules follow Soderberg & Olson ([2008](https://doi.org/10.1017/S0025100308003320)), who describe one man from Central Java. He mostly has a trill for *r* and sometimes a tap. Here it is a tap before a vowel inside a word, and a trill elsewhere.
+- The list has 3,069 of 17,088 words of [WikiPron](https://github.com/CUNY-CL/wikipron), made from Wiktionary under CC BY-SA. They are those with [e], or with a last *ai* or *au* that is two vowels. Where Wiktionary has both, both are offered: *teras* with [e] is “porch,” and with [ə] “heartwood.” It sometimes disagrees with itself from word to word. A word that is not listed gets [ə].
+- **Prefixes are guessed.** A word with *ke-* or *se-* before a vowel gets a glottal stop, unless it is short. *di-* before a vowel gets none, although it should.
+- Recent studies conclude that Indonesian has no word stress (Athanasopoulou and others [2021](https://doi.org/10.1017/S0022226721000141), of which we have read the abstract). So the mark [ˈ] changes only the [pitch](pitch.md) here, and no vowel gets longer from it.
+
+No speaker of Indonesian has checked these rules or listened to a word.
+
 **Turkish** comes from its spelling, for an Istanbul accent.
 
 | Rule | Example |
@@ -534,6 +573,19 @@ These are fits. The model keeps *p* shorter in breath than *ʈ*, which is the wr
 
 The vowel lengths were set to these numbers, so they test nothing. Vowels without stress are 0.7 times as long (*ours*).
 
+**Mohawk** vowels and stops follow one man in Renard ([2023](https://www.wailconference.org/proceedings)), Table 3 and the text. He learned Mohawk after English.
+
+| Mohawk | Measured | Model |
+| --- | --- | --- |
+| Long vowels *a e i o en*, before *t* in the model | 287, 298, 265, 268, 291 ms | 287, 297, 264, 268, 291 |
+| Short vowels *a e i o en* | 133, 109, 114, 139, 102 ms | 133, 108, 113, 139, 102 |
+| Breath after *t k kh* at the start of a word | 15, 30, 92 ms | 9, 29, 93 |
+| Glottal stop between vowels, silent part | 101 ms | 75 |
+
+These were set to the numbers, so they test nothing. Between vowels the voice runs into [d ɡ] and stops before they open, as in the paper. Where it stops, the creaky voice 60 ms before a glottal stop, and most other consonants are *ours*.
+
+**Indonesian** lengths are read by eye from the recordings of Soderberg & Olson ([2008](https://doi.org/10.1017/S0025100308003320)), one man saying single words: about 110 ms for a vowel inside a word, 50 for [ə], 130 in a last syllable with a consonant after it, and 200 or more at the end of a word. The model gives 107, 48, 132, and 202. His speech is slow and careful. We found no measured breath after stops, so 9, 11, and 23 ms for *p t k* are *ours*, and so are all consonants.
+
 **Tashlhiyt** has a timing rule of its own. Each center, vowel or consonant, is timed from the one consonant before it. Every other consonant follows the sound before it. So consonants added at the front push nothing.
 
 | Value (ms) | Measured | Model |
@@ -752,7 +804,7 @@ These are *ours*: syllables before the last are .7 as long, an open long vowel i
 
 `node tests/korean.cjs` checks 171 examples from the Standard Pronunciation, 19 with hidden tense consonants, the vowels, closures, and voicing of 8 words, and the values above. `node tests/portuguese.cjs` checks 53 spellings, the vowels, 12 words from start to sound, and the length of nasal vowels. `node tests/chinese.cjs` checks 20 pinyin spellings, that Zhuyin can spell every pinyin syllable we know, the vowels, 10 words from start to sound, the order of consonant, vowel, and tone, and the shape of each tone.
 
-`node tests/polish.cjs`, `node tests/hindi.cjs`, `node tests/hawaiian.cjs`, `node tests/tashlhiyt.cjs`, `node tests/kiche.cjs`, `node tests/russian.cjs`, `node tests/georgian.cjs`, `node tests/estonian.cjs`, `node tests/thai.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
+`node tests/polish.cjs`, `node tests/hindi.cjs`, `node tests/hawaiian.cjs`, `node tests/tashlhiyt.cjs`, `node tests/kiche.cjs`, `node tests/mohawk.cjs`, `node tests/indonesian.cjs`, `node tests/russian.cjs`, `node tests/georgian.cjs`, `node tests/estonian.cjs`, `node tests/thai.cjs`, `node tests/quechua.cjs`, and `node tests/swahili-xhosa.cjs` check spellings, whole words from start to sound, and the values above. `node tests/sources.cjs` checks that the panel **About the … model** covers every language, and that these pages have each of its links.
 
 `node tests/words.cjs` checks words from the Chinese, Japanese, and Portuguese dictionaries, words in Latin letters against the same words in their own script, and that a sample of both large dictionaries can be planned. `node tests/stress.cjs` checks the pitch of stressed syllables. `node tests/arabic.cjs` checks Arabic spelling, lengths, and emphatic consonants. `node tests/italian.cjs` checks Italian spelling, that a sample of the list can be planned, the vowels, lengths, and pitch. `node tests/navajo.cjs` checks Navajo spelling, vowels, lengths, ejectives, and tones. `node tests/maori-yoruba.cjs` checks spelling, vowels, lengths, double stops, and pitch in those two languages. `node tests/turkish-finnish.cjs` checks spelling, lengths, and pitch in those two languages.
 

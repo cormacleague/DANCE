@@ -38,12 +38,16 @@ The model always says a word the same way, so it needs one choice for each:
 
 Where creak starts within the vowel is *ours*.
 
+## Mohawk
+
+A vowel before a glottal stop is creaky, as in *raksá:’a*. Renard ([2023](https://www.wailconference.org/proceedings)) describes this for one man, and then a silence of about 101 ms. In the model the voice creaks for the last 60 ms before the stop (*ours*), always in the same way.
+
 ## Limits
 
 - **One kind of creak.** No regular fry, no doubled pulses, and no creak with an open glottis, as at the end of many English sentences.
 - **Airflow does not change.** The [airflow model](airflow.md) sees only the opening of the glottis, so it does not know that creak lets less air through.
 - **The pitch line** on the page has a gap where the voice creaks, because creak has no steady pitch.
-- **Only K’iche’ uses it so far.** The low Chinese tone is creaky for many speakers, and is not here.
+- **Only K’iche’ and Mohawk use it so far.** The low Chinese tone is creaky for many speakers, and is not here.
 - No listener has judged it.
 
 `node tests/creak.cjs` runs the checks.
