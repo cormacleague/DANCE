@@ -27,6 +27,8 @@ Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue ca
 | [Prosody Studio](http://dance.cormacleague.com/gl10/) (GL-10) | Group the words of a Korean, French, English, Spanish, Greek, German, Japanese, or Chinese sentence, put one in focus, give it the prosody of another language, see its ToBI labels, and hear what equal stresses or syllables would sound like | [Prosody](docs/prosody.md) |
 | [Sharing the jaw](http://dance.cormacleague.com/gl03/) (GL-03) | See how the jaw serves the lips and the tongue tip at once, or push it | [Jaw sharing](docs/sharing.md) |
 | [Articulatory setting](http://dance.cormacleague.com/gl07/) (GL-07) | See measured French and English resting postures, simulate a pause, and test an explanation | [Setting](docs/setting.md) |
+| [Phonemes and phones](http://dance.cormacleague.com/gl11/) (GL-11) | Compare how many sounds tell words apart in each language with how many ways they are said | [Phonemes](docs/phonemes.md) |
+| [Symmetry of sound systems](http://dance.cormacleague.com/gl12/) (GL-12) | See all the languages ranked by how symmetrical their sounds are, with the gaps of each | [Symmetry](docs/symmetry.md) |
 | [EMA recording viewer](http://dance.cormacleague.com/scope/) | Explore your own articulography file. It stays on your device | [Measuring](docs/measuring.md) |
 
 GL-01 has no page. It is a [small C++ experiment](docs/design.md#4-executable-reference-experiment-gl-01) with a known exact answer.

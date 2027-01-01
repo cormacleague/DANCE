@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DANCE · Symmetry of sound systems</title>
+<link rel="icon" type="image/svg+xml" href="../brand/icon.svg"><link rel="stylesheet" href="../theme.css?v=auto"><script src="../theme.js?v=auto"></script>
+<link rel="stylesheet" href="../gl11/list.css?v=auto"><link rel="stylesheet" href="../charts/grids.css?v=auto"></head>
+<body><header class="lab-bar" data-page="gl12"><a class="lab-home" href="../index.html" aria-label="DANCE home">DANCE</a></header><script src="../nav.js?v=auto"></script>
+<main>
+<h1>Symmetry of sound systems</h1>
+<p class="intro">Languages tend to line their sounds up. One with <i>p t k</i> often has <i>b d g</i> too. Some systems have a partner for nearly every sound, and others are full of gaps. Here are all the languages in DANCE, from the most symmetrical to the least.</p>
+<div class="two">
+<section aria-labelledby="rank"><h2 id="rank">Ranking</h2>
+<div class="tools"><label>Count <select id="count"><option value="phonemes">Phonemes</option><option value="phones">Phones</option></select></label>
+<label>Rank by <select id="by"><option value="score">Consonants and vowels</option><option value="consonants">Consonants</option><option value="vowels">Vowels</option></select></label></div>
+<p class="key">100 means that every sound has all its partners. 0 means that none has one.</p>
+<ol id="list"></ol></section>
+<section id="detail" aria-labelledby="name" aria-live="polite"><h2 id="name"></h2><div id="body"></div></section>
+</div>
+<details><summary>How the score works</summary>
+<p>We place the sounds in grids. In the grid for stops, each column is a place in the mouth, and each row is a way of saying a stop, such as voiceless or voiced. A box with no sound in it is a gap. The score is the share of possible partners that exist. There are grids for stops, fricatives, stops against nasals, clicks, front against back vowels, and vowel sets such as short and long.</p>
+<p>The score for consonants joins their grids, and the one for vowels does the same. The ranking uses the average of the two. Sounds of the throat, such as <i>h</i>, and the <i>l</i>, <i>r</i>, <i>w</i>, and <i>y</i> sounds have no grid, so they do not count. Nor do tones and gliding vowels.</p>
+<p><b>Small differences mean little.</b> The grids and their weights are our choices. A small system fills its grids easily, which is why Māori and Pitjantjatjara reach 100. Switch from <a href="../gl11/index.html">phonemes to phones</a> and many languages move.</p></details>
+<details><summary>Compared with published work</summary>
+<p><a href="https://doi.org/10.3389/fpsyg.2016.01061">Dunbar and Dupoux (2016)</a> measured symmetry in many sound systems. They counted pairs of sounds that differ in one feature, where we count filled boxes, so the numbers cannot be compared directly. The patterns can:</p>
+<ul><li><b>We agree</b> that real systems are more symmetrical than chance. Each of our languages scores higher than the average of 200 random systems of the same size, for consonants and for vowels.</li>
+<li><b>We agree</b> that vowels are more symmetrical than consonants, on average: <span id="means"></span>.</li>
+<li><b>We differ</b> on one example. They do not call <i>p t k, b d g, f s x</i> symmetrical, because the fricatives have no voiced partners. Our stops have a grid of their own, so they get full marks, and fricatives with one row have no grid.</li>
+<li><b>We did not test</b> their other measures, economy and global symmetry. They found that consonants are no more balanced than chance on global symmetry.</li></ul>
+<p><a href="https://github.com/cormacleague/DANCE/blob/main/docs/symmetry.md">Method and checks</a></p></details>
+<details id="evidence" data-lab="gl12"><summary>How far can you trust this?</summary></details>
+</main>
+<footer>DANCE · Research preview</footer>
+<script src="../charts/data.js?v=auto"></script><script src="../gl04/geometry.js?v=auto"></script><script src="../engine/airflow.js?v=auto"></script><script src="../audio/flow.js?v=auto"></script><script src="../gl08/model.js?v=auto"></script><script src="../gl09/model.js?v=auto"></script><script src="../charts/sounds.js?v=auto"></script><script src="../charts/phonemes.js?v=auto"></script><script src="../charts/symmetry.js?v=auto"></script><script src="../charts/grids.js?v=auto"></script><script src="app.js?v=auto"></script><script src="../evidence.js?v=auto"></script></body></html>

@@ -1,7 +1,7 @@
 'use strict';
 // Names a sound, finds its place on a chart, and plays it as one language says it. charts/data.js lists the sounds of each language.
 const ChartSounds=(()=>{
-  const node=typeof module!=='undefined',V=node?require('../gl08/model.js'):Vowels,C=node?require('../gl09/model.js'):Consonants,W=node?require('../text/plan.js'):WordPlan;
+  const node=typeof module!=='undefined',V=node?require('../gl08/model.js'):Vowels,C=node?require('../gl09/model.js'):Consonants,W=node?require('../text/plan.js'):typeof WordPlan==='undefined'?null:WordPlan; // A page that only names sounds needs no WordPlan.
   const PLACES=['bilabial','labiodental','dental','alveolar','postalveolar','alveolo-palatal','retroflex','palatal','labial-palatal','velar','labial-velar','uvular','pharyngeal','glottal'];
   const MANNERS=['plosive','affricate','click','nasal','trill','tap or flap','fricative','lateral fricative','approximant','lateral approximant'];
   const CLICKS={'ǀ':['dental','dental click'],'ǃ':['postalveolar','click behind the teeth ridge'],'ǁ':['alveolar','side click']};

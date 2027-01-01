@@ -76,6 +76,14 @@
     }
     t.replaceChildren(top,body);
   }
+  // --- Symmetry, by phonemes. The ranking is made once, when it is first needed ---
+  let ranks=null;
+  function symmetry(id,name){
+    ranks??=SymmetryView.ranking();const x=ranks.find(y=>y.id===id),p=SymmetryView.points;
+    $('evenTitle').textContent='How symmetrical the sounds of '+name+' are: '+p(x.value)+' of 100';
+    $('even').textContent='Rank '+x.rank+' of '+ranks.length+' languages, where 1 is the most symmetrical. This counts phonemes, the sounds that tell words apart. With every sound on the chart, the score is '+p(x.phones.score)+'.';
+    $('grids').replaceChildren(...SymmetryView.grids(x.phonemes));$('ranked').href='../gl12/index.html#'+id;$('folded').href='../gl11/index.html#'+id;
+  }
   // *Italics* and [text](address) are the only marks in text/sources.js.
   function rich(text){
     const out=el('dd');
@@ -87,7 +95,7 @@
     const rest=vowels(S.v),more=[['Gliding',S.g.map(x=>button('g',x[0],[x],x[0].replace(' ',''),'gliding vowel'))],['Nasal',rest.nasal],['Whispered',rest.whispered],['Breathy',rest.breathy],['Tongue tip',rest.tip],['Syllables',rest.syllabic],
       ['Tones',S.t.map(x=>{const t=K.tone(x[0]);return button('t',x[0],[x],t.mark+' '+t.name.replace(' tone',''),t.name)})]];
     $('more').replaceChildren(...more.filter(([,b])=>b.length).map(([name,b])=>{const d=el('div');d.setAttribute('role','group');d.setAttribute('aria-label',name);d.append(el('span',name),...b);return d}));
-    consonants(S.c);
+    consonants(S.c);symmetry(id,S.name);
     $('basisTitle').textContent='What the '+S.name+' model is based on';
     $('basis').replaceChildren(...[...about.rows,['Our own choices',about.ours]].flatMap(([t,d])=>[el('dt',t),rich(d)]));
     const first=buttons.get('v'+K.vowel(S.v[0][0]).symbol);choose({...first});

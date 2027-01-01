@@ -1,0 +1,71 @@
+# Phonemes and phones
+
+[Open the page](http://dance.cormacleague.com/gl11/) (GL-11). A phoneme is a sound that can tell two words apart. A phone is a sound as it is said. This page compares the two counts in every language that DANCE can say.
+
+## Where the sounds come from
+
+The phones are the sounds on the [charts by language](languages.md#charts-by-language). Those charts list what DANCE uses to say a set of everyday words, close to a phonetic transcription. So the number of phones depends on how detailed our transcription of a language is, not only on how its speakers talk. Estonian shows one phone for each phoneme because our Estonian transcription writes no variants, not because speakers have none.
+
+The phonemes are made from the phones by the table below, which is in `charts/phonemes.js`. The choices are ours, from common descriptions. No language user or expert has checked them.
+
+- A variant goes with the phoneme it varies with. Spanish [ð̞] is a variant of /d/.
+- A few sounds stand for two phonemes in a row. German [ɐ] is /ə/ and /ʁ/. They count as phones and add no phoneme.
+- German [ʔ] tells no words apart, so it counts as a phone only.
+- In every language, a stop without release and a consonant that makes a syllable go with the ordinary consonant.
+- Length counts where it tells words apart, so [i] and [iː] are two phonemes in Finnish and one in Italian.
+- Sounds of loanwords count if one of our words has them, such as French [d͡ʒ].
+- Tones and gliding vowels are left out.
+
+## Choices that can be disputed
+
+- **Chinese.** We count five vowels, /a ə i u y/. Other descriptions have from two to six.
+- **Danish.** The vowels next to *r* go with the vowels elsewhere, as in Basbøll's analysis of /a/. Counts of Danish vowels differ widely.
+- **Kabardian.** We count /a aː ə/, and take the long vowels [eː iː oː uː] as a vowel and a glide. Some count two vowels.
+- **Kazakh.** [q] and [ʁ] stand as phonemes, though they mostly go with back vowels.
+- **Russian.** [ɨ] goes with /i/.
+- **Hindi and German.** Short [ɪ] goes with long [iː] as a pair that differs in length, and so on.
+- **Guaraní.** [ᵐb] and [m] are one phoneme, as are the other pairs of that kind.
+- **Basque.** The breathy stops of Mixean stand as phonemes.
+
+## Every choice
+
+| Language | Variant → phoneme |
+| --- | --- |
+| Arabic | [tʰ] → /t/, [kʰ] → /k/ |
+| Armenian | [ŋ] → /n/ |
+| Basque | [z̺] → /s̺/, [ŋ] → /n/, [ð̞] → /d/, [ɣ̞] → /ɡ/, [β̞] → /b/ |
+| Chinese | [ɑ] → /a/, [ɛ] → /a/, [ɤ] → /ə/, [o] → /ə/, [ʊ] → /u/, [ɹ̩] → /i/, [ɻ̩] → /i/ |
+| Danish | [ɑ] → /a/, [ɑː] → /aː/, [æː] → /aː/, [œ] → /ø/, [œː] → /øː/, [ɒ] → /ɔ/, [ɒː] → /ɔː/, [ʌ] → /ɔ/, [ɐ] → /ə/ and /ʁ/ |
+| English | [pʰ] → /p/, [tʰ] → /t/, [kʰ] → /k/, [ɾ] → /t/ |
+| Finnish | [x] → /h/, [ç] → /h/ |
+| French | [χ] → /ʁ/ |
+| German | [pʰ] → /p/, [tʰ] → /t/, [kʰ] → /k/, [ç] → /x/, [ɪ] → /i/, [ʊ] → /u/, [ʏ] → /y/, [ɛ] → /e/, [ɔ] → /o/, [œ] → /ø/, [ɐ] → /ə/ and /ʁ/, [ʔ] → none |
+| Greek | [c] → /k/, [ɟ] → /ɡ/, [ç] → /x/, [ʝ] → /ɣ/, [ɲ] → /n/, [ʎ] → /l/, [ŋ] → /n/, [z] → /s/ |
+| Greenlandic | [o] → /u/, [oː] → /uː/, [ɑ] → /a/, [ɑː] → /aː/, [ə] → /i/, [əː] → /iː/, [t͡s] → /t/, [f] → /v/, [x] → /ɣ/, [χ] → /ʁ/, [ɬ] → /l/ |
+| Guaraní | [ᵐb] → /m/, [ⁿd] → /n/, [ᵑɡ] → /ŋ/, [ᵑɡʷ] → /ŋʷ/, [ɲ] → /d͡ʒ/ |
+| Hawaiian | [v] → /w/ |
+| Hindi | [ɪ] → /i/, [ʊ] → /u/, [ə] → /a/, [ɛ] → /a/, [ɪ̃] → /ĩ/, [ə̃] → /ã/ |
+| Indonesian | [ɪ] → /i/, [ʊ] → /u/, [ɛ] → /e/, [ɔ] → /o/ |
+| Italian | [ŋ] → /n/, [aː] → /a/, [eː] → /e/, [iː] → /i/, [oː] → /o/, [uː] → /u/, [ɔː] → /ɔ/, [ɛː] → /ɛ/ |
+| Japanese | [ç] → /h/, [ɸ] → /h/, [ŋ] → /n/, [ɴ] → /n/, [ɰ̃] → /n/, [d͡z] → /z/, [d͡ʑ] → /ʑ/, [i̥] → /i/, [ɯ̥] → /ɯ/ |
+| K’iche’ | [ɪ] → /i/, [ʊ] → /u/, [ɛ] → /e/, [ɔ] → /o/, [ə] → /a/ |
+| Kabardian | [p] → /pʰ/, [t] → /tʰ/, [ɐ] → /a/, [eː] → /a/ and /j/, [iː] → /ə/ and /j/, [oː] → /a/ and /w/, [uː] → /ə/ and /w/ |
+| Kazakh | [l] → /ɫ/ |
+| Korean | [b] → /p/, [d] → /t/, [ɡ] → /k/, [d͡ʑ] → /t͡ɕ/, [ç] → /h/, [ɦ] → /h/, [ɕ] → /s/, [ɕ͈] → /s͈/, [l] → /ɾ/ |
+| Mohawk | [tʰ] → /t/, [kʰ] → /k/, [d] → /t/, [ɡ] → /k/, [ɡʷ] → /kʷ/, [z] → /s/, [d͡z] → /t/ and /s/, [d͡ʒ] → /t/ and /j/, [ɲ] → /n/ and /j/, [ɦ] → /h/ |
+| Mongolian | [b] → /p/, [ɡ] → /k/, [ɢ] → /k/, [ɬ] → /ɮ/ |
+| Navajo | [ɛ] → /e/, [ɪ] → /i/ |
+| Nungon | [k̚] → /kʰ/, [p̚] → /pʰ/, [t̚] → /tʰ/ |
+| Polish | [c] → /k/, [ɟ] → /ɡ/, [ç] → /x/, [ŋ] → /n/ |
+| Portuguese | [t͡ʃ] → /t/, [d͡ʒ] → /d/, [ɐ] → /a/, [ɐ̃] → /ã/ |
+| Quechua | [ŋ] → /n/, [ɴ] → /n/, [χ] → /q/, [ʁ] → /q/, [e] → /i/, [o] → /u/ |
+| Russian | [æ] → /a/, [ɐ] → /a/, [ə] → /a/, [ɛ] → /e/, [ɪ] → /i/, [ɨ] → /i/, [ɵ] → /o/, [ʉ] → /u/, [ʊ] → /u/ |
+| Spanish | [ŋ] → /n/, [ð̞] → /d/, [ɣ̞] → /ɡ/, [β̞] → /b/ |
+| Tagalog | [o] → /ɔ/ |
+| Tashlhiyt Berber | [ɦ] → /h/ |
+| Turkish | [pʰ] → /p/, [tʰ] → /t/, [kʰ] → /k/, [cʰ] → /k/, [c] → /k/, [ɟ] → /ɡ/, [ŋ] → /n/, [ɲ] → /n/ |
+| Vietnamese | [ŋ̟] → /ŋ/, [ŋ͡m] → /ŋ/, [k̟̚] → /k/, [k͡p̚] → /k/ |
+
+Languages not in the table have no variants on their chart beyond the two kinds that hold for every language.
+
+`node tests/symmetry.cjs` checks that every choice names a sound on its chart, that no sound is lost, and that this table matches the code.

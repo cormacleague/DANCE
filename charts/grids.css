@@ -1,0 +1,3 @@
+.grid-table{border-collapse:collapse;font-size:13px;margin:4px 0 14px}.grid-table th,.grid-table td{border:1px solid var(--grid);padding:4px 8px;text-align:center}.grid-table thead th{font-weight:500;color:var(--mute);font-size:12px}.grid-table tbody th{text-align:left;font-weight:600;white-space:nowrap}
+.grid-table td{font:500 18px/1.4 "Charis SIL","Doulos SIL","Noto Sans",system-ui,sans-serif;white-space:nowrap}.grid-table td.gap{font:12px system-ui;color:var(--mute);background:var(--soft)}.grid-table thead td{border:0}
+p.grid-name{margin:8px 0 2px;font-size:14px}.scroll{overflow-x:auto}
