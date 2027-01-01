@@ -19,6 +19,10 @@ const ChartSounds=(()=>{
     if(open)return {symbol:s,place:open[0],manner:'approximant',name:'voiced '+open[0]+' approximant'};
     // Vietnamese: a velar made further forward, and one closed at the lips as well.
     if(/^[kŋ]\u031f/.test(s))return {symbol:s,place:'velar',manner:s[0]==='k'?'plosive':'nasal',name:s[0]==='k'?'unreleased voiceless velar plosive, further forward':'voiced velar nasal, further forward'};
+    // Danish: b d ɡ without voice, and a t that ends in a hiss.
+    const lenis={'b\u0325':'bilabial','d\u0325':'alveolar','ɡ\u030a':'velar'}[s.normalize('NFD')];
+    if(lenis)return {symbol:s,place:lenis,manner:'plosive',name:'voiceless '+lenis+' plosive without breath'};
+    if(s==='tˢ')return {symbol:s,place:'alveolar',manner:'affricate',name:'voiceless alveolar plosive that ends in a hiss'};
     if(s==='ŋ͡m')return {symbol:s,place:'labial-velar',manner:'nasal',name:'voiced labial-velar nasal'};
     let base=s,pre='';const how=[];
     if(C.find(s)&&!/[ʰʼʱ]/.test(s)&&!/^[ᵐⁿᵑᶮ]/.test(s)){const c=C.find(s);return {symbol:s,place:c.place,manner:kind(c),name:c.name}}

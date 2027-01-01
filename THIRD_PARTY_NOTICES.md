@@ -170,6 +170,15 @@ https://en.openrussian.org, by `text/build-ru.cjs`. DANCE changes: only the plac
 License: Creative Commons Attribution-ShareAlike 4.0, https://creativecommons.org/licenses/by-sa/4.0/.
 `text/russian.js` keeps this license. It is provided as is, without warranties.
 
+# Danish lexicon of Nordisk Språkteknologi
+
+`text/danish.js` is made from the lexicon of Nordisk Språkteknologi (NST), version of 24 February 2003, published by the
+National Library of Norway: https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-26/. It was taken on
+1 January 2027, by `text/build-da.cjs`. DANCE changes: only spellings and sounds are kept, and long words, surnames, and
+companies are left out.
+
+License: Creative Commons Zero 1.0, https://creativecommons.org/publicdomain/zero/1.0/.
+
 # Wiktionary, through Wiktextract
 
 `text/italian.js` is made from https://kaikki.org/dictionary/Italian/, taken on 30 December 2026, by
