@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DANCE · Prosody Studio</title>
 <link rel="icon" type="image/svg+xml" href="../brand/icon.svg"><link rel="stylesheet" href="../theme.css?v=auto"><script src="../theme.js?v=auto"></script>
-<link rel="stylesheet" href="prosody.css?v=auto"><link rel="stylesheet" href="../audio/panel.css?v=auto"><link rel="stylesheet" href="../audio/switch.css?v=auto"></head>
+<link rel="stylesheet" href="prosody.css?v=auto"><link rel="stylesheet" href="../audio/panel.css?v=auto"><link rel="stylesheet" href="../audio/switch.css?v=auto"><link rel="stylesheet" href="../feedback/feedback.css?v=auto"></head>
 <body>
 <header class="lab-bar" data-page="gl10"><a class="lab-home" href="../index.html" aria-label="DANCE home">DANCE</a></header><script src="../nav.js?v=auto"></script>
 <main>
@@ -25,7 +25,7 @@
 <div class="row"><label>Said as <select id="kind"><option value="">a statement</option><option value="1">a question</option></select></label>
 <label id="afterRow">Words after the focus <select id="after"><option value="join">join its phrase</option><option value="keep">keep their phrases</option></select></label>
 <span role="status" id="status"></span></div>
-<div id="sound"></div>
+<div id="sound"></div><div id="feedback"></div>
 <div class="scroll" id="plotBox" tabindex="0" role="group" aria-label="Pitch and syllable lengths, scrolls sideways on small screens"><svg id="plot" role="img" aria-label=""></svg><div id="tobi" role="group" aria-label="ToBI labels"></div></div>
 <p class="key" id="legend"><span class="now">Pitch</span><span class="was" id="wasKey"></span></p>
 <div class="tobi"><p id="tobiWhy" aria-live="polite"></p><p id="tobiSystem"></p></div>
@@ -91,4 +91,4 @@
 <script src="../engine/airflow.js?v=auto"></script><script src="../audio/vtl.js?v=auto"></script><script src="../audio/pavane-voice.js?v=auto"></script><script src="../gl04/voice.js?v=auto"></script><script src="../audio/flow.js?v=auto"></script><script src="../engine/planner.js?v=auto"></script><script src="../engine/dynamics.js?v=auto"></script>
 <script src="../gl04/geometry.js?v=auto"></script><script src="../gl04/link.js?v=auto"></script><script src="../gl08/model.js?v=auto"></script>
 <script src="../text/pronounce.js?v=auto"></script><script src="../text/plan.js?v=auto"></script><script src="../text/phrase.js?v=auto"></script><script src="../text/tobi.js?v=auto"></script>
-<script src="rhythm.js?v=auto"></script><script src="app.js?v=auto"></script><script src="../evidence.js?v=auto"></script></body></html>
+<script src="rhythm.js?v=auto"></script><script src="../feedback/commit.js?v=auto"></script><script src="../feedback/log.js?v=auto"></script><script src="../feedback/form.js?v=auto"></script><script src="app.js?v=auto"></script><script src="../evidence.js?v=auto"></script></body></html>

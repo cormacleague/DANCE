@@ -268,7 +268,7 @@ function showSources(){
   };
   get('sources').replaceChildren(rich('p',x.voice),document.createElement('dl'));
   for(const [name,text] of [...x.rows,['Our own choices',x.ours]])get('sources').lastChild.append(rich('dt',name),rich('dd',text));
-  get('sources').append(rich('p','No language user or expert has judged these words. [All numbers and sources](https://github.com/cormacleague/DANCE/blob/main/docs/text.md)'));
+  get('sources').append(rich('p',(Feedback.judged(FeedbackLog,lang,['gl04','feedback'])?Feedback.judged(FeedbackLog,lang,['gl04','feedback'])+'. [Read them](../feedback/index.html#log)':'No language user or expert has judged these words')+'. [All numbers and sources](https://github.com/cormacleague/DANCE/blob/main/docs/text.md)'));
 }
 const original=()=>build(word.from); // The unedited run, for listening.
 // From the editor. A preview has fewer frames and leaves the movement viewer alone.
@@ -576,7 +576,16 @@ function openWord(data,file){
 update();
 const query=new URLSearchParams(location.search),asked=query.get('word');
 // A link can name a language and a word in it. A language alone brings up its demo word.
-if(query.get('say')||Object.hasOwn(languages,query.get('lang')??'')){const lang=query.get('lang');if(Object.hasOwn(languages,lang??''))get('language').value=lang;get('spelling').lang=get('language').value;showDemos();get('spelling').value=(query.get('say')||Demos[get('language').value][0][0]).slice(0,40);say(false)}
+if(query.get('say')||Object.hasOwn(languages,query.get('lang')??'')){const lang=query.get('lang');if(Object.hasOwn(languages,lang??''))get('language').value=lang;get('spelling').lang=get('language').value;showDemos();get('spelling').value=(query.get('say')||Demos[get('language').value][0][0]).slice(0,40);
+  // A link from a report names the pronunciation too.
+  const ipa=query.get('ipa')?.slice(0,80);say(false,ipa).then(()=>{if(ipa&&get('ipa').value!==ipa)return speak(ipa,get('spelling').value,'as in the link.',false)}).catch(e=>{get('status').textContent=e.message+'.'})}
+// What a language user can judge: a word as the model made it, not an edited score.
+get('feedback').append(Feedback.button(()=>{
+  if(!spoken||!word)throw RangeError('Choose a language and a word first');
+  if(editor.edited())throw RangeError('The score was edited. Restore the original to judge the model');
+  const ipa=get('ipa').value,lang=spoken.lang;
+  return {lang,name:languages[lang].name,page:'gl04',sound:sound.settings(),item:{word:word.name,ipa,blind:false,replay:'gl04/index.html?'+new URLSearchParams({lang,say:word.name,ipa})}};
+}));
 if(Object.hasOwn(TractWords,asked??''))start(asked,TractWords[asked]);
 const vowel=Vowels.find(new URLSearchParams(location.search).get('vowel'));
 if(vowel&&!word){p={...vowel.posture};update();get('status').textContent='Posture for /'+vowel.symbol+'/ from the vowel chart.'}

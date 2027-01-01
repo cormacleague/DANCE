@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DANCE · Speaker feedback</title>
+<link rel="icon" type="image/svg+xml" href="../brand/icon.svg"><link rel="stylesheet" href="../theme.css?v=auto"><script src="../theme.js?v=auto"></script>
+<link rel="stylesheet" href="../audio/switch.css?v=auto"><link rel="stylesheet" href="page.css?v=auto"><link rel="stylesheet" href="feedback.css?v=auto">
+</head><body>
+<header class="lab-bar" data-page="feedback"><a class="lab-home" href="../index.html" aria-label="DANCE home">DANCE</a></header><script src="../nav.js?v=auto"></script>
+<main>
+<h1>Speaker feedback</h1>
+<p class="lead">DANCE says words in <span id="many"></span> languages, and we need people who know them to say how they sound. Listen to a few words and tell us what you hear. Reports go into a public log, with what came of them.</p>
+<section aria-labelledby="listenTitle">
+<h2 id="listenTitle">Listen and judge</h2>
+<div class="row"><label>Language you know <select id="language"><option value="">Choose…</option></select></label><span id="place" role="status"></span></div>
+<div id="trial" hidden>
+<p class="hint">The word stays hidden until you have answered, because people hear what they expect. The voice is synthetic. You can play it as often as you like.</p>
+<div class="row" id="player"><button type="button" id="hear" class="primary">▶ Play the word</button><span id="soundStatus" role="status"></span></div>
+<form id="guess"><label class="tall">What word did you hear?<input id="heard" maxlength="90" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<div class="row"><button>That is my answer</button><button type="button" id="nothing">I could not tell</button></div></form>
+<form id="judge" class="feedback" hidden><p id="answer"></p><div id="questions"></div><p role="alert" id="wrong"></p>
+<div class="row"><button class="primary" id="next">Next word</button><button type="button" id="finish">Finish with this word</button></div></form>
+</div>
+<form id="done" class="feedback" hidden><h3 tabindex="-1" id="doneTitle">Last question: who is listening?</h3><div id="who"></div><p role="alert" id="whoWrong"></p><button class="primary">Make the report</button></form>
+<div id="report" class="feedback" hidden></div>
+<p class="hint">For whole sentences, open <a href="../gl10/index.html">Prosody Studio</a> and use the feedback button under the player. The <a href="../gl04/index.html">Vocal Tract</a> page has one too, for any word you type.</p>
+</section>
+<section aria-labelledby="logTitle">
+<h2 id="logTitle">What speakers said, and what came of it</h2>
+<div id="log"></div>
+<p class="hint">A report appears here once we have read it. <a href="https://github.com/cormacleague/DANCE/issues?q=is%3Aissue+label%3A%22speaker+feedback%22">See all reports on GitHub</a>.</p>
+</section>
+<section aria-labelledby="thanksTitle">
+<h2 id="thanksTitle">Thank you</h2>
+<div id="thanks"></div>
+</section>
+<section aria-labelledby="contactTitle">
+<h2 id="contactTitle">Contact</h2>
+<p id="contact">Found a mistake, or have a question or an idea? <a href="https://github.com/cormacleague/DANCE/issues/new/choose">Write to us on GitHub</a>. What you write there is public.</p>
+</section>
+<details class="about"><summary>How feedback is used</summary>
+<p><b>Two kinds of answer.</b> A judgment says what someone heard, and we count it. A suggestion says what to change, and we compare it with published studies or ask a second person. If we do not follow one, the log says why.</p>
+<p><b>What a report holds.</b> The word, the voice, and the version of the site, so that we can play what you heard. Your answers, how you know the language, and your dialect and name if you give them. It does not hold anything else about you or your device.</p>
+<p><b>It is public.</b> You send the report yourself, as an issue on GitHub, where others can see it with your GitHub name. We may count or quote reports in talks and papers about DANCE. Please take part only if you are 18 or older. To have a report or your name taken out, say so in the same issue.</p>
+<p><b>What the numbers mean.</b> The people who answer choose to do so, and they may not hear words as most speakers do. We count reports, and one person can send several. When a sound changes, older judgments describe the old sound, so we ask again.</p>
+<p><a href="https://github.com/cormacleague/DANCE/blob/main/docs/feedback.md">The full method</a></p>
+</details>
+</main>
+<script src="../audio/engine.js?v=auto"></script><script src="../audio/switch.js?v=auto"></script>
+<script src="../engine/airflow.js?v=auto"></script><script src="../audio/vtl.js?v=auto"></script><script src="../audio/pavane-voice.js?v=auto"></script><script src="../gl04/voice.js?v=auto"></script><script src="../audio/flow.js?v=auto"></script><script src="../engine/planner.js?v=auto"></script><script src="../engine/dynamics.js?v=auto"></script>
+<script src="../gl04/geometry.js?v=auto"></script><script src="../gl04/link.js?v=auto"></script><script src="../gl04/run.js?v=auto"></script><script src="../gl04/jobs.js?v=auto"></script><script src="../gl08/model.js?v=auto"></script><script src="../text/pronounce.js?v=auto"></script><script src="../text/plan.js?v=auto"></script>
+<script src="commit.js?v=auto"></script><script src="words.js?v=auto"></script><script src="log.js?v=auto"></script><script src="form.js?v=auto"></script><script src="app.js?v=auto"></script>
+</body></html>

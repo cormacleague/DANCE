@@ -135,6 +135,8 @@ const symbols=(()=>{
   return {
     ipa:vowels(),
     prosody:g([.15,.45,.75].map(k=>p(pitch(k),'dot',2.6)).join('')+p('M7 91H49M64 91H106','wall',8)+p(pitch(1),'tongue',8)),
+    // What a listener says: a speech bubble with a pitch line in it.
+    feedback:g(p('M30 46C40 24 50 24 57 40S76 54 84 32','dot',2.6)+p('M14 9H99V69H48L26 92V69H14Z','wall',8))+dot(57,40,10,'tongue'),
     // A globe with one language chosen.
     languages:g(p('M56 7C36 24 36 76 56 93M56 7C76 24 76 76 56 93M14 50H98','dot',2.6)+'<circle cx="56" cy="50" r="43" stroke="var(--logo-wall)" stroke-width="8"/>')+dot(41,38,10,'tongue'),
     // Three sensors on a rising tongue. The amber lines are its earlier positions.

@@ -1,0 +1,30 @@
+name: Speaker feedback
+description: How a word or sentence in DANCE sounds to someone who knows the language.
+title: "Speaker feedback"
+labels: ["speaker feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for listening. It is easiest to start on the [feedback page](http://dance.cormacleague.com/feedback/), which fills in the report for you.
+        **Reports are public**, and so is your GitHub name.
+  - type: textarea
+    id: report
+    attributes:
+      label: Report
+      description: Made by the site. Please leave it as it is. If it is empty, paste the report that you copied.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: Write in any language you like.
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: Before you send it
+      options:
+        - label: I am 18 or older, and I know that this report is public and may be counted or quoted in DANCE and in talks and papers about it.
+          required: true
