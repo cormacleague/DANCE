@@ -21,7 +21,7 @@ const CoupledAudio=(()=>{
   const POLES=[90,1100,12000],K=POLES.length; // Hz. See `branch`.
   const GROW=.008,STOP=.005,RE=1800,PIPE=2.5,END=.35; // Folds (s), Reynolds number where noise begins, area of the windpipe (cm2) and what the lungs absorb: ours.
   // Noise. The shares of teeth, wall and lip are those of Birkholz (2014). The two levels are fitted by us.
-  const NOISE={teeth:10,wall:5,lip:3,level:.006,breath:.0025};
+  const NOISE={teeth:10,wall:5,lip:3,level:2e-9,breath:8.8e-10};
   const SCALE=4.6e-7,LEAD=80,WALLS=.05,WALLHZ=250;
   const ease=(t,a,b)=>{const u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*u*(3-2*u)};
   // Friction in a tube grows with the square root of frequency. In time, that is a sum of simple branches, each of which can
@@ -65,7 +65,7 @@ const CoupledAudio=(()=>{
     // Nose and sinuses, with the measurements of audio/engine.js, scaled back from units of rho*c per square mm.
     const N=D.nose.map(a=>a/100),nx=DX*who.mouth,nP=new Float64Array(m),nU=new Float64Array(m+1),nLag=new Float64Array((m+1)*K),between=i=>i===m?N[m-1]:2/(1/N[i-1]+1/N[i]);
     const nL=Float64Array.from({length:m+1},(_,i)=>i?RHO*nx/(i===m?2:1)/between(i)*FS:0),nR=Float64Array.from({length:m+1},(_,i)=>i?friction(between(i),nx):0);
-    const cave=D.sinuses.map(s=>({at:s.at,L:s.mass*RHO*C*100*FS,S:s.stiff*RHO*C*100,R:s.drag*RHO*C*100})),cU=cave.map(()=>0),cY=cave.map(()=>0);
+    const cave=D.sinuses.map(s=>({at:s.at,L:s.mass*RHO*C*100*FS,S:s.stiff*RHO*C*100,R:s.drag*RHO*C*100})),cU=cave.map(()=>0),cY=cave.map(()=>0),cB=cave.map(()=>0),mouths=[...new Set(cave.map(q=>q.at))];for(const q of cave)q.D=q.L+q.R+q.S*DT;
     // Sound leaves through a piston in a wall: a resistance beside a mass (Flanagan 1972).
     const piston=a=>{const R=128*RHO*C/(9*PI*PI*a);return {R,q:DT*R*3*PI*Math.sqrt(PI*a)/(8*RHO)}};
     let mouth={R:0,q:0},mouthI=0,noseI=0;const nostril=piston(N[m-1]);
@@ -120,7 +120,7 @@ const CoupledAudio=(()=>{
         const wide=2*Math.sqrt(lo/PI),re=wind*wide/NU,edge=place(walls,teeth?teeth[j]:163),ahead=(edge-next)*DX,tight=at(sides,0),outward=U[next]>0;
         const lip=outward&&tight<=0&&ahead<.4,strikes=outward&&!lip&&(tight>0||ahead<=2);
         const quiet=tight<0&&next>D.VELUM?Math.max(0,1+tight):1;
-        const want=re>RE?NOISE.level*(1-(RE/re)**2)*quiet*(strikes?NOISE.teeth:lip?NOISE.lip:NOISE.wall)*wind/Math.cbrt(lo):0;
+        const want=re>RE?NOISE.level*(1-(RE/re)**2)*quiet*(strikes?NOISE.teeth:lip?NOISE.lip:NOISE.wall)*wind**3*Math.sqrt(lo):0;
         const spot=Math.max(1,Math.min(n,strikes?Math.max(next,edge):next+(outward?1:-1)*(lip?.15:.25)/DX));
         where=next===jet?where+(spot-where)*.05:spot;jet=next;
         strength+=(want-strength)*(want>strength?.2:.05);
@@ -144,7 +144,7 @@ const CoupledAudio=(()=>{
         else{
           const L=RHO*(who.thick/Ag+dx[0]/2/Math.max(A[0],FLOOR)+DX/2/PIPE)*FS,r=L+12*MU*who.thick*who.long**2/Ag**3,x=L*U[0]+wP[w-1]-P[0];
           U[0]=2*x/(r+Math.sqrt(r*r+2*RHO/Ag**2*Math.abs(x)));
-          if(noise){const v=Math.abs(U[0])/Ag;wind0+=(v-wind0)*.0177;const re=2*wind0*Math.sqrt(Ag/PI)/NU;if(re>RE)blow=NOISE.breath*NOISE.teeth*(1-(RE/re)**2)*wind0/Math.cbrt(Ag)*Math.min(1,Ag/B.modal)}
+          if(noise){const v=Math.abs(U[0])/Ag;wind0+=(v-wind0)*.0177;const re=2*wind0*Math.sqrt(Ag/PI)/NU;if(re>RE)blow=NOISE.breath*NOISE.teeth*(1-(RE/re)**2)*wind0**3*Math.sqrt(Ag)}
         }
         wU[w]=U[0];if(!impulse)for(let i=0;i<w;i++)wP[i]+=wC*(wU[i]-wU[i+1]);
         if(noise){
@@ -171,7 +171,13 @@ const CoupledAudio=(()=>{
           }
           noseI=(noseI+nostril.q*nU[m])/(1+nostril.q);
           for(let i=0;i<m;i++)nP[i]+=DT*RHO*C*C/(nx*N[i])*(nU[i]-nU[i+1]);
-          for(let c=0;c<cave.length;c++){const q=cave[c];cU[c]=(q.L*cU[c]+nP[q.at]-q.S*cY[c])/(q.L+q.R+q.S*DT);cY[c]+=DT*cU[c];nP[q.at]-=DT*RHO*C*C/(nx*N[q.at])*cU[c]}
+          // Sinuses take flow from the pressure that they themselves lower, so both are solved together. Two can share a section.
+          for(const at of mouths){
+            const k=DT*RHO*C*C/(nx*N[at]);let sum=0,give=0;
+            for(let c=0;c<cave.length;c++){const q=cave[c];if(q.at!==at)continue;cB[c]=q.L*cU[c]-q.S*cY[c];sum+=cB[c]/q.D;give+=1/q.D}
+            const p=nP[at]=(nP[at]-k*sum)/(1+k*give);
+            for(let c=0;c<cave.length;c++){const q=cave[c];if(q.at!==at)continue;cU[c]=(cB[c]+p)/q.D;cY[c]+=DT*cU[c]}
+          }
         }
         let skin=0;
         for(let i=0;i<n;i++){
@@ -185,7 +191,7 @@ const CoupledAudio=(()=>{
       }
       if(s<0)continue;
       for(let k=0;k<TAPS;k++)sum+=fir[k]*line[head+k];
-      if(!Number.isFinite(sum))throw Error('Nonfinite acoustic output');
+      if(!(Math.abs(sum)<1e12))throw Error('Nonfinite acoustic output');
       pcm[s]=sum;trace.flow[s]=Ug;
       trace.pressure[j]=above/CGS;trace.swing[j]=amp;trace.jet[j]=jet;trace.strength[j]=strength;
       for(const q of holds)if(ms>=q.from&&ms<=q.to)trace.pocket[j]=P[(q.first+q.last)>>1]/CGS;
