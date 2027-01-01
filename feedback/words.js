@@ -2,6 +2,7 @@
 const FeedbackWords={
 "ar":{"name":"Arabic","words":[["طبيعة","tˤaˈbiː.ʕa"],["قلب","qalb"],["كلب","kʰalb"]]},
 "hy":{"name":"Armenian","words":[["խնձոր","χənˈd͡zoɾ"],["դուռ","dur"],["տուն","tun"],["թութ","tʰutʰ"],["ծառ","t͡sɑr"],["աղջիկ","ɑχˈt͡ʃʰik"]]},
+"eu":{"name":"Basque","words":[["zu","su"],["su","s̺u"],["atzo","ˈa.t͡so"],["ikhusi","iˈkʰu.s̺i"],["hürrün","ˈhy.ryn"],["alhaba","alˈha.β̞a"]]},
 "zh":{"name":"Chinese","words":[["xīhóngshì","ɕi˥.xʊŋ˧˥.ʂɻ̩˥˩"],["mā","ma˥"],["má","ma˧˥"],["mǎ","ma˨˩˦"],["mà","ma˥˩"]]},
 "da":{"name":"Danish","words":[["rødgrød","ˈʁøð̞ˌɡ̊ʁøð̞ˀ"],["hun","hun"],["hund","hunˀ"],["læser","ˈlɛː.sɐ"],["læser","ˈlɛːˀ.sɐ"],["tak","tˢɑɡ̊"]]},
 "din":{"name":"Dinka","words":[["cól","cól"],["cǒol","cǒːl"],["còool","còːːl"],["ròoor","ròːːr"],["rö̀oor","rò̤ːːr"],["ròok","ròːk"]]},
@@ -13,6 +14,7 @@ const FeedbackWords={
 "de":{"name":"German","words":[["Apfelstrudel","ˈa.p͡fəlˌʃtʁuː.dəl"],["ich","ɪç"],["Buch","buːx"],["schön","ʃøːn"]]},
 "el":{"name":"Greek","words":[["ψυχολογία","psi.xo.loˈʝi.a"],["θάλασσα","ˈθa.la.sa"],["γάλα","ˈɣa.la"],["χέρι","ˈçe.ɾi"]]},
 "kl":{"name":"Greenlandic","words":[["qajaq","qa.jɑq"],["ataata","a.taː.ta"],["ataataa","a.taː.taː"],["illu","iɬ.ɬu"],["nanoq","na.noq"],["illoqarpoq","iɬ.ɬo.qɑp.poq"]]},
+"gn":{"name":"Guaraní","words":[["tupa","tuˈpa"],["tupã","tũˈpã"],["aguara","a.ɣʷaˈɾa"],["mbarakaja","ᵐba.ɾa.kaˈd͡ʒa"],["yvy","ɨˈʋɨ"],["ñe'ẽ","ɲẽˈʔẽ"]]},
 "hts":{"name":"Hadza","words":[["háq'ákó","ɦá.ŋ̊͡ǃˀá.kó"],["tl'òdzò","t͡ɬʼò.d͡zò"],["xhá'ànò","k͡ǁʰá.ʔà.nò"],["nxá'à","ŋ͡ǁá.ʔà"],["hàdzà","ɦà.d͡zà"]]},
 "haw":{"name":"Hawaiian","words":[["ʻāina","ˈʔaːi̯.na"],["aloha","aˈlo.ha"],["pau","pau̯"],["paʻu","ˈpa.ʔu"],["humuhumunukunukuāpuaʻa","hu.mu.hu.mu.nu.ku.nu.kuˌaː.puˈa.ʔa"]]},
 "hi":{"name":"Hindi","words":[["घोड़ा","ɡʱoː.ɽaː"],["पल","pəl"],["फल","pʰəl"],["बल","bəl"],["भालू","bʱaː.luː"]]},
