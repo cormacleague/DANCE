@@ -757,6 +757,7 @@ Each consonant, vowel, and glide has one oscillator at 2 Hz (*ours*; a cycle las
 | Three consonants that begin a syllable | 150° from each neighbor, strength 10 | *Ours*. With 180° the three have no single best order |
 | First consonant after the vowel | Half a cycle later | Anti-phase coupling |
 | Later consonants after the vowel | When the one before ends, less 15 ms | *Ours*, so that the mouth does not open between them, as in *hand* |
+| In English, a stop, nasal or fricative after the vowel, before another | A stop is held 30 ms longer and the next sound starts 30 ms sooner. A nasal or fricative is held 40 ms longer | *Ours*, from [report 83](https://github.com/cormacleague/DANCE/issues/83): in *strengths* the mouth was open for 50 ms between [k] and [θ]. [t d] before [s z ʃ ʒ θ ð] stay as they were |
 | Second half of a diphthong | Half a cycle later | As in *pie* |
 | Next syllable | 333 ms after a simple vowel, 417 ms after a diphthong, or right after the last consonant | *Ours* |
 | Nose | 50 ms before the closure | As in the [score editor](tract-link.md#postures-as-gestures) |
