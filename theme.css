@@ -1,4 +1,4 @@
-@import url("contrast.css?v=5");
+@import url("contrast.css?v=auto");
 :root {
   color-scheme: light;
   --logo-wall:var(--accent); --logo-tongue:var(--rose,#b5502f); --logo-dot:#c07729;

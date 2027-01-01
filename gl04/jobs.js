@@ -15,7 +15,7 @@ const TractJobs=(()=>{
     if(worker||dead||typeof Worker==='undefined'||!/^https?:$/.test(location.protocol))return;
     try{
       const uses=/\/(airflow|flow|planner|dynamics|geometry|link|run|audio\/engine)\.js/;
-      worker=new Worker('../gl04/worker.js?v=1'); // From the page's folder, and embed/ uses it too.
+      worker=new Worker('../gl04/worker.js?v=auto'); // From the page's folder, and embed/ uses it too.
       worker.onerror=worker.onmessageerror=fail;
       worker.onmessage=({data})=>{const job=busy;busy=null;if(data.id===undefined||!job||data.id!==job.id){fail();return}job.end(data);next()};
       worker.postMessage({scripts:[...document.scripts].map(s=>s.src).filter(s=>uses.test(s))});
