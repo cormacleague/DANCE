@@ -113,6 +113,12 @@ const Demos={
     ['күн','Sun','It means “sun” or “day.” It is a front word, with [k] and a front vowel. Compare *құн*.'],
     ['рахмет','Thanks','It means “thank you.” It came from Arabic, and mixes a back vowel with a front one.'],
     ['Qazaqstan','Kazakhstan','The name of the country, in the Latin letters of 2021. In Cyrillic it is *Қазақстан*.']],
+  pjt:[
+    ['aṉangu','Person','It means “person,” and is what people of this region call themselves. The line under n marks [ɳ], with the tip of the tongue curled back. In [ŋ] the back of the tongue closes instead.'],
+    ['wanka','Awake','It means “awake.” Its [n] is made just behind the teeth. Compare *waṉka* and *wangka*.'],
+    ['waṉka','Spider','It means “spider.” In [ɳ] the tip of the tongue is curled back. Compare *wanka* and *wangka*.'],
+    ['wangka','Talk','It means “talk.” In [ŋ] the back of the tongue closes, and stays shut for the [k]. Compare *wanka* and *waṉka*.'],
+    ['Pitjantjatjara','The language','It is the name of the language. Of two like syllables in the spelling, speakers almost always say one. [c] is made with the flat of the tongue.']],
   quc:[
     ["k'iche'",'The language','It is the name of the language. [kʼ] is an ejective, pushed out by the larynx, and [t͡ʃ] is not. The word ends in a glottal stop.'],
     ["ja'",'Water','It means “water.” The voice turns creaky, and then the glottal stop cuts it off. Without it, *ja* means “house.”'],
