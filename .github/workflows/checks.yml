@@ -85,6 +85,7 @@ jobs:
       - run: node tests/greenlandic.cjs
       - run: node tests/danish.cjs
       - run: node tests/kazakh.cjs
+      - run: node tests/pitjantjatjara.cjs
       - run: node tests/vietnamese.cjs
       - run: node tests/creak.cjs
       - run: node tests/quechua.cjs
@@ -115,6 +116,7 @@ jobs:
       - run: python tests/navigation.py
       - run: python tests/worker.py
       - run: python tests/voices.py
+      - run: python voices/browser.py
       - run: python gl05/browser.py
       - run: python gl06/browser.py
       - run: python gl08/browser.py

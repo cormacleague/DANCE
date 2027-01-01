@@ -32,6 +32,8 @@ const WeWords={
     note:"These tell whether you are included, and whether we are two or more than two.",source:["Wikipedia, Māori language","https://en.wikipedia.org/wiki/M%C4%81ori_language"]},
   moh:{name:'Mohawk',words:[["í:’i","ˈǐː.ʔi"]]},
   nv:{name:'Navajo',words:[["nihí","nɪ̀.hɪ́"]]},
+  pjt:{name:'Pitjantjatjara',words:[["ngali","ˈŋa.li","Two of us"],["nganaṉa","ˈŋa.na.ɳa","Three or more"]],
+    note:"These tell whether we are two or more than two.",source:["Wiktionary, nganaṉa","https://en.wiktionary.org/wiki/ngana%E1%B9%89a"]},
   pl:{name:'Polish',words:[["my","mɨ"]]},
   pt:{name:'Portuguese',words:[["nós","nɔs","Standard"],["a gente","aˈʒẽ.t͡ʃi","Conversation"]],
     note:"*A gente*, literally “the people,” is common in conversation. Its verb is that of “he” or “she.”",source:["Wikipedia, Portuguese personal pronouns","https://en.wikipedia.org/wiki/Portuguese_personal_pronouns"]},
