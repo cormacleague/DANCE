@@ -24,7 +24,7 @@ const WeWords={
   ko:{name:'Korean',words:[["우리","u.ɾi","Plain"],["저희","t͡ɕʌ.ɦi","Humble"]],
     note:"*저희* is humble. It is used when speaking to someone older or of higher status.",source:["Wikipedia, Korean pronouns","https://en.wikipedia.org/wiki/Korean_pronouns"]},
   mi:{name:'Māori',words:[["tātou","ˈtaː.tou̯","All of us, you included"],["mātou","ˈmaː.tou̯","All of us, but not you"],["tāua","ˈtaːu̯.a","You and I"],["māua","ˈmaːu̯.a","Two of us, but not you"]],
-    note:"These tell whether you are included, and whether we are two or more than two.",source:["Bauer 1997, in Wikipedia, Māori language","https://en.wikipedia.org/wiki/M%C4%81ori_language"]},
+    note:"These tell whether you are included, and whether we are two or more than two.",source:["Wikipedia, Māori language","https://en.wikipedia.org/wiki/M%C4%81ori_language"]},
   nv:{name:'Navajo',words:[["nihí","nɪ̀.hɪ́"]]},
   pl:{name:'Polish',words:[["my","mɨ"]]},
   pt:{name:'Portuguese',words:[["nós","nɔs","Standard"],["a gente","aˈʒẽ.t͡ʃi","Conversation"]],

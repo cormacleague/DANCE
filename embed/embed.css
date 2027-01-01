@@ -28,3 +28,5 @@ button[aria-pressed=true],#hear{background:var(--action);border-color:var(--acti
   main{grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr);padding:10px;gap:8px}
   #card{overflow:visible}#tract{height:130px}h1{font-size:16px}
 }
+/* The smallest phones. Fonts differ in width, so there is room to spare for the list. */
+@media(max-width:359px){#tract{height:96px}#note{padding:6px 9px;font-size:12px}#note small{font-size:11px}footer{font-size:11px}main{gap:6px}#card{gap:6px}}
