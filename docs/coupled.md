@@ -1,6 +1,6 @@
 # The coupled voice · prototype `coupled/0`
 
-A third engine, written for DANCE. The name is a working title. It is on no page and is not the default.
+A third engine, written for DANCE. The name is a working title. On the pages it is the third choice of voice, "DANCE beta". It is not the default.
 
 **Status.** Synthetic. No listener has judged it. It contains no code from Pink Trombone or VocalTractLab.
 
@@ -16,7 +16,7 @@ One calculation runs from the lungs to the air outside the lips. Pressure, flow,
 | Friction and heat | Grow with √frequency, as a sum of three branches that can only take energy. Multiplied by 4, fitted to men | [Hanna, Smith & Wolfe 2016](https://doi.org/10.1121/1.4948754) |
 | Walls | 1.5 g/cm² and 800 dyn·s/cm³ (Titze et al. 2014). Their total mass, 0.014 g/cm⁴, equals the 1.4 × 10³ kg/m⁴ measured by Hanna et al. Give from AIR/1 | |
 | Jets | Pressure is lost where the tract widens again, in either direction (Borda and Carnot) | Textbook |
-| Noise | At the teeth, the wall or the lip, with cutoffs and relative strengths of Birkholz. It needs a Reynolds number above 1800. Two overall levels are *ours* | [Birkholz 2014](https://tu-dresden.de/ing/elektrotechnik/ias/stks/ressourcen/dateien/forschung/publikationen/birkholz-2014-issp.pdf?lang=en) |
+| Noise | At the teeth, the wall or the lip, with cutoffs and relative strengths of Birkholz. Strength grows as v³√A, after Stevens. It needs a Reynolds number above 1800. Two overall levels are *ours* | [Birkholz 2014](https://tu-dresden.de/ing/elektrotechnik/ias/stks/ressourcen/dateien/forschung/publikationen/birkholz-2014-issp.pdf?lang=en) |
 | Folds | Two edges that move on a set path, the upper one late. They swing only when the pressure across them allows it. The path is *ours* | After Titze |
 | Windpipe | 19.5 cm in men, 16.0 cm in women. Area and what the lungs absorb are *ours* | [Hanna, Smith & Wolfe 2018](https://doi.org/10.1121/1.5033330) |
 | Lips and nostrils | A resistance beside a mass, 128ρc/9π² and 8ρr/3π | Titze et al. 2014, after Flanagan |
@@ -62,7 +62,7 @@ Titze et al. give Δt ≤ Δz/2c. The male tract sits exactly on it, with cΔt/�
 
 On this grid the limit is wider. Half of each section's air belongs to each of its two flows, so 1/L ≤ 2A/(ρΔz) on both sides of every section, whatever the areas. Without losses, the largest eigenvalue is then at most 8c²/Δz², and the scheme is stable while cΔt/Δz ≤ 1/√2 = 0.71. Losses are solved for the new flow and only take energy.
 
-This covers fixed shapes without the nose. Moving shapes and the joint with the nose were stable in every test, which is not a proof.
+This covers fixed shapes without the nose. The nose was **not** stable at first: its sinuses could gain energy without limit. ChatGPT found this in review. They are now solved together with the nose, and a test checks that sound dies away at five openings, with still and moving shapes, in both voices. Moving shapes can still gain energy from the movement itself, so this is not a proof.
 
 ## Results
 
@@ -91,7 +91,7 @@ This covers fixed shapes without the nose. Moving shapes and the joint with the 
 - The two noise levels and the loss multiplier were set while looking at the results, as the targets allow. Everything else in 5 and 6 follows from the physics.
 - **Click hiss** is an average over 12 noise seeds. With a single seed, the hiss of [ǃ] can cancel part of the pop and miss.
 - **The give of the walls** is that of the space behind the first closure, as in AIR/1. When it was spread over the whole tract, the ejective reached 22 cm H₂O and missed. This change was made after seeing that result.
-- The burst of the ejective is 3 dB above the vowel. That passes, but it may be too strong. No published level was used.
+- The burst of the ejective was 3 dB above the vowel when first scored.
 
 ## Against speakers
 
@@ -99,7 +99,7 @@ Added on 31 December 2026, after the results above. These are not targets. The p
 
 | | Speakers | Model |
 | --- | --- | --- |
-| Strongest frequency of [ǀ], 10 ms at the release | About 6 kHz, Hadza, 4 speakers ([ICPhS 2023, paper 916](https://guarant.cz/icphs2023/916.pdf)) | **700 Hz.** Above 1.5 kHz it is over 30 dB weaker |
+| Strongest frequency of [ǀ], 10 ms at the release | About 6 kHz, Hadza, 4 speakers ([ICPhS 2023, paper 916](https://guarant.cz/icphs2023/916.pdf)) | **700 Hz.** The hiss is strongest near 7 kHz, but 29 dB weaker than the pop |
 | The same for [ǃ] | About 2 kHz | **1000 to 1050 Hz** |
 | The same for [ǁ] | 4 to 5 kHz | **250 to 300 Hz** |
 | Peak pressure of ejectives, three places | 31.3 and 26.1 cm H₂O, two phoneticians ([Solé 2023](https://guarant.cz/icphs2023/391.pdf)) | 19.2, [tʼ] |
@@ -115,6 +115,23 @@ This is not the first model of its kind.
 
 - [Boersma 1995](https://www.fon.hum.uva.nl/paul/papers/boersma_icphs1995.pdf) solved lungs, folds, tract and walls together, and made a bilabial click from **muscle activity**, with no pressure given. It reached −1500 Pa, about −15 cm H₂O. Seven listeners heard a click. His [1998 book](https://www.fon.hum.uva.nl/paul/diss/ch5/) also simulates ejectives and has a section on clicks. We have not read those sections. The model is in Praat.
 - [Moisik & Dediu 2017](https://doi.org/10.1093/jole/lzx004) simulated the muscles and movement of a click in three dimensions, without air pressure or sound.
+
+## On the pages
+
+[audio/own.js](../audio/own.js) fetches the model only when someone chooses it, and runs it in a worker. A pitch of 175 Hz or more gets the female speaker. For a held vowel of 0.9 s, in one browser on one machine:
+
+| | Time | Code to fetch |
+| --- | ---: | ---: |
+| Pink Trombone | 25 ms | 13 kB |
+| DANCE | 290 to 360 ms | 19 kB |
+| VocalTractLab | 400 to 430 ms | 310 kB |
+
+## Changes after the review of #47
+
+- The sinuses, as above.
+- The noise followed v/∛A, a misreading of the formula in Birkholz (2014). It is v³√A. Both levels were fitted again. The ejective burst fell from +3 to −1 dB. In Georgian it is about −11.5 ± 3.1 dB against the vowel that follows (Vicenik 2008, from the review, not read by us), so it is probably still too strong.
+- Targets 5a and 6a are calibration, not prediction. 6d depends on leaving out what is below 1 kHz.
+- Still open: the low pop of clicks, energy from moving shapes, the end of the nose, and the closest vowels.
 
 ## Limits
 

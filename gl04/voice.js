@@ -39,7 +39,7 @@ const TractVoice=(()=>{
   }
   function driven(frames,air,hz,more){
     const {drive}=air,squeeze=drive.squeeze?.slice(),pressed=ejected(frames,air,squeeze);
-    return shapes(frames,hz,{...drive,...(squeeze&&{squeeze}),port:air.flow.port,...more,holds:[...(air.clicks??[]).flatMap(c=>pocket(frames,c)),...pressed]});
+    return shapes(frames,hz,{...drive,...(squeeze&&{squeeze}),port:air.flow.port,...(drive.squeeze&&{raw:drive.squeeze}),...more,holds:[...(air.clicks??[]).flatMap(c=>pocket(frames,c)),...pressed]});
   }
   // A score that has run, as in gl04/run.js. `run.frames` and `run.postures` may also be plain lists (gl04/link.js).
   function moving(run,hz){

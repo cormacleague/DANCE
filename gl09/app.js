@@ -3,7 +3,7 @@ const get=id=>document.getElementById(id);
 const STEP=5; // ms between formant points
 let c=Consonants.find('b'),v=Vowels.find('a'),run,track,time=0,level;
 const sound=soundPanel({
-  lab:'GL09',comparison:voice=>voice==='vtl'?'Vocal folds together':'Voiced, no noise',
+  lab:'GL09',comparison:voice=>voice!=='pt'?'Vocal folds together':'Voiced, no noise',
   note:'Vowel, consonant, vowel · noise and voicing follow estimated air pressure.',
   // The other voice makes its own noise from the airflow, so its comparison keeps the folds together instead.
   voices:(other,hz)=>other?TractVoice.shapes(run.frames,hz):TractVoice.consonant(run,hz),

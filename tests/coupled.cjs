@@ -64,6 +64,11 @@ function say(o,speaker,options){const t=performance.now(),pcm=C.render(C.moving(
   const up=100*mean(rise,x=>x);target('8a',up>8&&up<20,`female resonances ${up.toFixed(1)}% higher`);
   const ac=s=>{C.render(T.held(G.shape(G.neutral),401,C.SPEAKERS[s].hz),{speaker:s});const f=C.render.trace.flow.slice(8000,16000);return Math.max(...f)-Math.min(...f)};
   {const [a,b]=[ac('male'),ac('female')];target('8b',b<a,`alternating flow ${a|0} and ${b|0} ml/s`)}
+  // With nothing to feed it, sound must die away, whatever the opening to the nose. It once grew without limit (review of #47).
+  for(const s of ['male','female'])for(const port of [0,1,10,100,300])for(const lo of [300,30]){
+    const areas=Array.from({length:401},(_,t)=>Array(44).fill(t%2?lo:300)),y=C.render({areas,port:areas.map(()=>port),walls:areas[0].map((_,i)=>2+4*i),hz:135},{impulse:true,noise:false,speaker:s});
+    assert(db(y,370,390)<db(y,0,10)-100,`${s}, opening ${port}: the sound does not die away`);
+  }
   const x=T.held(G.shape(G.neutral),201,135);assert.deepEqual(C.render(x),C.render(x),'the same input gives the same sound');
   target('9',spent/length<.5,`takes ${(spent/length).toFixed(2)} of the length of the sound`);
   for(const bad of [{...x,hz:20},{...x,areas:[x.areas[0]]},{...x,port:[1]}])assert.throws(()=>C.render(bad),RangeError);

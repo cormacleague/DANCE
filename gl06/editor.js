@@ -25,7 +25,7 @@ const View=(()=>{
   document.querySelector('.voices').disabled=!canSound;
   // The samples, or a promise of them in the second voice.
   function samples(){
-    if(voice.now()==='vtl')return VtlAudio.sing(TractVoice.gaps(rows.map(r=>shape(r).gap),MotionBridge.walls,MotionBridge.areaAt,135));
+    if(voice.now()!=='pt')return VoiceSwitch.sing(voice.now(),TractVoice.gaps(rows.map(r=>shape(r).gap),MotionBridge.walls,MotionBridge.areaAt,135));
     return pcm??=DanceAudio.render(rows.map(r=>shape(r).areas),135);
   }
   function buttons(){
@@ -228,7 +228,7 @@ const View=(()=>{
     finally{e.target.value=''}
   };
   $('wav').onclick=async()=>{
-    const name=voice.now()==='vtl'?'score-VTL.wav':'score.wav';
+    const name={vtl:'score-VTL.wav',own:'score-own.wav'}[voice.now()]??'score.wav';
     try{download(name,DanceAudio.wav(await samples()),'audio/wav')}catch{message('This sound could not be made.')}
   };
   $('csv').onclick=()=>{

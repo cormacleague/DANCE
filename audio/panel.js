@@ -2,8 +2,8 @@
 // The labs use the same offline samples for playback and export.
 // `melody` gives the pitch of each frame in semitones from the chosen frequency, or nothing for a flat voice.
 // `render(other, hz)` can give the samples instead, at once or later. `ready(other)` can ask playback to wait for an edit.
-// `voices(other, hz)` gives what the second voice needs (gl04/voice.js), and its presence offers the choice between the two.
-// With `voices: true`, `render` gets the voice as its third argument and makes both. `comparison` gets the voice too.
+// `voices(other, hz)` gives what the other voices need (gl04/voice.js), and its presence offers the choice.
+// With `voices: true`, `render` gets the voice as its third argument and makes them all. `comparison` gets the voice too.
 function soundPanel({lab,comparison,frames,flow,melody,seek,prepare,note,render,ready,voices}){
   const panel=document.getElementById('sound');
   panel.innerHTML=`<div class="soundrow"><b>Listen</b>
@@ -12,12 +12,12 @@ function soundPanel({lab,comparison,frames,flow,melody,seek,prepare,note,render,
     <label for="pitch">F0</label><select id="pitch" aria-label="Source frequency">
     <option value="100">100 Hz</option><option selected value="135">135 Hz</option><option value="200">200 Hz</option></select>
     <button type="button" id="wav">↓ Trial WAV</button></div>
-    <small>${note} <a href="https://github.com/cormacleague/DANCE/blob/main/docs/synthesis.md">Pink Trombone adaptation</a> · © 2017 Neil Thapen${voices?' · <a href="https://github.com/cormacleague/DANCE/blob/main/docs/vocaltractlab.md">VocalTractLab core</a> · © 2020 Peter Birkholz':''}</small>
+    <small>${note} <a href="https://github.com/cormacleague/DANCE/blob/main/docs/synthesis.md">Pink Trombone adaptation</a> · © 2017 Neil Thapen${voices?' · <a href="https://github.com/cormacleague/DANCE/blob/main/docs/vocaltractlab.md">VocalTractLab core</a> · © 2020 Peter Birkholz · <a href="https://github.com/cormacleague/DANCE/blob/main/docs/coupled.md">DANCE’s own voice, a beta</a>':''}</small>
     <span id="soundStatus" role="status"></span>`;
   const get=id=>panel.querySelector('#'+id),other=()=>typeof comparison==='function'?comparison(choice.now()):comparison;
   const play=get('hear'),compare=get('compare'),pitch=get('pitch'),status=get('soundStatus');
   // The name of the first voice in saved files is older than the choice.
-  const names={pt:'PT-oral/1',...(voices&&{vtl:VtlAudio.MODEL})};
+  const names={pt:'PT-oral/1',...(voices&&{vtl:VtlAudio.MODEL,own:OwnVoice.MODEL})};
   const choice=voices?VoiceSwitch.wire(panel,()=>{stop();if(typeof Motion!=='undefined')Motion.revoice()}):{now:()=>'pt',set(){}};
   let context,source,raf,token=0,asked=0;
   // `edited` says that the score changed under a request to play, which then plays the change.
@@ -31,7 +31,7 @@ function soundPanel({lab,comparison,frames,flow,melody,seek,prepare,note,render,
   }
   const wake=()=>{try{context??=new (window.AudioContext||window.webkitAudioContext)();return context.resume()}catch{}};
   function samples(other){
-    if(choice.now()==='vtl'&&voices!==true)return VtlAudio.sing(voices(other,+pitch.value));
+    if(choice.now()!=='pt'&&voices!==true)return VoiceSwitch.sing(choice.now(),voices(other,+pitch.value));
     if(render)return render(other,+pitch.value,choice.now());
     const tune=melody?.(other),hz=+pitch.value;return DanceAudio.render(frames(other),tune?tune.map(st=>hz*2**(st/12)):hz,flow?.(other));
   }
@@ -98,7 +98,7 @@ function soundPanel({lab,comparison,frames,flow,melody,seek,prepare,note,render,
       let pcm=samples(false);if(pcm instanceof Promise)pcm=await pcm;
       const bytes=DanceAudio.wav(pcm);
       const a=document.createElement('a');
-      a.download='DANCE-'+lab+(by==='vtl'?'-VTL-':'-')+hz+'Hz.wav';
+      a.download='DANCE-'+lab+({vtl:'-VTL-',own:'-own-'}[by]??'-')+hz+'Hz.wav';
       a.href=URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}));
       a.click();
       setTimeout(()=>URL.revokeObjectURL(a.href),5000);
