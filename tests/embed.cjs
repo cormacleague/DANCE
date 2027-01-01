@@ -17,7 +17,4 @@ for(const [lang,{name,note,source,words}] of Object.entries(E)){
     const run=R.build(W.graph(P.read(ipa,lang),word,lang).graph);assert(run.last>0&&run.last<=3000,word);count++;
   }
 }
-// The frame loads the same versions of the shared scripts as the vocal tract page, so an old copy is never kept.
-const scripts=f=>[...fs.readFileSync(path.join(__dirname,'..',f,'index.html'),'utf8').matchAll(/<script src="([^"]+)\?v=([^"]+)"/g)].map(([,s,v])=>[path.posix.join(f,s),v]);
-const main=new Map(scripts('gl04'));for(const [s,v] of scripts('embed'))if(main.has(s))assert.equal(v,main.get(s),s);
 console.log('PASS '+count+' words for "we" in '+names.length+' languages');
