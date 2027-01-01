@@ -18,16 +18,17 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 
 server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=ROOT))
 threading.Thread(target=server.serve_forever, daemon=True).start()
-# Note every sound that reaches an audio buffer, and every one that the other voice makes.
+# Note every sound that reaches an audio buffer, and every one that the other voices make.
 SPY = '''() => {window.heard = []; window.made = []; const o = AudioBuffer.prototype.copyToChannel, p = HTMLMediaElement.prototype.play;
   AudioBuffer.prototype.copyToChannel = function (a, ...r) {heard.push([a.length, Math.max(...a.map(Math.abs))]); return o.call(this, a, ...r)};
   HTMLMediaElement.prototype.play = function () {heard.push([this.src, 1]); return p.call(this)};
-  for (const V of [VtlAudio, PavaneVoice]) {const s = V.sing; V.sing = x => {made.push(x); return s(x)}}}'''
+  for (const V of [VtlAudio, PavaneVoice]) {const s = V.sing; V.sing = (x, base) => {made.push(x); return s(x, base)}}}'''
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
     for name, v in [(n, v) for n in PAGES for v in ('vtl', 'pavane')]:
         page = browser.new_page(viewport={'width': 1280, 'height': 800})
+        page.set_default_timeout(20000)
         errors, asked = [], []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.on('request', lambda r: asked.append(r.url))
@@ -38,8 +39,11 @@ with sync_playwright() as pw:
             page.click('#hear')
         host, play = page.locator('[data-voice]'), '#play' if name in ('gl05', 'gl06') else '#hear'
         page.wait_for_function("!/orking/.test(document.getElementById('status')?.textContent)")
+        # PAVANE is first in the list, and Pink Trombone is the default. No voice is fetched before it plays.
+        assert page.locator('.voices input').evaluate_all('a => a.map(x => x.value)') == ['pavane', 'pt', 'vtl'], name
         expect(host).to_have_attribute('data-voice', 'pt')
-        assert not any('vtl/core.js' in u or 'vtl/worker.js' in u or 'audio/pavane.js' in u or 'pavane-worker' in u for u in asked), name + ' fetched the second voice early'
+        assert page.locator('.voices [value=pt]').is_checked()
+        assert not any('vtl/core.js' in u or 'vtl/worker.js' in u or 'audio/pavane.js' in u or 'pavane-worker' in u for u in asked), name + ' fetched a voice early'
         page.evaluate(SPY)
         # The switch changes the color of Play, and the other voice reaches the speakers.
         before = page.evaluate(f"getComputedStyle(document.querySelector('{play}')).backgroundColor")
@@ -52,9 +56,9 @@ with sync_playwright() as pw:
         assert page.evaluate('heard[0][1] > .03'), (name, v)
         assert not page.evaluate("typeof VtlCore !== 'undefined'"), name + ' did the work itself'
         if play == '#hear' and v == 'pavane':
-            assert page.locator('#pitch option').all_text_contents() == ['Low · 135 Hz', 'High · 216 Hz'], name
+            assert page.locator('#pitch option').all_text_contents() == ['100 Hz', '135 Hz', '200 Hz'], name
             page.evaluate('() => {made.length = 0; heard.length = 0}')
-            page.select_option('#pitch', '216')
+            page.select_option('#pitch', '200')
             page.click(play)
             page.wait_for_function('heard.length && made.length', timeout=20000)
             page.click('.voices label:has([value=pt])')
@@ -122,5 +126,42 @@ with sync_playwright() as pw:
         expect(page.locator('#scopeStatus')).to_have_text('')
         assert not errors, (name, errors)
         page.close()
+
+    # A picked voice holds on the next page and after a reload. A reset keeps it, and a file does not change it.
+    home = f'http://127.0.0.1:{server.server_port}/'
+    context = browser.new_context()
+    page = context.new_page()
+    page.goto(home + 'gl04/index.html')
+    page.click('.voices label:has([value=vtl])')
+    for name in PAGES:
+        page.goto(home + name + '/index.html')
+        if name == 'charts':
+            page.click('[data-sound="cs"]')
+        expect(page.locator('[data-voice]')).to_have_attribute('data-voice', 'vtl')
+        assert page.locator('.voices [value=vtl]').is_checked(), name
+    page.goto(home + 'gl04/index.html')
+    page.evaluate('() => sound.restore({engine: "PT-oral/1", hz: 200})')
+    expect(page.locator('#sound')).to_have_attribute('data-voice', 'pt')
+    page.evaluate('() => sound.restore()')
+    expect(page.locator('#sound')).to_have_attribute('data-voice', 'vtl')
+    page.evaluate("localStorage.setItem('dance-voice', 'nobody')")
+    page.reload()
+    expect(page.locator('#sound')).to_have_attribute('data-voice', 'pt')
+    # PAVANE has a voice for each pitch. A tune does not change it, even one that is high on average.
+    page.goto(home + 'gl04/index.html')
+    page.evaluate('''() => {window.singers = []; const p = Worker.prototype.postMessage; Worker.prototype.postMessage = function (m, ...r) {if (m.speaker) singers.push(m.speaker); return p.call(this, m, ...r)}}''')
+    page.evaluate('''async () => {const x = hz => TractVoice.held(Geometry.shape(Geometry.neutral), 201, hz);
+      for (const hz of [100, 135, 200]) await VoiceSwitch.sing('pavane', x(hz), hz);
+      for (const hz of [100, 135, 200]) await VoiceSwitch.sing('pavane', x(Array(201).fill(hz * 1.3)), hz)}''')
+    assert page.evaluate('singers') == ['low', 'middle', 'high'] * 2, page.evaluate('singers')
+    # PAVANE also sings where its worker is missing, and where the page is opened from a folder.
+    context.route('**/pavane-worker.js*', lambda r: r.abort())
+    for url in (home + 'gl04/index.html', (ROOT / 'gl04/index.html').as_uri()):
+        page.goto(url)
+        page.evaluate(SPY)
+        page.click('.voices label:has([value=pavane])')
+        page.click('#hear')
+        page.wait_for_function('heard.length && made.length', timeout=20000)
+        assert page.evaluate("heard[0][1] > .03 && typeof PavaneModel !== 'undefined'"), url
     browser.close()
 print('PASS the three voices on ' + ', '.join(PAGES) + ' and in the movement viewer')

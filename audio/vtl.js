@@ -1,5 +1,5 @@
 'use strict';
-// The second voice: DANCE's areas through the acoustic core of VocalTractLab (vtl/core.js).
+// The VocalTractLab voice: DANCE's areas through the acoustic core of VocalTractLab (vtl/core.js).
 // How DANCE's numbers become its settings, and what is ours: docs/vocaltractlab.md
 const VtlAudio=(()=>{
   const node=typeof module!=='undefined';
@@ -71,11 +71,11 @@ const VtlAudio=(()=>{
     return (i-.5+u)*DX/10;
   }
   // The core is fetched only when someone chooses this voice.
-  let core;const CORE='../vtl/core.js',here=node?null:typeof document==='undefined'?self.location.href:document.currentScript.src;
+  let core;const here=node?null:typeof document==='undefined'?self.location.href:document.currentScript.src;
   async function fetchCore(){
-    if(node)return require(CORE);
+    if(node)return require('../vtl/core.js');
     if(typeof VtlCore==='undefined'){
-      const url=new URL(CORE+'?v=1',here).href;
+      const url=new URL('../vtl/core.js?v=auto',here).href;
       if(typeof document==='undefined')importScripts(url);
       else await new Promise((yes,no)=>{const s=document.createElement('script');s.src=url;s.onload=yes;s.onerror=()=>{s.remove();no(Error('This voice could not be loaded'))};document.head.append(s)});
     }
@@ -111,7 +111,7 @@ const VtlAudio=(()=>{
   }
   function send(x){
     if(!worker&&!lost&&typeof Worker!=='undefined'&&typeof location!=='undefined'&&/^https?:$/.test(location.protocol))try{
-      worker=new Worker(new URL('../vtl/worker.js?v=3',here));
+      worker=new Worker(new URL('../vtl/worker.js?v=auto',here));
       worker.onmessage=({data:{id,pcm,error}})=>{const job=asked.get(id);if(!job)return;asked.delete(id);if(pcm)job.yes(pcm);else job.no(Error(error))};
       worker.onerror=worker.onmessageerror=()=>{lost=true;worker.terminate();worker=null;for(const job of asked.values())render(job.x).then(job.yes,job.no);asked.clear()};
     }catch{lost=true}

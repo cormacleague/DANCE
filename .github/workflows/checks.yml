@@ -21,6 +21,8 @@ jobs:
       - run: python gl01/check.py
       - run: node gl02/check.cjs
       - run: node brand/make.cjs --check
+      - run: node publish/site.cjs --check
+      - run: node tests/publish.cjs
       - run: node tests/themes.cjs
       - run: node tests/models.cjs
       - run: node tests/acoustics.cjs
@@ -97,6 +99,7 @@ jobs:
       - run: node tests/sources.cjs
       - run: node tests/prosody.cjs
       - run: node tests/mixes.cjs
+      - run: node tests/east.cjs
   pages:
     runs-on: ubuntu-latest
     timeout-minutes: 15

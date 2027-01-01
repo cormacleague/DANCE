@@ -55,7 +55,7 @@ const Motion=(()=>{
   const $=id=>root.getElementById(id),panel=root.querySelector('details');
   // Page styles stop at the shadow root, so the high-contrast rules are loaded again here.
   const strong=()=>panel.classList.toggle('contrast',!!document.documentElement.dataset.theme?.startsWith('contrast'));
-  root.prepend(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'../contrast.css?v=5'}));strong();
+  root.prepend(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'../contrast.css?v=auto'}));strong();
   window.addEventListener('dance-theme',()=>{strong();if(d&&panel.open){if(!$('heat').hidden)heatmap();if(solid())spatial()}});
   // An embedded viewer starts closed and follows the page's own playback controls.
   if(host.hasAttribute('data-closed'))panel.open=false;

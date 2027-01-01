@@ -59,6 +59,12 @@ const WordPlan=(()=>{
   // Tones in semitones from 158 Hz, the level tone of that man, in the form of SIAMESE.
   const HANOI={3:[0,[0,1]],21:[-2.3,[-1.5,.45],[-4.2,1]],34:[-2,[-1.9,.64],[5.4,1]],31:[-2.4,[-3,.3],[-7.6,1]],'4ˀ5':[1.9,[0,.5],[8.2,1]],'32ˀ':[-1.2,[-.8,.5],[-2,1]],45:[1.2,[2.4,.2],[7.8,.7],[5.4,1]],32:[-1.6,[-2,.4],[-4.6,1]]};
   const WEAK={target:-1,omega:9}; // A syllable without tone drifts to the middle (Chen & Xu 2006). Its slowness is ours.
+  // A Chinese tone in a phrase. `move` is what its high parts and its low parts gain, in semitones, with all levels between them in proportion.
+  const moved=(levels,move)=>{
+    const [ready,...targets]=levels?.length?toneOf(levels):[0,[WEAK.target,1]],top=TONES[5][0]+.3,low=TONES[21][1][0];if(!move)return [ready,...targets];
+    const to=t=>t+move[1]+(move[0]-move[1])*Math.max(0,Math.min(1,(t-low)/(top-low)));
+    return [to(ready),...targets.map(([t,share])=>[to(t),share])];
+  };
   // Korean phrases start low, or high after a tense or breathy consonant, s or h, then rise and fall at the end (Jun 2014).
   // Low and high are 4 semitones apart, as after Seoul stops (Choi et al. 2020). The rest is ours.
   const SEOUL={low:-2,high:2,top:3.5,end:-5};
@@ -288,7 +294,7 @@ const WordPlan=(()=>{
   // by about as much (Seara 2000). Not before a nasal consonant, where the vowel only takes on its nasality (Moraes & Wetzels 1992, in Seara).
   const WIDE=135, BRIEF=.8; // Affricates keep their length, or they would not close (ours).
   // `lang` sets the target of b d ɡ: Spanish ones aim just past contact.
-  // `phrase` sets the pitch and length of every syllable of a phrase, from text/phrase.js: {pace, slow, stretch, tones, ready, longest}.
+  // `phrase` sets the pitch and length of every syllable of a phrase, from text/phrase.js: {pace, slow, stretch, tones, ready, longest, quick, range}, where `quick` speeds up the pitch and `range` moves Chinese tones instead of `tones`.
   // Without it a word is planned as one said alone.
   function graph(syllables,title='word',lang='en',{phrase=null}={}){
     // A nasal that is its own syllable is held in the posture of the vowel after it, or before it.
@@ -434,7 +440,7 @@ const WordPlan=(()=>{
     if(lang==='kl'&&!phrase)lastBeats();
     if(lang==='kk'&&!phrase)sink();
     if(lang==='pjt'&&!phrase)edge();
-    if(phrase)tune();else if(MELODY[lang]&&!(lang==='xh'&&syllables.some(y=>y.tone)))melody();
+    if(phrase){if(!phrase.range)tune()}else if(MELODY[lang]&&!(lang==='xh'&&syllables.some(y=>y.tone)))melody();
     // Navajo. A new pitch target starts with each syllable whose tone differs from the one before. A long vowel can hold two. The second
     // starts early in the vowel, because pitch takes over 100 ms to get there (ours).
     if(LEVELS[lang]&&(lang!=='xh'||syllables.some(y=>y.tone))){const own=LEVELS[lang];let now='';syllables.forEach((y,k)=>{
@@ -553,6 +559,7 @@ const WordPlan=(()=>{
         m+=gone;
       });
       if(held)throw RangeError('In Japanese only a nasal or a long consonant can close a syllable');
+      if(phrase)return; // A phrase sets its own pitch.
       // Pitch rises with the second beat, or with the first if it falls right after it or if the first syllable fills two beats.
       const fall=syllables.findIndex(y=>y.drop),early=fall===0||syllables[0].long||syllables[0].coda.length||!V1[1],from=V1[early?0:1];
       const late=LATE*DEG,up=add('T1','H','tone',from.at+late,[],0);up.syllable=from.syllable;couple(from,up,late,STRONG,early?'Pitch rises with the first beat':'Pitch rises with the second beat');
@@ -754,17 +761,18 @@ const WordPlan=(()=>{
     });
     const root=n=>nodes.find(v=>v.id==='V'+(n.syllable+1));
     const tones=nodes.filter(n=>n.role==='tone').sort((a,b)=>when.get(a)-when.get(b));
+    // Chinese and Japanese pitch in a phrase moves faster by as much as the syllables are shorter, so that they keep their shape (ours).
     tones.forEach((n,i)=>{
       const from=when.get(n),to=tones[i+1]?when.get(tones[i+1]):total;
       n.long=to-from;
       if(n.levels){
         // A tone with two targets is two gestures of one clock. Its length is what sounds, so the last one runs on.
-        const heard=Math.min(to,lastEnd)-from,[,...targets]=n.own??(n.levels.length?toneOf(n.levels):[0,[WEAK.target,1]]);let on=0;
-        n.gestures=targets.map(([target,share],j)=>{const off=j===targets.length-1?to-from:share*(n.own?root(n).done+root(n).heard:heard),g={...single('pitch'+(i+1)+'_'+(j+1),'PITCH',target,on,off),omega:n.levels.length?L.PITCH.omega:WEAK.omega};on=off;return g});
-      }else n.gestures=[{...single('pitch'+(i+1)+'_'+n.sound.replace(/\W/g,''),'PITCH',n.target,0,to-from),omega:L.PITCH.omega}];
+        const heard=Math.min(to,lastEnd)-from,[,...targets]=n.own??moved(n.levels,phrase?.range?.[n.syllable]);let on=0;
+        n.gestures=targets.map(([target,share],j)=>{const off=j===targets.length-1?to-from:share*(n.own?root(n).done+root(n).heard:heard),g={...single('pitch'+(i+1)+'_'+(j+1),'PITCH',target,on,off),omega:(n.levels.length?L.PITCH.omega:WEAK.omega)*(phrase?.quick??1)};on=off;return g});
+      }else n.gestures=[{...single('pitch'+(i+1)+'_'+n.sound.replace(/\W/g,''),'PITCH',n.target,0,to-from),omega:L.PITCH.omega*(phrase?.quick??1)}];
       // Speakers set their pitch before they start (ours). This gesture belongs to the clock that starts first.
       if(!i&&(blocky||n.own||n.ready!=null)){
-        const early=[...when].reduce((a,b)=>b[1]<a[1]?b:a)[0],ready=n.own?n.own[0]:n.levels?n.levels.length?toneOf(n.levels)[0]:WEAK.target:n.ready;
+        const early=[...when].reduce((a,b)=>b[1]<a[1]?b:a)[0],ready=n.own?n.own[0]:n.levels?n.levels.length?moved(n.levels,phrase?.range?.[n.syllable])[0]:WEAK.target:n.ready;
         early.gestures=[...early.gestures,{...single('pitch0_ready','PITCH',ready,0,Math.max(60,from-when.get(early))),omega:40}];
       }
     });
@@ -788,6 +796,6 @@ const WordPlan=(()=>{
     return {graph:out,starts:begins.map(t=>LEAD+real(t)),nodes:nodes.map(n=>({id:n.id,sound:lang==='da'?DAN.says[n.sound]??n.sound:n.sound,role:n.role,syllable:n.syllable,stress:timed?!!syllables[n.syllable]?.stress:!weak(syllables[n.syllable]??{stress:1}),on:LEAD+real(when.get(n)),long:real(when.get(n)+n.long)-real(when.get(n))})),
       rules:edges.map((e,i)=>({...e,settled_deg:settled.couplings[i].settled_deg}))};
   }
-  return {SIAM,SIAMESE,MODEL,MELODY,TIMED,VOTS,TONES,DINE,LEVELS,toneOf,RHYME,PUFF,SEOUL,HZ,QUICK,RATE,LEAD,BEAT,HIGH,FLAT,LOW,vowelFor,lasts,voiceless,graph};
+  return {SIAM,SIAMESE,MODEL,MELODY,TIMED,VOTS,TONES,DINE,LEVELS,toneOf,moved,RHYME,PUFF,SEOUL,HZ,QUICK,RATE,LEAD,BEAT,LATE,HIGH,FLAT,LOW,vowelFor,lasts,voiceless,graph};
 })();
 if(typeof module!=='undefined')module.exports=WordPlan;

@@ -1,8 +1,8 @@
 # PAVANE · Pressure, Airflow, Voice And Noise Engine
 
-DANCE's own sound engine, a prototype (`PAVANE/0`). A pavane is a slow court dance of the Renaissance. Until 31 December 2026 it was called "the coupled voice". On the pages it is the third choice of voice, "PAVANE beta". It is not the default.
+DANCE's own sound engine, a prototype (`PAVANE/0`). A pavane is a slow court dance of the Renaissance. Until 31 December 2026 it was called "the coupled voice". On the pages it is "PAVANE in development". It is first in the list. The default is Pink Trombone, for now, because it is faster.
 
-**Status.** Synthetic. No listener has judged it. It contains no code from Pink Trombone or VocalTractLab.
+**Status.** Synthetic. No listening test has judged it. It contains no code from Pink Trombone or VocalTractLab.
 
     node tests/pavane.cjs
 
@@ -24,9 +24,11 @@ One calculation runs from the lungs to the air outside the lips. Pressure, flow,
 
 For an ejective, the score gives a change of volume, and the pressure follows. **For a click, the score gives a pressure**, and the pocket is enlarged by the volume that would reach it if sealed. So the pressure in the pocket is largely built in. Only the release follows from the physics: the pop, the air that rushes in and its hiss. The pressure asked for starts from −120 cm H₂O, which is DANCE's own choice ([consonants](consonants.md)), not a measurement.
 
-## Two voices, low and high
+## Three voices: low, middle and high
 
 The low voice uses measurements of men, and the high one of women. In the results, "male" and "female" are these two. They are prototypes, not people, and not the range of either sex.
+
+The **middle** voice lies halfway. Each size below is the geometric mean of the other two, so the folds are 1.26 cm long. It is measured from no one and is not an average person. The targets are for the low and high voices, which have data behind them.
 
 | | Low | High | Why |
 | --- | ---: | ---: | --- |
@@ -78,7 +80,7 @@ This covers fixed shapes without the nose. The nose was **not** stable at first:
 | 6 Clicks | Met. The pressure, −88 to −99 cm H₂O, is largely built in and is weak evidence. **The sound does not match speakers**, see below |
 | 7 Losses in women | **Missed.** 41 Hz for the first resonance against 70 ± 25. The other two are met |
 | 8 Two speakers | Met. Resonances 9% higher. Alternating flow 281 and 226 ml/s |
-| Speed | About a third of the length of the sound on one machine, once the code is warm. The first sound takes about as long as it lasts |
+| Speed | In Chrome, about half the length of the sound on one machine, and up to three quarters for the first one. In Node, which the test uses, 0.57 to 0.62, so the target of half is **missed** there. Before the fix for Chrome it was about 0.4 in Node |
 
 **Why they miss.**
 
@@ -118,7 +120,7 @@ This is not the first model of its kind.
 
 ## On the pages
 
-[audio/pavane-voice.js](../audio/pavane-voice.js) fetches the model only when someone chooses it, and runs it in a worker. The menu of pitches becomes Low (135 Hz) and High (216 Hz). For a held vowel of 0.9 s, in one browser on one machine:
+[audio/pavane-voice.js](../audio/pavane-voice.js) fetches the model when it first plays, and runs it in a worker. A page opened from a folder has no worker, so it stands still meanwhile. The voice that someone picks is remembered in the browser (`dance-voice`), and the other pages start with it. A saved file brings its own voice without changing that. The [page for blogs](embedding.md) still uses Pink Trombone only. The menu of pitches is that of the other voices. Each has its own voice: low at 100 Hz, middle at 135 and high at 200. The pitch chosen decides, not the tune of the word. In the other engines the menu changes only the pitch. For a held vowel of 0.9 s, in one browser on one machine:
 
 | | Time | Code to fetch |
 | --- | ---: | ---: |
@@ -129,6 +131,7 @@ This is not the first model of its kind.
 ## Changes after the review of #47
 
 - The sinuses, as above.
+- **Speed in Chrome.** With a pitch that moves, a word could take 5 to 10 seconds, because the browser got stuck in slow code. The work for one sample is now a function of its own, and the same words take about a second or less. Every sample is the same as before.
 - The noise followed v/∛A, a misreading of the formula in Birkholz (2014). It is v³√A. Both levels were fitted again. The ejective burst fell from +3 to −1 dB. In Georgian it is about −11.5 ± 3.1 dB against the vowel that follows (Vicenik 2008, from the review, not read by us), so it is probably still too strong.
 - Targets 5a and 6a are calibration, not prediction. 6d depends on leaving out what is below 1 kHz.
 - Nasal pops. When the lips shut, the model cut off air that was still moving. Now the flow falls as the passage narrows, because momentum is kept. In "mama", the click at the second closure fell from about 100 to 9 times the sound around it, and "nana" and "man" have none left. Widening is left alone. With it, a tract that changes wildly every ms died away more slowly.

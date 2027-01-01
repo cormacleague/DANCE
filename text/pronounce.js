@@ -1499,6 +1499,37 @@ const Pronounce=(()=>{
     const all=japanese(w),known=dictionary&&all.length>1?falls(w,dictionary).flatMap(f=>{const x=withFall(w,f);return x?japanese(x).slice(0,1):[]}):[];
     return [...new Set([...known,...all])].map(ipa=>({ipa,label:'',known:known.includes(ipa)}));
   }
+  // A word with the particles that lean on it, such as 妹が, as one IPA. Its fall is that of the word. Without a known fall it stays level.
+  const PARTICLES={が:'が',を:'お',は:'わ',に:'に',で:'で',と:'と',も:'も',の:'の',へ:'え',や:'や',か:'か',ね:'ね',よ:'よ',から:'から',まで:'まで',より:'より',には:'にわ',では:'でわ',とは:'とわ',です:'です'};
+  // Particles typed as words of their own join the word before.
+  const joinParticles=words=>words.reduce((all,w)=>{
+    const latin=/^(ga|w?o|[wh]a|ni|de|to|mo|no|h?e|ka|ne|yo|ya|kara|made|yori|desu)$/i.test(w);
+    if(all.length&&(latin||PARTICLES[w]))all.push(all.pop()+(latin?'-':'')+w);else all.push(w);return all},[]);
+  function japanesePhrase(word,dictionary){
+    const w=word.normalize('NFKC').normalize('NFC'),marked=/[\\'’↓]/.test(w);
+    // The first reading of a word, as kana with its fall, or null.
+    const known=x=>{
+      if(!dictionary)return null;const all=hiragana(x);
+      if(/\p{Script=Han}|[々〆ヶ]/u.test(x)){const r=readings(all,dictionary)[0];return r?withFall(r.reading,r.falls[0]):null}
+      // Kana can stand for several words, so one without a fall comes first, the most common kind.
+      const f=falls(all,dictionary);return f.length?withFall(all,f.includes(0)?0:f[0]):null;
+    };
+    // In Latin letters a hyphen sets the particle apart, as in hon-o.
+    const [head,...rest]=w.split('-');
+    if(rest.length){const x=/[a-z]/i.test(head)?kanaOf(head):hiragana(head),tail=rest.map(t=>{const k=/[a-z]/i.test(t)?kanaOf(t):hiragana(t);return PARTICLES[k]??k}).join('');return japanese((!marked&&known(x)||x)+tail)[0]}
+    if(/[a-z]/i.test(w)&&!marked){const x=kanaOf(w);return japanese(known(x)??x)[0]}
+    if(!marked){
+      // は and へ at the end are nearly always particles, said wa and e, also in こんにちは.
+      const whole=/..[はへ]$/u.test(w)&&known(w.slice(0,-1))?null:known(w);if(whole)return japanese(whole)[0];
+      for(const n of [2,1]){
+        const tail=PARTICLES[w.slice(-n)],stem=w.length>n&&tail&&known(w.slice(0,-n));
+        if(stem)return japanese(stem+(tail==='です'&&!stem.includes(DROP)?'で'+DROP+'す':tail))[0];
+      }
+    }
+    if(/\p{Script=Han}/u.test(w)){if(!dictionary)fail('The Japanese dictionary did not load. Type the sentence in kana');fail('“'+word+'” is not in the Japanese dictionary. Put a space after each particle, or type it in kana')}
+    const kana=hiragana(/[a-z]/i.test(w)?kanaOf(w):w);
+    return japanese(kana.length>1?kana.replace(/は$/,'わ').replace(/へ$/,'え'):kana)[0];
+  }
   function japanese(word){
     const w=[...word.normalize('NFKC').normalize('NFC')].map(c=>c>='ァ'&&c<='ヶ'?String.fromCharCode(c.charCodeAt(0)-0x60):/[\\'’↓]/.test(c)?DROP:c);
     if(w.some(c=>/\p{Script=Han}/u.test(c)))fail('Type Japanese in kana. Kanji need the dictionary');
@@ -1622,6 +1653,12 @@ const Pronounce=(()=>{
     }
     const seen=new Set();
     return list.flatMap(r=>chinese(shifted(w,r),true).flatMap(ipa=>seen.has(ipa)?[]:(seen.add(ipa),[{ipa,label:'',joined}])));
+  }
+  // A run of characters as the longest words of the dictionary, from the left.
+  function chineseWords(text,dictionary){
+    const all=[...text],out=[];if(!all.every(c=>/\p{Script=Han}/u.test(c)))return [text];
+    for(let i=0;i<all.length;){let n=all.length-i;while(n>1&&!characters(all.slice(i,i+n).join(''),dictionary))n--;out.push(all.slice(i,i+n).join(''));i+=n}
+    return out;
   }
   // `weak` allows a word without any tone, such as the particle 吗.
   function chinese(word,weak=false){
@@ -1965,6 +2002,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {hadza,pitjantjatjara,kazakh,danish,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

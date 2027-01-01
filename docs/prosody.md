@@ -1,6 +1,6 @@
 # Prosody Studio
 
-GL-10. How speakers group words into phrases and put one word in focus, in Korean, French, English, and Spanish. The words of one language can take the prosody of another. It also has a demonstration of speech rhythm. Code: `text/phrase.js` (PHRASE/2), `gl10/rhythm.js` (RHYTHM/1), `gl10/`.
+GL-10. How speakers group words into phrases and put one word in focus, in Korean, French, English, Spanish, Japanese, and Chinese. The words of one language can take the prosody of another, except where pitch is part of the word. It also has a demonstration of speech rhythm. Code: `text/phrase.js` (PHRASE/3), `gl10/rhythm.js` (RHYTHM/1), `gl10/`.
 
 **Status.** The lengths and the size of focus were set from published studies, so they match those studies by construction. Tests check the arithmetic. Nothing here has been compared with recordings of our own, and no listener has judged the sound.
 
@@ -9,6 +9,10 @@ GL-10. How speakers group words into phrases and put one word in focus, in Korea
 - **Accentual phrase (AP).** A small group of words with its own rise in pitch. Marked `|`.
 - **Intermediate phrase (ip).** The small group in English and Spanish. It has at least one stressed word. Also marked `|`.
 - **Intonational phrase (IP).** A larger group, made of small ones, with a longer end and a final fall or rise. Marked `‖`.
+- **Phonological phrase.** The small group in Chinese. Also marked `|`.
+- **Fall.** In Japanese, the place where the pitch of a word drops. Each word has one place or none. Studies call such words accented and unaccented.
+- **Tone.** The pitch pattern of a Chinese syllable, such as high, rising, low, or falling.
+- **Downstep.** A later high pitch is lower because of what came before it.
 - **Focus.** Special prominence on a word, for example to correct someone.
 - **Main stress.** The last stressed syllable that carries a peak of pitch, or the focused one. Studies call it the nuclear accent.
 - **Semitone (st).** A step of pitch. Twelve make an octave.
@@ -73,9 +77,43 @@ We read all of these in full except those marked †, which we read as abstracts
 | | Longer in Madrid and Mexico City, in studies we know only from these reviews | | Not modeled. Sizes unread |
 | After focus | Smaller range of pitch, sometimes no peaks | Face and Prieto (2007) | No peaks |
 
-### Not reviewed yet
+### Japanese (Tokyo)
 
-Standard Chinese and Japanese. The lab makes no claims about phrasing or focus in these languages.
+| Topic | Finding | Source and speakers | In the model |
+| --- | --- | --- | --- |
+| Downstep | The second word peaked at 207 Hz after one of 260, or 3.9 st lower, if words fall. 227 after 237, or 0.7 st, if they do not. By eye | [Lee and Xu (2012)](https://www.isca-archive.org/speechprosody_2012/lee12_speechprosody.html), 7 | 4.0 and 0.6 st |
+| | The third word was no lower than the second, and the last was lower again | Lee and Xu (2012), 7 | Disagrees. Each word with a fall lowers the next by the same share |
+| Words with and without a fall | First peaks 260 and 237 Hz, or 1.6 st apart. By eye | Lee and Xu (2012), 7 | 1.8 st |
+| Focus and pitch | With a fall + 1.4, 5.3, 3.1, and 4.8 st in the first to the fourth word. Without one + 1.1, 1.3, 1.7, and 0.5. By eye | Lee and Xu (2012), 7 | + 1.4, 4.6, 5.6, and 5.7. Without one + 1.2, 1.2, 0.8, and 1.2. Focus undoes the downstep and adds 1.35 or 1.2 |
+| Focus and length | Words × 1.10 inside a phrase, from 1.04 to 1.17 by speaker. First syllable × 1.14, last × 1.05. Compared with the same words after a focus | [Seo, Kim and Cho (2021)](https://doi.org/10.17632/ht52gbr4gk.1), open data, our means, 14 | The same. Inner syllables × 1.1, which is ours |
+| | Focused words longer, with no size given | Lee and Xu (2012), 7 | Agrees |
+| After focus | Peaks 1 and 2 st lower in the next two words, if words fall. If they do not, mainly the low points are lower. By eye | Lee and Xu (2012), 7 | Later falls 1.5 st lower, if the focused word falls too. The lower low points are not modeled |
+| | Words 2 to 4% shorter, by eye | Lee and Xu (2012), 7 | 3% |
+| End of an IP | Last syllable of one beat × 1.69 in words without a fall and × 1.52 in words that fall after the first beat. With a nasal × 1.26 and × 1.18. Means over speakers, who range from 1.30 to 1.95 and from 0.99 to 1.56 | Seo, Kim and Cho (2021), open data, our means, 14 | The same. We use the lower values for a fall anywhere in the word, and treat a long vowel like a nasal. Both are ours |
+| | The same speakers, in two papers | [Seo et al. (2019)](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2019/papers/ICPhS_686.pdf); [Seo et al. (2019b)](https://doi.org/10.1121/1.5122191)†, according to PubMed | Agrees |
+| End of an AP | We found no sizes | | No lengthening |
+
+### Standard Chinese
+
+| Topic | Finding | Source and speakers | In the model |
+| --- | --- | --- | --- |
+| Focus and pitch | Targets of tones 1, 2, and 4 + 2.4, 2.5, and 3.3 st. Tone 3 − 1.6 | [Lee, Wang and Liberman (2016)](https://doi.org/10.3389/fpsyg.2016.01058), 5 | High parts of tones + 2.6, low parts − 1.5. Heard: + 2.6 in the first example, and − 0.4 to − 2.6 for low tones, which have little time to get lower |
+| | + 2.8 st between high tones, + 2.1 next to a low one | [Wang, Kügler and Genzel (2022)](https://doi.org/10.3389/fpsyg.2022.884102), 8 | The same as above |
+| Focus and length | One syllable + 40% (166 to 232 ms) | Wang, Kügler and Genzel (2022), 8 | × 1.4 |
+| | One digit + 20 to 32% | Lee, Wang and Liberman (2016), 5 | Disagrees on size |
+| | Words of two syllables + 20 and 15%, or + 21 and 18%. Words of four + 7 to 17% | [Chen (2003)](https://www.isca-archive.org/eurospeech_2003/chen03b_eurospeech.html), 4 | × 1.18 and × 1.1. × 1.14 for three, which is ours |
+| | Syllables next to the focus a little longer too | Chen (2003), 4 | Not modeled |
+| After focus | High tones about 3.5 st lower, low points about the same. Lengths nearly the same. By eye | [Wang, Li, et al. (2012)](https://www.isca-archive.org/interspeech_2012/wang12b_interspeech.html), 4 | The same |
+| Before focus | About the same | Both | No change |
+| Downstep | A high tone after a low one about 2.8 st lower. The next ones climb back over 3 to 5 syllables. Focus weakens this | Wang, Kügler and Genzel (2022), 8 | 3.9 st lower, then 1.4. 1.5 st of it is set. The rest comes from the time pitch needs |
+| | A high tone after a focused low one is raised | Wang, Kügler and Genzel (2022), 8 | Not modeled |
+| Falling tone before another | It falls only a little. By eye, one sentence | Wang, Li, et al. (2012), 4 | The same, except in focus |
+| Small boundary | The syllable before it + 20 to 24 ms, about 13%. No change in pitch, and no link with focus | Wang, Kügler and Genzel (2022), 8 | × 1.13. Focus adds no boundary |
+| End of a group | In groups of four high tones 191, 183, 189, and 242 ms | [Xu and Wang (2009)](https://doi.org/10.1016/j.wocn.2009.08.003) | × 1.3 for tone 1. Other tones keep their own proportions from single words |
+| Questions | 2.7 st higher on average without 吗. The difference shrinks at the end of a falling tone | [Juhász and Bartos (2023)](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2023/full_papers/520.pdf) | 2.7 st higher, but not the low part of the last tone |
+| | The whole curve is higher, and the last tones are stronger | [Yuan, Shih and Kochanski (2002)](https://www.isca-archive.org/speechprosody_2002/yuan02_speechprosody.html), 1 | Stronger last tones are not modeled |
+
+The papers of Lee, Wang and Liberman, of Wang, Kügler and Genzel, and of Xu and Wang were found and read through PubMed. We read the last one only in part.
 
 ## The model
 
@@ -83,11 +121,16 @@ Standard Chinese and Japanese. The lab makes no claims about phrasing or focus i
 
 English words come from the CMU dictionary, in General American, although the lengths were measured in British speech. Small words such as *the* and *of* take their weak form and no stress, and their full form in focus. Spanish words come from spelling rules. Spanish /b d ɡ/ soften after a vowel inside a phrase. The lists of small words are ours.
 
+Japanese words come with their fall from the Kanjium dictionary, and particles such as が take the pitch of their word. Without an entry a word gets no fall, unless you mark it with ↓. Verb forms that are not in the dictionary need kana. Words joined into one small phrase keep only the first fall.
+
+Chinese sentences are cut into the longest words of CC-CEDICT, which can be wrong. A low tone rises before another low tone unless a boundary comes between, counted from the end of the sentence, so in a row every second one rises. Inside a word the same rule comes from the word planner. 不 and 一 change before the next tone. A low tone turns up at its end only before a big boundary. The order from the end and that limit are ours.
+
 **Words and prosody.** Two separate choices. The words give the sounds and the stressed syllables. The prosodic model gives the tones, the ratios of length, and what focus and boundaries do. The rate of speech goes with the words.
 
 | Prosody | Words it can take | Rule |
 | --- | --- | --- |
-| Korean, French | All | Every word that is not a small word makes a small phrase, unless you change it |
+| Korean, French | Korean, French, English, Spanish | Every word that is not a small word makes a small phrase, unless you change it |
+| Japanese, Chinese | Only their own | Pitch is part of their words, so they take no other model, and other words lack the pitch that these models need |
 | English, Spanish | English, Spanish, French | They need stressed syllables. French words take stress on their last full syllable. Korean words have none, so they are left out |
 | Every syllable equal | All | Each syllable gets the mean length of the sentence |
 | Every stress group equal | English, Spanish, French | Each stretch from one stressed syllable to the next gets the same time |
@@ -98,7 +141,7 @@ Strict timing keeps the melody of the words' own language, and boundaries and fo
 
 **Length.** Boundaries and focus slow the clock that runs the whole utterance, so gestures that overlap stretch together. The idea is the π-gesture of [Byrd and Saltzman (2003)](https://doi.org/10.1016/S0095-4470(02)00085-2). Theirs rises and falls smoothly. Ours holds one rate, then switches. Focus slows a whole syllable. A boundary slows its last syllable from 110 ms after its start, so that mostly the vowel stretches. The 110 ms is ours.
 
-**Pitch.** Each tone is a pitch gesture tied to the vowel of its syllable. It aims at a target and holds it until the next tone. All pitch gestures have the same speed, so in short syllables pitch falls short of its target. This lowers neutral peaks more than focused ones. We set the Korean focus target 2.8 st higher so that the peak you hear is about 3.8 st higher.
+**Pitch.** Each tone is a pitch gesture tied to the vowel of its syllable. It aims at a target and holds it until the next tone. Within a language all pitch gestures have the same speed, so in short syllables pitch falls short of its target. This lowers neutral peaks more than focused ones. We set the Korean focus target 2.8 st higher so that the peak you hear is about 3.8 st higher.
 
 | Target, in st from the speaker's middle | French | Korean | English | Spanish |
 | --- | --- | --- | --- | --- |
@@ -110,9 +153,24 @@ Strict timing keeps the melody of the words' own language, and boundaries and fo
 | Level after focus | −5 | −3 | −3 | −3 |
 | End of a statement, of a question | −5, +5 | −5, +5 | −4, +5 | −4, +6 |
 
+| Target, in st | Japanese |
+| --- | --- |
+| Low start of a phrase, skipped if its first syllable has two beats or the fall comes after the first beat | −3 |
+| High of the first word, with and without a fall | 4, 2.5 |
+| Added if the fall comes after the first beat, since there is little time to rise | 0.9 |
+| Share that stays after a word with a fall, and for each phrase, measured from the low | 0.45, 0.9 |
+| After a fall, inside a sentence and at its end | −4.5, −6 |
+| End of a question | +6 |
+
+The Japanese lows, ends, and the 0.9 in the third row are ours. The high and the fall sit in the word as in [single words](pitch.md).
+
+A Chinese tone keeps its targets from [single words](pitch.md). Focus and questions then move its high parts and its low parts by the amounts in the table of studies, and everything between them in proportion. In a question with a focus, the tones after the focus are lowered by half as much. That is our guess.
+
+In Japanese and Chinese sentences, pitch moves 1.25 times as fast as in single words. The syllables are shorter by the same amount, so the tones keep their shape (ours).
+
 In a Korean statement the final fall starts 60 ms into the last vowel, or 150 ms when a focused word of two syllables ends the sentence, to leave room for its rise. Both are ours, at the speed before slowing.
 
-Limits: 14 syllables and 6 s. No pauses, no strengthening of consonants at the start of a phrase, and no change in loudness or voice quality. French, English, and Spanish are slower here than in the studies (about 220 to 250 ms for an ordinary syllable, against 140 to 150), so compare the proportions, not the milliseconds.
+Limits: 15 syllables and 6 s. No pauses, no strengthening of consonants at the start of a phrase, and no change in loudness or voice quality. French, English, and Spanish are slower here than in the studies (about 220 to 250 ms for an ordinary syllable, against 140 to 150), so compare the proportions, not the milliseconds.
 
 ## Does speech keep a beat?
 
@@ -146,7 +204,7 @@ When they lock, the time from stress to stress is *a* + *b n*, with *r* = *a*/*b
 
 ## Checks
 
-`node tests/prosody.cjs` and `node tests/mixes.cjs` check:
+`node tests/prosody.cjs`, `node tests/mixes.cjs`, and `node tests/east.cjs` check:
 
 - syllable lengths against the ratios above;
 - that focus raises the peak, adds a boundary, and flattens what follows;
@@ -154,6 +212,7 @@ When they lock, the time from stress to stress is *a* + *b n*, with *r* = *a*/*b
 - strict timing, where all syllables or all stress groups must be equal to within 1 ms;
 - late peaks in Spanish and early ones in focus;
 - tones in statements, questions, and phrases of each length;
+- in `tests/east.cjs`, downstep, focus, tones next to each other, boundaries, questions, and typing in Japanese and Chinese;
 - that each example runs, is voiced, and rests at both ends;
 - that the two clocks, solved step by step, settle on the published lines to within 0.5 ms;
 - both strict extremes, the Japanese words, and errors for bad input.

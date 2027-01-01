@@ -15,7 +15,7 @@ const TractJobs=(()=>{
     if(worker||dead||typeof Worker==='undefined'||!/^https?:$/.test(location.protocol))return;
     try{
       const uses=/\/(airflow|flow|planner|dynamics|geometry|link|run|audio\/engine)\.js/;
-      worker=new Worker('../gl04/worker.js?v=1'); // From the page's folder, and embed/ uses it too.
+      worker=new Worker('../gl04/worker.js?v=auto'); // From the page's folder, and embed/ uses it too.
       worker.onerror=worker.onmessageerror=fail;
       worker.onmessage=({data})=>{const job=busy;busy=null;if(data.id===undefined||!job||data.id!==job.id){fail();return}job.end(data);next()};
       worker.postMessage({scripts:[...document.scripts].map(s=>s.src).filter(s=>uses.test(s))});
@@ -71,7 +71,7 @@ const TractJobs=(()=>{
   function other(all,hz,make,voice){
     const key=voice+hz;
     if(!all.has(key)){
-      const pcm=VoiceSwitch.sing(voice,make()).then(x=>{if(all.has(key))all.set(key,x);return x},e=>{all.delete(key);throw e});
+      const pcm=VoiceSwitch.sing(voice,make(),hz).then(x=>{if(all.has(key))all.set(key,x);return x},e=>{all.delete(key);throw e});
       keepPitch(all,hz);all.set(key,pcm);
     }
     return all.get(key);

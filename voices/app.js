@@ -13,10 +13,10 @@
   const NAMES={pavane:'PAVANE',pt:'Pink Trombone',vtl:'VocalTractLab'};
   let now=SOUNDS[0],context,source,turn=0;
   const runs=new Map(),run=s=>{if(!runs.has(s))runs.set(s,TractJobs.build(WordPlan.graph(Pronounce.read(s.ipa,s.lang),s.name,s.lang).graph));return runs.get(s)};
-  const high=()=>document.querySelector('[name=height]:checked').value==='high';
+  const pitch=()=>+document.querySelector('[name=height]:checked').value;
   function samples(voice,s){
-    const r=run(s),hz=voice==='pavane'&&high()?216:135,tune=DanceFlow.pitch(hz,r.tune,r.air.flow.creak);
-    return voice==='pt'?DanceAudio.render(r.areas(),tune,r.air.flow):VoiceSwitch.sing(voice,TractVoice.moving(r,tune));
+    const r=run(s),hz=voice==='pavane'?pitch():135,tune=DanceFlow.pitch(hz,r.tune,r.air.flow.creak);
+    return voice==='pt'?DanceAudio.render(r.areas(),tune,r.air.flow):VoiceSwitch.sing(voice,TractVoice.moving(r,tune),hz);
   }
   // The loudest 40 ms is the same in every voice, so that none wins by being louder.
   function level(pcm){

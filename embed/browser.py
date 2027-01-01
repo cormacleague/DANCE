@@ -78,6 +78,8 @@ with sync_playwright() as pw:
     # Every language fits at every width: nothing runs off sideways, and the list keeps room for at least two rows.
     heights = {inside.evaluate('l=>{document.querySelector(`[data-lang=${l}]`).click();return tract.clientHeight}', lang) for lang in ['en', 'haw', 'zh']}
     assert len(heights) == 1, heights  # The picture does not jump between languages.
+    # Spaced letters stand for wider fonts, in which a long name takes two lines.
+    inside.add_style_tag(content='#list button{letter-spacing:.8px}')
     for width in [1000, 768, 600, 390, 320]:
         page.set_viewport_size({'width': width, 'height': 800})
         for lang in inside.evaluate('Object.keys(WeWords)'):
@@ -85,7 +87,7 @@ with sync_playwright() as pw:
             expect(frame.locator('#list [aria-pressed=true]')).to_have_attribute('data-lang', lang)
             fits = inside.evaluate('''()=>{const d=document.documentElement,m=document.querySelector('main');
               return [d.scrollWidth<=innerWidth,d.scrollHeight<=innerHeight,m.scrollHeight<=m.clientHeight+1,card.scrollWidth<=card.clientWidth,list.scrollWidth<=list.clientWidth,
-                [...list.querySelectorAll('button')].every(b=>b.scrollWidth<=b.clientWidth+1),list.clientHeight>=95]}''')
+                [...list.querySelectorAll('button')].every(b=>b.scrollWidth<=b.clientWidth+1&&b.scrollHeight<=b.clientHeight+1),list.clientHeight>=95]}''')
             assert all(fits), (width, lang, fits)
     # The address chooses the language and the theme, and ignores nonsense.
     url = f'http://127.0.0.1:{dance}/embed/index.html'
