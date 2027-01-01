@@ -14,7 +14,7 @@
     return graphs.get(key);
   }
   async function made(l,i){await TractJobs.ready(graph(l,i));return TractJobs.build(graph(l,i))}
-  const voice=r=>TractJobs.render(r,HZ,()=>[r.areas(),r.tune?Array.from(r.tune,st=>HZ*2**(st/12)):HZ,r.air.flow]);
+  const voice=r=>TractJobs.render(r,HZ,()=>[r.areas(),DanceFlow.pitch(HZ,r.tune,r.air.flow.creak),r.air.flow]);
   function show(t){
     t=Math.max(0,Math.min(run.last,Math.round(t)));
     tractView($('tract'),run.frame(t),run.posture(t),run.rest,'Dashed: at rest',{nose:Math.min(1,(run.air.flow.port?.[t]??0)/100)});

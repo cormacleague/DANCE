@@ -172,6 +172,11 @@ const Vowels=(()=>{
   const berber=from('Ridouane 2014, by eye',[['i',[330,2065],1,-1,16,122,0,3,0],['u',[390,1200],3,7,9,94,0,8,3],['a',[700,1560],5,1,7,97,3,7,0],['iˤ',[430,1900],0,-5,12,124,0,1,0],['uˤ',[515,1100],3,1,11,75,4,7,2],['aˤ',[810,1370],4,-10,9,93,6,3,0]]);
   // K'iche' vowels of Chichicastenango: means of five men (Wood 2020, Tables 2.6 to 2.10).
   const kiche=from('Wood 2020, five men',[['i',[384,2379],2,8,16,122,0,0,0],['ɪ',[459,1898],2,4,14,116,0,5,0],['e',[464,2058],2,1,15,115,0,2,0],['ɛ',[582,1820],3,5,14,107,3,1,0],['a',[761,1463],5,2,7,79,9,1,0],['ə',[533,1666],3,3,15,105,1,5,0],['o',[509,958],4,1,15,83,6,5,2],['ɔ',[577,1102],6,7,11,78,6,8,2],['u',[384,1184],1,2,11,97,6,4,3],['ʊ',[478,1267],2,5,10,97,10,2,3]]);
-  return {MODEL,HOLD,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  // Mohawk vowels of one man who learned the language as an adult (Renard 2023, Figure 11, the middle of each cloud, read by eye). ʌ and u are always nasal.
+  const mohawk=from('Renard 2023, by eye',[['i',[275,2080],0,0,15,124,0,1,0],['e',[390,1700],1,3,16,101,0,0,0],['a',[565,1160],5,2,14,72,8,1,0],['o',[410,980],1,-4,15,95,7,6,2],['ʌ',[600,1485],3,7,7,84,1,6,0],['u',[375,1515],0,-4,6,118,12,4,2]]);
+  // Indonesian: i e a o u ə of 13 men whose other language is Toba Batak, Javanese or Sundanese, said alone (van Zanten & van Heuven 1984, Table I).
+  // ɪ ɛ ɔ ʊ: our measurements of one or a few words each of one man, in the recordings of Soderberg & Olson (2008). See docs/vowels.md.
+  const indonesian=from('van Zanten & van Heuven 1984; recordings of Soderberg & Olson 2008',[['i',[298,2210],0,8,15,118,0,1,0],['ɪ',[416,2141],2,8,16,125,2,4,0],['e',[461,2028],0,-2,11,123,0,0,0],['ɛ',[548,1789],3,1,16,107,2,3,0],['a',[748,1363],5,-2,9,76,4,6,0],['ə',[450,1505],2,6,15,99,0,4,0],['o',[526,884],3,3,14,70,11,0,3],['ɔ',[550,1055],4,5,12,81,10,5,2],['u',[348,806],1,4,14,76,1,5,3],['ʊ',[415,1052],3,7,13,94,4,9,2]]);
+  return {MODEL,HOLD,indonesian,mohawk,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;

@@ -23,6 +23,7 @@ The shapes and their timing stay DANCE's. Only what turns them into sound change
 | Glottis area | Distance between the folds, 0.1 mm at rest. They swing less as they part, and stop at the limit of the [airflow notes](airflow.md) or when pressed shut |
 | Lung pressure, 8 cm H₂O | The same. Below about 3 cm H₂O the folds stop swinging |
 | Pitch | The same, with no flutter |
+| [Creak](creak.md) | Slow and uneven pitch, and folds that lie closer together |
 | Hiss, breath, voicing levels | Not passed. It computes them from its own airflow |
 | Volume change in voiced stops and implosives | The same flow, entering just above the glottis |
 | Place of the teeth | 169 mm along the wall for sibilants, as in our own voice, and 163 mm otherwise |

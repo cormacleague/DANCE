@@ -19,7 +19,7 @@ const sound=soundPanel({
     // The neutral comparison of a score keeps a flat voice.
     if(other&&!editor.edited())return vtl?TractJobs.render(word.rest,hz,()=>TractVoice.held(word.rest,word.last+1,hz),voice):TractJobs.render(word.rest,hz,()=>[Array(word.last+1).fill(word.rest.areas),hz]);
     const run=other?original():word.run;
-    const tune=()=>run.tune?Array.from(run.tune,st=>hz*2**(st/12)):hz;
+    const tune=()=>DanceFlow.pitch(hz,run.tune,run.air.flow.creak);
     if(vtl)return TractJobs.render(run,hz,()=>TractVoice.moving(run,tune()),voice);
     return TractJobs.render(run,hz,()=>[run.areas(),tune(),run.air.flow]);
   },
@@ -55,7 +55,7 @@ const wordNotes={
   pie:'The lips close while the tongue is already moving toward the vowel. The vocal folds spread, so voicing stops and breath follows the release.',
   spy:'The tongue tip narrows the airway first, then the lips close. The narrowing is too wide for a real /s/, so there is little hiss. For a real one, add the fricative s.'
 };
-const partNames={UL:'Upper lip down',LL:'Lower lip up',JAW:'Jaw up',TB:'Tongue body up',TBX:'Tongue body forward',TT:'Tongue tip up',GLO:'Glottis wider',VEL:'Nose open',LAR:'Larynx up',F0:'Pitch'};
+const partNames={UL:'Upper lip down',LL:'Lower lip up',JAW:'Jaw up',TB:'Tongue body up',TBX:'Tongue body forward',TT:'Tongue tip up',GLO:'Glottis wider',VEL:'Nose open',LAR:'Larynx up',F0:'Pitch',CRK:'Creak'};
 let spoken=null; // The typed word on show: its graph, its rules, and a note.
 get('blank').onclick=()=>start('Blank score',ScoreEditor.blank(TractLink.toScore(TractWords.pie)),0);
 // Leaves the score and returns to the posture that was held before it.
@@ -124,6 +124,9 @@ const languages={
     file:'../text/arabic.js?v=1',optional:true,words:()=>typeof ArabicWords==='undefined'?null:ArabicWords,look:(w,d)=>Pronounce.arabic(w,d)},
   hi:{name:'Hindi',from:'from Hindi spelling, with exceptions from Wiktionary.',
     file:'../text/hindi.js?v=1',optional:true,words:()=>typeof HindiWords==='undefined'?null:HindiWords,look:(w,d)=>Pronounce.hindi(w,d)},
+  id:{name:'Indonesian',from:'from Indonesian spelling, with words from Wiktionary where e is [e].',
+    file:'../text/indonesian.js?v=1',optional:true,words:()=>typeof IndonesianWords==='undefined'?null:IndonesianWords,look:(w,d)=>Pronounce.indonesian(w,d)},
+  moh:{name:'Mohawk',from:'from Mohawk spelling, where the accents show the stress and its pitch.',look:w=>Pronounce.mohawk(w)},
   ru:{name:'Russian',from:'from Russian spelling, with its stress from OpenRussian and Wiktionary.',
     file:'../text/russian.js?v=1',words:()=>typeof RussianWords==='undefined'?null:RussianWords,look:(w,d)=>Pronounce.russian(w,d)},
   pl:{name:'Polish',from:'from Polish spelling.',look:w=>Pronounce.polish(w)},
@@ -226,7 +229,7 @@ get('spelling').lang=get('language').value;get('spelling').value=Demos[get('lang
 function showRules(){
   showSources();mark();
   const box=get('rulesPanel');box.hidden=!spoken;if(!spoken)return;
-  const {nodes,rules}=spoken,find=id=>nodes.find(n=>n.id===id),name=n=>n.role==='tone'?/[HL]/.test(n.sound)?'Pitch '+(n.sound==='H'?'up':'down'):n.sound==='0'?'Weak tone':'Tone '+[...n.sound].map(l=>'˩˨˧˦˥'[l-1]).join(''):(n.role==='nose'?'Nose for ':'')+'/'+n.sound+'/',cells=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+  const {nodes,rules}=spoken,find=id=>nodes.find(n=>n.id===id),name=n=>n.role==='creak'?'Creak':n.role==='tone'?/[HL]/.test(n.sound)?'Pitch '+(n.sound==='H'?'up':'down'):n.sound==='0'?'Weak tone':'Tone '+[...n.sound].map(l=>'˩˨˧˦˥'[l-1]).join(''):(n.role==='nose'?'Nose for ':'')+'/'+n.sound+'/',cells=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
   const cycle=d=>Math.round(d/.72)+' ms';
   get('rules').tBodies[0].innerHTML=rules.map(r=>cells([name(find(r.to)),name(find(r.from)),cycle(r.lag_deg),cycle(r.settled_deg),r.rule])).join('');
 }
@@ -267,7 +270,7 @@ function show(t){
   get('time').value=time;get('now').textContent=time;
   const q=word.q(time);
   get('parts').innerHTML=word.score.articulators.map((a,i)=>!partNames[a.id]?'':
-    '<dt>'+partNames[a.id]+'</dt><dd>'+(q[i]+0).toFixed(1).replace('-0.0','0.0').replace('-','−')+(a.id==='F0'?' semitones':' mm')+'</dd>').join('');
+    '<dt>'+partNames[a.id]+'</dt><dd>'+(q[i]+0).toFixed(1).replace('-0.0','0.0').replace('-','−')+(a.id==='F0'?' semitones':a.id==='CRK'?'':' mm')+'</dd>').join('');
   get('length').textContent=time+' ms · '+word.sections+' sections';
   get('formants').textContent=tract.rows.some(r=>r.raw<.5)?'Not shown while the airway is closed':hertz(tract.areas)+' Hz';
   // The same scale as tx, but in CSS, so the line stays inside the page while it resizes.
@@ -293,12 +296,12 @@ function tracks(){
     can.forEach((on,t)=>{if(on)runs.at(-1)?.[1]===t?runs.at(-1)[1]++:runs.push([t,t+1])});
     const row=get('voicing').lastChild;
     row.innerHTML=runs.map(([a,b])=>'<i style="left:'+100*a/(last+1)+'%;width:'+100*(b-a)/(last+1)+'%"></i>').join('');
-    // The pitch that results, as a line. Sounds without voice leave gaps.
-    const {tune}=word,lane=get('melody');lane.hidden=!tune;
+    // The pitch that results, as a line. Sounds without voice leave gaps, and so does creak, which has no steady pitch.
+    const {tune}=word,lane=get('melody'),{creak}=word.air.flow,steady=can.map((on,t)=>on&&!(creak?.[t]>.5));lane.hidden=!tune;
     if(tune){
       const top=Math.max(4,...tune),low=Math.min(-4,...tune),y=v=>(3+30*(top-v)/(top-low)).toFixed(1);let d='',pen=false;
-      can.forEach((on,t)=>{if(t%5&&t!==last)return;if(on)d+=(pen?'L':'M')+(1000*t/last).toFixed(1)+' '+y(tune[t]);pen=on});
-      const said=Array.from(tune).filter((_,t)=>can[t]),say=v=>(v<0?'−':'+')+Math.abs(v).toFixed(1);
+      steady.forEach((on,t)=>{if(t%5&&t!==last)return;if(on)d+=(pen?'L':'M')+(1000*t/last).toFixed(1)+' '+y(tune[t]);pen=on});
+      const said=Array.from(tune).filter((_,t)=>steady[t]),say=v=>(v<0?'−':'+')+Math.abs(v).toFixed(1);
       lane.lastChild.innerHTML='<svg viewBox="0 0 1000 36" preserveAspectRatio="none" aria-hidden="true"><path class="zero" d="M0 '+y(0)+'H1000"/><path d="'+d+'"/></svg>';
       lane.lastChild.setAttribute('aria-label',said.length?'Pitch from '+say(Math.min(...said))+' to '+say(Math.max(...said))+' semitones':'No voicing');
     }
@@ -497,7 +500,7 @@ function save(ext,data){
 }
 function moving(){
   const ids=word.score.articulators.map(a=>a.id), names=['pharynx','tongue_body','tongue_tip','lips'];
-  return [['time_ms',...ids.map(i=>i+(/^S[01]_side$/.test(i)?'_open':/^S2_/.test(i)?'_reach':/^S[01]_/.test(i)?'_slit':i==='F0'?'_semitones':'_mm')),'jaw_deg','mouth_pressure_cmH2O','voicing_possible',...names.flatMap(n=>[n+'_gap_mm',n+'_at_mm']),'f1_hz','f2_hz'],
+  return [['time_ms',...ids.map(i=>i+(/^S[01]_side$/.test(i)?'_open':/^S2_/.test(i)?'_reach':/^S[01]_/.test(i)?'_slit':i==='F0'?'_semitones':i==='CRK'?'_creak':'_mm')),'jaw_deg','mouth_pressure_cmH2O','voicing_possible',...names.flatMap(n=>[n+'_gap_mm',n+'_at_mm']),'f1_hz','f2_hz'],
     ...Array.from({length:word.last+1},(_,t)=>[t,word.frame(t)]).map(([t,f])=>[t,...word.q(t),word.posture(t).jaw,word.air.mouth[t].toFixed(4),+word.air.can[t],...f.minima.flatMap(m=>[m.raw,m.s]),
       ...(f.rows.some(r=>r.raw<.5)?['','']:resonances(f.areas,2))])].map(r=>r.join(',')).join('\n');
 }

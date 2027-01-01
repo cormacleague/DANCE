@@ -33,6 +33,23 @@ const DanceFlow=(()=>{
     if(nose.some(a=>a>0))flow.port=nose;
     return {mouth,glottis,can,flow};
   }
+  // Creaky voice. The folds turn slow and uneven: each cycle gets a rate of its own, between 40 and 70 Hz at full creak. Half the
+  // creak takes it half of the way there, in ratio. The order of long and short cycles is ours and never changes. See docs/creak.md.
+  const SLOW=40,FAST=70;
+  function creaky(hz,creak){
+    let seed=7,phase=1,rate=0;
+    return Float64Array.from(creak,(c,t)=>{
+      const f=typeof hz==='number'?hz:hz[t];
+      if(!(c>0)){phase=1;return f}
+      if(phase>=1){phase%=1;seed=(seed*16807)%2147483647;rate=SLOW*(FAST/SLOW)**(seed/2147483647)}
+      const slow=Math.min(f,Math.max(SLOW,f**(1-c)*rate**c));phase+=slow/1000;return slow;
+    });
+  }
+  // The pitch of a run for either voice, from the voice's own: one number, or one for each ms. `tune` is in semitones.
+  function pitch(hz,tune,creak){
+    const sung=tune?Array.from(tune,st=>hz*2**(st/12)):hz;
+    return creak?creaky(sung,creak):sung;
+  }
   // Where the jet of a sibilant strikes the teeth: 169 mm along the wall, chosen for the measured pitch of s and ʃ.
   // It is rounded up to a whole section, except for ʃ and ʒ, where rounding put much of the hiss above 16 kHz next to u.
   // The exact place made ʂ brighter than ʃ. See docs/consonants.md.
@@ -41,6 +58,6 @@ const DanceFlow=(()=>{
     const i=rows.findIndex(r=>r.wall>=TEETH),a=rows[i-1].wall;
     return exact?i-1+(TEETH-a)/(rows[i].wall-a):i;
   }
-  return {teeth,BASE:B,ease,narrow,closures,run};
+  return {teeth,BASE:B,ease,narrow,closures,run,pitch};
 })();
 if(typeof module!=='undefined')module.exports=DanceFlow;
