@@ -12,12 +12,12 @@ const breath=(ipa,lang,k=0)=>{const {air}=make(ipa,lang),end=air.spans[k][1];let
 function spellings(list,f,lang){
   for(const [w,x] of Object.entries(list)){const ipa=P.write(P.read(x,lang));assert.equal(f(w)[0].normalize('NFD'),x.normalize('NFD'),w);assert.equal(ipa.normalize('NFD'),x.normalize('NFD'),w+' read back')}
 }
-// Vowels sit at their references, and none has the posture of another symbol.
-function vowels(name){
+// Vowels sit at their references, or as close as `far` says where the tract cannot reach one, and none has the posture of another symbol.
+function vowels(name,far={}){
   const keys=['jaw','root','body','place','front','lip','extension','tip','blade'],lists=Object.keys(V).filter(k=>Array.isArray(V[k])&&V[k][0]?.posture);
   assert(lists.length>12);
   for(const n of V[name]){
-    G.resonances(G.shape(n.posture).areas,2).forEach((x,i)=>assert(Math.abs(x/n.reference[i]-1)<.01,n.symbol+' '+x));
+    G.resonances(G.shape(n.posture).areas,2).forEach((x,i)=>assert(Math.abs(x/n.reference[i]-1)<(far[n.symbol]??.01),n.symbol+' '+x));
     for(const v of lists.flatMap(k=>V[k]))assert(v.symbol===n.symbol||keys.some(k=>v.posture[k]!==n.posture[k]),n.symbol+' has the posture of '+v.symbol);
   }
 }

@@ -100,6 +100,13 @@ const Demos={
     ['tanta','Together','It means “together.” It begins with a plain [t]. Compare *thanta* and *t\'anta*.'],
     ['thanta','Worn out','It means “worn out.” It begins with [tʰ], with a puff of breath. Compare *tanta* and *t\'anta*.'],
     ['t\'anta','Bread','It means “bread.” It begins with [tʼ], an ejective. Compare *tanta* and *thanta*.']],
+  quc:[
+    ["k'iche'",'The language','It is the name of the language. [kʼ] is an ejective, pushed out by the larynx, and [t͡ʃ] is not. The word ends in a glottal stop.'],
+    ["ja'",'Water','It means “water.” The glottal stop cuts the vowel off. Without it, *ja* means “house.”'],
+    ['chaj','Ashes','It means “ashes.” [a] is tense, at the edge of the vowel space. Compare *chäj*.'],
+    ['chäj','Pine tree','It means “pine tree.” The two dots mark a lax vowel, here [ə], which is shorter and closer to the middle. Compare *chaj*.'],
+    ["pö't",'Glottalized vowel','It is the blouse called a huipil. The vocal folds press together inside the word without closing fully, so the voice only dips.'],
+    ['chïkop','Dropped vowel','It means “animal.” The lax vowel before the stress is dropped, so the word starts with two consonants.']],
   shi:[
     ['tbdgt','No vowel','It means “you are wet.” The centers of its two syllables are [b̩] and [ɡ̩]. What sounds like a short vowel is the voice going on while the mouth opens between them.'],
     ['tftktstt','No vowel, no voice','It means “you sprained it.” It has three syllables, and the vocal folds never sound. The last [tː] is long.'],

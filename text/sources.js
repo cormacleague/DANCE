@@ -46,6 +46,13 @@ const LanguageSources=(()=>{
       ['Timing','Vowels, long and short consonants, and breath after stops: three men ([Ohala & Ohala 1992](https://www.isca-archive.org/icslp_1992/ohala92_icslp.pdf)), mostly read by eye from plots.'],
       ['Pitch','The pattern of [Genzel & Kügler 2010](https://www.isca-archive.org/speechprosody_2010/genzel10_speechprosody.pdf): low at the start of a word, high toward its end, and low at the end of a statement.']],
       ours:'The size of the pitch movements, how far the vocal folds part in a breathy stop, last vowels, and the consonants that the study of timing left out.'},
+    quc:{voice:'K’iche’ as spoken in Chichicastenango, Guatemala. Some other towns have long and short vowels instead of tense and lax ones.',rows:[
+      ['Sounds and stress','Spelling rules, written by us after [Wood 2020](https://elizabethawood.github.io/files/Wood2020.pdf) and [Wood 2025](https://doi.org/10.1017/S0025100325100698).'],
+      ['Dropped vowels','Lax vowels beside the stress are dropped, as in over 90 percent of such cases in the speech of eight people ([Wood 2025](https://doi.org/10.1017/S0025100325100765)).'],
+      ['Vowels','Means of five men ([Wood 2020](https://elizabethawood.github.io/files/Wood2020.pdf)). How long tense, lax and glottalized vowels last is from 11 speakers ([Wood 2025](https://doi.org/10.1017/S0025100325100698)).'],
+      ['Glottal sounds','Glottalized vowels almost never close fully (same paper). That *b’* is drawn inward and the others are ejectives is from there and from [Bennett and others](https://people.ucsc.edu/~rbennett/resources/papers/pdfs/Bennett%20et%20al%20%28to%20appear%29%20-%20Glottalized%20stops%20and%20affricates%20in%20Eastern%20Mayan%20languages.pdf).'],
+      ['Breath','Stops at the end of a word end in a puff of breath, as in most Mayan languages ([Bennett 2016](https://doi.org/10.1111/lnc3.12148)).']],
+      ours:'How long consonants are held, breath after stops at the start of a syllable, how hard the folds press in a glottalized vowel, the lengths of vowels without stress, and the size of the pitch movements. No K’iche’ study with these numbers was found.'},
     shi:{voice:'Tashlhiyt Berber as spoken around Agadir, Morocco.',rows:[
       ['Sounds and syllables','Spelling rules, written by us after [Ridouane 2014](https://doi.org/10.1017/S0025100313000388) and compared with [WikiPron](https://github.com/CUNY-CL/wikipron), a list made from Wiktionary. Where syllables divide follows the examples in that paper and in [Ridouane 2008](https://shs.hal.science/halshs-00382862).'],
       ['Vowels','Five speakers, beside plain and emphatic consonants, read by eye from a plot ([Ridouane 2014](https://doi.org/10.1017/S0025100313000388)).'],

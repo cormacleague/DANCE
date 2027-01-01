@@ -8,7 +8,7 @@ files.forEach((f,i)=>{if(crypto.createHash('sha256').update(f).digest('hex')!==S
 // Code on the site, name on the site, Glottocode, and the branch to show between the family and the language. The branch is our choice from Glottolog's path.
 const LANGUAGES=[['ar','Arabic','stan1318','Semitic'],['zh','Chinese','mand1415','Sinitic'],['en','English','stan1293','Germanic'],['et','Estonian','esto1258','Finnic'],['fi','Finnish','finn1318','Finnic'],['fr','French','stan1290','Romance'],
   ['ka','Georgian','nucl1302','Georgian-Zan'],['de','German','stan1295','Germanic'],['el','Greek','mode1248','Greek'],['haw','Hawaiian','hawa1245','Polynesian'],['hi','Hindi','hind1269','Indo-Aryan'],['it','Italian','ital1282','Romance'],['ja','Japanese','nucl1643','Japanesic'],
-  ['ko','Korean','kore1280',null],['mi','Māori','maor1246','Polynesian'],['nv','Navajo','nava1243','Athabaskan'],['pl','Polish','poli1260','Slavic'],['pt','Portuguese','port1283','Romance'],['qu','Quechua','sout2991','Southern Quechua'],['ru','Russian','russ1263','Slavic'],
+  ['quc','K’iche’','kich1262','Core Quichean'],['ko','Korean','kore1280',null],['mi','Māori','maor1246','Polynesian'],['nv','Navajo','nava1243','Athabaskan'],['pl','Polish','poli1260','Slavic'],['pt','Portuguese','port1283','Romance'],['qu','Quechua','sout2991','Southern Quechua'],['ru','Russian','russ1263','Slavic'],
   ['es','Spanish','stan1288','Romance'],['sw','Swahili','swah1253','Narrow Bantu'],['shi','Tashlhiyt Berber','tach1250','Berber'],['th','Thai','thai1261','Southwestern Tai'],['tr','Turkish','nucl1301','Oghuz'],['xh','Xhosa','xhos1239','Narrow Bantu'],['yo','Yoruba','yoru1245','Yoruboid']];
 function csv(text){
   const rows=[];let row=[],cell='',quoted=false;
