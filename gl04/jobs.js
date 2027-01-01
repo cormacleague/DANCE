@@ -55,7 +55,7 @@ const TractJobs=(()=>{
   const heard=new WeakMap();
   function render(of,hz,make,voice){
     let all=heard.get(of);if(!all)heard.set(of,all=new Map());
-    if(voice)return other(all,hz,make);
+    if(voice)return other(all,hz,make,voice);
     if(!all.has(hz)){
       const args=make();begin();
       const pcm=!worker?DanceAudio.render(...args):new Promise((yes,no)=>ask({sound:args},false,({pcm})=>{
@@ -65,13 +65,13 @@ const TractJobs=(()=>{
     }
     return all.get(hz);
   }
-  // One pitch at a time, in both voices, so that switching between them is quick.
-  function keepPitch(all,hz){for(const k of all.keys())if(k!==hz&&k!=='vtl'+hz)all.delete(k)}
-  // The VocalTractLab voice has a worker of its own (audio/vtl.js).
-  function other(all,hz,make){
-    const key='vtl'+hz;
+  // One pitch at a time, in every voice, so that switching between them is quick.
+  function keepPitch(all,hz){for(const k of all.keys())if(k!==hz&&k!=='vtl'+hz&&k!=='pavane'+hz)all.delete(k)}
+  // The other voices have workers of their own (audio/vtl.js, audio/pavane-voice.js).
+  function other(all,hz,make,voice){
+    const key=voice+hz;
     if(!all.has(key)){
-      const pcm=VtlAudio.sing(make()).then(x=>{if(all.has(key))all.set(key,x);return x},e=>{all.delete(key);throw e});
+      const pcm=VoiceSwitch.sing(voice,make()).then(x=>{if(all.has(key))all.set(key,x);return x},e=>{all.delete(key);throw e});
       keepPitch(all,hz);all.set(key,pcm);
     }
     return all.get(key);

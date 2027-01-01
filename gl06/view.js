@@ -84,7 +84,7 @@ const View=(()=>{
   function forget(){if(url){URL.revokeObjectURL(url);url=null}}
   // The samples, or a promise of them in the second voice.
   function samples(){
-    return voice.now()==='vtl'?VtlAudio.sing(TractVoice.gaps(rows.map(r=>shape(r).gap),MotionBridge.walls,MotionBridge.areaAt,135))
+    return voice.now()!=='pt'?VoiceSwitch.sing(voice.now(),TractVoice.gaps(rows.map(r=>shape(r).gap),MotionBridge.walls,MotionBridge.areaAt,135))
       :DanceAudio.render(rows.map(r=>shape(r).areas),135);
   }
   function keep(pcm){forget();url=URL.createObjectURL(new Blob([DanceAudio.wav(pcm)],{type:'audio/wav'}));audio.src=url}
@@ -134,7 +134,7 @@ const View=(()=>{
     finally{e.target.value=''}
   };
   $('wav').onclick=async()=>{
-    const name=voice.now()==='vtl'?'score-VTL.wav':'score.wav';
+    const name={vtl:'score-VTL.wav',pavane:'score-PAVANE.wav'}[voice.now()]??'score.wav';
     try{download(name,DanceAudio.wav(await samples()),'audio/wav')}catch{message('This sound could not be made.')}
   };
   $('csv').onclick=()=>{

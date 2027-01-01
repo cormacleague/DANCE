@@ -55,6 +55,7 @@ jobs:
       - run: node tests/link.cjs
       - run: node tests/run.cjs
       - run: node tests/voice.cjs
+      - run: node tests/pavane.cjs
       - run: node tests/text.cjs
       - run: node tests/japanese.cjs
       - run: node tests/german.cjs

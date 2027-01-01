@@ -25,7 +25,7 @@ input[type=checkbox]{width:16px;height:16px;margin:0}
 #state{background:var(--hover,#e3f2ee);border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600}
 /* The voices take the free room in the title bar, and a row of their own on a phone. */
 .title .voices{flex:0 0 auto;margin:-2px 0 -2px auto;padding:2px}
-.title .voices::before{inset:2px 50% 2px 2px}
+.title .voices::before{inset:2px auto 2px 2px;width:calc((100% - 4px)/3)}
 .title .voices label{flex:1 0 0;padding-block:5px;white-space:nowrap}
 .title .voices+#files,.title .voices+.phone+#files{margin-left:6px}
 /* One line on a laptop, whatever the font: the name of the score gives way first. */
@@ -133,6 +133,7 @@ footer{padding:14px 20px 30px}
   .phone{display:inline-block;margin-left:auto}
   #restore{order:6;min-height:34px}
   .title .voices{order:6;flex:1 1 100%;max-width:none;margin:0}
+  .title .voices label{white-space:normal;font-size:12px;padding-inline:3px}
   #files{display:none;order:7;flex-basis:100%;margin:0;flex-wrap:wrap}
   #files.open{display:flex}
   #files #exportMenu{display:none}
@@ -188,3 +189,6 @@ footer{padding:14px 20px 30px}
 @media(max-width:820px) and (min-width:480px){.fields{max-width:480px}}
 @media(max-width:360px){.transport #now{display:none}}
 @media print{.transport,.history,#files,#views,.actions,#restore{display:none!important}}
+@media(max-width:360px){.title .voices::before{inset:2px 2px auto;width:auto;height:calc((100% - 4px)/3)}}
+/* Three names need more room than the title bar has in a window of middling width. */
+@media(min-width:821px) and (max-width:1180px){.title{flex-wrap:wrap}.title .voices{order:9;flex:1 1 100%;max-width:480px;margin:0}}
