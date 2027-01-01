@@ -41,4 +41,10 @@ for(const [lang,vowels] of [['xh','aɔu'],['hts','aou']])for(const c of ['k͡ǀ'
   const {run,air}=make('i.'+c+v+'.ta',lang),gap=Math.min(...run.frames[air.clicks[0].ms].rows.filter(r=>r.wall>=170).map(r=>r.area));assert(gap>20,c+v+' '+gap+' mm2 at the lips')}
 for(const [ipa,lang] of [[xhosa.amkela,'xh'],['a.m̩.pʼa','xh'],['an.tʼa','hts'],['an.tʼa','quc'],['an.tʼa','ka'],['am.pʼa','ka'],['aŋ.kʼa','ka']]){
   const {air}=make(ipa,lang),end=air.spans.at(-1)[1]-3;assert(air.flow.port[end]<1&&air.mouth[end]>10,ipa+' '+lang+' '+air.mouth[end].toFixed(1)+' cm H2O')}
+// The same for stops without voice after a nasal, in any language. Before this their pressure leaked through the nose.
+for(const [ipa,lang] of [['ˈwɪn.təɹ','en'],['ˈkʰæm.pɪŋ','en'],['ˈfɹɑn.ki','en'],['ˈkɑn.t͡ʃə','en'],['ˈtan.to','it'],['ˈkam.po','es'],['ˈban.kə','de'],['ˈwaŋ.ka','pjt'],['ˈpan.t̪ai̯','id']]){
+  const {nodes,air}=make(ipa,lang),n=nodes.filter(x=>/^(onset|coda)$/.test(x.role)).sort((a,b)=>a.on-b.on).find((x,i,all)=>i&&/^[mnŋ]/.test(all[i-1].sound)),end=air.spans.filter(([a,b])=>a<n.on+n.long+60&&b>n.on).at(-1)[1]-3;
+  assert(air.flow.port[end]<5&&air.mouth[end]>5,ipa+' '+lang+' nose '+air.flow.port[end].toFixed(1)+' mm2, '+air.mouth[end].toFixed(1)+' cm H2O')}
+// A very short glide must not stop the plan, as in *automobile*.
+for(const ipa of ['au̯.toˈmɔ.bi.le','au̯.toˈma.ti.ko'])make(ipa,'it');
 console.log('PASS Swahili and Xhosa: '+(Object.keys(swahili).length+Object.keys(xhosa).length)+' spellings, implosives, clicks at '+Math.round(Math.min(...deep))+' to '+Math.round(Math.max(...deep))+' cm H2O, breath '+puff.join('/')+' ms, long vowels '+long.join('/')+' ms, tones');
