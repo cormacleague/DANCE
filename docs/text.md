@@ -5,7 +5,7 @@ Type one Arabic, Armenian, Chinese, Danish, Dinka, English, Estonian, Finnish, F
     spelling → IPA and syllables → coupling graph → score → movement → air and sound
              text/pronounce.js     text/plan.js     PHASE/1  engine     LINK/5
 
-**What this is evidence for.** The tests verify that the rules below are applied as written. They do not show that people time words this way, or that listeners recognize the words. No listener has judged one. Every value marked *ours* is a choice, not a measurement.
+**What this is evidence for.** The tests verify that the rules below are applied as written. They do not show that people time words this way, or that listeners recognize the words. No language user or expert has judged one. Every value marked *ours* is a choice, not a measurement.
 
 ## 1. Pronunciation
 
@@ -57,7 +57,7 @@ The lexicon uses letters of its own. We write its sounds much as Grønnum ([1998
 
 - The lexicon writes one symbol for three sounds. We read it as [ɐ] at the end of a weak syllable, [ɐ̯] after a vowel, and [ʌ] elsewhere. So *grøn* gets the vowel of *konge*. Other descriptions give it a front vowel.
 - Speakers often drop [ə] and let the consonant before it fill the syllable. The lexicon keeps [ə], and so do we.
-- No Danish speaker has checked these words or listened to one.
+- No language user or expert has checked these words or listened to one.
 
 **Greek** comes from its spelling, for Standard Modern Greek. The accent mark gives the stress. Without one, a longer word is spoken with no stress, and the page says so.
 
@@ -377,7 +377,7 @@ No speaker of Indonesian has checked these rules or listened to a word.
 - We wrote the rules from general descriptions and compared them with that list.
 - That a last stop is held is also what the figure of Zuraw & Roca ([2025](https://doi.org/10.1017/S0952675725000041), Figure 1) shows, for one speaker.
 - Left out: *d* that turns into *r* between words, [x] or [h] for *k* in fast speech, and [ts] for *ts*, which some speakers have.
-- No Tagalog speaker has checked these words or listened to one.
+- No language user or expert has checked these words or listened to one.
 
 **Kabardian** is a Circassian language of the Caucasus, and many speakers live in Turkey. The model follows speech from there, which Gordon & Applebaum ([2006](https://doi.org/10.1017/S0025100306002532)) recorded. The input is the standard Cyrillic spelling used in Russia. The rules from letters to sounds are *ours*, checked against the words and sounds of that paper. It prints words in IPA only, so the spellings of its words are ours too.
 
@@ -401,7 +401,7 @@ Stress goes to the last syllable if it has a long vowel or ends in a consonant, 
 - Two consonants in the middle of a word are split between the syllables (*ours*). Groups of up to three begin words.
 - Left out: the short vowels are rounder or further back beside rounded and back consonants, and the breath of [qʰ] often sounds like [χ]. Ejective fricatives sometimes begin with a short closure.
 
-No speaker of Kabardian has checked these words or listened to one.
+No language user or expert has checked these words or listened to one.
 
 **Armenian** is Eastern Armenian as in Yerevan, typed in the reformed spelling of Armenia. Sounds, syllables, and stress follow Seyfarth and others ([2024](https://doi.org/10.1017/S0025100323000130)). Western Armenian, spoken by much of the diaspora, has other sounds for many letters, and the page does not have it.
 
@@ -424,7 +424,7 @@ Spelling does not show everything. In many words a voiced letter stands for a so
 - A word such as *քսան* [kʰəˈsɑn] twenty can lose its [ə]. We keep it.
 - Left out: weaker stress on the first syllable, fricative forms of *ր*, and words without stress, such as the forms of “to be,” which get stress here.
 
-No speaker of Armenian has checked these words or listened to one.
+No language user or expert has checked these words or listened to one.
 
 **Triqui** is the language of San Martín Itunyoso in Oaxaca, typed in the spelling of DiCanio and Cruz Martínez. Sounds, tones, and spelling follow DiCanio ([2010](https://doi.org/10.1017/S0025100310000034)). Other Triqui towns have other tones and spellings.
 
@@ -452,7 +452,7 @@ The spelling has one sign, *à*, for two tones, so the page offers both. A sylla
 - Left out: the sound [cn] of *cnákinj*, opossum, [ð ɣ ɣʷ], each in one native word, and the trilled and voiceless forms of [ɾ].
 - Long stops often have a short breath before them, 37 ms in 68 percent of cases. The model leaves it out.
 
-No speaker of Triqui has checked these words or listened to one.
+No language user or expert has checked these words or listened to one.
 
 **Mapudungun** is the language of the Mapuche, in Chile and Argentina, typed in the spelling of Zúñiga (2001), with *sh* added. Sounds follow Sadowsky and others ([2013](https://doi.org/10.1017/S0025100312000369)), who describe Isla Huapi in the south. Other regions have other sounds, and many people write with other alphabets.
 
@@ -473,7 +473,7 @@ Words of two syllables that end in a vowel vary, and the page offers both. Liste
 - The paper also hears a second, weaker stress in words of four or more syllables. Molineaux finds no sign of one in simple words, so we leave it out.
 - The apostrophe can also be typed as ’. A syllable has at most one consonant before its vowel and one after it, so Spanish loans with other shapes do not work.
 
-No speaker of Mapudungun has checked these words or listened to one.
+No language user or expert has checked these words or listened to one.
 
 **Dinka** is spoken in South Sudan. We follow the dialect of Luanyjang, as described by Remijsen & Manyang ([2009](https://doi.org/10.1017/S0025100308003605)). Other dialects have other lengths and tones.
 
@@ -495,7 +495,7 @@ Dinka spelling does not mark tone and has two lengths, not three. The accents an
 - Only the last syllable has a tone. One before it can be high, which the last tone decides. The model leaves it in the middle (*ours*).
 - Left out: last stops can stay closed, last [l r m n] can be very short, and [p t c k] can weaken between vowels.
 
-No speaker of Dinka has checked these words or listened to one.
+No language user or expert has checked these words or listened to one.
 
 **Nungon** is spoken in villages of the Uruwa valley in Papua New Guinea. Its spelling shows every sound but not the stress. Rules and examples are from Sarvasy ([2014](https://doi.org/10.25903/7d6p-6746), chapter 2), in the speech of the village of Towet. Other villages speak differently.
 
@@ -514,7 +514,7 @@ Stress goes to the first syllable with a long or gliding vowel. Without one it g
 - The thesis describes these patterns, and the exact rules are *ours*. They place the stress as printed in 201 of the 258 words of the chapter that we compared. The other 57 are in a list, so the model gives all 258 as printed. We made the rules with these words in view, so the count does not show how well they do on new ones.
 - The thesis sometimes writes one sound in two ways. We write [ɾ] where it has [r] or [ɾ], and [ᵐb] where it has [mb].
 - Left out: a long consonant where two equal ones meet, *l* for *r*, which are both heard, and weaker stress after the main one.
-- No Nungon speaker has checked these words or listened to one.
+- No language user or expert has checked these words or listened to one.
 
 **Turkish** comes from its spelling, for an Istanbul accent.
 
@@ -562,7 +562,7 @@ No Turkish, Finnish, or Estonian speaker has checked these rules or listened to 
 | A syllable can end only in [p̚ t̚ k̚ ʔ m n ŋ w j], and the stops are not released | *ครับ* [kʰɾap̚˦˥] |
 | *r* is a tap | *เรือ* [ɾɯa̯˧] |
 
-The inventory follows Tingsabadh & Abramson ([1993](https://doi.org/10.1017/S0025100300004746)), who say that *r* is most often a tap. Many speakers say [l] instead or drop it after another consonant. The page keeps the tap. No Thai speaker has checked these words or listened to one.
+The inventory follows Tingsabadh & Abramson ([1993](https://doi.org/10.1017/S0025100300004746)), who say that *r* is most often a tap. Many speakers say [l] instead or drop it after another consonant. The page keeps the tap. No language user or expert has checked these words or listened to one.
 
 **Kazakh** comes from its spelling, in Cyrillic or in the Latin letters of April 2021. The sounds and most of the rules are those of McCollum & Chen ([2021](https://doi.org/10.1017/S0025100319000185)), who describe one woman from the Zhambyl region.
 
@@ -581,7 +581,7 @@ We compared the rules with the 705 words of two letters or more in the broad lis
 - **Stress.** The page gives none. Kazakh is often said to stress its last syllable, but that study of one speaker could not confirm it.
 - Words from Russian are read by the same rules, although many speakers say them as in Russian.
 - Left out: [β ɣ] for *п к* between vowels, [χ] for *қ* in fast speech, and a short vowel before *р* at the start of a word.
-- No Kazakh speaker has checked these words or listened to one.
+- No language user or expert has checked these words or listened to one.
 
 **Pitjantjatjara** comes from its spelling. The sounds and rules are those of Tabain & Butcher ([2014](https://doi.org/10.1017/S0025100314000073)), whose main speaker is a woman from Areyonga in the Northern Territory.
 
@@ -598,7 +598,7 @@ We compared the rules with the 705 words of two letters or more in the broad lis
 - ***r* without a line** is a trill or a tap. A tap is the most common, so we write [ɾ].
 - ***tj ny ly*** are made with the blade of the tongue, just behind the ridge. Our [c ɲ ʎ] are made with its middle, farther back. At the start of a word *tj* also has a strong hiss, which we leave out.
 - Left out: voice in stops between vowels, *t* and *ṯ* as taps, softer *tj*, and syllables dropped in fast speech.
-- No Pitjantjatjara speaker has checked these words or listened to one.
+- No language user or expert has checked these words or listened to one.
 
 **Hadza** has no agreed spelling (Coburn 2024, *The Hadza Language: Vitality, Phonetics, and Phonology*, Indiana University, first 80 pages read), so the letters here are *ours*. They are close to those of Swahili and, for clicks, Xhosa. Sounds, tones, and words are from Harvey, Griscom & Coburn ([2026](https://journals.flvc.org/sal/en/article/view/135198)).
 
@@ -616,7 +616,7 @@ We compared the rules with the 705 words of two letters or more in the broad lis
 - **Clicks with and without breath.** The sketch tells them apart. The study of 1996 found no such difference. We follow the sketch.
 - **Stress** is not marked. The sources describe tone and not stress.
 - Left out: last vowels that lose their voice, which is common, *l* as a tap between vowels, the rare vowels [ĩ ũ] unless you type them, and a lip click known from one exclamation.
-- No Hadza speaker has checked these words or listened to one.
+- No language user or expert has checked these words or listened to one.
 
 **Greenlandic** comes from its spelling, which changed in 1973 to follow the sounds closely. The accent is West Greenlandic. The rules are from Wikipedia ([Greenlandic phonology](https://en.wikipedia.org/wiki/Greenlandic_phonology), [Inuit phonology](https://en.wikipedia.org/wiki/Inuit_phonology)), which takes them from Fortescue, Rischel, and others. We have not read those.
 
@@ -632,7 +632,7 @@ We compared the rules with the 705 words of two letters or more in the broad lis
 
 We compared the rules with the 1,582 words of [WikiPron](https://github.com/CUNY-CL/wikipron). 1,548 agree, when we allow for what its transcription leaves out, such as the change of a vowel before [q]. Most of the rest are words from Danish or differ only in notation. The page knows no letters that Greenlandic lacks, such as *c* and *æ*.
 
-Real vowels change more than this. They are less extreme in fast speech, and *i* is rounded between *p*, *m*, and *v*. Those changes are left out. No Greenlandic speaker has checked these words or listened to one.
+Real vowels change more than this. They are less extreme in fast speech, and *i* is rounded between *p*, *m*, and *v*. Those changes are left out. No language user or expert has checked these words or listened to one.
 
 **Vietnamese** comes from its spelling, which shows every sound and tone. The accent is that of Hanoi, after Kirby ([2011](https://doi.org/10.1017/S0025100311000181)). Each syllable is written apart, so a word can have spaces, as in *Việt Nam*.
 
@@ -648,7 +648,7 @@ Real vowels change more than this. They are less extreme in fast speech, and *i*
 
 We compared the rules with 27,000 Hanoi words of [WikiPron](https://github.com/CUNY-CL/wikipron). 87 percent agree. Nearly all the rest differ in notation: WikiPron writes [ï] before *nh* and *ch* and [ʊw] before *ng* and *c*. It also has [iw] for *ưu*, which Kirby says is usual in everyday speech. We keep [ɨw]. Kirby says that [ɓ ɗ] are not always implosive. They always are here. The page knows no loanwords with letters or endings that Vietnamese lacks.
 
-No Vietnamese speaker has checked these words or listened to one.
+No language user or expert has checked these words or listened to one.
 
 **Korean** comes from Hangul, or from the Revised Romanization, as in *hangugeo*. That spelling writes sounds, so we turn it into Hangul that sounds the same. *Ng* before a vowel can be read in two ways, as in *jungang*, and the page offers both unless a hyphen shows where the syllable ends. We follow the Korean [Standard Pronunciation](https://ko.wikisource.org/wiki/표준어_규정) (Ministry of Education notice 88-2, 1988), articles 5, 8 to 14, 17 to 20, and 23 to 25, with a Seoul accent.
 

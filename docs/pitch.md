@@ -2,7 +2,7 @@
 
 A gesture can move pitch, as it can move the lips. Every typed word on the [vocal tract page](http://dance.cormacleague.com/gl04/) uses this, and you can add a pitch gesture to any score.
 
-**What this is evidence for.** The tests verify that pitch follows the equations and that the sound has the pitch asked for. The timing and size of the movements were set from published measurements, so agreement with those is a fit. No listener has judged a word.
+**What this is evidence for.** The tests verify that pitch follows the equations and that the sound has the pitch asked for. The timing and size of the movements were set from published measurements, so agreement with those is a fit. No language user or expert has judged a word.
 
 ## The gesture
 

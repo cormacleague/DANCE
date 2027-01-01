@@ -257,7 +257,7 @@ const gray=Math.round(255*(dark?v:1-v));
   function stop(){
     plays++;cancelAnimationFrame(raf);raf=null;
     if(player){player.stop();player.disconnect();player=null}
-    $('go').textContent='▶ Play';
+    $('go').textContent='▶ Play';d?.playing?.(false);
   }
   function seek(i,send=true){
     idx=Math.min(d.frames.length-1,Math.max(0,Math.round(i)));
@@ -279,7 +279,7 @@ const gray=Math.round(255*(dark?v:1-v));
       const a=sound();
       if(a instanceof Promise){
         d.stop?.();stop();raf=0;const mine=plays;ctx.resume().catch(()=>{});
-        $('go').textContent='Pause';$('scopeStatus').textContent='Making the sound…';
+        $('go').textContent='Pause';$('scopeStatus').textContent='Making the sound…';d.playing?.(true);
         const end=next=>()=>{if(plays===mine){stop();$('scopeStatus').textContent='';next()}};
         a.then(end(play),end(()=>{$('scopeStatus').textContent='This sound could not be made.'}));
         return;
@@ -305,7 +305,7 @@ const gray=Math.round(255*(dark?v:1-v));
         audioStart=ctx.currentTime;player.start(audioStart,idx*d.dt/1000);
       }catch{stop();$('scopeStatus').textContent='Audio unavailable. Uncheck Sound for visual playback.';return}
     }
-    $('go').textContent='Pause';
+    $('go').textContent='Pause';d.playing?.(true);
     function tick(){
       const elapsed=player?(ctx.currentTime-audioStart)*1000:performance.now()-t0;
       seek(base+speed*elapsed/d.dt);
@@ -417,5 +417,6 @@ const gray=Math.round(255*(dark?v:1-v));
     }
     manual(i);
   }
-  return {revoice,set,defer,follow,stop,open:()=>{panel.open=true},panel,sample:()=>idx,jump};
+  // `playing` of the data is told when playback starts and stops.
+  return {revoice,set,play,defer,follow,stop,open:()=>{panel.open=true},panel,sample:()=>idx,jump};
 })();

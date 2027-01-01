@@ -1,4 +1,10 @@
 'use strict';
+// The loudest 40 ms is the same in every voice, so that none wins by being louder.
+function voiceLevel(pcm){
+  let top=0,peak=0;for(const v of pcm)peak=Math.max(peak,Math.abs(v));
+  for(let i=0;i+1764<=pcm.length;i+=441){let x=0;for(let k=i;k<i+1764;k++)x+=pcm[k]**2;top=Math.max(top,x/1764)}
+  return Math.min(.12/Math.sqrt(top||1),.95/(peak||1));
+}
 // The same movements in each of the three voices. Every sound is made here, when it is asked for.
 (()=>{
   const $=id=>document.getElementById(id);
@@ -18,12 +24,6 @@
     const r=run(s),hz=voice==='pavane'?pitch():135,tune=DanceFlow.pitch(hz,r.tune,r.air.flow.creak);
     return voice==='pt'?DanceAudio.render(r.areas(),tune,r.air.flow):VoiceSwitch.sing(voice,TractVoice.moving(r,tune),hz);
   }
-  // The loudest 40 ms is the same in every voice, so that none wins by being louder.
-  function level(pcm){
-    let top=0,peak=0;for(const v of pcm)peak=Math.max(peak,Math.abs(v));
-    for(let i=0;i+1764<=pcm.length;i+=441){let x=0;for(let k=i;k<i+1764;k++)x+=pcm[k]**2;top=Math.max(top,x/1764)}
-    return Math.min(.12/Math.sqrt(top||1),.95/(peak||1));
-  }
   function label(voice){for(const b of document.querySelectorAll('[data-play]')){const on=b.dataset.play===voice;b.textContent=(on?'■ Stop':'▶ ')+(on?'':b.dataset.play==='all'?'All three, one after another':'Play '+now.name)}}
   function stop(){turn++;if(source){source.onended=null;source.stop();source=null}label();$('status').textContent='';for(const c of document.querySelectorAll('.voice'))c.classList.remove('on')}
   async function one(voice,mine){
@@ -31,7 +31,7 @@
     let pcm;try{pcm=await samples(voice,now)}finally{clearTimeout(slow)}
     if(mine!==turn)return;
     $('status').textContent='Playing '+NAMES[voice];$(voice).classList.add('on');
-    const buffer=context.createBuffer(1,pcm.length,DanceAudio.rate),gain=level(pcm);buffer.copyToChannel(pcm.map(v=>v*gain),0);
+    const buffer=context.createBuffer(1,pcm.length,DanceAudio.rate),gain=voiceLevel(pcm);buffer.copyToChannel(pcm.map(v=>v*gain),0);
     await new Promise(done=>{source=context.createBufferSource();source.buffer=buffer;source.connect(context.destination);source.onended=done;source.start()});
     if(mine===turn){source=null;$(voice).classList.remove('on')}
   }
@@ -44,6 +44,7 @@
       if(mine===turn)stop();
     }catch{if(mine===turn){stop();$('status').textContent='This sound could not be made.'}}
   }
+  addEventListener('bench-play',()=>stop());
   function choose(s){stop();now=s;for(const b of $('sounds').children)b.setAttribute('aria-pressed',b.sound===s);$('hear').textContent=s.hear;label()}
   for(const s of SOUNDS){const b=document.createElement('button'),i=document.createElement('span');b.type='button';b.sound=s;b.append(s.name+' ');i.textContent='['+s.ipa.replace('.','')+']';b.append(i);b.onclick=()=>choose(s);$('sounds').append(b)}
   for(const b of document.querySelectorAll('[data-play]'))b.onclick=()=>play(b.dataset.play);

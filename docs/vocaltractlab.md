@@ -4,7 +4,7 @@ Every page with a player has three voices. **PAVANE** is [DANCE's own](pavane.md
 
 The shapes and their timing stay DANCE's. Only what turns them into sound changes, so a difference that you hear comes from the acoustic model.
 
-**Status.** Synthetic. No listening test has judged any of the voices. This is not VocalTractLab's own speech: its speaker, its tongue and its gestures are not used.
+**Status.** Synthetic. No language user or expert has judged any of the voices. This is not VocalTractLab's own speech: its speaker, its tongue and its gestures are not used.
 
 ## What is used
 

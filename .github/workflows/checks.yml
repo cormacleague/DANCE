@@ -103,6 +103,8 @@ jobs:
       - run: node tests/estonian.cjs
       - run: node tests/thai.cjs
       - run: node tests/swahili-xhosa.cjs
+      - run: node experiments/pavane-listening/check.cjs
+      - run: node experiments/pavane-listening/controls.cjs
       - run: node tests/sources.cjs
       - run: node tests/prosody.cjs
       - run: node tests/mixes.cjs

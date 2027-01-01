@@ -36,4 +36,9 @@ const at=(ipa,k,share)=>{const {tune,nodes}=make(ipa,'xh'),v=nodes.filter(n=>n.r
 near(at('ná.náː.ná',1,.9)-at('nà.nàː.nà',1,.9),4,.4,'high over low');assert(at('ná.dáː.ná',1,.35)-at('ná.dʱáː.ná',1,.35)>.4,'breathy consonants lower pitch');
 assert(at('nà.nâː.nà',1,.4)-at('nà.nâː.nà',1,.98)>1,'a falling tone falls');
 {const {tune,nodes,air}=make(swahili.kidogo,'sw'),top=tune.indexOf(Math.max(...tune)),v=nodes.filter(n=>n.role==='vowel');assert(top>v[1].on&&top<v[2].on+60,'peak '+top);assert(tune[air.can.lastIndexOf(true)]<-2.5)}
+// No sound is lost between its neighbors. The lips stay open at a click before a rounded vowel, and the nose is shut before an ejective opens.
+for(const [lang,vowels] of [['xh','aɔu'],['hts','aou']])for(const c of ['k͡ǀ','k͡ǃ','k͡ǁ'])for(const v of vowels){
+  const {run,air}=make('i.'+c+v+'.ta',lang),gap=Math.min(...run.frames[air.clicks[0].ms].rows.filter(r=>r.wall>=170).map(r=>r.area));assert(gap>20,c+v+' '+gap+' mm2 at the lips')}
+for(const [ipa,lang] of [[xhosa.amkela,'xh'],['a.m̩.pʼa','xh'],['an.tʼa','hts'],['an.tʼa','quc'],['an.tʼa','ka'],['am.pʼa','ka'],['aŋ.kʼa','ka']]){
+  const {air}=make(ipa,lang),end=air.spans.at(-1)[1]-3;assert(air.flow.port[end]<1&&air.mouth[end]>10,ipa+' '+lang+' '+air.mouth[end].toFixed(1)+' cm H2O')}
 console.log('PASS Swahili and Xhosa: '+(Object.keys(swahili).length+Object.keys(xhosa).length)+' spellings, implosives, clicks at '+Math.round(Math.min(...deep))+' to '+Math.round(Math.max(...deep))+' cm H2O, breath '+puff.join('/')+' ms, long vowels '+long.join('/')+' ms, tones');

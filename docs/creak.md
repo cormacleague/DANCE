@@ -89,6 +89,6 @@ The thesis calls the other Dinka vowels creaky, and Remijsen & Manyang ([2009](h
 - **Airflow does not change.** The [airflow model](airflow.md) sees only the opening of the glottis, so it does not know that creak lets less air through.
 - **The pitch line** on the page has a gap where the voice creaks, because creak has no steady pitch.
 - **Only K’iche’, Mohawk, Vietnamese, Danish, and Triqui creak so far.** The low Chinese tone is creaky for many speakers, and is not here.
-- No listener has judged it.
+- No language user or expert has judged it.
 
 `node tests/creak.cjs` runs the checks.
