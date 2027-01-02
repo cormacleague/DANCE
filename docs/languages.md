@@ -14,7 +14,7 @@ The [languages page](../languages/index.html) shows where the 49 languages of th
 
 The page names Glottolog under the globe, the tree, and the counts, and each card links to the entry of its language there.
 
-Glottolog’s groups are one careful reading of the evidence. Other linguists draw some of them differently.
+Glottolog’s groups are one careful reading of the evidence. Other linguists draw some of them differently. It puts Haitian Creole under French, because most of its words come from French. Linguists disagree about where creoles belong in a family tree.
 
 ## What the dots leave out
 

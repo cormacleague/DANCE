@@ -39,7 +39,7 @@ The score is given twice, for [phonemes and for phones](phonemes.md). The rankin
 | They found | We find |
 | --- | --- |
 | Real systems have more local symmetry than random ones | The same. Each language scores higher than the average of 200 random systems of its size, drawn from the phonemes of all our languages by how common they are, for consonants and for vowels |
-| Vowels have more local symmetry than consonants: 0.91 against 0.68 on their scale | The same direction: 85 against 68 on ours. That both have 68 is a coincidence |
+| Vowels have more local symmetry than consonants: 0.91 against 0.68 on their scale | The same direction: 84 against 69 on ours |
 | *p t k, b d g, f s x* is not symmetrical, since the fricatives have no voiced partners | We differ. Our stops have a grid of their own and get full marks. The fricatives have one row, so they have no grid |
 | Consonants are no more balanced than chance in global symmetry, and systems are more economical than chance | Not tested |
 
