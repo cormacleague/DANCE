@@ -29,6 +29,7 @@ const WeWords={
   hi:{name:'Hindi',words:[["हम","ɦəm"]]},
   id:{name:'Indonesian',words:[["kita","ˈki.t̪a","You included"],["kami","ˈka.mi","Not you"]],
     note:"These tell whether you are included.",source:["Wikipedia, Clusivity","https://en.wikipedia.org/wiki/Clusivity"]},
+  ga:{name:'Irish',words:[["muid","mɪdʲ"]]},
   it:{name:'Italian',words:[["noi","noi̯"]]},
   ja:{name:'Japanese',words:[["私たち","wa.ta.ɕiꜜ.ta.t͡ɕi","General"],["僕たち","boꜜ.kɯ̥.ta.t͡ɕi","Informal"],["我々","wa.ɾe.wa.ɾe","Formal"]],
     note:"*僕たち* is informal. *我々* is formal, as when speaking for a company.",source:["Wikipedia, Japanese pronouns","https://en.wikipedia.org/wiki/Japanese_pronouns"]},

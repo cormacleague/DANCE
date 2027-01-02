@@ -219,6 +219,13 @@ const LanguageSources=(()=>{
       ['Pitch','How it moves is from [Faraclas 1987](https://www.coli.uni-saarland.de/groups/FK/speech_science/icphs/ICPhS1987/11_ICPhS_1987_Vol_6/p11.6_169.pdf), which also reports the work of Wurm.'],
       ['Words for “we”','[Wikipedia, Tok Pisin](https://en.wikipedia.org/wiki/Tok_Pisin).']],
       ours:'How far pitch moves, stress on the first syllable of words we have no source for, and how much breath follows *p t k*.'},
+    ga:{voice:'Connacht Irish, as in Connemara. The vowels are from two men whose home we do not know, chosen because they speak like the west.',rows:[
+      ['Sounds and spelling','[Wikipedia on spelling](https://en.wikipedia.org/wiki/Irish_orthography) and [on sounds](https://en.wikipedia.org/wiki/Irish_phonology), in the Connacht column.'],
+      ['Vowels and lengths','Our medians from 116 sentences that two men read in the [FLEURS recordings](https://arxiv.org/abs/2205.12446) (Conneau and others 2022).'],
+      ['Breath after stops','[Ní Chiosáin & Padgett 2012](https://doi.org/10.1017/S0025100312000059), one woman from Connemara.'],
+      ['Pitch','[Dalton & Ní Chasaide 2005](https://www.isca-archive.org/interspeech_2005/dalton05_interspeech.html), two women from Cois Fharraige in Connemara.'],
+      ['Word for “we”','[Wikipedia, Connacht Irish](https://en.wikipedia.org/wiki/Connacht_Irish).']],
+      ours:'The length of [ə] and of the last vowel, breath after *c* and inside words, how far pitch moves, how syllables are divided, and how far the tongue moves in broad and slender consonants.'},
     yuw:{voice:'Nungon of the village of Towet, in the Uruwa valley of Papua New Guinea.',rows:[
       ['Sounds and stress','Spelling rules, written by us from the grammar of [Sarvasy 2014](https://doi.org/10.25903/7d6p-6746). Words with stress elsewhere are in a list taken from it.'],
       ['Vowels','Two men telling stories ([Sarvasy and others 2022](https://doi.org/10.3389/fpsyg.2022.805447)).'],

@@ -1,6 +1,6 @@
 # Languages
 
-The [languages page](../languages/index.html) shows where the 50 languages of the vocal tract page are from and how they are related. A globe, a family tree, and a card share one choice.
+The [languages page](../languages/index.html) shows where the 51 languages of the vocal tract page are from and how they are related. A globe, a family tree, and a card share one choice.
 
 ## Sources
 
@@ -22,7 +22,7 @@ A dot is not a map of where a language is spoken. It gives no idea of how far th
 
 ## How the sample leans
 
-27 of the 50 languages are from Eurasia, 54 percent, while Eurasia has 23 percent of the world’s languages. 14 are Indo-European, 28 percent against 8. We chose languages with published measurements of their speakers, and those are not spread evenly. Australia has one, Pitjantjatjara. Basque and Hadza are isolates: no relative of either is known, so each is its own family in the tree. New Guinea has one, Nungon. Kabardian is the one language of its family, Abkhaz-Adyge, which is not related to Georgian as far as anyone has shown. Mapudungun is the one language of its family too, Araucanian. South America has three languages, Guaraní, Mapudungun, and Quechua.
+28 of the 51 languages are from Eurasia, 55 percent, while Eurasia has 23 percent of the world’s languages. 15 are Indo-European, 29 percent against 8. We chose languages with published measurements of their speakers, and those are not spread evenly. Australia has one, Pitjantjatjara. Basque and Hadza are isolates: no relative of either is known, so each is its own family in the tree. New Guinea has one, Nungon. Kabardian is the one language of its family, Abkhaz-Adyge, which is not related to Georgian as far as anyone has shown. Mapudungun is the one language of its family too, Araucanian. South America has three languages, Guaraní, Mapudungun, and Quechua.
 
 The comparison counts languages, not speakers.
 

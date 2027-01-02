@@ -20,6 +20,7 @@ const FeedbackWords={
 "haw":{"name":"Hawaiian","words":[["ʻāina","ˈʔaːi̯.na"],["aloha","aˈlo.ha"],["pau","pau̯"],["paʻu","ˈpa.ʔu"],["humuhumunukunukuāpuaʻa","hu.mu.hu.mu.nu.ku.nu.kuˌaː.puˈa.ʔa"]]},
 "hi":{"name":"Hindi","words":[["घोड़ा","ɡʱoː.ɽaː"],["पल","pəl"],["फल","pʰəl"],["बल","bəl"],["भालू","bʱaː.luː"]]},
 "id":{"name":"Indonesian","words":[["bahasa","baˈha.sa"],["kucing","ˈkʊ.t͡ʃɪŋ"],["becak","ˈbe.t͡ʃaʔ"],["babat","ˈba.bat̪̚"],["teras","ˈt̪e.ɾas"],["keenam","kə.ʔəˈnam"]]},
+"ga":{"name":"Irish","words":[["Gaeilge","ˈɡeːlʲ.ɟə"],["bó","boː"],["beo","bʲoː"],["dearg","ˈdʲa.ɾəɡ"],["mná","mɾɑː"],["uisce","ˈɪʃ.cə"]]},
 "it":{"name":"Italian","words":[["cappuccino","kap.putˈt͡ʃiː.no"],["pala","ˈpaː.la"],["palla","ˈpal.la"],["gnocchi","ˈɲɔk.ki"]]},
 "ja":{"name":"Japanese","words":[["いらっしゃい","i.ɾaɕ.ɕaꜜ.i"],["箸","haꜜ.ɕi"],["橋","ha.ɕiꜜ"],["きって","ki̥t.te"]]},
 "quc":{"name":"K’iche’","words":[["k'iche'","kʼiˈt͡ʃeʔ"],["ja'","χaʔ"],["chaj","t͡ʃaχ"],["chäj","t͡ʃəχ"],["pö't","pɔʔt"],["chïkop","t͡ʃkop"]]},

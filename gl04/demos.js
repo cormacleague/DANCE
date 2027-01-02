@@ -176,6 +176,13 @@ const Demos={
     ['nating','Nothing','*Nating* means “nothing,” with the stress and the high pitch on the first syllable. Compare *natíng*.'],
     ['natíng','I think','*Nating* with stress on the second syllable means “I think” or “probably.” The accent is ours, and the spelling has none.'],
     ['pik','Pig','*Pik* means “pig.” Stops have no voice at the end of a word, so it ends in [k].']],
+  ga:[
+    ['Gaeilge','Irish','*Gaeilge* is the name of the language. The first [ɡ] is broad, and the last, [ɟ], is slender, made at the palate.'],
+    ['bó','Cow','*Bó* means “cow.” Its [b] is broad, with the back of the tongue raised. Compare *beo*.'],
+    ['beo','Alive','*Beo* means “alive.” The *e* only says that the [bʲ] is slender, with the tongue raised toward the palate. Compare *bó*.'],
+    ['dearg','Red','*Dearg* means “red.” A short [ə] that the spelling does not show parts the [ɾ] and the [ɡ].'],
+    ['mná','Women','*Mná* means “women.” In Connemara an *n* after another consonant at the start of a word is said as [ɾ].'],
+    ['uisce','Water','*Uisce* means “water.” The English word *whiskey* comes from it.']],
   yuw:[
     ['yaarop','Moon','It means “moon” and “month.” The first vowel is long, [ˈjaː], and takes the stress. The last [p̚] closes without a puff.'],
     ['bot','Pig','It means “pig.” The vowel is the open [ɔ], and it is short. Compare *bööt*.'],
