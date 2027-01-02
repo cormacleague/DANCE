@@ -22,13 +22,13 @@ const TractVoice=(()=>{
     return {areas,walls,hz,squeeze};
   }
   // A click keeps thin air between its two closures until the front one opens.
-  function pocket(frames,{ms,drop}){
+  function pocket(frames,{ms,drop,symbol}){
     const t=ms-1,now=frames[t].rows.map((r,i)=>r.area<=0&&r.wall>=72?i:-1).filter(i=>i>=0);
     // The widest gap between two closed places is the pocket.
     let first=0,last=-1;for(let i=1;i<now.length;i++)if(now[i]-now[i-1]-2>last-first){first=now[i-1]+1;last=now[i]-1}
     if(last<first)return [];
     let from=t;while(from>0&&frames[from-1].rows[last+1].area<=0&&frames[from-1].rows[first-1].area<=0)from--;
-    return [{from,to:ms,first,last,pressure:drop}];
+    return [{from,to:ms,first,last,pressure:drop,click:symbol}];
   }
   // Behind an ejective the pressure is that of our own air model. Its walls are stiffer than theirs, so the same squeeze gives more.
   function ejected(frames,{drive,mouth,spans},squeeze){
@@ -62,7 +62,7 @@ const TractVoice=(()=>{
   function consonant(run,hz){
     const {c}=run,on=run.frames.map((_,t)=>Math.max(0,Math.min(1,run.k(t)))),noisy=c.jet||c.lateral&&!/approximant|flap/.test(c.manner);
     const sides=c.jet||c.lateral?on.map(k=>noisy?k:k>.1?-1:0):undefined;
-    return driven(run.frames,{...run,...(c.click&&{clicks:[{ms:run.opened,drop:run.drop}]})},hz,{...(c.jet&&{areas:run.frames.map((f,t)=>teeth(f,heard(f),on[t],c.at,c.place==='retroflex'?0:c.at))}),sides,teeth:on.map(()=>c.jet?JET:EDGE)});
+    return driven(run.frames,{...run,...(c.click&&{clicks:[{ms:run.opened,drop:run.drop,symbol:c.symbol}]})},hz,{...(c.jet&&{areas:run.frames.map((f,t)=>teeth(f,heard(f),on[t],c.at,c.place==='retroflex'?0:c.at))}),sides,teeth:on.map(()=>c.jet?JET:EDGE)});
   }
   return {held,shapes,gaps,moving,consonant};
 })();
