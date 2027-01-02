@@ -204,7 +204,7 @@ Two gestures do this, both timed with the stressed vowel. The first raises pitch
 | Falling, *à:* | 1.1, 2.4, −0.8 | −4.1 | 3.0, 1.4, −3.1, then −4.0 |
 | High, *á* | 2.3, 4.2, 4.7 | see below | 3.6, 4.4, 4.4, then −3.9 |
 
-The falling accent falls further and sooner in the model. That makes the two long accents easier to tell apart, and is *ours*. After a high accent the last vowel was even higher in three of the six words, and low in the others. The model always ends low.
+The falling accent falls further and sooner in the model. That makes the two long accents easier to tell apart, and is *ours*. In the first syllable, as in *ì:’i*, there is no vowel before it to rise from, so pitch starts high and falls. That is *ours* too, since the table does not separate such words. After a high accent the last vowel was even higher in three of the six words, and low in the others. The model always ends low.
 
 **Indonesian** pitch is *ours*: 2 semitones up on the syllable before the last, or on the last if the one before has [ə], and 4 down at the end, as in a statement. The man in the recordings of Soderberg & Olson ([2008](https://doi.org/10.1017/S0025100308003320)) mostly lets his pitch rise through each word instead, which may be how he reads a list. Studies disagree on whether Indonesian words have any stress.
 
