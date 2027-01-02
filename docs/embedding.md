@@ -28,5 +28,5 @@ They are in `embed/words.js`, one line for each language, with their IPA. So a r
 - Sixteen languages have more than one form here, and a bubble says how they differ, with a source. The notes for French and Yoruba have no source yet.
 - We chose the forms. Japanese and Thai have more than we list. Estonian has a long form, *meie*, which our rules can read in two ways, so only *me* is here.
 - For K’iche’, *öj* is the form of Chichicastenango ([Wood 2020](https://elizabethawood.github.io/files/Wood2020.pdf)). With a tense vowel, *oj* means “avocado.” Some other towns say *uj*.
-- Mohawk *í:’i* stands for “I,” “me,” and “us” ([Six Nations Polytechnic](https://ecampusontario.pressbooks.pub/mohawklanguageresource/chapter/free-pronouns/)). Mostly “we” is part of the verb, in several forms.
-- No language user or expert has checked the words or the sounds.
+- Mohawk *ì:’i* is just first person: “I,” “me,” “my,” “we,” “us,” “our.” It does not tell number, or whether you are included, and it has a falling accent ([Mithun 2017](https://escholarship.org/uc/item/4827q1sb), pages 772–773 and 779). Mostly “we” is part of the verb, in several forms that do tell.
+- An expert corrected the accent and meaning of the Mohawk word. Otherwise no language user or expert has checked the words, and none has checked the sounds.
