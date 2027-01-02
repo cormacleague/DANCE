@@ -668,6 +668,32 @@ Five postures serve [typed words](text.md) and are not on the chart. We found no
 
 All five land within 1 percent. These are fits, not predictions. Medians are taken again around the first median, so that wrong values count less.
 
+## Irish vowels
+
+Thirteen postures serve [typed words](text.md) and are not on the chart. We found no published table of Irish vowels in Hz, so we measured them in the [FLEURS recordings](https://arxiv.org/abs/2205.12446) of Irish (CC BY), which do not say where a reader is from. We grouped the recordings by voice. In two men *á* is well behind short *a* and *ú* is far back, as is described for Connacht, and we used only those two. In the other groups of men *ú*, and in some *á* too, is further forward, as in Ulster. We did not measure the women. That they are from the west is our reading, not a fact we know.
+
+One published check is possible. The F2 of *á* between broad consonants was 950 to 1,060 Hz for a woman from Connemara ([Ní Chiosáin & Padgett 2012](https://doi.org/10.1017/S0025100312000059), appendix), and 1,200 to 1,350 for short *a*. Our two men have 960 and 1,110 to 1,160.
+
+Each value is the median at the middle of vowels of 45 ms or more, away from nasals, averaged over the two men.
+
+| Vowel | Hz |
+| --- | --- |
+| iː | 285, 2125 |
+| ɪ | 390, 1745 |
+| eː | 407, 1950 |
+| ɛ | 528, 1605 |
+| a between broad consonants | 635, 1140 |
+| a beside a slender one | 650, 1282 |
+| ɑː | 546, 962 |
+| ɔ | 480, 981 |
+| oː | 438, 810 |
+| ʊ | 445, 964 |
+| uː after a broad consonant | 365, 1060 |
+| uː after a slender one | 330, 1330 |
+| ə | 525, 1440 |
+
+All land within 1 percent. These are fits, not predictions. A vowel that glides goes from the posture of its first sign to that of its second.
+
 ## Nungon vowels
 
 Six postures serve [typed words](text.md) and are not on the chart. The references are the means of two men telling stories (Sarvasy, Li, Elvin & Escudero [2022](https://doi.org/10.3389/fpsyg.2022.805447), Table 6), over all places in a word and over short and long vowels together. Vowels beside a nasal were left out there.
