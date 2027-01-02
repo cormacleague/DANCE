@@ -6,7 +6,7 @@ const menu=[.../<select id="language"[^]*?<\/select>/.exec(read('gl04/index.html
 assert.deepEqual(M.languages.map(l=>[l.id,l.name]),menu,'Add a new language to languages/build.cjs too');
 assert.equal(new Set(M.languages.map(l=>l.code)).size,menu.length);
 for(const l of M.languages){assert.equal(l.line[0],l.family,l.name);assert(l.branch===null||l.line.includes(l.branch),l.name);assert(Object.hasOwn(M.world.areas,l.area),l.name)}
-assert.deepEqual(M.languages.filter(l=>l.moved).map(l=>[l.id,l.moved]),[['en','Kansas City'],['pt','São Paulo'],['es','Mexico City']]);for(const l of M.languages.filter(l=>l.moved))assert(read('docs/languages.md').includes(l.moved)&&read('languages/index.html').includes(l.moved));
+assert.deepEqual(M.languages.filter(l=>l.moved).map(l=>[l.id,l.moved]),[['en','the middle of the United States'],['pt','São Paulo'],['es','Mexico City']]);for(const l of M.languages.filter(l=>l.moved))assert(read('docs/languages.md').includes(l.moved)&&read('languages/index.html').includes(l.moved));
 const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
 assert.equal(sum(M.world.areas),M.world.languages);assert(sum(M.world.largest)<M.world.languages);
 

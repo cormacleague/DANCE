@@ -11,7 +11,7 @@ const LANGUAGES=[['ar','Arabic','stan1318','Semitic'],['hy','Armenian','nucl1235
   ['kbd','Kabardian','kaba1278','Circassian'],['kk','Kazakh','kaza1248','Kipchak'],['quc','K’iche’','kich1262','Core Quichean'],['ko','Korean','kore1280',null],['mi','Māori','maor1246','Polynesian'],['arn','Mapudungun','mapu1245',null],['moh','Mohawk','moha1258','Northern Iroquoian'],['mn','Mongolian','halh1238','Mongolic'],['ngu','Nahuatl','guer1241','Southern Uto-Aztecan'],['nv','Navajo','nava1243','Athabaskan'],['yuw','Nungon','yaum1237','Finisterre-Huon'],['pjt','Pitjantjatjara','pitj1243','Wati'],['pl','Polish','poli1260','Slavic'],['pt','Portuguese','port1283','Romance'],['qu','Quechua','sout2991','Southern Quechua'],['ru','Russian','russ1263','Slavic'],
   ['es','Spanish','stan1288','Romance'],['sw','Swahili','swah1253','Narrow Bantu'],['tl','Tagalog','taga1270','Greater Central Philippine'],['ta','Tamil','tami1289','Tamil-Kannada'],['shi','Tashlhiyt Berber','tach1250','Berber'],['th','Thai','thai1261','Southwestern Tai'],['trq','Triqui','sanm1298','Mixtecan'],['tr','Turkish','nucl1301','Oghuz'],['vi','Vietnamese','viet1252','Vietic'],['xh','Xhosa','xhos1239','Narrow Bantu'],['yo','Yoruba','yoru1245','Yoruboid']];
 // Dots that we moved from Glottolog's point, because the model follows an accent of the Americas: the place, longitude, latitude.
-const MOVED={en:['Kansas City',-94.6,39.1],es:['Mexico City',-99.1,19.4],pt:['São Paulo',-46.6,-23.5]};
+const MOVED={en:['the middle of the United States',-98.6,39.8],es:['Mexico City',-99.1,19.4],pt:['São Paulo',-46.6,-23.5]};
 function csv(text){
   const rows=[];let row=[],cell='',quoted=false;
   for(let i=0;i<text.length;i++){const c=text[i];
