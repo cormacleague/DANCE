@@ -608,8 +608,8 @@ const WordPlan=(()=>{
     function accent(){
       const main=syllables.findIndex(y=>y.tone),k=Math.max(0,main),v=nodes.find(x=>x.role==='vowel'&&x.syllable===k),{high,low,early,turn}=ACCENT,tone=syllables[k].tone??'H',start=v.done+Math.min(0,v.done-early>-v.at/DEG?-early:0);
       const put=(id,name,target,at,rule)=>{const t=add(id,name,'tone',v.at+at*DEG,[],0);t.syllable=k;t.target=target;couple(v,t,Math.min(359,at*DEG),STRONG,rule);return t};
-      const up=Math.max(k?-200:0,start),down=v.done+v.heard*turn[tone];
-      put('T1','H',high[tone],up,'Pitch rises for the stress').ready=0;put('T2','L',low,Math.max(up+40,down),{HL:'Pitch falls inside a vowel with a falling accent',LH:'Pitch stays up in a vowel with a rising accent',H:'Pitch falls after a short high vowel'}[tone]);
+      const up=Math.max(k?-200:0,start),down=v.done+v.heard*turn[tone],first=!k&&tone==='HL'; // No vowel before it to rise from, so a falling accent there starts high (ours).
+      put('T1','H',high[tone],up,first?'Pitch starts high for the stress':'Pitch rises for the stress').ready=first?high.HL:0;put('T2','L',low,Math.max(up+40,down),{HL:'Pitch falls inside a vowel with a falling accent',LH:'Pitch stays up in a vowel with a rising accent',H:'Pitch falls after a short high vowel'}[tone]);
     }
     // Danish of Copenhagen: the stressed syllable is low and the next one jumps up, and then pitch sinks slowly. A word that ends with its stress rises
     // to its end. A syllable with stød starts higher and then falls.

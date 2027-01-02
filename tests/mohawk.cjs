@@ -21,5 +21,7 @@ for(const w of ["raksá:'a","kanien'kéha","ki'"]){const {nodes}=make(P.mohawk(w
 // The three accents. Pitch is up at the start of a falling one and down at its end, and up to the end of a rising one.
 const at=w=>{const {nodes,tune}=make(P.mohawk(w)[0],'moh'),v=nodes.filter(n=>n.role==='vowel')[1];return [.25,.5,.9].map(x=>tune[Math.round(v.on+40+(v.long-60)*x)])},rise=at('onón:ta'),fall=at('onòn:ta');
 assert(rise[1]>3&&rise[2]>2.5,'rising '+rise);assert(fall[0]>2&&fall[2]<rise[2]-2.5,'falling '+fall);
+// A falling accent in the first syllable is high when the voice starts, and falls by the end of the vowel.
+for(const w of ["ì:'i",'kà:sere']){const {nodes,air,tune}=make(P.mohawk(w)[0],'moh'),v=nodes.find(n=>n.role==='vowel'),on=Math.max(v.on,air.can.indexOf(true)),off=v.on+v.long-20,[a,b,c]=[.1,.5,1].map(x=>tune[Math.round(on+(off-on)*x)]);assert(a>2.5&&b<a+1.5&&c<a-3,w+' falls '+[a,b,c])}
 for(const w of ['onón:ta','onòn:ta','kanákta']){const {air,tune}=make(P.mohawk(w)[0],'moh');assert(tune[air.can.lastIndexOf(true)]<-2.5,w+' ends low')}
 console.log('PASS Mohawk: '+Object.keys(list).length+' spellings, vowels, long/short '+[heard.long,heard.short].map(x=>Math.round(mean(x))).join('/')+' ms, breath '+puffs.join('/')+' ms, creaky voice, rising '+rise.map(x=>x.toFixed(1))+' and falling '+fall.map(x=>x.toFixed(1)));
