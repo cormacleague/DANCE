@@ -22,7 +22,7 @@ A dot is not a map of where a language is spoken. It gives no idea of how far th
 
 ## How we chose the languages
 
-A language had to have enough published about it: a description of its sounds and spelling, and some measurements of its speakers, such as vowels in Hz, lengths, or pitch. Interesting or unusual sounds counted in its favor. The sample grew in three steps, in this order.
+A language had to have enough published about it: a description of its sounds and spelling, and some measurements of its speakers, such as vowels in Hz, lengths, or pitch. Interesting or unusual sounds counted in its favor. The first 52 languages were prototyped in three days, from December 30, 2026 to January 1, 2027, in three steps.
 
 1. **The first 16** were languages of interest to the author that were easy to start with: English, French, German, Greek, Japanese, Spanish, Chinese, Korean, Portuguese, Finnish, Turkish, Arabic, Italian, Navajo, Māori, and Yoruba.
 2. **The next 21** came one by one, most of them for something they add. Xhosa and Hadza have clicks, Georgian and Quechua ejectives, Estonian three lengths, Thai and Vietnamese tones, Tashlhiyt words without vowels, and K’iche’, Mohawk, and Danish creaky voice. Kazakh and Pitjantjatjara fill places on the globe that were empty. The others are Polish, Swahili, Hawaiian, Hindi, Russian, Indonesian, Greenlandic, and Tagalog.
