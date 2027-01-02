@@ -144,7 +144,7 @@ Made after looking at the sound, at papers and at the source of VocalTractLab, w
 
 **Pops.** DANCE gives one area per section and ms. When a narrow place slid along the tongue, it jumped from one section to the next within a ms, and contact could come as fast. The air was slammed, which popped. VocalTractLab limits the speed for the same reason (`TdsModel.cpp`). Two changes:
 
-- Each section closes and opens at a limited speed, slower near closure: the fourth root of its area (cm²) changes by at most 0.044 per ms when closing and 0.088 when opening. The numbers are *ours*.
+- Each section closes and opens at a limited speed, slower near closure: the fourth root of its area (cm²) changes by at most 0.044 per ms when closing and 0.088 when opening. The numbers are *ours*. A closure that slides to the next section while it is held stays shut where it was until the new one is. Without that, air slipped out between the two with a tick, as in *dry* (found on 2 January 2027).
 - When another section becomes the narrowest, the loss of the jet moves there within about a ms, not at once.
 
 The sharpest ms away from releases, against the voice around it:
@@ -190,7 +190,6 @@ Pink Trombone is left as it was. We tried the teeth there, and [ʃ] next to [u] 
 
 - **Sibilants next to [u].** The lips are so narrow there that [s] is strongest at 9 kHz and [ʃ] at 6.6. Speakers should be lower. This was so before.
 - The vowels do not change where the teeth are, and women and men differ little in [s]. In speakers they differ more ([Koenig et al. 2013](https://doi.org/10.1044/1092-4388(2012/12-0038)): 4.8 kHz in boys and 6.3 in girls).
-- In plain [p t k] the folds are already wide apart when the mouth closes. In speakers they start to part at about that time (Hoole & Bombien 2017). That timing belongs to all the voices.
 - The burst of [tʼ] is still too strong, 3 dB below the vowel.
 
 ## Clicks, 2 January 2027

@@ -72,10 +72,14 @@ const PavaneModel=(()=>{
   // that slams the air and pops. So the area of each section changes at a limited speed, which is slower near closure.
   function soften(list){
     const was=Float64Array.from(list[0],v=>Math.max(LEAST,(v/100)**.25));
-    return list.map((a,t)=>t?Float64Array.from(a,(v,i)=>{
-      const to=Math.max(LEAST,(v/100)**.25),q=was[i]=Math.max(was[i]-CLOSING,Math.min(was[i]+OPENING,to));
-      return q===to?v:100*q**4;
-    }):a);
+    return list.map((a,t)=>{
+      if(!t)return a;
+      const held=[];was.forEach((q,i)=>{if(q<=LEAST)held.push(i)});
+      const to=Array.from(a,v=>Math.max(LEAST,(v/100)**.25)),now=to.map((q,i)=>Math.max(was[i]-CLOSING,Math.min(was[i]+OPENING,q)));
+      // A closure that slides to the next section stays shut where it was until the new one is, or air would slip out between them.
+      if(held.length&&to.some(q=>q<=LEAST)&&!now.some(q=>q<=LEAST))for(const i of held)now[i]=LEAST;
+      was.set(now);return Float64Array.from(a,(v,i)=>now[i]===to[i]?v:100*now[i]**4);
+    });
   }
   // The pocket of each click at its own size, and the slit that air rushes in through. See CLICKS.
   function pockets(list,holds,dx){

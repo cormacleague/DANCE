@@ -804,16 +804,17 @@ Each consonant, vowel, and glide has one oscillator at 2 Hz (*ours*; a cycle las
 | Link | Asked for | Basis |
 | --- | --- | --- |
 | Consonant that begins a syllable, and its vowel | Together, strength 10 | In-phase coupling, as in [*pie*](planning.md) |
-| Two consonants that begin a syllable | Half a cycle apart, strength 6.5 (10 before a tap) | Competing coupling, as in *spy*. The strengths are *ours* |
-| Three consonants that begin a syllable | 150° from each neighbor, strength 10 | *Ours*. With 180° the three have no single best order |
+| Two consonants that begin a syllable, except before /l ʎ ɹ ʁ w j ɥ/ | Half a cycle apart, strength 6.5 (10 before a tap) | Competing coupling, as in *spy*. The strengths are *ours* |
+| Three consonants that begin a syllable, except before those | 150° from each neighbor, strength 10 | *Ours*. With 180° the three have no single best order |
+| A consonant before /l ʎ ɹ ʁ w j ɥ/ at the start of a syllable, in languages without measured lengths | 70 ms after a stop or nasal, 55 from a lip sound to /j ɥ/, 85 from [t d] to /ɹ/, before /ʁ/ and after a fricative, 100 from a fricative to /l/, 20 after /h/ | *Ours*, so that no vowel is heard between them. In *dry* and *music* the mouth was wide open for 36 and 54 ms |
 | First consonant after the vowel | Half a cycle later | Anti-phase coupling |
 | Later consonants after the vowel | When the one before ends, less 15 ms | *Ours*, so that the mouth does not open between them, as in *hand* |
-| In English, a stop, nasal or fricative after the vowel, before another | A stop is held 30 ms longer and the next sound starts 30 ms sooner. A nasal or fricative is held 40 ms longer | *Ours*, from [report 83](https://github.com/cormacleague/DANCE/issues/83): in *strengths* the mouth was open for 50 ms between [k] and [θ]. [t d] before [s z ʃ ʒ θ ð] stay as they were |
+| In English, a stop, nasal or fricative after the vowel, before another | A stop is held 30 ms longer and the next sound starts 30 ms sooner. A nasal is held 40 ms longer. After a fricative the next sound starts 40 ms sooner, and a fricative after /l ɹ/ 30 ms sooner | *Ours*, from [report 83](https://github.com/cormacleague/DANCE/issues/83): in *strengths* the mouth was open for 50 ms between [k] and [θ]. [t d] before [s z ʃ ʒ θ ð] stay as they were |
 | Second half of a diphthong | Half a cycle later | As in *pie* |
 | Next syllable | 333 ms after a simple vowel, 417 ms after a diphthong, or right after the last consonant | *Ours* |
 | Nose | 50 ms before the closure | As in the [score editor](tract-link.md#postures-as-gestures) |
 
-Two consonants pull against their shared vowel and settle 79° (110 ms) apart, with their center on the vowel. Three settle 75° apart. In words such as *truena*, the glide follows the tap and does not join the cluster. French *trois* works the same way after /ʁ/ or /l/.
+Two consonants pull against their shared vowel and settle 79° (110 ms) apart, with their center on the vowel. Three settle 75° apart. Before /l/ and its like they settle at the times in the table. In words such as *truena*, the glide follows the tap and does not join the cluster. French *trois* works the same way after /ʁ/ or /l/.
 
 **Length, before stress.** Stops and nasals last 111 ms, as in *pie*, or 125 for unaspirated /p t k/. Fricatives last 150 ms, affricates 190, /l ʎ/ 110, /ʁ χ/ 100, /ɹ j w ɥ/ 120, the trill 130, and the tap 50 (all *ours*). A vowel lasts until the next one begins. The last one lasts at least 170 ms after the consonants before it (*ours*). Words can last up to 3 s.
 
@@ -1382,7 +1383,7 @@ These are set, not predicted. They are read by eye from plots of one man (Kirby,
 - **[c ɟ]** close at the place of [ɲ]. **[ʎ]** has the tongue of /j/ with contact behind the teeth ridge and open sides. **[ɥ]** has the tongue of /j/ with rounded lips. All are *ours*.
 - **The jaw** stays with the vowel in /l ʎ/, as in the other tongue tip sounds. Before this, /l/ after [o] shut the rounded lips for a moment, as in *sol*.
 - **The tap** is one brief contact. **The trill** is four contacts, 36 ms apart or close to it. The beat is imposed. It does not come from the air, as it would in a speaker.
-- **Glottis.** Aspirated stops open it 55 ms after the closure begins. Plain ones open it 3.7 mm for the first 70 ms, so voicing can start soon after release (*ours*).
+- **Glottis.** Aspirated stops open it 55 ms after the closure begins. Plain ones open it 3.7 mm from 45 to 90 ms after the lips or tongue start to move, which is about when they meet. So voice runs on for 9 to 18 ms after the mouth shuts, the folds are widest a little before the middle of the closure, and voice is back 4 to 17 ms after the release. In Dutch, whose plain stops are of this kind, the folds are widest at about the middle of the closure ([Hoole & Bombien 2017](https://www.phonetik.uni-muenchen.de/~hoole/pdf/hoolebombien_jslhr_60_2017.pdf)). The numbers are *ours*. After a voiceless sound, as in *spy*, the folds are apart already, so the gesture starts with the stop. Until 2 January 2027 it always did, and voice stopped up to 20 ms before the lips met. Where vowel lengths were measured, a vowel before a plain [p] or [k] now ends a few ms sooner to make up for it.
 - **Breath.** Lung pressure rises as the first sound forms and falls after the last. Without this the model voices the resting tract, which sounds like an extra vowel. Older scores have no breath gesture and keep constant pressure, so *pie* and *spy* are unchanged.
 
 - **Implosives.** A voiced stop whose larynx moves down by 14 mm while the folds are pressed together. The mouth's pressure is then near or below zero at the release, and the voice never stops. The size is *ours*, set to match the [consonant chart](consonants.md).

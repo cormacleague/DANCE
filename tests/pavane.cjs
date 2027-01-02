@@ -96,6 +96,9 @@ function say(o,speaker,options){const t=performance.now(),pcm=C.render(C.moving(
     const areas=Array.from({length:401},(_,t)=>Array(44).fill(t%2?lo:300)),y=C.render({areas,port:areas.map(()=>port),walls:areas[0].map((_,i)=>2+4*i),hz:135},{impulse:true,noise:false,speaker:s});
     assert(db(y,370,390)<db(y,0,10)-100,`${s}, opening ${port}: the sound does not die away`);
   }
+  // A closure that slides along the palate while it is held must not leak. It ticked in *dry* and *street* (2 January 2027).
+  for(const i of ['dɹaɪ','stɹit','tʰɹaɪ']){const o=open(i,'en'),[a,b]=o.air.spans[0],{pcm}=say(o,'middle');let top=-200;for(let t=Math.round(a)+40;t<b-9;t+=2)top=Math.max(top,db(pcm,t,t+5));
+    console.log(`info   ${i}: loudest 5 ms while shut ${(top-vowel(pcm)).toFixed(0)} dB re vowel`);assert(top-vowel(pcm)<-22,`${i} leaks while shut: ${(top-vowel(pcm)).toFixed(1)} dB`)}
   // Not targets either: what was mended after speakers, papers and VocalTractLab were consulted, kept from coming back.
   for(const [i,l] of [['spaɪ','en'],['ta.pa','es'],['siŋ','en'],['ma.ma','es'],['na.na','es']]){const o=open(i,l),[r,t]=pop(say(o,'middle').pcm,o.air.spans);console.log(`info   ${i}: sharpest ms ${r.toFixed(1)} times the voice around it, at ${t} ms`);assert(r<3.3,`${i} pops at ${t} ms: ${r.toFixed(1)}`)}
   for(const s of ['low','high']){
