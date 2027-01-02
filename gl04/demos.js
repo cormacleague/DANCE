@@ -155,6 +155,13 @@ const Demos={
     ['tlapechtli','Bed','It means “bed.” *Tl* is [t͡ɬ]: a *t* that opens at the sides of the tongue. Before it, *ch* is [ʃ].'],
     ['malakatetl','Spindle stone','It is the stone weight of a spindle, for spinning thread. Words like this often end in [t͡ɬ].'],
     ['tōnalli','Sun','It means “sun.” The first *l* has no voice: [ɬ].']],
+  ta:[
+    ['குடை','Umbrella','*Kuḍai* means “umbrella.” The letters say *u* and *ai*. In conversation they are [o] and [ɛ]. The *ḍ* is a quick tap with the tongue tip curled back: [ɽ].'],
+    ['பாட்டு','Song','*Pāṭṭu* means “song.” Its [ʈ] is long, but the vowel before it is long too, so it holds for less time. Compare *paṭṭu*, “silk.”'],
+    ['பட்டு','Silk','*Paṭṭu* means “silk.” After a short vowel the long [ʈ] holds the air for about 178 ms.'],
+    ['பழம்','Ripe fruit','*Paḻam* means “ripe fruit.” The tongue curls back without touching for [ɻ]. The *m* is lost, and the last vowel is said through the nose: [ʌ̃].'],
+    ['யானை','Elephant','*Yānai* means “elephant.” The pitch climbs to the end of the first vowel and falls in the last.'],
+    ['முகம்','Face','*Mukam* means “face.” A single *k* between vowels is a soft [ɦ].']],
   yuw:[
     ['yaarop','Moon','It means “moon” and “month.” The first vowel is long, [ˈjaː], and takes the stress. The last [p̚] closes without a puff.'],
     ['bot','Pig','It means “pig.” The vowel is the open [ɔ], and it is short. Compare *bööt*.'],

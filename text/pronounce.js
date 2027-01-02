@@ -73,6 +73,7 @@ const Pronounce=(()=>{
     // Basque: one consonant, or a stop or f with ɾ or l.
     if(lang==='eu')return s.length<2||s.length===2&&/^[lɾ]$/.test(s[1])&&/^[ptkbdɡfβðɣ]/.test(s[0])&&!/^[td]$/.test(s[0]+(s[1]==='l'?'':'.'));
     if(lang==='ngu')return s.length<2; // Balsas Nahuatl: one consonant.
+    if(lang==='ta')return s.length<2||s.length===2&&/^[ɾl]$/.test(s[1])&&/^([ptkbdɡfs]|[td]̪|ʈ|ɖ)$/.test(s[0])&&!!more; // Tamil: one consonant, or after another consonant a stop with ɾ or l (ours).
     if(lang==='gn')return s.length<2||s.join('')==='hw';
     if(lang==='yuw')return s.length<2||s.length===2&&!more&&/^(kʰ|b)$/.test(list[0])&&s[1]==='ɾ';
     if(lang==='trq')return s.length<2||s.length===2&&/^[sʃɾ]$/.test(s[0])&&!/^[jsʃɾ]$/.test(s[1])||s.length===2&&s[1]==='j';
@@ -131,7 +132,7 @@ const Pronounce=(()=>{
       }
       const own=(lang==='zh'?[...hums,'ɚ']:lang==='ko'?seoul:lang==='th'||lang==='yuw'?siam:lang==='vi'?viet:lang==='id'||lang==='tl'?java:lang==='da'?danes:[]).find(c=>s.startsWith(c.normalize('NFD')));
       const c=own??hummed(s)??consonants.find(c=>s.startsWith(c.normalize('NFD')))??vowels.find(v=>s.startsWith(v));
-      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|da|tr|fi|ar|it|nv|mi|haw|hi|xh|th|vi|moh|kl|pjt|hts|yuw|kbd|din|mn|ngu)$/.test(lang)?'The mark ː goes after a vowel':lang==='trq'?'The mark ː goes after a consonant in Triqui, whose vowels have no long and short kinds':lang==='ru'?'Russian has one long consonant, ɕː. Write others twice':'Length marks work only in Arabic, Danish, Dinka, German, Greenlandic, Hadza, Italian, Hawaiian, Hindi, Kabardian, Māori, Mohawk, Mongolian, Navajo, Nungon, Turkish, Finnish, Estonian, Thai, Vietnamese, Xhosa, and Japanese for now, and pitch marks only in Japanese');
+      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|da|tr|fi|ar|it|nv|mi|haw|hi|xh|th|vi|moh|kl|pjt|hts|yuw|kbd|din|mn|ngu|ta)$/.test(lang)?'The mark ː goes after a vowel':lang==='trq'?'The mark ː goes after a consonant in Triqui, whose vowels have no long and short kinds':lang==='ru'?'Russian has one long consonant, ɕː. Write others twice':'Length marks work only in Arabic, Danish, Dinka, German, Greenlandic, Hadza, Italian, Hawaiian, Hindi, Kabardian, Māori, Mohawk, Mongolian, Navajo, Nungon, Turkish, Finnish, Estonian, Thai, Vietnamese, Xhosa, and Japanese for now, and pitch marks only in Japanese');
       if(c==='ɰ̃'.normalize('NFC')&&lang!=='ja')fail('No gestures yet for “ɰ̃” outside Japanese');
       if(!c)fail('No gestures yet for “'+s.match(/^.\p{M}*/u)[0]+'”');
       s=s.slice(c.normalize('NFD').length);
@@ -183,7 +184,7 @@ const Pronounce=(()=>{
         if(s[0]===QUIET){t.s+=QUIET;s=s.slice(1)}
         for(;s[0]===LONG||s[0]===DROP;s=s.slice(1))t[s[0]===LONG?'long':'drop']=true;
       }
-      if(/^(de|da|tr|fi|et|ar|it|mi|haw|hi|xh|th|vi|kl|pjt|yuw|kbd|din|mn|ngu)$/.test(lang)&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1);if(/^(et|din)$/.test(lang)&&s[0]===LONG){t.over=1;s=s.slice(1)}}
+      if(/^(de|da|tr|fi|et|ar|it|mi|haw|hi|xh|th|vi|kl|pjt|yuw|kbd|din|mn|ngu|ta)$/.test(lang)&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1);if(/^(et|din)$/.test(lang)&&s[0]===LONG){t.over=1;s=s.slice(1)}}
       const next=s[0],wavy=isVowel(next??'')&&s[1]===GLIDE&&s[2]===NASAL; // A nasal glide, as in *ão*.
       if(wavy&&isVowel(c)){t.glide=next+NASAL;s=s.slice(3)}
       else if(isVowel(c)&&next&&isVowel(next)&&(!hums.includes(s.slice(0,2)))&&(s[1]===GLIDE||!t.long&&pairs.includes(c+next))){t.glide=next;s=s.slice(s[1]===GLIDE?2:1);if(lang==='et'&&s[0]===LONG){t.over=1;s=s.slice(1)}}
@@ -1134,6 +1135,78 @@ const Pronounce=(()=>{
     const main=Math.max(0,n-2);
     list[n>1&&(list[main].tone||list[main-1]?.tone&&!list[main].long)?n-1:main].stress=1;
     return [write(list)];
+  }
+  // --- Tamil -------------------------------------------------------------------------------------------------
+  // Spoken Tamil as T. Balasubramanian (1972) described it in his own speech, from Tamil letters or Latin ones. See docs/text.md.
+  // Letters stand for themselves here, but for T ʈ, N ɳ, L ɭ, Z ɻ, R the letter ற, c ச, S ஷ and G ங. A capital vowel is long, and Y and W are ai and au.
+  const TAMIL=Object.fromEntries('க k ங G ச c ஞ ñ ட T ண N த t ந n ப p ம m ய y ர r ல l வ v ழ Z ள L ற R ன n ஜ j ஷ S ஸ s ஹ h ஶ c அ a ஆ A இ i ஈ I உ u ஊ U எ e ஏ E ஐ Y ஒ o ஓ O ஔ W'.split(' ').reduce((a,x,i,l)=>i%2?a:[...a,[x,l[i+1]]],[])),
+    TAMIL_SIGNS={'ா':'A','ி':'i','ீ':'I','ு':'u','ூ':'U','ெ':'e','ே':'E','ை':'Y','ொ':'o','ோ':'O','ௌ':'W'},
+    TAMIL_LATIN=[['aa|ā|a:','A'],['ii|ī|i:','I'],['uu|ū|u:','U'],['ee|ē|e:','E'],['oo|ō|o:','O'],['ai','Y'],['au','W'],['ksh|kṣ','kS'],['sh|ṣ','S'],['zh|ḻ|ẓ','Z'],['th','t'],['dh','d'],['ch','c'],['ng(?![aeiouAEIOUYW])','Gk'],['ng','Gk'],['ṅ','G'],['ṭ','T'],['ḍ','D'],['ṇ','N'],['ḷ','L'],['ṟ','R'],['w','v']],
+    TAMIL_SAID={i:['ɪ'],I:['i',1],u:['ʊ'],U:['u',1],e:['ɛ'],E:['e',1],o:['o'],O:['o',1],a:['a'],A:['a',1],Y:['a',0,'ɪ'],W:['a',0,'ʊ']},
+    TAMIL_STOPS={p:['p','b','β'],t:['t̪','d̪','ð'],T:['ʈ','ɖ','ɽ'],k:['k','ɡ','ɦ'],c:['ɕ','d͡ʒ','ɕ']};
+  function tamil(word){
+    let w=word.trim().normalize('NFC').replace(/[\u200b-\u200d]/g,'');if(!w)fail('Type a word');
+    if(/\s/.test(w))fail('One word at a time');
+    if(/[\u0b80-\u0bff]/.test(w)){
+      let s='';const l=[...w.replace(/ஃ[பப]/g,'F')];
+      for(let i=0;i<l.length;i++){
+        if(l[i]==='F')s+='f';else s+=TAMIL[l[i]]??fail('“'+l[i]+'” is not a Tamil letter used here');
+        if(/[aAiIuUeEoOYW]/.test(s.at(-1)))continue;
+        const next=l[i+1];if(next==='்')i++;else if(TAMIL_SIGNS[next]){s+=TAMIL_SIGNS[next];i++}else s+='a';
+      }
+      w=s;
+    }else{
+      w=w.replace(/^\p{Lu}/u,c=>c.toLowerCase());
+      for(const [a,b] of TAMIL_LATIN)w=w.replace(RegExp(a,'g'),b);
+      w=w.replace(/n(?=[kg])/g,'G').replace(/n(?=[TD])/g,'N').replace(/n(?=[cj])/g,'ñ');
+      const odd=/[^aAiIuUeEoOYWptTkcmnNñGlLZrRvyjsShfbdDg]/.exec(w);if(odd)fail('“'+odd[0]+'” is not a letter of the Latin spelling used here');
+      // After a vowel or a nasal, b d g say the same as p t k.
+      w=w.replace(/(?<=[aAiIuUeEoOYWmnNGlLZrRvy])([bdDg])(?!h|\1)/g,c=>({b:'p',d:'t',D:'T',g:'k'})[c]);
+    }
+    const V=c=>/^[aAiIuUeEoOYW]$/.test(c??'');if(![...w].some(V))fail('A word needs a vowel');
+    // A few words that the rules would miss: I, self, why. Their last nasal is lost though they are short.
+    const lone={nAn:['n','a'],tAn:['t̪','a'],En:['j','e']}[w];if(lone)return [write(syllables([{s:lone[0]},{s:lone[1]+NASAL,long:true}],'ta'))];
+    w={Yntu:'añcu',mUnRu:'mUNu'}[w]??w; // Spoken forms of five and three.
+    // The plural -kaL and the words for she end in a vowel. r is lost before tt.
+    w=w.replace(/(?<=[aAiIuUeEoOYG])kaL$/,'ka').replace(/^([aie]va)L$/,'$1').replace(/[rR]tt/g,'tt').replace(/RR/g,'tt').replace(/nRu$/,'nnu').replace(/nR/g,'ndr').replace(/(?<=[rRZy])([ptTkc])\1/g,c=>'12345'['ptTkc'.indexOf(c[0])]);
+    // A word of one syllable that begins with a vowel and ends in a consonant gets a vowel at the end.
+    if(/^[aAiIuUeEoO][^aAiIuUeEoOYW]$/.test(w))w+=/[iIeE]/.test(w[0])&&!/[NLZ]$/.test(w)?'i':'u';
+    const l=[...w],first=l.findIndex(V),count=l.filter(V).length;
+    // In the first syllable short i and u open to e and o before one consonant and a or ai, as in *kudai*, umbrella. Not in the words for this one.
+    if(/^[iu]$/.test(l[first])&&l[first+1]&&!V(l[first+1])&&/^[aY]$/.test(l[first+2]??'')&&!/^iva/.test(w))l[first]=l[first]==='i'?'e':'o';
+    const out=[];let round=false,seen=0;
+    l.forEach((c,i)=>{
+      const before=l[i-1],after=l[i+1],end=i===l.length-1;
+      if(V(c)){
+        let [s,long,glide]=TAMIL_SAID[c];const start=i===first,back=/^[TNLZSD]$/.test(after??'');
+        // Before a consonant with the tip curled back, i and e of the first syllable are central.
+        if(start&&back&&/^[iIeE]$/.test(c))s=/[iI]/.test(c)?'ɨ':'ə';
+        else if(!i&&/^[eE]$/.test(c))out.push({s:'j'});
+        if(!i&&/^[oO]$/.test(c))out.push({s:'w'});
+        if(!start){if(c==='u'&&!round)s='ɨ';if(c==='Y'){s='ɛ';glide=0}if(c==='a'&&(end||seen<count-1&&after!=='Z'&&l[i+1]+l[i+2]!=='tt'))s='ə';if(c==='E'&&end){s='ɛ';long=0}}
+        round=/[uUoOW]/.test(c)&&s!=='ɨ';
+        // At the end of a longer word m and n are lost, and their vowel is nasal.
+        if(count>1&&i===l.length-2&&/^[mn]$/.test(after)&&!/^[iIYWU]$/.test(c)){s={a:'ʌ',A:'a',e:'ɛ',E:'ɛ',u:round?'ʊ':'ɯ',o:'o',O:'o'}[c]+NASAL;long=/^[AO]$/.test(c);l.length=i+1}
+        out.push({s,...(long&&{long:true}),...(glide&&{glide})});seen++;return;
+      }
+      if(i>=l.length)return;
+      const stop=TAMIL_STOPS[c];
+      if(stop){
+        const twin=before===c||after===c,nose=/^[mnNñG]$/.test(before??'');
+        if(twin)out.push({s:c==='c'?'t͡ʃ':stop[0]});
+        else if(!i)out.push({s:stop[0]});
+        else if(nose)out.push({s:stop[1]});
+        else if(after!==undefined&&!V(after)||end||/^[ptTkcsSR]$/.test(before))out.push({s:c==='c'?'t͡ʃ':stop[0]});
+        else out.push({s:c==='k'&&after==='i'?'j':stop[2]});
+        return;
+      }
+      if(/\d/.test(c))return out.push({s:['p','t̪','ʈ','k','t͡ʃ'][c-1]});
+      if(c==='n'&&after==='t')return out.push({s:'n̪'});
+      if(c==='h')return out.push({s:!i?'h':'ɦ'});
+      if(/^[rR]$/.test(c))return out.push({s:i?'ɾ':'r'});
+      out.push({s:{b:'b',d:before==='n'?'d':'d̪',D:'ɖ',g:'ɡ',j:'d͡ʒ',m:'m',n:'n',N:'ɳ','ñ':'ɲ',G:'ŋ',l:'l',L:'ɭ',Z:'ɻ',v:'ʋ',y:'j',s:'s',S:'ʂ',f:'f'}[c]});
+    });
+    return [write(syllables(out,'ta'))];
   }
   // --- Guaraní -----------------------------------------------------------------------------------------------
   // Paraguayan Guaraní, from its standard spelling. Nasal vowels, and the sounds that cause them, turn the vowels before them nasal. See docs/text.md.
@@ -2486,6 +2559,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {nahuatl,basque,guarani,mongolian,dinka,mapudungun,triqui,armenian,armenianSounds,kabardian,nungon,tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {tamil,nahuatl,basque,guarani,mongolian,dinka,mapudungun,triqui,armenian,armenianSounds,kabardian,nungon,tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;
