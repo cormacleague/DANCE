@@ -198,6 +198,15 @@ const LanguageSources=(()=>{
       ['Lengths and pitch','Short [a], and pitch in three syllables, read by eye from Figures 4, 9 and 10 of that study.'],
       ['“We” and “I”','A message by Jonathan Amith to a [mailing list](https://listserv.linguistlist.org/pipermail/nahuat-l/2006-February/003114.html), 2006.']],
       ours:'The vowels [i e o], the length of long vowels and consonants, breath after stops, and pitch in words of one syllable.'},
+    ta:{voice:'The Tamil of conversation, as one speaker from Tamil Nadu said it. Tamil read aloud from a page keeps more of the written sounds, and other regions differ.',rows:[
+      ['Sounds and words','A description of the writer’s own Brahmin (Iyer) Tamil ([Balasubramanian 1972](http://hdl.handle.net/1842/23695), a thesis).'],
+      ['Vowels','The same thesis, for vowels held steady (Tables 1 and 9).'],
+      ['Vowel lengths','Four speakers ([Balasubramanian 1981](https://doi.org/10.1016/S0095-4470%2819%2930941-6)).'],
+      ['Consonants','How long the air is stopped (1981, and the thesis, Appendix III), and breath after stops (the thesis, Table 17).'],
+      ['Pitch','The shape is described in the thesis, and we read its height by eye from pages 554 to 561.'],
+      ['Later vowels','They are shorter than first vowels ([Keane 2003](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2003/papers/p15_1257.pdf)).'],
+      ['“We”','Which word includes you is from the [Universal Dependencies notes on Tamil](https://universaldependencies.org/ta/features.html).']],
+      ours:'The length of vowels after the first and of sounds that do not stop the air.'},
     yuw:{voice:'Nungon of the village of Towet, in the Uruwa valley of Papua New Guinea.',rows:[
       ['Sounds and stress','Spelling rules, written by us from the grammar of [Sarvasy 2014](https://doi.org/10.25903/7d6p-6746). Words with stress elsewhere are in a list taken from it.'],
       ['Vowels','Two men telling stories ([Sarvasy and others 2022](https://doi.org/10.3389/fpsyg.2022.805447)).'],

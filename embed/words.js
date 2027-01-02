@@ -57,6 +57,8 @@ const WeWords={
   sw:{name:'Swahili',words:[["sisi","ˈsi.si"]]},
   tl:{name:'Tagalog',words:[["tayo","ˈt̪a.jo","You included"],["kami","kaˈmi","Not you"]],
     note:"These tell whether you are included.",source:["Wikipedia, Clusivity","https://en.wikipedia.org/wiki/Clusivity"]},
+  ta:{name:'Tamil',words:[["நாம","naː.mə","You included"],["நாங்கள்","naːŋ.ɡə","Not you"]],
+    note:"These tell whether you are included.",source:["Universal Dependencies, Tamil","https://universaldependencies.org/ta/features.html"]},
   shi:{name:'Tashlhiyt Berber',words:[["nkkʷni","n̩.kʷk̩ʷ.ni","Men, or mixed"],["nkkʷnti","n̩kʷ.kʷn̩.ti","All women"]],
     note:"*Nkkʷnti* is for a group of women only.",source:["Wikipedia, Shilha language","https://en.wikipedia.org/wiki/Shilha_language"]},
   th:{name:'Thai',words:[["เรา","ɾaw˧","We, or I"],["พวกเรา","pʰua̯k̚˥˩.ɾaw˧","Always plural"]],

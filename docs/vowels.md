@@ -618,6 +618,23 @@ Four postures serve [typed words](text.md) and are not on the chart. Long and sh
 
 All four land within 1 percent. These are fits, not predictions.
 
+## Tamil vowels
+
+Sixteen postures serve [typed words](text.md) and are not on the chart. Balasubramanian ([1972](http://hdl.handle.net/1842/23695)) gives steady values for the fourteen vowels of his own speech in Table 1, and for vowels said through the nose in Table 9. Long and short vowels have their own.
+
+| Vowel | Hz | Vowel | Hz |
+| --- | --- | --- | --- |
+| iː | 300, 2235 | ɪ | 375, 2283 |
+| eː | 462, 2250 | ɛ | 570, 2042 |
+| aː | 747, 1267 | a | 747, 1262 |
+| oː | 470, 882 | o | 497, 962 |
+| uː | 337, 750 | ʊ | 382, 750 |
+| əː | 608, 1435 | ə | 642, 1400 |
+| ɨː | 377, 1492 | ɨ | 443, 1534 |
+| ʌ̃ | 675, 1050 | ɯ̃ | 450, 1050 |
+
+All sixteen land within 1 percent. These are fits, not predictions. The mouth of [ʌ̃] and [ɯ̃] is fitted with the nose closed, and then the nose opens. The other vowels through the nose use the mouth of the plain vowel, which is *ours*. The thesis gives them other values.
+
 ## Nungon vowels
 
 Six postures serve [typed words](text.md) and are not on the chart. The references are the means of two men telling stories (Sarvasy, Li, Elvin & Escudero [2022](https://doi.org/10.3389/fpsyg.2022.805447), Table 6), over all places in a word and over short and long vowels together. Vowels beside a nasal were left out there.

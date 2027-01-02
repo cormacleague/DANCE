@@ -40,6 +40,7 @@ const FeedbackWords={
 "es":{"name":"Spanish","words":[["barriga","baˈri.ɣ̞a"],["pero","ˈpe.ɾo"],["perro","ˈpe.ro"],["niño","ˈni.ɲo"]]},
 "sw":{"name":"Swahili","words":[["kidogo","kiˈɗɔ.ɠɔ"],["ng'ombe","ˈŋɔ.ᵐbɛ"],["mtu","ˈm̩.tu"],["nyumba","ˈɲu.ᵐba"]]},
 "tl":{"name":"Tagalog","words":[["ngitî","ŋiˈt̪iʔ"],["bása","ˈba.sa"],["basâ","baˈsaʔ"],["babáe","baˈba.ʔɛ"],["nakakapagpabagabag","naˌka.ka.paɡ.pa.baˈɡa.baɡ"]]},
+"ta":{"name":"Tamil","words":[["குடை","ko.ɽɛ"],["பாட்டு","paːʈ.ʈɨ"],["பட்டு","paʈ.ʈɨ"],["பழம்","pa.ɻʌ̃"],["யானை","jaː.nɛ"],["முகம்","mo.ɦʌ̃"]]},
 "shi":{"name":"Tashlhiyt Berber","words":[["tbdgt","tb̩.dɡ̩t"],["tftktstt","tf̩.tk̩.ts̩tː"],["izi","i.zi"],["iẓi","i.zˤi"],["tidi","ti.di"],["tiddi","tid.di"]]},
 "th":{"name":"Thai","words":[["สวัสดี","sa˨˩.wat̚˨˩.diː˧"],["มา","maː˧"],["ม้า","maː˦˥"],["หมา","maː˩˩˦"]]},
 "trq":{"name":"Triqui","words":[["chunh","t͡ʃũʔ˧"],["nnee","nːe˧˨"],["nneè","nːe˧˩"],["ttanj","tːə̃h˧"],["yoój","joh˧˥"],["yòoj","joh˩˧"]]},
