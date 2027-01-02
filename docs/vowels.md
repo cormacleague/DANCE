@@ -635,6 +635,25 @@ Sixteen postures serve [typed words](text.md) and are not on the chart. Balasubr
 
 All sixteen land within 1 percent. These are fits, not predictions. The mouth of [ʌ̃] and [ɯ̃] is fitted with the nose closed, and then the nose opens. The other vowels through the nose use the mouth of the plain vowel, which is *ours*. The thesis gives them other values.
 
+## Haitian Creole vowels
+
+Ten postures serve [typed words](text.md) and are not on the chart. We found no published values for adults, so we measured them: medians at the middle of vowels of 50 ms or more in one recorded reading of the VoxClamantis corpus ([Salesky and others 2020](https://aclanthology.org/2020.acl-main.415/)). The corpus gives the formants, and we left out vowels beside *n* or *m* that come after them. Whether the reader is a man or a woman is not stated.
+
+| Vowel | Hz | Measured vowels |
+| --- | --- | --- |
+| i | 335, 2087 | 20,667 |
+| e | 412, 1934 | 27,037 |
+| ɛ | 547, 1825 | 12,007 |
+| a | 745, 1402 | 37,277 |
+| ɔ | 551, 1054 | 4,186 |
+| o | 422, 1043 | 8,838 |
+| u | 361, 1024 | 7,788 |
+| ɛ̃ | 508, 1935 | 4,095 |
+| ã | 643, 1361 | 4,642 |
+| ɔ̃ | 490, 940 | 2,504 |
+
+All ten land within 1 percent. These are fits, not predictions. The program that divided the recording reads *ou* as *o* and *u*, so [u] is its second part. For the nasal vowels it is the part before *n*. Their mouth is fitted with the nose closed, and then the nose opens. Wallen and Fox (2011, Proceedings of the 2nd Pronunciation in Second Language Learning and Teaching Conference) measured young children, whose values are higher.
+
 ## Nungon vowels
 
 Six postures serve [typed words](text.md) and are not on the chart. The references are the means of two men telling stories (Sarvasy, Li, Elvin & Escudero [2022](https://doi.org/10.3389/fpsyg.2022.805447), Table 6), over all places in a word and over short and long vowels together. Vowels beside a nasal were left out there.

@@ -146,6 +146,7 @@ const languages={
   eu:{name:'Basque',from:'from Basque spelling. Stress is on the second-to-last syllable unless you write an accent.',look:w=>Pronounce.basque(w)},
   ngu:{name:'Nahuatl',from:'from Nahuatl spelling, as said in Oapan. An h that ends a syllable leaves a high tone. Write long vowels with a line, as in ō.',look:w=>Pronounce.nahuatl(w)},
   ta:{name:'Tamil',from:'from Tamil letters or Latin ones, as said in conversation. Write T D N L zh for sounds with the tongue tip curled back, and double long vowels.',look:w=>Pronounce.tamil(w)},
+  ht:{name:'Haitian Creole',from:'from its official spelling. “An,” “en,” and “on” are vowels through the nose, and “ou” is [u].',look:w=>Pronounce.haitian(w)},
   yuw:{name:'Nungon',from:'from Nungon spelling, as in the village of Towet. An accent shows stress where you want to choose it.',look:w=>Pronounce.nungon(w)},
   nv:{name:'Navajo',from:'from Navajo (Diné Bizaad) spelling.',look:w=>Pronounce.navajo(w)},
   ka:{name:'Georgian',from:'from Georgian spelling.',look:w=>Pronounce.georgian(w)},

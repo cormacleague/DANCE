@@ -162,6 +162,13 @@ const Demos={
     ['பழம்','Ripe fruit','*Paḻam* means “ripe fruit.” The tongue curls back without touching for [ɻ]. The *m* is lost, and the last vowel is said through the nose: [ʌ̃].'],
     ['யானை','Elephant','*Yānai* means “elephant.” The pitch climbs to the end of the first vowel and falls in the last.'],
     ['முகம்','Face','*Mukam* means “face.” A single *k* between vowels is a soft [ɦ].']],
+  ht:[
+    ['kreyòl','Creole','*Kreyòl* is the name of the language. Its *r* is [ɣ], made where *g* is made but without closing. Stress is on the last syllable.'],
+    ['lanmè','Sea','*Lanmè* means “sea.” *An* before a consonant is one vowel through the nose, [ã].'],
+    ['lanmen','Handshake','*Lanmen* means “handshake.” It ends in [ɛ̃], through the nose. Compare *lanmè*, “sea,” which ends in [ɛ].'],
+    ['pàn','Breakdown','*Pàn* is a breakdown, as of a car. The accent says that the vowel is [a] and the [n] is a sound of its own. Compare *pan*, “peacock.”'],
+    ['uit','Eight','*Uit* means “eight.” It begins with [ɥ], a glide at the front of the mouth with round lips. Compare *wi*, “yes,” which begins with [w].'],
+    ['moun','Person','*Moun* means “person.” At the end of a word, *oun* keeps its [n].']],
   yuw:[
     ['yaarop','Moon','It means “moon” and “month.” The first vowel is long, [ˈjaː], and takes the stress. The last [p̚] closes without a puff.'],
     ['bot','Pig','It means “pig.” The vowel is the open [ɔ], and it is short. Compare *bööt*.'],

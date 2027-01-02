@@ -1,28 +1,28 @@
 # Languages
 
-The [languages page](../languages/index.html) shows where the 48 languages of the vocal tract page are from and how they are related. A globe, a family tree, and a card share one choice.
+The [languages page](../languages/index.html) shows where the 49 languages of the vocal tract page are from and how they are related. A globe, a family tree, and a card share one choice.
 
 ## Sources
 
 | Part | From |
 | --- | --- |
 | Family, and every level under it | [Glottolog](https://glottolog.org) 5.1 (Hammarström, Forkel, Haspelmath & Bank 2024) |
-| Place of each dot | The same. One point for each language |
+| Place of each dot | The same. One point for each language. English, Spanish, and Portuguese are *ours*: the middle of the United States, Mexico City, and São Paulo |
 | Counts for the world | The same. The 7,667 languages it marks as spoken and learned as a first language, in 422 families. A language without relatives counts as a family |
 | Coastlines | [Natural Earth](https://www.naturalearthdata.com), at 1:110 million |
 | The one branch shown between a family and a language | Our choice from Glottolog’s levels |
 
 The page names Glottolog under the globe, the tree, and the counts, and each card links to the entry of its language there.
 
-Glottolog’s groups are one careful reading of the evidence. Other linguists draw some of them differently.
+Glottolog’s groups are one careful reading of the evidence. Other linguists draw some of them differently. It puts Haitian Creole under French, because most of its words come from French. Linguists disagree about where creoles belong in a family tree.
 
 ## What the dots leave out
 
-A dot is not a map of where a language is spoken. It gives no idea of how far the language reaches or how many people speak it. The dots of English, Spanish, and Portuguese are in Europe, although their models follow accents of the Americas. Quechua has the dot of South Bolivian Quechua, and part of its model comes from Cuzco. K’iche’ has the dot of the whole language, and its model is that of one town, Chichicastenango. Indonesian is spoken across the whole country, and its dot is in Central Java, where the man whose recordings we used comes from. Chinese has the dot of Mandarin. Armenian has the dot of Eastern Armenian. Kabardian has its dot in the Caucasus, while the speakers we follow live in Turkey. Nungon has the dot that Glottolog gives to Yau and Nungon together. Mapudungun has the dot of the whole language, and its model follows speakers of Isla Huapi. Nahuatl has the dot of the Nahuatl of central Guerrero, and its model is that of one town, San Agustín Oapan.
+A dot is not a map of where a language is spoken. It gives no idea of how far the language reaches or how many people speak it. We placed English in the middle of the United States (near Lebanon, Kansas, the center of the 48 states that touch each other), Spanish in Mexico City, and Portuguese in São Paulo, because their models follow accents of the Americas and Glottolog’s points for them are in Europe. The author chose the three places for personal reasons. The Portuguese model follows São Paulo. The other two are General American and a general Latin American accent, not those of the two places. The counts below still have all three in Eurasia, as Glottolog does. Quechua has the dot of South Bolivian Quechua, and part of its model comes from Cuzco. K’iche’ has the dot of the whole language, and its model is that of one town, Chichicastenango. Indonesian is spoken across the whole country, and its dot is in Central Java, where the man whose recordings we used comes from. Chinese has the dot of Mandarin. Armenian has the dot of Eastern Armenian. Kabardian has its dot in the Caucasus, while the speakers we follow live in Turkey. Nungon has the dot that Glottolog gives to Yau and Nungon together. Mapudungun has the dot of the whole language, and its model follows speakers of Isla Huapi. Nahuatl has the dot of the Nahuatl of central Guerrero, and its model is that of one town, San Agustín Oapan.
 
 ## How the sample leans
 
-27 of the 48 languages are from Eurasia, 56 percent, while Eurasia has 23 percent of the world’s languages. 12 are Indo-European, 25 percent against 8. We chose languages with published measurements of their speakers, and those are not spread evenly. Australia has one, Pitjantjatjara. Basque and Hadza are isolates: no relative of either is known, so each is its own family in the tree. New Guinea has one, Nungon. Kabardian is the one language of its family, Abkhaz-Adyge, which is not related to Georgian as far as anyone has shown. Mapudungun is the one language of its family too, Araucanian. South America has three languages, Guaraní, Mapudungun, and Quechua.
+27 of the 49 languages are from Eurasia, 55 percent, while Eurasia has 23 percent of the world’s languages. 13 are Indo-European, 27 percent against 8. We chose languages with published measurements of their speakers, and those are not spread evenly. Australia has one, Pitjantjatjara. Basque and Hadza are isolates: no relative of either is known, so each is its own family in the tree. New Guinea has one, Nungon. Kabardian is the one language of its family, Abkhaz-Adyge, which is not related to Georgian as far as anyone has shown. Mapudungun is the one language of its family too, Araucanian. South America has three languages, Guaraní, Mapudungun, and Quechua.
 
 The comparison counts languages, not speakers.
 

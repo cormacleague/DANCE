@@ -77,6 +77,17 @@ with sync_playwright() as pw:
         assert title == name if name else title.split(', ')[1] in ['PAVANE', 'Pink Trombone', 'VocalTractLab']
         expect(page.locator('#right')).to_contain_text('You stopped after 2 of')
         assert page.locator('#missed li').count() == 2
+    # Stopping when only words outside the score were answered still says how many were.
+    page.click('#restart')
+    page.select_option('#language', 'en')
+    page.select_option('#voice', 'pavane')
+    page.evaluate('''() => {const o = PairBench.order; PairBench.order = (pairs, ...r) => {const weak = t => PairBench.score(pairs, [{...t, chosen: t.side}]).total ? 1 : 0, l = o(pairs, ...r);
+      l.sort((a, b) => weak(a) - weak(b)); PairBench.order = o; return window.trials = l}}''')
+    page.click('#start')
+    for n in range(2):
+        answer(True)
+    page.click('#stop')
+    expect(page.locator('#right')).to_have_text('No answers that count in the score. You stopped after 2 of ' + str(page.evaluate('trials.length')) + ' words')
     # A sound that fails can be tried again.
     page.click('#restart')
     page.evaluate('() => {const s = VoiceSwitch.sing; let bad = true; VoiceSwitch.sing = (...a) => bad ? (bad = false, Promise.reject(Error())) : s(...a)}')

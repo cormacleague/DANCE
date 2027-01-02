@@ -207,6 +207,12 @@ const LanguageSources=(()=>{
       ['Later vowels','They are shorter than first vowels ([Keane 2003](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2003/papers/p15_1257.pdf)).'],
       ['“We”','Which word includes you is from the [Universal Dependencies notes on Tamil](https://universaldependencies.org/ta/features.html).']],
       ours:'The length of vowels after the first and of sounds that do not stop the air.'},
+    ht:{voice:'Haitian Creole, from a recorded reading of the Bible and the description of people who speak only Creole. We do not know who the reader is.',rows:[
+      ['Sounds and words','The [APiCS survey of Haitian Creole](https://apics-online.info/surveys/49), and the official spelling as [Wikipedia gives it](https://en.wikipedia.org/wiki/Haitian_Creole).'],
+      ['Nasal vowels','In which words they come is from [Valdman & Iskrova](https://scholarworks.iu.edu/dspace/bitstreams/4dc5e06c-7806-4614-a4d8-336d491d54d5/download).'],
+      ['Vowels and lengths','Our medians from the recorded reading in the VoxClamantis corpus ([Salesky and others 2020](https://aclanthology.org/2020.acl-main.415/)), which a program divided into sounds.'],
+      ['Pitch','One speaker ([Teixeira Kalkhoff](https://alexander.teixeirakalkhoff.eu/wp-content/uploads/2019/01/Teixeira-Kalkhoff_HC-prosody-working-hypothesis-1.pdf)), read by eye from Figure 2.']],
+      ours:'How much breath follows *p t k*.'},
     yuw:{voice:'Nungon of the village of Towet, in the Uruwa valley of Papua New Guinea.',rows:[
       ['Sounds and stress','Spelling rules, written by us from the grammar of [Sarvasy 2014](https://doi.org/10.25903/7d6p-6746). Words with stress elsewhere are in a list taken from it.'],
       ['Vowels','Two men telling stories ([Sarvasy and others 2022](https://doi.org/10.3389/fpsyg.2022.805447)).'],
