@@ -67,7 +67,7 @@
     turn++;quiet();view('result');
     const s=PairBench.score(pairs,answers),whole=answers.length===trials.length;
     $('resultTitle').textContent=MinimalPairs[lang].name+', '+NAMES[voice];
-    $('score').textContent=signed(s.score);$('right').textContent=s.total?s.right+' of '+s.total+' right'+(whole?'':'. You stopped after '+answers.length+' of '+trials.length+' words'):'No answers yet';
+    $('score').textContent=signed(s.score);$('right').textContent=answers.length?(s.total?s.right+' of '+s.total+' right':'No answers that count in the score')+(whole?'':'. You stopped after '+answers.length+' of '+trials.length+' words'):'No answers yet';
     $('rows').replaceChildren(...s.rows.map(r=>{const tr=document.createElement('tr');[r.name+(r.apart?'*':''),r.right+' of '+r.total,signed(r.score)].forEach((x,i)=>{const c=document.createElement(i?'td':'th');if(!i)c.scope='row';c.textContent=x;tr.append(c)});return tr}));
     $('apart').hidden=!s.rows.some(r=>r.apart);$('missedBox').hidden=!s.missed.length;$('save').disabled=!answers.length;$('resultStatus').textContent='';
     $('missed').replaceChildren(...s.missed.map(a=>{
