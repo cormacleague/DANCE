@@ -27,7 +27,7 @@ const FeedbackWords={
 "ko":{"name":"Korean","words":[["떡볶이","t͈ʌk̚.p͈o.k͈i"],["달","tal"],["탈","tʰal"],["딸","t͈al"]]},
 "mi":{"name":"Māori","words":[["whanaungatanga","faˈnau̯.ŋa.ta.ŋa"],["kaka","ˈka.ka"],["kākā","ˈkaː.kaː"],["whare","ˈfa.ɾe"]]},
 "arn":{"name":"Mapudungun","words":[["mapudungun","mɐ.pʊ.θʊˈŋʊn"],["füt'a","ˈfɘ.t̪ɐ"],["füta","ˈfɘ.tɐ"],["trawa","ˈʈ͡ʂɐ.wɐ"],["kagül'","kɐˈɣɘl̪"],["elün","eˈlɘn"]]},
-"moh":{"name":"Mohawk","words":[["kanien'kéha","ɡa.ɲʌ̃ʔˈɡé.ɦa"],["kaná:ta","ɡaˈnǎː.da"],["onón:ta","oˈnũ̌ː.da"],["onòn:ta","oˈnũ̂ː.da"],["otsikhè:ta'","o.d͡ʒiˈkʰêː.da"],["raksá:'a","ɾakˈsǎː.ʔa"]]},
+"moh":{"name":"Mohawk","words":[["kanien'kéha'","ɡa.ɲʌ̃ʔˈɡé.ɦaʔ"],["kaná:ta'","ɡaˈnǎː.daʔ"],["onón:ta'","oˈnũ̌ː.daʔ"],["onòn:ta'","oˈnũ̂ː.daʔ"],["otsikhè:ta'","o.d͡ʒiˈkʰêː.daʔ"],["raksá:'a","ɾakˈsǎː.ʔa"]]},
 "mn":{"name":"Mongolian","words":[["морь","mɔrʲ"],["тал","tʰaɮ"],["татах","tʰa.tʰəx"],["баг","paɡ"],["бага","paɢ"],["сайн","sæːŋ"]]},
 "ngu":{"name":"Nahuatl","words":[["kamohtli","ká.moˈt͡ɬi"],["kamaktli","kaˈmah.t͡ɬi"],["ahmōlli","áˈmoːɬ.li"],["tlapechtli","t͡ɬaˈpeʃ.t͡ɬi"],["malakatetl","ma.laˈka.tet͡ɬ"],["tōnalli","toːˈnaɬ.li"]]},
 "nv":{"name":"Navajo","words":[["yáʼátʼééh","jɑ́.ʔɑ́.tʼéːh"],["shimá","ʃɪ̀.mɑ́"],["łóóʼ","ɬóːʔ"],["tłʼízí","t͡ɬʼɪ́.zɪ́"]]},

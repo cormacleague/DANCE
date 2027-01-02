@@ -320,18 +320,19 @@ No speaker of Tashlhiyt has checked these rules or listened to a word.
 
 No speaker of K’iche’ has checked these rules or listened to a word.
 
-**Mohawk** (Kanien’kéha) is an Iroquoian language of Quebec, Ontario, and New York. Its spelling shows almost every sound. Type *y* as in the west or *i* as in the east.
+**Mohawk** (Kanien’kéha’) is an Iroquoian language of Quebec, Ontario, and New York. Its spelling shows almost every sound. Type *y* as in the west or *i* as in the east.
 
 | Rule | Example |
 | --- | --- |
-| *t k* are [d ɡ] before a vowel or [j], and [t k] elsewhere. *th kh* before a vowel have a puff of breath, and *kw* is [ɡʷ] | *kaná:ta* [ɡaˈnǎː.da] town |
-| *tsi tsy ty* are [d͡ʒ], and *ts* before other vowels is [d͡z] | *otsikhè:ta’* [o.d͡ʒiˈkʰêː.da] sugar |
+| *t k* are [d ɡ] before a vowel or [j], and [t k] elsewhere. *th kh* before a vowel have a puff of breath, and *kw* is [ɡʷ] | *kaná:ta’* [ɡaˈnǎː.daʔ] town |
+| *tsi tsy ty* are [d͡ʒ], and *ts* before other vowels is [d͡z] | *otsikhè:ta’* [o.d͡ʒiˈkʰêː.daʔ] sugar |
 | *en on* are the nasal vowels [ʌ̃ ũ], unless a vowel follows | *akwé:kon* [aˈɡʷěː.ɡũ] all |
 | *s* is [z] before a vowel, at the start of a word or after a vowel | *sakón:ne* [zaˈɡũ̌ː.ne] |
-| *á* is short and high, *á:* long and rising, *à:* long and falling. The accent also shows the stress | *onón:ta* [oˈnũ̌ː.da] mountain, *onòn:ta* [oˈnũ̂ː.da] milk |
-| A glottal stop that ends a word of two or more syllables is dropped | *kátshe’* [ˈɡáts.he] bottle |
+| *á* is short and high, *á:* long and rising, *à:* long and falling. The accent also shows the stress | *onón:ta’* [oˈnũ̌ː.daʔ] mountain, *onòn:ta’* [oˈnũ̂ː.daʔ] milk |
+| A glottal stop that ends a word of two or more syllables can be said or not. Both are offered, the one as written first | *kátshe’* [ˈɡáts.heʔ] or [ˈɡáts.he] bottle |
 
 - The rules follow Renard ([2023](https://www.wailconference.org/proceedings)) and the [Kanien’kéha language profile](https://languageprofiles.ca/home/kanienkeha/) (McFadden, Ozburn, Renard & Venegas Guillen 2025).
+- **The last glottal stop.** Some speakers no longer say it, and some materials leave it out. We always write it, because other forms of a word depend on it, such as those with a suffix. In the [Kanien’kéha language profile](https://languageprofiles.ca/home/kanienkeha/), *otsikhè:ta’* “sugar” has it again in *teketsikhe’táhrhos* “I coat it with sugar.” Renard mostly did not hear it. We found no source for it in a few of the words of the [sound charts](../charts/index.html), which are as they were.
 - **Dialects.** *r* is [ɾ] as in the east. In the center it is [l], and in the west usually [ɻ]. *tsi* is [d͡ʒ] as in the west and center. In the east it is [d͡z].
 - **Without an accent** in what you type, the vowel before the last is stressed. It is high before two consonants or *h*, and rising elsewhere. The same rule holds for most words, but it cannot know which vowels should fall.
 - **Where syllables divide is ours.** A short high accent stands before two consonants, as if the first closed the syllable, so they are split here. Renard argues that both start the next syllable.

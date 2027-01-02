@@ -660,13 +660,13 @@ const Pronounce=(()=>{
     const centers=out.filter(t=>isVowel(t.s)),marked=centers.filter(t=>t.stress);
     if(!centers.length)fail('A word needs a vowel');
     if(marked.length>1)fail('A word has one accent');
-    // A glottal stop that ends a longer word is mostly not heard (Renard 2023).
-    if(centers.length>1&&out.at(-1).s==='ʔ')out.pop();
+    // Some speakers no longer say a glottal stop that ends a longer word, so such a word has two readings, and the one as written comes first.
+    const quiet=centers.length>1&&out.at(-1).s==='ʔ';
     // Without an accent mark, the vowel before the last is stressed: high before two consonants or h, and otherwise rising (ours for such input).
     if(!marked.length&&centers.length>1){const v=centers.at(-2),at=out.indexOf(v),rest=out.slice(at+1,out.indexOf(centers.at(-1))).map(t=>t.s);v.stress=1;
       if(rest.length>1||rest[0]==='ɦ')v.tone='H';else{v.tone='LH';v.long=true}}
     else if(centers.length===1)centers[0].stress=1;
-    return [write(syllables(out,'moh'))];
+    return (quiet?[out,out.slice(0,-1)]:[out]).map(x=>write(syllables(x.map(t=>({...t})),'moh')));
   }
   function maori(word){
     const w=word.toLowerCase().normalize('NFC').replace(/-/g,'').replace(/([aeiou])\1/g,(m,v)=>'āēīōū'['aeiou'.indexOf(v)]);
