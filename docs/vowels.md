@@ -654,6 +654,20 @@ Ten postures serve [typed words](text.md) and are not on the chart. We found no 
 
 All ten land within 1 percent. These are fits, not predictions. The program that divided the recording reads *ou* as *o* and *u*, so [u] is its second part. For the nasal vowels it is the part before *n*. Their mouth is fitted with the nose closed, and then the nose opens. Wallen and Fox (2011, Proceedings of the 2nd Pronunciation in Second Language Learning and Teaching Conference) measured young children, whose values are higher.
 
+## Tok Pisin vowels
+
+Five postures serve [typed words](text.md) and are not on the chart. We found no published values, so we measured them: medians at the middle of vowels of 50 ms or more in one recorded reading of the VoxClamantis corpus ([Salesky and others 2020](https://aclanthology.org/2020.acl-main.415/)). The corpus gives the formants, and we left out vowels beside *m n ng w y*. Whether the reader is a man or a woman is not stated.
+
+| Vowel | Hz | Measured vowels |
+| --- | --- | --- |
+| i | 318, 1917 | 29,692 |
+| e | 448, 1602 | 9,994 |
+| a | 627, 1321 | 29,490 |
+| o | 487, 937 | 26,372 |
+| u | 350, 983 | 8,782 |
+
+All five land within 1 percent. These are fits, not predictions. Medians are taken again around the first median, so that wrong values count less.
+
 ## Nungon vowels
 
 Six postures serve [typed words](text.md) and are not on the chart. The references are the means of two men telling stories (Sarvasy, Li, Elvin & Escudero [2022](https://doi.org/10.3389/fpsyg.2022.805447), Table 6), over all places in a word and over short and long vowels together. Vowels beside a nasal were left out there.

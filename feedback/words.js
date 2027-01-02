@@ -44,6 +44,7 @@ const FeedbackWords={
 "ta":{"name":"Tamil","words":[["குடை","ko.ɽɛ"],["பாட்டு","paːʈ.ʈɨ"],["பட்டு","paʈ.ʈɨ"],["பழம்","pa.ɻʌ̃"],["யானை","jaː.nɛ"],["முகம்","mo.ɦʌ̃"]]},
 "shi":{"name":"Tashlhiyt Berber","words":[["tbdgt","tb̩.dɡ̩t"],["tftktstt","tf̩.tk̩.ts̩tː"],["izi","i.zi"],["iẓi","i.zˤi"],["tidi","ti.di"],["tiddi","tid.di"]]},
 "th":{"name":"Thai","words":[["สวัสดี","sa˨˩.wat̚˨˩.diː˧"],["มา","maː˧"],["ม้า","maː˦˥"],["หมา","maː˩˩˦"]]},
+"tpi":{"name":"Tok Pisin","words":[["kaikai","ˈkai̯.kai̯"],["yumi","ˈju.mi"],["mipela","ˈmi.pe.la"],["nating","ˈna.tiŋ"],["natíng","naˈtiŋ"],["pik","pik"]]},
 "trq":{"name":"Triqui","words":[["chunh","t͡ʃũʔ˧"],["nnee","nːe˧˨"],["nneè","nːe˧˩"],["ttanj","tːə̃h˧"],["yoój","joh˧˥"],["yòoj","joh˩˧"]]},
 "tr":{"name":"Turkish","words":[["kırmızı","kʰɯɾ.mɯˈzɯ"],["göz","ɟøz"],["dağ","daː"],["çiçek","t͡ʃiˈt͡ʃec"]]},
 "vi":{"name":"Vietnamese","words":[["phở","fəː˧˩"],["ma","maː˧"],["mã","maː˦ˀ˥"],["mạ","maː˧˨ˀ"],["học","hɔk͡p̚˧˨"],["bánh","ɓɛŋ̟˧˦"]]},
