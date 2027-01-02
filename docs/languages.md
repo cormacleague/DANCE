@@ -28,7 +28,7 @@ A language had to have enough published about it: a description of its sounds an
 2. **The next 21** came one by one, most of them for something they add. Xhosa and Hadza have clicks, Georgian and Quechua ejectives, Estonian three lengths, Thai and Vietnamese tones, Tashlhiyt words without vowels, and K’iche’, Mohawk, and Danish creaky voice. Kazakh and Pitjantjatjara fill places on the globe that were empty. The others are Polish, Swahili, Hawaiian, Hindi, Russian, Indonesian, Greenlandic, and Tagalog.
 3. **The last 15** were picked to widen the sample: Armenian, Basque, Dinka, Even, Guaraní, Haitian Creole, Irish, Kabardian, Mapudungun, Mongolian, Nahuatl, Nungon, Tamil, Tok Pisin, and Triqui. Most bring a family or a region that was missing. We searched for measurements before we settled on each. Armenian and Irish are more Indo-European languages, added because the author wanted them.
 
-The author made the choices. When the author asked how to make the sample as diverse as possible, Claude, an AI model, suggested languages. Claude also did most of the search for sources.
+The author made the choices. When the author asked how to make the sample as diverse as possible, Claude, an AI model, suggested languages. Earlier, Claude also suggested a few languages when the author asked what to add next, such as Hindi. Claude did most of the search for sources.
 
 **Not in the sample.** Western Apache was put off because Navajo, a close relative, was in. Cahuilla waits for a larger project. Bislama and Nigerian Pidgin were weighed against Tok Pisin, and Scottish Gaelic, Scots, and Welsh against Irish. For Nahuatl we took the variety of central Guerrero over Huasteca Nahuatl, because we found more measurements of it.
 
