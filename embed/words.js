@@ -64,6 +64,8 @@ const WeWords={
     note:"*Nkkʷnti* is for a group of women only.",source:["Wikipedia, Shilha language","https://en.wikipedia.org/wiki/Shilha_language"]},
   th:{name:'Thai',words:[["เรา","ɾaw˧","We, or I"],["พวกเรา","pʰua̯k̚˥˩.ɾaw˧","Always plural"]],
     note:"*เรา* can also mean “I” in casual speech. *พวกเรา* is always plural.",source:["Wikipedia, Thai language","https://en.wikipedia.org/wiki/Thai_language"]},
+  tpi:{name:'Tok Pisin',words:[["yumi","ˈju.mi","You included"],["mipela","ˈmi.pe.la","Not you"]],
+    note:"These tell whether you are included.",source:["APiCS survey of Tok Pisin","https://apics-online.info/surveys/22"]},
   trq:{name:'Triqui',words:[["néh","neʔ˦","You included"],["únj","ũh˦","Not you"]],
     note:"These are endings on the verb, and they tell whether you are included.",source:["DiCanio, 2016","https://www.acsu.buffalo.edu/~cdicanio/pdfs/DiCanio_2016.pdf"]},
   tr:{name:'Turkish',words:[["biz","biz"]]},

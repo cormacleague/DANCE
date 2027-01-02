@@ -74,6 +74,8 @@ const Pronounce=(()=>{
     if(lang==='eu')return s.length<2||s.length===2&&/^[lɾ]$/.test(s[1])&&/^[ptkbdɡfβðɣ]/.test(s[0])&&!/^[td]$/.test(s[0]+(s[1]==='l'?'':'.'));
     if(lang==='ngu')return s.length<2; // Balsas Nahuatl: one consonant.
     if(lang==='ta')return s.length<2||s.length===2&&/^[ɾl]$/.test(s[1])&&/^([ptkbdɡfs]|[td]̪|ʈ|ɖ)$/.test(s[0])&&!!more; // Tamil: one consonant, or after another consonant a stop with ɾ or l (ours).
+    // Tok Pisin: one consonant, or one with l, ɾ or a glide after it. Words can also begin with s and a consonant. Between vowels a stop and l are split (ours).
+    if(lang==='tpi')return s.length<2||!!more&&s[0]==='s'&&legal(s.slice(1),lang,more)||/^[lɾjw]$/.test(s.at(-1))&&/^([ptkbdɡfvsmnh]|d͡ʒ)$/.test(s.at(-2))&&(s.length===2&&(!!more||s[1]!=='l')||s.length===3&&s[0]==='s'&&!!more);
     if(lang==='ht')return s.length<2||/^[lɣjwɥ]$/.test(s.at(-1))&&!/^[lɣjwɥŋ]$/.test(s.at(-2))&&(s.length===2||s.length===3&&(/^[jwɥ]$/.test(s[2])&&/^[lɣ]$/.test(s[1])||s[0]==='s'))||!more&&s[0]==='s'&&s.length===2&&/^[ptkmn]$/.test(s[1]); // Haitian Creole: one consonant, or one with l, ɣ or a glide after it.
     if(lang==='gn')return s.length<2||s.join('')==='hw';
     if(lang==='yuw')return s.length<2||s.length===2&&!more&&/^(kʰ|b)$/.test(list[0])&&s[1]==='ɾ';
@@ -1103,6 +1105,33 @@ const Pronounce=(()=>{
     });
     const list=syllables(tokens,'eu');list[main<0?Math.max(0,list.length-2):main].stress=1;
     if(list.slice(0,-1).some(y=>y.onset.length>2)||list.some(y=>y.onset.length>2||y.coda.length>3))fail('Too many consonants together for Basque');
+    return [write(list)];
+  }
+  // --- Tok Pisin ---------------------------------------------------------------------------------------------
+  // From its usual spelling. An accent can show a stress after the first syllable, as in *natíng*. See docs/text.md.
+  const PISIN={ng:'ŋ',j:'d͡ʒ',r:'ɾ',g:'ɡ',y:'j',...Object.fromEntries([...'bdfhklmnpstvw'].map(c=>[c,c]))},HUSHED={b:'p',d:'t','ɡ':'k'};
+  function tokPisin(word){
+    let w=word.trim().toLowerCase().normalize('NFC').replace(/-/g,'');
+    if(!w)fail('Type a word');
+    const bad=/[^abdefghijklmnoprstuvwyáéíóú]/.exec(w);if(bad)fail('“'+bad[0]+'” is not a letter of Tok Pisin spelling');
+    const plain={'á':'a','é':'e','í':'i','ó':'o','ú':'u'},tokens=[];let main=0,seen=0;
+    while(w){
+      if(/^[aeiouáéíóú]/.test(w)){
+        const t={s:plain[w[0]]??w[0]};if(plain[w[0]])main=seen;seen++;
+        // *i* and *u* after *a e o* end the syllable, as in *kaikai* and *haus*.
+        if(/[aeo]/.test(t.s)&&/[iu]/.test(w[1]??'')){t.glide=w[1];w=w.slice(1)}
+        tokens.push(t);w=w.slice(1);continue;
+      }
+      const c=/^(ng|.)/.exec(w)[0],rest=w.slice(c.length);
+      if(c==='h'&&!/^[aeiouáéíóú]/.test(rest))fail('In Tok Pisin *h* stands before a vowel');
+      tokens.push({s:c==='n'&&/^[kg]/.test(rest)?'ŋ':PISIN[c]});w=rest;
+      if(c==='ng'&&/^[rl]/.test(rest))tokens.push({s:'ɡ'}); // As in *hangre*, “hungry” (ours).
+    }
+    if(!seen)fail('A word needs a vowel');
+    // A voiced stop loses its voice at the end of a word. The spelling often shows it, as in *pik*.
+    if(HUSHED[tokens.at(-1).s])tokens.at(-1).s=HUSHED[tokens.at(-1).s];
+    const list=syllables(tokens,'tpi');list[main].stress=1;
+    if(list.some(y=>y.onset.length>3||y.coda.length>2)||!legal(list[0].onset,'tpi',true))fail('Too many consonants together for Tok Pisin');
     return [write(list)];
   }
   // --- Haitian Creole ------------------------------------------------------------------------------------------
@@ -2590,6 +2619,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {haitian,tamil,nahuatl,basque,guarani,mongolian,dinka,mapudungun,triqui,armenian,armenianSounds,kabardian,nungon,tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {tokPisin,haitian,tamil,nahuatl,basque,guarani,mongolian,dinka,mapudungun,triqui,armenian,armenianSounds,kabardian,nungon,tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

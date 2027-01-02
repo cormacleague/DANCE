@@ -213,6 +213,12 @@ const LanguageSources=(()=>{
       ['Vowels and lengths','Our medians from the recorded reading in the VoxClamantis corpus ([Salesky and others 2020](https://aclanthology.org/2020.acl-main.415/)), which a program divided into sounds.'],
       ['Pitch','One speaker ([Teixeira Kalkhoff](https://alexander.teixeirakalkhoff.eu/wp-content/uploads/2019/01/Teixeira-Kalkhoff_HC-prosody-working-hypothesis-1.pdf)), read by eye from Figure 2.']],
       ours:'How much breath follows *p t k*.'},
+    tpi:{voice:'Tok Pisin, from a recorded reading of the Bible. We do not know who the reader is or where they are from.',rows:[
+      ['Sounds','The [APiCS survey of Tok Pisin](https://apics-online.info/surveys/22) and [Wikipedia](https://en.wikipedia.org/wiki/Tok_Pisin).'],
+      ['Vowels and lengths','Our medians from the recorded reading in the VoxClamantis corpus ([Salesky and others 2020](https://aclanthology.org/2020.acl-main.415/)), which a program divided into sounds.'],
+      ['Pitch','How it moves is from [Faraclas 1987](https://www.coli.uni-saarland.de/groups/FK/speech_science/icphs/ICPhS1987/11_ICPhS_1987_Vol_6/p11.6_169.pdf), which also reports the work of Wurm.'],
+      ['Words for “we”','[Wikipedia, Tok Pisin](https://en.wikipedia.org/wiki/Tok_Pisin).']],
+      ours:'How far pitch moves, stress on the first syllable of words we have no source for, and how much breath follows *p t k*.'},
     yuw:{voice:'Nungon of the village of Towet, in the Uruwa valley of Papua New Guinea.',rows:[
       ['Sounds and stress','Spelling rules, written by us from the grammar of [Sarvasy 2014](https://doi.org/10.25903/7d6p-6746). Words with stress elsewhere are in a list taken from it.'],
       ['Vowels','Two men telling stories ([Sarvasy and others 2022](https://doi.org/10.3389/fpsyg.2022.805447)).'],

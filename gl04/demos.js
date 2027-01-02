@@ -169,6 +169,13 @@ const Demos={
     ['pàn','Breakdown','*Pàn* is a breakdown, as of a car. The accent says that the vowel is [a] and the [n] is a sound of its own. Compare *pan*, “peacock.”'],
     ['uit','Eight','*Uit* means “eight.” It begins with [ɥ], a glide at the front of the mouth with round lips. Compare *wi*, “yes,” which begins with [w].'],
     ['moun','Person','*Moun* means “person.” At the end of a word, *oun* keeps its [n].']],
+  tpi:[
+    ['kaikai','Food','*Kaikai* means “food” and “to eat.” In each half, [a] glides to [i]. Stress is on the first.'],
+    ['yumi','We, with you','*Yumi* means “we” when that includes you. It is made of English *you* and *me*.'],
+    ['mipela','We, without you','*Mipela* means “we” without you. *Pela* comes from English *fellow*.'],
+    ['nating','Nothing','*Nating* means “nothing,” with the stress and the high pitch on the first syllable. Compare *natíng*.'],
+    ['natíng','I think','*Nating* with stress on the second syllable means “I think” or “probably.” The accent is ours, and the spelling has none.'],
+    ['pik','Pig','*Pik* means “pig.” Stops have no voice at the end of a word, so it ends in [k].']],
   yuw:[
     ['yaarop','Moon','It means “moon” and “month.” The first vowel is long, [ˈjaː], and takes the stress. The last [p̚] closes without a puff.'],
     ['bot','Pig','It means “pig.” The vowel is the open [ɔ], and it is short. Compare *bööt*.'],
