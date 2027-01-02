@@ -9,6 +9,7 @@ const Phonemes=(()=>{
     fr:'χ=ʁ',
     de:'pʰ=p tʰ=t kʰ=k ç=x ɪ=i ʊ=u ʏ=y ɛ=e ɔ=o œ=ø ɐ=ə+ʁ ʔ=',
     el:'c=k ɟ=ɡ ç=x ʝ=ɣ ɲ=n ʎ=l ŋ=n',
+    eve:'q=k ɣ=ɡ ɫ=l lʲ=l ħ=s ə=e ɐ=a',
     fi:'x=h ç=h',
     ja:'ç=h ɸ=h ŋ=n ɴ=n ɰ̃=n d͡z=z d͡ʑ=ʑ i̥=i ɯ̥=ɯ',
     pt:'t͡ʃ=t d͡ʒ=d ɐ=a ɐ̃=ã',

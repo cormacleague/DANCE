@@ -35,6 +35,7 @@ const WORDS={
   ht:"nou pi pe pè pen pa pan pò pon po pou lanmè lanmen bawo bawon kreyòl ayisyen moun machin chanm grenn lang dlo diri zanmi manje bonjou uit wi rezon oungan travay tchotcho djaz jaden fanm gwo vwazen sèl zòrèy kafe",
   tpi:"tok pisin yumi mipela kaikai haus boi nating pik de gut nogat singim faif hevi Jisas bagarap liklik balus wanpela yutupela hangre meri stori em ol",
   ga:"bán beo poll pian tá tír dubh dearg cat ceann gorm Gaeilge fear fíon bhain bhean naomh sú siopa loch oíche dhá ghearr mór milis naoi neart teanga rinc lámh leabhar rón tirim hata cúig uisce coill duine súil ciúin te scoil bia fuar leigheas muid dearfa póg éan aghaidh cnoc ocht",
+  eve:"пэктэрэвун бэй тэты дыл кам уркэ окат бу мо мө дю дӫр тог абгар агды уркэ осикат хил хоя чурит хилус нам ньам няри мут оран тунӈан илчар бэлэн мян тек эвэн ӈин дыгэн төӈэр бэбэ ит удан хунадь эвтэ",
   yuw:"yaarop bot bööt bok bök obu ombu maa hagam yiip undip gungak ewek ngikngik göot eep eepi yamuk iyep hap mak amna oe eet tektek uyego morö pahuk inggouk yoi yaanhi non kruk dogu waga-no orin usak fö kundip yauk pauk",
   nv:"shimá łóóʼ tłʼízí tsé chʼil dibé dził jish hastiin gah mósí naadą́ą́ʼ tó ashkii atʼééd kǫ́ʼ yaʼ sis tsʼin tłʼoh kʼos gish béeso bilasáana dlǫ́ʼii zas ko hosh yá łeezh shash zhį́ ghąąʼ chidí awééʼ łį́į́ʼ hai akʼéí siláo tłah",
   ka:"დედა მამა ყავა წყალი ძაღლი კატა თევზი პური ფული ბავშვი გული ქალი ცა ჩიტი ჭამა ჯამი სახლი შვილი ჟოლო ხე ღამე ჰაერი ვაშლი ზღვა ლომი ნავი ტყე ორი რძე კაცი სამი",

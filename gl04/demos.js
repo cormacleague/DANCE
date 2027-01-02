@@ -183,6 +183,13 @@ const Demos={
     ['dearg','Red','*Dearg* means “red.” A short [ə] that the spelling does not show parts the [ɾ] and the [ɡ].'],
     ['mná','Women','*Mná* means “women.” In Connemara an *n* after another consonant at the start of a word is said as [ɾ].'],
     ['uisce','Water','*Uisce* means “water.” The English word *whiskey* comes from it.']],
+  eve:[
+    ['эвэн','Even','*Эвэн* is the name of the people and their language. The second vowel is weak, as short vowels are after the first syllable.'],
+    ['мө','Water','*Мө* means “water.” Its [oː] belongs to the first of two sets of vowels, and a word takes all its vowels from one set. Compare *мо*.'],
+    ['мо','Tree','*Мо* means “tree.” Its [ɔː] belongs to the second set. Compare *мө*.'],
+    ['оран','Reindeer','*Оран* means “reindeer.” The [r] is a trill.'],
+    ['окат','River','*Окат* means “river.” With vowels of the second set *к* is [q], made at the back of the mouth.'],
+    ['тунӈан','Five','*Тунӈан* means “five.” The letter *ӈ* is [ŋ].']],
   yuw:[
     ['yaarop','Moon','It means “moon” and “month.” The first vowel is long, [ˈjaː], and takes the stress. The last [p̚] closes without a puff.'],
     ['bot','Pig','It means “pig.” The vowel is the open [ɔ], and it is short. Compare *bööt*.'],

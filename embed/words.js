@@ -12,6 +12,8 @@ const WeWords={
   din:{name:'Dinka',words:[["ɣòok","ɣ̞òːk"]]},
   en:{name:'English',words:[["we","wi"]]},
   et:{name:'Estonian',words:[["me","me"]]},
+  eve:{name:'Even',words:[["бу","buː","Not you"],["мут","mut","You included"]],
+    note:"These tell whether you are included.",source:["Aralova, 2015","https://www.fon.hum.uva.nl/archive/2015/2015-PhD-NataliaAralova.pdf"]},
   fi:{name:'Finnish',words:[["me","me"]]},
   fr:{name:'French',words:[["nous","nu","Standard"],["on","ɔ̃","Conversation"]],
     note:"*Nous* is the standard form. In conversation, *on* often takes its place, with the verb of “he” or “she.”"},
