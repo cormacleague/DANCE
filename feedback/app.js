@@ -35,7 +35,7 @@
   function reveal(answer){
     if(!voiced){$('soundStatus').textContent='Play the word first.';$('hear').focus();return}
     heard=answer;const [w,ipa]=list[at],b=make('b',{textContent:w});b.lang=lang;
-    $('answer').replaceChildren('The word is ',b,' ['+ipa+'].');$('guess').hidden=true;$('judge').hidden=false;$('wrong').textContent='';
+    $('answer').replaceChildren('The word is ',b,' ['+ipa+'].',...(answer?[make('br'),'You heard “'+answer+'”. If a sound was missing or different, say so below.']:[]));$('guess').hidden=true;$('judge').hidden=false;$('wrong').textContent='';
     ask=Feedback.questions($('questions'));$('next').hidden=at===list.length-1;$('finish').textContent=at===list.length-1?'Finish':'Finish with this word';
     $('answer').tabIndex=-1;$('answer').focus();
   }

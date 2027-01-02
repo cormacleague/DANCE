@@ -40,6 +40,7 @@ with sync_playwright() as pw:
     expect(page.locator('#soundStatus')).to_have_text('')
     page.press('#heard', 'Enter')
     expect(page.locator('#answer')).to_contain_text('The word is')
+    expect(page.locator('#answer')).to_contain_text('You heard “etwas”.')
     first = page.locator('#answer b').inner_text()
     assert first in words
     page.click('#next')
@@ -81,8 +82,12 @@ with sync_playwright() as pw:
     page.click('.feedback-open')
     box.get_by_label('Very').check()
     box.get_by_label('I study or teach it').check()
+    box.get_by_label('Your name').fill('A. Muster')
+    box.get_by_label('Keep my report off the DANCE website').check()
+    expect(box.get_by_label('Your name')).to_be_hidden()
     box.locator('.primary').click()
     r = report(box.locator('.go'))
+    assert r['unlisted'] is True and 'credit' not in r, r
     assert r['page'] == 'gl04' and r['items'] == [{'word': first, 'ipa': a['ipa'], 'blind': False, 'replay': a['replay'], 'natural': 5, 'off': []}], r
     # A pronunciation that the spelling does not give comes back too.
     page.goto(base+'gl04/index.html?lang=de&say=Haus&ipa=%CB%88ha%CA%8As.%C9%99')

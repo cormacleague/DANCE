@@ -14,8 +14,9 @@
 | What would make it better? | Free text, in any language | Suggestions |
 | How do you know the language? | Grew up with it, learned it later, study or teach it | The three groups may judge differently |
 | Dialect, name | Optional | Dialects differ. The name is only for thanks |
+| Keep my report off the DANCE website | Optional tick | For people who want to help without being shown in the log |
 
-Words come in a random order, and one report can hold several.
+After the answer, the page shows the word beside what the person typed, so that a missing sound stands out. Words come in a random order, and one report can hold several.
 
 ## What a report holds
 
@@ -26,7 +27,7 @@ Nothing is sent from the site itself. The report opens as a GitHub issue, and th
 ## From a report to a change
 
 1. Read the issue. Anyone can write one.
-2. Add it: `gh api repos/cormacleague/DANCE/issues/NUMBER | node feedback/add.cjs`. A report sent as text goes in with `node feedback/add.cjs < report.txt`. The script takes only known fields of a known kind and refuses a report that is already there. For a report by the author of DANCE, add `--author`. It is shown in the log, but it takes no name and is not counted, because the author may know the words.
+2. Add it: `gh api repos/cormacleague/DANCE/issues/NUMBER | node feedback/add.cjs`. A report sent as text goes in with `node feedback/add.cjs < report.txt`. The script takes only known fields of a known kind and refuses a report that is already there. For a report by the author of DANCE, add `--author`. It is shown in the log, but it takes no name and is not counted, because the author may know the words. A report with `unlisted` is refused: its sender wants it kept off the website, and everything in this repository is published there. Work from the issue.
 3. Decide on each word, and write the result in `feedback/log.js`:
 
 | `status` | Meaning |
@@ -47,6 +48,8 @@ A suggestion is not a measurement. Before one person’s suggestion changes a va
 The page and the GitHub form say that reports are public, that they may be counted or quoted in talks and papers about DANCE, and that only people of 18 or older should take part. Whoever asks can have a report or a name taken out. Take it out of `feedback/log.js`, and delete the issue.
 
 This is not an ethics approval. Before you present the judgments as research data, ask the ethics board of your institution, if possible before collecting them.
+
+**Off the website is not private.** An issue in a public repository is always public, and GitHub has no setting to hide one. A private way to report needs a channel outside GitHub issues.
 
 ## Limits
 

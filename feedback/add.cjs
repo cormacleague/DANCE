@@ -26,7 +26,9 @@ function check(log){
 function add(log,text,today,author=false){
   let issue,date=today,body=text;
   try{const x=JSON.parse(text);if(Number.isInteger(x.number)&&typeof x.body==='string'){if(x.pull_request)throw Error('This is a pull request');issue=x.number;date=x.created_at.slice(0,10);body=x.body}}catch(e){if(!(e instanceof SyntaxError))throw e}
-  const {credit,...report}=F.read(body,languages),next=[...log,{...(issue&&{issue}),date,...(author?{author}:credit&&{credit}),...report}];check(next);return next;
+  const {credit,...report}=F.read(body,languages);
+  if(report.unlisted)throw Error('This person wants the report kept off the website. The log is published, so leave it out. Read it in the issue instead');
+  const next=[...log,{...(issue&&{issue}),date,...(author?{author}:credit&&{credit}),...report}];check(next);return next;
 }
 const write=log=>now.replace(/const FeedbackLog=\[[\s\S]*?\];\n(?=if)/,()=>'const FeedbackLog=['+(log.length?'\n'+log.map(e=>JSON.stringify(e)).join(',\n')+'\n':'')+'];\n');
 module.exports={add,check,write};

@@ -29,4 +29,6 @@ for(const [lang,{name,words}] of Object.entries(W)){
 assert.equal(F.judged(log,'de',['gl10']),'');assert.match(F.judged(log,'de',['feedback']),/^One report/);assert.match(F.judged([...log,...log],'de',['feedback']),/^2 reports/);
 // A report by the author is in the log, without a name and not counted.
 const own=add([],issue(report()),'2027-01-03',true);assert(own[0].author&&!own[0].credit);assert.equal(F.judged(own,'de',['feedback']),'');assert.throws(()=>check([{...own[0],credit:'A'}]),/no name/);
+// A report that should stay off the website never gets into the log, which is published.
+assert.throws(()=>add([],issue(report({unlisted:true})),'2027-01-03'),/off the website/);assert.throws(()=>add([],issue(report({unlisted:1})),'2027-01-03'),/unlisted/);
 console.log('PASS speaker feedback: reports, '+Object.keys(W).length+' languages, and what the log refuses');
