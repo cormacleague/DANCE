@@ -16,6 +16,7 @@ const FeedbackWords={
 "kl":{"name":"Greenlandic","words":[["qajaq","qa.jɑq"],["ataata","a.taː.ta"],["ataataa","a.taː.taː"],["illu","iɬ.ɬu"],["nanoq","na.noq"],["illoqarpoq","iɬ.ɬo.qɑp.poq"]]},
 "gn":{"name":"Guaraní","words":[["tupa","tuˈpa"],["tupã","tũˈpã"],["aguara","a.ɣʷaˈɾa"],["mbarakaja","ᵐba.ɾa.kaˈd͡ʒa"],["yvy","ɨˈʋɨ"],["ñe'ẽ","ɲẽˈʔẽ"]]},
 "hts":{"name":"Hadza","words":[["háq'ákó","ɦá.ŋ̊͡ǃˀá.kó"],["tl'òdzò","t͡ɬʼò.d͡zò"],["xhá'ànò","k͡ǁʰá.ʔà.nò"],["nxá'à","ŋ͡ǁá.ʔà"],["hàdzà","ɦà.d͡zà"]]},
+"ht":{"name":"Haitian Creole","words":[["kreyòl","kɣeˈjɔl"],["lanmè","lãˈmɛ"],["lanmen","lãˈmɛ̃"],["pàn","pan"],["uit","ɥit"],["moun","mun"]]},
 "haw":{"name":"Hawaiian","words":[["ʻāina","ˈʔaːi̯.na"],["aloha","aˈlo.ha"],["pau","pau̯"],["paʻu","ˈpa.ʔu"],["humuhumunukunukuāpuaʻa","hu.mu.hu.mu.nu.ku.nu.kuˌaː.puˈa.ʔa"]]},
 "hi":{"name":"Hindi","words":[["घोड़ा","ɡʱoː.ɽaː"],["पल","pəl"],["फल","pʰəl"],["बल","bəl"],["भालू","bʱaː.luː"]]},
 "id":{"name":"Indonesian","words":[["bahasa","baˈha.sa"],["kucing","ˈkʊ.t͡ʃɪŋ"],["becak","ˈbe.t͡ʃaʔ"],["babat","ˈba.bat̪̚"],["teras","ˈt̪e.ɾas"],["keenam","kə.ʔəˈnam"]]},

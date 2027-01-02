@@ -74,6 +74,7 @@ const Pronounce=(()=>{
     if(lang==='eu')return s.length<2||s.length===2&&/^[lɾ]$/.test(s[1])&&/^[ptkbdɡfβðɣ]/.test(s[0])&&!/^[td]$/.test(s[0]+(s[1]==='l'?'':'.'));
     if(lang==='ngu')return s.length<2; // Balsas Nahuatl: one consonant.
     if(lang==='ta')return s.length<2||s.length===2&&/^[ɾl]$/.test(s[1])&&/^([ptkbdɡfs]|[td]̪|ʈ|ɖ)$/.test(s[0])&&!!more; // Tamil: one consonant, or after another consonant a stop with ɾ or l (ours).
+    if(lang==='ht')return s.length<2||/^[lɣjwɥ]$/.test(s.at(-1))&&!/^[lɣjwɥŋ]$/.test(s.at(-2))&&(s.length===2||s.length===3&&(/^[jwɥ]$/.test(s[2])&&/^[lɣ]$/.test(s[1])||s[0]==='s'))||!more&&s[0]==='s'&&s.length===2&&/^[ptkmn]$/.test(s[1]); // Haitian Creole: one consonant, or one with l, ɣ or a glide after it.
     if(lang==='gn')return s.length<2||s.join('')==='hw';
     if(lang==='yuw')return s.length<2||s.length===2&&!more&&/^(kʰ|b)$/.test(list[0])&&s[1]==='ɾ';
     if(lang==='trq')return s.length<2||s.length===2&&/^[sʃɾ]$/.test(s[0])&&!/^[jsʃɾ]$/.test(s[1])||s.length===2&&s[1]==='j';
@@ -1102,6 +1103,36 @@ const Pronounce=(()=>{
     });
     const list=syllables(tokens,'eu');list[main<0?Math.max(0,list.length-2):main].stress=1;
     if(list.slice(0,-1).some(y=>y.onset.length>2)||list.some(y=>y.onset.length>2||y.coda.length>3))fail('Too many consonants together for Basque');
+    return [write(list)];
+  }
+  // --- Haitian Creole ------------------------------------------------------------------------------------------
+  // From its official spelling. See docs/text.md.
+  const KREYOL={tch:'t͡ʃ',dj:'d͡ʒ',ch:'ʃ',ng:'ŋ',j:'ʒ',r:'ɣ',g:'ɡ',y:'j',...Object.fromEntries([...'bdfhklmnpstvwz'].map(c=>[c,c]))};
+  function haitian(word){
+    let w=word.trim().toLowerCase().normalize('NFC').replace(/-/g,'').replace(/[’‘`´]/g,"'").replace(/é/g,'e').replace(/'/g,'');
+    if(!w)fail('Type a word');
+    const bad=/[^abcdefghijklmnoprstuvwxyzàèò]|c(?!h)/.exec(w);if(bad)fail('“'+bad[0]+'” is not a letter of Haitian Creole spelling');
+    const tokens=[],isV=c=>/[aeiouàèò]/.test(c??'');
+    while(w){
+      let m;
+      if(m=/^ui/.exec(w)){tokens.push({s:'ɥ'},{s:'i'});w=w.slice(2);continue}
+      // *an en on oun* before a consonant or at the end are vowels through the nose. Before a vowel they are a vowel and *n*. *oun* keeps its *n* at the end of a word.
+      if(m=/^(an|en|on|oun(?=.))(?![aeiouàèò])/.exec(w)){
+        tokens.push({s:{an:'a',en:'ɛ',on:'ɔ',oun:'u'}[m[1]]+NASAL});w=w.slice(m[1].length);
+        // *ng* after them is one sound at the end of a word.
+        if(w==='g'){tokens.push({s:'ŋ'});w=''}
+        continue;
+      }
+      if(m=/^(ou|[aeioàèò])/.exec(w)){tokens.push({s:{ou:'u','à':'a','è':'ɛ','ò':'ɔ'}[m[0]]??m[0]});w=w.slice(m[0].length);continue}
+      if(w[0]==='u')fail('In Haitian Creole *u* stands only in *ou* and *ui*');
+      if(w[0]==='x'){tokens.push({s:'k'},{s:'s'});w=w.slice(1);continue}
+      m=/^(tch|dj|ch|ng(?![aeiouàèòlrwy])|.)/.exec(w)[0];
+      if(m==='h'&&!isV(w[1]))fail('In Haitian Creole *h* stands before a vowel');
+      tokens.push({s:KREYOL[m]});w=w.slice(m.length);
+    }
+    if(!tokens.some(t=>isVowel(t.s)))fail('A word needs a vowel');
+    const list=syllables(tokens,'ht');list.at(-1).stress=1;
+    if(list.some(y=>y.onset.length>3||y.coda.length>3)||!legal(list[0].onset,'ht'))fail('Too many consonants together for Haitian Creole');
     return [write(list)];
   }
   // --- Balsas Nahuatl ----------------------------------------------------------------------------------------
@@ -2559,6 +2590,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {tamil,nahuatl,basque,guarani,mongolian,dinka,mapudungun,triqui,armenian,armenianSounds,kabardian,nungon,tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {haitian,tamil,nahuatl,basque,guarani,mongolian,dinka,mapudungun,triqui,armenian,armenianSounds,kabardian,nungon,tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

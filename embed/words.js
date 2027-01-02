@@ -23,6 +23,7 @@ const WeWords={
     note:"These tell whether you are included.",source:["Wikipedia, Clusivity","https://en.wikipedia.org/wiki/Clusivity"]},
   hts:{name:'Hadza',words:[["'ùníbì'ì","ʔù.ní.bì.ʔì","Not you"],["'ùúbì'ì","ʔǔː.bì.ʔì","You included"],["'ònébè'è","ʔò.né.bè.ʔè","Women, not you"],["'òóbè'è","ʔǒː.bè.ʔè","Women, you included"]],
     note:"These tell whether you are included, and whether all of us are women.",source:["Harvey, Griscom & Coburn, A sketch of Hadza grammar","https://journals.flvc.org/sal/en/article/view/135198"]},
+  ht:{name:'Haitian Creole',words:[["nou","nu"]]},
   haw:{name:'Hawaiian',words:[["kākou","ˌkaːˈkou̯","All of us, you included"],["mākou","ˌmaːˈkou̯","All of us, but not you"],["kāua","ˈkaːu̯.a","You and I"],["māua","ˈmaːu̯.a","Two of us, but not you"]],
     note:"These tell whether you are included, and whether we are two or more than two.",source:["Wikipedia, Hawaiian grammar","https://en.wikipedia.org/wiki/Hawaiian_grammar"]},
   hi:{name:'Hindi',words:[["हम","ɦəm"]]},
