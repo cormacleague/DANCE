@@ -2,6 +2,9 @@
 // The pronouns for “we” in each language of the vocal tract page, each with its IPA. Where there are several, each has a label,
 // and a note tells them apart, with its source if we have one. *Italics* name words.
 // The IPA is what the page's own rules and dictionaries give, kept here so that no dictionary has to load. tests/embed.cjs compares them.
+// The first 52 were here at the end of January 1, 2027. A language that comes later needs the day it was added, as in added:'2027-02-03',
+// so that a blog post from before that day can stay as it was (?by= in docs/embedding.md).
+const WE_FIRST='2027-01-01';
 const WeWords={
   ar:{name:'Arabic',words:[["نحن","ˈnaħ.nu"]]},
   hy:{name:'Armenian',words:[["մենք","meŋkʰ"]]},

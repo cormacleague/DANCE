@@ -1,11 +1,14 @@
 'use strict';
 // “We” in every language of the vocal tract page, small enough for a frame in a blog post. See docs/embedding.md.
+// ?by=2027-01-01 shows only the languages that were here at the end of that day, with the voices of today.
 // ?lang=mi opens on a language, ?pick=list opens on the list instead of the globe, ?voice=pavane starts with PAVANE, and ?theme=dark picks one of the themes. The reader's own theme is not used, because the blog has its own look.
 (()=>{
   const $=id=>document.getElementById(id),HZ=135,query=new URLSearchParams(location.search);
   const THEMES=['default','aqua','warm','sage','earth','dark','contrast','contrast-dark'];
   if(THEMES.includes(query.get('theme')))document.documentElement.dataset.theme=query.get('theme');
-  const langs=Object.keys(WeWords);
+  // A language that came after the first 52 has the day it was added in words.js.
+  const by=/^\d{4}-\d\d-\d\d$/.test(query.get('by')??'')&&query.get('by')>=WE_FIRST?query.get('by'):null;
+  const langs=Object.keys(WeWords).filter(l=>!by||(WeWords[l].added??WE_FIRST)<=by);
   let speaker=query.get('voice')==='pavane'?'pavane':'pt',waiting=false;
   let lang,form,run=null,turn=0,context,source=null,raf; // `turn` counts what was asked for, so that a slow answer cannot replace a newer one.
   const graphs=new Map();
@@ -33,7 +36,7 @@
   }
   function stop(){hush();label()}
   // The globe and the list take turns in one place.
-  const world=globeView($('globe'),{...LanguageMap,isChosen:x=>x.id===lang,closer:$('closer'),further:$('further'),framed:true,pick:x=>{$('hint').hidden=true;play(x.id,0,false)}});
+  const world=globeView($('globe'),{...LanguageMap,languages:LanguageMap.languages.filter(x=>langs.includes(x.id)),isChosen:x=>x.id===lang,closer:$('closer'),further:$('further'),framed:true,pick:x=>{$('hint').hidden=true;play(x.id,0,false)}});
   const turnTo=l=>world.go(...LanguageMap.languages.find(x=>x.id===l).at);
   function way(w){
     $('stage').hidden=w!=='globe';$('list').hidden=w!=='list';
@@ -73,6 +76,10 @@
       source.start(from);label();tick();
     }catch{stop();$('status').textContent='This browser could not play the sound.'}
   }
+  if(by){
+    const [y,m,d]=by.split('-').map(Number);
+    $('since').textContent='A rapid prototype, with the languages it had on '+new Date(y,m-1,d).toLocaleDateString('en-US',{dateStyle:'long'})+'. Now it is time to validate it. ';
+  }
   $('title').textContent='“We” in '+langs.length+' languages';
   $('list').append(...langs.map(l=>{
     const b=el('button',WeWords[l].name);b.type='button';b.dataset.lang=l;
@@ -85,5 +92,5 @@
   addEventListener('pagehide',stop);
   way(query.get('pick')==='list'?'list':'globe');
   const asked=query.get('lang');
-  choose(Object.hasOwn(WeWords,asked??'')?asked:'en').catch(()=>{$('status').textContent='The word could not be made.'});
+  choose(langs.includes(asked)?asked:'en').catch(()=>{$('status').textContent='The word could not be made.'});
 })();

@@ -155,6 +155,30 @@ with sync_playwright() as pw:
     page.goto(url + '?lang=toString&theme=x')
     expect(page.locator('#word')).to_have_text('we')
     expect(page.locator('html')).to_have_attribute('data-theme', 'default')
+    # A date keeps the languages of that day, on the globe and in the list. Later ones are left out, also when the address asks for one.
+    later = lambda route: route.fulfill(content_type='text/javascript', body=(ROOT / 'embed/words.js').read_text(encoding='utf-8').replace("fi:{name:'Finnish',", "fi:{name:'Finnish',added:'2027-02-03',"))
+    page.route('**/embed/words.js*', later)
+    total = len((ROOT / 'embed/words.js').read_text(encoding='utf-8').split("{name:'")) - 1
+    for by, there in [('2027-01-01', 0), ('2027-02-03', 1), ('2026-01-01', 1), ('x', 1)]:
+        page.goto(url + '?pick=list&lang=fi&by=' + by)
+        expect(page.locator('#list [data-lang=fi]')).to_have_count(there)
+        expect(page.locator('#word')).to_have_text('me' if there else 'we')
+        if by == '2027-01-01':
+            expect(page.locator('#title')).to_have_text('“We” in 51 languages')
+            expect(page.locator('#since')).to_contain_text('on January 1, 2027')
+        if by == 'x':
+            expect(page.locator('#title')).to_have_text(f'“We” in {total} languages')
+            expect(page.locator('#since')).to_be_empty()
+    page.unroute('**/embed/words.js*')
+    # The sentence about the date leaves room for the longest note.
+    page.goto(url + '?pick=list&by=2027-01-01')
+    for width in [1000, 720, 390, 320]:
+        page.set_viewport_size({'width': width, 'height': 640})
+        for lang in page.evaluate("[...document.querySelectorAll('#list button')].map(b=>b.dataset.lang)"):
+            fits = page.evaluate('''l=>{document.querySelector(`[data-lang=${l}]`).click();const d=document.documentElement,m=document.querySelector('main');
+              return [d.scrollWidth<=innerWidth,d.scrollHeight<=innerHeight,m.scrollHeight<=m.clientHeight+1,list.clientHeight>=60]}''', lang)
+            assert all(fits), (width, lang, 'by', fits)
+    page.set_viewport_size({'width': 1000, 'height': 900})
     # The themes are those of the site.
     site = browser.new_page()
     site.goto(f'http://127.0.0.1:{dance}/charts/index.html')

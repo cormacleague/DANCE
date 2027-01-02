@@ -12,6 +12,7 @@ The address must begin with `https`. A blog on `https` cannot show a page from `
 
 | Add to the address | To |
 | --- | --- |
+| `?by=2027-01-01` | Keep the languages that were here at the end of that day, and say so at the bottom. Later ones are left out, and the voices and fixes of today still reach it. The earliest day is 1 January 2027, with 52 languages |
 | `?lang=mi` | Open on a language, by its code on the vocal tract page |
 | `?pick=list` | Open on the list of languages instead of the globe. A switch on the page changes between them |
 | `?voice=pavane` | Start with PAVANE instead of Pink Trombone |
@@ -23,7 +24,7 @@ The voice is Pink Trombone, because it is the fastest. A switch at the bottom ch
 
 ## The words
 
-They are in `embed/words.js`, one line for each language, with their IPA. So a reader does not have to load a dictionary. `tests/embed.cjs` fails when a language of the vocal tract page has no word here, or when its rules or dictionary give another IPA.
+They are in `embed/words.js`, one line for each language, with their IPA. So a reader does not have to load a dictionary. `tests/embed.cjs` fails when a language of the vocal tract page has no word here, or when its rules or dictionary give another IPA. A language added after 1 January 2027 needs its day there too, as in `added:'2027-02-03'`.
 
 - Sixteen languages have more than one form here, and a bubble says how they differ, with a source. The notes for French and Yoruba have no source yet.
 - We chose the forms. Japanese and Thai have more than we list. Estonian has a long form, *meie*, which our rules can read in two ways, so only *me* is here.
