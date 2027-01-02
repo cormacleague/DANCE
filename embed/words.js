@@ -2,6 +2,9 @@
 // The pronouns for “we” in each language of the vocal tract page, each with its IPA. Where there are several, each has a label,
 // and a note tells them apart, with its source if we have one. *Italics* name words.
 // The IPA is what the page's own rules and dictionaries give, kept here so that no dictionary has to load. tests/embed.cjs compares them.
+// The first 52 were here at the end of January 1, 2027. A language that comes later needs the day it was added, as in added:'2027-02-03',
+// so that a blog post from before that day can stay as it was (?by= in docs/embedding.md).
+const WE_FIRST='2027-01-01';
 const WeWords={
   ar:{name:'Arabic',words:[["نحن","ˈnaħ.nu"]]},
   hy:{name:'Armenian',words:[["մենք","meŋkʰ"]]},
@@ -12,6 +15,8 @@ const WeWords={
   din:{name:'Dinka',words:[["ɣòok","ɣ̞òːk"]]},
   en:{name:'English',words:[["we","wi"]]},
   et:{name:'Estonian',words:[["me","me"]]},
+  eve:{name:'Even',words:[["бу","buː","Not you"],["мут","mut","You included"]],
+    note:"These tell whether you are included.",source:["Aralova, 2015","https://www.fon.hum.uva.nl/archive/2015/2015-PhD-NataliaAralova.pdf"]},
   fi:{name:'Finnish',words:[["me","me"]]},
   fr:{name:'French',words:[["nous","nu","Standard"],["on","ɔ̃","Conversation"]],
     note:"*Nous* is the standard form. In conversation, *on* often takes its place, with the verb of “he” or “she.”"},
@@ -23,11 +28,13 @@ const WeWords={
     note:"These tell whether you are included.",source:["Wikipedia, Clusivity","https://en.wikipedia.org/wiki/Clusivity"]},
   hts:{name:'Hadza',words:[["'ùníbì'ì","ʔù.ní.bì.ʔì","Not you"],["'ùúbì'ì","ʔǔː.bì.ʔì","You included"],["'ònébè'è","ʔò.né.bè.ʔè","Women, not you"],["'òóbè'è","ʔǒː.bè.ʔè","Women, you included"]],
     note:"These tell whether you are included, and whether all of us are women.",source:["Harvey, Griscom & Coburn, A sketch of Hadza grammar","https://journals.flvc.org/sal/en/article/view/135198"]},
+  ht:{name:'Haitian Creole',words:[["nou","nu"]]},
   haw:{name:'Hawaiian',words:[["kākou","ˌkaːˈkou̯","All of us, you included"],["mākou","ˌmaːˈkou̯","All of us, but not you"],["kāua","ˈkaːu̯.a","You and I"],["māua","ˈmaːu̯.a","Two of us, but not you"]],
     note:"These tell whether you are included, and whether we are two or more than two.",source:["Wikipedia, Hawaiian grammar","https://en.wikipedia.org/wiki/Hawaiian_grammar"]},
   hi:{name:'Hindi',words:[["हम","ɦəm"]]},
   id:{name:'Indonesian',words:[["kita","ˈki.t̪a","You included"],["kami","ˈka.mi","Not you"]],
     note:"These tell whether you are included.",source:["Wikipedia, Clusivity","https://en.wikipedia.org/wiki/Clusivity"]},
+  ga:{name:'Irish',words:[["muid","mɪdʲ"]]},
   it:{name:'Italian',words:[["noi","noi̯"]]},
   ja:{name:'Japanese',words:[["私たち","wa.ta.ɕiꜜ.ta.t͡ɕi","General"],["僕たち","boꜜ.kɯ̥.ta.t͡ɕi","Informal"],["我々","wa.ɾe.wa.ɾe","Formal"]],
     note:"*僕たち* is informal. *我々* is formal, as when speaking for a company.",source:["Wikipedia, Japanese pronouns","https://en.wikipedia.org/wiki/Japanese_pronouns"]},
@@ -63,6 +70,8 @@ const WeWords={
     note:"*Nkkʷnti* is for a group of women only.",source:["Wikipedia, Shilha language","https://en.wikipedia.org/wiki/Shilha_language"]},
   th:{name:'Thai',words:[["เรา","ɾaw˧","We, or I"],["พวกเรา","pʰua̯k̚˥˩.ɾaw˧","Always plural"]],
     note:"*เรา* can also mean “I” in casual speech. *พวกเรา* is always plural.",source:["Wikipedia, Thai language","https://en.wikipedia.org/wiki/Thai_language"]},
+  tpi:{name:'Tok Pisin',words:[["yumi","ˈju.mi","You included"],["mipela","ˈmi.pe.la","Not you"]],
+    note:"These tell whether you are included.",source:["APiCS survey of Tok Pisin","https://apics-online.info/surveys/22"]},
   trq:{name:'Triqui',words:[["néh","neʔ˦","You included"],["únj","ũh˦","Not you"]],
     note:"These are endings on the verb, and they tell whether you are included.",source:["DiCanio, 2016","https://www.acsu.buffalo.edu/~cdicanio/pdfs/DiCanio_2016.pdf"]},
   tr:{name:'Turkish',words:[["biz","biz"]]},

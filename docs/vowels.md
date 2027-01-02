@@ -635,6 +635,86 @@ Sixteen postures serve [typed words](text.md) and are not on the chart. Balasubr
 
 All sixteen land within 1 percent. These are fits, not predictions. The mouth of [ʌ̃] and [ɯ̃] is fitted with the nose closed, and then the nose opens. The other vowels through the nose use the mouth of the plain vowel, which is *ours*. The thesis gives them other values.
 
+## Haitian Creole vowels
+
+Ten postures serve [typed words](text.md) and are not on the chart. We found no published values for adults, so we measured them: medians at the middle of vowels of 50 ms or more in one recorded reading of the VoxClamantis corpus ([Salesky and others 2020](https://aclanthology.org/2020.acl-main.415/)). The corpus gives the formants, and we left out vowels beside *n* or *m* that come after them. Whether the reader is a man or a woman is not stated.
+
+| Vowel | Hz | Measured vowels |
+| --- | --- | --- |
+| i | 335, 2087 | 20,667 |
+| e | 412, 1934 | 27,037 |
+| ɛ | 547, 1825 | 12,007 |
+| a | 745, 1402 | 37,277 |
+| ɔ | 551, 1054 | 4,186 |
+| o | 422, 1043 | 8,838 |
+| u | 361, 1024 | 7,788 |
+| ɛ̃ | 508, 1935 | 4,095 |
+| ã | 643, 1361 | 4,642 |
+| ɔ̃ | 490, 940 | 2,504 |
+
+All ten land within 1 percent. These are fits, not predictions. The program that divided the recording reads *ou* as *o* and *u*, so [u] is its second part. For the nasal vowels it is the part before *n*. Their mouth is fitted with the nose closed, and then the nose opens. Wallen and Fox (2011, Proceedings of the 2nd Pronunciation in Second Language Learning and Teaching Conference) measured young children, whose values are higher.
+
+## Tok Pisin vowels
+
+Five postures serve [typed words](text.md) and are not on the chart. We found no published values, so we measured them: medians at the middle of vowels of 50 ms or more in one recorded reading of the VoxClamantis corpus ([Salesky and others 2020](https://aclanthology.org/2020.acl-main.415/)). The corpus gives the formants, and we left out vowels beside *m n ng w y*. Whether the reader is a man or a woman is not stated.
+
+| Vowel | Hz | Measured vowels |
+| --- | --- | --- |
+| i | 318, 1917 | 29,692 |
+| e | 448, 1602 | 9,994 |
+| a | 627, 1321 | 29,490 |
+| o | 487, 937 | 26,372 |
+| u | 350, 983 | 8,782 |
+
+All five land within 1 percent. These are fits, not predictions. Medians are taken again around the first median, so that wrong values count less.
+
+## Irish vowels
+
+Thirteen postures serve [typed words](text.md) and are not on the chart. We found no published table of Irish vowels in Hz, so we measured them in the [FLEURS recordings](https://arxiv.org/abs/2205.12446) of Irish (CC BY), which do not say where a reader is from. We grouped the recordings by voice. In two men *á* is well behind short *a* and *ú* is far back, as is described for Connacht, and we used only those two. In the other groups of men *ú*, and in some *á* too, is further forward, as in Ulster. We did not measure the women. That they are from the west is our reading, not a fact we know.
+
+One published check is possible. The F2 of *á* between broad consonants was 950 to 1,060 Hz for a woman from Connemara ([Ní Chiosáin & Padgett 2012](https://doi.org/10.1017/S0025100312000059), appendix), and 1,200 to 1,350 for short *a*. Our two men have 960 and 1,110 to 1,160.
+
+Each value is the median at the middle of vowels of 45 ms or more, away from nasals, averaged over the two men.
+
+| Vowel | Hz |
+| --- | --- |
+| iː | 285, 2125 |
+| ɪ | 390, 1745 |
+| eː | 407, 1950 |
+| ɛ | 528, 1605 |
+| a between broad consonants | 635, 1140 |
+| a beside a slender one | 650, 1282 |
+| ɑː | 546, 962 |
+| ɔ | 480, 981 |
+| oː | 438, 810 |
+| ʊ | 445, 964 |
+| uː after a broad consonant | 365, 1060 |
+| uː after a slender one | 330, 1330 |
+| ə | 525, 1440 |
+
+All land within 1 percent. These are fits, not predictions. A vowel that glides goes from the posture of its first sign to that of its second.
+
+## Even vowels
+
+Ten postures serve [typed words](text.md) and are not on the chart. Eight are means of the two men of the Bystraia dialect in Figure 3.16 of [Aralova 2015](https://www.fon.hum.uva.nl/archive/2015/2015-PhD-NataliaAralova.pdf), read by eye and turned from Bark into Hz. A reading can be off by about 0.2 Bark, or 20 to 50 Hz. She plots short and long vowels together.
+
+| Vowel | Hz | Set |
+| --- | --- | --- |
+| i | 318, 2081 | 1 |
+| ɪ | 365, 1928 | 2 |
+| e | 462, 1670 | 1 |
+| a | 615, 1339 | 2 |
+| o | 455, 1162 | 1 |
+| ɔ | 519, 1027 | 2 |
+| u | 345, 747 | 1 |
+| ʊ | 379, 761 | 2 |
+| ə | 422, 1489 | 1 |
+| ɐ | 500, 1420 | 2 |
+
+Vowels of set 2 have a higher first resonance than their partners. Novikova describes them as made with a narrowed throat. Aralova finds no such narrowing by ear in the two dialects she recorded, and we did not put one in on purpose. For [ə] we moved [e] by the ratio between strong and weak [ɛ] in [Morozova and others 2023](https://doi.org/10.22250/24107190_2023_9_2_120). [ɐ] is *ours*, lower than [ə], as Novikova describes.
+
+All land within 1 percent. These are fits, not predictions.
+
 ## Nungon vowels
 
 Six postures serve [typed words](text.md) and are not on the chart. The references are the means of two men telling stories (Sarvasy, Li, Elvin & Escudero [2022](https://doi.org/10.3389/fpsyg.2022.805447), Table 6), over all places in a word and over short and long vowels together. Vowels beside a nasal were left out there.

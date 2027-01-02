@@ -207,6 +207,32 @@ const LanguageSources=(()=>{
       ['Later vowels','They are shorter than first vowels ([Keane 2003](https://www.internationalphoneticassociation.org/icphs-proceedings/ICPhS2003/papers/p15_1257.pdf)).'],
       ['“We”','Which word includes you is from the [Universal Dependencies notes on Tamil](https://universaldependencies.org/ta/features.html).']],
       ours:'The length of vowels after the first and of sounds that do not stop the air.'},
+    ht:{voice:'Haitian Creole, from a recorded reading of the Bible and the description of people who speak only Creole. We do not know who the reader is.',rows:[
+      ['Sounds and words','The [APiCS survey of Haitian Creole](https://apics-online.info/surveys/49), and the official spelling as [Wikipedia gives it](https://en.wikipedia.org/wiki/Haitian_Creole).'],
+      ['Nasal vowels','In which words they come is from [Valdman & Iskrova](https://scholarworks.iu.edu/dspace/bitstreams/4dc5e06c-7806-4614-a4d8-336d491d54d5/download).'],
+      ['Vowels and lengths','Our medians from the recorded reading in the VoxClamantis corpus ([Salesky and others 2020](https://aclanthology.org/2020.acl-main.415/)), which a program divided into sounds.'],
+      ['Pitch','One speaker ([Teixeira Kalkhoff](https://alexander.teixeirakalkhoff.eu/wp-content/uploads/2019/01/Teixeira-Kalkhoff_HC-prosody-working-hypothesis-1.pdf)), read by eye from Figure 2.']],
+      ours:'How much breath follows *p t k*.'},
+    tpi:{voice:'Tok Pisin, from a recorded reading of the Bible. We do not know who the reader is or where they are from.',rows:[
+      ['Sounds','The [APiCS survey of Tok Pisin](https://apics-online.info/surveys/22) and [Wikipedia](https://en.wikipedia.org/wiki/Tok_Pisin).'],
+      ['Vowels and lengths','Our medians from the recorded reading in the VoxClamantis corpus ([Salesky and others 2020](https://aclanthology.org/2020.acl-main.415/)), which a program divided into sounds.'],
+      ['Pitch','How it moves is from [Faraclas 1987](https://www.coli.uni-saarland.de/groups/FK/speech_science/icphs/ICPhS1987/11_ICPhS_1987_Vol_6/p11.6_169.pdf), which also reports the work of Wurm.'],
+      ['Words for “we”','[Wikipedia, Tok Pisin](https://en.wikipedia.org/wiki/Tok_Pisin).']],
+      ours:'How far pitch moves, stress on the first syllable of words we have no source for, and how much breath follows *p t k*.'},
+    ga:{voice:'Connacht Irish, as in Connemara. The vowels are from two men whose home we do not know, chosen because they speak like the west.',rows:[
+      ['Sounds and spelling','[Wikipedia on spelling](https://en.wikipedia.org/wiki/Irish_orthography) and [on sounds](https://en.wikipedia.org/wiki/Irish_phonology), in the Connacht column.'],
+      ['Vowels and lengths','Our medians from 116 sentences that two men read in the [FLEURS recordings](https://arxiv.org/abs/2205.12446) (Conneau and others 2022).'],
+      ['Breath after stops','[Ní Chiosáin & Padgett 2012](https://doi.org/10.1017/S0025100312000059), one woman from Connemara.'],
+      ['Pitch','[Dalton & Ní Chasaide 2005](https://www.isca-archive.org/interspeech_2005/dalton05_interspeech.html), two women from Cois Fharraige in Connemara.'],
+      ['Word for “we”','[Wikipedia, Connacht Irish](https://en.wikipedia.org/wiki/Connacht_Irish).']],
+      ours:'The length of [ə] and of the last vowel, breath after *c* and inside words, how far pitch moves, how syllables are divided, and how far the tongue moves in broad and slender consonants.'},
+    eve:{voice:'Even of eastern Siberia. The sounds are those of the standard, based on the coast at Ola, and the vowels are from two men in Kamchatka.',rows:[
+      ['Sounds and spelling','[Aralova 2015](https://www.fon.hum.uva.nl/archive/2015/2015-PhD-NataliaAralova.pdf), who also reports K. A. Novikova’s description of 1960. The letters are on [Wikipedia](https://en.wikipedia.org/wiki/Even_language).'],
+      ['Vowels and lengths','[Aralova 2015](https://www.fon.hum.uva.nl/archive/2015/2015-PhD-NataliaAralova.pdf), read by eye from her plots. Two men for the vowels, and four speakers for the lengths.'],
+      ['Weak vowels','[Morozova and others 2023](https://doi.org/10.22250/24107190_2023_9_2_120), one speaker from Yakutia.'],
+      ['Breath after *k*','[Aralova 2015](https://www.fon.hum.uva.nl/archive/2015/2015-PhD-NataliaAralova.pdf).'],
+      ['Words for “we”','[Aralova 2015](https://www.fon.hum.uva.nl/archive/2015/2015-PhD-NataliaAralova.pdf).']],
+      ours:'All of the pitch, which we found no study of. Also [ɐ], the length of gliding vowels, breath after *p* and *t*, and the set of a word written only with *и ы у* that our list does not have.'},
     yuw:{voice:'Nungon of the village of Towet, in the Uruwa valley of Papua New Guinea.',rows:[
       ['Sounds and stress','Spelling rules, written by us from the grammar of [Sarvasy 2014](https://doi.org/10.25903/7d6p-6746). Words with stress elsewhere are in a list taken from it.'],
       ['Vowels','Two men telling stories ([Sarvasy and others 2022](https://doi.org/10.3389/fpsyg.2022.805447)).'],
