@@ -74,6 +74,13 @@ function say(o,speaker,options){const t=performance.now(),pcm=C.render(C.moving(
       let sum=0;for(let k=0;k<12;k++)sum+=10**(high(say(o,s,{seed:100+7*k}).pcm,t,t+20)/10)/12; // One draw of noise can add to the pop or cancel it.
       const more=10*Math.log10(sum)-high(y.pcm,t,t+20);target('6c',more>1,`${s} ${c} hiss adds ${more.toFixed(1)} dB`);
     }
+    // Added on 2 January 2027, with the sizes of the pockets in hand: the average frequency of each click from 2 ms before the release to
+    // 26 after, by power, 100 Hz to 12 kHz. Speakers of Mangetti Dune !Xung (Miller & Shah 2009): about 3000 Hz in men and 4000 in women for [ǀ], 2000 for [ǁ] and 1000 for [ǃ].
+    for(const [c,hz] of [['ǀ',s==='low'?3000:4000],['ǁ',2000],['ǃ',1000]]){
+      const o=open('a.k͡'+c+'a','xh'),from=Math.round((o.air.clicks[0].ms-2)*44.1);let top=0,all=0;
+      for(let k=0;k<3;k++){const {pcm}=say(o,s,{seed:100+7*k});for(let j=2;j<240;j++){const w=2*Math.PI*j*50/44100;let re=0,im=0;for(let i=0;i<1235;i++){const h=(.5-.5*Math.cos(2*Math.PI*i/1235))*pcm[from+i];re+=h*Math.cos(w*i);im+=h*Math.sin(w*i)}const p=re*re+im*im;top+=p*j*50;all+=p}}
+      target('6e',Math.abs(top/all/hz-1)<.3,`${s} ${c} ${top/all|0} Hz on average, speakers about ${hz}`);
+    }
     target('6d',tone['ǀ']>tone['ǃ'],`${s} ǀ ${tone['ǀ']|0} Hz, ǃ ${tone['ǃ']|0} Hz`);
   }
   const men=modes(flat,'low',false),women=modes(flat,'high',false);

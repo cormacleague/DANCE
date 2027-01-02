@@ -78,7 +78,7 @@ This covers fixed shapes without the nose. The nose was **not** stable at first:
 | 3 Silent closure, voicing | Met. Voicing restarts 5 to 6 ms after AIR/1 |
 | 4 [s] | Met |
 | 5 Ejective | Met. 19.1 cm H₂O against 17.8 |
-| 6 Clicks | Met. The pressure, −88 to −99 cm H₂O, is largely built in and is weak evidence. **The sound does not match speakers**, see below |
+| 6 Clicks | Met. The pressure, −112 to −125 cm H₂O, is largely built in and is weak evidence. The sound is much closer to speakers since 2 January 2027, see below |
 | 7 Losses in women | **Missed.** 41 Hz for the first resonance against 70 ± 25. The other two are met |
 | 8 Two speakers | Met. Resonances 10% higher. Alternating flow 280 and 223 ml/s |
 | Speed | In Chrome, about half the length of the sound on one machine, and up to three quarters for the first one. In Node, which the test uses, 0.57 to 0.62, so the target of half is **missed** there. Before the fix for Chrome it was about 0.4 in Node. The tuning of shapes adds about a fifth, so Node now takes 0.7 to 0.75. Chrome was not timed again |
@@ -102,13 +102,13 @@ Added on 31 December 2026, after the results above. These are not targets. The p
 
 | | Speakers | Model |
 | --- | --- | --- |
-| Strongest frequency of [ǀ], 10 ms at the release | About 6 kHz, Hadza, 4 speakers ([ICPhS 2023, paper 916](https://guarant.cz/icphs2023/916.pdf)) | **650 Hz.** The hiss is strongest near 8 kHz, and 19 to 20 dB weaker than the pop (28 to 29 before 1 January 2027) |
-| The same for [ǃ] | About 2 kHz | **850 to 900 Hz** |
-| The same for [ǁ] | 4 to 5 kHz | **300 Hz** |
+| Strongest frequency of [ǀ], 10 ms at the release | About 6 kHz, Hadza, 4 speakers ([ICPhS 2023, paper 916](https://guarant.cz/icphs2023/916.pdf)) | **250 Hz**, with the hiss 6 dB weaker near 7 to 8 kHz. Before 2 January 2027: 650 Hz, and 19 to 20 dB |
+| The same for [ǃ] | About 2 kHz | **900 to 950 Hz** |
+| The same for [ǁ] | 4 to 5 kHz | **200 Hz**, with 2150 to 2300 Hz 3 to 4 dB weaker. Before 2 January 2027: 300 Hz |
 | Peak pressure of ejectives, three places | 31.3 and 26.1 cm H₂O, two phoneticians ([Solé 2023](https://guarant.cz/icphs2023/391.pdf)) | 19.1, [tʼ] |
 | Pressure of [pʼ] | Up to 8.3 hPa above a lung pressure of about 9.4 hPa, one Amharic speaker ([Demolin 2020](https://issp2020.yale.edu/S08/demolin_08_16_172_abstract.pdf)) | Not run |
 
-So the clicks are still too dull. Target 6d passed because it took a mean from 1 to 12 kHz, which leaves out where most of the energy is. The order of [ǀ] and [ǃ] is right only above 1 kHz. Our window starts 1 ms before the release, and theirs may be placed differently.
+So all three are still duller than in Hadza, and [ǀ] and [ǁ] keep a low part about as strong as their hiss. Target 6d passed even when clicks were far too dull, because it took a mean from 1 to 12 kHz, which leaves out where most of the energy is. Our window starts 1 ms before the release, and theirs may be placed differently.
 
 We found no open source with pressures measured in the pocket of a click. Thomas-Vilakati (2010) measured them in Zulu. We have not read that book.
 
@@ -136,7 +136,7 @@ This is not the first model of its kind.
 - The noise followed v/∛A, a misreading of the formula in Birkholz (2014). It is v³√A. Both levels were fitted again. The ejective burst fell from +3 to −1 dB. In Georgian it is about −11.5 ± 3.1 dB against the vowel that follows (Vicenik 2008, from the review, not read by us), so it is probably still too strong.
 - Targets 5a and 6a are calibration, not prediction. 6d depends on leaving out what is below 1 kHz.
 - Nasal pops. When the lips shut, the model cut off air that was still moving. Now the flow falls as the passage narrows, because momentum is kept. In "mama", the click at the second closure fell from about 100 to 9 times the sound around it, and "nana" and "man" have none left. Widening is left alone. With it, a tract that changes wildly every ms died away more slowly.
-- Still open: the low pop of clicks, energy from moving shapes, and the end of the nose.
+- Still open: energy from moving shapes, and the end of the nose. The low pop of clicks is much weaker since 2 January 2027, see the end.
 
 ## Changes of 1 January 2027
 
@@ -192,6 +192,41 @@ Pink Trombone is left as it was. We tried the teeth there, and [ʃ] next to [u] 
 - The vowels do not change where the teeth are, and women and men differ little in [s]. In speakers they differ more ([Koenig et al. 2013](https://doi.org/10.1044/1092-4388(2012/12-0038)): 4.8 kHz in boys and 6.3 in girls).
 - In plain [p t k] the folds are already wide apart when the mouth closes. In speakers they start to part at about that time (Hoole & Bombien 2017). That timing belongs to all the voices.
 - The burst of [tʼ] is still too strong, 3 dB below the vowel.
+
+## Clicks, 2 January 2027
+
+Clicks had a low pop that hid their hiss. Two causes were found by comparing with [Miller et al. 2009](https://www.isca-archive.org/interspeech_2009/miller09_interspeech.pdf) and [Miller & Shah 2009](https://www.isca-archive.org/interspeech_2009/miller09b_interspeech.pdf), both on Mangetti Dune !Xung:
+
+- **The pockets were in the wrong order.** In ultrasound the pocket is smallest for [ǀ], then [ǂ], [ǁ], and largest for [ǃ], which fits how bright each click is. DANCE draws 11 cm³ for [ǀ], 6 for [ǁ] and 4 for [ǃ], nearly the reverse.
+- **[ǀ] and [ǁ] opened too fast.** In speakers they release slowly and hiss. Here they were wide open within 2 or 3 ms, so the air went in with one gulp.
+
+PAVANE now narrows the pocket, and lets the air of [ǀ] and [ǁ] in through a slit while the tongue sinks on and draws it. The walls of the pocket no longer give, since the score moves them. Inward noise in a click is as strong as noise at the teeth.
+
+| | Pocket, cm³ | Grows by, cm³ | Slit, mm² | For, ms |
+| --- | ---: | ---: | ---: | ---: |
+| ǀ | 2 | 2.5 | 3.2 | 15 |
+| ǂ | 2.2 | 0 | none | 6 |
+| ǁ | 3.5 | 2.1 | 3 | 18 |
+| ǃ | 4.4 | 0.5 | none | 6 |
+
+**Only the order is measured.** Neither paper gives volumes, and we found no measurement of the slit or of sinking after the release. The numbers are *ours*, and were fitted to the average frequencies below, so the match is a fit and not evidence. Target 6e in the test keeps it there.
+
+| Average frequency, next to [a] | Speakers, men and women | Before | Now |
+| --- | --- | --- | --- |
+| [ǀ] | About 3000 and 4000 Hz | 770 to 800 | 3600 to 4000 |
+| [ǂ] | 1500 to 2000 and 2500 to 3000 | 1370 to 1400 | 1650 |
+| [ǁ] | About 2000 | 460 to 490 | 2090 to 2500 |
+| [ǃ] | About 1000 | 960 to 990 | 1080 to 1150 |
+
+The average is by power, from 100 Hz to 12 kHz and from 2 ms before the release to 26 after. The paper does not say how wide a band or which window it used.
+
+**What is still wrong.**
+
+- [ǀ] has as much sound below 1 kHz as above, and [ǁ] nearly so. Single frequencies near 200 Hz are still their strongest.
+- [ǁ] is the weakest click, 12 to 16 dB below the vowel, just under [ǀ]. In speakers [ǀ] is the weakest, and clicks are about as loud as the vowel or louder.
+- Next to rounded vowels [ǃ] stays dull, near 700 Hz.
+- The tongue on the page still has the old pocket. Only PAVANE corrects it, so the picture and her sound differ. Pink Trombone and VocalTractLab use the tract as drawn.
+- No language user or expert has listened.
 
 ## Limits
 

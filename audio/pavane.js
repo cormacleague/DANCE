@@ -34,7 +34,12 @@ const PavaneModel=(()=>{
   // the port to the nostrils: areas and perimeters of Dang and Honda, in Table 2.3 of Birkholz (2005).
   const FOLDED=[1.63,2.07,2.72,3.59,4.24,3.26,3.04,3.04,2.72,2.5,2.39,2.39,1.85,.76,1.41,1.74,1.3,1.74,.76].map((a,i)=>[6.67,7.33,8,8,8,9.33,14.67,22.67,24.67,25.33,24.67,26.67,18.67,6.67,12,12,9.33,8,6.67][i]/(2*Math.sqrt(Math.PI*a)));
   const folded=x=>{const q=x*(FOLDED.length-1),i=Math.min(FOLDED.length-2,Math.floor(q));return FOLDED[i]+(q-i)*(FOLDED[i+1]-FOLDED[i])};
-  const NOISE={teeth:10,wall:5,lip:3,level:2e-9,breath:3.5e-10,jet:2.5,reach:3.5,dull:6000};
+  const NOISE={teeth:10,wall:5,lip:3,rush:10,level:2e-9,breath:3.5e-10,jet:2.5,reach:3.5,dull:6000};
+  // Clicks. In speakers the pocket is smallest for [ǀ], then [ǂ], [ǁ] and [ǃ] (Miller et al. 2009), but DANCE draws nearly the reverse. So here
+  // each pocket is narrowed to `size` (cm3). [ǀ] and [ǁ] open slowly and hiss (Miller & Shah 2009): for `hiss` ms the way in is a slit of
+  // `slit` square mm, and the tongue sinks on by `grow` cm3, which draws the air through it. The order is measured, the numbers are ours.
+  const CLICKS={'ǀ':{size:2,grow:2.5,slit:3.2,hiss:15},'ǂ':{size:2.2,grow:0,hiss:6},'ǁ':{size:3.5,grow:2.1,slit:3,hiss:18},'ǃ':{size:4.4,grow:.5,hiss:6}};
+  const REACH=15,REST=25,EARLY=1; // How long the pocket takes to narrow and to widen again, and how long before the release it starts to grow (ms): ours.
   const SCALE=4.6e-7,LEAD=80,WALLS=.05,WALLHZ=250;
   const ease=(t,a,b)=>{const u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*u*(3-2*u)};
   // Friction in a tube grows with the square root of frequency. In time, that is a sum of simple branches, each of which can
@@ -71,6 +76,24 @@ const PavaneModel=(()=>{
       const to=Math.max(LEAST,(v/100)**.25),q=was[i]=Math.max(was[i]-CLOSING,Math.min(was[i]+OPENING,to));
       return q===to?v:100*q**4;
     }):a);
+  }
+  // The pocket of each click at its own size, and the slit that air rushes in through. See CLICKS.
+  function pockets(list,holds,dx){
+    const out=list.slice();
+    for(const q of holds){
+      const c=CLICKS[q.click];if(!c)continue;
+      const end=q.to+c.hiss;
+      for(let t=Math.max(0,q.from-REACH);t<Math.min(list.length,end+REST);t++){
+        const a=out[t]=Float64Array.from(out[t]),how=ease(t,q.from-REACH,q.from)*(1-ease(t,end,end+REST));
+        let all=0;for(let i=q.first;i<=q.last;i++)all+=a[i]/100*dx[i];
+        const scale=Math.min(1,(c.size+c.grow*ease(t,q.to-EARLY,end))/all)**how;
+        for(let i=q.first;i<=q.last;i++)a[i]*=scale;
+        if(!c.slit||t<q.to)continue;
+        const slit=c.slit*Math.min(1,(t-q.to+1)/3),open=ease(t,end,end+REST/2);
+        for(let i=q.last;i<=q.last+2&&i<a.length;i++)if(a[i]>slit)a[i]=slit*(a[i]/slit)**open;
+      }
+    }
+    return out;
   }
   // DANCE's shapes were fitted to a tube with stiff walls and a plain open end. Soft walls raise F1, and the air before the lips lowers
   // the rest. So each shape is nudged until its resonances are where they were meant to be, each section by as much as
@@ -125,7 +148,7 @@ const PavaneModel=(()=>{
     const count=input.areas.length,n=walls.length,V=D.VELUM-1,m=D.nose.length,total=Math.round((count-1)*RATE/1000);
     const pcm=new Float32Array(total),trace={pressure:new Float32Array(count),pocket:new Float32Array(count),swing:new Float32Array(count),flow:new Float32Array(total),jet:new Int16Array(count),strength:new Float32Array(count)};
     const dx=Float64Array.from({length:n},(_,i)=>DX*(i<=V?who.throat:who.mouth)),store=dx.map(x=>x/(RHO*C*C));
-    const areas=impulse?(fit?tune(input.areas,dx):input.areas):tune(soften(input.areas),dx,glottis);
+    const areas=impulse?(fit?tune(input.areas,dx):input.areas):tune(soften(pockets(input.areas,holds,dx)),dx,glottis);
     const A=new Float64Array(n+1),P=new Float64Array(n),U=new Float64Array(n+1),fill=new Float64Array(n),flowIn=new Float64Array(n);
     const inert=new Float64Array(n+1),rub=new Float64Array(n+1),out=new Float64Array(n+1),into=new Float64Array(n+1),push=new Float64Array(n+2),lag=new Float64Array((n+1)*K);
     const skinU=new Float64Array(n),skinY=new Float64Array(n),spring=new Float64Array(n),locked=new Float64Array(n),heavy=dx.map(x=>SKIN.mass/(SKIN.around*x)*FS),damp=dx.map(x=>SKIN.drag/(SKIN.around*x));
@@ -140,7 +163,7 @@ const PavaneModel=(()=>{
     const fall=1-Math.exp(-2*PI*NOISE.dull*DT);
     const one=random(seed),two=random(seed+1);let hiss=0,soft=0,puff=0,strength=0,jet=-1,color=.1,where=1,wind=0,wind0=0;
     // The give of the walls is that of the whole space behind the first closure, as in AIR/1, shared by its sections.
-    let behind=n,shutAt=0,phase=0,amp=0,above=0,below=0,before=0,skinLow=0;
+    let rushing=false,behind=n,shutAt=0,phase=0,amp=0,above=0,below=0,before=0,skinLow=0;
     const gate=new Float64Array(n),back=new Float64Array(n),hand=1-Math.exp(-1/(RATE*HAND));let fresh=true;
     const line=new Float64Array(TAPS*2);let head=0;
     const start=impulse?0:-LEAD*RATE/1000|0,pitch=typeof hz==='number'?null:hz;
@@ -159,7 +182,15 @@ const PavaneModel=(()=>{
       for(const q of holds){
         if(q.pressure>=0||ms<=q.from||ms>=q.to+60)continue;
         const v=(ms-q.from)/(q.to-q.from);
-        for(let i=q.first;i<=q.last;i++){locked[i]=2000;if(v<1)flowIn[i]+=q.pressure*CGS*store[i]*Math.max(FLOOR,A[i])*6*v*(1-v)/((q.to-q.from)/1000)}
+        for(let i=q.first;i<=q.last;i++){locked[i]=1e5;if(v<1)flowIn[i]+=q.pressure*CGS*store[i]*Math.max(FLOOR,A[i])*6*v*(1-v)/((q.to-q.from)/1000)}
+      }
+      rushing=false;
+      for(const q of holds){
+        const c=CLICKS[q.click];if(!c||ms<=q.to-EARLY||ms>=q.to+c.hiss)continue;
+        rushing=true;if(!c.grow)continue;
+        // The tongue sinks on, so air is drawn in, shared over the pocket by volume.
+        const long=c.hiss+EARLY,v=(ms-q.to+EARLY)/long;let all=0;for(let i=q.first;i<=q.last;i++)all+=A[i]*dx[i];
+        for(let i=q.first;i<=q.last;i++)flowIn[i]-=c.grow*6*v*(1-v)/(long/1000)*A[i]*dx[i]/all;
       }
       shutAt=0;for(let i=1;i<n;i++)if(A[i]<SHUT){shutAt=i;break}
       let fast=0,next=-1;
@@ -198,7 +229,7 @@ const PavaneModel=(()=>{
         const lip=outward&&tight<=0&&ahead<.4,strikes=outward&&!lip&&(tight>0||ahead<=2);
         const sibilant=tight>0&&outward;
         const quiet=tight<0&&next>D.VELUM?Math.max(0,1+tight):1;
-        const want=re>RE?NOISE.level*(1-(RE/re)**2)*quiet*(strikes?NOISE.teeth*(sibilant?NOISE.jet*Math.exp(-ahead/NOISE.reach):1):lip?NOISE.lip:NOISE.wall)*wind**3*Math.sqrt(lo):0;
+        const want=re>RE?NOISE.level*(1-(RE/re)**2)*quiet*(strikes?NOISE.teeth*(sibilant?NOISE.jet*Math.exp(-ahead/NOISE.reach):1):lip?NOISE.lip:rushing&&!outward?NOISE.rush:NOISE.wall)*wind**3*Math.sqrt(lo):0;
         const spot=Math.max(1,Math.min(n,strikes?Math.max(next,edge):next+(outward?1:-1)*(lip?.15:.25)/DX));
         where=next===jet?where+(spot-where)*.05:spot;jet=next;
         strength+=(want-strength)*(want>strength?.2:.05);
