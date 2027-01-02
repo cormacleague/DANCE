@@ -65,11 +65,11 @@ const LanguageSources=(()=>{
       ['Vowels','[i e a o u ə]: means of 13 men who grew up with Toba Batak, Javanese, or Sundanese, saying vowels alone ([van Zanten & van Heuven 1984](https://hdl.handle.net/1887/2828)). [ɪ ɛ ɔ ʊ]: our measurements of a few words in the recordings of Soderberg & Olson, one man of 66.'],
       ['Timing','How long vowels last is set after the same recordings, read by eye.']],
       ours:'How long consonants last, breath after stops, and all of the pitch. Whether Indonesian has word stress at all is disputed, and the pitch here is a plain statement with a small peak before the last syllable.'},
-    moh:{voice:'Mohawk (Kanien’kéha), with *r* as in the east, [ɾ], and *tsi* as in the west and center, [d͡ʒ].',rows:[
+    moh:{voice:'Mohawk (Kanien’kéha’), with *r* as in the east, [ɾ], and *tsi* as in the west and center, [d͡ʒ].',rows:[
       ['Sounds and stress','Spelling rules, written by us after [Renard 2023](https://www.wailconference.org/proceedings) and the [Kanien’kéha language profile](https://languageprofiles.ca/home/kanienkeha/) (McFadden, Ozburn, Renard & Venegas Guillen 2025).'],
       ['Vowels and timing','Vowels read by eye from a plot, the length of short and long ones, and breath after stops: one man from Tyendinaga, who learned Mohawk after English (Renard 2023). He may say the vowels closer to the middle than first-language speakers do.'],
       ['Pitch','Our measurements of 18 words said by Tekahawáhkwen Onwá:ri McDonald in the recordings of the language profile.'],
-      ['Glottal stop','The vowel before it is creaky, and a glottal stop that ends a longer word is mostly not heard (Renard 2023).']],
+      ['Glottal stop','The vowel before it is creaky, and one that ends a longer word was mostly not heard in the recordings of Renard 2023. Some speakers say it, so you can choose. The spelling always has it, since other forms of the word depend on it.']],
       ours:'How long most consonants last, when creaky voice starts, and where syllables divide. We found no measurements of more than one speaker.'},
     shi:{voice:'Tashlhiyt Berber as spoken around Agadir, Morocco.',rows:[
       ['Sounds and syllables','Spelling rules, written by us after [Ridouane 2014](https://doi.org/10.1017/S0025100313000388) and compared with [WikiPron](https://github.com/CUNY-CL/wikipron), a list made from Wiktionary. Where syllables divide follows the examples in that paper and in [Ridouane 2008](https://shs.hal.science/halshs-00382862).'],

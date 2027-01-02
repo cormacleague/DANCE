@@ -216,10 +216,10 @@ const Demos={
     ['babáe','Woman','It means “woman.” No syllable begins with a vowel, so a glottal stop that the spelling never shows stands before *e*.'],
     ['nakakapagpabagabag','Troubling','It means “troubling.” Prefixes pile up before the root *bagabag*, “trouble.”']],
   moh:[
-    ["kanien'kéha",'The language','It is the name of the language. The accent marks a short vowel with high pitch. Here *ni* is [ɲ].'],
-    ['kaná:ta','Town','It means “town.” Before a vowel, *k* and *t* are [ɡ] and [d]. The accent and the colon mark a long vowel with rising pitch.'],
-    ['onón:ta','Mountain','It means “mountain.” The pitch rises and stays up in the long vowel. Compare *onòn:ta*.'],
-    ['onòn:ta','Milk','It means “milk.” The pitch falls inside the long vowel. Compare *onón:ta*.'],
+    ["kanien'kéha'",'The language','It is the name of the language. The accent marks a short vowel with high pitch. Here *ni* is [ɲ]. Some speakers no longer say the last glottal stop, [ʔ], but other forms of a word depend on it.'],
+    ["kaná:ta'",'Town','It means “town.” Before a vowel, *k* and *t* are [ɡ] and [d]. The accent and the colon mark a long vowel with rising pitch.'],
+    ["onón:ta'",'Mountain','It means “mountain.” The pitch rises and stays up in the long vowel. Compare *onòn:ta’*.'],
+    ["onòn:ta'",'Milk','It means “milk.” The pitch falls inside the long vowel. Compare *onón:ta’*.'],
     ["otsikhè:ta'",'Sugar','It means “sugar.” [kʰ], written *kh*, has a puff of breath, and *tsi* begins with [d͡ʒ].'],
     ["raksá:'a",'Creaky voice','It means “child” or “boy.” The voice turns slow and uneven before the glottal stop [ʔ].']],
   shi:[
