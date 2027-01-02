@@ -94,6 +94,7 @@ with sync_playwright() as pw:
     frame.locator('#forms button', has_text='mātou').click()
     expect(frame.locator('#ipa')).to_have_text('[ˈmaː.tou̯]')
     expect(frame.locator('#more')).to_have_attribute('href', '../gl04/index.html?lang=mi&say=m%C4%81tou')
+    expect(frame.locator('#help')).to_have_attribute('href', '../feedback/index.html?lang=mi')
     expect(frame.locator('#home')).to_have_attribute('href', '../index.html')
     expect(frame.locator('#home svg')).to_be_visible()
     expect(frame.locator('#voices [data-voice=pavane] svg')).to_be_visible()

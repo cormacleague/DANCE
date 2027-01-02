@@ -53,6 +53,7 @@
     const other=l!==lang;lang=l;form=i;if(other&&turnGlobe)turnTo(l);world.redraw();
     $('word').textContent=word;$('word').lang=l;$('ipa').textContent='['+ipa+']';$('name').textContent=name;$('status').textContent='';
     $('note').hidden=!note;if(note)$('note').replaceChildren(...note.split(/\*([^*]+)\*/).map((s,k)=>k%2?el('i',s):s),...(from?[cite(from)]:[]));
+    $('help').href='../feedback/index.html?lang='+l;
     $('more').href='../gl04/index.html?lang='+l+(/ /.test(word)?'':'&say='+encodeURIComponent(word)); // That page takes one word at a time.
     [...$('forms').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
     for(const b of $('list').children)b.setAttribute('aria-pressed',b.dataset.lang===l);
