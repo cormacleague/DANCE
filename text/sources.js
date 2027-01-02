@@ -198,7 +198,7 @@ const LanguageSources=(()=>{
       ['Lengths and pitch','Short [a], and pitch in three syllables, read by eye from Figures 4, 9 and 10 of that study.'],
       ['“We” and “I”','A message by Jonathan Amith to a [mailing list](https://listserv.linguistlist.org/pipermail/nahuat-l/2006-February/003114.html), 2006.']],
       ours:'The vowels [i e o], the length of long vowels and consonants, breath after stops, and pitch in words of one syllable.'},
-    ta:{voice:'The Tamil of conversation, as one speaker from Tamil Nadu said it. Tamil read aloud from a page keeps more of the written sounds, and other regions differ.',rows:[
+    ta:{voice:'The Tamil of conversation, as the writer of a thesis said it in 1972. Tamil read aloud from a page keeps more of the written sounds, and other regions differ.',rows:[
       ['Sounds and words','A description of the writer’s own Brahmin (Iyer) Tamil ([Balasubramanian 1972](http://hdl.handle.net/1842/23695), a thesis).'],
       ['Vowels','The same thesis, for vowels held steady (Tables 1 and 9).'],
       ['Vowel lengths','Four speakers ([Balasubramanian 1981](https://doi.org/10.1016/S0095-4470%2819%2930941-6)).'],
