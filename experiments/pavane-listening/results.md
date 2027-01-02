@@ -32,7 +32,11 @@ The two lost sounds were fixed the same day, in the plan, so in every voice. `ba
 - **X2.** A click raises the jaw, which carried the lips of a rounded vowel shut. The lips now keep the opening of that vowel, as in the consonant chart. The click is 16 dB below the vowel, not 46. This was so in every click before [ɔ] and [u] in isiXhosa, and before [u] in Hadza.
 - **X4.** The nose now shuts as the ejective forms. The pressure before the release is 21 cm H₂O, not 0. This was so for every nasal before an ejective in isiXhosa, Hadza, K'iche' and Georgian.
 
-The other 64 clips did not change. Still open: after a nasal, plain [t] and [k] in English, German, Spanish and others are also released with the nose a little open, so their bursts are weaker than they should be.
+The other 64 clips did not change then. Still open: after a nasal, plain [t] and [k] in English, German, Spanish and others are also released with the nose a little open, so their bursts are weaker than they should be.
+
+On 2 January 2027 PAVANE's clicks got pockets in the order measured in speakers, and [ǀ] and [ǁ] a slow, hissing release ([notes](../../docs/pavane.md)). Only the ten clips with clicks changed.
+
+- **C1, C3 to C5.** Sound above 1 kHz is now 2 to 5 dB stronger than below it in C1, C3 and C4, where it was 16 to 20 weaker. C5 has voice in the nose at the same time, and went from 18 to 9 dB weaker. Against the vowel [ǀ] is 4 to 8 dB softer than before, [ǁ] 1 to 3 softer, and [ǃ] about 3 louder.
 
 ## What the measurements show
 
