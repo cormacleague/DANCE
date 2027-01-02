@@ -170,7 +170,7 @@ with sync_playwright() as pw:
             expect(page.locator('#title')).to_have_text(f'“We” in {total} languages')
             expect(page.locator('#since')).to_be_empty()
     page.unroute('**/embed/words.js*')
-    # The sentence about the date leaves room for the longest note.
+    # The sentence about the day leaves room for the longest note.
     page.goto(url + '?pick=list&by=2027-01-01')
     for width in [1000, 720, 390, 320]:
         page.set_viewport_size({'width': width, 'height': 640})

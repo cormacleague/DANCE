@@ -78,7 +78,7 @@
   }
   if(by){
     const [y,m,d]=by.split('-').map(Number);
-    $('since').textContent='A rapid prototype, with the languages it had on '+new Date(y,m-1,d).toLocaleDateString('en-US',{dateStyle:'long'})+'. Now it is time to validate it. ';
+    $('since').textContent='These were the languages available on '+new Date(y,m-1,d).toLocaleDateString('en-US',{dateStyle:'long'})+'. ';
   }
   $('title').textContent='“We” in '+langs.length+' languages';
   $('list').append(...langs.map(l=>{

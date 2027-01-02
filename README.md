@@ -10,7 +10,7 @@ DANCE is a free, open-source lab for modeling how the lips, tongue, and jaw move
 
 Speech takes choreography. As the lips close for the /p/ in *pie*, the tongue can already be moving toward the vowel. DANCE takes its name from the way these gestures overlap and coordinate in time.
 
-> **Research preview.** The tests show that the equations are solved correctly. They do not show that the model matches speakers. No language user or expert has judged the sounds. The one [test against a speaker](docs/validation.md#results-on-pb2007) so far could not settle its question.
+> **Research preview.** The tests show that the equations are solved correctly. They do not show that the model matches speakers. So far, only the author and a Mohawk expert have listened. The one [test against a speaker](docs/validation.md#results-on-pb2007) so far could not settle its question.
 
 ## What you can do
 
