@@ -165,7 +165,7 @@ with sync_playwright() as pw:
         expect(page.locator('#word')).to_have_text('me' if there else 'we')
         if by == '2027-01-01':
             expect(page.locator('#title')).to_have_text('“We” in 51 languages')
-            expect(page.locator('#since')).to_contain_text('on January 1, 2027')
+            expect(page.locator('#since')).to_contain_text('by the end of January 1, 2027')
         if by == 'x':
             expect(page.locator('#title')).to_have_text(f'“We” in {total} languages')
             expect(page.locator('#since')).to_be_empty()
