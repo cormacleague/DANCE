@@ -25,7 +25,6 @@ with sync_playwright() as pw:
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('request', lambda r: asked.append(r.url))
     page.goto(base+'feedback/index.html')
-    assert page.locator('#log tbody tr').count() == page.evaluate('FeedbackLog.reduce((n,r)=>n+r.items.length,0)')
     page.select_option('#language', 'de')
     words = page.evaluate('FeedbackWords.de.words.map(w=>w[0])')
     expect(page.locator('#place')).to_have_text(f'Word 1 of {len(words)}')
@@ -40,6 +39,7 @@ with sync_playwright() as pw:
     expect(page.locator('#soundStatus')).to_have_text('')
     page.press('#heard', 'Enter')
     expect(page.locator('#answer')).to_contain_text('The word is')
+    expect(page.locator('#answer')).to_contain_text('You heard “etwas”.')
     first = page.locator('#answer b').inner_text()
     assert first in words
     page.click('#next')
@@ -122,15 +122,13 @@ with sync_playwright() as pw:
         page.goto(base+'gl10/index.html?say='+bad)
         expect(page.locator('#status')).to_contain_text('This link')
         expect(page.locator('#words .word').first).to_be_visible()
-    # A log with a hostile report: everything in it is shown as text.
+    # A hostile name is shown as text, and nothing else from a report is on the page.
     page.add_init_script("window.x=0")
     page.route('**/feedback/log.js*', lambda route: route.fulfill(content_type='text/javascript', body='const FeedbackLog='+json.dumps([
-        {'issue': 7, 'date': '2027-01-02', 'language': 'de', 'page': 'feedback', 'site': 'abcdef1', 'sound': {'engine': 'PT-oral/1', 'hz': 135}, 'speaker': 'native', 'credit': '<img src=x onerror=x=1>',
-         'items': [{'word': 'Haus', 'blind': True, 'heard': '<b>aus</b>', 'natural': 2, 'off': ['length'], 'status': 'changed', 'reply': 'Shorter now.', 'link': 'https://github.com/cormacleague/DANCE/pull/1'}]}])))
+        {'issue': 7, 'date': '2027-01-02', 'language': 'de', 'page': 'feedback', 'credit': '<img src=x onerror=x=1>'}])))
     page.goto(base+'feedback/index.html?lang=fr')
     expect(page.locator('#language')).to_have_value('fr')
-    expect(page.locator('#log')).to_contain_text('Heard “<b>aus</b>”.')
-    expect(page.locator('#log')).to_contain_text('Changed. Shorter now.')
+    assert page.locator('#log').count() == 0
     expect(page.locator('#thanks li')).to_have_text('<img src=x onerror=x=1> for German')
     assert page.evaluate('x') == 0
     page.goto(base+'gl04/index.html?lang=de')
@@ -138,4 +136,4 @@ with sync_playwright() as pw:
     assert not errors, errors
     assert not [u for u in asked if 'github.com' in u], 'Nothing is sent from the site'
     browser.close()
-print('PASS speaker feedback: hidden words, reports, links back, the log and the thanks')
+print('PASS speaker feedback: hidden words, reports, links back, and the thanks')

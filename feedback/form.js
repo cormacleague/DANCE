@@ -7,7 +7,6 @@ const Feedback=(()=>{
   const SPEAKER={native:'I grew up with it',learner:'I learned it later',expert:'I study or teach it'};
   const OFF={vowel:'A vowel',consonant:'A consonant',stress:'The stress',pitch:'The tone or melody',length:'The length or rhythm',other:'Something else'};
   const NATURAL=['Not at all','A little','Somewhat','Mostly','Very'];
-  const STATUS={new:'New',confirmed:'Confirmed by a second person',changed:'Changed',kept:'Not changed'};
   const MAX={word:90,ipa:200,heard:90,note:500,dialect:80,credit:80,replay:1500};
   let count=0;
   const make=(tag,props={},...inside)=>{const e=Object.assign(document.createElement(tag),props);e.append(...inside);return e};
@@ -104,14 +103,14 @@ const Feedback=(()=>{
         if(!Array.isArray(x.off)||new Set(x.off).size!==x.off.length)throw RangeError('Invalid off');
         if(typeof x.blind!=='boolean')throw RangeError('Invalid blind');
         if(x.replay!==undefined&&(typeof x.replay!=='string'||!/^gl(04|10)\/index\.html\?[\w%&=.~!*'()+-]+$/.test(x.replay)||x.replay.length>MAX.replay))throw RangeError('Invalid replay');
-        return clean({word:line(x.word,'word',true),ipa:line(x.ipa,'ipa'),blind:x.blind,heard:line(x.heard,'heard'),natural:x.natural,off:x.off.map(o=>one(o,OFF,'off')),note:line(x.note,'note'),replay:x.replay,status:'new'});
+        return clean({word:line(x.word,'word',true),ipa:line(x.ipa,'ipa'),blind:x.blind,heard:line(x.heard,'heard'),natural:x.natural,off:x.off.map(o=>one(o,OFF,'off')),note:line(x.note,'note'),replay:x.replay});
       })});
   }
-  // How many reports there are on a language, without those of DANCE's author, as a sentence, and nothing if there are none.
+  // How many reports there are on a language, as a sentence, and nothing if there are none.
   function judged(log,lang,pages){
-    const n=log.filter(r=>!r.author&&r.language===lang&&pages.includes(r.page)).length;
+    const n=log.filter(r=>r.language===lang&&pages.includes(r.page)).length;
     return n?(n===1?'One report':n+' reports')+' from language users so far':'';
   }
-  return {FORMAT,SPEAKER,OFF,NATURAL,STATUS,MAX,questions,about,report,address,send,button,read,judged,make};
+  return {FORMAT,SPEAKER,OFF,NATURAL,MAX,questions,about,report,address,send,button,read,judged,make};
 })();
 if(typeof module!=='undefined')module.exports=Feedback;

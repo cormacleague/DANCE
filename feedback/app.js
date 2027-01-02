@@ -1,5 +1,5 @@
 'use strict';
-// The feedback page: words to judge without seeing them first, the log, and the thanks. See docs/feedback.md.
+// The feedback page: words to judge without seeing them first, and the thanks. See docs/feedback.md.
 (()=>{
   const $=id=>document.getElementById(id),{make}=Feedback,HZ=135,ENGINES={pt:'PT-oral/1',vtl:VtlAudio.MODEL,pavane:PavaneVoice.MODEL};
   let lang='',list=[],at=0,items=[],heard,voiced,ask,who,context,source=null,turn=0;
@@ -35,7 +35,7 @@
   function reveal(answer){
     if(!voiced){$('soundStatus').textContent='Play the word first.';$('hear').focus();return}
     heard=answer;const [w,ipa]=list[at],b=make('b',{textContent:w});b.lang=lang;
-    $('answer').replaceChildren('The word is ',b,' ['+ipa+'].');$('guess').hidden=true;$('judge').hidden=false;$('wrong').textContent='';
+    $('answer').replaceChildren('The word is ',b,' ['+ipa+'].',...(answer?[make('br'),'You heard “'+answer+'”. If a sound was missing or different, say so below.']:[]));$('guess').hidden=true;$('judge').hidden=false;$('wrong').textContent='';
     ask=Feedback.questions($('questions'));$('next').hidden=at===list.length-1;$('finish').textContent=at===list.length-1?'Finish':'Finish with this word';
     $('answer').tabIndex=-1;$('answer').focus();
   }
@@ -73,29 +73,15 @@
   addEventListener('pagehide',stop);
   $('many').textContent=Object.keys(FeedbackWords).length;
 
-  // The log, newest first. All of it is text that others wrote, so it only ever becomes text.
-  function log(){
-    if(!FeedbackLog.length){$('log').append(make('p',{textContent:'There are no reports yet. Yours could be the first.'}));return}
-    const body=make('tbody');
-    for(const r of [...FeedbackLog].reverse())for(const x of r.items){
-      const w=make('b',{textContent:x.word});w.lang=r.language;
-      const first=make('td',{},w,make('br'),FeedbackWords[r.language].name),said=make('td',{},Feedback.NATURAL[x.natural-1]+' natural.'+(x.blind?x.heard?' Heard “'+x.heard+'”.':' Could not tell the word.':'')+(x.off.length?' Off: '+x.off.map(o=>Feedback.OFF[o].toLowerCase()).join(', ')+'.':'')+(x.note?' “'+x.note+'”':''));
-      const came=make('td',{},make('b',{textContent:Feedback.STATUS[x.status]}),x.reply?'. '+x.reply+' ':'');
-      if(x.link)came.append(make('a',{href:x.link,textContent:'See the change'}));
-      const from=make('td',{},Feedback.SPEAKER[r.speaker].replace(/^I /,'').replace(/^./,c=>c.toUpperCase())+(r.dialect?' ('+r.dialect+')':'')+(r.author?', DANCE’s author':'')+', '+r.date);
-      if(r.issue)from.append(make('br'),make('a',{href:'https://github.com/cormacleague/DANCE/issues/'+r.issue,textContent:'Report '+r.issue}));
-      body.append(make('tr',{},first,said,came,from));
-    }
-    $('log').append(make('div',{className:'scroll',tabIndex:0},make('table',{},make('thead',{},make('tr',{},...['Word','What they said','What came of it','Who'].map(t=>make('th',{textContent:t})))),body)));
-  }
+  // Only names that people gave, as text.
   function thanks(){
     const people=new Map();
     for(const r of FeedbackLog)if(r.credit){if(!people.has(r.credit))people.set(r.credit,new Set());people.get(r.credit).add(FeedbackWords[r.language].name)}
-    const quiet=FeedbackLog.filter(r=>!r.credit&&!r.author).length;
+    const quiet=FeedbackLog.filter(r=>!r.credit).length;
     $('thanks').append(make('p',{textContent:people.size?'These people listened and told us what they heard:':'Everyone who sends a report and wants to be named is thanked here.'}));
     if(people.size)$('thanks').append(make('ul',{},...[...people].sort((a,b)=>a[0].localeCompare(b[0])).map(([n,l])=>make('li',{},make('b',{textContent:n}),' for '+[...l].join(', ')))));
     if(quiet)$('thanks').append(make('p',{textContent:'We also thank the senders of '+(quiet===1?'one report':quiet+' reports')+' without a name.'}));
   }
-  log();thanks();
+  thanks();
   const asked=new URLSearchParams(location.search).get('lang');if(Object.hasOwn(FeedbackWords,asked??''))choose(asked);
 })();

@@ -96,6 +96,15 @@ function say(o,speaker,options){const t=performance.now(),pcm=C.render(C.moving(
     const areas=Array.from({length:401},(_,t)=>Array(44).fill(t%2?lo:300)),y=C.render({areas,port:areas.map(()=>port),walls:areas[0].map((_,i)=>2+4*i),hz:135},{impulse:true,noise:false,speaker:s});
     assert(db(y,370,390)<db(y,0,10)-100,`${s}, opening ${port}: the sound does not die away`);
   }
+  // A closure that slides along the palate while it is held must not leak. It ticked in *dry* and *street* (2 January 2027).
+  for(const i of ['dɹaɪ','stɹit','tʰɹaɪ']){const o=open(i,'en'),[a,b]=o.air.spans[0],{pcm}=say(o,'middle');let top=-200;for(let t=Math.round(a)+40;t<b-9;t+=2)top=Math.max(top,db(pcm,t,t+5));
+    console.log(`info   ${i}: loudest 5 ms while shut ${(top-vowel(pcm)).toFixed(0)} dB re vowel`);assert(top-vowel(pcm)<-22,`${i} leaks while shut: ${(top-vowel(pcm)).toFixed(1)} dB`)}
+  // After a last [s], no puff nearly as loud follows as the mouth opens. It made *strength* end like *strengths* (2 January 2027).
+  for(const i of ['stɹɛŋkθs','kʰæts','mɑs']){
+    const o=open(i,'en'),{pcm}=say(o,'middle'),h=o.air.flow.hiss,high=(a,b)=>10*Math.log10(spectrum(pcm,a,b).slice(15).reduce((x,y)=>x+y,0));
+    let t=h.length-1;const most=Math.max(...h.slice(-400));while(h[t]<.5*most)t--;
+    const gap=high(t-30,t-5)-high(t+15,t+50);console.log(`info   ${i}: the breath after [s] is ${gap.toFixed(0)} dB below it`);assert(gap>9,`${i} ends in a puff: ${gap.toFixed(1)} dB below [s]`);
+  }
   // Not targets either: what was mended after speakers, papers and VocalTractLab were consulted, kept from coming back.
   for(const [i,l] of [['spaɪ','en'],['ta.pa','es'],['siŋ','en'],['ma.ma','es'],['na.na','es']]){const o=open(i,l),[r,t]=pop(say(o,'middle').pcm,o.air.spans);console.log(`info   ${i}: sharpest ms ${r.toFixed(1)} times the voice around it, at ${t} ms`);assert(r<3.3,`${i} pops at ${t} ms: ${r.toFixed(1)}`)}
   for(const s of ['low','high']){

@@ -24,7 +24,8 @@ for(const [w,f,lang] of [...['kırmızı','görüşürüz','öğretmen','dikkat'
   const {nodes,rules,run,air}=make(f(w)[0],lang);
   for(const r of rules)assert(Math.abs(r.settled_deg-r.lag_deg)<1e-3,w+' '+r.rule);
   for(const n of nodes){
-    if(n.role==='vowel'){const on=air.can.slice(Math.round(n.on)+20,Math.round(n.on+n.long)).filter(Boolean).length;assert(on>30,w+' '+n.sound+' voiced '+on)}
+    // Voice runs on into the closure of a plain stop.
+    if(n.role==='vowel'){const on=air.can.slice(Math.round(n.on)+20,Math.round(n.on+n.long)+40).filter(Boolean).length;assert(on>30,w+' '+n.sound+' voiced '+on)}
     if(/^[ptkcbdɡɟmnŋɾ]ʰ?$/.test(n.sound)&&n.role!=='nose')assert(air.spans.some(([a,b])=>a<n.on+n.long+60&&b>n.on),w+' '+n.sound+' closes');
   }
   assert(run.frames.length<3000);

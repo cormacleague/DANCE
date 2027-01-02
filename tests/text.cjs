@@ -27,20 +27,22 @@ assert.equal(P.write(P.read('[ˈna.ða]')),'ˈna.ða');assert.equal(P.write(P.re
 // Links are met exactly, except around consonants that begin a syllable together. Those settle at a compromise: two pull to
 // 2 acos(kV / 2 kC) apart, which is 79 degrees (120 before a tap), and three sit 75 degrees apart.
 const near=(a,b)=>Math.abs(a-b)<.1,pair=2*Math.acos(10/13)*180/Math.PI;
-const meets=r=>/neighbor/.test(r.rule)?[pair,120,75].some(x=>near(r.settled_deg,x)):r.rule==='Starts with its vowel'?[0,pair/2,60,75].some(x=>near(Math.abs(r.settled_deg),x)):near(r.settled_deg,r.lag_deg);
+// Before l ɹ w j a group is set by its own lags (ms), and its places around the vowel balance: their sines add up to zero.
+const LAGS=[20,55,70,85,100].map(ms=>ms*.72),balanced=rules=>{const by={};for(const r of rules)if(r.rule==='Starts with its vowel')(by[r.from]??=[]).push(r.settled_deg);return Object.values(by).every(l=>Math.abs(l.reduce((t,x)=>t+Math.sin(x*Math.PI/180),0))<.02)};
+const meets=(r,_,all)=>all?.some(q=>/^Cluster/.test(q.rule))&&/^(Cluster|Starts with)/.test(r.rule)?r.rule==='Starts with its vowel'?balanced(all):(/in place/.test(r.rule)?LAGS:[pair,75]).some(x=>near(r.settled_deg,x)):/neighbor/.test(r.rule)?[pair,120,75].some(x=>near(r.settled_deg,x)):r.rule==='Starts with its vowel'?[0,pair/2,60,75].some(x=>near(Math.abs(r.settled_deg),x)):near(r.settled_deg,r.lag_deg);
 // Writing and reading IPA agree over the dictionary, and coupled clocks settle for a sample of it.
 const lines=D.text.trim().split('\n');assert.equal(lines.length,D.count);let read=0,planned=0,long=0;
 lines.forEach((line,i)=>{
   if(i%97)return;const w=line.split(' ')[0];
   for(const ipa of P.english(w,D)){assert.equal(P.write(P.read(ipa)),ipa,w);read++}
   if(i%388)return;
-  try{for(const r of W.graph(P.read(P.english(w,D)[0]),w).rules)assert.ok(meets(r),w+' '+r.rule+' '+r.settled_deg);planned++}
+  try{for(const [r,i,all] of W.graph(P.read(P.english(w,D)[0]),w).rules.map((...x)=>x))assert.ok(meets(r,i,all),w+' '+r.rule+' '+r.settled_deg);planned++}
   catch(e){if(!/The limit is 3 s/.test(e.message))throw e;long++}
 });
 let fr=0;const own=X.text.trim().split('\n');assert.equal(own.length,X.count);
 own.forEach((line,i)=>{if(i%97)return;const w=line.split(' ')[0];for(const ipa of P.french(w,X)){assert.equal(P.write(P.read(ipa,'fr')),ipa,w);fr++}
   if(i%970)return;
-  try{for(const r of W.graph(P.read(P.french(w,X)[0],'fr'),w,'fr').rules)assert.ok(meets(r),w+' '+r.rule+' '+r.settled_deg)}catch(e){if(!/The limit is 3 s|four consonants/.test(e.message))throw e}});
+  try{for(const [r,i,all] of W.graph(P.read(P.french(w,X)[0],'fr'),w,'fr').rules.map((...x)=>x))assert.ok(meets(r,i,all),w+' '+r.rule+' '+r.settled_deg)}catch(e){if(!/The limit is 3 s|four consonants/.test(e.message))throw e}});
 // Whole words, through movement, air and sound.
 const words=[['es','pato'],['es','perro'],['es','niño'],['es','campo'],['es','truena'],['es','construcción'],['es','onda'],['es','caldo'],['es','tengo'],['es','ambos'],['es','boda'],['es','barriga'],['es','sol'],['fr','bon'],['fr','aventure'],['fr','campagne'],['fr','trois'],['fr','petit'],['fr','lui'],['el','γκολ'],['el','καλημέρα'],['el','ήλιος'],['el','μάτια'],['el','άνθρωπος'],['en','computer'],['en','cat'],['en','spot'],['en','street'],['en','hand'],['en','church'],['en','yellow'],['en','extra'],['en','banana'],['en','apple']];
 const shut=(air,from,to)=>air.spans.some(([a,b])=>a<to&&b>from);

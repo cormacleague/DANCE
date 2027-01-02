@@ -61,7 +61,7 @@ function controls(){
   get('about').innerHTML=ABOUT[state.prosody]+(own?'':' <span class="mix"><b>A demonstration:</b> '+NAME[state.lang]+' words with '+(strict?'their own melody and strict timing.':Phrases.PROSODY[state.prosody].name+' prosody. It does not model an accent.')+'</span>');
   get('small').textContent=smallOf(state);get('small').parentElement.title=smallOf(state);
 get('sentence').lang=state.lang;
-  const heard=Feedback.judged(FeedbackLog,state.lang,['gl10']);get('judged').innerHTML=heard?heard+'. <a href="../feedback/index.html#log">Read them</a>.':'No language user or expert has judged this voice.';
+  const heard=Feedback.judged(FeedbackLog,state.lang,['gl10']);get('judged').innerHTML=heard?heard+'.':'No language user or expert has judged this voice.';
   const hint=SPELLING[state.lang];get('spelling').hidden=!hint;get('spelling').innerHTML=hint??'';
   get('example').replaceChildren(...L.map((x,i)=>new Option(x.words.join(' '),i)),...(state.example===null?[new Option('Your sentence','own')]:[]));
   get('example').value=state.example??'own';get('kind').value=state.question?'1':'';get('after').value=state.after;
