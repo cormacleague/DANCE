@@ -78,7 +78,7 @@
   }
   if(by){
     const [y,m,d]=by.split('-').map(Number);
-    $('since').textContent='These were the languages available by the end of '+new Date(y,m-1,d).toLocaleDateString('en-US',{dateStyle:'long'})+'. ';
+    $('since').textContent=(by===WE_FIRST?langs.length+' languages, prototyped in three days, by the end of ':'These were the languages available by the end of ')+new Date(y,m-1,d).toLocaleDateString('en-US',{dateStyle:'long'})+'. ';
   }
   $('title').textContent='“We” in '+langs.length+' languages';
   $('list').append(...langs.map(l=>{
