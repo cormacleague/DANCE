@@ -7,7 +7,6 @@ const Feedback=(()=>{
   const SPEAKER={native:'I grew up with it',learner:'I learned it later',expert:'I study or teach it'};
   const OFF={vowel:'A vowel',consonant:'A consonant',stress:'The stress',pitch:'The tone or melody',length:'The length or rhythm',other:'Something else'};
   const NATURAL=['Not at all','A little','Somewhat','Mostly','Very'];
-  const STATUS={new:'New',confirmed:'Confirmed by a second person',changed:'Changed',kept:'Not changed'};
   const MAX={word:90,ipa:200,heard:90,note:500,dialect:80,credit:80,replay:1500};
   let count=0;
   const make=(tag,props={},...inside)=>{const e=Object.assign(document.createElement(tag),props);e.append(...inside);return e};
@@ -28,15 +27,13 @@ const Feedback=(()=>{
   // Who is answering. None of it says who the person is, unless they want to be thanked by name.
   function about(host,language){
     const id='fa'+ ++count,dialect=make('input',{maxLength:MAX.dialect,autocomplete:'off'}),credit=make('input',{maxLength:MAX.credit,autocomplete:'off'}),
-      off=make('input',{type:'checkbox',name:id+'u'}),thanked=make('label',{className:'tall'},'Your name, if you want to be thanked on the site (optional)',credit),
       know=group('How do you know '+language+'?',make('div',{className:'scale'},...choices(id,'radio',SPEAKER)));
     host.replaceChildren(know,make('label',{className:'tall'},'Your dialect or region (optional)',dialect),
-      thanked,make('div',{className:'scale'},make('label',{},off,' Keep my report off the DANCE website')),make('p',{className:'hint',textContent:'It will still be public on GitHub, with your GitHub name.'}));
-    off.onchange=()=>{thanked.hidden=off.checked}; // The thanks are on the site, so a report that stays off it takes no name.
+      make('label',{className:'tall'},'Your name, if you want to be thanked on the site (optional)',credit));
     return ()=>{
       const speaker=host.querySelector('[name='+id+']:checked')?.value;
       if(!speaker){know.querySelector('input').focus();throw RangeError('Say how you know '+language)}
-      return {speaker,...(dialect.value.trim()&&{dialect:dialect.value.trim()}),...(off.checked?{unlisted:true}:credit.value.trim()&&{credit:credit.value.trim()})};
+      return {speaker,...(dialect.value.trim()&&{dialect:dialect.value.trim()}),...(credit.value.trim()&&{credit:credit.value.trim()})};
     };
   }
   const site=()=>(typeof DANCE_COMMIT==='string'&&DANCE_COMMIT)||'unpublished copy';
@@ -100,21 +97,20 @@ const Feedback=(()=>{
     if(!/^([0-9a-f]{7,40}|unpublished copy)$/.test(r.site))throw RangeError('Invalid site');
     if(!/^(PT|VTL|PAVANE)[\w./-]{0,40}$/.test(r.sound?.engine)||![100,135,200].includes(r.sound.hz))throw RangeError('Invalid sound');
     if(!Array.isArray(r.items)||!r.items.length||r.items.length>20)throw RangeError('Invalid items');
-    if(r.unlisted!==undefined&&r.unlisted!==true)throw RangeError('Invalid unlisted');
-    return clean({unlisted:r.unlisted,language:r.language,page:r.page,site:r.site,sound:{engine:r.sound.engine,hz:r.sound.hz},speaker:r.speaker,dialect:line(r.dialect,'dialect'),credit:line(r.credit,'credit'),
+    return clean({language:r.language,page:r.page,site:r.site,sound:{engine:r.sound.engine,hz:r.sound.hz},speaker:r.speaker,dialect:line(r.dialect,'dialect'),credit:line(r.credit,'credit'),
       items:r.items.map(x=>{
         if(!Number.isInteger(x?.natural)||x.natural<1||x.natural>5)throw RangeError('Invalid natural');
         if(!Array.isArray(x.off)||new Set(x.off).size!==x.off.length)throw RangeError('Invalid off');
         if(typeof x.blind!=='boolean')throw RangeError('Invalid blind');
         if(x.replay!==undefined&&(typeof x.replay!=='string'||!/^gl(04|10)\/index\.html\?[\w%&=.~!*'()+-]+$/.test(x.replay)||x.replay.length>MAX.replay))throw RangeError('Invalid replay');
-        return clean({word:line(x.word,'word',true),ipa:line(x.ipa,'ipa'),blind:x.blind,heard:line(x.heard,'heard'),natural:x.natural,off:x.off.map(o=>one(o,OFF,'off')),note:line(x.note,'note'),replay:x.replay,status:'new'});
+        return clean({word:line(x.word,'word',true),ipa:line(x.ipa,'ipa'),blind:x.blind,heard:line(x.heard,'heard'),natural:x.natural,off:x.off.map(o=>one(o,OFF,'off')),note:line(x.note,'note'),replay:x.replay});
       })});
   }
-  // How many reports there are on a language, without those of DANCE's author, as a sentence, and nothing if there are none.
+  // How many reports there are on a language, as a sentence, and nothing if there are none.
   function judged(log,lang,pages){
-    const n=log.filter(r=>!r.author&&r.language===lang&&pages.includes(r.page)).length;
+    const n=log.filter(r=>r.language===lang&&pages.includes(r.page)).length;
     return n?(n===1?'One report':n+' reports')+' from language users so far':'';
   }
-  return {FORMAT,SPEAKER,OFF,NATURAL,STATUS,MAX,questions,about,report,address,send,button,read,judged,make};
+  return {FORMAT,SPEAKER,OFF,NATURAL,MAX,questions,about,report,address,send,button,read,judged,make};
 })();
 if(typeof module!=='undefined')module.exports=Feedback;
