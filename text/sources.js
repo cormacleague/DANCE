@@ -226,6 +226,13 @@ const LanguageSources=(()=>{
       ['Pitch','[Dalton & Ní Chasaide 2005](https://www.isca-archive.org/interspeech_2005/dalton05_interspeech.html), two women from Cois Fharraige in Connemara.'],
       ['Word for “we”','[Wikipedia, Connacht Irish](https://en.wikipedia.org/wiki/Connacht_Irish).']],
       ours:'The length of [ə] and of the last vowel, breath after *c* and inside words, how far pitch moves, how syllables are divided, and how far the tongue moves in broad and slender consonants.'},
+    eve:{voice:'Even of eastern Siberia. The sounds are those of the standard, based on the coast at Ola, and the vowels are from two men in Kamchatka.',rows:[
+      ['Sounds and spelling','[Aralova 2015](https://www.fon.hum.uva.nl/archive/2015/2015-PhD-NataliaAralova.pdf), who also reports K. A. Novikova’s description of 1960. The letters are on [Wikipedia](https://en.wikipedia.org/wiki/Even_language).'],
+      ['Vowels and lengths','[Aralova 2015](https://www.fon.hum.uva.nl/archive/2015/2015-PhD-NataliaAralova.pdf), read by eye from her plots. Two men for the vowels, and four speakers for the lengths.'],
+      ['Weak vowels','[Morozova and others 2023](https://doi.org/10.22250/24107190_2023_9_2_120), one speaker from Yakutia.'],
+      ['Breath after *k*','[Aralova 2015](https://www.fon.hum.uva.nl/archive/2015/2015-PhD-NataliaAralova.pdf).'],
+      ['Words for “we”','[Aralova 2015](https://www.fon.hum.uva.nl/archive/2015/2015-PhD-NataliaAralova.pdf).']],
+      ours:'All of the pitch, which we found no study of. Also [ɐ], the length of gliding vowels, breath after *p* and *t*, and the set of a word written only with *и ы у* that our list does not have.'},
     yuw:{voice:'Nungon of the village of Towet, in the Uruwa valley of Papua New Guinea.',rows:[
       ['Sounds and stress','Spelling rules, written by us from the grammar of [Sarvasy 2014](https://doi.org/10.25903/7d6p-6746). Words with stress elsewhere are in a list taken from it.'],
       ['Vowels','Two men telling stories ([Sarvasy and others 2022](https://doi.org/10.3389/fpsyg.2022.805447)).'],

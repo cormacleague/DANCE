@@ -8,6 +8,7 @@ const FeedbackWords={
 "din":{"name":"Dinka","words":[["cól","cól"],["cǒol","cǒːl"],["còool","còːːl"],["ròoor","ròːːr"],["rö̀oor","rò̤ːːr"],["ròok","ròːk"]]},
 "en":{"name":"English","words":[["computer","kʰəmˈpʰju.ɾəɹ"],["strengths","stɹɛŋkθs"],["little","ˈlɪ.ɾəl"],["choice","t͡ʃɔɪs"]]},
 "et":{"name":"Estonian","words":[["saada","ˈsɑː.tɑ"],["lina","ˈli.nɑ"],["linna","ˈlin.nɑ"],["linna","ˈlinː.nɑ"],["õun","ɤu̯ːn"]]},
+"eve":{"name":"Even","words":[["эвэн","ˈe.wən"],["мө","moː"],["мо","mɔː"],["оран","ˈɔ.rɐn"],["окат","ˈɔ.qaːt"],["тунӈан","ˈtʊn.ŋɐn"]]},
 "fi":{"name":"Finnish","words":[["kaappikello","ˈkɑːp.piˌkel.lo"],["tuli","ˈtu.li"],["tuuli","ˈtuː.li"],["tulli","ˈtul.li"]]},
 "fr":{"name":"French","words":[["aventure","a.vɑ̃.tyʁ"],["vin","vɛ̃"],["vent","vɑ̃"],["vont","vɔ̃"]]},
 "ka":{"name":"Georgian","words":[["მწვრთნელი","ˈmt͡sʼfɾtʰnɛ.li"],["დარი","ˈdɑ.ɾi"],["თარი","ˈtʰɑ.ɾi"],["ტარი","ˈtʼɑ.ɾi"]]},

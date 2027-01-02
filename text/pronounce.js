@@ -47,6 +47,7 @@ const Pronounce=(()=>{
     // A Vietnamese syllable begins with one consonant, or a consonant and w.
     if(lang==='vi')return !list.length||!/[\u031a\u031f]|͡m/.test(list[0].normalize('NFD'))&&(list.length===1||list.length===2&&list[1]==='w'&&list[0]!=='w');
     // A Mongolian syllable begins with one consonant, or a consonant and j.
+    if(lang==='eve')return list.length<2;
     if(lang==='mn')return list.length<2||list.length===2&&list[1]==='j'&&list[0]!=='j';
     let s=list.map(bare);
     // In Swahili and Xhosa a syllable begins with one consonant, or a consonant and w or j. Swahili loans can add l, r or a stop after s.
@@ -136,7 +137,7 @@ const Pronounce=(()=>{
       }
       const own=(lang==='zh'?[...hums,'ɚ']:lang==='ko'?seoul:lang==='th'||lang==='yuw'?siam:lang==='vi'?viet:lang==='id'||lang==='tl'?java:lang==='da'?danes:[]).find(c=>s.startsWith(c.normalize('NFD')));
       const c=own??hummed(s)??consonants.find(c=>s.startsWith(c.normalize('NFD')))??vowels.find(v=>s.startsWith(v));
-      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|da|tr|fi|ar|it|nv|mi|haw|hi|xh|th|vi|moh|kl|pjt|hts|yuw|kbd|din|mn|ngu|ta|ga)$/.test(lang)?'The mark ː goes after a vowel':lang==='trq'?'The mark ː goes after a consonant in Triqui, whose vowels have no long and short kinds':lang==='ru'?'Russian has one long consonant, ɕː. Write others twice':'Length marks work only in Arabic, Danish, Dinka, German, Greenlandic, Hadza, Irish, Italian, Hawaiian, Hindi, Kabardian, Māori, Mohawk, Mongolian, Navajo, Nungon, Turkish, Finnish, Estonian, Thai, Vietnamese, Xhosa, and Japanese for now, and pitch marks only in Japanese');
+      if(!c&&(s[0]===LONG||s[0]===DROP))fail(lang==='ja'?'The marks ː and ꜜ go after a vowel':s[0]===LONG&&/^(de|da|tr|fi|ar|it|nv|mi|haw|hi|xh|th|vi|moh|kl|pjt|hts|yuw|kbd|din|mn|ngu|ta|ga|eve)$/.test(lang)?'The mark ː goes after a vowel':lang==='trq'?'The mark ː goes after a consonant in Triqui, whose vowels have no long and short kinds':lang==='ru'?'Russian has one long consonant, ɕː. Write others twice':'Length marks work only in Arabic, Danish, Dinka, Even, German, Greenlandic, Hadza, Irish, Italian, Hawaiian, Hindi, Kabardian, Māori, Mohawk, Mongolian, Navajo, Nungon, Turkish, Finnish, Estonian, Thai, Vietnamese, Xhosa, and Japanese for now, and pitch marks only in Japanese');
       if(c==='ɰ̃'.normalize('NFC')&&lang!=='ja')fail('No gestures yet for “ɰ̃” outside Japanese');
       if(!c)fail('No gestures yet for “'+s.match(/^.\p{M}*/u)[0]+'”');
       s=s.slice(c.normalize('NFD').length);
@@ -188,7 +189,7 @@ const Pronounce=(()=>{
         if(s[0]===QUIET){t.s+=QUIET;s=s.slice(1)}
         for(;s[0]===LONG||s[0]===DROP;s=s.slice(1))t[s[0]===LONG?'long':'drop']=true;
       }
-      if(/^(de|da|tr|fi|et|ar|it|mi|haw|hi|xh|th|vi|kl|pjt|yuw|kbd|din|mn|ngu|ta|ga)$/.test(lang)&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1);if(/^(et|din)$/.test(lang)&&s[0]===LONG){t.over=1;s=s.slice(1)}}
+      if(/^(de|da|tr|fi|et|ar|it|mi|haw|hi|xh|th|vi|kl|pjt|yuw|kbd|din|mn|ngu|ta|ga|eve)$/.test(lang)&&isVowel(c)&&s[0]===LONG){t.long=true;s=s.slice(1);if(/^(et|din)$/.test(lang)&&s[0]===LONG){t.over=1;s=s.slice(1)}}
       const next=s[0],wavy=isVowel(next??'')&&s[1]===GLIDE&&s[2]===NASAL; // A nasal glide, as in *ão*.
       if(wavy&&isVowel(c)){t.glide=next+NASAL;s=s.slice(3)}
       else if(isVowel(c)&&next&&isVowel(next)&&(!hums.includes(s.slice(0,2)))&&(s[1]===GLIDE||!t.long&&pairs.includes(c+next))){t.glide=next;s=s.slice(s[1]===GLIDE?2:1);if(lang==='et'&&s[0]===LONG){t.over=1;s=s.slice(1)}}
@@ -1109,6 +1110,51 @@ const Pronounce=(()=>{
     return [write(list)];
   }
   // --- Irish --------------------------------------------------------------------------------------------------
+  // Even (docs/text.md): the standard spelling in Cyrillic, which leaves out length and, for *и ы у*, the set of the word.
+  // EVEN gives both for words of Aralova's thesis (2015): a macron marks a long vowel, and a star marks a word of set 2 that its letters do not show.
+  const EVEN=Object.fromEntries(('га̄д мо̄ мө̄ *дю̄ ӈа̄л ӣт бӣ хӣ бӯ төӈэ̄р ока̄т ора̄т ма̄вут *гӯд ха̄тар икэ̄ли но̄д хо̄я хӯрэ *чӯрит кө̄е бэбэ̄ тэ̄лэӈ ба̄н ха̄нин тӣнив пэктэрэ̄вун дӫ̄р хэ̄де *дыл *гид *хиги *ӈин *хӣлус ө̄с ӈэ̄луки ньӯрма кө̄рбэ мө̄лэ мо̄ла *дю̄ла о̄кай хола̄кы тө̄р тө̄рлэ нө̄ ньо̄г но̄г').normalize('NFC').split(' ').map(x=>{const t=x.replace('*','');return [t.normalize('NFD').replace(/\u0304/g,'').normalize('NFC'),{w:t,low:x[0]==='*'}]}));
+  const EVENC={'б':'b','в':'w','г':'ɡ','д':'d','к':'k','л':'l','м':'m','н':'n','ӈ':'ŋ','п':'p','р':'r','с':'s','т':'t','х':'ħ','ч':'t͡ʃ','й':'j'};
+  function even(word){
+    let w=word.trim().toLowerCase().normalize('NFC').replace(/[ҥң]/g,'ӈ');
+    if(!w)fail('Type a word');
+    const bad=/[^бвгдклмнӈпрстхчйаэиыоөӫуеяёюьӣӯ\u0304]/.exec(w);
+    if(bad)fail(/[жзфцшщъ]/.test(bad[0])?'“'+bad[0]+'” stands only in loanwords, which we have no rules for':'“'+bad[0]+'” is not a letter of Even spelling');
+    const known=EVEN[w];if(known)w=known.w;
+    // The vowels of a word are all of set 1 (*э ө е ӫ*) or all of set 2 (*а о я ё*). A word with *и ы у* alone is read as set 1 unless the list says otherwise (ours).
+    const two=/[аояё]/.test(w),one=/[эөеӫ]/.test(w);if(two&&one)fail('Even has *а о я ё* in some words and *э ө е* in others. This word has both');
+    const low=two||!!known?.low,V={'а':'a','э':'e','и':low?'ɪ':'i','ы':low?'ɪ':'i','о':'ɔ','ө':'o','ӫ':'o','у':low?'ʊ':'u','е':'e','я':'a','ё':'ɔ','ю':low?'ʊ':'u'},tokens=[];
+    const letters=[...w.normalize('NFD').replace(/и\u0306/g,'й').replace(/е\u0308/g,'ё').replace(/ө\u0308/g,'ӫ')];
+    while(letters.length){
+      const c=letters.shift();
+      if(c==='ь'){const t=tokens.at(-1);if(!t||!/^[dn]$/.test(t.s))fail('The soft sign stands after *д* or *н*');t.s=t.s==='d'?'d͡ʒ':'ɲ';continue}
+      if(c==='\u0304')fail('A macron goes on a vowel');
+      if(EVENC[c]){tokens.push({s:EVENC[c]});continue}
+      const t={s:V[c]},long=letters[0]==='\u0304',last=tokens.at(-1);if(long)letters.shift();
+      const soft=/[иеяёюӫ]/.test(c),eats=soft&&last&&/^[dn]$/.test(last.s);
+      if(eats)last.s=last.s==='d'?'d͡ʒ':'ɲ';
+      else if(/[яёюе]/.test(c)){
+        // *е* and *я* are gliding vowels after a consonant and at the start of a word. After a vowel the letters begin with [j].
+        const open=!last||vowelLike(last.s);
+        if(/[ея]/.test(c)&&(!last||!open)){t.s=low?'ɪ':'i';t.glide=low?'a':'e'}
+        else if(open)tokens.push({s:'j'});
+      }
+      if(long&&!t.glide)t.long=true;
+      tokens.push(t);
+    }
+    if(!tokens.some(t=>vowelLike(t.s)))fail('A word needs a vowel');
+    tokens.forEach((t,i)=>{
+      const next=tokens[i+1]?.s??'',prev=tokens[i-1]?.s??'';
+      if(t.s==='k'&&low&&!/^ɪ/.test(next))t.s='q';
+      if(t.s==='ɡ'&&vowelLike(prev)&&next!=='d͡ʒ')t.s='ɣ';
+      if(t.s==='l')t.s=/^(t͡ʃ|d͡ʒ|ɲ)$/.test(next)?'lʲ':low?'ɫ':'l';
+    });
+    // Short *э* and *а* are weak after the first syllable.
+    let seen=0;for(const t of tokens)if(vowelLike(t.s)&&seen++&&!t.glide&&!t.long)t.s=({e:'ə',a:'ɐ'})[t.s]??t.s;
+    const list=syllables(tokens,'eve');if(list.length>1)list[0].stress=1;
+    if(list.some(y=>y.onset.length>1||y.coda.length>1))fail('An Even syllable begins and ends with one consonant at most');
+    return [write(list)];
+  }
+  const vowelLike=s=>/^[aeiouɔɪʊəɐ]/.test(s);
   // The Connacht column of the spelling tables. *Slender* consonants stand beside e or i, *broad* ones beside a, o or u. See docs/text.md.
   const IRISH={
     broad:{p:'p',b:'b',t:'t̪',d:'d̪',c:'k',k:'k',g:'ɡ',f:'f',s:'s',ch:'x',dh:'ɣ',gh:'ɣ',bh:'w',mh:'w',v:'w',m:'m',n:'n',l:'ɫ',r:'ɾ',ng:'ŋ',ph:'f',h:'h',th:'h',sh:'h',j:'d͡ʒ',z:'z'},
@@ -2747,6 +2793,6 @@ const Pronounce=(()=>{
     };
     return [...new Set([say(false),say(true)])];
   }
-  return {irish,tokPisin,haitian,tamil,nahuatl,basque,guarani,mongolian,dinka,mapudungun,triqui,armenian,armenianSounds,kabardian,nungon,tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
+  return {even,irish,tokPisin,haitian,tamil,nahuatl,basque,guarani,mongolian,dinka,mapudungun,triqui,armenian,armenianSounds,kabardian,nungon,tagalog,tagalogIpa,hadza,pitjantjatjara,kazakh,danish,japanesePhrase,joinParticles,chineseWords,fromNst,greenlandic,vietnamese,indonesian,indonesianIpa,mohawk,kiche,tashlhiyt,hindi,hindiIpa,hindiWrite,hawaiian,russian,russianIpa,thai,georgian,polish,swahili,xhosa,quechua,maori,yoruba,navajo,vowels,consonants,hums,isVowel,read,write,english,chinese,chineseWord,zhuyin,korean,hangul,spanish,portuguese,italian,italianBuild,italianCode,turkish,finnish,estonian,arabic,arabicWord,arabicBones,endingRule,french,german,germanForms,greek,greekLetters,japanese,japaneseWord,kanaOf,withFall,sameLength,fromArpa};
 })();
 if(typeof module!=='undefined')module.exports=Pronounce;

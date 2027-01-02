@@ -694,6 +694,27 @@ Each value is the median at the middle of vowels of 45 ms or more, away from nas
 
 All land within 1 percent. These are fits, not predictions. A vowel that glides goes from the posture of its first sign to that of its second.
 
+## Even vowels
+
+Ten postures serve [typed words](text.md) and are not on the chart. Eight are means of the two men of the Bystraia dialect in Figure 3.16 of [Aralova 2015](https://www.fon.hum.uva.nl/archive/2015/2015-PhD-NataliaAralova.pdf), read by eye and turned from Bark into Hz. A reading can be off by about 0.2 Bark, or 20 to 50 Hz. She plots short and long vowels together.
+
+| Vowel | Hz | Set |
+| --- | --- | --- |
+| i | 318, 2081 | 1 |
+| ɪ | 365, 1928 | 2 |
+| e | 462, 1670 | 1 |
+| a | 615, 1339 | 2 |
+| o | 455, 1162 | 1 |
+| ɔ | 519, 1027 | 2 |
+| u | 345, 747 | 1 |
+| ʊ | 379, 761 | 2 |
+| ə | 422, 1489 | 1 |
+| ɐ | 500, 1420 | 2 |
+
+Vowels of set 2 have a higher first resonance than their partners. Novikova describes them as made with a narrowed throat. Aralova finds no such narrowing by ear in the two dialects she recorded, and we did not put one in on purpose. For [ə] we moved [e] by the ratio between strong and weak [ɛ] in [Morozova and others 2023](https://doi.org/10.22250/24107190_2023_9_2_120). [ɐ] is *ours*, lower than [ə], as Novikova describes.
+
+All land within 1 percent. These are fits, not predictions.
+
 ## Nungon vowels
 
 Six postures serve [typed words](text.md) and are not on the chart. The references are the means of two men telling stories (Sarvasy, Li, Elvin & Escudero [2022](https://doi.org/10.3389/fpsyg.2022.805447), Table 6), over all places in a word and over short and long vowels together. Vowels beside a nasal were left out there.

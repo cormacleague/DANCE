@@ -226,6 +226,9 @@ const Vowels=(()=>{
   // Irish: two men of the FLEURS recordings who speak like Connacht, measured by us. \u031f marks [a] beside a slender consonant and [uː] after one. See docs/vowels.md.
   const irish=from('Conneau et al. 2022',[['iː',[285,2125],0,-1,16,116,0,1,0],['ɪ',[390,1745],1,-8,15,125,0,3,0],['eː',[407,1950],1,-6,16,115,0,2,0],['ɛ',[528,1605],2,6,12,100,0,4,0],['a',[635,1140],4,-3,13,69,3,3,0],['a\u031f',[650,1282],2,0,12,70,1,2,0],['ɑː',[546,962],4,0,14,75,7,9,0],
     ['ɔ',[480,981],4,-1,15,77,9,3,1],['oː',[438,810],1,-3,14,75,5,7,1],['ʊ',[445,964],1,6,13,68,10,1,3],['uː',[365,1060],1,1,11,79,3,5,3],['uː\u031f',[330,1330],-1,2,7,98,4,3,2],['ə',[525,1440],2,5,14,99,3,5,0]]);
-  return {MODEL,HOLD,irish,tokPisin,haitian,tamil,nahuatl,basque,guarani,mongolian,dinka,mapudungun,triqui,armenian,kabardian,nungon,tagalog,hadza,pitjantjatjara,kazakh,danish,greenlandic,vietnamese,indonesian,mohawk,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
+  // Even: two men of the Bystraia dialect, read by eye from a plot in Bark. [ə] follows a measured ratio and [ɐ] is ours. See docs/vowels.md.
+  const even=from('Aralova 2015',[['i',[318,2081],1,0,16,123,0,3,0],['ɪ',[365,1928],1,-4,16,125,1,3,0],['e',[462,1670],1,7,13,104,0,3,0],['a',[615,1339],4,0,13,80,0,3,0],['o',[455,1162],3,2,15,103,2,10,1],
+    ['ɔ',[519,1027],5,8,12,74,3,9,2],['u',[345,747],0,-1,15,83,3,5,2],['ʊ',[379,761],1,6,15,77,6,2,3],['ə',[422,1489],1,4,15,99,0,3,0],['ɐ',[500,1420],2,1,15,94,1,3,0]]);
+  return {MODEL,HOLD,even,irish,tokPisin,haitian,tamil,nahuatl,basque,guarani,mongolian,dinka,mapudungun,triqui,armenian,kabardian,nungon,tagalog,hadza,pitjantjatjara,kazakh,danish,greenlandic,vietnamese,indonesian,mohawk,kiche,berber,hindi,hawaiian,russian,thai,estonian,georgian,polish,quechua,maori,yoruba,navajo,italian,arabic,turkish,finnish,brazilian,german,mandarin,korean,TONE,tone,list,nasals,japanese,frenchSchwa,find,measure,merged,move};
 })();
 if(typeof module!=='undefined')module.exports=Vowels;
