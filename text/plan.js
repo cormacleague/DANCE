@@ -1095,7 +1095,10 @@ const WordPlan=(()=>{
     // Breath starts as the first consonant forms, or once the first vowel has formed, and stops with the last sound.
     const start=nodes.find((n,i)=>ms(i)===Math.min(...nodes.map((_,j)=>ms(j)))),firstVowel=syllables[0].onset.length===0&&!(lang==='shi'&&syllables[0].nucleus[0].endsWith('\u0329'));
     const from=firstVowel?Math.max(0,when.get(poses[0])-when.get(start)+100):Math.max(0,Math.min(...held.map(n=>when.get(n)))-when.get(start))+(L.fricatives.some(f=>f.symbol===syllables[0].onset[0])||/^[hɦ]/.test(syllables[0].onset[0])?30:60);
-    start.gestures=[...start.gestures,{...single('breath','BREATH',1,from,lastEnd-when.get(start)),ramp:10}];
+    // After a last fricative without voice, the mouth opened while the lungs still pushed, and a puff as loud as [s] followed: *strength* ended like *strengths*. So they stop sooner (ours).
+    const SIGH=15,endmost=held.reduce((a,b)=>!a||when.get(b)+b.long>=when.get(a)+a.long?b:a,null),until=endmost?when.get(endmost)+endmost.long:0;
+    const sighs=endmost?.role==='coda'&&/^([tʈ]͡)?[fθsʃʂɕçxχħɬɸ]/.test(endmost.sound)&&endmost.syllable===syllables.length-1;
+    start.gestures=[...start.gestures,{...single('breath','BREATH',1,from,(sighs?Math.min(lastEnd,until-SIGH):lastEnd)-when.get(start)),ramp:10}];
     // Stress slows the clock, so an unstressed syllable passes faster. A syllable starts with its first consonant.
     const begins=syllables.map((_,k)=>k?Math.min(...nodes.filter(n=>n.syllable===k&&n.role!=='tone').map(n=>when.get(n))):0).concat(lastEnd);
     const deg=t=>Math.round(1e4*t*DEG)/1e4;
